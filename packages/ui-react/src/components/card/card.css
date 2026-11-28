@@ -315,6 +315,7 @@
 /* ── Footer / action ───────────────────────────────────────────────────── */
 .a63-Card-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--a63-space-2);
   margin-top: auto;

@@ -197,7 +197,7 @@ A loading button stays focusable: it sets `aria-busy` and `aria-disabled` instea
 
 ### Long labels truncate
 
-Labels never wrap. A button is at most as wide as its container, and a label longer than that truncates with an ellipsis; the full text stays the accessible name. Keep labels short, and test translated labels (German and Russian run long) in the narrowest container they appear in. Tile buttons are the exception: their caption wraps.
+Labels never wrap. A button keeps its label's width: buttons beside it do not squeeze it, so in a row that may not fit, let the row wrap (`flex-wrap`, as CardFooter, ItemHeader, ItemFooter and ItemActions do) rather than clip the last button. A button is at most as wide as its container, and only a label longer than that truncates with an ellipsis; the full text stays the accessible name. Keep labels short, and test translated labels (German and Russian run long) in the narrowest container they appear in. Tile buttons are the exception: their caption wraps.
 
 ### Indicator text in other languages
 
