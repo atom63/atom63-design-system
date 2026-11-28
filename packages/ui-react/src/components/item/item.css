@@ -398,14 +398,18 @@
 }
 
 /* ── Actions / Header / Footer ──────────────────────────────────────────── */
+/* Action rows wrap: buttons keep their label width, so a row too narrow for
+   all of them moves the last ones to a new line instead of clipping them. */
 .a63-ItemActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--a63-space-2);
 }
 .a63-ItemHeader,
 .a63-ItemFooter {
   display: flex;
+  flex-wrap: wrap;
   flex-basis: 100%;
   align-items: center;
   justify-content: space-between;

@@ -103,6 +103,11 @@
     box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  /* A button keeps its label's width: siblings in a crowded row never squeeze
+     a short action down to an ellipsis ("写…"). Only a label wider than the
+     whole container truncates, through max-width. A row that may not fit
+     should wrap (CardFooter, ItemHeader, ItemFooter and ItemActions do). */
+  flex-shrink: 0;
   max-width: 100%;
   user-select: none;
   white-space: nowrap;
