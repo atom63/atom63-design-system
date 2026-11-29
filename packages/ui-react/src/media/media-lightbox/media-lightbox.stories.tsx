@@ -378,6 +378,77 @@ function ComposedGallery({ items }: { items: MediaLightboxItem[] }) {
   )
 }
 
+/**
+ * `render` items read as pages: a scrolling document and a sandboxed page.
+ * Their chrome stays up, they have no zoom pair, and the slide is padded clear
+ * of the chrome, so content sized `100cqw` by `100cqh` fills the clear area.
+ */
+const PAGE_ITEMS: MediaLightboxItem[] = [
+  {
+    alt: 'Release notes',
+    id: 'notes',
+    render: (
+      <article
+        className="h-[100cqh] w-[100cqw] max-w-2xl overflow-y-auto rounded-xl bg-(--a63-surface-panel) p-6 text-(--a63-text-primary)"
+        data-a63-no-drag=""
+      >
+        <h2 className="mb-3 text-xl font-semibold">Release notes</h2>
+        {Array.from({ length: 12 }, (_, paragraph) => (
+          <p className="mb-3 text-sm text-(--a63-text-secondary)" key={paragraph}>
+            A scrolling document inside the lightbox. Its chrome stays up while you read, the zoom
+            pair is left out, and a drag here scrolls the text instead of paging.
+          </p>
+        ))}
+      </article>
+    ),
+    title: 'Release notes',
+  },
+  {
+    alt: 'A sandboxed page',
+    id: 'page',
+    render: (
+      <iframe
+        className="h-[100cqh] w-[100cqw] border-0 bg-(--a63-surface-panel)"
+        sandbox="allow-scripts"
+        srcDoc="<body style='margin:0;font:16px system-ui;background:#fff;color:#111;padding:24px'><h1>A light page</h1><p>Pointer moves over this frame never reach the lightbox, so its chrome stays up.</p></body>"
+        title="A sandboxed page"
+      />
+    ),
+    title: 'Page',
+  },
+  GALLERY[0] as MediaLightboxItem,
+]
+
+function OpenPages() {
+  const [open, setOpen] = useState(true)
+  const [index, setIndex] = useState(0)
+  return (
+    <div className="p-6">
+      <Button
+        onClick={() => {
+          setOpen(true)
+        }}
+        variant="outline"
+      >
+        Open pages
+      </Button>
+      <MediaLightbox
+        actions={() => (
+          <Button size="sm" variant="overlay">
+            <Star aria-hidden />
+            Pick
+          </Button>
+        )}
+        index={index}
+        items={PAGE_ITEMS}
+        onIndexChange={setIndex}
+        onOpenChange={setOpen}
+        open={open}
+      />
+    </div>
+  )
+}
+
 const meta = {
   title: 'UI React/MediaLightbox',
   component: MediaLightbox,
@@ -428,3 +499,18 @@ export const Composition: Story = {
 /* GalleryOfThree in dark mode, so visual regression covers dark for this component,
    which has no Themes matrix. The global applies to <html>, so portals are dark too. */
 export const Dark: Story = { ...GalleryOfThree, globals: { mode: 'dark' } }
+
+/* Opens on mount; the checks wait out the backdrop's fade, which axe would
+   otherwise see half-drawn over the page behind it. */
+const settleOpen = () => new Promise(resolve => setTimeout(resolve, 1000))
+
+export const RenderPages: Story = {
+  render: () => <OpenPages />,
+  play: settleOpen,
+}
+
+/* The same pages at a phone width, where the chrome sits over the black stage. */
+export const RenderPagesPhone: Story = {
+  render: () => <OpenPages />,
+  play: settleOpen,
+}

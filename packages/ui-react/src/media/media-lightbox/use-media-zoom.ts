@@ -109,6 +109,9 @@ export function useMediaZoom({
     const zoom = zoomRef.current
     const track = trackRef.current
     if (!enabled || !zoom || !track) {
+      // Paged from a zoomed photo onto an item that cannot zoom: nothing is
+      // zoomed any more, and the control that zooms back out must say so.
+      setIsZoomed(false)
       return
     }
 
