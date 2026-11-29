@@ -156,6 +156,18 @@ export const States: Story = {
   ),
 }
 
+/* The visual project hovers the first unchecked switch with the real pointer. */
+export const Hover: Story = {
+  render: States.render,
+  parameters: { visualState: { hover: '[data-slot="switch"]:not([data-checked])' } },
+}
+
+/* The visual project tabs to the first switch. */
+export const FocusVisible: Story = {
+  render: States.render,
+  parameters: { visualState: { focusVisible: '[data-slot="switch"]' } },
+}
+
 export const Sizes: Story = {
   render: () => (
     <EnvironmentShell>

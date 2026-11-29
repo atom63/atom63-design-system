@@ -12,7 +12,6 @@
 
 .a63-Alert {
   --alert-action-inset: var(--a63-space-2);
-  --alert-action-reserve: calc(var(--a63-space-6) * 3);
   --alert-gap-x: var(--a63-space-2);
   --alert-gap-y: var(--a63-space-0_5);
   --alert-icon-size: var(--a63-space-4);
@@ -52,8 +51,13 @@
   grid-template-columns: var(--alert-icon-size) 1fr;
 }
 
+/* Trailing action: its own auto column, as wide as its label, so a long or
+   translated label, or two actions, narrow the text instead of covering it. */
 .a63-Alert:has(> [data-slot='alert-action']) {
-  padding-inline-end: max(var(--alert-padding-inline), var(--alert-action-reserve));
+  grid-template-columns: 1fr auto;
+}
+.a63-Alert:has(> [data-slot='alert-icon'], > svg):has(> [data-slot='alert-action']) {
+  grid-template-columns: var(--alert-icon-size) 1fr auto;
 }
 
 .a63-Alert-icon {
@@ -102,11 +106,16 @@
 }
 
 .a63-Alert-action {
-  position: absolute;
-  inset-block-start: var(--alert-action-inset);
-  inset-inline-end: var(--alert-action-inset);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: var(--a63-space-1);
+  grid-column: -2 / -1;
+  grid-row: 1 / span 2;
+  /* Sit --alert-action-inset from the corner, as the button's own padding
+     already spaces its label from the alert's edge. */
+  margin-block: calc(var(--alert-action-inset) - var(--alert-padding-block));
+  margin-inline-end: calc(var(--alert-action-inset) - var(--alert-padding-inline));
 }
 
 .a63-Alert .a63-Alert-action .a63-Button[data-variant='ghost'],
