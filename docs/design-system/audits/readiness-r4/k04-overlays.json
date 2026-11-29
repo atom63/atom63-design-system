@@ -1,0 +1,156 @@
+{
+  "scope": "k04-overlays: round-4 re-check of sheet, toaster",
+  "reviewedAt": "2026-11-29",
+  "round": 4,
+  "reviewedCommit": "a8fd7ff2",
+  "notes": "Round 4 is a targeted re-check at a8fd7ff2 of the subjects in this scope that missed ready in round 3 by one criterion: sheet, toaster. Only that criterion was re-scored from source, tests and baselines; the other criteria carry their round-3 scores, after checking that the fix PRs (#384, #377, and #388 for scroll-area) did not touch what they rest on. Commands run: vitest on the 11 components (13 files, 107 tests pass), a jsdom probe of a resolved toast.promise, and a Playwright forced-colors check of separator.css. K3 stays provisional until YZ sees the contact sheet; K10 n/a (iOS in backlog).",
+  "subjects": [
+    {
+      "subject": "sheet",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/sheet/sheet.tsx: side/variant/footer from sheetContract defaults (sheet.tsx:125-126,152-153,210); Header/Footer/Panel useRender+mergeProps; close renders Button (sheet.tsx:175)."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Modal sheet popup sets aria-modal via SheetModalContext (packages/ui-react/src/components/sheet/sheet.tsx:46,78-86,179), tested (sheet.test.tsx:98-119); the dialog-modal APG pattern is played on Playground (apps/storybook/a11y/patterns.test.ts:120-125). Reduced motion sheet.css:259."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Provisional. apps/storybook/visual/__screenshots__/ui-react-sheet-themes-chromium-linux.png 8 cells with archetype visible. Sheet edges use --a63-control-border-width (sheet.css:94,102,112,123,133) instead of --a63-overlay-border-width, and inset radius --radius-2xl (sheet.css:134,170) instead of var(--a63-overlay-radius, …) like the other overlays."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Baselines -open, -sides, -inset, -bare-footer, -right-to-left, -themes plus new -focus-visible-close, -long-title, -logical-sides, -open-phone (apps/storybook/visual/__screenshots__/ui-react-sheet-*-chromium-linux.png)."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Close is Button size=icon (sheet.tsx:175) which floors at min-target (button.css:135-136); side width calc(100%-3rem) max 28rem (sheet.css:109-121)."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "packages/ui-foundation/contracts/components/sheet.json:29 defaultSide is now `inline-end` (#377); packages/ui-react/src/components/sheet/sheet.tsx:22-27 documents it, sheet.test.tsx:21 asserts data-side=inline-end; sheet.css:57-64,143-156 maps inline-start/inline-end to the reading direction (RTL safe areas swap). A default sheet opens from the right in LTR and the left in RTL. r3-k04-overlays-25 fixed."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Safe areas per side incl. logical sides (sheet.css:141-160); OpenPhone story with notch/home-indicator insets baselined (apps/storybook/visual/__screenshots__/ui-react-sheet-open-phone-chromium-linux.png); inset only >=640px."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). `atom63 component sheet`: usage now explains inline-start/inline-end vs physical sides and the closeProps localisation (apps/docs/src/lib/component-catalog.ts sheet entry); runnable Open example."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/sheet/sheet.test.tsx 7 tests (side, portal, body state, aria-modal, closeProps) + dialog-modal APG play (Escape, focus return) + LogicalSides geometry play + 10 baselines."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    },
+    {
+      "subject": "toaster",
+      "ready": false,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/toaster/toaster.tsx:118-186 extends Sonner props, merges consumer classNames/style (toaster.tsx:163-181); variant from toasterContract; contract slots stamped on Sonner parts (toaster.tsx:68-82, test toaster.test.tsx:58)."
+        },
+        {
+          "criterion": "K2",
+          "score": 2,
+          "evidence": "packages/ui-react/src/components/toaster/toaster.tsx:28-55,186-195 (#377): each toned toast now carries a visually hidden status word (\"Error:\", translatable through statusLabels) next to an aria-hidden icon, and toaster.css:71-86 colours the icon with --a63-status-*; toaster.test.tsx:171-190 covers it. r3-k04-overlays-26 and -27 fixed. New gap (r4-k04-overlays-1): a resolved toast.promise keeps Sonner's hidden loader in the DOM (opacity 0, data-visible=false), and the loader now holds the \"Loading:\" word, so a screen reader reads \"Loading: Success: Saved\" (reproduced in jsdom: the toast's text is \"Loading:Success:Saved\")."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Provisional. Default toasts now read the overlay contract (backdrop, gloss, texture, border style/width, inner shadow, elevation: packages/ui-react/src/components/toaster/toaster.tsx:46-57) and radius (toaster.tsx:33); apps/storybook/visual/__screenshots__/ui-react-toaster-themes-chromium-linux.png shows 6 toasts in each of the 8 theme/mode cells with aqua gloss, retro hard shadow and terminal glow visible. All tones share one monochrome icon colour (P3)."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Playground and Dark baselines now show the default and all five tones (apps/storybook/visual/__screenshots__/ui-react-toaster-playground-chromium-linux.png); States, FocusVisibleAction, FocusVisibleClose, ForcedColors stories (toaster.stories.tsx:248-275) capture the action, close button and keyboard focus."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Sonner close (20px) and action (24px) buttons floor at control-min-size with a ::before hit area at --a63-control-min-target (44px on coarse pointers) (packages/ui-react/src/components/toaster/toaster.css:50-69); inverse pill uses tokens (toaster.tsx:59-66)."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Host takes its direction from the nearest [dir] region (toaster.tsx:84-90, test toaster.test.tsx:115); RightToLeft story baselined; inverse pill uses logical margins with documented physical exceptions (toaster.css:16-31)."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Offsets add the safe-area insets (packages/ui-react/src/components/toaster/toaster.tsx:92-103, test toaster.test.tsx:138); Phone story (toaster.stories.tsx:298) baselined."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). `atom63 component toaster` (run 2026-11-28): per-tone API, description/action, the label props, PortalContainerProvider, inverse usage, plus component-specific guidance replacing the overlay boilerplate (announced politely, never takes focus; give an action toast a longer duration) (apps/docs/src/lib/component-catalog.ts toaster guidance)."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/toaster/toaster.test.tsx 10 tests (portal, provider, inverse, slots, live region, dismissal, reduced motion, RTL, safe area, SSR/hydration) + toaster-styles.test.tsx 2; 11 baselines incl. states, focus, forced colors, phone, RTL, themes."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "r4-k04-overlays-1",
+      "subject": "sheet",
+      "criterion": "K3",
+      "severity": "P3",
+      "summary": "Sheet edges and inset radius bypass the overlay contract tokens.",
+      "evidence": "Carried from r3-k04-overlays-17 (unchanged at a8fd7ff2). Carried from r2-k04-overlays-31. packages/ui-react/src/components/sheet/sheet.css:105,113,123,134,149,156,173 (--a63-control-border-width, now also on the new logical sides) and 174,221-222 (--radius-2xl); #377 does not touch sheet.css.",
+      "fix": "Use --a63-overlay-border-width/style and var(--a63-overlay-radius, var(--radius-2xl)).",
+      "kind": "fix",
+      "scope": "k04-overlays"
+    },
+    {
+      "id": "r4-k04-overlays-2",
+      "subject": "toaster",
+      "criterion": "K2",
+      "severity": "P2",
+      "summary": "A resolved toast.promise is announced as \"Loading: Success: …\": Sonner keeps the hidden loader in the DOM after the promise settles, and the loader now carries the \"Loading:\" status word.",
+      "evidence": "sonner@2.0.8 dist/index.mjs:690-698,854 renders getLoadingIcon() (icons.loading wrapped in .sonner-loader[data-visible=false], opacity 0) beside the success icon whenever toast.promise is set; packages/ui-react/src/components/toaster/toaster.tsx:191-194 puts the status word inside icons.loading. A jsdom render of toast.promise(p, {loading, success}) after resolve gives the toast text \"Loading:Success:Saved\".",
+      "fix": "Hide the word while the loader is hidden, for example `.a63-Toaster .sonner-loader[data-visible='false'] .a63-Toast-status { display: none }`, and add a browser or jsdom test for a resolved promise toast.",
+      "kind": "bug",
+      "scope": "k04-overlays"
+    },
+    {
+      "id": "r4-k04-overlays-3",
+      "subject": "toaster",
+      "criterion": "K2",
+      "severity": "P3",
+      "summary": "A toast raised with its own icon (toast.error(msg, { icon })) loses the status word, since the word travels inside the default icons.",
+      "evidence": "packages/ui-react/src/components/toaster/toaster.tsx:48-55,186-195; sonner dist/index.mjs:704 prefers toast.icon over icons[type].",
+      "fix": "Document that a custom icon drops the status word, or render the word from a classNames/title hook that does not depend on the icon.",
+      "kind": "polish",
+      "scope": "k04-overlays"
+    }
+  ]
+}
