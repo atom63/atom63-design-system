@@ -11,6 +11,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import { defaultClientConditions, defineConfig, type Plugin } from 'vite'
 import { changelogDataPlugin } from './vite-plugins/changelog-data'
 import { llmsTxtPlugin } from './vite-plugins/llms-txt'
+import { pageMetaPlugin } from './vite-plugins/page-meta'
 import { mdxBlockPropsPlugin } from './vite-plugins/mdx-block-props'
 import { remarkRepoDocLinks } from './vite-plugins/repo-docs'
 
@@ -79,6 +80,7 @@ export default defineConfig({
     tailwindcss(),
     changelogDataPlugin(workspaceRoot),
     llmsTxtPlugin(docsRoot),
+    pageMetaPlugin(docsRoot),
     mdxBlockPropsPlugin(),
   ],
   server: {

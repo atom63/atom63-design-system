@@ -38,7 +38,7 @@ export function createMeta(overrides: PageMetaOverrides = {}) {
   const description = overrides.description ?? site.description
   const ogImage = overrides.ogImage ?? '/og.png'
   const image = ogImage.startsWith('http') ? ogImage : `${site.url}${ogImage}`
-  const ogTitle = overrides.ogTitle ?? site.name
+  const ogTitle = overrides.ogTitle ? `${overrides.ogTitle} | ${site.name}` : site.name
   const ogDescription = overrides.ogDescription ?? description
 
   return {
