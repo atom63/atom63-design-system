@@ -383,6 +383,15 @@
                   "$value": "{a63.surface.page}"
                 }
               }
+            },
+            "message": {
+              "incoming": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{surface.light.12}",
+                  "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
+                }
+              }
             }
           }
         }
@@ -567,6 +576,15 @@
                     "io.atom63.derive": "color-mix(in oklch, {a63.text.accent} 72%, white)"
                   },
                   "$description": "Selected segment label in dark: brighter than the resting label (text-secondary), which in dark terminal is lighter than text-primary."
+                }
+              }
+            },
+            "message": {
+              "incoming": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{surface.dark.12}",
+                  "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
                 }
               }
             }
