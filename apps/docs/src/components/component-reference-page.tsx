@@ -35,7 +35,7 @@ type StoryMeta = {
   decorators?: readonly StoryDecorator[]
 }
 
-type StoryModule = Record<string, unknown> & {
+export type StoryModule = Record<string, unknown> & {
   default?: StoryMeta
 }
 
@@ -111,7 +111,7 @@ function representativeStory(
   return isStoryDefinition(story) ? story : null
 }
 
-function StoryModulePreview({
+export function StoryModulePreview({
   storyExport,
   storyModule,
 }: {

@@ -18,6 +18,12 @@ import { DesignSystemAppearanceMenu } from './appearance/design-system-appearanc
 import { DocsSearch } from './docs-search'
 import { NavSidebar } from './nav-sidebar'
 
+/** Pages that get their own header link, beside the documentation sections. */
+const HEADER_PAGES: ReadonlyArray<{ area: DocAreaId; label: string; slug: string }> = [
+  { area: 'patterns', label: 'Templates', slug: 'pattern-templates' },
+  { area: 'themes', label: 'Themes', slug: 'theme-builder' },
+]
+
 type LayoutProps = {
   activeArea: DocAreaId
   children: ReactNode
@@ -36,6 +42,7 @@ export function Layout({
 }: LayoutProps) {
   const { theme, toggle } = useTheme()
   const activeDomain = navDomainForArea(activeArea)
+  const activeHeaderPage = HEADER_PAGES.find(page => page.slug === activeSection)?.slug
   const scrollKey = pathForDoc(activeArea, activeSection)
 
   useDocScrollRestoration(scrollKey)
@@ -74,7 +81,7 @@ export function Layout({
               >
                 {DOC_NAV_DOMAIN_IDS.map(domainId => {
                   const domain = DOC_NAV_DOMAINS[domainId]
-                  const isActive = activeDomain === domainId
+                  const isActive = activeDomain === domainId && !activeHeaderPage
 
                   return (
                     <HeaderNavLink
@@ -86,6 +93,15 @@ export function Layout({
                     </HeaderNavLink>
                   )
                 })}
+                {HEADER_PAGES.map(page => (
+                  <HeaderNavLink
+                    isActive={activeHeaderPage === page.slug}
+                    key={page.slug}
+                    to={pathForDoc(page.area, page.slug)}
+                  >
+                    {page.label}
+                  </HeaderNavLink>
+                ))}
               </nav>
 
               <div className="min-w-0 flex-1" />
