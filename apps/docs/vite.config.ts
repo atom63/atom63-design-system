@@ -8,13 +8,36 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import remarkFrontmatter from 'remark-frontmatter'
 import remarkGfm from 'remark-gfm'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
-import { defaultClientConditions, defineConfig } from 'vite'
+import { defaultClientConditions, defineConfig, type Plugin } from 'vite'
 import { changelogDataPlugin } from './vite-plugins/changelog-data'
 import { llmsTxtPlugin } from './vite-plugins/llms-txt'
 import { mdxBlockPropsPlugin } from './vite-plugins/mdx-block-props'
 import { remarkRepoDocLinks } from './vite-plugins/repo-docs'
 
 const docsRoot = path.dirname(fileURLToPath(import.meta.url))
+
+/**
+ * Stories import their package's whole stylesheet so they render on their own
+ * in Storybook. The site already loads the tokens and recipes and generates
+ * the utilities, and a second copy, loaded with a component page's preview,
+ * re-declares utilities after the site's responsive ones: `.hidden` then beats
+ * `md:flex`, and the header loses its section links and search. Stories get an
+ * empty stylesheet here instead.
+ */
+const STORY_STYLESHEETS = new Set(['@atom63/ui-react/styles.css', '@atom63/mdx/styles/index.css'])
+const EMPTY_STORY_STYLESHEET = '\0docs-empty-story-stylesheet.css'
+
+function storyStylesheets(): Plugin {
+  return {
+    enforce: 'pre',
+    load: id => (id === EMPTY_STORY_STYLESHEET ? '' : null),
+    name: 'docs-story-stylesheets',
+    resolveId: (source, importer) =>
+      STORY_STYLESHEETS.has(source) && importer?.endsWith('.stories.tsx')
+        ? EMPTY_STORY_STYLESHEET
+        : null,
+  }
+}
 const workspaceRoot = path.resolve(docsRoot, '../..')
 
 export default defineConfig({
@@ -26,6 +49,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', '@mdx-js/react'],
   },
   plugins: [
+    storyStylesheets(),
     TanStackRouterVite({
       quoteStyle: 'single',
       autoCodeSplitting: false,

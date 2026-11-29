@@ -210,7 +210,7 @@ function GeneratedComponentExample({
   storySource: string
 }) {
   return (
-    <DocExample className="my-6" code={storySource.trim()} codeLabel="Story source" wide>
+    <DocExample className="my-6" code={storySource.trim()} codeLabel="Code" wide>
       <div
         className="relative isolate w-full min-w-0 [transform:translateZ(0)] overflow-auto [contain:layout_paint]"
         data-preview-profile={previewProfile}
@@ -289,9 +289,6 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
       <P>{doc.summary}</P>
 
       <H2 id="preview">Preview</H2>
-      <P>
-        This representative example is loaded from the component story maintained with the package.
-      </P>
       <ComponentPreview previewProfile={doc.item.previewProfile} slug={componentSlug} />
 
       <H2 id="guidance">Guidance</H2>
