@@ -96,3 +96,10 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+/* Once toast.promise settles, Sonner fades its loader out (data-visible=false)
+   but keeps it in the DOM beside the result icon, so its status word would be
+   read too ("Loading: Success: Saved"). The faded loader's word goes with it. */
+.a63-Toaster .sonner-loader[data-visible='false'] .a63-Toast-status {
+  display: none;
+}

@@ -4,9 +4,9 @@
   "derivedFrom": "packages/styles/generated/atom63.tokens.json",
   "summary": {
     "collections": 14,
-    "variables": 1167,
-    "aliasValues": 808,
-    "skipped": 412,
+    "variables": 1170,
+    "aliasValues": 814,
+    "skipped": 415,
     "computed": 66
   },
   "collections": [
@@ -17701,6 +17701,57 @@
           ]
         },
         {
+          "name": "text/info",
+          "token": "--a63-text-info",
+          "type": "COLOR",
+          "values": {
+            "light": {
+              "alias": "--color-info-700"
+            },
+            "dark": {
+              "alias": "--color-info-400"
+            }
+          },
+          "codeSyntax": "var(--a63-text-info)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        {
+          "name": "text/success",
+          "token": "--a63-text-success",
+          "type": "COLOR",
+          "values": {
+            "light": {
+              "alias": "--color-success-700"
+            },
+            "dark": {
+              "alias": "--color-success-400"
+            }
+          },
+          "codeSyntax": "var(--a63-text-success)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        {
+          "name": "text/warning",
+          "token": "--a63-text-warning",
+          "type": "COLOR",
+          "values": {
+            "light": {
+              "alias": "--color-warning-800"
+            },
+            "dark": {
+              "alias": "--color-warning-400"
+            }
+          },
+          "codeSyntax": "var(--a63-text-warning)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        {
           "name": "weather/condition/color/strength",
           "token": "--a63-weather-condition-color-strength",
           "type": "FLOAT",
@@ -22537,6 +22588,10 @@
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {
+      "token": "--a63-text-info",
+      "reason": "context scope: [data-a63-brand], [data-a63-surface]"
+    },
+    {
       "token": "--a63-text-primary",
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
@@ -22545,7 +22600,15 @@
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {
+      "token": "--a63-text-success",
+      "reason": "context scope: [data-a63-brand], [data-a63-surface]"
+    },
+    {
       "token": "--a63-text-tertiary",
+      "reason": "context scope: [data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "token": "--a63-text-warning",
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {

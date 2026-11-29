@@ -59,6 +59,12 @@
   --warning-subtle: var(--a63-status-warning-subtle);
   --warning-subtle-foreground: var(--a63-status-warning-subtle-foreground);
 
+  /* Status text */
+  --info-text: var(--a63-text-info);
+  --success-text: var(--a63-text-success);
+  --warning-text: var(--a63-text-warning);
+  --destructive-text: var(--a63-text-danger);
+
   /* Selection */
   --selected: var(--a63-selected-background);
   --selected-foreground: var(--a63-selected-foreground);

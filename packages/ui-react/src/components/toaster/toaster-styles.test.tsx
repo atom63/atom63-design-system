@@ -94,4 +94,30 @@ describe('Toaster with only the documented styles', () => {
     }
     act(() => toast.dismiss('documented-overlay'))
   })
+
+  it('drops the loader status word once a promise toast settles', async () => {
+    render(<Toaster />)
+    let settle: (value: string) => void = () => {}
+    act(() => {
+      toast.promise(new Promise<string>(resolve => (settle = resolve)), {
+        id: 'status-promise',
+        loading: 'Saving',
+        success: 'Saved',
+      })
+    })
+    const item = (await screen.findByText('Saving')).closest('li') as HTMLElement
+    expect(item.querySelector('.sonner-loader')).toHaveAttribute('data-visible', 'true')
+
+    await act(async () => settle('ok'))
+    await screen.findByText('Saved')
+    /* Sonner keeps the faded loader in the DOM beside the success icon; the
+       recipe hides its status word so it is not read as "Loading: Success:". */
+    const loaderWord = item.querySelector('.sonner-loader[data-visible="false"] .a63-Toast-status')
+    expect(loaderWord).toHaveTextContent('Loading:')
+    const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'toaster.css'), 'utf8')
+    expect(css).toMatch(
+      /\.sonner-loader\[data-visible='false'\] \.a63-Toast-status\s*\{\s*display: none;/
+    )
+    act(() => toast.dismiss('status-promise'))
+  })
 })

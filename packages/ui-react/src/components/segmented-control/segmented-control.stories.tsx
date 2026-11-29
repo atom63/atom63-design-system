@@ -190,6 +190,33 @@ export const MobileOverflow: Story = {
   },
 }
 
+/* A phone layout on a fine pointer (a desktop preview of the phone shell, an
+   emulator): every size still reaches the 44px touch target (#401). */
+export const PhoneTarget: Story = {
+  tags: ['!manifest'],
+  render: () => (
+    <UIProvider input="pointer">
+      <div data-a63-form-factor="phone" style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+        {segmentedControlSizes.map(size => (
+          <Demo key={size} size={size} />
+        ))}
+      </div>
+    </UIProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    await frame()
+    for (const segment of canvasElement.querySelectorAll<HTMLElement>(
+      '.a63-SegmentedControl-item'
+    )) {
+      const hitArea = getComputedStyle(segment, '::after')
+      const insetBlock = -Number.parseFloat(hitArea.insetBlockStart)
+      const targetHeight = segment.getBoundingClientRect().height + 2 * insetBlock
+      if (targetHeight < 44 - 0.5)
+        throw new Error(`A phone segment's target is ${targetHeight}px tall, below 44px`)
+    }
+  },
+}
+
 /* Rest, selected and a disabled segment (Tree) in light and dark. The Hover and
    FocusVisible stories capture the same rows with the first row's state forced
    (parameters.visualState, see apps/storybook/README.md). */

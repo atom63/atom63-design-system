@@ -61,6 +61,15 @@
       }
     },
     {
+      "label": "Status text",
+      "roles": {
+        "info-text": "--a63-text-info",
+        "success-text": "--a63-text-success",
+        "warning-text": "--a63-text-warning",
+        "destructive-text": "--a63-text-danger"
+      }
+    },
+    {
       "label": "Selection",
       "roles": {
         "selected": "--a63-selected-background",
