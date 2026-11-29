@@ -160,7 +160,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // so it moves to 111. Nearly all of the +1.6 kB is the layout entry splitting
 // into one file per module, as the root does, so its client modules land apart
 // from the server-safe ones; the rest is the directive lines themselves.
-const gzipBudgetBytes = 111 * 1024
+// 111 kB held 110.0 kB. MediaLightbox treating `render` items as pages (#413:
+// the chrome insets measured from the controls and dock, the pinned chrome
+// hold, and the zoom guard) takes it to 111.1, so it moves to 112.
+const gzipBudgetBytes = 112 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
