@@ -70,7 +70,11 @@ function Hero() {
         SwiftUI and Figma. Built for people, and for the coding agents that write UI with them.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button nativeButton={false} render={<Link to={pathForDoc('start', 'start-installation')} />} size="lg">
+        <Button
+          nativeButton={false}
+          render={<Link to={pathForDoc('start', 'start-installation')} />}
+          size="lg"
+        >
           Get started
           <ArrowRight aria-hidden />
         </Button>
@@ -104,8 +108,8 @@ function Showcase() {
           One system, four themes
         </h2>
         <p className="max-w-xl text-balance text-muted-foreground">
-          These are the real components. Switch the theme: every color, radius and material
-          follows, and nothing in the components changes.
+          These are the real components. Switch the theme: every color, radius and material follows,
+          and nothing in the components changes.
         </p>
       </div>
       <SegmentedControl
@@ -144,9 +148,8 @@ function AssistantCard() {
         <ChatMessageList>
           <ChatMessage from="user">Summarize what changed in the last beta.</ChatMessage>
           <ChatMessage from="assistant">
-            Three things: Button keeps its label width and action rows wrap, selected items keep
-            a steady weight, and status text now has public tokens. Nothing breaks for existing
-            apps.
+            Three things: Button keeps its label width and action rows wrap, selected items keep a
+            steady weight, and status text now has public tokens. Nothing breaks for existing apps.
           </ChatMessage>
           <ChatMessage from="user">Draft the announcement in two sentences.</ChatMessage>
           <ChatMessage from="assistant" streaming>
@@ -317,10 +320,14 @@ function ClosingCallToAction() {
         Start building
       </h2>
       <p className="max-w-xl text-balance text-muted-foreground">
-        Install the beta, wrap your app in <code>Atom63Theme</code>, and render your first
-        component in a few minutes.
+        Install the beta, wrap your app in <code>Atom63Theme</code>, and render your first component
+        in a few minutes.
       </p>
-      <Button nativeButton={false} render={<Link to={pathForDoc('start', 'start-installation')} />} size="lg">
+      <Button
+        nativeButton={false}
+        render={<Link to={pathForDoc('start', 'start-installation')} />}
+        size="lg"
+      >
         Read the installation guide
         <ArrowRight aria-hidden />
       </Button>

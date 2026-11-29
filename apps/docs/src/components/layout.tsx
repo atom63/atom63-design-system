@@ -135,7 +135,7 @@ export function Layout({
               }}
             >
               <Container
-                className={`docs-workspace relative min-h-full gap-0${hideSidebar ? ' docs-workspace-full' : ''}`}
+                className={`docs-workspace relative min-h-full gap-0${hideSidebar ? 'docs-workspace-full' : ''}`}
                 maxWidth="wider"
                 padding="none"
               >

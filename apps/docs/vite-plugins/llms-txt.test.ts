@@ -29,10 +29,7 @@ describe('LLM documentation inventory', () => {
       'start-ai-agents',
       'architecture-overview',
     ])
-    expect(slugs.slice(4, 6)).toEqual([
-      'architecture-appearance-ui',
-      'architecture-changelog',
-    ])
+    expect(slugs.slice(4, 6)).toEqual(['architecture-appearance-ui', 'architecture-changelog'])
     expect(slugs.indexOf('foundation-designing-in-code')).toBeLessThan(
       slugs.indexOf('foundation-personalization')
     )
