@@ -7,8 +7,10 @@ import { useSyncExternalStore } from 'react'
 import {
   landmarkParameters,
   phoneGlobals,
+  tabletGlobals,
   ThemeMatrix,
   themeMatrixParameters,
+  wideGlobals,
 } from '../../story-matrix'
 import { ChatPanel, type ChatPanelMessage } from './chat-panel'
 
@@ -57,6 +59,18 @@ const beside = (children: React.ReactNode) => (
 )
 
 export const Desktop: Story = { args, render: props => beside(<ChatPanel {...props} />) }
+
+export const Tablet: Story = {
+  args,
+  globals: tabletGlobals,
+  render: props => beside(<ChatPanel {...props} />),
+}
+
+export const Wide: Story = {
+  args,
+  globals: wideGlobals,
+  render: props => beside(<ChatPanel {...props} />),
+}
 
 export const Phone: Story = {
   args,
