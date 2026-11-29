@@ -1,5 +1,14 @@
 # @atom63/mdx
 
+## 0.4.0-beta.16
+
+### Patch Changes
+
+- [#429](https://github.com/atom63/atom63-design-system/pull/429) [`cf400c6`](https://github.com/atom63/atom63-design-system/commit/cf400c6afdd996121fed9c3483f41f297100be27) Thanks [@atom63](https://github.com/atom63)! - `MermaidDiagram` loads no fonts from Google. The renderer added `@import` rules for its `font` option (the page's own font stack, so the request always failed) and for JetBrains Mono, which it used for class diagram members. Both requests sent every reader's address to a third party and broke under a strict CSP. The imports are dropped, and class members now use the page's monospace font, so class diagrams change from JetBrains Mono to the theme's mono face.
+- Updated dependencies [[`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7)]:
+  - @atom63/ui-react@0.2.0-beta.25
+  - @atom63/styles@0.1.0-beta.16
+
 ## 0.4.0-beta.15
 
 ### Minor Changes

@@ -1,5 +1,19 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.15
+
+### Minor Changes
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add Stat, a key figure on a dashboard: a label, the value in the title-1 role in tabular figures, and an optional change with its comparison (`change={{ direction, text, tone }}`, `comparison`). Direction picks the arrow and tone the colour, separately, so a rising cost can read as bad news. It renders a description list and draws no surface: put it in a Card. The shadcn bridge now defines the title-1 and subhead line-height type tokens and `--a63-text-success` it reads.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add TabBar, the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked by `aria-current`. Pass it to AppView's `tabBar` slot; `renderLink` renders destinations through a router, and `tone="accent"` colours the current one in the accent.
+
+- [#420](https://github.com/atom63/atom63-design-system/pull/420) [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f) Thanks [@atom63](https://github.com/atom63)! - `ChatMessage` has an error state: pass `error` (the reason, such as `message.error?.message` from `@atom63/agent`) and it shows under the reply in the danger text colour, with a replaceable `errorIcon`, sets `data-state="error"`, and hides the empty content of a reply that failed before any text arrived. Put the retry button in `actions`. The contract lists the `error` state and the `chat-message-error` slot.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Item takes `tone="destructive"` for a row that removes or signs out, drawing its title and icon in the danger text colour. On an AppView panel or rail and in a Sidebar, a selected Item now fills with the control hover surface, and its accent tone keeps text contrast, instead of matching the panel surface; a filled Input or SearchField there takes the same fill so it stays visible.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - TableCell takes `emphasis`: `strong` draws a row's key column (a name, a title) at the medium weight, and `muted` draws a secondary value (a date, an id) in secondary text, without type or colour utilities on the cell.
+
 ## 0.2.0-beta.14
 
 ### Minor Changes
