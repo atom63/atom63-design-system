@@ -151,7 +151,13 @@ export function Layout({
               }}
             >
               <Container
-                className={`docs-workspace relative min-h-full gap-0${hideSidebar ? 'docs-workspace-full' : ''}`}
+                // A class list, not a template string: the formatter trims a leading space inside one.
+                className={[
+                  'docs-workspace relative min-h-full gap-0',
+                  hideSidebar && 'docs-workspace-full',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 maxWidth="wider"
                 padding="none"
               >
