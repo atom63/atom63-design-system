@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MermaidDiagram } from './mermaid-diagram'
 
@@ -51,5 +51,17 @@ describe('MermaidDiagram', () => {
   it('renders the default (non-animated) path unchanged', () => {
     expect(() => render(<MermaidDiagram chart={chart} />)).not.toThrow()
     expect(screen.getByText('Rendering diagram...')).toBeInTheDocument()
+  })
+
+  it('loads no fonts from a third party', async () => {
+    // A class diagram, whose members the renderer sets in a Google font.
+    const { container } = render(
+      <MermaidDiagram chart={'classDiagram\n  class Token {\n    +String name\n  }'} />
+    )
+    await waitFor(() => expect(container.querySelector('svg[role="img"] style')).not.toBeNull())
+    const css = container.querySelector('svg[role="img"] style')?.textContent ?? ''
+    expect(css).not.toContain('@import')
+    expect(css).not.toContain('JetBrains Mono')
+    expect(css).toContain('.mono { font-family: var(--font-mono')
   })
 })

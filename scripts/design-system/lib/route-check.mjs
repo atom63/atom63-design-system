@@ -5,6 +5,9 @@
  * check:starter runs it on the app kind.
  *
  * Needs Playwright's Chromium, and `vite` resolvable from `appDir`.
+ *
+ * check:docs-routes runs it on the docs site, at fewer combinations and
+ * leaving out the component examples a page shows (Storybook checks those).
  */
 import { createServer } from 'node:net'
 
@@ -49,60 +52,97 @@ async function preview(appDir) {
   throw new Error('vite preview did not start')
 }
 
+const ALL_COMBINATIONS = Object.keys(VIEWPORTS).flatMap(viewport =>
+  MODES.map(mode => ({ mode, viewport }))
+)
+
 /**
- * @param {{ appDir: string, routes: string[] }} options `routes` are paths to
- *   open, appended to the preview URL (`/invoices`, `/#invoices`).
+ * @param {{
+ *   appDir: string,
+ *   routes: string[],
+ *   combinations?: Array<{ viewport: 'desktop' | 'phone', mode: 'light' | 'dark' }>,
+ *   exclude?: string,
+ * }} options `routes` are paths to open, appended to the preview URL
+ *   (`/invoices`, `/#invoices`). `combinations` limits the widths and modes
+ *   (every width in both modes by default). `exclude` is a selector for
+ *   content the `h1` count and axe leave out, such as embedded examples.
  * @returns {Promise<{ checked: number, problems: string[], summary: string }>}
  */
-export async function checkRoutes({ appDir, routes }) {
+export async function checkRoutes({ appDir, routes, combinations = ALL_COMBINATIONS, exclude }) {
   const server = await preview(appDir)
   const browser = await chromium.launch()
   const problems = []
   let checked = 0
 
   try {
-    for (const [viewportName, viewport] of Object.entries(VIEWPORTS)) {
-      for (const mode of MODES) {
-        // The apps follow prefers-color-scheme until someone picks a mode.
-        const context = await browser.newContext({
-          colorScheme: mode,
-          reducedMotion: 'reduce',
-          viewport,
-        })
-        const page = await context.newPage()
-        const errors = []
-        page.on('console', message => {
-          if (message.type() === 'error') errors.push(message.text().slice(0, 300))
-        })
-        page.on('pageerror', error => errors.push(String(error).slice(0, 300)))
+    for (const { viewport: viewportName, mode } of combinations) {
+      const viewport = VIEWPORTS[viewportName]
+      // The apps follow prefers-color-scheme until someone picks a mode.
+      const context = await browser.newContext({
+        colorScheme: mode,
+        reducedMotion: 'reduce',
+        viewport,
+      })
+      const page = await context.newPage()
+      const errors = []
+      page.on('console', message => {
+        if (message.type() === 'error') errors.push(message.text().slice(0, 300))
+      })
+      page.on('pageerror', error => errors.push(String(error).slice(0, 300)))
 
-        for (const route of routes) {
-          const label = `${route} (${viewportName}, ${mode})`
-          errors.length = 0
-          await page.goto(`${server.url}${route}`, { waitUntil: 'networkidle' })
-          await page.waitForTimeout(300)
+      for (const route of routes) {
+        const label = `${route} (${viewportName}, ${mode})`
+        errors.length = 0
+        await page.goto(`${server.url}${route}`, { waitUntil: 'networkidle' })
+        await page.waitForTimeout(300)
 
-          const { headings, overflow } = await page.evaluate(() => ({
-            headings: document.querySelectorAll('h1').length,
+        const { headings, overflow } = await page.evaluate(
+          excluded => ({
+            headings: [...document.querySelectorAll('h1')].filter(
+              heading => !excluded || !heading.closest(excluded)
+            ).length,
             overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          }))
-          if (headings !== 1) problems.push(`${label}: renders ${headings} h1 elements, expected 1`)
-          if (overflow > 0) problems.push(`${label}: is ${overflow}px wider than the viewport`)
+          }),
+          exclude
+        )
+        if (headings !== 1) problems.push(`${label}: renders ${headings} h1 elements, expected 1`)
+        if (overflow > 0) problems.push(`${label}: is ${overflow}px wider than the viewport`)
 
-          await page.addScriptTag({ content: axe.source })
-          const result = await page.evaluate(() =>
-            window.axe.run(document, { resultTypes: ['violations'] })
-          )
-          for (const violation of result.violations) {
-            problems.push(
-              `${label}: axe ${violation.id} (${violation.nodes.length} node(s)): ${violation.help}`
-            )
+        await page.addScriptTag({ content: axe.source })
+        const violations = await page.evaluate(async excluded => {
+          const result = await window.axe.run(excluded ? { exclude: [excluded] } : document, {
+            resultTypes: ['violations'],
+          })
+          if (!excluded) return result.violations
+          // axe still counts headings inside excluded content when it orders
+          // the page's headings, so a heading that follows an example's own
+          // h1 is reported out of order. Keep only the jumps the page made.
+          const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+          const followsExcluded = selector => {
+            const node = document.querySelector(selector)
+            const index = headings.indexOf(node)
+            return index > 0 && Boolean(headings[index - 1].closest(excluded))
           }
-          for (const error of errors) problems.push(`${label}: console error: ${error}`)
-          checked++
+          return result.violations
+            .map(violation =>
+              violation.id === 'heading-order'
+                ? {
+                    ...violation,
+                    nodes: violation.nodes.filter(node => !followsExcluded(node.target.join(' '))),
+                  }
+                : violation
+            )
+            .filter(violation => violation.nodes.length > 0)
+        }, exclude)
+        for (const violation of violations) {
+          problems.push(
+            `${label}: axe ${violation.id} (${violation.nodes.length} node(s)): ${violation.help}`
+          )
         }
-        await context.close()
+        for (const error of errors) problems.push(`${label}: console error: ${error}`)
+        checked++
       }
+      await context.close()
     }
   } finally {
     await browser.close()
@@ -112,6 +152,6 @@ export async function checkRoutes({ appDir, routes }) {
   return {
     checked,
     problems,
-    summary: `${routes.length} routes × ${Object.keys(VIEWPORTS).length} widths × ${MODES.length} modes = ${checked} pages`,
+    summary: `${routes.length} routes × ${combinations.length} width and mode combinations = ${checked} pages`,
   }
 }

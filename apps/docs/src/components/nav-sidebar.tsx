@@ -44,11 +44,13 @@ export function NavSidebar({ activeArea, activeSection }: NavSidebarProps) {
           showScrollbarOnHover
           viewportClassName="docs-sidebar-scroll-viewport pt-2"
         >
-          {domain.areaIds.length === 1 ? (
-            <AreaNavigation activeSection={activeSection} docArea={DOC_AREAS[activeArea]} />
-          ) : (
-            <StaticDomainNavigation activeArea={activeArea} activeSection={activeSection} />
-          )}
+          <nav aria-label={`${domain.label} pages`}>
+            {domain.areaIds.length === 1 ? (
+              <AreaNavigation activeSection={activeSection} docArea={DOC_AREAS[activeArea]} />
+            ) : (
+              <StaticDomainNavigation activeArea={activeArea} activeSection={activeSection} />
+            )}
+          </nav>
         </ScrollArea>
       </SidebarContent>
     </Sidebar>

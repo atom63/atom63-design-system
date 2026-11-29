@@ -141,25 +141,43 @@ function MermaidControlButton({
   )
 }
 
+/**
+ * beautiful-mermaid adds `@import` rules that load fonts from Google Fonts:
+ * the `font` it was given, which here is the page's own font stack and so can
+ * only fail, and JetBrains Mono for class members. Either request sends every
+ * reader's address to a third party and breaks under a strict CSP. The imports
+ * are dropped, and class members take the page's monospace font instead.
+ */
+const FONT_IMPORT = /@import url\((['"])https:\/\/fonts\.googleapis\.com\/.*?\1\);?/g
+const MONO_RULE = /\.mono\s*\{\s*font-family:[^;}]*;?\s*\}/
+const PAGE_MONO_RULE =
+  '.mono { font-family: var(--font-mono, var(--font-family-mono, ui-monospace, monospace)); }'
+
+function withoutRemoteFonts(svg: string): string {
+  return svg.replace(FONT_IMPORT, '').replace(MONO_RULE, PAGE_MONO_RULE)
+}
+
 function renderDiagram(chart: string, renderMermaidSVG: RenderMermaidSvg): RenderResult {
   try {
     return {
       error: null,
-      svg: renderMermaidSVG(chart, {
-        accent: 'color-mix(in oklch, var(--a63-action-primary) 34%, var(--a63-text-primary) 66%)',
-        bg: 'var(--a63-surface-page)',
-        border: 'color-mix(in oklch, var(--a63-border-subtle) 78%, var(--a63-text-primary) 22%)',
-        fg: 'var(--a63-text-primary)',
-        font: 'var(--font-mono, ui-monospace, monospace)',
-        componentSpacing: 32,
-        layerSpacing: 44,
-        line: 'color-mix(in oklch, var(--a63-text-secondary) 74%, var(--a63-text-primary) 26%)',
-        muted: 'color-mix(in oklch, var(--a63-text-secondary) 82%, var(--a63-text-primary) 18%)',
-        nodeSpacing: 32,
-        padding: 16,
-        surface: 'color-mix(in oklch, var(--a63-surface-panel) 88%, var(--a63-text-primary) 12%)',
-        transparent: true,
-      }),
+      svg: withoutRemoteFonts(
+        renderMermaidSVG(chart, {
+          accent: 'color-mix(in oklch, var(--a63-action-primary) 34%, var(--a63-text-primary) 66%)',
+          bg: 'var(--a63-surface-page)',
+          border: 'color-mix(in oklch, var(--a63-border-subtle) 78%, var(--a63-text-primary) 22%)',
+          fg: 'var(--a63-text-primary)',
+          font: 'var(--font-mono, ui-monospace, monospace)',
+          componentSpacing: 32,
+          layerSpacing: 44,
+          line: 'color-mix(in oklch, var(--a63-text-secondary) 74%, var(--a63-text-primary) 26%)',
+          muted: 'color-mix(in oklch, var(--a63-text-secondary) 82%, var(--a63-text-primary) 18%)',
+          nodeSpacing: 32,
+          padding: 16,
+          surface: 'color-mix(in oklch, var(--a63-surface-panel) 88%, var(--a63-text-primary) 12%)',
+          transparent: true,
+        })
+      ),
     }
   } catch (error) {
     return {
