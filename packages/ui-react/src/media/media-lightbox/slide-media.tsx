@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react'
-import { cn } from '../../lib/cn'
 import type { MediaLightboxItem } from './types'
 
 /**
@@ -42,6 +41,14 @@ export function resolveThumbSrc(
   return item.thumbSrc ?? item.thumbLightSrc ?? item.thumbDarkSrc
 }
 
+/** Whether pinch, double-tap, wheel and the zoom buttons apply to this item. */
+export function isZoomable(item: MediaLightboxItem | undefined): boolean {
+  if (!item) {
+    return false
+  }
+  return item.zoomable ?? !item.render
+}
+
 /** Is there anything to show for this item at all? */
 export function hasMedia(item: MediaLightboxItem, src: string | undefined): boolean {
   if (item.render) {
@@ -75,7 +82,9 @@ export function SlideMedia({
 }): ReactElement | null {
   if (item.render) {
     return (
-      <div className={cn(MEDIA_BOX, 'overflow-auto')} data-slot="media-lightbox-custom">
+      // As wide and tall as the slide allows, no more: the photo's 92vw cap
+      // would clip content sized to the slide (`100cqw`) by the gutter.
+      <div className="max-h-full max-w-full overflow-auto" data-slot="media-lightbox-custom">
         {item.render}
       </div>
     )

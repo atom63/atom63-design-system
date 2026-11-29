@@ -10,6 +10,7 @@ import { arrowIndexDelta, isRtlTrack } from '../direction'
 import { BACKDROP_IN, BACKDROP_OUT } from '../motion'
 import { lockBodyScroll } from '../scroll-lock'
 import { useMediaZoom } from '../use-media-zoom'
+import { isZoomable } from '../slide-media'
 import { usePullToDismiss } from '../use-pull-to-dismiss'
 import { whenMediaViewTransitionSettles } from '../view-transition'
 import { useLightboxConfig, useLightboxState } from './context'
@@ -54,7 +55,9 @@ export function LightboxContent({
   const [zoomOptions, setZoomOptions] = useState<LightboxZoomOptions | null>(null)
 
   const { handleKey, isZoomed, zoomIn, zoomOut } = useMediaZoom({
-    enabled: true,
+    // An item that is not zoomable (a `render` page, unless it opts in) takes
+    // no pinch, double-tap, wheel or key zoom at all.
+    enabled: isZoomable(item),
     index,
     reducedMotion,
     trackRef,
@@ -219,6 +222,11 @@ export function LightboxContent({
     role: 'dialog',
     style: {
       '--a63-media-lightbox-media-h': '100%',
+      // How far the chrome reaches in from the top and bottom edges, safe
+      // areas included. A preset that draws chrome measures it and overrides
+      // these; `render` content reads them to stay clear of it.
+      '--a63-media-lightbox-inset-top': 'env(safe-area-inset-top, 0px)',
+      '--a63-media-lightbox-inset-bottom': 'env(safe-area-inset-bottom, 0px)',
     } as CSSProperties,
     // Programmatically focusable on open, but never a tab stop of its own.
     tabIndex: -1,

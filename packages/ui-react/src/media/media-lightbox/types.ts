@@ -66,8 +66,24 @@ export interface MediaLightboxItem {
   /**
    * Escape hatch for content the lightbox has no opinion about: a 3D viewer, an
    * embed, any React tree. Takes precedence over `kind`.
+   *
+   * A `render` item is read rather than looked at, so the default preset
+   * treats it as a page: its chrome stays up instead of idling away (a pointer
+   * over an iframe never reaches the lightbox, so nothing could bring it back),
+   * it is not zoomable unless `zoomable` says so, and its slide is padded clear
+   * of the chrome. Inside it, `100cqw` and `100cqh` are that clear area, and
+   * `--a63-media-lightbox-inset-top` / `-bottom` give the chrome's extent
+   * (safe areas included). Mark anything that scrolls or takes a drag of its
+   * own with `data-a63-no-drag`, so a drag there scrolls it instead of paging
+   * or dismissing the lightbox.
    */
   render?: React.ReactNode
+  /**
+   * Whether pinch, double-tap, wheel and the zoom buttons enlarge this item.
+   * Defaults to `true`, and to `false` for a `render` item: scaling a scrolling
+   * document or an embedded page as one layer fights its own scrolling.
+   */
+  zoomable?: boolean
   /** Secondary destination, surfaced as an icon button inside the lightbox. */
   href?: string
   /** Router link element for internal destinations. */
@@ -156,8 +172,9 @@ export interface MediaLightboxProps {
    * The row fades with the rest of the chrome (auto-hide and the
    * pull-to-dismiss fade), clears the bottom safe area, and stays inside the
    * focus trap. Presses there never page, zoom or close. Draw the buttons as
-   * `Button variant="overlay"`, which holds contrast on the black phone stage
-   * and on the themed backdrop above `sm` alike.
+   * `Button variant="overlay"`: in this row it takes the same dark glass as
+   * the built-in controls, which holds contrast on the black phone stage, the
+   * themed backdrop above `sm` and light `render` content alike.
    */
   actions?: (item: MediaLightboxItem, index: number) => React.ReactNode
   /**

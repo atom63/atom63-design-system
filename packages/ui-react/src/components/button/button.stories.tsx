@@ -531,6 +531,80 @@ export const RoundLarge: Story = {
   },
 }
 
+/* Optical padding on pills: an icon at a rounded end is concentric with the cap
+   (as far from the curve as from the top), and a label at a rounded end gets
+   back the r × (1 − π/4) the curve cuts away. Measured in the play function at
+   every labelled size, icon on either end, and in right-to-left. */
+export const RoundOpticalPadding: Story = {
+  render: () => (
+    <EnvironmentShell>
+      <div style={{ display: 'grid', gap: '0.75rem', justifyItems: 'start' }}>
+        {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
+          <div
+            data-testid={`pill-${size}`}
+            key={size}
+            style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}
+          >
+            <Button shape="round" size={size} variant="outline">
+              <Plus aria-hidden />
+              Add filter
+            </Button>
+            <Button shape="round" size={size} variant="outline">
+              Send
+              <Send aria-hidden />
+            </Button>
+            <Button shape="round" size={size} variant="outline">
+              Label only
+            </Button>
+            <Button size={size} variant="dashed">
+              <Plus aria-hidden />
+              Status
+            </Button>
+          </div>
+        ))}
+        <div dir="rtl" data-testid="pill-rtl" style={{ display: 'flex', gap: '0.75rem' }}>
+          <Button shape="round" variant="outline">
+            <Plus aria-hidden />
+            إضافة
+          </Button>
+        </div>
+      </div>
+    </EnvironmentShell>
+  ),
+  play: ({ canvasElement }) => {
+    const buttons = [...canvasElement.querySelectorAll<HTMLElement>('.a63-Button')]
+    /* 21 pills per environment the shell renders. */
+    if (buttons.length === 0 || buttons.length % 21 !== 0) {
+      throw new Error(`Expected 21 pills per environment, got ${buttons.length}`)
+    }
+    const near = (a: number, b: number) => Math.abs(a - b) <= 0.5
+    for (const button of buttons) {
+      const box = button.getBoundingClientRect()
+      const half = box.height / 2
+      const rtl = getComputedStyle(button).direction === 'rtl'
+      const label = button.querySelector('.a63-Button-label')
+      const ends = [label?.firstElementChild, label?.lastElementChild]
+      ends.forEach((child, index) => {
+        if (!child) return
+        const rect = child.getBoundingClientRect()
+        const atStart = (index === 0) !== rtl
+        const inset = atStart ? rect.left - box.left : box.right - rect.right
+        const expected =
+          child.tagName.toLowerCase() === 'svg'
+            ? half - rect.width / 2
+            : Number.parseFloat(getComputedStyle(button).paddingInlineStart) +
+              Number.parseFloat(getComputedStyle(button).borderInlineStartWidth) +
+              half * 0.2146
+        if (!near(inset, expected)) {
+          throw new Error(
+            `${button.textContent} (${box.height}px): ${child.tagName} inset ${inset.toFixed(2)}px, expected ${expected.toFixed(2)}px`
+          )
+        }
+      })
+    }
+  },
+}
+
 export const Sizes: Story = {
   render: () => (
     <EnvironmentShell>
