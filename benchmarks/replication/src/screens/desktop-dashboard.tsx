@@ -20,6 +20,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  Stat,
   Table,
   TableBody,
   TableCell,
@@ -29,8 +30,6 @@ import {
 } from '@atom63/ui-react'
 import { Chart } from '@atom63/ui-react/chart'
 import {
-  ArrowDownRight,
-  ArrowUpRight,
   BarChart3,
   CreditCard,
   FileText,
@@ -92,21 +91,20 @@ const compact = new Intl.NumberFormat('en-US', {
   style: 'currency',
 })
 
-/* gap: no Stat (label, value, delta) component; the KPI tile is composed from Card and text utilities. */
 function Kpi({ delta, label, up, value }: (typeof kpis)[number]) {
-  const Arrow = up ? ArrowUpRight : ArrowDownRight
   return (
     <Card data-replication="kpi" padding="none">
-      <CardContent className="flex flex-col gap-1" padding="md">
-        <CardDescription>{label}</CardDescription>
-        <span className="text-title-1-strong tabular-nums">{value}</span>
-        <span
-          className={`flex items-center gap-1 text-sm ${up ? 'text-success' : 'text-destructive-text'}`}
-        >
-          <Arrow aria-hidden className="size-4" />
-          {delta}
-          <span className="text-muted-foreground">vs last month</span>
-        </span>
+      <CardContent padding="md">
+        <Stat
+          change={{
+            direction: up ? 'up' : 'down',
+            text: delta,
+            tone: up ? 'positive' : 'negative',
+          }}
+          comparison="vs last month"
+          label={label}
+          value={value}
+        />
       </CardContent>
     </Card>
   )
