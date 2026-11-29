@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "spot",
+  "maturity": "preview",
+  "description": "A small geometric illustration drawn from the category palette, for onboarding steps, empty states and feature intros that have no artwork. It is decorative: the shapes are hidden from assistive technology, and an optional centred mark (an icon or a glyph) is the only content.",
+  "lists": {
+    "compositions": ["orbit", "stack", "scatter"],
+    "aspects": ["square", "wide"],
+    "plates": ["muted", "none"],
+    "hues": [
+      "red",
+      "orange",
+      "amber",
+      "yellow",
+      "lime",
+      "green",
+      "emerald",
+      "teal",
+      "cyan",
+      "sky",
+      "blue",
+      "indigo",
+      "violet",
+      "purple",
+      "fuchsia",
+      "pink",
+      "rose",
+      "neutral"
+    ],
+    "slots": ["spot", "spot-shape", "spot-mark"],
+    "states": ["rest"],
+    "visualArchetypes": ["surface"]
+  },
+  "contract": {
+    "defaultComposition": "orbit",
+    "compositions": {
+      "$ref": "#/lists/compositions"
+    },
+    "defaultAspect": "square",
+    "aspects": {
+      "$ref": "#/lists/aspects"
+    },
+    "defaultPlate": "muted",
+    "plates": {
+      "$ref": "#/lists/plates"
+    },
+    "hues": {
+      "$ref": "#/lists/hues"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

@@ -3307,6 +3307,44 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "spot": {
+      "source": "packages/ui-foundation/contracts/components/spot.json",
+      "exportName": "spotContract",
+      "maturity": "preview",
+      "description": "A small geometric illustration drawn from the category palette, for onboarding steps, empty states and feature intros that have no artwork. It is decorative: the shapes are hidden from assistive technology, and an optional centred mark (an icon or a glyph) is the only content.",
+      "axes": [
+        { "name": "compositions", "values": ["orbit", "stack", "scatter"], "default": "orbit" },
+        { "name": "aspects", "values": ["square", "wide"], "default": "square" },
+        { "name": "plates", "values": ["muted", "none"], "default": "muted" },
+        {
+          "name": "hues",
+          "values": [
+            "red",
+            "orange",
+            "amber",
+            "yellow",
+            "lime",
+            "green",
+            "emerald",
+            "teal",
+            "cyan",
+            "sky",
+            "blue",
+            "indigo",
+            "violet",
+            "purple",
+            "fuchsia",
+            "pink",
+            "rose",
+            "neutral"
+          ]
+        }
+      ],
+      "slots": ["spot", "spot-shape", "spot-mark"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
     "stat": {
       "source": "packages/ui-foundation/contracts/components/stat.json",
       "exportName": "statContract",

@@ -154,6 +154,10 @@ import { SidebarState } from '@atom63/ui-foundation';
 import { SidebarVariant } from '@atom63/ui-foundation';
 import { Slider as Slider_2 } from '@base-ui/react/slider';
 import { SliderTone } from '@atom63/ui-foundation';
+import { SpotAspect } from '@atom63/ui-foundation';
+import { SpotComposition } from '@atom63/ui-foundation';
+import { SpotHue } from '@atom63/ui-foundation';
+import { SpotPlate } from '@atom63/ui-foundation';
 import { StatDirection } from '@atom63/ui-foundation';
 import { StatTone } from '@atom63/ui-foundation';
 import { Switch as Switch_2 } from '@base-ui/react/switch';
@@ -2810,6 +2814,17 @@ export function SliderValue(input: Slider_2.Value.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export function Spinner(input: React$1.ComponentProps<'svg'>): React$1.ReactElement;
+
+// @public
+export function Spot(input: SpotProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type SpotProps = React$1.ComponentProps<'div'> & {
+    composition?: SpotComposition;
+    aspect?: SpotAspect;
+    plate?: SpotPlate;
+    hues?: readonly SpotHue[];
+};
 
 // @public (undocumented)
 export function Stat(input: StatProps): React$1.ReactElement;
