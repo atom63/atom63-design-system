@@ -498,7 +498,10 @@ describe('state that survives forced colors', () => {
     const active = readRecipe('navigation-menu').match(
       /\.a63-NavigationMenu-link\[data-active\] \{[^}]*\}/
     )?.[0]
-    expect(active).toContain('font-weight')
+    // The selected plate, not the hover fill, and no weight change that would
+    // reflow the row when the current page moves.
+    expect(active).toContain('var(--a63-selected-background)')
+    expect(active).not.toContain('font-weight')
   })
 
   it('draws a pressed neutral toggle in the neutral solid, not the segment plate', () => {

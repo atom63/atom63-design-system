@@ -236,10 +236,6 @@
   cursor: pointer;
 }
 
-.a63-Select-item[data-selected] {
-  font-weight: 500;
-}
-
 .a63-Select-item-indicator {
   display: inline-flex;
   grid-column: 1;

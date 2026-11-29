@@ -188,6 +188,8 @@
   color: var(--a63-text-primary);
   cursor: pointer;
   font: inherit;
+  /* Equal-width digits, so 11 and 18 sit the same in their cells. */
+  font-variant-numeric: tabular-nums;
   outline: none;
   transition:
     color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),

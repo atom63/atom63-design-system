@@ -100,7 +100,7 @@ export const AlignEnd: Story = {
   render: () => <Demo align="end" />,
 }
 
-/* The current page is the link with `active`: a heavier label, apart from the
+/* The current page is the link with `active`: the selected plate, apart from the
    hover fill. Captured with forced colors on (Windows High Contrast), the
    current link takes the system selection colours. */
 export const ForcedColors: Story = {

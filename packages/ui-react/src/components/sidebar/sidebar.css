@@ -244,7 +244,9 @@
   display: none;
   width: 1rem;
   translate: -50%;
-  transition: all 200ms linear;
+  transition:
+    translate 200ms linear,
+    background-color 200ms linear;
 }
 .a63-Sidebar-rail:dir(rtl) {
   translate: 50%;
@@ -496,7 +498,6 @@
 .a63-Sidebar-menu-button[data-active='true'] {
   background-color: var(--sidebar-accent);
   color: var(--sidebar-accent-fg);
-  font-weight: 500;
 }
 /* tone="accent" opts the active item into the primary wash with accent text.
    The wash is laid over the page surface, where its contrast is tested, since
