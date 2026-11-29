@@ -1,9 +1,12 @@
 import { Toaster } from '@atom63/ui-react'
 import { createRootRoute, Outlet, useLocation } from '@tanstack/react-router'
+import { useMemo } from 'react'
+import pageMeta from 'virtual:atom63-page-meta'
 import { DocProviders } from '../components/doc-providers'
 import { Layout } from '../components/layout'
 import { usePageMeta } from '../hooks/use-page-meta'
 import { resolveDocTarget } from '../lib/doc-routing'
+import { site } from '../lib/site-meta'
 import { ThemeProvider } from '../theme'
 
 export const Route = createRootRoute({
@@ -44,7 +47,15 @@ function RootRoute() {
 }
 
 function DocDevHooks() {
-  usePageMeta()
+  const { pathname } = useLocation()
+  const overrides = useMemo(() => {
+    const meta = pageMeta[pathname]
+    const url = `${site.url}${pathname === '/' ? '' : pathname}`
+    return meta
+      ? { description: meta.description, ogTitle: meta.title, ogUrl: url, title: meta.title }
+      : { ogUrl: url }
+  }, [pathname])
+  usePageMeta(overrides)
 
   return null
 }

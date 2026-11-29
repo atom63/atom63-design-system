@@ -34,6 +34,14 @@ function applyMeta(meta: ReturnType<typeof createMeta>) {
   updateMetaTag('meta[name="twitter:description"]', meta.twitter.description)
   updateMetaTag('meta[name="twitter:image"]', meta.twitter.image)
 
+  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (!canonical) {
+    canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    document.head.appendChild(canonical)
+  }
+  canonical.href = meta.openGraph.url
+
   let ldScript = document.querySelector('script[type="application/ld+json"]') as HTMLScriptElement
   if (!ldScript) {
     ldScript = document.createElement('script')
