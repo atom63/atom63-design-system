@@ -21,7 +21,7 @@ type DocsPageProps = {
 }
 
 /** Pages that need the reading column's full width, so they leave out the table of contents. */
-const WIDE_PAGE_SLUGS = new Set(['theme-builder'])
+const WIDE_PAGE_SLUGS = new Set(['pattern-templates', 'theme-builder'])
 
 export function DocsPage({ area, slug }: DocsPageProps) {
   const activeTarget = resolveDocTarget(area, slug)

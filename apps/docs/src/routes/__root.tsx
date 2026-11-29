@@ -15,6 +15,17 @@ function RootRoute() {
   const [, area, slug] = location.pathname.split('/')
   const activeTarget = resolveDocTarget(area, slug)
 
+  // A template preview fills its frame on its own, with no docs chrome around it.
+  if (location.pathname.startsWith('/preview/')) {
+    return (
+      <ThemeProvider>
+        <DocProviders>
+          <Outlet />
+        </DocProviders>
+      </ThemeProvider>
+    )
+  }
+
   return (
     <ThemeProvider>
       <DocDevHooks />
