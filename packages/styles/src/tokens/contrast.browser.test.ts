@@ -31,6 +31,15 @@ const textPairs = [
   { fg: '--a63-status-success-subtle-foreground', bg: '--a63-surface-panel', min: AA_TEXT },
   { fg: '--a63-status-warning-subtle-foreground', bg: '--a63-surface-page', min: AA_TEXT },
   { fg: '--a63-status-warning-subtle-foreground', bg: '--a63-surface-panel', min: AA_TEXT },
+  // Status-coloured text on a plain surface (#400): the page, the panel (cards)
+  // and the muted fill. The status accent itself is about 3.5:1 there.
+  ...(['info', 'success', 'warning'] as const).flatMap(status =>
+    (['--a63-surface-page', '--a63-surface-panel', '--a63-surface-muted'] as const).map(bg => ({
+      fg: `--a63-text-${status}` as const,
+      bg,
+      min: AA_TEXT,
+    }))
+  ),
 ] as const
 
 const actionPairs = [

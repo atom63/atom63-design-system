@@ -155,11 +155,15 @@ The palette can be expressive, but role comes first. A primary button is primary
 | Text | `text-foreground`, `text-muted-foreground`, `text-(--a63-text-tertiary)` | `--a63-text-primary`, `--a63-text-secondary`, `--a63-text-tertiary` |
 | Borders | `border-border` | `--a63-border-subtle`, `--a63-border-control` |
 | Primary actions | `bg-primary`, `text-primary-foreground` | `--a63-action-primary`, `--a63-action-primary-foreground` |
-| Feedback states | `text-destructive`, status utilities | `--a63-status-*`, `--a63-action-danger` |
+| Status text on a plain surface | `text-warning-text`, `text-success-text`, `text-info-text`, `text-destructive-text` | `--a63-text-warning`, `--a63-text-success`, `--a63-text-info`, `--a63-text-danger` |
+| Status dots, bars, borders and icons | `bg-warning`, `text-warning` on an icon, `border-success` | `--a63-status-*` |
+| Danger fills | `bg-destructive` | `--a63-action-danger` |
 | Brand moments (fixed hue) | `bg-b1-500`, … | foundation `--color-b*` only when intentional |
 | Hero fading into the page | `bg-(image:--a63-gradient-brand-fade)` | `--a63-gradient-brand-fade`, controls in its dark zone |
 
 There are three text greys. `--a63-text-primary` is for content, `--a63-text-secondary` for supporting text that is still content (descriptions, labels), and `--a63-text-tertiary` for placeholders, meta and timestamps. Tertiary keeps WCAG AA 4.5:1 on the page, the panel, the field fill and the muted fill in every theme and mode; every field placeholder uses it.
+
+Status colours come in two strengths. `--a63-status-*` (`text-warning`, `bg-success`) is the accent: it reaches 3:1, which is enough for a dot, a bar, a border, an icon or large text, but not for body text (the warning accent is about 3.5:1 on the light page). For a status label or count in running text, such as "1 waiting" or "12 days", use the text role `--a63-text-*` (`text-warning-text`), which keeps WCAG AA 4.5:1 on the page, a card and the muted fill in every theme and mode. Text on a status tint uses `--a63-status-*-subtle-foreground`.
 
 For a warm paper or document product (docs, notes, an editor), pick the warm `n6` neutral (`data-a63-surface="n6"`) and put the content on a white page (`--a63-surface-panel` as the page ground) instead of the default grey `--a63-surface-page`.
 

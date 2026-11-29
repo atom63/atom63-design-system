@@ -257,6 +257,29 @@
   min-width: var(--a63-control-min-target-lg, var(--a63-control-min-target));
 }
 
+/* A phone layout (AppView layout="phone" stamps data-a63-form-factor="phone")
+   is a touch layout even where the pointer query reads fine: a desktop preview
+   of the phone shell, a device emulator, a phone with a trackpad. There the
+   fine-pointer target (24px) would leave sm and md segments short of 44px, so
+   the phone scope floors every segment's hit area at the touch target too
+   (#401). A larger coarse-pointer target still wins. */
+[data-a63-form-factor='phone'] .a63-SegmentedControl {
+  --segment-phone-target: 2.75rem;
+  --segment-touch-floor: calc(
+    max(var(--a63-control-min-target), var(--segment-phone-target)) + 2 *
+      var(--a63-control-border-width)
+  );
+}
+[data-a63-form-factor='phone'] .a63-SegmentedControl[data-size='lg'] {
+  --segment-touch-floor: calc(
+    max(
+        var(--a63-control-min-target-lg, var(--a63-control-min-target)),
+        var(--segment-phone-target)
+      ) +
+      2 * var(--a63-control-border-width)
+  );
+}
+
 /* Forced colors (Windows High Contrast) drop the plate's fill and shadow and
    the selected label colour, so the selected segment takes the system
    selection colours. */
