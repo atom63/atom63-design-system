@@ -1,5 +1,5 @@
 {
-  "$description": "The public token tier: the tokens a product or a coding agent may read and override to make Atom63 its own. scripts/generate-token-manifest.mjs stamps these tier=public and lifecycle=stable in the manifest and every other token tier=internal; check:craft warns when code outside the design system's own recipes reads or writes an internal token, or writes a read-only one. Keep this list under 60 tokens. See docs/design-system/token-optimization-plan.md (T1) and the docs page 'Extend Atom63'.",
+  "$description": "The public token tier: the tokens a product or a coding agent may read and override to make Atom63 its own. scripts/generate-token-manifest.mjs stamps these tier=public and lifecycle=stable in the manifest and every other token tier=internal; check:craft warns when code outside the design system's own recipes reads or writes an internal token, or writes a read-only one. Keep this list at 64 tokens or fewer. See docs/design-system/token-optimization-plan.md (T1) and the docs page 'Extend Atom63'.",
   "groups": [
     {
       "id": "roles",
@@ -35,6 +35,18 @@
         },
         "--a63-text-danger": {
           "description": "Error and destructive text."
+        },
+        "--a63-text-warning": {
+          "role": "warning-text",
+          "description": "Warning text on a plain surface, such as a count or label; keeps AA 4.5:1 where the warning accent would not."
+        },
+        "--a63-text-success": {
+          "role": "success-text",
+          "description": "Success text on a plain surface; keeps AA 4.5:1 where the success accent would not."
+        },
+        "--a63-text-info": {
+          "role": "info-text",
+          "description": "Informational text on a plain surface; keeps AA 4.5:1 where the info accent would not."
         },
         "--a63-surface-control": {
           "role": "surface-sunken",

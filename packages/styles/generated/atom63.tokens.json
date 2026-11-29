@@ -65,7 +65,7 @@
     "declarations": 2216,
     "uniqueCssVariables": 1221,
     "figmaMappedDeclarations": 2149,
-    "publicCssVariables": 59
+    "publicCssVariables": 62
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -329,6 +329,11 @@
       "group": "roles",
       "description": "Error and destructive text."
     },
+    "--a63-text-info": {
+      "group": "roles",
+      "role": "info-text",
+      "description": "Informational text on a plain surface; keeps AA 4.5:1 where the info accent would not."
+    },
     "--a63-text-primary": {
       "group": "roles",
       "role": "foreground",
@@ -338,6 +343,16 @@
       "group": "roles",
       "role": "muted-foreground",
       "description": "Supporting text, descriptions and resting secondary actions."
+    },
+    "--a63-text-success": {
+      "group": "roles",
+      "role": "success-text",
+      "description": "Success text on a plain surface; keeps AA 4.5:1 where the success accent would not."
+    },
+    "--a63-text-warning": {
+      "group": "roles",
+      "role": "warning-text",
+      "description": "Warning text on a plain surface, such as a count or label; keeps AA 4.5:1 where the warning accent would not."
     },
     "--radius-multiplier": {
       "group": "scale",
@@ -15931,8 +15946,8 @@
         "path": "text/info",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-info-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -15948,8 +15963,8 @@
         "path": "text/info",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-info-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -15964,8 +15979,8 @@
         "collection": "Semantic",
         "path": "text/info"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-info-400", "--color-info-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -16197,8 +16212,8 @@
         "path": "text/success",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-success-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -16214,8 +16229,8 @@
         "path": "text/success",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-success-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -16230,8 +16245,8 @@
         "collection": "Semantic",
         "path": "text/success"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-success-400", "--color-success-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -16381,8 +16396,8 @@
         "path": "text/warning",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-warning-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -16398,8 +16413,8 @@
         "path": "text/warning",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-warning-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -16414,8 +16429,8 @@
         "collection": "Semantic",
         "path": "text/warning"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-warning-400", "--color-warning-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },

@@ -96,11 +96,15 @@
 > 非 DTCG 的 CSS 里，一份清单更好审，也能直接给文档和消费方读。
 > 相比原清单多了 `text-accent`、`text-danger`、`selected-*` 和四个 `safe-area-*`（只读）：
 > 模板和 AGENTS.md 规则本来就让消费方用它们。种子 token 等 T2。文档页是 Themes → Extending。
+> 2026-11-29 补：三个状态文字 token `--a63-text-warning`、`--a63-text-success`、`--a63-text-info`
+> （#405 新加，shadcn 角色 `warning-text` 等）升为 public，和已公开的 `text-danger` 成套，共 62 个。
+> 状态文字要 4.5:1，状态强调色只有 3:1，消费方写状态文字只能用它们，不公开就会被 `internal-token` 误报。
+> 上限相应从 60 放宽到 64。
 
 - **做什么：**
   - 在 DTCG 源头加一个扩展字段 `io.atom63.tier`，取值 `public` 或 `internal`。
     生成器把它写进 manifest，`atom63 token` 和文档都显示出来。
-  - 公开清单控制在 60 个以内，分五组：
+  - 公开清单控制在 64 个以内（原为 60，2026-11-29 放宽），分五组：
     - **语义角色：** F1a-1 那张 shadcn 角色名表（N3），比如 background、foreground、primary、
       primary-foreground、muted、accent、destructive、border、ring，
       以及 success、warning、info 和 chart-1..5；
