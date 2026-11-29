@@ -1,5 +1,6 @@
 import { UIProvider } from '@atom63/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { waitFor } from 'storybook/test'
 
 import {
   checkSafeArea,
@@ -61,11 +62,17 @@ export const SaveFailed: Story = {
     const toggle = label ? canvasElement.querySelector(`[aria-labelledby="${label.id}"]`) : null
     if (!(toggle instanceof HTMLElement)) throw new Error('Expected the Invoice paid switch')
     toggle.click()
-    await new Promise(resolve => setTimeout(resolve, 100))
-    if (toggle.getAttribute('aria-checked') !== 'false')
-      throw new Error('The switch did not go back after the failed save')
-    if (!canvasElement.querySelector('[role="alert"]')?.textContent?.includes("Couldn't save"))
-      throw new Error('The failed save is not announced')
+    // The rejection settles on a later task; wait for the rollback rather than a fixed delay,
+    // which a slow WebKit runner can outlast.
+    await waitFor(
+      () => {
+        if (toggle.getAttribute('aria-checked') !== 'false')
+          throw new Error('The switch did not go back after the failed save')
+        if (!canvasElement.querySelector('[role="alert"]')?.textContent?.includes("Couldn't save"))
+          throw new Error('The failed save is not announced')
+      },
+      { timeout: 2000 }
+    )
   },
 }
 
