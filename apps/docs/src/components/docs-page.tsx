@@ -20,6 +20,9 @@ type DocsPageProps = {
   slug?: string
 }
 
+/** Pages that need the reading column's full width, so they leave out the table of contents. */
+const WIDE_PAGE_SLUGS = new Set(['theme-builder'])
+
 export function DocsPage({ area, slug }: DocsPageProps) {
   const activeTarget = resolveDocTarget(area, slug)
   const MdxPage = PAGES[activeTarget.slug]
@@ -47,9 +50,17 @@ export function DocsPage({ area, slug }: DocsPageProps) {
           spacing="tight"
         >
           <ReaderLayout
-            aside={<PageTableOfContents headingSelector={DOC_TOC_HEADING_SELECTOR} />}
+            aside={
+              WIDE_PAGE_SLUGS.has(activeTarget.slug) ? undefined : (
+                <PageTableOfContents headingSelector={DOC_TOC_HEADING_SELECTOR} />
+              )
+            }
             asideClassName="docs-page-aside p-0"
-            className="docs-reader-layout"
+            className={
+              WIDE_PAGE_SLUGS.has(activeTarget.slug)
+                ? 'docs-reader-layout docs-reader-layout-wide'
+                : 'docs-reader-layout'
+            }
             contentClassName="docs-reader-column !space-y-0"
           >
             <div className="docs-reader-surface">

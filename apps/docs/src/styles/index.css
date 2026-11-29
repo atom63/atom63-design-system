@@ -414,6 +414,11 @@ body {
     display: block;
   }
 
+  /* A wide page has no table of contents, so no rail line beside it. */
+  .docs-workspace:has(.docs-reader-layout-wide)::after {
+    display: none;
+  }
+
   .docs-page-actions {
     top: var(--a63-space-8, 2rem);
   }
