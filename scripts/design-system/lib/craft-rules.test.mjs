@@ -5,9 +5,11 @@ import {
   compareToBaseline,
   countViolations,
   declaredTokens,
+  nearestPublicToken,
   roleTokens,
   scanCss,
   scanSource,
+  tokenTiers,
 } from './craft-rules.mjs'
 
 const rules = found => found.map(({ rule, match, line }) => `${line} ${rule} ${match}`)
@@ -181,6 +183,62 @@ const b = 'ring-1 ring-[var(--a63-border-subtle)] focus-visible:ring-0 focus-vis
       '1 focus-ring-outline focus-visible:ring-[var(--a63-focus-ring)]',
       '1 focus-ring-outline group-focus-within:ring-inset',
     ])
+  })
+})
+
+describe('internal-token', () => {
+  const entries = [
+    { cssVar: '--a63-surface-panel', tier: 'public' },
+    { cssVar: '--a63-brand-500', tier: 'public' },
+    { cssVar: '--a63-control-radius', tier: 'internal', aliases: ['--a63-radius-md'] },
+    {
+      cssVar: '--a63-radius-md',
+      tier: 'internal',
+      aliases: ['--a63-brand-500', '--radius-multiplier'],
+    },
+    { cssVar: '--radius-multiplier', tier: 'public' },
+    { cssVar: '--a63-card-background', tier: 'internal', aliases: ['--a63-surface-panel'] },
+  ]
+  const publicTier = { '--a63-brand-500': { readOnly: true } }
+  const tiers = tokenTiers(entries, publicTier)
+  const internal = found => rules(found).filter(line => line.includes('internal-token'))
+
+  it('flags reads and writes of internal tokens in CSS, fallback or not', () => {
+    const css = `.a { border-radius: var(--a63-control-radius, 4px); }
+.b { --a63-card-background: red; color: var(--a63-surface-panel); }`
+    assert.deepEqual(internal(scanCss(css, { tiers })), [
+      '1 internal-token --a63-control-radius',
+      '2 internal-token --a63-card-background:',
+    ])
+  })
+
+  it('flags a write of a read-only public token but not a read', () => {
+    const css = `.a { --a63-brand-500: blue; color: var(--a63-brand-500); }`
+    assert.deepEqual(internal(scanCss(css, { tiers })), ['1 internal-token --a63-brand-500:'])
+  })
+
+  it('flags utilities and style objects in TS/TSX, and passes names the manifest does not list', () => {
+    const tsx = `<div className="rounded-(--a63-control-radius) bg-(--a63-surface-panel)" style={{ '--a63-card-background': 'x', '--a63-own-hook': 1 }} />`
+    assert.deepEqual(internal(scanSource(tsx, { tiers })), [
+      '1 internal-token --a63-control-radius',
+      '1 internal-token --a63-card-background:',
+    ])
+  })
+
+  it('runs only when given the tiers', () => {
+    assert.deepEqual(internal(scanCss('.a { color: var(--a63-control-radius); }')), [])
+  })
+
+  it('suggests the closest settable public token an internal one reads', () => {
+    assert.equal(
+      nearestPublicToken('--a63-card-background:', entries, publicTier),
+      '--a63-surface-panel'
+    )
+    assert.equal(
+      nearestPublicToken('--a63-control-radius', entries, publicTier),
+      '--radius-multiplier'
+    )
+    assert.equal(nearestPublicToken('--a63-surface-panel-x', entries, publicTier), null)
   })
 })
 

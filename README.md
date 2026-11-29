@@ -33,10 +33,13 @@ Figma variables for designers.
 ## Quick start: React
 
 ```bash
-pnpm add @atom63/styles@beta @atom63/ui-react@beta
+pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 ```
 
-`@atom63/ui-react` needs React 19. Import the stylesheet once, wrap the app in `Atom63Theme`, and
+`@atom63/ui-react` needs React 19, React DOM 19 and `react-hook-form` 7 as peer dependencies;
+`react-hook-form` is required even if the app has no forms, so `Form` and your own `useForm` share
+one copy. `@atom63/mdx`, `@atom63/inform` and `@atom63/widgets` take `@atom63/ui-react` as a
+peer dependency too, so install it beside them. Import the stylesheet once, wrap the app in `Atom63Theme`, and
 use components from the package root:
 
 ```tsx

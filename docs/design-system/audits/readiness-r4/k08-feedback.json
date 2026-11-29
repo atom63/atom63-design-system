@@ -1,0 +1,156 @@
+{
+  "scope": "Layer 3, batch 8: round-4 re-check of empty, animated-check",
+  "reviewedAt": "2026-11-29",
+  "round": 4,
+  "reviewedCommit": "a8fd7ff2",
+  "notes": "Round 4 is a targeted re-check at a8fd7ff2 of the subjects in this scope that missed ready in round 3 by one criterion: empty, animated-check. Only that criterion was re-scored from source, tests and baselines; the other criteria carry their round-3 scores, after checking that the fix PRs (#384, #377, and #388 for scroll-area) did not touch what they rest on. Commands run: vitest on the 11 components (13 files, 107 tests pass), a jsdom probe of a resolved toast.promise, and a Playwright forced-colors check of separator.css. K3 stays provisional until YZ sees the contact sheet; K10 n/a (iOS in backlog).",
+  "subjects": [
+    {
+      "subject": "empty",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/empty/empty.tsx:96-125 (#384): EmptyErrorDetail takes expanded, defaultExpanded and onExpandedChange (controlled when expanded is set, uncontrolled otherwise); empty.test.tsx:87-108 covers both modes. r3-k08-feedback-10 fixed."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Re-checked at f7e5e419; the cited code is unchanged in substance: EmptyTitle role=heading aria-level=3 overridable (empty.tsx:48-61); toggle uses aria-expanded + aria-controls (empty.tsx:98-108); ErrorState/ErrorThemes play functions check toggle contrast (empty.stories.tsx:142-169)."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Re-checked at f7e5e419; the cited code is unchanged in substance: apps/storybook/visual/__screenshots__/ui-react-empty-error-themes-chromium-linux.png: aqua gloss, retro heavy dash, terminal scanlines visible. Provisional."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). r2 gap fixed: ErrorExpanded story clicks the toggle (packages/ui-react/src/components/empty/empty.stories.tsx:189) with baseline ui-react-empty-error-expanded-chromium-linux.png; LongContent and Phone added (:240, :269)."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Space tokens throughout; literal font sizes remain (packages/ui-react/src/components/empty/empty.css:103 0.875rem, and the error pre) - polish."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). r2 gap fixed: toggle and copy labels are props (empty.tsx:87-100); error box padding and copy button use padding-inline / inset-inline-end (packages/ui-react/src/components/empty/empty.css:126-127, :141-145); title and description wrap long strings (:76, :84); LongContent story. No RightToLeft story on the component itself (templates-blocks-empty-state-right-to-left baseline covers the block)."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Phone story and baseline (packages/ui-react/src/components/empty/empty.stories.tsx:269, ui-react-empty-phone-chromium-linux.png); templates-blocks-empty-state-phone / -long-copy-phone baselines."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Re-checked at f7e5e419; the cited code is unchanged in substance: `atom63 component empty` and catalog usage (component-catalog.ts:312-318); examples listed."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/empty/empty.test.tsx: 5 tests (adds labels and level); 10 baselines; SSR smoke."
+        },
+        {
+          "criterion": "K10",
+          "score": "n/a",
+          "evidence": "iOS in backlog"
+        }
+      ]
+    },
+    {
+      "subject": "animated-check",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): packages/ui-react/src/components/animated-check/animated-check.tsx:34-79 spreads svg props (ref via React 19 props), contract variant animated|static with deprecated animate={false} alias (tested animated-check.test.tsx:39-46)."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): Forced aria-hidden (decorative, tsx:58; test :48-53); reduced motion draws the check at once (tsx:26-31); catalog says pair with visible text."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/animated-check/animated-check.stories.tsx:66-100 (#384) adds a Themes story; apps/storybook/visual/__screenshots__/ui-react-animatedcheck-themes-chromium-linux.png shows the static check in the success colour and the inherited text colour in all 4 themes x 2 modes, legible on each panel surface. r3-k08-feedback-13 fixed. Provisional until YZ sees the contact sheet, as for every K3."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): mounting/drawn (Playground replay), static sizes and dark captured; reduced-motion handled in CSS."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): Sized in em so it scales with text (tsx:10-11)."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): A checkmark is not a directional glyph and correctly does not mirror."
+        },
+        {
+          "criterion": "K7",
+          "score": "n/a",
+          "evidence": "Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): n/a: decorative non-interactive glyph sized by its text."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): `atom63 component animated-check` and catalog usage (component-catalog.ts:74-80) explain the decorative role."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/animated-check/): packages/ui-react/src/components/animated-check/animated-check.test.tsx (5 tests); 3 baselines; SSR smoke."
+        },
+        {
+          "criterion": "K10",
+          "score": "n/a",
+          "evidence": "iOS in backlog"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "r4-k08-feedback-1",
+      "subject": "animated-check",
+      "criterion": "K5",
+      "severity": "P3",
+      "summary": "The draw animation uses a literal 300ms ease-out instead of motion tokens, and every instance injects its own <style> block.",
+      "evidence": "Carried from r3-k08-feedback-14 (unchanged at a8fd7ff2). Carried from r2-k08-23; unchanged at f7e5e419. animated-check.tsx:6-32,70.",
+      "fix": "Read duration/easing from --a63-motion-* tokens and move the CSS to the shared stylesheet.",
+      "kind": "fix",
+      "scope": "k08-feedback"
+    },
+    {
+      "id": "r4-k08-feedback-2",
+      "subject": "empty",
+      "criterion": "K5",
+      "severity": "P3",
+      "summary": "Empty uses literal font sizes that bypass the type-scale tokens.",
+      "evidence": "Carried from r3-k08-feedback-17 (unchanged at a8fd7ff2). Carried from r2-k08-26. packages/ui-react/src/components/empty/empty.css:103 font-size: 0.875rem.",
+      "fix": "Use --typography-sm-font-size / --typography-xs-font-size.",
+      "kind": "fix",
+      "scope": "k08-feedback"
+    },
+    {
+      "id": "r4-k08-feedback-3",
+      "subject": "empty",
+      "criterion": "K3",
+      "severity": "P3",
+      "summary": "Empty and FeedbackState cover the same states with different visuals (dashed bordered card vs borderless column), both stable.",
+      "evidence": "Carried from r3-k08-feedback-19 (unchanged at a8fd7ff2). Carried from r2-k08-28; unchanged at f7e5e419. empty.css:19 vs feedback-state.css:8-26; apps/storybook/visual/__screenshots__/ui-react-empty-themes and ui-react-feedbackstate-themes baselines.",
+      "fix": "YZ to decide whether FeedbackState should compose Empty (one look) or whether the two stay distinct, and say when to use each in the catalog.",
+      "kind": "yz-decision",
+      "scope": "k08-feedback"
+    }
+  ]
+}

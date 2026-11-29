@@ -9,11 +9,17 @@ API, and the `latest` tag does not indicate stable support. Install the explicit
 For a React app:
 
 ```bash
-pnpm add @atom63/styles@beta @atom63/ui-react@beta
+pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 ```
 
-`@atom63/ui-react` expects React 19 and React DOM 19 as peer dependencies. Add
-them if the app does not already provide them.
+`@atom63/ui-react` has three required peer dependencies: React 19, React DOM 19
+and `react-hook-form` 7. Add React and React DOM if the app does not already
+provide them. `react-hook-form` is required even if the app has no forms, so
+`Form` and the app's own `useForm` share one copy.
+
+`@atom63/mdx`, `@atom63/inform` and `@atom63/widgets` take `@atom63/ui-react` as
+a peer dependency, so the app installs one copy of it and they all render with
+it. Install `@atom63/ui-react` beside them.
 
 ## 2. Load the CSS
 

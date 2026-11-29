@@ -169,6 +169,11 @@ function synonymTokens(query) {
 
 /* ── Commands ────────────────────────────────────────────────────────────── */
 
+function tokenSummary(token) {
+  const tier = token.tier === 'public' ? (token.role ? `, public (${token.role})` : ', public') : ''
+  return `${token.type}, ${token.layer} layer${tier}`
+}
+
 export const searchKinds = ['component', 'template', 'token', 'doc', 'example', 'api']
 
 const firstSentence = text => /^.*?\.(?=\s|$)/.exec(text)?.[0] ?? text
@@ -364,14 +369,14 @@ export function search(index, query, { kind, limit = 10 } = {}) {
         hit?.score ??
         score(query.replace(/^--(a63-)?/, ''), terms, {
           names: [token.cssVar, bare, token.figma?.path ?? ''],
-          keywords: [token.layer, token.type],
+          keywords: [token.layer, token.type, token.tier, token.role ?? ''],
         })
       if (total > 0) {
         results.push({
           kind: 'token',
           id: token.cssVar,
           label: token.cssVar,
-          summary: hit?.note ?? `${token.type}, ${token.layer} layer`,
+          summary: hit?.note ?? tokenSummary(token),
           score: total,
           next: `atom63 token ${token.cssVar}`,
         })
@@ -389,7 +394,7 @@ export function search(index, query, { kind, limit = 10 } = {}) {
           kind: 'token',
           id: token.cssVar,
           label: token.cssVar,
-          summary: `${token.type}, ${token.layer} layer`,
+          summary: tokenSummary(token),
           score: boost,
           next: `atom63 token ${token.cssVar}`,
         })

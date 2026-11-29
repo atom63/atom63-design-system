@@ -28,6 +28,7 @@
   "exports": {
     ".": "./src/index.css",
     "./tokens.json": "./generated/atom63.tokens.json",
+    "./tokens/public-tier.json": "./src/tokens/public-tier.json",
     "./figma-sync.json": "./generated/atom63.figma-sync.json",
     "./compat": "./src/compat/index.css",
     "./compat/a63-from-shadcn": "./src/compat/a63-from-shadcn.css",

@@ -85,6 +85,24 @@ async function main() {
     }
   }
 
+  const workspacePeers = ownObject(policy.workspacePeerDependencies, 'workspacePeerDependencies')
+  for (const [peerName, peerPolicy] of Object.entries(workspacePeers)) {
+    assert(isNonEmptyString(peerPolicy.range), `${peerName}.range is required`)
+    assert(isNonEmptyString(peerPolicy.reason), `${peerName}.reason is required`)
+    for (const packageName of peerPolicy.packages ?? []) {
+      const manifest = manifests.find(entry => entry.manifest.name === packageName)?.manifest
+      assert(manifest, `${packageName} in workspacePeerDependencies is not a coordinated package`)
+      assert(
+        manifest.peerDependencies?.[peerName] === peerPolicy.range,
+        `${packageName} must declare ${peerName} as a ${peerPolicy.range} peer dependency`
+      )
+      assert(
+        !Object.hasOwn(manifest.dependencies ?? {}, peerName),
+        `${packageName} must not also list ${peerName} in dependencies`
+      )
+    }
+  }
+
   const uiReact = manifests.find(entry => entry.manifest.name === '@atom63/ui-react')?.manifest
   assert(uiReact, '@atom63/ui-react manifest missing')
   assert(
@@ -136,6 +154,7 @@ async function main() {
       peerDependencies: manifest.peerDependencies ?? {},
       dependencies: manifest.dependencies ?? {},
     })),
+    workspacePeerDependencies: policy.workspacePeerDependencies,
     typeVisibleDependencies: policy.typeVisibleDependencies,
     stableSemverPolicy: policy.stableSemverPolicy,
   }

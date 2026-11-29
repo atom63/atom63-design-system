@@ -1,0 +1,89 @@
+{
+  "scope": "Layer 3 (K1-K10), batch 1 actions: round-4 re-check of button-group",
+  "reviewedAt": "2026-11-29",
+  "round": 4,
+  "reviewedCommit": "a8fd7ff2",
+  "notes": "Round 4 is a targeted re-check at a8fd7ff2 of the subjects in this scope that missed ready in round 3 by one criterion: button-group. Only that criterion was re-scored from source, tests and baselines; the other criteria carry their round-3 scores, after checking that the fix PRs (#384, #377, and #388 for scroll-area) did not touch what they rest on. Commands run: vitest on the 11 components (13 files, 107 tests pass), a jsdom probe of a resolved toast.promise, and a Playwright forced-colors check of separator.css. K3 stays provisional until YZ sees the contact sheet; K10 n/a (iOS in backlog).",
+  "subjects": [
+    {
+      "subject": "button-group",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/button-group/button-group.tsx:17-45 props match the contract; ButtonGroupProvider/useButtonGroupContext still exported (index.ts:3, packages/ui-react/src/index.ts:90) with no reader in src (button-group-context.tsx:18 is the only definition), while docs say members flatten through it."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). role=group (button-group.tsx:40); focused member raised with inset outline (button-group.css:50-67). Unchanged since r2."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/storybook/visual/__screenshots__/ui-react-buttongroup-themes-chromium-linux.png re-captured after the Button gloss change; welded seams per theme. Provisional."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/storybook/visual/__screenshots__/ui-react-buttongroup-* (playground, vertical, with-text, with-separator, with-input, sizes); hover and focus-within are not captured although the visualState mechanism now exists (apps/storybook/.storybook/visual.setup.ts:55-102)."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/button-group/button-group.css:40-55 (#384): a horizontal group pads its scroll box block-wise by (--a63-control-min-target - --a63-control-height-xs x density)/2 and takes the space back with a negative margin, so a member's ::before hit area is no longer clipped by overflow-x; the group itself is pointer-events: none and only members take taps. On a fine pointer the pad is 0. r3-k01-actions-2 fixed. Residual P3: the inline ends still clip the outer half of an end member's widened hit area, and no story asserts the 44px target (SegmentedControl's MobileOverflow does)."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Logical radii (button-group.css:178-209,342-411); check:craft physical-properties passes."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Horizontal overflow scrolls (button-group.css:17-31) so the group never breaks a phone layout; no phone story."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/docs/src/pages/component-button-group.mdx; `atom63 component button-group` guidance and examples."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/button-group/button-group.test.tsx 6 cases; 9 baselines; SSR smoke."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "r4-k01-actions-1",
+      "subject": "button-group",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "ButtonGroupProvider/useButtonGroupContext is exported but no component reads it; the docs say members flatten through it.",
+      "evidence": "Carried from r3-k01-actions-3 (unchanged at a8fd7ff2). Carried from r2-k01-actions-7. packages/ui-react/src/components/button-group/button-group-context.tsx:18; button-group/index.ts:3",
+      "fix": "Wire members to the context or drop the export and the docs claim.",
+      "kind": "fix",
+      "scope": "k01-actions"
+    },
+    {
+      "id": "r4-k01-actions-2",
+      "subject": "button-group",
+      "criterion": "K5",
+      "severity": "P3",
+      "summary": "The touch pad is block-only: an icon-only member at either end of a scrolling group still loses the outer half of its widened hit area, and no story asserts the 44px target.",
+      "evidence": "packages/ui-react/src/components/button-group/button-group.css:40-55 sets padding-block only; button.css:131-140 centres the 44px ::before on each member.",
+      "fix": "Add the same pad on the inline axis (or accept it and say so), and give ButtonGroup a touch story that measures the target like SegmentedControl MobileOverflow.",
+      "kind": "polish",
+      "scope": "k01-actions"
+    }
+  ]
+}

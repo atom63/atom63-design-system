@@ -60,6 +60,19 @@ describe('atom63 CLI', () => {
     assert.match(runCli(['token', 'on', 'media', 'surface']).output, /--a63-on-media-surface/)
   })
 
+  it('says whether a token is public or internal', () => {
+    const { envelope } = json(['token', '--a63-action-primary'])
+    assert.equal(envelope.data.tier, 'public')
+    assert.equal(envelope.data.lifecycle, 'stable')
+    assert.equal(envelope.data.role, 'primary')
+    assert.match(runCli(['token', '--a63-action-primary']).output, /Public \(stable\)/)
+    assert.match(runCli(['token', '--a63-brand-500']).output, /Public, read-only/)
+    assert.equal(
+      json(['token', '--a63-action-control-border-width']).envelope.data.tier,
+      'internal'
+    )
+  })
+
   it('joins the words of an unquoted query', () => {
     const { envelope } = json(['search', 'date', 'picker', '--limit', '1'])
     assert.equal(envelope.data.query, 'date picker')

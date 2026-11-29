@@ -1,0 +1,78 @@
+{
+  "scope": "Layer 3 (K1-K10), batch 3 text and form: round-4 re-check of input",
+  "reviewedAt": "2026-11-29",
+  "round": 4,
+  "reviewedCommit": "a8fd7ff2",
+  "notes": "Round 4 is a targeted re-check at a8fd7ff2 of the subjects in this scope that missed ready in round 3 by one criterion: input. Only that criterion was re-scored from source, tests and baselines; the other criteria carry their round-3 scores, after checking that the fix PRs (#384, #377, and #388 for scroll-area) did not touch what they rest on. Commands run: vitest on the 11 components (13 files, 107 tests pass), a jsdom probe of a resolved toast.promise, and a Playwright forced-colors check of separator.css. K3 stays provisional until YZ sees the contact sheet; K10 n/a (iOS in backlog).",
+  "subjects": [
+    {
+      "subject": "input",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/input/input.tsx: size/variant match input.json; invalid and aria-invalid both drive the danger edge, now also from a bare aria-invalid on the field (input.css:160). Polish: unstyled/shadow boolean chrome modifiers (r2-k03-form-24, yz-decision); state synonym focus -> focus-visible baselined (contract-consistency-baseline.json:26)."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Outline focus ring; reduced motion; axe on every story. Invalid edge is now --a63-border-danger (input.css:162-164), contrast-tested at 3:1 (packages/styles/src/tokens/contrast.browser.test.ts:66-68). Still no forced-colors rule, so the invalid edge (a border colour) is not distinguishable in forced colours."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/storybook/visual/__screenshots__/ui-react-input-themes-chromium-linux.png re-captured. Terminal light --a63-text-tertiary moved from 80% to 90% of the action colour with a placeholder-step contrast test (packages/styles/src/themes/terminal.css:98-99, #357), so placeholder no longer reads as a value. Provisional."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/input/input.css:115-122 (#384): `.a63-Input-field:is(:autofill, :-webkit-autofill)` covers the browser's autofill fill with an inset shadow in --field-background and keeps text and caret on --a63-text-primary, so autofill follows theme and mode. r3-k03-form-2 fixed. Autofill cannot be triggered in a story, so the state has no baseline (P3)."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/input/input.css:63-82 adds a 44px ::before hit strip on coarse pointers without inflating the 32px box; WebTouch story (input.stories.tsx:229) kept by apps/storybook/visual/__screenshots__/ui-react-input-web-touch-chromium-linux.png and measured by check:control-alignment (#351). r2-k03-form-4 fixed for Input."
+        },
+        {
+          "criterion": "K6",
+          "score": 4,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). RightToLeft and LongStrings stories (input.stories.tsx:302,342) kept by apps/storybook/visual/__screenshots__/ui-react-input-right-to-left and -long-strings baselines; logical properties only."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). inline-size 100%; editable font floor stops iOS zoom; WebTouch capture."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). `atom63 component input` with when-to-use and examples; component-input.mdx:75-77 overstates autofill (see K4)."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). input.test.tsx 14 tests; interaction, touch, RTL, long-string baselines; SSR smoke."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "r4-k03-form-1",
+      "subject": "input",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "unstyled and shadow are boolean chrome modifiers beside the variant axis.",
+      "evidence": "Carried from r3-k03-form-17 (unchanged at a8fd7ff2). Carried from r2-k03-form-24. packages/ui-react/src/components/input/input.tsx; packages/ui-foundation/contracts/components/input.json extensionProps",
+      "fix": "Decide whether they fold into variants.",
+      "kind": "yz-decision",
+      "scope": "k03-form"
+    }
+  ]
+}
