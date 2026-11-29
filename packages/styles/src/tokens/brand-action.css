@@ -11,55 +11,58 @@
  * The brand contexts hold the few per-brand exceptions and follow the base set, so they
  * win at equal specificity.
  */
-:root,
-[data-a63-brand] {
-  /* Step 600, not 500: white text on every brand's 500 falls below WCAG AA's
-     4.5:1 for normal text (the default blue is about 3.5:1); 600 reaches it. */
-  --a63-action-primary: var(--a63-brand-600);
-  --a63-action-primary-hover: var(--a63-brand-700);
-  /* Auto-contrast foreground: near-white on dark primaries, near-black on bright
-     ones (light brand picks / wallpaper golds). oklch `l` is the proxy; the steep
-     clamp is a light/dark STEP at l≈0.57, about where near-white and near-black
-     give the same contrast (WCAG Y≈0.18), so each fill gets whichever reads
-     better. The old step at 0.665 matched large-text 3:1 and left mid-lightness
-     custom brands on white text at 2.8–4:1. Chroma ×0.06 keeps a faint brand
-     tint. Supersedes JS --color-auto-foreground for components. */
-  --a63-action-primary-foreground: oklch(
-    from var(--a63-action-primary) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
-  );
-  /* Subtle depth shadow under text on the primary (theme lever; Aqua sets a gel
-     tint). Default none so flat themes stay crisp. */
-  --a63-action-primary-text-shadow: none;
-  /* The brand as text on light surfaces (semantics.css --a63-text-accent). */
-  --a63-brand-text: var(--a63-brand-600);
-  /* The brand as a gradient for heroes and banners: ramp 500 to 700 at 135deg. Declared with the ramp so a nested brand gets its own. */
-  --a63-gradient-brand: linear-gradient(135deg, var(--a63-brand-500), var(--a63-brand-700));
-  /* A quiet brand gradient for illustration backgrounds and cards: ramp 50 to 100 at 135deg. */
-  --a63-gradient-brand-subtle: linear-gradient(135deg, var(--a63-brand-50), var(--a63-brand-100));
-}
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root,
+  [data-a63-brand] {
+    /* Step 600, not 500: white text on every brand's 500 falls below WCAG AA's
+       4.5:1 for normal text (the default blue is about 3.5:1); 600 reaches it. */
+    --a63-action-primary: var(--a63-brand-600);
+    --a63-action-primary-hover: var(--a63-brand-700);
+    /* Auto-contrast foreground: near-white on dark primaries, near-black on bright
+       ones (light brand picks / wallpaper golds). oklch `l` is the proxy; the steep
+       clamp is a light/dark STEP at l≈0.57, about where near-white and near-black
+       give the same contrast (WCAG Y≈0.18), so each fill gets whichever reads
+       better. The old step at 0.665 matched large-text 3:1 and left mid-lightness
+       custom brands on white text at 2.8–4:1. Chroma ×0.06 keeps a faint brand
+       tint. Supersedes JS --color-auto-foreground for components. */
+    --a63-action-primary-foreground: oklch(
+      from var(--a63-action-primary) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    /* Subtle depth shadow under text on the primary (theme lever; Aqua sets a gel
+       tint). Default none so flat themes stay crisp. */
+    --a63-action-primary-text-shadow: none;
+    /* The brand as text on light surfaces (semantics.css --a63-text-accent). */
+    --a63-brand-text: var(--a63-brand-600);
+    /* The brand as a gradient for heroes and banners: ramp 500 to 700 at 135deg. Declared with the ramp so a nested brand gets its own. */
+    --a63-gradient-brand: linear-gradient(135deg, var(--a63-brand-500), var(--a63-brand-700));
+    /* A quiet brand gradient for illustration backgrounds and cards: ramp 50 to 100 at 135deg. */
+    --a63-gradient-brand-subtle: linear-gradient(135deg, var(--a63-brand-50), var(--a63-brand-100));
+  }
 
-[data-a63-brand='b3'] {
-  /* Green (b3) is lighter than the other ramps: white on its 600 is about 4.2:1,
-     so its primary action steps one shade further to reach AA. */
-  --a63-action-primary: var(--a63-brand-700);
-  --a63-action-primary-hover: var(--a63-brand-800);
-  --a63-brand-text: var(--a63-brand-700);
-}
+  [data-a63-brand='b3'] {
+    /* Green (b3) is lighter than the other ramps: white on its 600 is about 4.2:1,
+       so its primary action steps one shade further to reach AA. */
+    --a63-action-primary: var(--a63-brand-700);
+    --a63-action-primary-hover: var(--a63-brand-800);
+    --a63-brand-text: var(--a63-brand-700);
+  }
 
-[data-a63-brand='b2'] {
-  /* Orange (b2) keeps 600 for fills (white text is about 4.7:1), but its 600 as
-     text on the lightly tinted Aqua page is just under 4.5:1. */
-  --a63-brand-text: var(--a63-brand-700);
-}
+  [data-a63-brand='b2'] {
+    /* Orange (b2) keeps 600 for fills (white text is about 4.7:1), but its 600 as
+       text on the lightly tinted Aqua page is just under 4.5:1. */
+    --a63-brand-text: var(--a63-brand-700);
+  }
 
-[data-a63-brand='b4'] {
-  /* Pink (b4) keeps 600 for fills, but its 600 as text on the selected wash over
-     the Aqua page sits at 4.5:1 exactly. */
-  --a63-brand-text: var(--a63-brand-700);
-}
+  [data-a63-brand='b4'] {
+    /* Pink (b4) keeps 600 for fills, but its 600 as text on the selected wash over
+       the Aqua page sits at 4.5:1 exactly. */
+    --a63-brand-text: var(--a63-brand-700);
+  }
 
-[data-a63-brand='b6'] {
-  /* Red (b6) keeps 600 for fills, but its 600 as text on the selected wash is
-     about 4.1–4.5:1 in light mode. */
-  --a63-brand-text: var(--a63-brand-700);
+  [data-a63-brand='b6'] {
+    /* Red (b6) keeps 600 for fills, but its 600 as text on the selected wash is
+       about 4.1–4.5:1 in light mode. */
+    --a63-brand-text: var(--a63-brand-700);
+  }
 }

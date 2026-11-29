@@ -25,25 +25,28 @@
  *    surfaces (retro → 0). Declaring it here would flatten per-recipe radii, so
  *    it stays unset at :root.
  */
-@import './surface.native.css';
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './surface.native.css' layer(a63.tokens);
 
-:root {
-  /* Outer elevation — flush · bevel · drop · glow (existing lever, unchanged). */
-  --a63-surface-shadow:
-    0 1px 2px color-mix(in oklch, black 6%, transparent),
-    0 1px 1px color-mix(in oklch, black 4%, transparent);
-  /* Recessed/inset treatment (sunken well). `0 0 #0000` = flat.
-        NOT `none`: this token is composed into comma-separated box-shadow lists
-        (`var(--a63-surface-inner-shadow), var(--a63-surface-shadow)`), and `none`
-        is only legal as the sole value — it invalidates the whole declaration and
-        silently drops the surface's elevation. */
-  --a63-surface-inner-shadow: 0 0 #0000;
-  /* Soft lift for a borderless surface that sits above its ground: the elevated Card and the raised Button. Themes point it at their own surface treatment. */
-  --a63-surface-raised-shadow:
-    0 1px 3px color-mix(in oklch, black 8%, transparent),
-    0 4px 12px -2px color-mix(in oklch, black 10%, transparent);
-  --a63-surface-highlight-opacity: 1;
-  /* Bevel controls. */
-  --a63-surface-border-style: solid;
-  --a63-surface-border-width: 1px;
+@layer a63.tokens {
+  :root {
+    /* Outer elevation — flush · bevel · drop · glow (existing lever, unchanged). */
+    --a63-surface-shadow:
+      0 1px 2px color-mix(in oklch, black 6%, transparent),
+      0 1px 1px color-mix(in oklch, black 4%, transparent);
+    /* Recessed/inset treatment (sunken well). `0 0 #0000` = flat.
+          NOT `none`: this token is composed into comma-separated box-shadow lists
+          (`var(--a63-surface-inner-shadow), var(--a63-surface-shadow)`), and `none`
+          is only legal as the sole value — it invalidates the whole declaration and
+          silently drops the surface's elevation. */
+    --a63-surface-inner-shadow: 0 0 #0000;
+    /* Soft lift for a borderless surface that sits above its ground: the elevated Card and the raised Button. Themes point it at their own surface treatment. */
+    --a63-surface-raised-shadow:
+      0 1px 3px color-mix(in oklch, black 8%, transparent),
+      0 4px 12px -2px color-mix(in oklch, black 10%, transparent);
+    --a63-surface-highlight-opacity: 1;
+    /* Bevel controls. */
+    --a63-surface-border-style: solid;
+    --a63-surface-border-width: 1px;
+  }
 }

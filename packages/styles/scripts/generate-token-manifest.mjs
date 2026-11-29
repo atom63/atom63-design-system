@@ -201,7 +201,9 @@ function parseCssDeclarations(source, sourceFile, publicTier) {
     const cssVar = match[1]
     const value = normalizeWhitespace(match[2])
     const context = contexts.get(match.index) ?? []
-    const conditions = context.filter(item => item.startsWith('@'))
+    // Atom63's own cascade layers (`@layer a63.tokens`) are where every token
+    // lives, not a condition on it.
+    const conditions = context.filter(item => item.startsWith('@') && !/^@layer a63\./.test(item))
     const scope = [...context].reverse().find(item => !item.startsWith('@'))
     const type = inferType(cssVar, value)
     const aliases = extractAliases(value)

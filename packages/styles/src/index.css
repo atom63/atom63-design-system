@@ -3,6 +3,12 @@
  *
  * This package is the canonical token, contract, theme, and OS style layer.
  */
+/* Cascade layers: Tailwind's, then Atom63's token and theme layers. Token and
+   theme declarations live in a63.tokens and a63.themes, so a consumer's own
+   unlayered override (`:root { --a63-action-primary: … }`) always wins,
+   whatever the load order. Every generated token file repeats this line. */
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+
 @import './tokens/index.css';
 /* Contracts (archetype defaults) MUST load before themes: a theme overrides an
    archetype token (e.g. --a63-control-shadow) at the SAME specificity as the

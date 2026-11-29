@@ -46,6 +46,7 @@
  *
  * Usage: node scripts/build-css-from-dtcg.mjs [--check]
  */
+import { readFileSync } from 'node:fs'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
@@ -375,6 +376,21 @@ function tokensOf(rules) {
   return rules.flatMap(rule => rule.groups.flatMap(group => [...walk(group, [], undefined)]))
 }
 
+/**
+ * Every generated file states the layer order first, so it holds whichever file
+ * (or Tailwind) a consumer loads first. The Atom63 layers come after Tailwind's:
+ * Tailwind's theme layer redeclares some of these names (`--radius-sm:
+ * var(--radius-sm)` in tailwind/theme.css), and above it Atom63's value would
+ * lose to that self-reference. Unlayered CSS still beats every layer.
+ */
+const LAYER_ORDER = '@layer theme, base, components, utilities, a63.tokens, a63.themes;'
+
+/** The cascade layer a source's declarations go in: themes above tokens and contracts. */
+function cascadeLayer(sourcePath) {
+  const relative = path.relative(packageRoot, sourcePath).split(path.sep).join('/')
+  return relative.startsWith('src/themes/') ? 'a63.themes' : 'a63.tokens'
+}
+
 function render(sourcePath, document, rules, knownNames) {
   // POSIX separators, so the header is the same when generated on Windows.
   const relativeSource = path.relative(packageRoot, sourcePath).split(path.sep).join('/')
@@ -429,16 +445,39 @@ function render(sourcePath, document, rules, knownNames) {
     // A set may sit inside a conditional group rule (`@media …`, `@supports …`).
     return rule.atRule ? `${rule.atRule} {\n${block}}\n` : block
   })
+  // Token declarations sit in a cascade layer, so a consumer's unlayered
+  // override wins whatever the load order. A set that names its own layer
+  // (`@layer base`) stays outside it: nested, it would become a sub-layer.
+  const layer = cascadeLayer(sourcePath)
+  const own = rules.map(rule => rule.atRule?.startsWith('@layer') ?? false)
+  const layered = blocks.filter((_, index) => !own[index])
+  const outside = blocks.filter((_, index) => own[index])
+  const indent = text =>
+    text
+      .split('\n')
+      .map(line => (line ? `  ${line}` : line))
+      .join('\n')
+  const body = [
+    ...(layered.length > 0 ? [`@layer ${layer} {\n${indent(layered.join('\n'))}}\n`] : []),
+    ...outside,
+  ]
   // A split contract keeps one entry point: its generated CSS imports the
-  // hand-written native part (`$extensions["io.atom63.css"].imports`).
+  // hand-written native part (`$extensions["io.atom63.css"].imports`), into
+  // the same layer unless the native part names its own layers.
   const imports = (document.$extensions?.['io.atom63.css']?.imports ?? [])
-    .map(file => `@import '${file}';\n`)
+    .map(file => {
+      const native = readFileSync(path.resolve(path.dirname(sourcePath), file), 'utf8')
+      return /@layer\b/.test(native.replaceAll(/\/\*[\s\S]*?\*\//g, ''))
+        ? `@import '${file}';\n`
+        : `@import '${file}' layer(${layer});\n`
+    })
     .join('')
   return (
     `/*\n * Generated from ${relativeSource} by scripts/build-css-from-dtcg.mjs. Do not edit;\n` +
     ` * change the DTCG source and run \`pnpm --filter @atom63/styles generate:tokens\`.${description}\n */\n` +
+    `${LAYER_ORDER}\n` +
     (imports ? `${imports}\n` : '') +
-    blocks.join('\n')
+    body.join('\n')
   )
 }
 

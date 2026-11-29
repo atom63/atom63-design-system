@@ -46,9 +46,12 @@
  * A theme/Figma overrides any of these under [data-a63-theme='…'] to give
  * segments their OWN character instead of borrowing the button's.
  */
-:root {
-  /* ── Geometry (axis-independent, safe at :root) ──────────────────────── */
-  --a63-segment-border-width: var(--a63-control-border-width);
-  /* welded by default; a gapped variant overrides */
-  --a63-segment-gap: 0;
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root {
+    /* ── Geometry (axis-independent, safe at :root) ──────────────────────── */
+    --a63-segment-border-width: var(--a63-control-border-width);
+    /* welded by default; a gapped variant overrides */
+    --a63-segment-gap: 0;
+  }
 }

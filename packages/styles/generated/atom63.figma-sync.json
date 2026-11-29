@@ -4,9 +4,9 @@
   "derivedFrom": "packages/styles/generated/atom63.tokens.json",
   "summary": {
     "collections": 14,
-    "variables": 1167,
-    "aliasValues": 808,
-    "skipped": 412,
+    "variables": 1170,
+    "aliasValues": 814,
+    "skipped": 415,
     "computed": 66
   },
   "collections": [
@@ -250,22 +250,22 @@
               "value": "none"
             },
             "aqua-light": {
-              "value": "inset 0 1px 2px color-mix(in oklch, black 14%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 50%, transparent)"
+              "value": "inset 0 1px 2px color-mix(in oklch, black 14%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 50%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 2px color-mix(in oklch, black 14%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 50%, transparent)"
+              "value": "inset 0 1px 2px color-mix(in oklch, black 14%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 50%, transparent)"
             },
             "retro-light": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, black 24%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 42%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, black 24%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 42%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, black 24%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 42%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, black 24%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 42%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 5px -2px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent)"
+              "value": "inset 0 0 5px -2px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 5px -2px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent)"
+              "value": "inset 0 0 5px -2px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-choice-box-shadow)",
@@ -283,22 +283,22 @@
               "value": "none"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 34%, transparent),\n    inset 0 -1px 1px color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 34%, transparent),\n      inset 0 -1px 1px color-mix(in oklch, black 16%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 34%, transparent),\n    inset 0 -1px 1px color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 34%, transparent),\n      inset 0 -1px 1px color-mix(in oklch, black 16%, transparent)"
             },
             "retro-light": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 38%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 24%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 38%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 24%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 38%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 24%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 38%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 24%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 44%, transparent),\n    0 0 10px -4px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 44%, transparent),\n      0 0 10px -4px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 44%, transparent),\n    0 0 10px -4px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 44%, transparent),\n      0 0 10px -4px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-choice-box-shadow-checked)",
@@ -497,22 +497,22 @@
               "value": "inset 0 1px 0 color-mix(in oklch, white 16%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 85%, transparent),\n    inset 0 -1px 1px color-mix(in oklch, black 10%, transparent),\n    0 1px 2px color-mix(in oklch, black 18%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 85%, transparent),\n      inset 0 -1px 1px color-mix(in oklch, black 10%, transparent),\n      0 1px 2px color-mix(in oklch, black 18%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 85%, transparent),\n    inset 0 -1px 1px color-mix(in oklch, black 10%, transparent),\n    0 1px 2px color-mix(in oklch, black 18%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 85%, transparent),\n      inset 0 -1px 1px color-mix(in oklch, black 10%, transparent),\n      0 1px 2px color-mix(in oklch, black 18%, transparent)"
             },
             "retro-light": {
-              "value": "inset 2px 2px 0 color-mix(in oklch, white 55%, transparent),\n    inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), 2px 2px 0 color-mix(in oklch, black 30%, transparent)"
+              "value": "inset 2px 2px 0 color-mix(in oklch, white 55%, transparent),\n      inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), 2px 2px 0 color-mix(in oklch, black 30%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 2px 2px 0 color-mix(in oklch, white 55%, transparent),\n    inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), 2px 2px 0 color-mix(in oklch, black 30%, transparent)"
+              "value": "inset 2px 2px 0 color-mix(in oklch, white 55%, transparent),\n      inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), 2px 2px 0 color-mix(in oklch, black 30%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent),\n    0 0 14px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent),\n      0 0 14px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent),\n    0 0 14px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 32%, transparent),\n      0 0 14px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-control-shadow)",
@@ -530,22 +530,22 @@
               "value": "inset 0 1px 0 color-mix(in oklch, black 8%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 1px color-mix(in oklch, black 14%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 40%, transparent),\n    0 0 0 color-mix(in oklch, black 0%, transparent)"
+              "value": "inset 0 1px 1px color-mix(in oklch, black 14%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 40%, transparent),\n      0 0 0 color-mix(in oklch, black 0%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 1px color-mix(in oklch, black 14%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 40%, transparent),\n    0 0 0 color-mix(in oklch, black 0%, transparent)"
+              "value": "inset 0 1px 1px color-mix(in oklch, black 14%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 40%, transparent),\n      0 0 0 color-mix(in oklch, black 0%, transparent)"
             },
             "retro-light": {
-              "value": "inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 22%, transparent)"
+              "value": "inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 22%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 22%, transparent)"
+              "value": "inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 22%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 48%, transparent),\n    0 0 8px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 48%, transparent),\n      0 0 8px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 48%, transparent),\n    0 0 8px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 48%, transparent),\n      0 0 8px -2px color-mix(in oklch, rgba(5, 93, 210, 1) 55%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-control-shadow-active)",
@@ -563,10 +563,10 @@
               "value": "0 0 #0000"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 52%, transparent),\n    inset 0 -1px 1px color-mix(in oklch, black 7%, transparent),\n    0 1px 2px color-mix(in oklch, black 14%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 52%, transparent),\n      inset 0 -1px 1px color-mix(in oklch, black 7%, transparent),\n      0 1px 2px color-mix(in oklch, black 14%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 52%, transparent),\n    inset 0 -1px 1px color-mix(in oklch, black 7%, transparent),\n    0 1px 2px color-mix(in oklch, black 14%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 52%, transparent),\n      inset 0 -1px 1px color-mix(in oklch, black 7%, transparent),\n      0 1px 2px color-mix(in oklch, black 14%, transparent)"
             },
             "retro-light": {
               "alias": "--a63-control-shadow"
@@ -641,10 +641,10 @@
               "value": "none"
             },
             "terminal-light": {
-              "value": "0 0 6px color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
+              "value": "0 0 6px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
             },
             "terminal-dark": {
-              "value": "0 0 6px color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
+              "value": "0 0 6px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 45%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-control-text-shadow)",
@@ -662,22 +662,22 @@
               "value": "inset 0 1px 2px color-mix(in oklch, black 8%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 2px 3px color-mix(in oklch, black 16%, transparent),\n    inset 0 1px 0 color-mix(in oklch, black 10%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 60%, transparent)"
+              "value": "inset 0 2px 3px color-mix(in oklch, black 16%, transparent),\n      inset 0 1px 0 color-mix(in oklch, black 10%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 60%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 2px 3px color-mix(in oklch, black 16%, transparent),\n    inset 0 1px 0 color-mix(in oklch, black 10%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 60%, transparent)"
+              "value": "inset 0 2px 3px color-mix(in oklch, black 16%, transparent),\n      inset 0 1px 0 color-mix(in oklch, black 10%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 60%, transparent)"
             },
             "retro-light": {
-              "value": "inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
+              "value": "inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
+              "value": "inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 6px -2px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent)"
+              "value": "inset 0 0 6px -2px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 6px -2px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent)"
+              "value": "inset 0 0 6px -2px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-field-shadow)",
@@ -695,16 +695,16 @@
               "value": "0 0 #0000"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 50%, transparent),\n    0 1px 2px -1px color-mix(in oklch, black 15%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 50%, transparent),\n      0 1px 2px -1px color-mix(in oklch, black 15%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 50%, transparent),\n    0 1px 2px -1px color-mix(in oklch, black 15%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 50%, transparent),\n      0 1px 2px -1px color-mix(in oklch, black 15%, transparent)"
             },
             "retro-light": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 20%, transparent),\n    1px 1px 0 color-mix(in oklch, black 15%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 20%, transparent),\n      1px 1px 0 color-mix(in oklch, black 15%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 20%, transparent),\n    1px 1px 0 color-mix(in oklch, black 15%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 20%, transparent),\n      1px 1px 0 color-mix(in oklch, black 15%, transparent)"
             },
             "terminal-light": {
               "value": "0 0 #0000"
@@ -769,10 +769,10 @@
               "alias": "--a63-overlay-shadow"
             },
             "retro-light": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 4px 4px 0 color-mix(in oklch, black 34%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 4px 4px 0 color-mix(in oklch, black 34%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 4px 4px 0 color-mix(in oklch, black 34%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 4px 4px 0 color-mix(in oklch, black 34%, transparent)"
             },
             "terminal-light": {
               "alias": "--a63-overlay-shadow"
@@ -825,28 +825,28 @@
           "type": "STRING",
           "values": {
             "modern-light": {
-              "value": "0 8px 24px -6px color-mix(in oklch, black 22%, transparent),\n    0 2px 6px -2px color-mix(in oklch, black 12%, transparent)"
+              "value": "0 8px 24px -6px color-mix(in oklch, black 22%, transparent),\n      0 2px 6px -2px color-mix(in oklch, black 12%, transparent)"
             },
             "modern-dark": {
-              "value": "0 8px 24px -6px color-mix(in oklch, black 22%, transparent),\n    0 2px 6px -2px color-mix(in oklch, black 12%, transparent)"
+              "value": "0 8px 24px -6px color-mix(in oklch, black 22%, transparent),\n      0 2px 6px -2px color-mix(in oklch, black 12%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 60%, transparent), 0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n    0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 60%, transparent), 0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n      0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 60%, transparent), 0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n    0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 60%, transparent), 0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n      0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
             },
             "retro-light": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 3px 3px 0 color-mix(in oklch, black 30%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 3px 3px 0 color-mix(in oklch, black 30%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 3px 3px 0 color-mix(in oklch, black 30%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 3px 3px 0 color-mix(in oklch, black 30%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent),\n    0 0 20px -4px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent),\n      0 0 20px -4px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent),\n    0 0 20px -4px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 30%, transparent),\n      0 0 20px -4px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-overlay-shadow)",
@@ -1000,16 +1000,16 @@
           "type": "STRING",
           "values": {
             "modern-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 30%, transparent),\n    0 1px 2px color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 30%, transparent),\n      0 1px 2px color-mix(in oklch, black 16%, transparent)"
             },
             "modern-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 30%, transparent),\n    0 1px 2px color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 30%, transparent),\n      0 1px 2px color-mix(in oklch, black 16%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 28%, transparent),\n    inset 0 2px 8px color-mix(in oklch, black 36%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 28%, transparent),\n      inset 0 2px 8px color-mix(in oklch, black 36%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent),\n    inset 0 3px 10px color-mix(in oklch, black 42%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent),\n      inset 0 3px 10px color-mix(in oklch, black 42%, transparent)"
             },
             "retro-light": {
               "alias": "--a63-control-shadow-active"
@@ -1018,10 +1018,10 @@
               "alias": "--a63-control-shadow-active"
             },
             "terminal-light": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 50%, transparent),\n    0 0 10px -3px color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 50%, transparent),\n      0 0 10px -3px color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 50%, transparent),\n    0 0 10px -3px color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
+              "value": "inset 0 0 0 1px color-mix(in oklch, rgba(5, 93, 210, 1) 50%, transparent),\n      0 0 10px -3px color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-segment-primary-shadow)",
@@ -1124,16 +1124,16 @@
           "type": "STRING",
           "values": {
             "modern-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 70%, transparent),\n    0 1px 2px color-mix(in oklch, black 12%, transparent),\n    0 1px 1px color-mix(in oklch, black 6%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 70%, transparent),\n      0 1px 2px color-mix(in oklch, black 12%, transparent),\n      0 1px 1px color-mix(in oklch, black 6%, transparent)"
             },
             "modern-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 70%, transparent),\n    0 1px 2px color-mix(in oklch, black 12%, transparent),\n    0 1px 1px color-mix(in oklch, black 6%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 70%, transparent),\n      0 1px 2px color-mix(in oklch, black 12%, transparent),\n      0 1px 1px color-mix(in oklch, black 6%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 35%, transparent),\n    inset 0 2px 6px color-mix(in oklch, black 14%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 35%, transparent),\n      inset 0 2px 6px color-mix(in oklch, black 14%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent),\n    inset 0 3px 8px color-mix(in oklch, black 28%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent),\n      inset 0 3px 8px color-mix(in oklch, black 28%, transparent)"
             },
             "retro-light": {
               "alias": "--a63-control-shadow-active"
@@ -1142,10 +1142,10 @@
               "alias": "--a63-control-shadow-active"
             },
             "terminal-light": {
-              "value": "inset 0 0 0 1px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 36%, transparent)"
+              "value": "inset 0 0 0 1px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 36%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 0 1px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 36%, transparent)"
+              "value": "inset 0 0 0 1px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 36%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-segment-selected-shadow)",
@@ -1374,10 +1374,10 @@
           "type": "STRING",
           "values": {
             "modern-light": {
-              "value": "0 1px 3px color-mix(in oklch, black 8%, transparent),\n    0 4px 12px -2px color-mix(in oklch, black 10%, transparent)"
+              "value": "0 1px 3px color-mix(in oklch, black 8%, transparent),\n      0 4px 12px -2px color-mix(in oklch, black 10%, transparent)"
             },
             "modern-dark": {
-              "value": "0 1px 3px color-mix(in oklch, black 8%, transparent),\n    0 4px 12px -2px color-mix(in oklch, black 10%, transparent)"
+              "value": "0 1px 3px color-mix(in oklch, black 8%, transparent),\n      0 4px 12px -2px color-mix(in oklch, black 10%, transparent)"
             },
             "aqua-light": {
               "alias": "--a63-surface-shadow"
@@ -1407,28 +1407,28 @@
           "type": "STRING",
           "values": {
             "modern-light": {
-              "value": "0 1px 2px color-mix(in oklch, black 6%, transparent),\n    0 1px 1px color-mix(in oklch, black 4%, transparent)"
+              "value": "0 1px 2px color-mix(in oklch, black 6%, transparent),\n      0 1px 1px color-mix(in oklch, black 4%, transparent)"
             },
             "modern-dark": {
-              "value": "0 1px 2px color-mix(in oklch, black 6%, transparent),\n    0 1px 1px color-mix(in oklch, black 4%, transparent)"
+              "value": "0 1px 2px color-mix(in oklch, black 6%, transparent),\n      0 1px 1px color-mix(in oklch, black 4%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 55%, transparent),\n    0 6px 16px -6px color-mix(in oklch, black 22%, transparent),\n    0 1px 3px -1px color-mix(in oklch, black 12%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 55%, transparent),\n      0 6px 16px -6px color-mix(in oklch, black 22%, transparent),\n      0 1px 3px -1px color-mix(in oklch, black 12%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 55%, transparent),\n    0 6px 16px -6px color-mix(in oklch, black 22%, transparent),\n    0 1px 3px -1px color-mix(in oklch, black 12%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 55%, transparent),\n      0 6px 16px -6px color-mix(in oklch, black 22%, transparent),\n      0 1px 3px -1px color-mix(in oklch, black 12%, transparent)"
             },
             "retro-light": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 2px 2px 0 color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 2px 2px 0 color-mix(in oklch, black 16%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 2px 2px 0 color-mix(in oklch, black 16%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), 2px 2px 0 color-mix(in oklch, black 16%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 0 1px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
+              "value": "inset 0 0 0 1px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 0 1px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
+              "value": "inset 0 0 0 1px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-surface-shadow)",
@@ -1682,22 +1682,22 @@
               "value": "inset 0 1px 1px color-mix(in oklch, black 6%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 2px 3px color-mix(in oklch, black 14%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 45%, transparent)"
+              "value": "inset 0 2px 3px color-mix(in oklch, black 14%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 45%, transparent)"
             },
             "aqua-dark": {
-              "value": "inset 0 2px 3px color-mix(in oklch, black 14%, transparent),\n    inset 0 -1px 0 color-mix(in oklch, white 45%, transparent)"
+              "value": "inset 0 2px 3px color-mix(in oklch, black 14%, transparent),\n      inset 0 -1px 0 color-mix(in oklch, white 45%, transparent)"
             },
             "retro-light": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, black 22%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, black 22%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
             },
             "retro-dark": {
-              "value": "inset 1px 1px 0 color-mix(in oklch, black 22%, transparent),\n    inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
+              "value": "inset 1px 1px 0 color-mix(in oklch, black 22%, transparent),\n      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)"
             },
             "terminal-light": {
-              "value": "inset 0 0 4px -1px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
+              "value": "inset 0 0 4px -1px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
             },
             "terminal-dark": {
-              "value": "inset 0 0 4px -1px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
+              "value": "inset 0 0 4px -1px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-track-shadow)",
@@ -2097,10 +2097,10 @@
               "value": "1px 1px 0 color-mix(in oklch, black 34%, transparent)"
             },
             "terminal-light": {
-              "value": "0 0 10px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
+              "value": "0 0 10px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 22%, transparent)"
             },
             "terminal-dark": {
-              "value": "0 0 8px color-mix(in oklch, rgba(5, 93, 210, 1) 38%, transparent)"
+              "value": "0 0 8px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 38%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-weather-text-shadow)",
@@ -2207,10 +2207,10 @@
               "value": "none"
             },
             "aqua-light": {
-              "value": "0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n    0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
+              "value": "0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n      0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
             },
             "aqua-dark": {
-              "value": "0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n    0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
+              "value": "0 12px 32px -8px color-mix(in oklch, black 30%, transparent),\n      0 2px 8px -3px color-mix(in oklch, black 16%, transparent)"
             },
             "retro-light": {
               "value": "3px 3px 0 color-mix(in oklch, black 30%, transparent)"
@@ -2219,10 +2219,10 @@
               "value": "3px 3px 0 color-mix(in oklch, black 30%, transparent)"
             },
             "terminal-light": {
-              "value": "0 0 20px -4px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
+              "value": "0 0 20px -4px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
             },
             "terminal-dark": {
-              "value": "0 0 20px -4px\n    color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
+              "value": "0 0 20px -4px\n      color-mix(in oklch, rgba(5, 93, 210, 1) 40%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-widget-shadow)",
@@ -14385,7 +14385,7 @@
           "type": "STRING",
           "values": {
             "Value": {
-              "value": "'Geist Mono', ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono',\n    'Courier New', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans Mono CJK SC',\n    'WenQuanYi Zen Hei Mono', monospace"
+              "value": "'Geist Mono', ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas',\n      'Liberation Mono', 'Courier New', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans Mono CJK SC',\n      'WenQuanYi Zen Hei Mono', monospace"
             }
           },
           "codeSyntax": "var(--font-family-mono)",
@@ -17701,6 +17701,57 @@
           ]
         },
         {
+          "name": "text/info",
+          "token": "--a63-text-info",
+          "type": "COLOR",
+          "values": {
+            "light": {
+              "alias": "--color-info-700"
+            },
+            "dark": {
+              "alias": "--color-info-400"
+            }
+          },
+          "codeSyntax": "var(--a63-text-info)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        {
+          "name": "text/success",
+          "token": "--a63-text-success",
+          "type": "COLOR",
+          "values": {
+            "light": {
+              "alias": "--color-success-700"
+            },
+            "dark": {
+              "alias": "--color-success-400"
+            }
+          },
+          "codeSyntax": "var(--a63-text-success)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        {
+          "name": "text/warning",
+          "token": "--a63-text-warning",
+          "type": "COLOR",
+          "values": {
+            "light": {
+              "alias": "--color-warning-800"
+            },
+            "dark": {
+              "alias": "--color-warning-400"
+            }
+          },
+          "codeSyntax": "var(--a63-text-warning)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        {
           "name": "weather/condition/color/strength",
           "token": "--a63-weather-condition-color-strength",
           "type": "FLOAT",
@@ -17749,10 +17800,10 @@
           "type": "STRING",
           "values": {
             "light": {
-              "value": "0 0 0 1px color-mix(in oklch, black 8%, transparent),\n    0 1px 0 color-mix(in oklch, white 45%, transparent) inset,\n    0 10px 16px -10px color-mix(in oklch, black 22%, transparent),\n    0 22px 34px -16px color-mix(in oklch, black 26%, transparent)"
+              "value": "0 0 0 1px color-mix(in oklch, black 8%, transparent),\n      0 1px 0 color-mix(in oklch, white 45%, transparent) inset,\n      0 10px 16px -10px color-mix(in oklch, black 22%, transparent),\n      0 22px 34px -16px color-mix(in oklch, black 26%, transparent)"
             },
             "dark": {
-              "value": "0 0 0 1px color-mix(in oklch, white 10%, transparent),\n    0 1px 0 color-mix(in oklch, white 8%, transparent) inset,\n    0 10px 16px -10px color-mix(in oklch, black 50%, transparent),\n    0 22px 34px -16px color-mix(in oklch, black 62%, transparent)"
+              "value": "0 0 0 1px color-mix(in oklch, white 10%, transparent),\n      0 1px 0 color-mix(in oklch, white 8%, transparent) inset,\n      0 10px 16px -10px color-mix(in oklch, black 50%, transparent),\n      0 22px 34px -16px color-mix(in oklch, black 62%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-widget-media-shadow)",
@@ -17764,10 +17815,10 @@
           "type": "STRING",
           "values": {
             "light": {
-              "value": "0 0 0 1px color-mix(in oklch, black 12%, transparent),\n    0 1px 0 color-mix(in oklch, white 60%, transparent) inset,\n    0 1px 1px color-mix(in oklch, black 12%, transparent),\n    0 14px 22px -10px color-mix(in oklch, black 26%, transparent),\n    0 32px 48px -18px color-mix(in oklch, black 30%, transparent)"
+              "value": "0 0 0 1px color-mix(in oklch, black 12%, transparent),\n      0 1px 0 color-mix(in oklch, white 60%, transparent) inset,\n      0 1px 1px color-mix(in oklch, black 12%, transparent),\n      0 14px 22px -10px color-mix(in oklch, black 26%, transparent),\n      0 32px 48px -18px color-mix(in oklch, black 30%, transparent)"
             },
             "dark": {
-              "value": "0 0 0 1px color-mix(in oklch, white 16%, transparent),\n    0 1px 0 color-mix(in oklch, white 12%, transparent) inset,\n    0 1px 1px color-mix(in oklch, black 35%, transparent),\n    0 14px 22px -10px color-mix(in oklch, black 58%, transparent),\n    0 32px 48px -18px color-mix(in oklch, black 72%, transparent)"
+              "value": "0 0 0 1px color-mix(in oklch, white 16%, transparent),\n      0 1px 0 color-mix(in oklch, white 12%, transparent) inset,\n      0 1px 1px color-mix(in oklch, black 35%, transparent),\n      0 14px 22px -10px color-mix(in oklch, black 58%, transparent),\n      0 32px 48px -18px color-mix(in oklch, black 72%, transparent)"
             }
           },
           "codeSyntax": "var(--a63-widget-media-shadow-raised)",
@@ -22050,7 +22101,7 @@
     },
     {
       "token": "--a63-gradient-brand-fade",
-      "reason": "unresolvable value in dark: linear-gradient(\n    to bottom,\n    rgba(0, 29, 111, 1),\n    rgba(0, 57, 158, 1) 50%,\n    color-mix(\n    in oklab,\n    rgba(17, 17, 17, 1) calc(100% - 0%),\n    rgba(0, 0, 30, 1) 0%\n  )\n  )"
+      "reason": "unresolvable value in dark: linear-gradient(\n      to bottom,\n      rgba(0, 29, 111, 1),\n      rgba(0, 57, 158, 1) 50%,\n      color-mix(\n      in oklab,\n      rgba(17, 17, 17, 1) calc(100% - 0%),\n      rgba(0, 0, 30, 1) 0%\n    )\n    )"
     },
     {
       "token": "--a63-gradient-brand-subtle",
@@ -22514,7 +22565,7 @@
     },
     {
       "token": "--a63-surface-texture-image",
-      "reason": "theme value not representable, kept its default: terminal-dark: repeating-linear-gradient(\n    to bottom,\n    color-mix(in oklch, rgba(5, 93, 210, 1) 6%, transparent) 0px,\n    color-mix(in oklch, rgba(5, 93, 210, 1) 6%, transparent) 1px,\n    transparent 1px,\n    transparent 3px\n  )"
+      "reason": "theme value not representable, kept its default: terminal-dark: repeating-linear-gradient(\n      to bottom,\n      color-mix(in oklch, rgba(5, 93, 210, 1) 6%, transparent) 0px,\n      color-mix(in oklch, rgba(5, 93, 210, 1) 6%, transparent) 1px,\n      transparent 1px,\n      transparent 3px\n    )"
     },
     {
       "token": "--a63-surface-texture-image",
@@ -22537,6 +22588,10 @@
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {
+      "token": "--a63-text-info",
+      "reason": "context scope: [data-a63-brand], [data-a63-surface]"
+    },
+    {
       "token": "--a63-text-primary",
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
@@ -22545,7 +22600,15 @@
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {
+      "token": "--a63-text-success",
+      "reason": "context scope: [data-a63-brand], [data-a63-surface]"
+    },
+    {
       "token": "--a63-text-tertiary",
+      "reason": "context scope: [data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "token": "--a63-text-warning",
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {
@@ -22590,7 +22653,7 @@
     },
     {
       "token": "--a63-weather-background-image",
-      "reason": "theme value not representable, kept its default: terminal-dark: linear-gradient(color-mix(in oklch, rgba(5, 93, 210, 1) 12%, transparent), transparent),\n    linear-gradient(\n      135deg,\n      color-mix(in oklch, rgba(5, 93, 210, 1) 30%, black 70%),\n      color-mix(in oklch, rgba(5, 93, 210, 1) 16%, black 84%)\n    )"
+      "reason": "theme value not representable, kept its default: terminal-dark: linear-gradient(color-mix(in oklch, rgba(5, 93, 210, 1) 12%, transparent), transparent),\n      linear-gradient(\n        135deg,\n        color-mix(in oklch, rgba(5, 93, 210, 1) 30%, black 70%),\n        color-mix(in oklch, rgba(5, 93, 210, 1) 16%, black 84%)\n      )"
     },
     {
       "token": "--a63-weather-background-image",
@@ -22730,7 +22793,7 @@
     },
     {
       "token": "--a63-widget-rim-border-color",
-      "reason": "theme value not representable, kept its default: retro-dark: color-mix(in oklch, white 50%, transparent)\n    color-mix(in oklch, black 22%, transparent) color-mix(in oklch, black 22%, transparent)\n    color-mix(in oklch, white 50%, transparent)"
+      "reason": "theme value not representable, kept its default: retro-dark: color-mix(in oklch, white 50%, transparent)\n      color-mix(in oklch, black 22%, transparent) color-mix(in oklch, black 22%, transparent)\n      color-mix(in oklch, white 50%, transparent)"
     },
     {
       "token": "--a63-widget-rim-image",

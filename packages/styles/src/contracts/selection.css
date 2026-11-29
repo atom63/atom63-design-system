@@ -13,13 +13,16 @@
  * resolve-at-declaration trap, learned on Input). So only the axis-independent
  * defaults live here: the knob colour and the switch geometry driver.
  */
-:root {
-  /* The knob — always white (an iOS switch thumb is white in light AND dark). */
-  --a63-selection-thumb: white;
-  /* Ink on the white knob — fixed dark, never mode text (which washes out in dark). */
-  --a63-selection-thumb-fg: color-mix(in oklch, black 78%, transparent);
-  /* Drives the switch track geometry; iOS enlarges it in environment.css. */
-  --a63-switch-thumb-size: 1rem;
-  /* The thumb's width over its height: 1 is a round knob. The track is the thumb plus one thumb height of travel, so a wider thumb lengthens the track. The phone form factor widens it (environment.css). */
-  --a63-switch-thumb-aspect: 1;
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root {
+    /* The knob — always white (an iOS switch thumb is white in light AND dark). */
+    --a63-selection-thumb: white;
+    /* Ink on the white knob — fixed dark, never mode text (which washes out in dark). */
+    --a63-selection-thumb-fg: color-mix(in oklch, black 78%, transparent);
+    /* Drives the switch track geometry; iOS enlarges it in environment.css. */
+    --a63-switch-thumb-size: 1rem;
+    /* The thumb's width over its height: 1 is a round knob. The track is the thumb plus one thumb height of travel, so a wider thumb lengthens the track. The phone form factor widens it (environment.css). */
+    --a63-switch-thumb-aspect: 1;
+  }
 }
