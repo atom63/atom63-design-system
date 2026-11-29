@@ -5,8 +5,8 @@
   "summary": {
     "collections": 14,
     "variables": 1170,
-    "aliasValues": 814,
-    "skipped": 415,
+    "aliasValues": 816,
+    "skipped": 528,
     "computed": 66
   },
   "collections": [
@@ -1006,7 +1006,7 @@
               "value": "inset 0 1px 0 color-mix(in oklch, white 30%, transparent),\n      0 1px 2px color-mix(in oklch, black 16%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 28%, transparent),\n      inset 0 2px 8px color-mix(in oklch, black 36%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 28%, transparent),\n        inset 0 2px 8px color-mix(in oklch, black 36%, transparent)"
             },
             "aqua-dark": {
               "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent),\n      inset 0 3px 10px color-mix(in oklch, black 42%, transparent)"
@@ -1051,12 +1051,7 @@
               "alias": "--a63-surface-muted"
             },
             "terminal-light": {
-              "value": {
-                "r": 0.941177,
-                "g": 0.941177,
-                "b": 0.941177,
-                "a": 1
-              }
+              "alias": "--a63-surface-muted"
             },
             "terminal-dark": {
               "value": {
@@ -1097,12 +1092,7 @@
               "alias": "--a63-text-primary"
             },
             "terminal-light": {
-              "value": {
-                "r": 0.006727,
-                "g": 0.213731,
-                "b": 0.507508,
-                "a": 1
-              }
+              "alias": "--a63-text-primary"
             },
             "terminal-dark": {
               "value": {
@@ -1130,7 +1120,7 @@
               "value": "inset 0 1px 0 color-mix(in oklch, white 70%, transparent),\n      0 1px 2px color-mix(in oklch, black 12%, transparent),\n      0 1px 1px color-mix(in oklch, black 6%, transparent)"
             },
             "aqua-light": {
-              "value": "inset 0 1px 0 color-mix(in oklch, white 35%, transparent),\n      inset 0 2px 6px color-mix(in oklch, black 14%, transparent)"
+              "value": "inset 0 1px 0 color-mix(in oklch, white 35%, transparent),\n        inset 0 2px 6px color-mix(in oklch, black 14%, transparent)"
             },
             "aqua-dark": {
               "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent),\n      inset 0 3px 8px color-mix(in oklch, black 28%, transparent)"
@@ -21484,6 +21474,10 @@
       "reason": "unsupported type: string"
     },
     {
+      "token": "--a63-action-control-radius",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
       "token": "--a63-action-danger",
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
@@ -22076,6 +22070,10 @@
       "reason": "unsupported type: string"
     },
     {
+      "token": "--a63-control-radius",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
       "token": "--a63-editable-font-size-min",
       "reason": "conditional: @media (max-width: 40rem)"
     },
@@ -22258,6 +22256,10 @@
     {
       "token": "--a63-overlay-texture-image",
       "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-radius-control",
+      "reason": "context scope: [data-a63-radius]"
     },
     {
       "token": "--a63-row-min-size",
@@ -22624,8 +22626,16 @@
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {
+      "token": "--a63-toggle-radius",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
       "token": "--a63-trigger-gap",
       "reason": "context scope: :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-trigger-radius",
+      "reason": "context scope: [data-a63-radius]"
     },
     {
       "token": "--a63-viewport-height",
@@ -22780,6 +22790,10 @@
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
     },
     {
+      "token": "--a63-widget-radius",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
       "token": "--a63-widget-rim-backdrop",
       "reason": "unsupported type: string"
     },
@@ -22820,6 +22834,50 @@
       "reason": "unsupported type: string"
     },
     {
+      "token": "--radius",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-2xl",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-2xs",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-3xl",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-4xl",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-full",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-lg",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-md",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-sm",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-xl",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
+      "token": "--radius-xs",
+      "reason": "context scope: [data-a63-radius]"
+    },
+    {
       "token": "--retro-bevel-drop",
       "reason": "unsupported type: string"
     },
@@ -22844,16 +22902,64 @@
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--typography-10xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-10xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-10xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-10xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-10xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-10xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-10xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
     },
     {
       "token": "--typography-11xl-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--typography-11xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-11xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-11xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-11xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-11xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-11xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-11xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
     },
     {
       "token": "--typography-2xl-font-size",
@@ -22868,8 +22974,32 @@
       "reason": "conditional: @media (min-width: 48rem)"
     },
     {
+      "token": "--typography-2xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-2xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-2xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-2xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-2xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-2xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-2xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-2xl-line-height",
@@ -22884,8 +23014,32 @@
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--typography-2xs-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-2xs-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-2xs-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-2xs-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-2xs-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-2xs-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-2xs-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
     },
     {
       "token": "--typography-3xl-font-size",
@@ -22900,8 +23054,32 @@
       "reason": "conditional: @media (min-width: 48rem)"
     },
     {
+      "token": "--typography-3xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-3xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-3xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-3xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-3xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-3xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-3xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-3xl-line-height",
@@ -22914,6 +23092,18 @@
     {
       "token": "--typography-4xl-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-4xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-4xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-4xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-4xl-font-size",
@@ -22926,6 +23116,18 @@
     {
       "token": "--typography-4xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-4xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-4xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-4xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-4xl-line-height",
@@ -22938,6 +23140,18 @@
     {
       "token": "--typography-5xl-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-5xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-5xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-5xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-5xl-font-size",
@@ -22950,6 +23164,18 @@
     {
       "token": "--typography-5xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-5xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-5xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-5xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-5xl-line-height",
@@ -22962,6 +23188,18 @@
     {
       "token": "--typography-6xl-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-6xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-6xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-6xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-6xl-font-size",
@@ -22974,6 +23212,18 @@
     {
       "token": "--typography-6xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-6xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-6xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-6xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-6xl-line-height",
@@ -22986,6 +23236,18 @@
     {
       "token": "--typography-7xl-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-7xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-7xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-7xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-7xl-font-size",
@@ -22998,6 +23260,18 @@
     {
       "token": "--typography-7xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-7xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-7xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-7xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-7xl-line-height",
@@ -23010,6 +23284,18 @@
     {
       "token": "--typography-8xl-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-8xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-8xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-8xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-8xl-font-size",
@@ -23022,6 +23308,18 @@
     {
       "token": "--typography-8xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-8xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-8xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-8xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-8xl-line-height",
@@ -23034,6 +23332,18 @@
     {
       "token": "--typography-9xl-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-9xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-9xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-9xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-9xl-font-size",
@@ -23046,6 +23356,18 @@
     {
       "token": "--typography-9xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-9xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-9xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-9xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
     },
     {
       "token": "--typography-9xl-line-height",
@@ -23060,10 +23382,34 @@
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--typography-base-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-base-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-base-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-base-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--typography-base-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-base-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-base-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-lg-font-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
@@ -23072,12 +23418,36 @@
       "reason": "conditional: @media (min-width: 40rem)"
     },
     {
+      "token": "--typography-lg-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-lg-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-lg-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-lg-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
       "token": "--typography-lg-line-height",
       "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-lg-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-lg-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-lg-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
     },
     {
       "token": "--typography-scale",
@@ -23100,8 +23470,32 @@
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--typography-sm-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-sm-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-sm-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-sm-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-sm-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-sm-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-sm-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
     },
     {
       "token": "--typography-xl-font-size",
@@ -23112,8 +23506,32 @@
       "reason": "conditional: @media (min-width: 48rem)"
     },
     {
+      "token": "--typography-xl-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-xl-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-xl-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-xl-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-xl-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
+      "token": "--typography-xl-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-xl-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
     },
     {
       "token": "--typography-xl-line-height",
@@ -23124,8 +23542,32 @@
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--typography-xs-font-size",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-xs-font-size",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-xs-font-size",
+      "reason": "conditional: @media (min-width: 48rem)"
+    },
+    {
       "token": "--typography-xs-line-height",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--typography-xs-line-height",
+      "reason": "context scope: [data-a63-type-scale]"
+    },
+    {
+      "token": "--typography-xs-line-height",
+      "reason": "conditional: @media (min-width: 40rem)"
+    },
+    {
+      "token": "--typography-xs-line-height",
+      "reason": "conditional: @media (min-width: 48rem)"
     }
   ],
   "computed": [

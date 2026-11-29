@@ -108,4 +108,9 @@
         color-mix(in oklab, var(--a63-action-primary) 68%, var(--a63-text-primary))
       );
   }
+
+  [data-a63-theme='retro'] [data-a63-radius] {
+    /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
+    --a63-control-radius: var(--radius-sm);
+  }
 }

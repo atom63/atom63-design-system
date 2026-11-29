@@ -779,11 +779,34 @@
           "selector": "[data-a63-theme='retro']"
         }
       }
+    },
+    "04-data-a63-theme-retro-radius-scope": {
+      "sources": [
+        {
+          "a63": {
+            "control": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.sm}",
+                "$description": "Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there."
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='retro'] [data-a63-radius]"
+        }
+      }
     }
   },
   "resolutionOrder": [
     {
       "$ref": "#/sets/01-data-a63-theme-retro"
+    },
+    {
+      "$ref": "#/sets/04-data-a63-theme-retro-radius-scope"
     }
   ],
   "$extensions": {

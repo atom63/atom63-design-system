@@ -21,6 +21,32 @@ import { cn } from './lib/cn'
 
 const UIEnvironmentContext = React.createContext<UIEnvironment>(defaultUIEnvironment)
 
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+
+function subscribeToColorScheme(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => {}
+  const query = window.matchMedia(DARK_QUERY)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+const prefersDark = (): boolean =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(DARK_QUERY).matches
+
+/* The OS colour scheme, kept current. The server render and hydration read
+   light, then the client corrects it, so the markup still matches. */
+const subscribeToNothing = (): (() => void) => () => {}
+
+function usePrefersDark(enabled: boolean): boolean {
+  return React.useSyncExternalStore(
+    enabled ? subscribeToColorScheme : subscribeToNothing,
+    enabled ? prefersDark : () => false,
+    () => false
+  )
+}
+
 export interface UIProviderProps extends useRender.ComponentProps<'div'>, Partial<UIEnvironment> {
   /**
    * Text direction for this scope. Sets the `dir` attribute, and with `ltr` or
@@ -70,7 +96,9 @@ export function UIProvider({
       }) satisfies UIEnvironment,
     [brand, density, designLanguage, input, mode, parent, surface, theme]
   )
-  const resolvedMode = mode === 'system' ? 'light' : mode
+  const systemDark = usePrefersDark(mode === 'system')
+  // `system` follows the OS preference, so the scope stamps the mode it resolves to.
+  const resolvedMode = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode
   const defaultProps = {
     className: cn('a63-UIProvider', className),
     ...(brand !== undefined && { 'data-a63-brand': brand }),

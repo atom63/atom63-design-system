@@ -1277,6 +1277,26 @@
           "selector": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])"
         }
       }
+    },
+    "04-data-a63-theme-aqua-radius-scope": {
+      "sources": [
+        {
+          "a63": {
+            "control": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.md}",
+                "$description": "Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there."
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='aqua'] [data-a63-radius]"
+        }
+      }
     }
   },
   "resolutionOrder": [
@@ -1288,13 +1308,16 @@
     },
     {
       "$ref": "#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark"
+    },
+    {
+      "$ref": "#/sets/04-data-a63-theme-aqua-radius-scope"
     }
   ],
   "$extensions": {
     "io.atom63.css": {
       "imports": ["./aqua.native.css"],
       "rescope": {
-        "selector": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
+        "selector": "[data-a63-theme='aqua'],\n[data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
         "light": "02-data-a63-theme-aqua-is-root-light-data-a63-mode-",
         "dark": "03-data-a63-theme-aqua-is-dark-data-a63-mode-dark",
         "base": "01-data-a63-theme-aqua"
