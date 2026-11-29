@@ -15895,6 +15895,10 @@
     {
      "scope": ":root",
      "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "var(--a63-control-radius)"
     }
    ]
   },
@@ -16225,16 +16229,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-3) 60%, white)) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14%) )"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix(in oklab, var(--surface-light-3) 60%, white)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix( in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14% )"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-3) 60%, white)) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14%) )"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -16263,16 +16267,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 80%, var(--surface-light-12)) ) var(--a63-if-dark, var(--a63-text-accent))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix( in oklab, var(--a63-action-primary) 80%, var(--surface-light-12) )"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "var(--a63-text-accent)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 80%, var(--surface-light-12)) ) var(--a63-if-dark, var(--a63-text-accent))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -17487,16 +17491,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 26%, color-mix(in oklab, var(--surface-light-5) 60%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 42%, transparent))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix( in oklab, var(--a63-action-primary) 26%, color-mix(in oklab, var(--surface-light-5) 60%, white) )"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 42%, transparent)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 26%, color-mix(in oklab, var(--surface-light-5) 60%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 42%, transparent))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -17554,16 +17558,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 60%, transparent))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10))"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-text-accent) 60%, transparent)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 60%, transparent))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -17595,16 +17599,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 16%, color-mix(in oklab, var(--surface-light-6) 50%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, transparent))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix( in oklab, var(--a63-action-primary) 16%, color-mix(in oklab, var(--surface-light-6) 50%, white) )"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 22%, transparent)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 16%, color-mix(in oklab, var(--surface-light-6) 50%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, transparent))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -21107,12 +21111,28 @@
      "value": "var(--radius-md)"
     },
     {
+     "scope": "[data-a63-theme='aqua'] [data-a63-radius]",
+     "value": "var(--radius-md)"
+    },
+    {
      "scope": "[data-a63-theme='retro']",
+     "value": "var(--radius-sm)"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
      "value": "var(--radius-sm)"
     },
     {
      "scope": "[data-a63-theme='terminal']",
      "value": "var(--radius-sm)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "var(--radius-sm)"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "var(--a63-radius-control)"
     }
    ]
   },
@@ -21313,16 +21333,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 86%, var(--a63-action-primary)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary)))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix( in oklab, var(--surface-light-2) 86%, var(--a63-action-primary) )"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary))"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 86%, var(--a63-action-primary)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary)))"
     }
    ]
   },
@@ -22580,6 +22600,10 @@
     {
      "scope": ":root",
      "value": "var(--radius-lg)"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "var(--radius-lg)"
     }
    ]
   },
@@ -22933,12 +22957,12 @@
      "value": "linear-gradient( 180deg, color-mix(in oklch, white 10%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 46%, color-mix(in oklch, black 6%, transparent) 54%, color-mix(in oklch, white 2%, transparent) 100% ), linear-gradient(180deg, var(--a63-surface-panel) 0%, var(--a63-surface-muted) 100%)"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
-     "value": "linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% )"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, linear-gradient( 180deg, color-mix(in oklch, white 10%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 46%, color-mix(in oklch, black 6%, transparent) 54%, color-mix(in oklch, white 2%, transparent) 100% ), linear-gradient(180deg, var(--a63-surface-panel) 0%, var(--a63-surface-muted) 100%) ) var( --a63-if-dark, linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% ) )"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, linear-gradient( 180deg, color-mix(in oklch, white 10%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 46%, color-mix(in oklch, black 6%, transparent) 54%, color-mix(in oklch, white 2%, transparent) 100% ), linear-gradient(180deg, var(--a63-surface-panel) 0%, var(--a63-surface-muted) 100%) ) var( --a63-if-dark, linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% ) )"
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% )"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -23049,12 +23073,12 @@
      "value": "inset 0 1px 0 color-mix(in oklch, white 28%, transparent), inset 0 2px 8px color-mix(in oklch, black 36%, transparent)"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
-     "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 10px color-mix(in oklch, black 42%, transparent)"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 28%, transparent), inset 0 2px 8px color-mix(in oklch, black 36%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 10px color-mix(in oklch, black 42%, transparent) )"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 28%, transparent), inset 0 2px 8px color-mix(in oklch, black 36%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 10px color-mix(in oklch, black 42%, transparent) )"
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 10px color-mix(in oklch, black 42%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -23099,12 +23123,12 @@
      "value": "var(--a63-surface-muted)"
     },
     {
-     "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
-     "value": "color-mix( in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18% )"
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-if-light, var(--a63-surface-muted)) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18%) )"
     },
     {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var(--a63-if-light, var(--a63-surface-muted)) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18%) )"
+     "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
+     "value": "color-mix( in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18% )"
     }
    ]
   },
@@ -23137,12 +23161,12 @@
      "value": "var(--a63-text-primary)"
     },
     {
-     "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
-     "value": "color-mix(in oklch, var(--a63-text-accent) 72%, white)"
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-if-light, var(--a63-text-primary)) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 72%, white))"
     },
     {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var(--a63-if-light, var(--a63-text-primary)) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 72%, white))"
+     "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
+     "value": "color-mix(in oklch, var(--a63-text-accent) 72%, white)"
     }
    ]
   },
@@ -23194,12 +23218,12 @@
      "value": "inset 0 1px 0 color-mix(in oklch, white 35%, transparent), inset 0 2px 6px color-mix(in oklch, black 14%, transparent)"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
-     "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 8px color-mix(in oklch, black 28%, transparent)"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 35%, transparent), inset 0 2px 6px color-mix(in oklch, black 14%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 8px color-mix(in oklch, black 28%, transparent) )"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 35%, transparent), inset 0 2px 6px color-mix(in oklch, black 14%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 8px color-mix(in oklch, black 28%, transparent) )"
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 8px color-mix(in oklch, black 28%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -24470,6 +24494,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-b1-500)))"
+    },
+    {
      "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
      "value": "color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500))"
     },
@@ -24478,8 +24506,8 @@
      "value": "color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-b1-500))"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-b1-500)))"
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-1) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)))"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
@@ -24488,10 +24516,6 @@
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary))"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-1) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -24523,6 +24547,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-b1-500)))"
+    },
+    {
      "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
      "value": "color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500))"
     },
@@ -24531,8 +24559,8 @@
      "value": "color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-b1-500))"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-b1-500)))"
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-2) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)))"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
@@ -24541,10 +24569,6 @@
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary))"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-2) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -24854,16 +24878,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-if-light, color-mix(in oklch, var(--a63-action-primary) 70%, black)) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 62%, white))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 70%, black)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 62%, white)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var(--a63-if-light, color-mix(in oklch, var(--a63-action-primary) 70%, black)) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 62%, white))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -24895,16 +24919,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 52%, black) ) var(--a63-if-dark, color-mix(in oklab, var(--a63-text-accent) 48%, var(--surface-dark-11)))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 52%, black)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklab, var(--a63-text-accent) 48%, var(--surface-dark-11))"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 52%, black) ) var(--a63-if-dark, color-mix(in oklab, var(--a63-text-accent) 48%, var(--surface-dark-11)))"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -24933,16 +24957,16 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 90%, black) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--a63-text-accent) 40%, var(--surface-dark-10)) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3) ) )"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 90%, black)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix( in oklab, color-mix(in oklab, var(--a63-text-accent) 40%, var(--surface-dark-10)) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3) )"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 90%, black) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--a63-text-accent) 40%, var(--surface-dark-10)) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3) ) )"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
@@ -25059,15 +25083,15 @@
      "value": "var(--a63-action-neutral)"
     },
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-text-primary)"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "var(--a63-text-primary)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--a63-text-primary)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
      "value": "var(--a63-text-primary)"
     }
    ]
@@ -25097,15 +25121,15 @@
      "value": "var(--a63-action-neutral-foreground)"
     },
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var(--a63-surface-page)"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "var(--a63-surface-page)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--a63-surface-page)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
      "value": "var(--a63-surface-page)"
     }
    ]
@@ -25124,6 +25148,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "var(--a63-control-radius)"
     }
    ]
@@ -25356,6 +25384,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "var(--a63-control-radius)"
     }
    ]
@@ -26532,16 +26564,16 @@
      "value": "color-mix( in oklab, var(--a63-action-primary) 48%, var(--a63-surface-panel) )"
     },
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 34%, white 66%) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, black 78%))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 34%, white 66%)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 22%, black 78%)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 34%, white 66%) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, black 78%))"
     }
    ]
   },
@@ -26558,6 +26590,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklch, white 28%, transparent), transparent 48% ), radial-gradient( 78% 100% at 100% 0%, color-mix(in oklch, var(--a63-action-primary) 32%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 78%, white 10%), color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-b1-900) 30%) ) ) var( --a63-if-dark, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklab, white 18%, transparent), transparent 48% ), radial-gradient( 88% 110% at 100% 0%, color-mix(in oklab, var(--a63-action-primary) 30%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-dark-6) 42%), color-mix(in oklab, var(--a63-action-primary) 36%, var(--surface-dark-3) 64%) ) )"
+    },
+    {
      "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
      "value": "radial-gradient( 120% 90% at 10% 0%, color-mix(in oklch, white 28%, transparent), transparent 48% ), radial-gradient( 78% 100% at 100% 0%, color-mix(in oklch, var(--a63-action-primary) 32%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 78%, white 10%), color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-b1-900) 30%) )"
     },
@@ -26566,12 +26602,12 @@
      "value": "radial-gradient( 120% 90% at 10% 0%, color-mix(in oklab, white 18%, transparent), transparent 48% ), radial-gradient( 88% 110% at 100% 0%, color-mix(in oklab, var(--a63-action-primary) 30%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-dark-6) 42%), color-mix(in oklab, var(--a63-action-primary) 36%, var(--surface-dark-3) 64%) )"
     },
     {
-     "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklch, white 28%, transparent), transparent 48% ), radial-gradient( 78% 100% at 100% 0%, color-mix(in oklch, var(--a63-action-primary) 32%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 78%, white 10%), color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-b1-900) 30%) ) ) var( --a63-if-dark, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklab, white 18%, transparent), transparent 48% ), radial-gradient( 88% 110% at 100% 0%, color-mix(in oklab, var(--a63-action-primary) 30%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-dark-6) 42%), color-mix(in oklab, var(--a63-action-primary) 36%, var(--surface-dark-3) 64%) ) )"
-    },
-    {
      "scope": "[data-a63-theme='retro']",
      "value": "linear-gradient(135deg, color-mix(in oklab, white 22%, transparent), transparent 44%), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--a63-surface-panel)), color-mix(in oklab, var(--a63-action-primary) 68%, var(--a63-text-primary)) )"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, linear-gradient(color-mix(in oklch, var(--a63-action-primary) 18%, transparent), transparent), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 48%, white 52%), color-mix(in oklch, var(--a63-action-primary) 36%, white 64%) ) ) var( --a63-if-dark, linear-gradient(color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 30%, black 70%), color-mix(in oklch, var(--a63-action-primary) 16%, black 84%) ) )"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
@@ -26580,10 +26616,6 @@
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "linear-gradient(color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 30%, black 70%), color-mix(in oklch, var(--a63-action-primary) 16%, black 84%) )"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, linear-gradient(color-mix(in oklch, var(--a63-action-primary) 18%, transparent), transparent), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 48%, white 52%), color-mix(in oklch, var(--a63-action-primary) 36%, white 64%) ) ) var( --a63-if-dark, linear-gradient(color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 30%, black 70%), color-mix(in oklch, var(--a63-action-primary) 16%, black 84%) ) )"
     }
    ]
   },
@@ -26604,16 +26636,16 @@
      "value": "transparent"
     },
     {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 32%, transparent) ) var(--a63-if-dark, color-mix(in oklch, white 14%, transparent))"
+    },
+    {
      "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 32%, transparent)"
     },
     {
      "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, white 14%, transparent)"
-    },
-    {
-     "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 32%, transparent) ) var(--a63-if-dark, color-mix(in oklch, white 14%, transparent))"
     },
     {
      "scope": "[data-a63-theme='retro']",
@@ -26820,16 +26852,16 @@
      "value": "color-mix(in oklch, white 32%, transparent)"
     },
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 38%, transparent) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 36%, transparent))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 38%, transparent)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 36%, transparent)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 38%, transparent) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 36%, transparent))"
     }
    ]
   },
@@ -26858,16 +26890,16 @@
      "value": "white"
     },
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 82%, var(--surface-light-12)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 26%, white 74%))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix( in oklab, var(--a63-action-primary) 82%, var(--surface-light-12) )"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-action-primary) 26%, white 74%)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 82%, var(--surface-light-12)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 26%, white 74%))"
     }
    ]
   },
@@ -26896,16 +26928,16 @@
      "value": "color-mix(in oklch, white 76%, transparent)"
     },
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 54%, white 46%))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "color-mix( in oklab, var(--a63-action-primary) 58%, var(--surface-light-10) )"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, var(--a63-text-accent) 54%, white 46%)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 54%, white 46%))"
     }
    ]
   },
@@ -26934,16 +26966,16 @@
      "value": "1px 1px 0 color-mix(in oklch, black 34%, transparent)"
     },
     {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
+     "value": "var( --a63-if-light, 0 0 10px color-mix(in oklch, var(--a63-action-primary) 22%, transparent) ) var(--a63-if-dark, 0 0 8px color-mix(in oklch, var(--a63-action-primary) 38%, transparent))"
+    },
+    {
      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])",
      "value": "0 0 10px color-mix(in oklch, var(--a63-action-primary) 22%, transparent)"
     },
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
      "value": "0 0 8px color-mix(in oklch, var(--a63-action-primary) 38%, transparent)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
-     "value": "var( --a63-if-light, 0 0 10px color-mix(in oklch, var(--a63-action-primary) 22%, transparent) ) var(--a63-if-dark, 0 0 8px color-mix(in oklch, var(--a63-action-primary) 38%, transparent))"
     }
    ]
   },
@@ -27179,6 +27211,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "var(--a63-overlay-radius, var(--radius-xl))"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "var(--a63-overlay-radius, var(--radius-xl))"
     }
    ]
@@ -37835,6 +37871,10 @@
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
     }
    ]
   },
@@ -37852,6 +37892,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))"
     }
    ]
@@ -37871,6 +37915,10 @@
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))"
     }
    ]
   },
@@ -37888,6 +37936,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))"
     }
    ]
@@ -37907,6 +37959,10 @@
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))"
     }
    ]
   },
@@ -37924,6 +37980,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "calc(var(--radius-xl) * 2)"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "calc(var(--radius-xl) * 2)"
     }
    ]
@@ -37943,6 +38003,10 @@
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "calc(var(--corner-radius) * var(--radius-multiplier))"
     }
    ]
   },
@@ -37960,6 +38024,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
     }
    ]
@@ -38033,6 +38101,10 @@
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))"
     }
    ]
   },
@@ -38051,6 +38123,10 @@
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
+     "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))"
     }
    ]
   },
@@ -38068,6 +38144,10 @@
    "values": [
     {
      "scope": ":root",
+     "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-radius]",
      "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))"
     }
    ]
@@ -39980,15 +40060,27 @@
      "value": "calc(40px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(40px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(40px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(40px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(40px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(40px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(40px * var(--typography-scale, 1))"
     }
    ]
@@ -40014,15 +40106,27 @@
      "value": "calc(44px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(44px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(44px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(44px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(44px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(44px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(44px * var(--typography-scale, 1))"
     }
    ]
@@ -40048,15 +40152,27 @@
      "value": "calc(56px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(56px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(56px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(56px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(56px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(56px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(56px * var(--typography-scale, 1))"
     }
    ]
@@ -40082,15 +40198,27 @@
      "value": "calc(60px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(60px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(60px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(60px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(60px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(60px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(60px * var(--typography-scale, 1))"
     }
    ]
@@ -40124,15 +40252,27 @@
      "value": "calc(21px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(21px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(19px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(20px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(21px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(21px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(20px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(19px * var(--typography-scale, 1))"
     }
    ]
@@ -40166,15 +40306,27 @@
      "value": "calc(26px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(26px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(24px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(25px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(26px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(26px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(25px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(24px * var(--typography-scale, 1))"
     }
    ]
@@ -40200,15 +40352,27 @@
      "value": "calc(11px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(11px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(11px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(11px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(11px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(11px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(11px * var(--typography-scale, 1))"
     }
    ]
@@ -40234,15 +40398,27 @@
      "value": "calc(13px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(13px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(13px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(13px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(13px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(13px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(13px * var(--typography-scale, 1))"
     }
    ]
@@ -40276,15 +40452,27 @@
      "value": "calc(24px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(24px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(21px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(23px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(24px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(24px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(23px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(21px * var(--typography-scale, 1))"
     }
    ]
@@ -40318,15 +40506,27 @@
      "value": "calc(30px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(30px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(26px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(29px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(30px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(30px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(29px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(26px * var(--typography-scale, 1))"
     }
    ]
@@ -40360,15 +40560,27 @@
      "value": "calc(27px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(27px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(23px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(25px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(27px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(27px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(25px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(23px * var(--typography-scale, 1))"
     }
    ]
@@ -40402,15 +40614,27 @@
      "value": "calc(34px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(34px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(29px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(31px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(34px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(34px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(31px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(29px * var(--typography-scale, 1))"
     }
    ]
@@ -40444,15 +40668,27 @@
      "value": "calc(30px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(30px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(26px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(28px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(30px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(30px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(28px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(26px * var(--typography-scale, 1))"
     }
    ]
@@ -40486,15 +40722,27 @@
      "value": "calc(38px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(38px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(33px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(35px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(38px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(38px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(35px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(33px * var(--typography-scale, 1))"
     }
    ]
@@ -40528,15 +40776,27 @@
      "value": "calc(34px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(34px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(28px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(31px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(34px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(34px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(31px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(28px * var(--typography-scale, 1))"
     }
    ]
@@ -40570,15 +40830,27 @@
      "value": "calc(43px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(43px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(35px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(39px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(43px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(43px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(39px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(35px * var(--typography-scale, 1))"
     }
    ]
@@ -40612,15 +40884,27 @@
      "value": "calc(38px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(38px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(31px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(35px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(38px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(38px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(35px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(31px * var(--typography-scale, 1))"
     }
    ]
@@ -40654,15 +40938,27 @@
      "value": "calc(48px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(48px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(39px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(44px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(48px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(48px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(44px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(39px * var(--typography-scale, 1))"
     }
    ]
@@ -40696,15 +40992,27 @@
      "value": "calc(43px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(43px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(35px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(39px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(43px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(43px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(39px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(35px * var(--typography-scale, 1))"
     }
    ]
@@ -40738,15 +41046,27 @@
      "value": "calc(54px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(54px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(44px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(49px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(54px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(54px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(49px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(44px * var(--typography-scale, 1))"
     }
    ]
@@ -40780,15 +41100,27 @@
      "value": "calc(49px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(49px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(39px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(44px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(49px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(49px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(44px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(39px * var(--typography-scale, 1))"
     }
    ]
@@ -40822,15 +41154,27 @@
      "value": "calc(61px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(61px * var(--typography-scale, 1))"
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(49px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(55px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(61px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(61px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(55px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(49px * var(--typography-scale, 1))"
     }
    ]
@@ -40856,15 +41200,27 @@
      "value": "calc(15px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(15px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(15px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(15px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(15px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(15px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(15px * var(--typography-scale, 1))"
     }
    ]
@@ -40890,15 +41246,27 @@
      "value": "calc(23px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(23px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(23px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(23px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(23px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(23px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(23px * var(--typography-scale, 1))"
     }
    ]
@@ -40928,15 +41296,27 @@
      "value": "calc(17px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(16px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-a63-type-scale]",
      "value": "calc(17px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(17px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(17px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(17px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(16px * var(--typography-scale, 1))"
     }
    ]
@@ -40966,15 +41346,27 @@
      "value": "calc(26px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(24px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-a63-type-scale]",
      "value": "calc(26px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(26px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(26px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(26px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(24px * var(--typography-scale, 1))"
     }
    ]
@@ -41048,15 +41440,27 @@
      "value": "calc(13px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(13px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(13px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(13px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(13px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(13px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(13px * var(--typography-scale, 1))"
     }
    ]
@@ -41082,15 +41486,27 @@
      "value": "calc(20px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(20px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(20px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(20px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(20px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(20px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(20px * var(--typography-scale, 1))"
     }
    ]
@@ -41120,15 +41536,27 @@
      "value": "calc(19px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(19px * var(--typography-scale, 1))"
-    },
-    {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(18px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(18px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(19px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(19px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(18px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(18px * var(--typography-scale, 1))"
     }
    ]
@@ -41158,15 +41586,27 @@
      "value": "calc(24px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
-     "value": "calc(24px * var(--typography-scale, 1))"
-    },
-    {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(23px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(23px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(24px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(24px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(23px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(23px * var(--typography-scale, 1))"
     }
    ]
@@ -41192,15 +41632,27 @@
      "value": "calc(12px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(12px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(12px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(12px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(12px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(12px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(12px * var(--typography-scale, 1))"
     }
    ]
@@ -41226,15 +41678,27 @@
      "value": "calc(18px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(18px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='sm']",
+     "scope": "[data-a63-type-scale]",
      "value": "calc(18px * var(--typography-scale, 1))"
     },
     {
-     "scope": "[data-window-size='xs']",
+     "scope": "[data-a63-type-scale]",
+     "value": "calc(18px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]",
+     "value": "calc(18px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]",
+     "value": "calc(18px * var(--typography-scale, 1))"
+    },
+    {
+     "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]",
      "value": "calc(18px * var(--typography-scale, 1))"
     }
    ]

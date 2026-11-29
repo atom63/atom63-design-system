@@ -12,6 +12,9 @@
  * [data-a63-radius] sets the multiplier the whole --radius-* scale (foundation/
  * radius.css) already multiplies by, so one attribute rescales every corner.
  * `default` = 1 restates the foundation default so a subtree can override back.
+ * The --radius-* ramp is computed on :root, so every token built on the
+ * multiplier is declared again on [data-a63-radius]: a nested scope recomputes
+ * the ramp instead of inheriting the corners :root resolved.
  */
 :root {
   --a63-avatar-radius: 50%;
@@ -36,4 +39,24 @@
 [data-a63-radius='round'] {
   --a63-avatar-radius: 50%;
   --radius-multiplier: 1.5;
+}
+
+[data-a63-radius] {
+  --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+  --radius-2xs: calc(var(--corner-radius) * 0.2 * var(--radius-multiplier));
+  --radius-xs: calc(var(--corner-radius) * 0.4 * var(--radius-multiplier));
+  --radius-sm: calc(var(--corner-radius) * 0.6 * var(--radius-multiplier));
+  --radius-md: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+  --radius-lg: calc(var(--corner-radius) * var(--radius-multiplier));
+  --radius-xl: calc(var(--corner-radius) * 1.4 * var(--radius-multiplier));
+  --radius-2xl: calc(var(--corner-radius) * 1.8 * var(--radius-multiplier));
+  --radius-3xl: calc(var(--corner-radius) * 2.2 * var(--radius-multiplier));
+  --radius-4xl: calc(var(--corner-radius) * 2.6 * var(--radius-multiplier));
+  --radius-full: calc(var(--radius-xl) * 2);
+  --a63-radius-control: var(--radius-lg);
+  --a63-action-control-radius: var(--a63-control-radius);
+  --a63-control-radius: var(--a63-radius-control);
+  --a63-toggle-radius: var(--a63-control-radius);
+  --a63-trigger-radius: var(--a63-control-radius);
+  --a63-widget-radius: var(--a63-overlay-radius, var(--radius-xl));
 }
