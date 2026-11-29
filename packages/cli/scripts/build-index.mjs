@@ -415,13 +415,25 @@ function swiftColorNames() {
 function tokens() {
   const manifest = JSON.parse(read('packages/styles/generated/atom63.tokens.json'))
   const swift = swiftColorNames()
+  const publicTier = manifest.publicTier ?? {}
   const byVar = new Map()
   for (const entry of manifest.entries) {
+    const tier = publicTier[entry.cssVar]
     const token = byVar.get(entry.cssVar) ?? {
       cssVar: entry.cssVar,
       figma: null,
       layer: entry.layer,
       swift: swift.get(entry.cssVar) ?? null,
+      tier: entry.tier,
+      lifecycle: entry.lifecycle,
+      ...(tier
+        ? {
+            group: tier.group,
+            ...(tier.role ? { role: tier.role } : {}),
+            description: tier.description,
+            ...(tier.readOnly ? { readOnly: true } : {}),
+          }
+        : {}),
       type: entry.type,
       values: [],
     }

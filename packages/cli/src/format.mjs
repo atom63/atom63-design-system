@@ -39,6 +39,16 @@ function exampleSource(data) {
 
 function tokenDetail(data) {
   const lines = [`${data.cssVar}  (${data.type}, ${data.layer} layer)`]
+  if (data.tier === 'public') {
+    lines.push(
+      `Public${data.readOnly ? ', read-only' : ''} (${data.lifecycle})${data.role ? `: the shadcn \`${data.role}\` role` : ''}`
+    )
+    if (data.description) lines.push(data.description)
+  } else if (data.tier === 'internal') {
+    lines.push(
+      'Internal: an implementation detail that can change in any release. Use a public token.'
+    )
+  }
   if (data.figma) lines.push(`Figma: ${data.figma.collection} / ${data.figma.path}`)
   if (data.swift) lines.push(`Swift: ${data.swift}`)
   lines.push('Values:')

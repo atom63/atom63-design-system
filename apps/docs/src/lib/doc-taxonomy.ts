@@ -80,7 +80,7 @@ export const SECTION_ORDER: Partial<Record<PageSection, string[]>> = {
     'pattern-mdx-blocks',
     'pattern-templates',
   ],
-  theme: ['theme-overview', 'theme-system'],
+  theme: ['theme-overview', 'theme-system', 'theme-extending'],
 }
 
 export const DOC_AREA_DEFAULTS: Record<DocAreaId, string> = {

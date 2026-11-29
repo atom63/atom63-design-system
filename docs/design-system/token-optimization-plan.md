@@ -90,6 +90,13 @@
 
 ### T1-1 定清单和命名
 
+> **状态（2026-11-29）：已做。** 和原方案有一处不同：`tier` 没有写进各个 DTCG 源文件，
+> 而是集中在一份清单 `packages/styles/src/tokens/public-tier.json`（59 个，分五组：语义角色、品牌色阶、
+> 刻度旋钮、环境、媒体）。manifest 是从生成后的 CSS 读出来的，公开 token 又分散在十几个源文件和
+> 非 DTCG 的 CSS 里，一份清单更好审，也能直接给文档和消费方读。
+> 相比原清单多了 `text-accent`、`text-danger`、`selected-*` 和四个 `safe-area-*`（只读）：
+> 模板和 AGENTS.md 规则本来就让消费方用它们。种子 token 等 T2。文档页是 Themes → Extending。
+
 - **做什么：**
   - 在 DTCG 源头加一个扩展字段 `io.atom63.tier`，取值 `public` 或 `internal`。
     生成器把它写进 manifest，`atom63 token` 和文档都显示出来。
@@ -111,6 +118,8 @@
 
 ### T1-2 cascade layer：消费方的覆盖一定生效
 
+> **状态（2026-11-29）：未做。** 按“已定的决定”第 3 条，它要和 F1a 同一个 minor 发，发之前在 atom63-vite 跑视觉对比。
+
 - **做什么：**
   - 所有 token 声明（foundation、semantic、contract、theme）包进一个具名 layer，
     并在入口最前面声明顺序：`@layer a63.tokens, a63.themes, theme, base, components, utilities;`。
@@ -126,6 +135,10 @@
 - **changeset：** `@atom63/styles` minor，写明 layer 顺序。
 
 ### T1-3 `internal-token` 规则
+
+> **状态（2026-11-29）：已做。** “组件包之外”在本仓库指 `packages/templates/src` 和
+> `examples/dashboard/src`，两处当前零命中。读写只读的公开 token（品牌色阶、safe-area）也报。
+> 对 atom63-vite 跑一次放到 T5b（规则移植到 `atom63 check`）时做。
 
 - **做什么：** `check:craft` 加一条规则 `internal-token`：
   在组件包之外的代码里，读或写 `tier: internal` 的 token 时给警告，并提示最接近的公开 token。
