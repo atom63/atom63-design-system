@@ -308,7 +308,7 @@ lines.push(
   ''
 )
 lines.push(
-  `Thresholds (\`benchmarks/replication/thresholds.json\`): at most ${thresholds.maxEscapes} escapes, fidelity at least ${percent(thresholds.minFidelity)}, ${thresholds.maxAxe} axe violations, no overflow.`,
+  `Thresholds (\`benchmarks/replication/thresholds.json\`): at most ${thresholds.maxEscapes} escapes, ${thresholds.maxAxe} axe violations, no overflow${typeof thresholds.minFidelity === 'number' ? `, fidelity at least ${percent(thresholds.minFidelity)}` : '; structural fidelity is reported but does not gate'}. The launch bar is every screen meeting them.`,
   ''
 )
 lines.push(

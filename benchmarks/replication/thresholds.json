@@ -1,5 +1,5 @@
 {
   "maxEscapes": 2,
-  "minFidelity": 0.9,
-  "maxAxe": 0
+  "maxAxe": 0,
+  "minFidelity": null
 }

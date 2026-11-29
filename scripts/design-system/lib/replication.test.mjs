@@ -102,6 +102,11 @@ test('thresholds name each reason a screen misses them', () => {
   const missed = meetsThresholds({ axe: 1, escapeCount: 3, fidelity: 0.5, overflow: 2 }, thresholds)
   assert.equal(missed.pass, false)
   assert.equal(missed.reasons.length, 4)
+  const reportOnly = { maxAxe: 0, maxEscapes: 2, minFidelity: null }
+  assert.equal(
+    meetsThresholds({ axe: 0, escapeCount: 0, fidelity: 0.5, overflow: 0 }, reportOnly).pass,
+    true
+  )
 })
 
 test('matchers: /…/flags is a regular expression, anything else exact text', () => {

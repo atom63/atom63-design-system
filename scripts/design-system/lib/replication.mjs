@@ -259,13 +259,14 @@ export function fidelity(results) {
 /**
  * Whether a screen meets the release thresholds.
  * @param {{ escapeCount: number, fidelity: number, axe: number, overflow: number, gaps?: unknown[] }} screen
- * @param {{ maxEscapes: number, minFidelity: number, maxAxe: number }} thresholds
+ * @param {{ maxEscapes: number, minFidelity?: number | null, maxAxe: number }} thresholds
  */
 export function meetsThresholds(screen, thresholds) {
   const reasons = []
   if (screen.escapeCount > thresholds.maxEscapes)
     reasons.push(`${screen.escapeCount} escapes (max ${thresholds.maxEscapes})`)
-  if (screen.fidelity < thresholds.minFidelity)
+  // Structural fidelity saturates quickly, so it is reported and gates only when a minimum is set.
+  if (typeof thresholds.minFidelity === 'number' && screen.fidelity < thresholds.minFidelity)
     reasons.push(
       `fidelity ${Math.round(screen.fidelity * 100)}% (min ${Math.round(thresholds.minFidelity * 100)}%)`
     )

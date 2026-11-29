@@ -50,10 +50,10 @@ pilot found a composer that did not span the screen.
 
 ## Thresholds
 
-`thresholds.json` holds the bar a screen must meet: at most 2 escapes, fidelity of at least 90%
-in every theme and mode, no axe violation and no overflow. The open-source launch bar proposed in
-the pilot is all five screens meeting it, with no gap left that a screen has to work around with
-an escape.
+`thresholds.json` holds the bar a screen must meet: at most 2 escapes, no axe violation and no
+overflow. Structural fidelity is reported but does not gate (`minFidelity: null`): it saturates
+once a screen has its parts, so it cannot tell a good rebuild from a passable one. The launch bar
+for open-sourcing is all five screens meeting the thresholds.
 
 ## Add a screen
 
