@@ -2,6 +2,7 @@
 
 import {
   type TableAlign,
+  type TableEmphasisLevel,
   type TableSize,
   type TableSizeAlias,
   type TableStickyEdge,
@@ -232,11 +233,15 @@ export type TableCellProps = Omit<React.ComponentProps<'td'>, 'align'> & {
   /** Lets long text (a description, a URL, CJK) wrap onto more lines, up to about 40
    *  characters wide, instead of widening the table. Cells stay on one line by default. */
   wrap?: boolean
+  /** `strong` draws a row's key column (a name, a title) at the medium weight; `muted` draws a
+   *  secondary value (a date, an id) in secondary text. Unset for ordinary cells. */
+  emphasis?: TableEmphasisLevel
 }
 
 export function TableCell({
   align,
   className,
+  emphasis,
   sticky,
   wrap,
   ...props
@@ -245,6 +250,7 @@ export function TableCell({
     <td
       className={cn('a63-Table-cell', className)}
       data-align={align === 'end' ? 'end' : undefined}
+      data-emphasis={emphasis}
       data-slot="table-cell"
       data-sticky={sticky}
       data-wrap={wrap ? '' : undefined}

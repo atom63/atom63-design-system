@@ -12,11 +12,13 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // ItemGroup surface (card/muted, data-surface) fills an inset group: card (the default) is the panel
 // fill for a grey page, muted is the grey fill for a white page. A selected or current row follows
 // tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the
-// opt-in primary wash with accent text.
+// opt-in primary wash with accent text. tone destructive draws a row that does something
+// irreversible (Sign out, Delete account) in the danger text color, its title and icons included;
+// selected, it takes the neutral fill.
 
 export const itemVariants = ['default', 'outline', 'muted'] as const
 export const itemSizes = ['md', 'sm', 'xs'] as const
-export const itemTones = ['neutral', 'accent'] as const
+export const itemTones = ['neutral', 'accent', 'destructive'] as const
 export const itemMediaVariants = ['default', 'icon', 'image'] as const
 export const itemMediaAspects = ['square', 'portrait', 'landscape'] as const
 export const itemGroupVariants = ['default', 'inset'] as const

@@ -616,82 +616,42 @@
       "score": {
         "axe": 0,
         "errors": 0,
-        "escapeCount": 3,
+        "escapeCount": 0,
         "failedChecks": [],
         "fidelity": 1,
-        "overflow": 0
+        "overflow": 0,
+        "visual": 85,
+        "visualSpread": 2
       },
       "source": {
-        "escapes": [
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "rule": "raw-control",
-            "line": 123,
-            "match": "<a>"
-          },
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "rule": "component-override",
-            "line": 258,
-            "match": "TableCell font-medium"
-          },
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "rule": "component-override",
-            "line": 259,
-            "match": "TableCell text-muted-foreground"
-          }
-        ],
+        "escapes": [],
         "byRule": {
           "craft": 0,
           "literal-color": 0,
           "inline-style": 0,
           "arbitrary-value": 0,
           "arbitrary-selector": 0,
-          "raw-control": 1,
-          "component-override": 2,
+          "raw-control": 0,
+          "component-override": 0,
           "off-system-import": 0,
           "custom-css": 0
         },
-        "escapeCount": 3,
-        "gaps": [
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "line": 95,
-            "text": "no Stat (label, value, delta) component; the KPI tile is composed from Card and text utilities."
-          },
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "line": 122,
-            "text": "SidebarHeader has no product-name or brand slot, so the home link is a raw anchor."
-          },
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "line": 256,
-            "text": "Table has no emphasis for a row's key column or muted secondary cells, so the cells take type and color utilities."
-          }
-        ],
+        "escapeCount": 0,
+        "gaps": [],
         "loc": 260,
-        "components": 28,
-        "share": 0.9574468085106383
+        "components": 29,
+        "share": 0.96
       },
       "verdict": {
-        "pass": false,
-        "reasons": [
-          "3 escapes (max 2)"
-        ]
+        "pass": true,
+        "reasons": []
       }
     },
     {
       "id": "desktop-inbox",
       "renders": [
         {
-          "axe": [
-            {
-              "id": "color-contrast",
-              "nodes": 4
-            }
-          ],
+          "axe": [],
           "checks": [
             {
               "found": 1,
@@ -833,12 +793,7 @@
           "theme": "modern"
         },
         {
-          "axe": [
-            {
-              "id": "color-contrast",
-              "nodes": 4
-            }
-          ],
+          "axe": [],
           "checks": [
             {
               "found": 1,
@@ -980,12 +935,7 @@
           "theme": "aqua"
         },
         {
-          "axe": [
-            {
-              "id": "color-contrast",
-              "nodes": 4
-            }
-          ],
+          "axe": [],
           "checks": [
             {
               "found": 1,
@@ -1127,12 +1077,7 @@
           "theme": "retro"
         },
         {
-          "axe": [
-            {
-              "id": "color-contrast",
-              "nodes": 2
-            }
-          ],
+          "axe": [],
           "checks": [
             {
               "found": 1,
@@ -1275,12 +1220,14 @@
         }
       ],
       "score": {
-        "axe": 4,
+        "axe": 0,
         "errors": 0,
         "escapeCount": 2,
         "failedChecks": [],
         "fidelity": 1,
-        "overflow": 0
+        "overflow": 0,
+        "visual": 83,
+        "visualSpread": 1
       },
       "source": {
         "escapes": [
@@ -1319,22 +1266,15 @@
             "file": "src/screens/desktop-inbox.tsx",
             "line": 132,
             "text": "Item has no meta slot beside the title, so the time and unread dot are a flex row."
-          },
-          {
-            "file": "src/screens/desktop-inbox.tsx",
-            "line": 150,
-            "text": "the neutral selected fill is the same muted grey as the AppView panel, so the selected row needs tone=\"accent\" to show."
           }
         ],
-        "loc": 249,
+        "loc": 248,
         "components": 22,
         "share": 0.9459459459459459
       },
       "verdict": {
-        "pass": false,
-        "reasons": [
-          "4 axe violations"
-        ]
+        "pass": true,
+        "reasons": []
       }
     },
     {
@@ -1995,7 +1935,9 @@
         "escapeCount": 0,
         "failedChecks": [],
         "fidelity": 1,
-        "overflow": 0
+        "overflow": 0,
+        "visual": 83,
+        "visualSpread": 3
       },
       "source": {
         "escapes": [],
@@ -2011,13 +1953,7 @@
           "custom-css": 0
         },
         "escapeCount": 0,
-        "gaps": [
-          {
-            "file": "src/screens/phone-chat.tsx",
-            "line": 53,
-            "text": "AppView bottomBar lays its content out in a row without stretching it, so the composer shrinks to its content unless the wrapper sets w-full."
-          }
-        ],
+        "gaps": [],
         "loc": 107,
         "components": 9,
         "share": 1
@@ -2485,7 +2421,9 @@
         "escapeCount": 0,
         "failedChecks": [],
         "fidelity": 1,
-        "overflow": 0
+        "overflow": 0,
+        "visual": 85,
+        "visualSpread": 2
       },
       "source": {
         "escapes": [],
@@ -2506,11 +2444,6 @@
             "file": "src/screens/phone-onboarding.tsx",
             "line": 30,
             "text": "no illustration or spot-art primitive for empty and first-run screens; the shapes are composed from category utilities."
-          },
-          {
-            "file": "src/screens/phone-onboarding.tsx",
-            "line": 51,
-            "text": "AppView bottomBar does not stretch its content (see phone-chat); the wrapper sets w-full."
           }
         ],
         "loc": 88,
@@ -3097,63 +3030,42 @@
       "score": {
         "axe": 0,
         "errors": 0,
-        "escapeCount": 2,
+        "escapeCount": 0,
         "failedChecks": [],
         "fidelity": 1,
-        "overflow": 0
+        "overflow": 0,
+        "visual": 84,
+        "visualSpread": 3
       },
       "source": {
-        "escapes": [
-          {
-            "file": "src/screens/phone-settings.tsx",
-            "rule": "raw-control",
-            "line": 42,
-            "match": "<a>"
-          },
-          {
-            "file": "src/screens/phone-settings.tsx",
-            "rule": "component-override",
-            "line": 220,
-            "match": "ItemTitle text-destructive-text"
-          }
-        ],
+        "escapes": [],
         "byRule": {
           "craft": 0,
           "literal-color": 0,
           "inline-style": 0,
           "arbitrary-value": 0,
           "arbitrary-selector": 0,
-          "raw-control": 1,
-          "component-override": 1,
+          "raw-control": 0,
+          "component-override": 0,
           "off-system-import": 0,
           "custom-css": 0
         },
-        "escapeCount": 2,
+        "escapeCount": 0,
         "gaps": [
           {
             "file": "src/screens/phone-settings.tsx",
-            "line": 29,
-            "text": "no TabBar component; the tab bar is a copy-paste block, so this screen rebuilds it from raw links."
-          },
-          {
-            "file": "src/screens/phone-settings.tsx",
-            "line": 59,
+            "line": 37,
             "text": "ItemMedia variant=\"icon\" has no hue prop, and a solid category fill has no paired foreground token, so the tile uses the subtle pair through utilities."
           },
           {
             "file": "src/screens/phone-settings.tsx",
-            "line": 110,
+            "line": 88,
             "text": "no section header for an inset group; the group caption is a plain styled paragraph."
-          },
-          {
-            "file": "src/screens/phone-settings.tsx",
-            "line": 217,
-            "text": "Item has no destructive tone, so the sign-out row colours its own text."
           }
         ],
-        "loc": 214,
-        "components": 12,
-        "share": 0.84375
+        "loc": 192,
+        "components": 13,
+        "share": 0.875
       },
       "verdict": {
         "pass": true,
@@ -3164,6 +3076,7 @@
   "thresholds": {
     "maxEscapes": 2,
     "maxAxe": 0,
-    "minFidelity": null
+    "minFidelity": null,
+    "minVisual": 80
   }
 }

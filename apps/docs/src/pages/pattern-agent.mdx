@@ -65,22 +65,21 @@ export function AgentDemo() {
         {state.messages.map(message =>
           message.role === 'system' ? null : (
             <ChatMessage
+              actions={
+                message.status === 'error' && message.error?.retryable ? (
+                  <Button onClick={() => void runtime.retry(message.id)} size="xs" tone="muted" variant="ghost">
+                    Retry
+                  </Button>
+                ) : undefined
+              }
+              error={message.status === 'error' ? message.error?.message : undefined}
               from={message.role}
               key={message.id}
               streaming={message.status === 'streaming'}
             >
-              {message.status === 'error' ? (
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-destructive">{message.error?.message}</span>
-                  {message.error?.retryable && (
-                    <Button onClick={() => void runtime.retry(message.id)} size="xs" variant="outline">
-                      Retry
-                    </Button>
-                  )}
-                </span>
-              ) : (
-                getMessageText(message) || <ChatTypingIndicator />
-              )}
+              {message.status === 'error'
+                ? getMessageText(message)
+                : getMessageText(message) || <ChatTypingIndicator />}
             </ChatMessage>
           )
         )}
@@ -136,7 +135,7 @@ pnpm add @atom63/agent
   </div>
 </ExampleContainer>
 
-The demo runs on a fake transport that streams a canned reply. Type a message containing "fail" to see a failed run and its retry. The transcript and the field are the chat components from `@atom63/ui-react` (ChatMessageList, ChatMessage, ChatTypingIndicator and ChatComposer); they take plain props, so `@atom63/ui-react` does not depend on the runtime. The chat-panel block and the chat-page template (`atom63 template chat-panel`) build a whole assistant surface from them.
+The demo runs on a fake transport that streams a canned reply. Type a message containing "fail" to see a failed run: ChatMessage's `error` prop shows the reason under the reply, and its actions row offers the retry. The transcript and the field are the chat components from `@atom63/ui-react` (ChatMessageList, ChatMessage, ChatTypingIndicator and ChatComposer); they take plain props, so `@atom63/ui-react` does not depend on the runtime. The chat-panel block and the chat-page template (`atom63 template chat-panel`) build a whole assistant surface from them.
 
 ## The runtime
 

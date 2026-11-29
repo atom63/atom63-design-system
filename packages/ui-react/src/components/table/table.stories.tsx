@@ -274,6 +274,33 @@ export const Plain: Story = {
   ),
 }
 
+/* emphasis: the key column at the medium weight, a secondary column in
+   secondary text. */
+export const CellEmphasis: Story = {
+  render: () => (
+    <div style={{ width: 480 }}>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Customer</TableHead>
+            <TableHead>Invoice</TableHead>
+            <TableHead align="end">Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map(r => (
+            <TableRow key={r.invoice}>
+              <TableCell emphasis="strong">{r.method}</TableCell>
+              <TableCell emphasis="muted">{r.invoice}</TableCell>
+              <TableCell align="end">{r.amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  ),
+}
+
 /* size="sm" with row checkboxes: the checkbox keeps its hit area but no longer
    sets the row height. */
 export const SelectableRows: Story = {

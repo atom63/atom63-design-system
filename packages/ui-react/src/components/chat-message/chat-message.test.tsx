@@ -62,4 +62,31 @@ describe('ChatMessage', () => {
     expect(message).toHaveAttribute('aria-busy', 'true')
     expect(message).toHaveAttribute('data-streaming', '')
   })
+
+  it('shows why a reply failed and marks the error state', () => {
+    const { container, rerender } = render(
+      <ChatMessage error="The connection was lost." from="assistant">
+        Compared with last year
+      </ChatMessage>
+    )
+    const message = screen.getByRole('article', { name: 'Assistant' })
+    expect(message).toHaveAttribute('data-state', 'error')
+    expect(container.querySelector('[data-slot="chat-message-error"]')).toHaveTextContent(
+      'The connection was lost.'
+    )
+    expect(message).toHaveTextContent('Compared with last year')
+
+    rerender(<ChatMessage error="Something went wrong." from="assistant" />)
+    expect(container.querySelector('[data-slot="chat-message-content"]')).toBeNull()
+    rerender(
+      <ChatMessage error="Something went wrong." from="assistant">
+        {''}
+      </ChatMessage>
+    )
+    expect(container.querySelector('[data-slot="chat-message-content"]')).toBeNull()
+
+    rerender(<ChatMessage from="assistant">Hi</ChatMessage>)
+    expect(message).toHaveAttribute('data-state', 'rest')
+    expect(container.querySelector('[data-slot="chat-message-error"]')).toBeNull()
+  })
 })

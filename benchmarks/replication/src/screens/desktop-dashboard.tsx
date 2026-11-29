@@ -20,6 +20,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  Stat,
   Table,
   TableBody,
   TableCell,
@@ -29,8 +30,6 @@ import {
 } from '@atom63/ui-react'
 import { Chart } from '@atom63/ui-react/chart'
 import {
-  ArrowDownRight,
-  ArrowUpRight,
   BarChart3,
   CreditCard,
   FileText,
@@ -92,21 +91,20 @@ const compact = new Intl.NumberFormat('en-US', {
   style: 'currency',
 })
 
-/* gap: no Stat (label, value, delta) component; the KPI tile is composed from Card and text utilities. */
 function Kpi({ delta, label, up, value }: (typeof kpis)[number]) {
-  const Arrow = up ? ArrowUpRight : ArrowDownRight
   return (
     <Card data-replication="kpi" padding="none">
-      <CardContent className="flex flex-col gap-1" padding="md">
-        <CardDescription>{label}</CardDescription>
-        <span className="text-title-1-strong tabular-nums">{value}</span>
-        <span
-          className={`flex items-center gap-1 text-sm ${up ? 'text-success' : 'text-destructive-text'}`}
-        >
-          <Arrow aria-hidden className="size-4" />
-          {delta}
-          <span className="text-muted-foreground">vs last month</span>
-        </span>
+      <CardContent padding="md">
+        <Stat
+          change={{
+            direction: up ? 'up' : 'down',
+            text: delta,
+            tone: up ? 'positive' : 'negative',
+          }}
+          comparison="vs last month"
+          label={label}
+          value={value}
+        />
       </CardContent>
     </Card>
   )
@@ -119,10 +117,11 @@ export function DesktopDashboard() {
       <Sidebar collapsible="icon">
         <nav aria-label="Main" className="contents">
           <SidebarHeader>
-            {/* gap: SidebarHeader has no product-name or brand slot, so the home link is a raw anchor. */}
-            <a className="text-foreground truncate px-2 font-semibold" href="#overview">
-              Ledgerly
-            </a>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton render={<a href="#overview">Ledgerly</a>} size="lg" />
+              </SidebarMenuItem>
+            </SidebarMenu>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
@@ -248,19 +247,18 @@ export function DesktopDashboard() {
                     <TableHead>Customer</TableHead>
                     <TableHead>Date</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="text-end">Amount</TableHead>
+                    <TableHead align="end">Amount</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {transactions.map(row => (
-                    // gap: Table has no emphasis for a row's key column or muted secondary cells, so the cells take type and color utilities.
                     <TableRow key={`${row.customer}-${row.date}`}>
-                      <TableCell className="font-medium">{row.customer}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.date}</TableCell>
+                      <TableCell emphasis="strong">{row.customer}</TableCell>
+                      <TableCell emphasis="muted">{row.date}</TableCell>
                       <TableCell>
                         <Badge variant={statusVariant[row.status]}>{row.status}</Badge>
                       </TableCell>
-                      <TableCell className="text-end tabular-nums">{row.amount}</TableCell>
+                      <TableCell align="end">{row.amount}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

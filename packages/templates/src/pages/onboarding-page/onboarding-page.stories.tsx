@@ -3,8 +3,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   landmarkParameters,
   phoneGlobals,
+  tabletGlobals,
   ThemeMatrix,
   themeMatrixParameters,
+  wideGlobals,
 } from '../../story-matrix'
 import { OnboardingPage } from './onboarding-page'
 
@@ -21,6 +23,10 @@ type Story = StoryObj<typeof meta>
 export const Desktop: Story = {}
 
 export const Phone: Story = { globals: phoneGlobals }
+
+export const Tablet: Story = { globals: tabletGlobals }
+
+export const Wide: Story = { globals: wideGlobals }
 
 export const Themes: Story = {
   parameters: themeMatrixParameters,

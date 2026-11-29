@@ -17,11 +17,15 @@ export const REQUIRED_STORIES = ['Desktop', 'Phone', 'Themes']
  */
 export const RESPONSIVE_TEMPLATES = new Set([
   'app-shell',
+  'auth-card',
+  'chat-page',
+  'chat-panel',
   'dashboard-page',
   'data-table-section',
   'empty-state',
   'filter-bar',
   'list-page',
+  'onboarding-page',
   'page-header',
   'settings-page',
   'settings-section',

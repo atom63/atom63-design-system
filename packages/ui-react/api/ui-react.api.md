@@ -153,9 +153,13 @@ import { SidebarState } from '@atom63/ui-foundation';
 import { SidebarVariant } from '@atom63/ui-foundation';
 import { Slider as Slider_2 } from '@base-ui/react/slider';
 import { SliderTone } from '@atom63/ui-foundation';
+import { StatDirection } from '@atom63/ui-foundation';
+import { StatTone } from '@atom63/ui-foundation';
 import { Switch as Switch_2 } from '@base-ui/react/switch';
 import { SwitchSize } from '@atom63/ui-foundation';
+import { TabBarTone } from '@atom63/ui-foundation';
 import { TableAlign } from '@atom63/ui-foundation';
+import { TableEmphasisLevel } from '@atom63/ui-foundation';
 import { TableSize } from '@atom63/ui-foundation';
 import { TableSizeAlias } from '@atom63/ui-foundation';
 import { TableStickyEdge } from '@atom63/ui-foundation';
@@ -802,6 +806,8 @@ export type ChatMessageProps = React$1.ComponentProps<'article'> & {
     actions?: React$1.ReactNode;
     appearance?: ChatMessageAppearance;
     avatar?: React$1.ReactNode;
+    error?: React$1.ReactNode;
+    errorIcon?: React$1.ReactNode;
     label?: string;
     streaming?: boolean;
 };
@@ -2791,6 +2797,25 @@ export function SliderValue(input: Slider_2.Value.Props): React$1.ReactElement;
 export function Spinner(input: React$1.ComponentProps<'svg'>): React$1.ReactElement;
 
 // @public (undocumented)
+export function Stat(input: StatProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface StatChange {
+    direction: StatDirection;
+    text: string;
+    tone?: StatTone;
+}
+
+// @public (undocumented)
+export type StatProps = Omit<React$1.ComponentProps<'dl'>, 'children'> & {
+    label: React$1.ReactNode;
+    value: React$1.ReactNode;
+    change?: StatChange;
+    comparison?: React$1.ReactNode;
+    icon?: React$1.ReactNode;
+};
+
+// @public (undocumented)
 export function Switch(input: SwitchProps): React$1.ReactElement;
 
 // @public (undocumented)
@@ -2798,6 +2823,33 @@ export type SwitchProps = Omit<Switch_2.Root.Props, 'className'> & {
     className?: string;
     children?: React$1.ReactNode;
     size?: SwitchSize;
+};
+
+// @public (undocumented)
+export function TabBar(input: TabBarProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface TabBarItem {
+    current?: boolean;
+    // (undocumented)
+    href: string;
+    icon: React$1.ReactNode;
+    // (undocumented)
+    label: string;
+}
+
+// @public (undocumented)
+export type TabBarLinkProps = React$1.AnchorHTMLAttributes<HTMLAnchorElement> & {
+    href: string;
+    'data-slot': 'tab-bar-item';
+};
+
+// @public (undocumented)
+export type TabBarProps = Omit<React$1.ComponentProps<'nav'>, 'children'> & {
+    items: readonly TabBarItem[];
+    label?: string;
+    renderLink?: (props: TabBarLinkProps) => React$1.ReactElement;
+    tone?: TabBarTone;
 };
 
 // @public (undocumented)
@@ -2823,6 +2875,7 @@ export type TableCellProps = Omit<React$1.ComponentProps<'td'>, 'align'> & {
     align?: TableAlign;
     sticky?: TableStickyEdge;
     wrap?: boolean;
+    emphasis?: TableEmphasisLevel;
 };
 
 // @public (undocumented)
