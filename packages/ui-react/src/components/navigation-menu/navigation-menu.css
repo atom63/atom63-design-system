@@ -233,9 +233,11 @@
   outline-offset: calc(-1 * var(--a63-control-focus-ring-width));
 }
 
-/* The current page: a heavier label, so it reads apart from the hover fill. */
+/* The current page: the selected plate, so it reads apart from the hover fill.
+   The weight stays the same, so moving the current page never reflows the row. */
 .a63-NavigationMenu-link[data-active] {
-  font-weight: 600;
+  background: var(--a63-selected-background);
+  color: var(--a63-selected-foreground);
 }
 
 .a63-NavigationMenu-link svg {
