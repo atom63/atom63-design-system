@@ -119,6 +119,18 @@ export const States: Story = {
   ),
 }
 
+/* The visual project hovers the first unchecked radio with the real pointer. */
+export const Hover: Story = {
+  render: States.render,
+  parameters: { visualState: { hover: '[data-slot="radio"]:not([data-checked])' } },
+}
+
+/* The visual project tabs into the first group, which focuses its checked radio. */
+export const FocusVisible: Story = {
+  render: States.render,
+  parameters: { visualState: { focusVisible: '[data-slot="radio"][data-checked]' } },
+}
+
 /* Captured with forced colors on (Windows High Contrast): a checked radio takes
    the system selection colours. */
 export const ForcedColors: Story = { render: States.render }

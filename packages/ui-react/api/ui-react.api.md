@@ -802,6 +802,8 @@ export type ChatMessageProps = React$1.ComponentProps<'article'> & {
     actions?: React$1.ReactNode;
     appearance?: ChatMessageAppearance;
     avatar?: React$1.ReactNode;
+    error?: React$1.ReactNode;
+    errorIcon?: React$1.ReactNode;
     label?: string;
     streaming?: boolean;
 };

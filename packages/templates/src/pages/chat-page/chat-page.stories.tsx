@@ -5,8 +5,10 @@ import {
   checkSafeArea,
   landmarkParameters,
   phoneGlobals,
+  tabletGlobals,
   ThemeMatrix,
   themeMatrixParameters,
+  wideGlobals,
 } from '../../story-matrix'
 import { ChatPage } from './chat-page'
 
@@ -52,6 +54,11 @@ const args = {
 }
 
 export const Desktop: Story = { args }
+
+/* From `md` the conversation list sits beside the chat. */
+export const Tablet: Story = { args, globals: tabletGlobals }
+
+export const Wide: Story = { args, globals: wideGlobals }
 
 /* The top bar owns the top inset; the page column the inline ones and the bottom one, under the composer. */
 export const Phone: Story = {
