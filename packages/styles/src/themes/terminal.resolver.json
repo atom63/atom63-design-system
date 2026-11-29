@@ -296,9 +296,7 @@
               "background": {
                 "$type": "color",
                 "$value": "{surface.light.2}",
-                "$extensions": {
-                  "io.atom63.derive": "color-mix( in oklab, {surface.light.2} 86%, {a63.action.primary} )"
-                }
+                "$description": "A neutral field fill: the phosphor border marks the field, so a blue-tinted fill would read as a field stuck in focus."
               }
             },
             "action": {
