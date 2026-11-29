@@ -62,9 +62,9 @@
   ],
   "summary": {
     "sourceFiles": 57,
-    "declarations": 2336,
-    "uniqueCssVariables": 1222,
-    "figmaMappedDeclarations": 2269,
+    "declarations": 2339,
+    "uniqueCssVariables": 1223,
+    "figmaMappedDeclarations": 2272,
     "publicCssVariables": 62
   },
   "publicTier": {
@@ -13600,6 +13600,57 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": ":root"
+    },
+    {
+      "name": "a63-selection-track-off",
+      "cssVar": "--a63-selection-track-off",
+      "type": "color",
+      "value": "var(--a63-if-light, var(--surface-light-10)) var(--a63-if-dark, var(--surface-dark-9))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "selection/track/off",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--surface-dark-9", "--surface-light-10"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-selection-track-off",
+      "cssVar": "--a63-selection-track-off",
+      "type": "color",
+      "value": "var(--surface-light-10)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "selection/track/off",
+        "mode": "Light"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--surface-light-10"],
+      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])"
+    },
+    {
+      "name": "a63-selection-track-off",
+      "cssVar": "--a63-selection-track-off",
+      "type": "color",
+      "value": "var(--surface-dark-9)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "selection/track/off",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--surface-dark-9"],
+      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
     },
     {
       "name": "a63-shadow-color",

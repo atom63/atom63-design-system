@@ -10,6 +10,7 @@ import {
   ItemGroup,
   ItemHeader,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
 } from './item'
@@ -178,5 +179,19 @@ describe('Item', () => {
     expect(link).toHaveAttribute('data-slot', 'item-title')
     expect(container.querySelectorAll('[role="listitem"]')).toHaveLength(1)
     expect(link.contains(getByRole('button', { name: 'Move' }))).toBe(false)
+  })
+  it('marks an unread row and lays ItemMeta on the title line', () => {
+    const { container } = render(
+      <Item unread>
+        <ItemContent>
+          <ItemTitle>Maya Chen</ItemTitle>
+          <ItemMeta>9:41</ItemMeta>
+        </ItemContent>
+      </Item>
+    )
+    expect(container.querySelector('[data-slot="item"]')).toHaveAttribute('data-unread', '')
+    expect(container.querySelector('[data-slot="item-meta"]')).toHaveTextContent('9:41')
+    const { container: read } = render(<Item />)
+    expect(read.querySelector('[data-slot="item"]')).not.toHaveAttribute('data-unread')
   })
 })

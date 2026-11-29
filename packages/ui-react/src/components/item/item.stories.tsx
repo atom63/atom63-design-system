@@ -9,8 +9,11 @@ import {
   ItemFooter,
   ItemGroup,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
+  Avatar,
+  AvatarFallback,
   Switch,
   UIProvider,
 } from '@atom63/ui-react'
@@ -159,6 +162,63 @@ export const Tones: Story = {
         </ItemGroup>
       ))}
     </div>
+  ),
+}
+
+/* unread and ItemMeta: an inbox list. An unread row takes the strong title
+   weight and its meta leads with an accent dot; the hidden text says so. */
+const conversations = [
+  {
+    from: 'Maya Chen',
+    initials: 'MC',
+    preview: 'The courier picked it up this morning.',
+    time: '9:41',
+    unread: true,
+  },
+  {
+    from: 'Leo Park',
+    initials: 'LP',
+    preview: 'Can we move the review to Thursday?',
+    time: '8:02',
+    unread: true,
+  },
+  {
+    from: 'Billing',
+    initials: 'BI',
+    preview: 'Your November invoice is ready.',
+    time: 'Mon',
+    unread: false,
+  },
+]
+
+export const UnreadAndMeta: Story = {
+  render: () => (
+    <ItemGroup style={{ width: 'min(360px, 100%)' }}>
+      {conversations.map((conversation, index) => (
+        <Item
+          key={conversation.from}
+          render={
+            <a aria-current={index === 0 ? 'true' : undefined} href={`#${conversation.initials}`}>
+              <ItemMedia>
+                <Avatar size="sm">
+                  <AvatarFallback>{conversation.initials}</AvatarFallback>
+                </Avatar>
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>
+                  {conversation.unread ? <span className="sr-only">Unread: </span> : null}
+                  {conversation.from}
+                </ItemTitle>
+                <ItemMeta>{conversation.time}</ItemMeta>
+                <ItemDescription>{conversation.preview}</ItemDescription>
+              </ItemContent>
+            </a>
+          }
+          size="sm"
+          unread={conversation.unread}
+        />
+      ))}
+    </ItemGroup>
   ),
 }
 

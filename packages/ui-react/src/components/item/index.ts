@@ -7,6 +7,7 @@ export {
   ItemGroup,
   ItemHeader,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
 } from './item'

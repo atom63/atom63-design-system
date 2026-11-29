@@ -47,7 +47,7 @@
     ]
   },
   "counts": {
-    "rootValueExports": 446,
+    "rootValueExports": 447,
     "rootTypeExports": 223,
     "packageExportKeys": 88,
     "cssExportKeys": 80
@@ -2396,6 +2396,10 @@
         },
         {
           "name": "ItemMedia",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "ItemMeta",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {

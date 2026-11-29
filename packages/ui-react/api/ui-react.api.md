@@ -1797,11 +1797,15 @@ export type ItemMediaProps = React$1.ComponentProps<'div'> & {
     aspect?: ItemMediaAspect;
 };
 
+// @public
+export function ItemMeta(input: React$1.ComponentProps<'span'>): React$1.ReactElement;
+
 // @public (undocumented)
 export type ItemProps = useRender.ComponentProps<'div'> & {
     variant?: ItemVariant;
     size?: ItemSize | ItemSizeAlias;
     tone?: ItemTone;
+    unread?: boolean;
 };
 
 // @public (undocumented)

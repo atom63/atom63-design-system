@@ -14,7 +14,9 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the
 // opt-in primary wash with accent text. tone destructive draws a row that does something
 // irreversible (Sign out, Delete account) in the danger text color, its title and icons included;
-// selected, it takes the neutral fill.
+// selected, it takes the neutral fill. unread (data-unread) marks a row the reader has not opened
+// yet, as in an inbox: its title takes the strong weight and its ItemMeta leads with an accent dot.
+// ItemMeta is a short trailing value on the title line (a time, a count), in secondary text.
 
 export const itemVariants = ['default', 'outline', 'muted'] as const
 export const itemSizes = ['md', 'sm', 'xs'] as const
@@ -29,6 +31,7 @@ export const itemSlots = [
   'item-media',
   'item-content',
   'item-title',
+  'item-meta',
   'item-description',
   'item-actions',
   'item-header',
