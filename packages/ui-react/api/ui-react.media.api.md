@@ -115,6 +115,7 @@ export interface MediaLightboxItem {
     // (undocumented)
     title: string;
     tracks?: readonly MediaLightboxVideoTrack[];
+    zoomable?: boolean;
 }
 
 // @public

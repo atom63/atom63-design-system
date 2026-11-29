@@ -2,11 +2,12 @@
 
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import type { CSSProperties, FocusEvent, PointerEvent, ReactElement, RefObject } from 'react'
 import { cn } from '../../lib/cn'
 import { CHROME_EXIT_OFFSET, CHROME_IN, CHROME_OUT } from './motion'
 import { Lightbox, useLightboxConfig, useLightboxRefs, useLightboxState } from './parts'
+import { isZoomable } from './slide-media'
 import { isRevealingPointer, useChromeAutoHide, type ChromeAutoHide } from './use-chrome-auto-hide'
 import { SM_BREAKPOINT_PX, useMinWidth } from './use-min-width'
 import { useTouchTap } from './use-touch-tap'
@@ -145,6 +146,7 @@ function PresetFloatingChrome({
         */}
         <div
           className={cn('absolute top-4 right-4 flex items-center gap-1.5', pointerEventsClassName)}
+          data-slot="media-lightbox-controls"
         >
           {/*
             The caller's controls lead the cluster, so the built-in ones keep
@@ -162,25 +164,31 @@ function PresetFloatingChrome({
           ) : null}
           <Lightbox.AppearanceToggle className={lightboxIconButtonClassName('glass')} />
           <Lightbox.Destination className={lightboxIconButtonClassName('glass')} />
-          {/* Zoom's pair shares one capsule — see the divider below. */}
-          <div
-            className={cn(
-              'a63-media-lightbox-on-media flex items-center overflow-hidden',
-              'rounded-full'
-            )}
-          >
-            <Lightbox.ZoomOut className={lightboxIconButtonClassName('capsule')}>
-              <ZoomOut aria-hidden className="size-5" />
-            </Lightbox.ZoomOut>
-            {/* Hairline, not a gap: the two are one control. */}
-            <span
-              aria-hidden
-              className="h-5 w-px shrink-0 bg-[var(--a63-lightbox-on-media-border)]"
-            />
-            <Lightbox.ZoomIn className={lightboxIconButtonClassName('capsule')}>
-              <ZoomIn aria-hidden className="size-5" />
-            </Lightbox.ZoomIn>
-          </div>
+          {/*
+            Zoom's pair shares one capsule — see the divider below. Left out
+            for an item that cannot zoom (a `render` page, by default), where
+            it would only cover the top of the content.
+          */}
+          {isZoomable(item) ? (
+            <div
+              className={cn(
+                'a63-media-lightbox-on-media flex items-center overflow-hidden',
+                'rounded-full'
+              )}
+            >
+              <Lightbox.ZoomOut className={lightboxIconButtonClassName('capsule')}>
+                <ZoomOut aria-hidden className="size-5" />
+              </Lightbox.ZoomOut>
+              {/* Hairline, not a gap: the two are one control. */}
+              <span
+                aria-hidden
+                className="h-5 w-px shrink-0 bg-[var(--a63-lightbox-on-media-border)]"
+              />
+              <Lightbox.ZoomIn className={lightboxIconButtonClassName('capsule')}>
+                <ZoomIn aria-hidden className="size-5" />
+              </Lightbox.ZoomIn>
+            </div>
+          ) : null}
           <Lightbox.Close className={lightboxIconButtonClassName('glass')}>
             <X aria-hidden className="size-5" />
           </Lightbox.Close>
@@ -333,8 +341,11 @@ function Dock({
               {itemCount > 1 && !showThumbnails ? (
                 <Lightbox.Counter
                   aria-hidden
+                  // Dimmed only on the black phone stage: from `sm` the
+                  // secondary text colour is already the quiet step, and
+                  // dimming it further fell to 3:1 on the page.
                   className={cn(
-                    'shrink-0 font-mono text-xs tabular-nums opacity-70',
+                    'shrink-0 font-mono text-xs tabular-nums opacity-70 sm:opacity-100',
                     'text-[var(--a63-on-media-foreground)] sm:text-[var(--a63-text-secondary)]'
                   )}
                 />
@@ -435,6 +446,64 @@ function ChromeTapToggle({
   return null
 }
 
+/** Room between the top controls and content kept clear of them. */
+const CHROME_CLEARANCE_PX = 12
+
+/**
+ * Publishes how far the chrome reaches in from the top and bottom edges as
+ * `--a63-media-lightbox-inset-top` and `-bottom` on the dialog, safe areas
+ * included, so `render` content can stay clear of it. Measured from layout
+ * (`offsetTop`/`offsetHeight`), which the chrome's fade and slide transforms
+ * do not move, and kept current as the dock grows (a caption, an actions row)
+ * or the viewport changes.
+ */
+function ChromeInsets(): null {
+  const { rootRef } = useLightboxRefs()
+
+  // A passive effect, not a layout one: a child's layout effect runs before
+  // the dialog's own ref is attached, so `rootRef` would still be empty.
+  useEffect(() => {
+    const root = rootRef.current
+    const controls = root?.querySelector<HTMLElement>('[data-slot="media-lightbox-controls"]')
+    const dock = root?.querySelector<HTMLElement>('[data-slot="media-lightbox-dock"]')
+    if (!root || !controls || !dock) {
+      return
+    }
+    const measure = () => {
+      const top = controls.offsetTop + controls.offsetHeight
+      root.style.setProperty(
+        '--a63-media-lightbox-inset-top',
+        `${Math.round(top + CHROME_CLEARANCE_PX)}px`
+      )
+      root.style.setProperty(
+        '--a63-media-lightbox-inset-bottom',
+        `${Math.round(dock.offsetHeight)}px`
+      )
+    }
+    measure()
+    if (typeof ResizeObserver === 'undefined') {
+      return
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(root)
+    observer.observe(controls)
+    observer.observe(dock)
+    return () => {
+      observer.disconnect()
+    }
+  }, [rootRef])
+
+  return null
+}
+
+/**
+ * A `render` slide is padded clear of the chrome, which stays up over it (see
+ * `useChromeAutoHide`'s `pinned`). The slide is the size container, so content
+ * sized `100cqw` by `100cqh` fills exactly the clear area.
+ */
+const RENDER_SLIDE_CLASS_NAME =
+  'pt-[var(--a63-media-lightbox-inset-top)] pb-[var(--a63-media-lightbox-inset-bottom)]'
+
 /** Reveals the chrome for a mouse; on touch it answers to taps alone. */
 function revealFor(chrome: ChromeAutoHide) {
   return (event: PointerEvent<HTMLElement>) => {
@@ -477,7 +546,8 @@ export function MediaLightbox({
   // All chrome — the dock and the floating controls alike — hides and shows
   // together, so one hook drives both from here rather than each managing
   // its own idle clock and drifting out of sync.
-  const chrome = useChromeAutoHide(open)
+  // A `render` item is a page to read: its chrome stays up (#399).
+  const chrome = useChromeAutoHide(open, Boolean(items[index]?.render))
   const touchRef = useRef(false)
 
   return (
@@ -519,7 +589,10 @@ export function MediaLightbox({
           >
             <Lightbox.Slides>
               {slide => (
-                <Lightbox.Slide key={slide.item.id}>
+                <Lightbox.Slide
+                  className={slide.item.render ? RENDER_SLIDE_CLASS_NAME : undefined}
+                  key={slide.item.id}
+                >
                   <SlideCloseArea touchRef={touchRef} />
                   {/*
                     No gutter and no width ceiling: the screen is the frame.
@@ -543,6 +616,7 @@ export function MediaLightbox({
             <PresetFloatingChrome chrome={chrome} toolbar={toolbar} />
           </Lightbox.Viewport>
           <Dock actions={actions} chrome={chrome} thumbnails={Boolean(thumbnails)} />
+          <ChromeInsets />
         </Lightbox.Content>
       </Lightbox.Portal>
     </Lightbox.Root>
