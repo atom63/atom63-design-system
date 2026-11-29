@@ -8,7 +8,7 @@ export const inputSizes = ['sm', 'md', 'lg'] as const
 // search and filter fields with an icon and placeholder. plain: no border or fill and a separator
 // below, for a field inside a menu, popover or command palette.
 export const inputVariants = ['default', 'filled', 'plain'] as const
-export const inputStates = ['rest', 'hover', 'focus', 'disabled', 'invalid'] as const
+export const inputStates = ['rest', 'hover', 'focus-visible', 'disabled', 'invalid'] as const
 // Two-part anatomy (mirrors Base UI / production @atom63/ui input): a control wrapper owns the
 // chrome, the inner input is the transparent text field.
 export const inputSlots = ['input-control', 'input'] as const
@@ -31,6 +31,15 @@ export type InputState = (typeof inputStates)[number]
 export type InputSlot = (typeof inputSlots)[number]
 export type InputTokenSlot = (typeof inputTokenSlots)[number]
 export type InputVisualArchetype = (typeof inputVisualArchetypes)[number]
+
+/** Earlier names of InputState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
+export const inputStateAliases = { focus: 'focus-visible' } as const satisfies Record<
+  string,
+  InputState
+>
+
+/** @deprecated An earlier name of a value of InputState; use the value inputStateAliases maps it to. */
+export type InputStateAlias = keyof typeof inputStateAliases
 
 export interface InputContract {
   defaultSize: InputSize

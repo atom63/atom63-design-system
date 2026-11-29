@@ -10,20 +10,26 @@
       }
     },
     "tones": ["neutral", "accent"],
-    "parts": [
-      "group",
-      "group-trigger",
-      "link-item",
-      "collapsible-item",
-      "toggle",
-      "sub-list",
-      "sub-link-item"
-    ],
+    "slots": {
+      "description": "The tree renders Sidebar parts, so its slots are theirs: a group (sidebar-group, with its label, or a collapsible label button, and content), a list of rows (sidebar-menu, sidebar-menu-item), a link or section row (sidebar-menu-button), the section's expand toggle (collapsible-trigger), and a nested list (sidebar-menu-sub, sidebar-menu-sub-item, sidebar-menu-sub-button).",
+      "values": [
+        "sidebar-group",
+        "sidebar-group-label",
+        "sidebar-group-content",
+        "sidebar-menu",
+        "sidebar-menu-item",
+        "sidebar-menu-button",
+        "collapsible-trigger",
+        "sidebar-menu-sub",
+        "sidebar-menu-sub-item",
+        "sidebar-menu-sub-button"
+      ]
+    },
     "visualArchetypes": ["action", "trigger"]
   },
   "contract": {
-    "parts": {
-      "$ref": "#/lists/parts"
+    "slots": {
+      "$ref": "#/lists/slots"
     },
     "defaultTone": "neutral",
     "states": {

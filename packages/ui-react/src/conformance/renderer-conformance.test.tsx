@@ -125,7 +125,7 @@ const verifiedEvidence = [
   },
   {
     contractId: 'field',
-    implementedStates: ['default', 'invalid', 'disabled'],
+    implementedStates: ['rest', 'invalid', 'disabled'],
     verifiedSharedOutcomes: [
       'label-identifies-control',
       'description-explains-input',
@@ -155,7 +155,7 @@ const verifiedEvidence = [
   },
   {
     contractId: 'input',
-    implementedStates: ['rest', 'focus', 'disabled', 'invalid'],
+    implementedStates: ['rest', 'focus-visible', 'disabled', 'invalid'],
     verifiedSharedOutcomes: [
       'value-remains-editable-when-enabled',
       'focus-is-visible',
@@ -166,7 +166,7 @@ const verifiedEvidence = [
   },
   {
     contractId: 'textarea',
-    implementedStates: ['rest', 'focus', 'disabled', 'invalid'],
+    implementedStates: ['rest', 'focus-visible', 'disabled', 'invalid'],
     verifiedSharedOutcomes: [
       'multi-line-value-remains-editable',
       'focus-is-visible',
@@ -299,7 +299,7 @@ const verifiedEvidence = [
   },
   {
     contractId: 'search-field',
-    implementedStates: ['empty', 'query', 'focus', 'disabled'],
+    implementedStates: ['empty', 'query', 'focus-visible', 'disabled'],
     verifiedSharedOutcomes: [
       'editing-updates-the-query',
       'clear-empties-the-query-and-preserves-input-context',
@@ -330,7 +330,7 @@ const verifiedEvidence = [
   },
   {
     contractId: 'load-more-trigger',
-    implementedStates: ['idle', 'loading', 'failed', 'exhausted'],
+    implementedStates: ['rest', 'loading', 'failed', 'exhausted'],
     verifiedSharedOutcomes: [
       'loading-is-announced',
       'failure-provides-retry',
@@ -1174,7 +1174,7 @@ describe('React renderer conformance', () => {
 
       expect(root).toHaveAttribute('data-state', state)
       expect(root).toHaveAttribute('data-tone', contract.stateTones[state])
-      if (state !== 'idle') {
+      if (state !== 'rest') {
         expect(root).toHaveAttribute('role', 'status')
       }
       if (state === 'failed') {

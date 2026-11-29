@@ -122,7 +122,7 @@ export const crossRendererContracts = [
     "intent": "Associate a control with its label, supporting description, and validation feedback.",
     "parity": "strict",
     "requiredStates": [
-      "default",
+      "rest",
       "invalid",
       "disabled"
     ],
@@ -156,7 +156,7 @@ export const crossRendererContracts = [
     "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
-      "focus",
+      "focus-visible",
       "disabled",
       "invalid"
     ],
@@ -192,7 +192,7 @@ export const crossRendererContracts = [
     "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
-      "focus",
+      "focus-visible",
       "disabled",
       "invalid"
     ],
@@ -663,7 +663,7 @@ export const crossRendererContracts = [
     "requiredStates": [
       "empty",
       "query",
-      "focus",
+      "focus-visible",
       "disabled"
     ],
     "sharedOutcomes": [
@@ -907,13 +907,13 @@ export const crossRendererContracts = [
     "intent": "Load the next collection segment and communicate recovery or completion.",
     "parity": "strict",
     "requiredStates": [
-      "idle",
+      "rest",
       "loading",
       "failed",
       "exhausted"
     ],
     "stateTones": {
-      "idle": "neutral",
+      "rest": "neutral",
       "loading": "info",
       "failed": "error",
       "exhausted": "success"

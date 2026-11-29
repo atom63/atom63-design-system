@@ -4,7 +4,12 @@
   "maturity": "stable",
   "lists": {
     "variants": ["default", "minimal", "prominent"],
-    "states": ["idle", "loading", "failed", "exhausted", "hidden", "custom"],
+    "states": {
+      "values": ["rest", "loading", "failed", "exhausted", "hidden", "custom"],
+      "deprecatedAliases": {
+        "idle": "rest"
+      }
+    },
     "slots": [
       "load-more-trigger",
       "load-more-trigger-message",
@@ -63,9 +68,9 @@
     "swiftUIRenderer": "AtomLoadMoreView",
     "intent": "Load the next collection segment and communicate recovery or completion.",
     "parity": "strict",
-    "requiredStates": ["idle", "loading", "failed", "exhausted"],
+    "requiredStates": ["rest", "loading", "failed", "exhausted"],
     "stateTones": {
-      "idle": "neutral",
+      "rest": "neutral",
       "loading": "info",
       "failed": "error",
       "exhausted": "success"

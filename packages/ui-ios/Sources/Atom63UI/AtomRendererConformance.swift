@@ -71,7 +71,7 @@ public enum AtomRendererConformance {
     ),
     AtomRendererConformanceEvidence(
       contractId: "field",
-      implementedStates: ["default", "invalid", "disabled"],
+      implementedStates: ["rest", "invalid", "disabled"],
       verifiedSharedOutcomes: [
         "label-identifies-control",
         "description-explains-input",
@@ -101,7 +101,7 @@ public enum AtomRendererConformance {
     ),
     AtomRendererConformanceEvidence(
       contractId: "input",
-      implementedStates: ["rest", "focus", "disabled", "invalid"],
+      implementedStates: ["rest", "focus-visible", "disabled", "invalid"],
       verifiedSharedOutcomes: [
         "value-remains-editable-when-enabled",
         "focus-is-visible",
@@ -116,7 +116,7 @@ public enum AtomRendererConformance {
     ),
     AtomRendererConformanceEvidence(
       contractId: "textarea",
-      implementedStates: ["rest", "focus", "disabled", "invalid"],
+      implementedStates: ["rest", "focus-visible", "disabled", "invalid"],
       verifiedSharedOutcomes: [
         "multi-line-value-remains-editable",
         "focus-is-visible",
@@ -253,7 +253,7 @@ public enum AtomRendererConformance {
     ),
     AtomRendererConformanceEvidence(
       contractId: "search-field",
-      implementedStates: ["empty", "query", "focus", "disabled"],
+      implementedStates: ["empty", "query", "focus-visible", "disabled"],
       verifiedSharedOutcomes: [
         "editing-updates-the-query",
         "clear-empties-the-query-and-preserves-input-context",
@@ -284,7 +284,7 @@ public enum AtomRendererConformance {
     ),
     AtomRendererConformanceEvidence(
       contractId: "load-more-trigger",
-      implementedStates: ["idle", "loading", "failed", "exhausted"],
+      implementedStates: ["rest", "loading", "failed", "exhausted"],
       verifiedSharedOutcomes: [
         "loading-is-announced",
         "failure-provides-retry",

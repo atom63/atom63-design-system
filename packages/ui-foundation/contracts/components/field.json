@@ -5,7 +5,12 @@
   "lists": {
     "orientations": ["vertical", "horizontal", "responsive"],
     "legendVariants": ["legend", "label"],
-    "states": ["default", "invalid", "disabled"],
+    "states": {
+      "values": ["rest", "invalid", "disabled"],
+      "deprecatedAliases": {
+        "default": "rest"
+      }
+    },
     "slots": [
       "field-set",
       "field-legend",
@@ -104,7 +109,7 @@
     "swiftUIRenderer": "AtomFormField",
     "intent": "Associate a control with its label, supporting description, and validation feedback.",
     "parity": "strict",
-    "requiredStates": ["default", "invalid", "disabled"],
+    "requiredStates": ["rest", "invalid", "disabled"],
     "sharedOutcomes": [
       "label-identifies-control",
       "description-explains-input",

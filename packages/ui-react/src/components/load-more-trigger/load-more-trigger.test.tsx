@@ -42,10 +42,15 @@ describe('LoadMoreTrigger', () => {
     const el = container.querySelector('.a63-LoadMoreTrigger')
     expect(el).not.toBeNull()
     expect(el).toHaveAttribute('data-slot', 'load-more-trigger')
-    expect(el).toHaveAttribute('data-state', 'idle')
+    expect(el).toHaveAttribute('data-state', 'rest')
     expect(getByText('Scroll down to load more')).toBeInTheDocument()
     // idle: the live region is already mounted, so the next state is announced
     expect(el).toHaveAttribute('role', 'status')
+  })
+
+  it('still accepts the earlier state name idle as rest', () => {
+    const { container } = render(<LoadMoreTrigger state="idle" />)
+    expect(container.querySelector('.a63-LoadMoreTrigger')).toHaveAttribute('data-state', 'rest')
   })
 
   it('renders the loading message + spinner + status role while loading', () => {

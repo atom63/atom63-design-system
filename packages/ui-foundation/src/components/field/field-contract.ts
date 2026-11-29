@@ -5,7 +5,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const fieldOrientations = ['vertical', 'horizontal', 'responsive'] as const
 export const fieldLegendVariants = ['legend', 'label'] as const
-export const fieldStates = ['default', 'invalid', 'disabled'] as const
+export const fieldStates = ['rest', 'invalid', 'disabled'] as const
 export const fieldSlots = [
   'field-set',
   'field-legend',
@@ -29,6 +29,12 @@ export type FieldLegendVariant = (typeof fieldLegendVariants)[number]
 export type FieldState = (typeof fieldStates)[number]
 export type FieldSlot = (typeof fieldSlots)[number]
 export type FieldVisualArchetype = (typeof fieldVisualArchetypes)[number]
+
+/** Earlier names of FieldState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
+export const fieldStateAliases = { default: 'rest' } as const satisfies Record<string, FieldState>
+
+/** @deprecated An earlier name of a value of FieldState; use the value fieldStateAliases maps it to. */
+export type FieldStateAlias = keyof typeof fieldStateAliases
 
 export interface FieldContract {
   defaultLegendVariant: FieldLegendVariant
