@@ -12,9 +12,10 @@
       "chat-message-avatar",
       "chat-message-body",
       "chat-message-content",
+      "chat-message-error",
       "chat-message-actions"
     ],
-    "states": ["rest", "streaming"],
+    "states": ["rest", "streaming", "error"],
     "visualArchetypes": ["surface"]
   },
   "contract": {

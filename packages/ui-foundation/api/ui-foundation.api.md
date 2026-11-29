@@ -1442,8 +1442,8 @@ export const chatMessageContract: {
     roles: readonly ["user", "assistant"];
     defaultAppearance: "plain";
     appearances: readonly ["plain", "bubble"];
-    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-actions"];
-    states: readonly ["rest", "streaming"];
+    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-error", "chat-message-actions"];
+    states: readonly ["rest", "streaming", "error"];
     visualArchetypes: readonly ["surface"];
 };
 
@@ -1457,13 +1457,13 @@ export const chatMessageRoles: readonly ["user", "assistant"];
 export type ChatMessageSlot = (typeof chatMessageSlots)[number];
 
 // @public (undocumented)
-export const chatMessageSlots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-actions"];
+export const chatMessageSlots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-error", "chat-message-actions"];
 
 // @public (undocumented)
 export type ChatMessageState = (typeof chatMessageStates)[number];
 
 // @public (undocumented)
-export const chatMessageStates: readonly ["rest", "streaming"];
+export const chatMessageStates: readonly ["rest", "streaming", "error"];
 
 // @public (undocumented)
 export type ChatMessageVisualArchetype = (typeof chatMessageVisualArchetypes)[number];

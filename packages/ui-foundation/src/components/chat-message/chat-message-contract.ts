@@ -15,9 +15,10 @@ export const chatMessageSlots = [
   'chat-message-avatar',
   'chat-message-body',
   'chat-message-content',
+  'chat-message-error',
   'chat-message-actions',
 ] as const
-export const chatMessageStates = ['rest', 'streaming'] as const
+export const chatMessageStates = ['rest', 'streaming', 'error'] as const
 export const chatMessageVisualArchetypes = [
   'surface',
 ] as const satisfies readonly VisualArchetypeId[]

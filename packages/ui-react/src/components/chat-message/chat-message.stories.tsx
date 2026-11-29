@@ -87,6 +87,41 @@ export const Conversation: Story = {
   ),
 }
 
+/* Failed replies: the text that arrived stays, the reason sits under it in the
+   danger text colour, and the actions row offers a retry. A reply that failed
+   before any text arrived shows only the reason. */
+export const FailedReply: Story = {
+  render: () => (
+    <ChatMessageList aria-label="Conversation">
+      <ChatMessage from="user">Compare my spending with last year.</ChatMessage>
+      <ChatMessage
+        actions={
+          <Button size="sm" tone="muted" variant="ghost">
+            <RefreshCw aria-hidden />
+            Retry
+          </Button>
+        }
+        avatar={assistantAvatar}
+        error="The reply stopped because the connection was lost."
+        from="assistant"
+      >
+        Compared with last year, your spending is
+      </ChatMessage>
+      <ChatMessage
+        actions={
+          <Button size="sm" tone="muted" variant="ghost">
+            <RefreshCw aria-hidden />
+            Retry
+          </Button>
+        }
+        avatar={assistantAvatar}
+        error="Something went wrong. Try again."
+        from="assistant"
+      />
+    </ChatMessageList>
+  ),
+}
+
 /* The assistant in a bubble, for products where the assistant is a character
    in a messaging thread rather than a document-like answer. */
 export const Bubble: Story = {

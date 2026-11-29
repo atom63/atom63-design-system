@@ -3,6 +3,7 @@ import {
   type ChatMessageRole,
   chatMessageContract,
 } from '@atom63/ui-foundation'
+import { CircleAlert } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
@@ -36,6 +37,13 @@ export type ChatMessageProps = React.ComponentProps<'article'> & {
   appearance?: ChatMessageAppearance
   /** An Avatar beside the message. */
   avatar?: React.ReactNode
+  /**
+   * Marks a reply that failed or stopped, such as a message whose `status` is `error` in
+   * `@atom63/agent`, and says why under the content. Put a retry button in `actions`.
+   */
+  error?: React.ReactNode
+  /** Replaces the icon before the error text. */
+  errorIcon?: React.ReactNode
   /**
    * The accessible name of the message, so a screen reader says who is
    * speaking. Defaults to "You" for the user and "Assistant" for the assistant.
@@ -71,11 +79,14 @@ export function ChatMessage({
   avatar,
   children,
   className,
+  error,
+  errorIcon,
   from,
   label,
   streaming = false,
   ...props
 }: ChatMessageProps): React.ReactElement {
+  const failed = error !== undefined && error !== null && error !== false
   return (
     <article
       aria-busy={(streaming && !holdsTypingIndicator(children)) || undefined}
@@ -84,6 +95,7 @@ export function ChatMessage({
       data-appearance={from === 'user' ? 'bubble' : appearance}
       data-role={from}
       data-slot="chat-message"
+      data-state={failed ? 'error' : streaming ? 'streaming' : 'rest'}
       data-streaming={streaming ? '' : undefined}
       {...props}
     >
@@ -93,9 +105,18 @@ export function ChatMessage({
         </div>
       ) : null}
       <div className="a63-ChatMessage-body" data-slot="chat-message-body">
-        <div className="a63-ChatMessage-content" data-slot="chat-message-content">
-          {children}
-        </div>
+        {/* A reply that failed before any text arrived shows only its error. */}
+        {failed && React.Children.toArray(children).every(child => child === '') ? null : (
+          <div className="a63-ChatMessage-content" data-slot="chat-message-content">
+            {children}
+          </div>
+        )}
+        {failed ? (
+          <div className="a63-ChatMessage-error" data-slot="chat-message-error">
+            {errorIcon ?? <CircleAlert aria-hidden="true" />}
+            <span>{error}</span>
+          </div>
+        ) : null}
         {actions ? (
           <div className="a63-ChatMessage-actions" data-slot="chat-message-actions">
             {actions}
