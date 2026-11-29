@@ -465,6 +465,70 @@
   border-style: dashed;
 }
 
+/* Optical padding for pills (shape="round" and dashed, labelled sizes).
+   A rounded end sits differently from a square one in two ways, and each end
+   is corrected for whatever child lands on it:
+   - An icon is pulled outward so it is concentric with the cap: its distance
+     from the curve equals its distance from the top and bottom,
+     (height - icon) / 2 from the outer edge, border included.
+   - A label is pushed inward by the area the curve cuts away, averaged over
+     the height: r × (1 - π/4) ≈ 0.2146 × r, with r the real half-height (never
+     the 9999px of --radius-pill, which would blow the formula up).
+   Built from the control tokens rather than 1lh, like the height above.
+   Icon-only and tile sizes are square or stacked; link has no box. */
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  ) {
+  --button-pill-half: calc(var(--button-height) / 2);
+  --button-pill-icon-edge: calc(
+    var(--button-pill-half) - var(--button-icon-size) / 2 - var(--button-border-width) -
+      var(--button-padding-inline)
+  );
+  --button-pill-label-edge: calc(var(--button-pill-half) * 0.2146);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > svg:first-child {
+  margin-inline-start: var(--button-pill-icon-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > svg:last-child {
+  margin-inline-end: var(--button-pill-icon-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > .a63-Button-text:first-child {
+  margin-inline-start: var(--button-pill-label-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > .a63-Button-text:last-child {
+  margin-inline-end: var(--button-pill-label-edge);
+}
+
 .a63-Button[data-variant='ghost'] {
   --button-gloss: none;
   --button-highlight: none;

@@ -38153,6 +38153,26 @@
       "reason": "unsupported selector"
     },
     {
+      "what": ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] )",
+      "reason": "descendant"
+    },
+    {
+      "what": ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > svg:first-child",
+      "reason": "descendant"
+    },
+    {
+      "what": ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > svg:last-child",
+      "reason": "descendant"
+    },
+    {
+      "what": ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > .a63-Button-text:first-child",
+      "reason": "descendant"
+    },
+    {
+      "what": ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > .a63-Button-text:last-child",
+      "reason": "descendant"
+    },
+    {
       "what": ".a63-Button[data-variant='ghost'][data-tone='muted']",
       "reason": "unsupported selector"
     },
