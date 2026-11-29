@@ -62,9 +62,9 @@
   ],
   "summary": {
     "sourceFiles": 57,
-    "declarations": 2332,
-    "uniqueCssVariables": 1221,
-    "figmaMappedDeclarations": 2265,
+    "declarations": 2335,
+    "uniqueCssVariables": 1222,
+    "figmaMappedDeclarations": 2268,
     "publicCssVariables": 59
   },
   "publicTier": {
@@ -11240,6 +11240,57 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-radius='none']"
+    },
+    {
+      "name": "a63-message-incoming-foreground",
+      "cssVar": "--a63-message-incoming-foreground",
+      "type": "color",
+      "value": "var(--a63-if-light, var(--surface-light-12)) var(--a63-if-dark, var(--surface-dark-12))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "message/incoming/foreground",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--surface-dark-12", "--surface-light-12"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-message-incoming-foreground",
+      "cssVar": "--a63-message-incoming-foreground",
+      "type": "color",
+      "value": "var(--surface-light-12)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "message/incoming/foreground",
+        "mode": "Light"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--surface-light-12"],
+      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])"
+    },
+    {
+      "name": "a63-message-incoming-foreground",
+      "cssVar": "--a63-message-incoming-foreground",
+      "type": "color",
+      "value": "var(--surface-dark-12)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "message/incoming/foreground",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--surface-dark-12"],
+      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
     },
     {
       "name": "a63-motion-control-feedback-duration",

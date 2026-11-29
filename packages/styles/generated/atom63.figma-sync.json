@@ -6,7 +6,7 @@
     "collections": 14,
     "variables": 1170,
     "aliasValues": 816,
-    "skipped": 528,
+    "skipped": 530,
     "computed": 66
   },
   "collections": [
@@ -22180,6 +22180,14 @@
     {
       "token": "--a63-menu-popup-padding",
       "reason": "context scope: :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-message-incoming-foreground",
+      "reason": "theme value not representable, kept its default: retro-dark: (empty)"
+    },
+    {
+      "token": "--a63-message-incoming-foreground",
+      "reason": "unresolvable value: (empty)"
     },
     {
       "token": "--a63-motion-control-feedback-duration",
