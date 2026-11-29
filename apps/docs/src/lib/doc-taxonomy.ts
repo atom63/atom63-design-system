@@ -85,7 +85,7 @@ export const SECTION_ORDER: Partial<Record<PageSection, string[]>> = {
     'pattern-templates',
   ],
   start: ['start-installation', 'start-ai-agents'],
-  theme: ['theme-overview', 'theme-system', 'theme-extending'],
+  theme: ['theme-overview', 'theme-builder', 'theme-system', 'theme-extending'],
 }
 
 export const DOC_AREA_DEFAULTS: Record<DocAreaId, string> = {

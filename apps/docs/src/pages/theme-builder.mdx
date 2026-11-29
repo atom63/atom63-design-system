@@ -1,0 +1,13 @@
+import { ThemeBuilder } from '../components/theme/theme-builder'
+
+# Theme builder
+
+Pick a theme, a primary colour, a surface family, a type scale, a radius and a font. The preview is the real components, so what you see is what your product gets. The preview follows the site's light or dark mode; switch it in the header.
+
+<ThemeBuilder />
+
+## Use it in your product
+
+Every choice is an attribute on the root element, and the tokens follow. Paste the attributes on `<html>` for a fixed look, or give the state to `createPersonalizationController` when people can change it themselves: it applies the same attributes, resolves `system` mode, and keeps the choice in `localStorage`. Mount [`AppearanceMenu`](/architecture/architecture-appearance-ui) on top of it to give people the same panel you used here.
+
+To go past the built-in values, override the public tokens on your own `[data-a63-theme]` value. [Extend Atom63](/themes/theme-extending) lists the tokens you can change and how to scope them.
