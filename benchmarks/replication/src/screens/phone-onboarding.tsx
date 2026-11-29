@@ -48,8 +48,7 @@ export function PhoneOnboarding() {
   return (
     <AppView
       bottomBar={
-        /* gap: AppView bottomBar does not stretch its content (see phone-chat); the wrapper sets w-full. */
-        <div className="flex w-full flex-col gap-2 pt-2 pb-[max(env(safe-area-inset-bottom),1rem)]">
+        <div className="flex flex-col gap-2 pt-2 pb-[max(env(safe-area-inset-bottom),1rem)]">
           <Button
             className="w-full"
             onClick={() => api?.scrollNext()}
