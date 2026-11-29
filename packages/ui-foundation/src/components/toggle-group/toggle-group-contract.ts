@@ -2,6 +2,12 @@
 // Do not edit; change the JSON and run `pnpm --filter @atom63/ui-foundation generate:contracts`.
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
+import {
+  type ToggleSize,
+  toggleSizes,
+  type ToggleTone,
+  toggleTones,
+} from '../toggle/toggle-contract'
 
 // `segmented` (default) welds the items into one bar; `pills` draws each item as a separate filled
 // capsule with a gap, for filter rows such as Playlists / Artists / Albums; `ghost` leaves the items
@@ -58,6 +64,10 @@ export interface ToggleGroupContract {
   defaultVariant: ToggleGroupVariant
   defaultOrientation: ToggleGroupOrientation
   defaultSelectionMode: ToggleGroupSelectionMode
+  defaultSize: ToggleSize
+  defaultTone: ToggleTone
+  sizes: readonly ToggleSize[]
+  tones: readonly ToggleTone[]
   variants: readonly ToggleGroupVariant[]
   orientations: readonly ToggleGroupOrientation[]
   selectionModes: readonly ToggleGroupSelectionMode[]
@@ -71,6 +81,10 @@ export const toggleGroupContract = {
   defaultVariant: 'segmented',
   defaultOrientation: 'horizontal',
   defaultSelectionMode: 'single',
+  defaultSize: 'md',
+  defaultTone: 'neutral',
+  sizes: toggleSizes,
+  tones: toggleTones,
   variants: toggleGroupVariants,
   orientations: toggleGroupOrientations,
   selectionModes: toggleGroupSelectionModes,

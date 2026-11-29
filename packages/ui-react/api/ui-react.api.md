@@ -100,6 +100,7 @@ import { KbdSize } from '@atom63/ui-foundation';
 import { LayeredScenePlacement } from '@atom63/ui-foundation';
 import { LayeredSceneWidth } from '@atom63/ui-foundation';
 import { LoadMoreTriggerState } from '@atom63/ui-foundation';
+import { LoadMoreTriggerStateAlias } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
 import { Menu } from '@base-ui/react/menu';
@@ -1891,8 +1892,7 @@ export interface LoadMoreTriggerProps {
     onRetry?: () => void;
     // (undocumented)
     retryLabel?: string;
-    // (undocumented)
-    state?: Exclude<LoadMoreTriggerState, 'custom'>;
+    state?: Exclude<LoadMoreTriggerState, 'custom'> | LoadMoreTriggerStateAlias;
     // (undocumented)
     variant?: LoadMoreTriggerVariant;
 }

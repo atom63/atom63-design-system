@@ -1865,7 +1865,8 @@
         "field-separator-content",
         "field-error"
       ],
-      "states": ["default", "invalid", "disabled"],
+      "states": ["rest", "invalid", "disabled"],
+      "stateAliases": { "default": "rest" },
       "tokenSlots": [],
       "visualArchetypes": ["field", "choice"],
       "intent": {
@@ -1912,7 +1913,7 @@
         "swiftUIRenderer": "AtomFormField",
         "intent": "Associate a control with its label, supporting description, and validation feedback.",
         "parity": "strict",
-        "requiredStates": ["default", "invalid", "disabled"],
+        "requiredStates": ["rest", "invalid", "disabled"],
         "sharedOutcomes": [
           "label-identifies-control",
           "description-explains-input",
@@ -2000,7 +2001,8 @@
         { "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" }
       ],
       "slots": ["input-control", "input"],
-      "states": ["rest", "hover", "focus", "disabled", "invalid"],
+      "states": ["rest", "hover", "focus-visible", "disabled", "invalid"],
+      "stateAliases": { "focus": "focus-visible" },
       "tokenSlots": [
         "field.background",
         "field.border",
@@ -2062,7 +2064,6 @@
             }
           }
         },
-        "stateAliases": { "focus": "focus-visible" },
         "axes": { "variant": ["default", "filled"] }
       },
       "crossRenderer": {
@@ -2072,7 +2073,7 @@
         "swiftUIRenderer": "AtomTextField",
         "intent": "Capture a single-line text value with visible focus and validation state.",
         "parity": "platform-adaptive",
-        "requiredStates": ["rest", "focus", "disabled", "invalid"],
+        "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
         "sharedOutcomes": [
           "value-remains-editable-when-enabled",
           "focus-is-visible",
@@ -2239,7 +2240,8 @@
         "load-more-trigger-spinner",
         "load-more-trigger-action"
       ],
-      "states": ["idle", "loading", "failed", "exhausted", "hidden", "custom"],
+      "states": ["rest", "loading", "failed", "exhausted", "hidden", "custom"],
+      "stateAliases": { "idle": "rest" },
       "tokenSlots": [],
       "visualArchetypes": ["surface", "action"],
       "intent": {
@@ -2268,9 +2270,9 @@
         "swiftUIRenderer": "AtomLoadMoreView",
         "intent": "Load the next collection segment and communicate recovery or completion.",
         "parity": "strict",
-        "requiredStates": ["idle", "loading", "failed", "exhausted"],
+        "requiredStates": ["rest", "loading", "failed", "exhausted"],
         "stateTones": {
-          "idle": "neutral",
+          "rest": "neutral",
           "loading": "info",
           "failed": "error",
           "exhausted": "success"
@@ -2813,7 +2815,8 @@
         "search-field-clear",
         "search-field-end"
       ],
-      "states": ["empty", "query", "focus", "disabled"],
+      "states": ["empty", "query", "focus-visible", "disabled"],
+      "stateAliases": { "focus": "focus-visible" },
       "tokenSlots": [],
       "visualArchetypes": ["field", "action"],
       "crossRenderer": {
@@ -2823,7 +2826,7 @@
         "swiftUIRenderer": "searchable(text:prompt:)",
         "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
         "parity": "platform-adaptive",
-        "requiredStates": ["empty", "query", "focus", "disabled"],
+        "requiredStates": ["empty", "query", "focus-visible", "disabled"],
         "sharedOutcomes": [
           "editing-updates-the-query",
           "clear-empties-the-query-and-preserves-input-context",
@@ -3073,22 +3076,19 @@
       "source": "packages/ui-foundation/contracts/components/sidebar-nav-tree.json",
       "exportName": "sidebarNavTreeContract",
       "maturity": "stable",
-      "axes": [
-        {
-          "name": "parts",
-          "values": [
-            "group",
-            "group-trigger",
-            "link-item",
-            "collapsible-item",
-            "toggle",
-            "sub-list",
-            "sub-link-item"
-          ]
-        },
-        { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
+      "axes": [{ "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }],
+      "slots": [
+        "sidebar-group",
+        "sidebar-group-label",
+        "sidebar-group-content",
+        "sidebar-menu",
+        "sidebar-menu-item",
+        "sidebar-menu-button",
+        "collapsible-trigger",
+        "sidebar-menu-sub",
+        "sidebar-menu-sub-item",
+        "sidebar-menu-sub-button"
       ],
-      "slots": [],
       "states": ["rest", "hover", "current", "expanded", "collapsed", "focus-visible"],
       "stateAliases": { "active": "current" },
       "tokenSlots": [],
@@ -3489,7 +3489,8 @@
         { "name": "variants", "values": ["default", "filled", "plain"], "default": "default" }
       ],
       "slots": ["textarea-control", "textarea"],
-      "states": ["rest", "hover", "focus", "disabled", "invalid"],
+      "states": ["rest", "hover", "focus-visible", "disabled", "invalid"],
+      "stateAliases": { "focus": "focus-visible" },
       "tokenSlots": [
         "field.background",
         "field.border",
@@ -3543,7 +3544,7 @@
         "swiftUIRenderer": "AtomTextEditor",
         "intent": "Capture a multi-line text value while preserving editing and validation semantics.",
         "parity": "platform-adaptive",
-        "requiredStates": ["rest", "focus", "disabled", "invalid"],
+        "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
         "sharedOutcomes": [
           "multi-line-value-remains-editable",
           "focus-is-visible",
@@ -3629,6 +3630,8 @@
       "maturity": "stable",
       "description": "`segmented` (default) welds the items into one bar; `pills` draws each item as a separate filled capsule with a gap, for filter rows such as Playlists / Artists / Albums; `ghost` leaves the items as plain text and gives only the selected one a soft fill, for quiet filters in a toolbar such as All / Read / Unread.",
       "axes": [
+        { "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "tones", "values": ["neutral", "accent", "subtle"], "default": "neutral" },
         { "name": "variants", "values": ["segmented", "pills", "ghost"], "default": "segmented" },
         { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" },
         { "name": "selectionModes", "values": ["single", "multiple"], "default": "single" }

@@ -593,6 +593,7 @@ export {
   fieldLegendVariants,
   fieldOrientations,
   fieldSlots,
+  fieldStateAliases,
   fieldStates,
   fieldVisualArchetypes,
 } from './components/field'
@@ -628,6 +629,7 @@ export type {
   FieldOrientation,
   FieldSlot,
   FieldState,
+  FieldStateAlias,
   FieldVisualArchetype,
 } from './components/field'
 export type {
@@ -670,6 +672,7 @@ export {
   inputGroupVisualArchetypes,
   inputSizes,
   inputSlots,
+  inputStateAliases,
   inputStates,
   inputTokenSlots,
   inputVariants,
@@ -684,6 +687,7 @@ export type {
   InputSize,
   InputSlot,
   InputState,
+  InputStateAlias,
   InputTokenSlot,
   InputVariant,
   InputVisualArchetype,
@@ -777,6 +781,7 @@ export type {
 export {
   loadMoreTriggerContract,
   loadMoreTriggerSlots,
+  loadMoreTriggerStateAliases,
   loadMoreTriggerStates,
   loadMoreTriggerVariants,
   loadMoreTriggerVisualArchetypes,
@@ -785,6 +790,7 @@ export type {
   LoadMoreTriggerContract,
   LoadMoreTriggerSlot,
   LoadMoreTriggerState,
+  LoadMoreTriggerStateAlias,
   LoadMoreTriggerVariant,
   LoadMoreTriggerVisualArchetype,
 } from './components/load-more-trigger/load-more-trigger-contract'
@@ -1022,6 +1028,7 @@ export type {
 export {
   searchFieldContract,
   searchFieldSlots,
+  searchFieldStateAliases,
   searchFieldStates,
   searchFieldVisualArchetypes,
 } from './components/search-field'
@@ -1029,6 +1036,7 @@ export type {
   SearchFieldContract,
   SearchFieldSlot,
   SearchFieldState,
+  SearchFieldStateAlias,
   SearchFieldVisualArchetype,
 } from './components/search-field'
 export {
@@ -1128,7 +1136,7 @@ export {
 } from './components/sidebar/sidebar-contract'
 export {
   sidebarNavTreeContract,
-  sidebarNavTreeParts,
+  sidebarNavTreeSlots,
   sidebarNavTreeStateAliases,
   sidebarNavTreeStates,
   sidebarNavTreeTones,
@@ -1178,7 +1186,7 @@ export type {
 } from './components/skeleton'
 export type {
   SidebarNavTreeContract,
-  SidebarNavTreePart,
+  SidebarNavTreeSlot,
   SidebarNavTreeState,
   SidebarNavTreeStateAlias,
   SidebarNavTreeTone,
@@ -1265,6 +1273,7 @@ export {
   textareaContract,
   textareaSizes,
   textareaSlots,
+  textareaStateAliases,
   textareaStates,
   textareaTokenSlots,
   textareaVariants,
@@ -1275,6 +1284,7 @@ export type {
   TextareaSize,
   TextareaSlot,
   TextareaState,
+  TextareaStateAlias,
   TextareaTokenSlot,
   TextareaVariant,
   TextareaVisualArchetype,

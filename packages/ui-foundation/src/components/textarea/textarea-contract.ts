@@ -8,7 +8,7 @@ export const textareaSizes = ['sm', 'md', 'lg'] as const
 // default: the outlined form field. filled: a muted fill with no resting border. plain: no border or
 // fill and a separator below, for a field inside a menu, popover or composer.
 export const textareaVariants = ['default', 'filled', 'plain'] as const
-export const textareaStates = ['rest', 'hover', 'focus', 'disabled', 'invalid'] as const
+export const textareaStates = ['rest', 'hover', 'focus-visible', 'disabled', 'invalid'] as const
 export const textareaSlots = ['textarea-control', 'textarea'] as const
 export const textareaTokenSlots = [
   'field.background',
@@ -30,6 +30,15 @@ export type TextareaState = (typeof textareaStates)[number]
 export type TextareaSlot = (typeof textareaSlots)[number]
 export type TextareaTokenSlot = (typeof textareaTokenSlots)[number]
 export type TextareaVisualArchetype = (typeof textareaVisualArchetypes)[number]
+
+/** Earlier names of TextareaState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
+export const textareaStateAliases = { focus: 'focus-visible' } as const satisfies Record<
+  string,
+  TextareaState
+>
+
+/** @deprecated An earlier name of a value of TextareaState; use the value textareaStateAliases maps it to. */
+export type TextareaStateAlias = keyof typeof textareaStateAliases
 
 export interface TextareaContract {
   defaultSize: TextareaSize

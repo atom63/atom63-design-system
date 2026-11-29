@@ -15,7 +15,8 @@ public enum AtomSyncIntent: String, CaseIterable, Equatable, Sendable {
 }
 
 public enum AtomPaginationIntent: String, CaseIterable, Equatable, Sendable {
-  case idle
+  /// More pages remain and nothing is loading. The contract calls this state `rest`.
+  case idle = "rest"
   case loadingMore = "loading"
   case failed
   case exhausted
