@@ -50,8 +50,10 @@ export function SpotlightDemo() {
 `@atom63/inform` is the pattern for telling a visitor something or guiding them to a control. It has one message model, one arbiter that decides what shows, and four surfaces: a banner, a dialog, a corner flyout and a spotlight.
 
 ```bash
-pnpm add @atom63/inform
+pnpm add @atom63/inform @atom63/ui-react react-hook-form
 ```
+
+`@atom63/ui-react` is a peer dependency: the app installs one copy and the surfaces render with it. `react-hook-form` is a required peer of `@atom63/ui-react`.
 
 ```css
 @import '@atom63/styles';

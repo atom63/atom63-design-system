@@ -4,8 +4,11 @@ The Atom63 widget foundation: the unit model that sizes and scales widgets, the 
 they are drawn on, the loading, empty and error states, and the hosted shell.
 
 ```bash
-pnpm add @atom63/widgets @atom63/ui-react
+pnpm add @atom63/widgets @atom63/ui-react react-hook-form
 ```
+
+`@atom63/ui-react` is a peer dependency, so the app owns the one copy that the widgets and its
+own components share; `react-hook-form` is a required peer of `@atom63/ui-react`.
 
 ```css
 @import '@atom63/styles';

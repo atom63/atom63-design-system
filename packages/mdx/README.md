@@ -179,8 +179,9 @@ heavier libraries behind narrower user actions:
 | `react-compare-slider` | `ImageCompare` block |
 | `beautiful-mermaid` | Mermaid diagram block |
 
-Keep new runtime dependencies explicit in `dependencies`; keep only `react` and
-`react-dom` as peers so consumers get one shared React copy.
+Keep new runtime dependencies explicit in `dependencies`. The peers are `react`,
+`react-dom` and `@atom63/ui-react`, so consumers get one shared copy of each;
+`@atom63/ui-react` in turn needs `react-hook-form` as a peer.
 
 ## Release checks
 
