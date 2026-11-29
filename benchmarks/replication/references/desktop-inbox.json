@@ -1,0 +1,52 @@
+{
+  "id": "desktop-inbox",
+  "title": "Desktop list and detail",
+  "form": "desktop",
+  "viewport": { "width": 1280, "height": 800 },
+  "pattern": "A two-pane support inbox or mail client: a list pane with a heading, a search field and filter tabs above a dense list of conversations (avatar, sender, subject, one-line preview, time, an unread dot, the selected row highlighted); and a detail pane with the subject, a toolbar of quiet icon actions, sender details and metadata badges, the message thread, and a reply form with a textarea, a send button and a secondary action.",
+  "regions": [
+    "List pane on the start side, about a third of the width",
+    "List header: h1 'Inbox', unread count badge, search field, tabs All / Unread / Assigned",
+    "At least eight conversation rows, one selected, some unread",
+    "Detail pane: subject heading, icon-only toolbar (archive, snooze, more) in muted ghost buttons",
+    "Sender block with avatar, name, email, and status/priority badges",
+    "Thread of two or more messages",
+    "Reply form: labelled textarea, send button (primary), secondary action"
+  ],
+  "checks": [
+    { "id": "title", "label": "h1 Inbox", "role": "heading", "level": 1, "name": "/Inbox/" },
+    { "id": "search", "label": "Search field", "role": "searchbox" },
+    { "id": "tabs", "label": "Filter tabs", "role": "tab", "min": 3 },
+    {
+      "id": "rows",
+      "label": "At least eight conversations",
+      "role": "listitem",
+      "within": "list",
+      "min": 8
+    },
+    {
+      "id": "selected",
+      "label": "One row selected",
+      "selector": "[aria-current='true'], [aria-selected='true'], [data-selected], [aria-current='page']",
+      "min": 1
+    },
+    {
+      "id": "list-start",
+      "label": "List pane on the start side",
+      "role": "searchbox",
+      "side": "start"
+    },
+    {
+      "id": "subject",
+      "label": "Subject heading in the detail pane, past the list",
+      "role": "heading",
+      "level": 2,
+      "minXRatio": 0.25
+    },
+    { "id": "toolbar", "label": "Icon actions with names", "role": "button", "name": "/archive/i" },
+    { "id": "more", "label": "More actions", "role": "button", "name": "/more/i" },
+    { "id": "badges", "label": "Status and priority badges", "text": "/Open|High/" },
+    { "id": "reply", "label": "Labelled reply textarea", "role": "textbox", "name": "/reply/i" },
+    { "id": "send", "label": "Send button", "role": "button", "name": "/send/i" }
+  ]
+}

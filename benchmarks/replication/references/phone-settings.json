@@ -1,0 +1,70 @@
+{
+  "id": "phone-settings",
+  "title": "Phone settings",
+  "form": "phone",
+  "viewport": { "width": 390, "height": 844 },
+  "pattern": "The grouped settings screen of a phone OS or app: a large title, an account row at the top, then inset groups of rows on the grey page, each group a rounded card with hairline dividers. Rows are an icon tile, a label, and either a switch, a value with a chevron, or a chevron alone. A destructive sign-out row sits in its own group. A tab bar is docked at the bottom.",
+  "regions": [
+    "Large title 'Settings' at the top start, with a search field under it",
+    "Account row: avatar, name, email, chevron, in its own inset group",
+    "Group 'Notifications': three rows with switches (one off)",
+    "Group 'General': rows with a value and a chevron (Appearance → System, Language → English) and a chevron-only row",
+    "Destructive 'Sign out' row in its own group, text in the danger color",
+    "Footnote under a group explaining a setting",
+    "Tab bar docked at the bottom with four destinations, Settings current"
+  ],
+  "checks": [
+    {
+      "id": "title",
+      "label": "One h1 named Settings",
+      "role": "heading",
+      "level": 1,
+      "name": "Settings"
+    },
+    { "id": "search", "label": "A search field", "role": "searchbox", "min": 1 },
+    { "id": "account", "label": "Account row shows a name and an email", "text": "@" },
+    {
+      "id": "avatar",
+      "label": "Account avatar",
+      "selector": "[data-slot='avatar'], img, [role='img']",
+      "min": 1
+    },
+    { "id": "switches", "label": "At least three switches", "role": "switch", "min": 3 },
+    {
+      "id": "switch-off",
+      "label": "At least one switch is off",
+      "role": "switch",
+      "checked": false,
+      "min": 1
+    },
+    { "id": "groups", "label": "At least four row groups (lists)", "role": "list", "min": 4 },
+    {
+      "id": "value-rows",
+      "label": "Value rows link somewhere",
+      "role": "link",
+      "name": "/Appearance/",
+      "min": 1
+    },
+    { "id": "sign-out", "label": "A sign-out action", "role": "button", "name": "/Sign out/" },
+    {
+      "id": "tabbar",
+      "label": "Tab bar navigation docked at the bottom",
+      "role": "navigation",
+      "position": "bottom"
+    },
+    {
+      "id": "tab-current",
+      "label": "Current tab marked",
+      "selector": "[aria-current='page']",
+      "min": 1
+    },
+    {
+      "id": "tabs",
+      "label": "Four tab destinations",
+      "role": "link",
+      "within": "navigation",
+      "min": 4,
+      "max": 5
+    }
+  ]
+}
