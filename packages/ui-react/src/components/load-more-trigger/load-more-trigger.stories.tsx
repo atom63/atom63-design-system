@@ -27,7 +27,7 @@ export const Playground: Story = {}
 export const States: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
-      <LoadMoreTrigger state="idle" />
+      <LoadMoreTrigger state="rest" />
       <LoadMoreTrigger state="loading" />
       <LoadMoreTrigger onRetry={() => {}} state="failed" />
       <LoadMoreTrigger state="exhausted" />

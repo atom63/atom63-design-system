@@ -1975,7 +1975,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomFormField";
     readonly intent: "Associate a control with its label, supporting description, and validation feedback.";
     readonly parity: "strict";
-    readonly requiredStates: readonly ["default", "invalid", "disabled"];
+    readonly requiredStates: readonly ["rest", "invalid", "disabled"];
     readonly sharedOutcomes: readonly ["label-identifies-control", "description-explains-input", "invalid-state-exposes-error"];
     readonly accessibilityOutcomes: readonly ["associates-label", "associates-description", "announces-error"];
     readonly platformAdaptations: {
@@ -1991,7 +1991,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomTextField";
     readonly intent: "Capture a single-line text value with visible focus and validation state.";
     readonly parity: "platform-adaptive";
-    readonly requiredStates: readonly ["rest", "focus", "disabled", "invalid"];
+    readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["value-remains-editable-when-enabled", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
     readonly platformAdaptations: {
@@ -2007,7 +2007,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomTextEditor";
     readonly intent: "Capture a multi-line text value while preserving editing and validation semantics.";
     readonly parity: "platform-adaptive";
-    readonly requiredStates: readonly ["rest", "focus", "disabled", "invalid"];
+    readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["multi-line-value-remains-editable", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
     readonly platformAdaptations: {
@@ -2231,7 +2231,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "searchable(text:prompt:)";
     readonly intent: "Find or filter relevant content by editing a query without leaving the current collection.";
     readonly parity: "platform-adaptive";
-    readonly requiredStates: readonly ["empty", "query", "focus", "disabled"];
+    readonly requiredStates: readonly ["empty", "query", "focus-visible", "disabled"];
     readonly sharedOutcomes: readonly ["editing-updates-the-query", "clear-empties-the-query-and-preserves-input-context", "submit-commits-the-current-query-once", "disabled-search-prevents-editing-and-clear"];
     readonly accessibilityOutcomes: readonly ["exposes-search-input-role-and-label", "clear-action-has-an-accessible-label", "disabled-state-is-exposed"];
     readonly platformAdaptations: {
@@ -2355,9 +2355,9 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomLoadMoreView";
     readonly intent: "Load the next collection segment and communicate recovery or completion.";
     readonly parity: "strict";
-    readonly requiredStates: readonly ["idle", "loading", "failed", "exhausted"];
+    readonly requiredStates: readonly ["rest", "loading", "failed", "exhausted"];
     readonly stateTones: {
-        readonly idle: "neutral";
+        readonly rest: "neutral";
         readonly loading: "info";
         readonly failed: "error";
         readonly exhausted: "success";
@@ -2871,7 +2871,7 @@ export const fieldContract: {
     legendVariants: readonly ["legend", "label"];
     orientations: readonly ["vertical", "horizontal", "responsive"];
     slots: readonly ["field-set", "field-legend", "field-group", "field", "field-content", "field-label", "field-title", "field-description", "field-separator", "field-separator-content", "field-error"];
-    states: readonly ["default", "invalid", "disabled"];
+    states: readonly ["rest", "invalid", "disabled"];
     visualArchetypes: readonly ["field", "choice"];
 };
 
@@ -2896,8 +2896,16 @@ export const fieldSlots: readonly ["field-set", "field-legend", "field-group", "
 // @public (undocumented)
 export type FieldState = (typeof fieldStates)[number];
 
+// @public @deprecated (undocumented)
+export type FieldStateAlias = keyof typeof fieldStateAliases;
+
+// @public
+export const fieldStateAliases: {
+    readonly default: "rest";
+};
+
 // @public (undocumented)
-export const fieldStates: readonly ["default", "invalid", "disabled"];
+export const fieldStates: readonly ["rest", "invalid", "disabled"];
 
 // @public (undocumented)
 export type FieldVisualArchetype = (typeof fieldVisualArchetypes)[number];
@@ -3135,7 +3143,7 @@ export const inputContract: {
     defaultSize: "md";
     defaultVariant: "default";
     slots: readonly ["input-control", "input"];
-    states: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+    states: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
     variants: readonly ["default", "filled", "plain"];
     tokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.height", "field.paddingInline", "field.fontSize"];
     sizes: readonly ["sm", "md", "lg"];
@@ -3241,8 +3249,16 @@ export const inputSlots: readonly ["input-control", "input"];
 // @public (undocumented)
 export type InputState = (typeof inputStates)[number];
 
+// @public @deprecated (undocumented)
+export type InputStateAlias = keyof typeof inputStateAliases;
+
+// @public
+export const inputStateAliases: {
+    readonly focus: "focus-visible";
+};
+
 // @public (undocumented)
-export const inputStates: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+export const inputStates: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
 
 // @public (undocumented)
 export type InputTokenSlot = (typeof inputTokenSlots)[number];
@@ -3556,7 +3572,7 @@ export interface LoadMoreTriggerContract {
 export const loadMoreTriggerContract: {
     defaultVariant: "default";
     slots: readonly ["load-more-trigger", "load-more-trigger-message", "load-more-trigger-icon", "load-more-trigger-spinner", "load-more-trigger-action"];
-    states: readonly ["idle", "loading", "failed", "exhausted", "hidden", "custom"];
+    states: readonly ["rest", "loading", "failed", "exhausted", "hidden", "custom"];
     variants: readonly ["default", "minimal", "prominent"];
     visualArchetypes: readonly ["surface", "action"];
 };
@@ -3570,8 +3586,16 @@ export const loadMoreTriggerSlots: readonly ["load-more-trigger", "load-more-tri
 // @public (undocumented)
 export type LoadMoreTriggerState = (typeof loadMoreTriggerStates)[number];
 
+// @public @deprecated (undocumented)
+export type LoadMoreTriggerStateAlias = keyof typeof loadMoreTriggerStateAliases;
+
+// @public
+export const loadMoreTriggerStateAliases: {
+    readonly idle: "rest";
+};
+
 // @public (undocumented)
-export const loadMoreTriggerStates: readonly ["idle", "loading", "failed", "exhausted", "hidden", "custom"];
+export const loadMoreTriggerStates: readonly ["rest", "loading", "failed", "exhausted", "hidden", "custom"];
 
 // @public (undocumented)
 export type LoadMoreTriggerVariant = (typeof loadMoreTriggerVariants)[number];
@@ -4754,7 +4778,7 @@ export interface SearchFieldContract {
 export const searchFieldContract: {
     defaultVariant: "default";
     slots: readonly ["search-field", "search-field-icon", "input", "search-field-clear", "search-field-end"];
-    states: readonly ["empty", "query", "focus", "disabled"];
+    states: readonly ["empty", "query", "focus-visible", "disabled"];
     variants: readonly ["default", "filled", "plain"];
     visualArchetypes: readonly ["field", "action"];
 };
@@ -4768,8 +4792,16 @@ export const searchFieldSlots: readonly ["search-field", "search-field-icon", "i
 // @public (undocumented)
 export type SearchFieldState = (typeof searchFieldStates)[number];
 
+// @public @deprecated (undocumented)
+export type SearchFieldStateAlias = keyof typeof searchFieldStateAliases;
+
+// @public
+export const searchFieldStateAliases: {
+    readonly focus: "focus-visible";
+};
+
 // @public (undocumented)
-export const searchFieldStates: readonly ["empty", "query", "focus", "disabled"];
+export const searchFieldStates: readonly ["empty", "query", "focus-visible", "disabled"];
 
 // @public (undocumented)
 export type SearchFieldVisualArchetype = (typeof searchFieldVisualArchetypes)[number];
@@ -5145,7 +5177,7 @@ export interface SidebarNavTreeContract {
     // (undocumented)
     defaultTone: SidebarNavTreeTone;
     // (undocumented)
-    parts: readonly SidebarNavTreePart[];
+    slots: readonly SidebarNavTreeSlot[];
     // (undocumented)
     states: readonly SidebarNavTreeState[];
     // (undocumented)
@@ -5156,7 +5188,7 @@ export interface SidebarNavTreeContract {
 
 // @public (undocumented)
 export const sidebarNavTreeContract: {
-    parts: readonly ["group", "group-trigger", "link-item", "collapsible-item", "toggle", "sub-list", "sub-link-item"];
+    slots: readonly ["sidebar-group", "sidebar-group-label", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "collapsible-trigger", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
     defaultTone: "neutral";
     states: readonly ["rest", "hover", "current", "expanded", "collapsed", "focus-visible"];
     visualArchetypes: readonly ["action", "trigger"];
@@ -5164,10 +5196,10 @@ export const sidebarNavTreeContract: {
 };
 
 // @public (undocumented)
-export type SidebarNavTreePart = (typeof sidebarNavTreeParts)[number];
+export type SidebarNavTreeSlot = (typeof sidebarNavTreeSlots)[number];
 
 // @public (undocumented)
-export const sidebarNavTreeParts: readonly ["group", "group-trigger", "link-item", "collapsible-item", "toggle", "sub-list", "sub-link-item"];
+export const sidebarNavTreeSlots: readonly ["sidebar-group", "sidebar-group-label", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "collapsible-trigger", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
 
 // @public (undocumented)
 export type SidebarNavTreeState = (typeof sidebarNavTreeStates)[number];
@@ -5635,7 +5667,7 @@ export const textareaContract: {
     defaultVariant: "default";
     sizes: readonly ["sm", "md", "lg"];
     variants: readonly ["default", "filled", "plain"];
-    states: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+    states: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
     slots: readonly ["textarea-control", "textarea"];
     tokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.paddingInline", "field.paddingBlock", "field.fontSize", "field.minHeight"];
     visualArchetypes: readonly ["field"];
@@ -5656,8 +5688,16 @@ export const textareaSlots: readonly ["textarea-control", "textarea"];
 // @public (undocumented)
 export type TextareaState = (typeof textareaStates)[number];
 
+// @public @deprecated (undocumented)
+export type TextareaStateAlias = keyof typeof textareaStateAliases;
+
+// @public
+export const textareaStateAliases: {
+    readonly focus: "focus-visible";
+};
+
 // @public (undocumented)
-export const textareaStates: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+export const textareaStates: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
 
 // @public (undocumented)
 export type TextareaTokenSlot = (typeof textareaTokenSlots)[number];
@@ -5825,17 +5865,25 @@ export interface ToggleGroupContract {
     // (undocumented)
     defaultSelectionMode: ToggleGroupSelectionMode;
     // (undocumented)
+    defaultSize: ToggleSize;
+    // (undocumented)
+    defaultTone: ToggleTone;
+    // (undocumented)
     defaultVariant: ToggleGroupVariant;
     // (undocumented)
     orientations: readonly ToggleGroupOrientation[];
     // (undocumented)
     selectionModes: readonly ToggleGroupSelectionMode[];
     // (undocumented)
+    sizes: readonly ToggleSize[];
+    // (undocumented)
     slots: readonly ToggleGroupSlot[];
     // (undocumented)
     states: readonly ToggleGroupState[];
     // (undocumented)
     tokenSlots: readonly ToggleGroupTokenSlot[];
+    // (undocumented)
+    tones: readonly ToggleTone[];
     // (undocumented)
     variants: readonly ToggleGroupVariant[];
     // (undocumented)
@@ -5847,6 +5895,10 @@ export const toggleGroupContract: {
     defaultVariant: "segmented";
     defaultOrientation: "horizontal";
     defaultSelectionMode: "single";
+    defaultSize: "md";
+    defaultTone: "neutral";
+    sizes: readonly ["sm", "md", "lg"];
+    tones: readonly ["neutral", "accent", "subtle"];
     variants: readonly ["segmented", "pills", "ghost"];
     orientations: readonly ["horizontal", "vertical"];
     selectionModes: readonly ["single", "multiple"];

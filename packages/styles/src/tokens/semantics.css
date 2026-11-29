@@ -189,6 +189,17 @@
     /* Danger text: error messages and destructive labels on surfaces. Step 600 on
        light surfaces; --a63-action-danger stays the fill for danger buttons. */
     --a63-text-danger: var(--color-danger-600);
+    /* Status text on a plain surface (page, panel, muted fill): a status label or count in
+       the status colour, such as 'Needs review' or '12 days'. Reaches WCAG AA 4.5:1 there in
+       both modes. --a63-status-* is the accent for dots, bars, borders and icons (3:1) and is
+       not text-safe; text on the subtle tint uses --a63-status-*-subtle-foreground. Step 700
+       on light surfaces. */
+    --a63-text-info: var(--color-info-700);
+    /* Success text on a plain surface. Step 700 on light surfaces. */
+    --a63-text-success: var(--color-success-700);
+    /* Warning text on a plain surface. Step 800 on light surfaces: the warning
+       accent (step 600) is about 3.5:1 on the page, which is enough for an icon but not for text. */
+    --a63-text-warning: var(--color-warning-800);
     /* Border */
     --a63-border-subtle: color-mix(
       in oklab,
@@ -261,8 +272,9 @@
     /* A disabled action's border. */
     --a63-action-disabled-border: var(--a63-border-subtle);
     /* Status (info, success, warning and danger). The base is
-       the accent used for tinted callouts (bg = mix toward transparent, text/border
-       = the accent); -foreground is the text/icon color ON a SOLID status fill.
+       the accent used for tinted callouts (bg = mix toward transparent, border, dot
+       and icon = the accent). It is not a text colour: status text on a plain surface
+       uses --a63-text-info/success/warning/danger; -foreground is the text/icon color ON a SOLID status fill.
        Step 600 on light surfaces and 500 on dark ones (the .dark block), so icons
        drawn in the accent reach WCAG's 3:1 for graphics in both modes. */
     --a63-status-info: var(--color-info-600);
@@ -419,6 +431,10 @@
     /* Danger text on dark surfaces: step 400 reaches WCAG AA 4.5:1 on every theme's
        dark page and panel (step 600, the fill, is about 2.7:1 there). */
     --a63-text-danger: var(--color-danger-400);
+    /* Status text on dark surfaces: step 400, like the subtle foregrounds. */
+    --a63-text-info: var(--color-info-400);
+    --a63-text-success: var(--color-success-400);
+    --a63-text-warning: var(--color-warning-400);
     --a63-border-subtle: color-mix(
       in oklab,
       var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
@@ -679,6 +695,12 @@
       var(--a63-if-dark, var(--a63-brand-400));
     --a63-text-danger: var(--a63-if-light, var(--color-danger-600))
       var(--a63-if-dark, var(--color-danger-400));
+    --a63-text-info: var(--a63-if-light, var(--color-info-700))
+      var(--a63-if-dark, var(--color-info-400));
+    --a63-text-success: var(--a63-if-light, var(--color-success-700))
+      var(--a63-if-dark, var(--color-success-400));
+    --a63-text-warning: var(--a63-if-light, var(--color-warning-800))
+      var(--a63-if-dark, var(--color-warning-400));
     --a63-border-subtle: var(
         --a63-if-light,
         color-mix(

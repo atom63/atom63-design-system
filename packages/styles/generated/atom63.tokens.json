@@ -62,9 +62,9 @@
   ],
   "summary": {
     "sourceFiles": 57,
-    "declarations": 2207,
-    "uniqueCssVariables": 1218,
-    "figmaMappedDeclarations": 2140,
+    "declarations": 2216,
+    "uniqueCssVariables": 1221,
+    "figmaMappedDeclarations": 2149,
     "publicCssVariables": 59
   },
   "publicTier": {
@@ -15920,6 +15920,56 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-text-info",
+      "cssVar": "--a63-text-info",
+      "type": "color",
+      "value": "var(--color-info-400)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/info",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--color-info-400"],
+      "scope": ":is(.dark, [data-a63-mode='dark'])"
+    },
+    {
+      "name": "a63-text-info",
+      "cssVar": "--a63-text-info",
+      "type": "color",
+      "value": "var(--color-info-700)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/info",
+        "mode": "Light"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--color-info-700"],
+      "scope": ":root, .light, [data-a63-mode='light']"
+    },
+    {
+      "name": "a63-text-info",
+      "cssVar": "--a63-text-info",
+      "type": "color",
+      "value": "var(--a63-if-light, var(--color-info-700)) var(--a63-if-dark, var(--color-info-400))",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/info"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-info-400", "--color-info-700"],
+      "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
       "name": "a63-text-primary",
       "cssVar": "--a63-text-primary",
       "type": "color",
@@ -16136,6 +16186,56 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-text-success",
+      "cssVar": "--a63-text-success",
+      "type": "color",
+      "value": "var(--color-success-400)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/success",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--color-success-400"],
+      "scope": ":is(.dark, [data-a63-mode='dark'])"
+    },
+    {
+      "name": "a63-text-success",
+      "cssVar": "--a63-text-success",
+      "type": "color",
+      "value": "var(--color-success-700)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/success",
+        "mode": "Light"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--color-success-700"],
+      "scope": ":root, .light, [data-a63-mode='light']"
+    },
+    {
+      "name": "a63-text-success",
+      "cssVar": "--a63-text-success",
+      "type": "color",
+      "value": "var(--a63-if-light, var(--color-success-700)) var(--a63-if-dark, var(--color-success-400))",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/success"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-success-400", "--color-success-700"],
+      "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
       "name": "a63-text-tertiary",
       "cssVar": "--a63-text-tertiary",
       "type": "color",
@@ -16267,6 +16367,56 @@
         "--surface-light-10",
         "--surface-light-11"
       ],
+      "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-text-warning",
+      "cssVar": "--a63-text-warning",
+      "type": "color",
+      "value": "var(--color-warning-400)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/warning",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--color-warning-400"],
+      "scope": ":is(.dark, [data-a63-mode='dark'])"
+    },
+    {
+      "name": "a63-text-warning",
+      "cssVar": "--a63-text-warning",
+      "type": "color",
+      "value": "var(--color-warning-800)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/warning",
+        "mode": "Light"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--color-warning-800"],
+      "scope": ":root, .light, [data-a63-mode='light']"
+    },
+    {
+      "name": "a63-text-warning",
+      "cssVar": "--a63-text-warning",
+      "type": "color",
+      "value": "var(--a63-if-light, var(--color-warning-800)) var(--a63-if-dark, var(--color-warning-400))",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "text/warning"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-warning-400", "--color-warning-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {

@@ -35,6 +35,14 @@
     "defaultVariant": "segmented",
     "defaultOrientation": "horizontal",
     "defaultSelectionMode": "single",
+    "defaultSize": "md",
+    "defaultTone": "neutral",
+    "sizes": {
+      "$ref": "./toggle.json#/lists/sizes"
+    },
+    "tones": {
+      "$ref": "./toggle.json#/lists/tones"
+    },
     "variants": {
       "$ref": "#/lists/variants"
     },
