@@ -17,9 +17,22 @@ const sourceDirectories = [
   path.join(packageRoot, 'src/themes'),
 ]
 
-// Public stability is intentionally opt-in. Milestone 2 establishes evidence; it
-// does not promote the existing token surface to a semver promise.
-const lifecycleOverrides = new Map()
+// Public stability is opt-in: only the tokens src/tokens/public-tier.json lists
+// are tier=public and lifecycle=stable. Every other token is tier=internal and
+// stays preview.
+const publicTierPath = path.join(packageRoot, 'src/tokens/public-tier.json')
+
+async function readPublicTier() {
+  const tier = JSON.parse(await readFile(publicTierPath, 'utf8'))
+  const tokens = new Map()
+  for (const group of tier.groups) {
+    for (const [cssVar, token] of Object.entries(group.tokens)) {
+      if (tokens.has(cssVar)) throw new Error(`public-tier.json lists ${cssVar} twice`)
+      tokens.set(cssVar, { group: group.id, ...token })
+    }
+  }
+  return tokens
+}
 
 const figmaOverrides = new Map([
   ['--color-white-100', { collection: 'Foundation', path: 'color/static/white' }],
@@ -174,7 +187,7 @@ function extractAliases(value) {
   ].sort((left, right) => left.localeCompare(right))
 }
 
-function parseCssDeclarations(source, sourceFile) {
+function parseCssDeclarations(source, sourceFile, publicTier) {
   const css = stripComments(source)
   const declarationPattern = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);/g
   const matches = [...css.matchAll(declarationPattern)]
@@ -202,7 +215,8 @@ function parseCssDeclarations(source, sourceFile) {
       sourceFile,
       layer,
       ...(figma ? { figma } : {}),
-      lifecycle: lifecycleOverrides.get(cssVar) ?? 'preview',
+      lifecycle: publicTier.has(cssVar) ? 'stable' : 'preview',
+      tier: publicTier.has(cssVar) ? 'public' : 'internal',
       ...(aliases.length > 0 ? { aliases } : {}),
       ...(scope ? { scope } : {}),
       ...(conditions.length > 0 ? { conditions } : {}),
@@ -227,15 +241,22 @@ export async function buildTokenManifestOutputs() {
     .flat()
     .sort((left, right) => left.localeCompare(right))
 
+  const publicTier = await readPublicTier()
   const entries = (
     await Promise.all(
       sourceFiles.map(async file =>
-        parseCssDeclarations(await readFile(file, 'utf8'), toWorkspacePath(file))
+        parseCssDeclarations(await readFile(file, 'utf8'), toWorkspacePath(file), publicTier)
       )
     )
   )
     .flat()
     .sort(compareEntries)
+
+  const declared = new Set(entries.map(entry => entry.cssVar))
+  const undeclared = [...publicTier.keys()].filter(cssVar => !declared.has(cssVar))
+  if (undeclared.length > 0) {
+    throw new Error(`public-tier.json lists tokens no source declares: ${undeclared.join(', ')}`)
+  }
 
   const figmaEntries = entries.filter(entry => entry.figma)
   const manifest = {
@@ -247,7 +268,11 @@ export async function buildTokenManifestOutputs() {
       declarations: entries.length,
       uniqueCssVariables: new Set(entries.map(entry => entry.cssVar)).size,
       figmaMappedDeclarations: figmaEntries.length,
+      publicCssVariables: publicTier.size,
     },
+    publicTier: Object.fromEntries(
+      [...publicTier].sort(([left], [right]) => left.localeCompare(right))
+    ),
     entries,
   }
 
@@ -282,6 +307,6 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
   const outputs = await writeTokenManifestFiles()
   const manifest = JSON.parse(outputs[manifestRelativePath])
   process.stdout.write(
-    `Generated ${manifest.summary.declarations} token declarations (${manifest.summary.uniqueCssVariables} unique CSS variables; ${manifest.summary.figmaMappedDeclarations} Figma-mapped).\n`
+    `Generated ${manifest.summary.declarations} token declarations (${manifest.summary.uniqueCssVariables} unique CSS variables, ${manifest.summary.publicCssVariables} public; ${manifest.summary.figmaMappedDeclarations} Figma-mapped).\n`
   )
 }
