@@ -651,11 +651,27 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage: 'Use it for an unknown wait; use Progress when completion can be measured.',
     usageExports: ['Spinner'],
   },
+  stat: {
+    relatedSlugs: ['card', 'amount', 'chart', 'badge'],
+    summary:
+      'Stat is a key figure on a dashboard: a label, a value in a large tabular figure, and an optional change against an earlier period.',
+    usage:
+      'Put one Stat in each Card of a KPI row. Give the change a direction for its arrow and a tone for its colour separately, since a rising cost is bad news; write the sign into its text so it does not rely on the arrow or the colour.',
+    usageExports: ['Stat'],
+  },
   switch: {
     relatedSlugs: ['checkbox', 'toggle', 'field'],
     summary: 'Switch changes one setting between immediate on and off states.',
     usage: 'Label the setting rather than the state, and use Checkbox when submission is deferred.',
     usageExports: ['Switch'],
+  },
+  'tab-bar': {
+    relatedSlugs: ['app-view', 'tabs', 'navigation-menu'],
+    summary:
+      'Tab Bar is the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked.',
+    usage:
+      'Pass it to the AppView tabBar slot on a phone screen. Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink.',
+    usageExports: ['TabBar'],
   },
   table: {
     relatedSlugs: ['pagination', 'scroll-area'],
@@ -860,6 +876,7 @@ export const componentCatalogGroups = [
       'pagination',
       'sidebar',
       'sidebar-nav-tree',
+      'tab-bar',
       'tabs',
     ]),
     title: 'Navigation',
@@ -907,6 +924,7 @@ export const componentCatalogGroups = [
       'scroll-area',
       'scrollable-list',
       'separator',
+      'stat',
       'table',
     ]),
     title: 'Content and surfaces',

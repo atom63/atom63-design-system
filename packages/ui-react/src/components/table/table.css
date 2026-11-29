@@ -105,6 +105,12 @@
   line-height: 1;
   white-space: nowrap;
 }
+.a63-Table-cell[data-emphasis='strong'] {
+  font-weight: 500;
+}
+.a63-Table-cell[data-emphasis='muted'] {
+  color: var(--a63-text-secondary);
+}
 .a63-Table-cell:has([role='checkbox']) {
   padding-inline-end: 0;
 }

@@ -83,13 +83,13 @@
   border-radius: var(--a63-avatar-radius, var(--radius-pill));
   background-color: var(--a63-surface-muted);
   color: var(--a63-text-secondary);
-  font-size: var(--a63-control-font-size-sm);
+  /* Initials scale with the frame, at 40% of its diameter, so two letters keep
+     clear space to the edge at every size and form factor (a control font
+     size grows on phones while the frame does not). */
+  font-size: calc(var(--avatar-size) * 0.4);
 }
 .a63-Avatar[data-size='xs'] .a63-Avatar-fallback {
   font-size: calc(var(--a63-control-font-size-xs) - 2px);
-}
-.a63-Avatar[data-size='sm'] .a63-Avatar-fallback {
-  font-size: var(--a63-control-font-size-xs);
 }
 
 /* An icon fallback (an assistant's sparkle, an app glyph) sits inside the

@@ -1,0 +1,65 @@
+/*
+ * Stat recipe — the SURFACE archetype, without a surface of its own: the Card
+ * around it draws one. The label reads the subhead role in secondary
+ * text, the value the title-1 role at its strong weight in tabular figures,
+ * and the change the subhead role. data-tone colours the change and its
+ * arrow (success, danger or secondary text); the comparison after it stays
+ * secondary whatever the tone.
+ */
+
+.a63-Stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-1);
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.a63-Stat-label {
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-type-subhead-font-size);
+  line-height: var(--a63-type-subhead-line-height);
+}
+
+.a63-Stat-value {
+  margin: 0;
+  color: var(--a63-text-primary);
+  font-size: var(--a63-type-title-1-font-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--a63-type-title-1-font-weight-strong);
+  line-height: var(--a63-type-title-1-line-height);
+}
+
+.a63-Stat-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--a63-space-1);
+  margin: 0;
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-type-subhead-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--a63-type-subhead-line-height);
+}
+
+.a63-Stat-change[data-tone='positive'] {
+  color: var(--a63-text-success);
+}
+
+.a63-Stat-change[data-tone='negative'] {
+  color: var(--a63-text-danger);
+}
+
+.a63-Stat-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.a63-Stat-icon > svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.a63-Stat-comparison {
+  color: var(--a63-text-secondary);
+}

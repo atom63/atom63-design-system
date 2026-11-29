@@ -50,8 +50,7 @@ export function PhoneChat() {
   return (
     <AppView
       bottomBar={
-        /* gap: AppView bottomBar lays its content out in a row without stretching it, so the composer shrinks to its content unless the wrapper sets w-full. */
-        <div className="w-full px-3 pt-2 pb-[env(safe-area-inset-bottom)]">
+        <div className="px-3 pt-2 pb-[env(safe-area-inset-bottom)]">
           <ChatComposer
             attach={
               <Button aria-label="Add attachment" size="icon-sm" tone="muted" variant="ghost">

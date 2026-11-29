@@ -65,7 +65,7 @@
 
 .a63-Message[data-direction='incoming'] .a63-Message-bubble {
   background-color: var(--a63-surface-muted);
-  color: var(--a63-text-primary);
+  color: var(--a63-message-incoming-foreground, var(--a63-text-primary));
 }
 
 .a63-Message[data-direction='outgoing'] .a63-Message-bubble {

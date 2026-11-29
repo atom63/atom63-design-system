@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "stat",
+  "maturity": "preview",
+  "description": "A key figure, as a dashboard's KPI row draws it: a description list whose term is the label (secondary text) and whose first definition is the value (the title-1 role, strong, in tabular figures). An optional change follows as a second definition: an arrow for its direction, its text and, after it, the comparison in secondary text. Direction (data-direction) picks the arrow and tone (data-tone) the colour, separately, because a rising cost is bad news; the change's text carries its sign, so the figure never relies on the arrow or the colour alone. Stat draws no surface of its own: put it in a Card.",
+  "lists": {
+    "directions": {
+      "description": "Which way the change went, drawn as an arrow beside its text.",
+      "values": ["up", "down"]
+    },
+    "tones": {
+      "description": "Whether the change is good, bad or neither: `positive` takes the success text colour, `negative` the danger text colour, `neutral` the secondary text colour.",
+      "values": ["neutral", "positive", "negative"]
+    },
+    "slots": ["stat", "stat-label", "stat-value", "stat-change", "stat-comparison"],
+    "states": ["rest"],
+    "visualArchetypes": ["surface"]
+  },
+  "contract": {
+    "directions": {
+      "$ref": "#/lists/directions"
+    },
+    "defaultTone": "neutral",
+    "tones": {
+      "$ref": "#/lists/tones"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

@@ -82,7 +82,8 @@ export type ItemProps = useRender.ComponentProps<'div'> & {
   /**
    * How a selected or current row (`aria-current`, `data-selected`) is coloured.
    * `neutral` (the default) is a muted fill with primary text; `accent` is a light
-   * primary wash with accent text.
+   * primary wash with accent text. `destructive` draws a row that does something
+   * irreversible (Sign out, Delete account) in the danger text color.
    */
   tone?: ItemTone
 }

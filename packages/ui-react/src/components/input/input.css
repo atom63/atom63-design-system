@@ -206,6 +206,17 @@
   border-color: var(--a63-border-control);
 }
 
+/* On the muted side surfaces (an AppView panel or rail, a sidebar) the muted
+   well is the surface itself, so a filled field takes the control hover fill,
+   which the sidebar's own items use, to stay visible. */
+:is([data-slot='app-view-panel'], [data-slot='app-view-rail'], [data-slot='sidebar'])
+  :is(
+    .a63-Input[data-variant='filled']:not([data-unstyled]),
+    .a63-InputGroup[data-variant='filled']
+  ) {
+  --field-background: var(--a63-surface-control-hover);
+}
+
 /* plain: no border or fill and a separator below, for a field inside a menu,
    popover or command palette (the look Command draws for its own input). */
 .a63-Input[data-variant='plain']:not([data-unstyled]),

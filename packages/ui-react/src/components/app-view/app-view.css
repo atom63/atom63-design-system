@@ -112,6 +112,13 @@
   gap: var(--a63-space-4);
 }
 
+/* A single child (a composer, a stack of buttons) fills the bar; several
+   children (a player's controls) keep their own widths. */
+.a63-AppView > [data-slot='app-view-bottom-bar'] > :only-child {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
 .a63-AppView[data-bottom-inset='tab-bar'] > [data-slot='app-view-tab-bar'],
 .a63-AppView[data-bottom-inset='bottom-bar'] > [data-slot='app-view-bottom-bar'],
 .a63-AppView[data-bottom-inset='main'] [data-slot='app-view-main'] {

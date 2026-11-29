@@ -104,6 +104,24 @@ describe('Table', () => {
     expect(wrapper()).toHaveAttribute('data-size', 'md')
   })
 
+  it('marks a cell emphasis, and leaves ordinary cells unmarked', () => {
+    const { container } = render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableCell emphasis="strong">Name</TableCell>
+            <TableCell emphasis="muted">Date</TableCell>
+            <TableCell>Plain</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+    const cells = container.querySelectorAll('[data-slot="table-cell"]')
+    expect(cells[0]).toHaveAttribute('data-emphasis', 'strong')
+    expect(cells[1]).toHaveAttribute('data-emphasis', 'muted')
+    expect(cells[2]).not.toHaveAttribute('data-emphasis')
+  })
+
   it('marks sticky head and body cells, and leaves others unmarked', () => {
     const { container } = render(
       <Table>

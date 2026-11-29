@@ -10,6 +10,7 @@ import {
   ItemTitle,
   SearchField,
   Switch,
+  TabBar,
 } from '@atom63/ui-react'
 import { AppView } from '@atom63/ui-react/layout'
 import {
@@ -26,35 +27,12 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-/* gap: no TabBar component; the tab bar is a copy-paste block, so this screen rebuilds it from raw links. */
-function TabBar() {
-  const tabs = [
-    { icon: <House aria-hidden />, label: 'Home' },
-    { icon: <Search aria-hidden />, label: 'Search' },
-    { icon: <User aria-hidden />, label: 'Profile' },
-    { icon: <Settings aria-hidden />, label: 'Settings' },
-  ]
-  return (
-    <nav aria-label="Main" className="border-border bg-background border-t">
-      <ul className="flex">
-        {tabs.map(tab => (
-          <li className="flex-1" key={tab.label}>
-            <a
-              aria-current={tab.label === 'Settings' ? 'page' : undefined}
-              className={`focus-visible:outline-ring flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 ${
-                tab.label === 'Settings' ? 'text-selected-foreground' : 'text-muted-foreground'
-              }`}
-              href={`#${tab.label.toLowerCase()}`}
-            >
-              {tab.icon}
-              {tab.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
-}
+const tabs = [
+  { href: '#home', icon: <House />, label: 'Home' },
+  { href: '#search', icon: <Search />, label: 'Search' },
+  { href: '#profile', icon: <User />, label: 'Profile' },
+  { current: true, href: '#settings', icon: <Settings />, label: 'Settings' },
+]
 
 /* gap: ItemMedia variant="icon" has no hue prop, and a solid category fill has no paired foreground token, so the tile uses the subtle pair through utilities. */
 function Tile({ children, hue }: { children: ReactNode; hue: string }) {
@@ -118,7 +96,7 @@ function GroupHeading({ children, id }: { children: ReactNode; id: string }) {
 
 export function PhoneSettings() {
   return (
-    <AppView layout="phone" tabBar={<TabBar />}>
+    <AppView layout="phone" tabBar={<TabBar items={tabs} />}>
       <div className="flex flex-col gap-6 px-4 pt-[env(safe-area-inset-top)] pb-8">
         <div className="flex flex-col gap-3 pt-4">
           <h1 className="text-large-title-strong">Settings</h1>
@@ -214,10 +192,9 @@ export function PhoneSettings() {
         </section>
 
         <ItemGroup variant="inset">
-          {/* gap: Item has no destructive tone, so the sign-out row colours its own text. */}
-          <Item render={<button type="button" />} size="sm">
+          <Item render={<button type="button" />} size="sm" tone="destructive">
             <ItemContent>
-              <ItemTitle className="text-destructive-text">Sign out</ItemTitle>
+              <ItemTitle>Sign out</ItemTitle>
             </ItemContent>
           </Item>
         </ItemGroup>

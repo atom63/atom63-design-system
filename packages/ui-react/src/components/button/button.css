@@ -114,15 +114,20 @@
 }
 
 /* Gloss reflection panel — a defined rounded highlight in the top of the button
-   (the aqua glass shape). Invisible unless a theme sets --button-highlight. */
+   (the aqua glass shape). Invisible unless a theme sets --button-highlight.
+   It follows the button's own shape: its side inset is the smaller of 9% and
+   three quarters of the button's radius, and its corners are that radius less
+   the 2px top inset, so on a wide rounded rectangle it spans the face like a
+   gel highlight instead of floating as a pill in the middle, while a pill
+   button keeps a pill highlight. */
 .a63-Button::after {
   content: '';
   position: absolute;
   top: 2px;
-  inset-inline: 9%;
+  inset-inline: min(9%, calc(var(--button-radius) * 0.75));
   z-index: 0;
   height: 42%;
-  border-radius: 999px;
+  border-radius: max(calc(var(--button-radius) - 2px), 2px);
   background: var(--button-highlight);
   opacity: var(--button-highlight-opacity);
   pointer-events: none;

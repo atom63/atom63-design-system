@@ -201,6 +201,37 @@
   color: var(--a63-selected-accent-foreground);
 }
 
+/* tone="destructive": a row that does something irreversible (Sign out,
+   Delete account) draws its title and icons in the danger text
+   color. Selected, it keeps the neutral fill. */
+.a63-Item[data-tone='destructive'],
+.a63-Item[data-tone='destructive'] :is(.a63-ItemTitle, svg) {
+  color: var(--a63-text-danger);
+}
+
+/* On the muted side surfaces (an AppView panel or rail, a sidebar) the muted
+   selected fill is the surface itself, so a selected row takes the sidebar's
+   own active fill, and the accent wash is laid over the page surface, where
+   its contrast is tested, as the sidebar's accent item does. */
+:is([data-slot='app-view-panel'], [data-slot='app-view-rail'], [data-slot='sidebar'])
+  .a63-Item:is(
+    [aria-current]:not([aria-current='false']),
+    [data-selected]:not([data-selected='false'])
+  ) {
+  background-color: var(--a63-surface-control-hover);
+}
+:is([data-slot='app-view-panel'], [data-slot='app-view-rail'], [data-slot='sidebar'])
+  .a63-Item[data-tone='accent']:is(
+    [aria-current]:not([aria-current='false']),
+    [data-selected]:not([data-selected='false'])
+  ) {
+  background-color: var(--a63-surface-page);
+  background-image: linear-gradient(
+    var(--a63-selected-accent-background),
+    var(--a63-selected-accent-background)
+  );
+}
+
 /* Sizes (gap + padding). Block padding comes from the row contract so the
    design-language axis can retune row density; inline padding stays local. */
 .a63-Item[data-size='md'] {

@@ -147,8 +147,6 @@ function ListPane() {
               </a>
             }
             size="sm"
-            /* gap: the neutral selected fill is the same muted grey as the AppView panel, so the selected row needs tone="accent" to show. */
-            tone="accent"
           />
         ))}
       </ItemGroup>

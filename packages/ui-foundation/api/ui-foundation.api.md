@@ -3334,7 +3334,7 @@ export const itemContract: {
     visualArchetypes: readonly ["surface"];
     groupVariants: readonly ["default", "inset"];
     groupSurfaces: readonly ["card", "muted"];
-    tones: readonly ["neutral", "accent"];
+    tones: readonly ["neutral", "accent", "destructive"];
 };
 
 // @public (undocumented)
@@ -3399,7 +3399,7 @@ export const itemStates: readonly ["rest", "hover", "focus-visible", "selected",
 export type ItemTone = (typeof itemTones)[number];
 
 // @public (undocumented)
-export const itemTones: readonly ["neutral", "accent"];
+export const itemTones: readonly ["neutral", "accent", "destructive"];
 
 // @public (undocumented)
 export type ItemVariant = (typeof itemVariants)[number];
@@ -5396,6 +5396,62 @@ export type SpinnerVisualArchetype = (typeof spinnerVisualArchetypes)[number];
 export const spinnerVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface StatContract {
+    // (undocumented)
+    defaultTone: StatTone;
+    // (undocumented)
+    directions: readonly StatDirection[];
+    // (undocumented)
+    slots: readonly StatSlot[];
+    // (undocumented)
+    states: readonly StatState[];
+    // (undocumented)
+    tones: readonly StatTone[];
+    // (undocumented)
+    visualArchetypes: readonly StatVisualArchetype[];
+}
+
+// @public (undocumented)
+export const statContract: {
+    directions: readonly ["up", "down"];
+    defaultTone: "neutral";
+    tones: readonly ["neutral", "positive", "negative"];
+    slots: readonly ["stat", "stat-label", "stat-value", "stat-change", "stat-comparison"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type StatDirection = (typeof statDirections)[number];
+
+// @public (undocumented)
+export const statDirections: readonly ["up", "down"];
+
+// @public (undocumented)
+export type StatSlot = (typeof statSlots)[number];
+
+// @public (undocumented)
+export const statSlots: readonly ["stat", "stat-label", "stat-value", "stat-change", "stat-comparison"];
+
+// @public (undocumented)
+export type StatState = (typeof statStates)[number];
+
+// @public (undocumented)
+export const statStates: readonly ["rest"];
+
+// @public (undocumented)
+export type StatTone = (typeof statTones)[number];
+
+// @public (undocumented)
+export const statTones: readonly ["neutral", "positive", "negative"];
+
+// @public (undocumented)
+export type StatVisualArchetype = (typeof statVisualArchetypes)[number];
+
+// @public (undocumented)
+export const statVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
 export type Surface = (typeof surfaces)[number];
 
 // @public (undocumented)
@@ -5459,6 +5515,53 @@ export type SwitchVisualArchetype = (typeof switchVisualArchetypes)[number];
 export const switchVisualArchetypes: readonly ["choice"];
 
 // @public (undocumented)
+export interface TabBarContract {
+    // (undocumented)
+    defaultTone: TabBarTone;
+    // (undocumented)
+    slots: readonly TabBarSlot[];
+    // (undocumented)
+    states: readonly TabBarState[];
+    // (undocumented)
+    tones: readonly TabBarTone[];
+    // (undocumented)
+    visualArchetypes: readonly TabBarVisualArchetype[];
+}
+
+// @public (undocumented)
+export const tabBarContract: {
+    defaultTone: "neutral";
+    tones: readonly ["neutral", "accent"];
+    slots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"];
+    states: readonly ["rest", "hover", "current", "focus-visible"];
+    visualArchetypes: readonly ["segment"];
+};
+
+// @public (undocumented)
+export type TabBarSlot = (typeof tabBarSlots)[number];
+
+// @public (undocumented)
+export const tabBarSlots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"];
+
+// @public (undocumented)
+export type TabBarState = (typeof tabBarStates)[number];
+
+// @public (undocumented)
+export const tabBarStates: readonly ["rest", "hover", "current", "focus-visible"];
+
+// @public (undocumented)
+export type TabBarTone = (typeof tabBarTones)[number];
+
+// @public (undocumented)
+export const tabBarTones: readonly ["neutral", "accent"];
+
+// @public (undocumented)
+export type TabBarVisualArchetype = (typeof tabBarVisualArchetypes)[number];
+
+// @public (undocumented)
+export const tabBarVisualArchetypes: readonly ["segment"];
+
+// @public (undocumented)
 export type TableAlign = (typeof tableAligns)[number];
 
 // @public (undocumented)
@@ -5474,6 +5577,8 @@ export interface TableContract {
     defaultTone: TableTone;
     // (undocumented)
     defaultVariant: TableVariant;
+    // (undocumented)
+    emphasisLevels: readonly TableEmphasisLevel[];
     // (undocumented)
     sizes: readonly TableSize[];
     // (undocumented)
@@ -5499,11 +5604,18 @@ export const tableContract: {
     sizes: readonly ["md", "sm"];
     stickyEdges: readonly ["start", "end"];
     aligns: readonly ["start", "end"];
+    emphasisLevels: readonly ["strong", "muted"];
     states: readonly ["rest", "row-hover", "row-selected", "sort-ascending", "sort-descending"];
     slots: readonly ["table-container", "table", "table-header", "table-body", "table-footer", "table-row", "table-head", "table-cell", "table-caption", "table-sort-button"];
     visualArchetypes: readonly ["surface"];
     tones: readonly ["neutral", "accent"];
 };
+
+// @public (undocumented)
+export type TableEmphasisLevel = (typeof tableEmphasisLevels)[number];
+
+// @public (undocumented)
+export const tableEmphasisLevels: readonly ["strong", "muted"];
 
 // @public (undocumented)
 export type TableSize = (typeof tableSizes)[number];
@@ -6158,7 +6270,7 @@ export const visualArchetypes: {
         readonly id: "segment";
         readonly label: "Segmented selection";
         readonly description: "One-of-many peer selections presented as a shared track or grouped row.";
-        readonly components: readonly ["SegmentedControl", "Tabs"];
+        readonly components: readonly ["SegmentedControl", "Tabs", "TabBar"];
         readonly contracts: readonly ["control", "track", "segment"];
     };
     readonly marker: {
@@ -6193,7 +6305,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat"];
         readonly contracts: readonly ["surface"];
     };
 };

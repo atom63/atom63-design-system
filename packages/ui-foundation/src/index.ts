@@ -1208,6 +1208,22 @@ export type {
 export { selectionTokenSlots } from './components/selection'
 export type { SelectionTokenSlot } from './components/selection'
 export {
+  statContract,
+  statDirections,
+  statSlots,
+  statStates,
+  statTones,
+  statVisualArchetypes,
+} from './components/stat/stat-contract'
+export type {
+  StatContract,
+  StatDirection,
+  StatSlot,
+  StatState,
+  StatTone,
+  StatVisualArchetype,
+} from './components/stat/stat-contract'
+export {
   switchContract,
   switchSizes,
   switchSlots,
@@ -1216,6 +1232,7 @@ export {
 } from './components/switch/switch-contract'
 export {
   tableAligns,
+  tableEmphasisLevels,
   tableContract,
   tableSizeAliases,
   tableSizes,
@@ -1228,6 +1245,7 @@ export {
 } from './components/table'
 export type {
   TableAlign,
+  TableEmphasisLevel,
   TableContract,
   TableSize,
   TableSizeAlias,
@@ -1299,6 +1317,20 @@ export type {
   TabsVariant,
   TabsVisualArchetype,
 } from './components/tabs'
+export {
+  tabBarContract,
+  tabBarTones,
+  tabBarSlots,
+  tabBarStates,
+  tabBarVisualArchetypes,
+} from './components/tab-bar/tab-bar-contract'
+export type {
+  TabBarContract,
+  TabBarTone,
+  TabBarSlot,
+  TabBarState,
+  TabBarVisualArchetype,
+} from './components/tab-bar/tab-bar-contract'
 export {
   toggleGroupContract,
   toggleGroupOrientations,

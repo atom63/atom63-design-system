@@ -47,10 +47,10 @@
     ]
   },
   "counts": {
-    "rootValueExports": 444,
-    "rootTypeExports": 218,
-    "packageExportKeys": 86,
-    "cssExportKeys": 78
+    "rootValueExports": 446,
+    "rootTypeExports": 223,
+    "packageExportKeys": 88,
+    "cssExportKeys": 80
   },
   "packageExportKeys": [
     ".",
@@ -127,7 +127,9 @@
     "./recipes/sidebar.css",
     "./recipes/skeleton.css",
     "./recipes/slider.css",
+    "./recipes/stat.css",
     "./recipes/switch.css",
+    "./recipes/tab-bar.css",
     "./recipes/table.css",
     "./recipes/tabs.css",
     "./recipes/text-ticker.css",
@@ -208,7 +210,9 @@
     "./recipes/sidebar.css",
     "./recipes/skeleton.css",
     "./recipes/slider.css",
+    "./recipes/stat.css",
     "./recipes/switch.css",
+    "./recipes/tab-bar.css",
     "./recipes/table.css",
     "./recipes/tabs.css",
     "./recipes/text-ticker.css",
@@ -620,9 +624,19 @@
       "target": "./src/components/slider/slider.css"
     },
     {
+      "subpath": "./recipes/stat.css",
+      "kind": "css",
+      "target": "./src/components/stat/stat.css"
+    },
+    {
       "subpath": "./recipes/switch.css",
       "kind": "css",
       "target": "./src/components/switch/switch.css"
+    },
+    {
+      "subpath": "./recipes/tab-bar.css",
+      "kind": "css",
+      "target": "./src/components/tab-bar/tab-bar.css"
     },
     {
       "subpath": "./recipes/table.css",
@@ -3453,6 +3467,25 @@
       "types": []
     },
     {
+      "source": "./components/stat",
+      "values": [
+        {
+          "name": "Stat",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "StatChange",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "StatProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
       "source": "./components/switch",
       "values": [
         {
@@ -3463,6 +3496,29 @@
       "types": [
         {
           "name": "SwitchProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
+      "source": "./components/tab-bar",
+      "values": [
+        {
+          "name": "TabBar",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "TabBarItem",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "TabBarLinkProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "TabBarProps",
           "proposedTier": "beta-supported-core"
         }
       ]

@@ -6,7 +6,7 @@
     "collections": 14,
     "variables": 1170,
     "aliasValues": 816,
-    "skipped": 528,
+    "skipped": 530,
     "computed": 66
   },
   "collections": [
@@ -1209,6 +1209,82 @@
           "codeSyntax": "var(--a63-surface-border-width)",
           "scopes": [
             "STROKE_FLOAT"
+          ]
+        },
+        {
+          "name": "surface/control/hover",
+          "token": "--a63-surface-control-hover",
+          "type": "COLOR",
+          "values": {
+            "modern-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "modern-dark": {
+              "value": {
+                "r": 0.227451,
+                "g": 0.227451,
+                "b": 0.227451,
+                "a": 0.8
+              }
+            },
+            "aqua-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "aqua-dark": {
+              "value": {
+                "r": 0.227451,
+                "g": 0.227451,
+                "b": 0.227451,
+                "a": 0.8
+              }
+            },
+            "retro-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "retro-dark": {
+              "value": {
+                "r": 0.227451,
+                "g": 0.227451,
+                "b": 0.227451,
+                "a": 0.8
+              }
+            },
+            "terminal-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "terminal-dark": {
+              "value": {
+                "r": 0.192157,
+                "g": 0.192157,
+                "b": 0.192157,
+                "a": 0.8
+              }
+            }
+          },
+          "codeSyntax": "var(--a63-surface-control-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
           ]
         },
         {
@@ -17557,34 +17633,6 @@
           ]
         },
         {
-          "name": "surface/control/hover",
-          "token": "--a63-surface-control-hover",
-          "type": "COLOR",
-          "values": {
-            "light": {
-              "value": {
-                "r": 0.909804,
-                "g": 0.909804,
-                "b": 0.909804,
-                "a": 0.8
-              }
-            },
-            "dark": {
-              "value": {
-                "r": 0.227451,
-                "g": 0.227451,
-                "b": 0.227451,
-                "a": 0.8
-              }
-            }
-          },
-          "codeSyntax": "var(--a63-surface-control-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
-        },
-        {
           "name": "surface/muted",
           "token": "--a63-surface-muted",
           "type": "COLOR",
@@ -22182,6 +22230,14 @@
       "reason": "context scope: :is([data-a63-density], [data-density])"
     },
     {
+      "token": "--a63-message-incoming-foreground",
+      "reason": "theme value not representable, kept its default: retro-dark: (empty)"
+    },
+    {
+      "token": "--a63-message-incoming-foreground",
+      "reason": "unresolvable value: (empty)"
+    },
+    {
       "token": "--a63-motion-control-feedback-duration",
       "reason": "conditional: @media (prefers-reduced-motion: reduce)"
     },
@@ -23850,10 +23906,11 @@
     },
     {
       "token": "--a63-surface-control-hover",
-      "collection": "Mode",
+      "collection": "Theme",
       "variesOn": [
         "mode",
-        "surface"
+        "surface",
+        "theme"
       ],
       "expression": "color-mix( in srgb, color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ), transparent 20% )"
     },
