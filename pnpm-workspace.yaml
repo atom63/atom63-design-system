@@ -1,5 +1,6 @@
 packages:
   - 'apps/*'
+  - 'benchmarks/*'
   - 'config/*'
   - 'examples/*'
   - 'packages/*'

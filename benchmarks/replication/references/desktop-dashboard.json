@@ -1,0 +1,62 @@
+{
+  "id": "desktop-dashboard",
+  "title": "Desktop dashboard",
+  "form": "desktop",
+  "viewport": { "width": 1440, "height": 900 },
+  "pattern": "A finance or analytics dashboard: a sidebar of navigation with the workspace name and the current page marked; a page header with the title, a period control and the main action; a row of four KPI tiles each with a label, a big number and a delta; a wide revenue chart beside a narrower breakdown card; and a recent transactions table with status badges and amounts aligned to the end.",
+  "regions": [
+    "Sidebar navigation at the start: workspace name, six links, the current one marked, user at the bottom",
+    "Header: h1 'Overview', a period segmented control, a primary 'New report' button",
+    "Four KPI tiles in one row: label, value, delta with direction",
+    "Revenue area/line chart card (two-thirds) beside a breakdown card with progress bars (one-third)",
+    "Transactions table: customer, date, status badge, amount (end-aligned), at least six rows"
+  ],
+  "checks": [
+    { "id": "title", "label": "h1 Overview", "role": "heading", "level": 1, "name": "Overview" },
+    {
+      "id": "sidebar",
+      "label": "Sidebar navigation on the start side",
+      "role": "navigation",
+      "side": "start"
+    },
+    {
+      "id": "nav-links",
+      "label": "At least six nav links",
+      "role": "link",
+      "within": "navigation",
+      "min": 6
+    },
+    {
+      "id": "nav-current",
+      "label": "Current page marked",
+      "selector": "[aria-current='page'], [data-active='true']",
+      "min": 1
+    },
+    { "id": "period", "label": "Period control", "role": "radiogroup", "min": 1 },
+    { "id": "primary", "label": "Main action", "role": "button", "name": "/new report/i" },
+    {
+      "id": "kpis",
+      "label": "Four KPI values",
+      "selector": "[data-replication='kpi']",
+      "min": 4,
+      "max": 4,
+      "sameRow": true
+    },
+    { "id": "delta", "label": "Deltas with a sign", "text": "/[+−-]\\d/" },
+    {
+      "id": "chart",
+      "label": "A chart",
+      "selector": "svg[role='img'], [role='img'] svg, [data-slot='chart']",
+      "min": 1
+    },
+    {
+      "id": "breakdown",
+      "label": "Progress bars in the breakdown",
+      "role": "progressbar",
+      "min": 3
+    },
+    { "id": "table", "label": "A transactions table", "role": "table" },
+    { "id": "rows", "label": "At least six table rows", "role": "row", "min": 7 },
+    { "id": "status", "label": "Status badges", "text": "/Paid|Pending|Failed/" }
+  ]
+}

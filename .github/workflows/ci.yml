@@ -256,6 +256,8 @@ jobs:
           pnpm --filter @atom63/widgets test
       - name: Typecheck templates
         run: pnpm --filter @atom63/templates typecheck
+      - name: Typecheck the replication benchmark
+        run: pnpm --filter atom63-replication-benchmark typecheck
 
       # Generates an app with @atom63/create, installs it against the packed
       # packages, builds it, then adds a shadcn component and builds again.
