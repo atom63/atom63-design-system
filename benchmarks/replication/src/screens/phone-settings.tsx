@@ -6,12 +6,15 @@ import {
   ItemContent,
   ItemDescription,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemMedia,
   ItemTitle,
   SearchField,
   Switch,
   TabBar,
 } from '@atom63/ui-react'
+import type { ItemMediaProps } from '@atom63/ui-react'
 import { AppView } from '@atom63/ui-react/layout'
 import {
   Bell,
@@ -34,10 +37,9 @@ const tabs = [
   { current: true, href: '#settings', icon: <Settings />, label: 'Settings' },
 ]
 
-/* gap: ItemMedia variant="icon" has no hue prop, and a solid category fill has no paired foreground token, so the tile uses the subtle pair through utilities. */
-function Tile({ children, hue }: { children: ReactNode; hue: string }) {
+function Tile({ children, hue }: { children: ReactNode; hue: ItemMediaProps['hue'] }) {
   return (
-    <ItemMedia className={hue} variant="icon">
+    <ItemMedia hue={hue} variant="icon">
       {children}
     </ItemMedia>
   )
@@ -85,12 +87,11 @@ function SwitchRow({
   )
 }
 
-/* gap: no section header for an inset group; the group caption is a plain styled paragraph. */
 function GroupHeading({ children, id }: { children: ReactNode; id: string }) {
   return (
-    <h2 className="text-muted-foreground text-footnote px-4 pb-1.5 uppercase" id={id}>
+    <ItemGroupLabel id={id} render={<h2 />}>
       {children}
-    </h2>
+    </ItemGroupLabel>
   )
 }
 
@@ -130,7 +131,7 @@ export function PhoneSettings() {
             <SwitchRow
               defaultChecked
               icon={
-                <Tile hue="bg-category-red-subtle text-category-red-subtle-foreground">
+                <Tile hue="red">
                   <Bell aria-hidden />
                 </Tile>
               }
@@ -139,7 +140,7 @@ export function PhoneSettings() {
             <SwitchRow
               defaultChecked
               icon={
-                <Tile hue="bg-category-pink-subtle text-category-pink-subtle-foreground">
+                <Tile hue="pink">
                   <Volume2 aria-hidden />
                 </Tile>
               }
@@ -147,16 +148,16 @@ export function PhoneSettings() {
             />
             <SwitchRow
               icon={
-                <Tile hue="bg-category-indigo-subtle text-category-indigo-subtle-foreground">
+                <Tile hue="indigo">
                   <Moon aria-hidden />
                 </Tile>
               }
               label="Quiet hours"
             />
           </ItemGroup>
-          <p className="text-muted-foreground text-footnote px-4 pt-1.5">
+          <ItemGroupDescription>
             Quiet hours silence everything except calls from your favourites.
-          </p>
+          </ItemGroupDescription>
         </section>
 
         <section aria-labelledby="general">
@@ -164,7 +165,7 @@ export function PhoneSettings() {
           <ItemGroup variant="inset">
             <ValueRow
               icon={
-                <Tile hue="bg-category-blue-subtle text-category-blue-subtle-foreground">
+                <Tile hue="blue">
                   <Moon aria-hidden />
                 </Tile>
               }
@@ -173,7 +174,7 @@ export function PhoneSettings() {
             />
             <ValueRow
               icon={
-                <Tile hue="bg-category-green-subtle text-category-green-subtle-foreground">
+                <Tile hue="green">
                   <Globe aria-hidden />
                 </Tile>
               }
@@ -182,7 +183,7 @@ export function PhoneSettings() {
             />
             <ValueRow
               icon={
-                <Tile hue="bg-category-neutral-subtle text-category-neutral-subtle-foreground">
+                <Tile hue="neutral">
                   <Lock aria-hidden />
                 </Tile>
               }

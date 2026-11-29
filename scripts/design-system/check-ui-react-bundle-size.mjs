@@ -163,7 +163,9 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // 111 kB held 110.0 kB. MediaLightbox treating `render` items as pages (#413:
 // the chrome insets measured from the controls and dock, the pinned chrome
 // hold, and the zoom guard) takes it to 111.1, so it moves to 112.
-const gzipBudgetBytes = 112 * 1024
+// ItemGroupLabel,
+// ItemGroupDescription and ItemMedia `hue` take it to 112.2, so it moves to 113.
+const gzipBudgetBytes = 113 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

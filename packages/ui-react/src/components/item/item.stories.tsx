@@ -1,5 +1,5 @@
 import { itemContract, itemMediaAspects, itemTones, themes } from '@atom63/ui-foundation'
-import { Bookmark, ChevronRight } from 'lucide-react'
+import { Bell, Bookmark, ChevronRight, Globe, Moon } from 'lucide-react'
 import {
   Button,
   Item,
@@ -8,6 +8,8 @@ import {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemMedia,
   ItemMeta,
   ItemSeparator,
@@ -251,6 +253,48 @@ export const InsetGroup: Story = {
         ))}
       </ItemGroup>
     </div>
+  ),
+}
+
+/* A section of a settings page: the caption above the inset group (ItemGroupLabel,
+   as a heading), icon tiles in the category hues (ItemMedia hue) and the note
+   below the group (ItemGroupDescription). */
+export const InsetGroupSection: Story = {
+  render: () => (
+    <section
+      aria-labelledby="item-section-notifications"
+      style={{ background: 'var(--a63-surface-page)', padding: 16, width: 360 }}
+    >
+      {/* eslint-disable-next-line jsx-a11y/heading-has-content -- ItemGroupLabel passes its children into the h2 */}
+      <ItemGroupLabel id="item-section-notifications" render={<h2 />}>
+        Notifications
+      </ItemGroupLabel>
+      <ItemGroup variant="inset">
+        {(
+          [
+            ['Push notifications', 'red', <Bell aria-hidden key="bell" />, true],
+            ['Quiet hours', 'indigo', <Moon aria-hidden key="moon" />, false],
+            ['Language', 'green', <Globe aria-hidden key="globe" />, false],
+          ] as const
+        ).map(([label, hue, icon, checked]) => (
+          // eslint-disable-next-line jsx-a11y/label-has-associated-control -- the label wraps the Switch, passed in as the Item children
+          <Item key={label} render={<label />} size="sm">
+            <ItemMedia hue={hue} variant="icon">
+              {icon}
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{label}</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <Switch defaultChecked={checked} />
+            </ItemActions>
+          </Item>
+        ))}
+      </ItemGroup>
+      <ItemGroupDescription>
+        Quiet hours silence everything except calls from your favourites.
+      </ItemGroupDescription>
+    </section>
   ),
 }
 

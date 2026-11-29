@@ -4,6 +4,7 @@ import {
   type ItemGroupSurface,
   type ItemGroupVariant,
   type ItemMediaAspect,
+  type ItemMediaHue,
   type ItemMediaVariant,
   type ItemSize,
   type ItemSizeAlias,
@@ -56,6 +57,45 @@ export function ItemGroup({
         {...props}
       />
     </ItemGroupContext.Provider>
+  )
+}
+
+export type ItemGroupLabelProps = useRender.ComponentProps<'div'>
+
+/**
+ * The caption above an `inset` ItemGroup, outside the card and in line with the row text. Render it
+ * as a heading for the page's outline (`render={<h2 />}`), and point the group's `aria-labelledby`
+ * at its id.
+ */
+export function ItemGroupLabel({
+  className,
+  render,
+  ...props
+}: ItemGroupLabelProps): React.ReactElement {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      {
+        className: cn('a63-ItemGroupLabel', className),
+        'data-slot': 'item-group-label',
+      } as React.ComponentProps<'div'>,
+      props
+    ),
+    render,
+  })
+}
+
+/** The note below an `inset` ItemGroup: what its settings do, in secondary text. */
+export function ItemGroupDescription({
+  className,
+  ...props
+}: React.ComponentProps<'p'>): React.ReactElement {
+  return (
+    <p
+      className={cn('a63-ItemGroupDescription', className)}
+      data-slot="item-group-description"
+      {...props}
+    />
   )
 }
 
@@ -147,18 +187,25 @@ export type ItemMediaProps = React.ComponentProps<'div'> & {
    * at the square's height. The width follows the height.
    */
   aspect?: ItemMediaAspect
+  /**
+   * Draws an `icon` media as a filled tile in one of the category hues (its subtle fill and
+   * foreground), the coloured icon of a settings row. The tile is 28px, 32px in an `md` row.
+   */
+  hue?: ItemMediaHue
 }
 
 export function ItemMedia({
   className,
   variant = itemContract.defaultMediaVariant,
   aspect = itemContract.defaultMediaAspect,
+  hue,
   ...props
 }: ItemMediaProps): React.ReactElement {
   return (
     <div
       className={cn('a63-ItemMedia', className)}
       data-aspect={variant === 'image' ? aspect : undefined}
+      data-hue={variant === 'icon' ? hue : undefined}
       data-slot="item-media"
       data-variant={variant}
       {...props}
