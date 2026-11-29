@@ -400,6 +400,57 @@ describe('nested brand-only and surface-only scopes', () => {
   })
 })
 
+/* A UIProvider may set only the mode inside a themed root, or only the theme under
+   a root whose mode comes from the html class. Either way the scope resolves the
+   theme's mode roles as a scope that sets both. */
+describe('nested mode-only and theme-only scopes', () => {
+  function compare(nested: HTMLElement, theme: string, mode: string, label: string) {
+    const reference = document.createElement('div')
+    reference.setAttribute('data-a63-theme', theme)
+    reference.setAttribute('data-a63-mode', mode)
+    document.body.replaceChildren(nested, reference)
+    const failures: string[] = []
+    for (const role of scopedRoles) {
+      const got = resolvePaintedColor(role, 'color', nested)
+      const want = resolvePaintedColor(role, 'color', reference)
+      if (got !== want) failures.push(`${label} ${role}: ${got}, want ${want}`)
+    }
+    return failures
+  }
+
+  it('resolve a mode-only scope inside a themed root', () => {
+    const failures: string[] = []
+    for (const theme of themes) {
+      for (const rootMode of modes) {
+        applyThemeMode(theme, rootMode)
+        for (const mode of modes) {
+          const nested = document.createElement('div')
+          nested.setAttribute('data-a63-mode', mode)
+          failures.push(...compare(nested, theme, mode, `${theme} root ${rootMode} > mode ${mode}`))
+        }
+      }
+    }
+    expect(failures, failures.join('\n')).toEqual([])
+  })
+
+  it('resolve a theme-only scope under a class-mode root', () => {
+    const failures: string[] = []
+    for (const theme of themes) {
+      for (const mode of modes) {
+        root().removeAttribute('data-a63-theme')
+        root().removeAttribute('data-a63-mode')
+        root().classList.remove('dark', 'light')
+        root().classList.add(mode)
+        const nested = document.createElement('div')
+        nested.setAttribute('data-a63-theme', theme)
+        failures.push(...compare(nested, theme, mode, `${mode} root > theme ${theme}`))
+      }
+    }
+    root().classList.remove('dark', 'light')
+    expect(failures, failures.join('\n')).toEqual([])
+  })
+})
+
 /* The surface-tint slider (0-100%) bends the page, panel and muted surfaces toward
    the brand. The second and third text greys keep 4.5:1 on all three at every
    tint, on every brand, theme and mode. */

@@ -62,9 +62,9 @@
   ],
   "summary": {
     "sourceFiles": 57,
-    "declarations": 2216,
+    "declarations": 2332,
     "uniqueCssVariables": 1221,
-    "figmaMappedDeclarations": 2149,
+    "figmaMappedDeclarations": 2265,
     "publicCssVariables": 62
   },
   "publicTier": {
@@ -479,6 +479,22 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-action-control-radius",
+      "cssVar": "--a63-action-control-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "action/control/radius"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "a63-action-control-shadow",
@@ -943,6 +959,29 @@
       "name": "a63-action-neutral",
       "cssVar": "--a63-action-neutral",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-3) 60%, white) ) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14%) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "action/neutral",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--surface-dark-3",
+        "--surface-light-3"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-action-neutral",
+      "cssVar": "--a63-action-neutral",
+      "type": "color",
       "value": "color-mix(in oklab, var(--surface-light-3) 60%, white)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -972,29 +1011,6 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--surface-dark-3"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-action-neutral",
-      "cssVar": "--a63-action-neutral",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-3) 60%, white) ) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14%) )",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "action/neutral",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--surface-dark-3",
-        "--surface-light-3"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-action-neutral",
@@ -1050,6 +1066,29 @@
       "name": "a63-action-neutral-foreground",
       "cssVar": "--a63-action-neutral-foreground",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 80%, var(--surface-light-12)) ) var(--a63-if-dark, var(--a63-text-accent))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "action/neutral/foreground",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-text-accent",
+        "--surface-light-12"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-action-neutral-foreground",
+      "cssVar": "--a63-action-neutral-foreground",
+      "type": "color",
       "value": "color-mix( in oklab, var(--a63-action-primary) 80%, var(--surface-light-12) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -1079,29 +1118,6 @@
       "tier": "internal",
       "aliases": ["--a63-text-accent"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-action-neutral-foreground",
-      "cssVar": "--a63-action-neutral-foreground",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 80%, var(--surface-light-12)) ) var(--a63-if-dark, var(--a63-text-accent))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "action/neutral/foreground",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--a63-text-accent",
-        "--surface-light-12"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-action-neutral-foreground",
@@ -3383,6 +3399,23 @@
       "name": "a63-border-control",
       "cssVar": "--a63-border-control",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 26%, color-mix(in oklab, var(--surface-light-5) 60%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 42%, transparent))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "border/control",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light", "--surface-light-5"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-border-control",
+      "cssVar": "--a63-border-control",
+      "type": "color",
       "value": "color-mix( in oklab, var(--a63-action-primary) 26%, color-mix(in oklab, var(--surface-light-5) 60%, white) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -3412,23 +3445,6 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-border-control",
-      "cssVar": "--a63-border-control",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 26%, color-mix(in oklab, var(--surface-light-5) 60%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 42%, transparent))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "border/control",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light", "--surface-light-5"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-border-control",
@@ -3542,6 +3558,29 @@
       "name": "a63-border-input",
       "cssVar": "--a63-border-input",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 60%, transparent))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "border/input",
+        "mode": "Dark"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-text-accent",
+        "--surface-light-10"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-border-input",
+      "cssVar": "--a63-border-input",
+      "type": "color",
       "value": "color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10))",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -3571,29 +3610,6 @@
       "tier": "public",
       "aliases": ["--a63-text-accent"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-border-input",
-      "cssVar": "--a63-border-input",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 60%, transparent))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "border/input",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "stable",
-      "tier": "public",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--a63-text-accent",
-        "--surface-light-10"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-border-input",
@@ -3656,6 +3672,23 @@
       "name": "a63-border-subtle",
       "cssVar": "--a63-border-subtle",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 16%, color-mix(in oklab, var(--surface-light-6) 50%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, transparent))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "border/subtle",
+        "mode": "Dark"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light", "--surface-light-6"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-border-subtle",
+      "cssVar": "--a63-border-subtle",
+      "type": "color",
       "value": "color-mix( in oklab, var(--a63-action-primary) 16%, color-mix(in oklab, var(--surface-light-6) 50%, white) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -3685,23 +3718,6 @@
       "tier": "public",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-border-subtle",
-      "cssVar": "--a63-border-subtle",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-action-primary) 16%, color-mix(in oklab, var(--surface-light-6) 50%, white) ) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, transparent))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "border/subtle",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "stable",
-      "tier": "public",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light", "--surface-light-6"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-border-subtle",
@@ -9746,6 +9762,23 @@
       "name": "a63-control-radius",
       "cssVar": "--a63-control-radius",
       "type": "radius",
+      "value": "var(--radius-md)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "control/radius",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-md"],
+      "scope": "[data-a63-theme='aqua'] [data-a63-radius]"
+    },
+    {
+      "name": "a63-control-radius",
+      "cssVar": "--a63-control-radius",
+      "type": "radius",
       "value": "var(--radius-sm)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -9764,6 +9797,23 @@
       "cssVar": "--a63-control-radius",
       "type": "radius",
       "value": "var(--radius-sm)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "control/radius",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-sm"],
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "a63-control-radius",
+      "cssVar": "--a63-control-radius",
+      "type": "radius",
+      "value": "var(--radius-sm)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "figma": {
@@ -9775,6 +9825,39 @@
       "tier": "internal",
       "aliases": ["--radius-sm"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-control-radius",
+      "cssVar": "--a63-control-radius",
+      "type": "radius",
+      "value": "var(--radius-sm)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "control/radius",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-sm"],
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "a63-control-radius",
+      "cssVar": "--a63-control-radius",
+      "type": "radius",
+      "value": "var(--a63-radius-control)",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "control/radius"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-radius-control"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "a63-control-shadow",
@@ -10116,6 +10199,29 @@
       "name": "a63-field-background",
       "cssVar": "--a63-field-background",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 86%, var(--a63-action-primary)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary)))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "field/background",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--surface-dark-1",
+        "--surface-light-2"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-field-background",
+      "cssVar": "--a63-field-background",
+      "type": "color",
       "value": "color-mix( in oklab, var(--surface-light-2) 86%, var(--a63-action-primary) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -10145,29 +10251,6 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--surface-dark-1"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-field-background",
-      "cssVar": "--a63-field-background",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 86%, var(--a63-action-primary)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary)))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "field/background",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--surface-dark-1",
-        "--surface-light-2"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-field-shadow",
@@ -11851,6 +11934,22 @@
       "scope": ":root"
     },
     {
+      "name": "a63-radius-control",
+      "cssVar": "--a63-radius-control",
+      "type": "radius",
+      "value": "var(--radius-lg)",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/control"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-lg"],
+      "scope": "[data-a63-radius]"
+    },
+    {
       "name": "a63-row-min-size",
       "cssVar": "--a63-row-min-size",
       "type": "dimension",
@@ -12388,6 +12487,18 @@
       "name": "a63-segment-gloss",
       "cssVar": "--a63-segment-gloss",
       "type": "string",
+      "value": "var( --a63-if-light, linear-gradient( 180deg, color-mix(in oklch, white 10%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 46%, color-mix(in oklch, black 6%, transparent) 54%, color-mix(in oklch, white 2%, transparent) 100% ), linear-gradient(180deg, var(--a63-surface-panel) 0%, var(--a63-surface-muted) 100%) ) var( --a63-if-dark, linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% ) )",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--a63-surface-muted", "--a63-surface-panel"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-segment-gloss",
+      "cssVar": "--a63-segment-gloss",
+      "type": "string",
       "value": "linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% )",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "layer": "theme",
@@ -12395,18 +12506,6 @@
       "tier": "internal",
       "aliases": ["--a63-surface-muted", "--a63-surface-panel"],
       "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-segment-gloss",
-      "cssVar": "--a63-segment-gloss",
-      "type": "string",
-      "value": "var( --a63-if-light, linear-gradient( 180deg, color-mix(in oklch, white 10%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 46%, color-mix(in oklch, black 6%, transparent) 54%, color-mix(in oklch, white 2%, transparent) 100% ), linear-gradient(180deg, var(--a63-surface-panel) 0%, var(--a63-surface-muted) 100%) ) var( --a63-if-dark, linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% ) )",
-      "sourceFile": "packages/styles/src/themes/aqua.css",
-      "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-if-dark", "--a63-if-light", "--a63-surface-muted", "--a63-surface-panel"],
-      "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-segment-gloss",
@@ -12614,6 +12713,23 @@
       "name": "a63-segment-primary-shadow",
       "cssVar": "--a63-segment-primary-shadow",
       "type": "shadow",
+      "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 28%, transparent), inset 0 2px 8px color-mix(in oklch, black 36%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 10px color-mix(in oklch, black 42%, transparent) )",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "segment/primary/shadow",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-segment-primary-shadow",
+      "cssVar": "--a63-segment-primary-shadow",
+      "type": "shadow",
       "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 10px color-mix(in oklch, black 42%, transparent)",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "layer": "theme",
@@ -12625,23 +12741,6 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-segment-primary-shadow",
-      "cssVar": "--a63-segment-primary-shadow",
-      "type": "shadow",
-      "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 28%, transparent), inset 0 2px 8px color-mix(in oklch, black 36%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 10px color-mix(in oklch, black 42%, transparent) )",
-      "sourceFile": "packages/styles/src/themes/aqua.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "segment/primary/shadow",
-        "mode": "theme: aqua"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-segment-primary-shadow",
@@ -12765,6 +12864,29 @@
       "name": "a63-segment-selected-background",
       "cssVar": "--a63-segment-selected-background",
       "type": "color",
+      "value": "var(--a63-if-light, var(--a63-surface-muted)) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18%) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "segment/selected/background",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-muted",
+        "--surface-dark-3"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-segment-selected-background",
+      "cssVar": "--a63-segment-selected-background",
+      "type": "color",
       "value": "color-mix( in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18% )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -12777,29 +12899,6 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--surface-dark-3"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-segment-selected-background",
-      "cssVar": "--a63-segment-selected-background",
-      "type": "color",
-      "value": "var(--a63-if-light, var(--a63-surface-muted)) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18%) )",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "segment/selected/background",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--a63-surface-muted",
-        "--surface-dark-3"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-segment-selected-foreground",
@@ -12873,6 +12972,23 @@
       "name": "a63-segment-selected-foreground",
       "cssVar": "--a63-segment-selected-foreground",
       "type": "color",
+      "value": "var(--a63-if-light, var(--a63-text-primary)) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 72%, white))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "segment/selected/foreground",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--a63-text-accent", "--a63-text-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-segment-selected-foreground",
+      "cssVar": "--a63-segment-selected-foreground",
+      "type": "color",
       "value": "color-mix(in oklch, var(--a63-text-accent) 72%, white)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -12885,23 +13001,6 @@
       "tier": "internal",
       "aliases": ["--a63-text-accent"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-segment-selected-foreground",
-      "cssVar": "--a63-segment-selected-foreground",
-      "type": "color",
-      "value": "var(--a63-if-light, var(--a63-text-primary)) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 72%, white))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "segment/selected/foreground",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-if-dark", "--a63-if-light", "--a63-text-accent", "--a63-text-primary"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-segment-selected-gloss",
@@ -12978,6 +13077,23 @@
       "name": "a63-segment-selected-shadow",
       "cssVar": "--a63-segment-selected-shadow",
       "type": "shadow",
+      "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 35%, transparent), inset 0 2px 6px color-mix(in oklch, black 14%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 8px color-mix(in oklch, black 28%, transparent) )",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "segment/selected/shadow",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-segment-selected-shadow",
+      "cssVar": "--a63-segment-selected-shadow",
+      "type": "shadow",
       "value": "inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 8px color-mix(in oklch, black 28%, transparent)",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "layer": "theme",
@@ -12989,23 +13105,6 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-segment-selected-shadow",
-      "cssVar": "--a63-segment-selected-shadow",
-      "type": "shadow",
-      "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 35%, transparent), inset 0 2px 6px color-mix(in oklch, black 14%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 22%, transparent), inset 0 3px 8px color-mix(in oklch, black 28%, transparent) )",
-      "sourceFile": "packages/styles/src/themes/aqua.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "segment/selected/shadow",
-        "mode": "theme: aqua"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-segment-selected-shadow",
@@ -15107,6 +15206,29 @@
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-b1-500)))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "surface/page",
+        "mode": "Dark"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--color-b1-500",
+        "--surface-dark-1",
+        "--surface-light-2"
+      ],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-surface-page",
+      "cssVar": "--a63-surface-page",
+      "type": "color",
       "value": "color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500))",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "layer": "theme",
@@ -15141,24 +15263,24 @@
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-b1-500)))",
-      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-1) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "figma": {
         "collection": "Theme",
         "path": "surface/page",
-        "mode": "theme: aqua"
+        "mode": "Dark"
       },
       "lifecycle": "stable",
       "tier": "public",
       "aliases": [
+        "--a63-action-primary",
         "--a63-if-dark",
         "--a63-if-light",
-        "--color-b1-500",
         "--surface-dark-1",
-        "--surface-light-2"
+        "--surface-light-1"
       ],
-      "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])"
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-surface-page",
@@ -15193,29 +15315,6 @@
       "tier": "public",
       "aliases": ["--a63-action-primary", "--surface-dark-1"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-surface-page",
-      "cssVar": "--a63-surface-page",
-      "type": "color",
-      "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-1) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "surface/page",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "stable",
-      "tier": "public",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--surface-dark-1",
-        "--surface-light-1"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-surface-page",
@@ -15279,6 +15378,29 @@
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-b1-500)))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "surface/panel",
+        "mode": "Dark"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--color-b1-500",
+        "--surface-dark-2",
+        "--surface-light-1"
+      ],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-surface-panel",
+      "cssVar": "--a63-surface-panel",
+      "type": "color",
       "value": "color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500))",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "layer": "theme",
@@ -15313,24 +15435,24 @@
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-b1-500)))",
-      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-2) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "figma": {
         "collection": "Theme",
         "path": "surface/panel",
-        "mode": "theme: aqua"
+        "mode": "Dark"
       },
       "lifecycle": "stable",
       "tier": "public",
       "aliases": [
+        "--a63-action-primary",
         "--a63-if-dark",
         "--a63-if-light",
-        "--color-b1-500",
         "--surface-dark-2",
-        "--surface-light-1"
+        "--surface-light-2"
       ],
-      "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])"
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-surface-panel",
@@ -15365,29 +15487,6 @@
       "tier": "public",
       "aliases": ["--a63-action-primary", "--surface-dark-2"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-surface-panel",
-      "cssVar": "--a63-surface-panel",
-      "type": "color",
-      "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-2) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "surface/panel",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "stable",
-      "tier": "public",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--surface-dark-2",
-        "--surface-light-2"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-surface-panel",
@@ -15988,6 +16087,23 @@
       "name": "a63-text-primary",
       "cssVar": "--a63-text-primary",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 70%, black) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 62%, white))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "text/primary",
+        "mode": "Dark"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-text-primary",
+      "cssVar": "--a63-text-primary",
+      "type": "color",
       "value": "color-mix(in oklch, var(--a63-action-primary) 70%, black)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -16017,23 +16133,6 @@
       "tier": "public",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-text-primary",
-      "cssVar": "--a63-text-primary",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 70%, black) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 62%, white))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "text/primary",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "stable",
-      "tier": "public",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-text-primary",
@@ -16089,6 +16188,29 @@
       "name": "a63-text-secondary",
       "cssVar": "--a63-text-secondary",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 52%, black) ) var(--a63-if-dark, color-mix(in oklab, var(--a63-text-accent) 48%, var(--surface-dark-11)))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "text/secondary",
+        "mode": "Dark"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-text-accent",
+        "--surface-dark-11"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-text-secondary",
+      "cssVar": "--a63-text-secondary",
+      "type": "color",
       "value": "color-mix(in oklch, var(--a63-action-primary) 52%, black)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -16118,29 +16240,6 @@
       "tier": "public",
       "aliases": ["--a63-text-accent", "--surface-dark-11"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-text-secondary",
-      "cssVar": "--a63-text-secondary",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 52%, black) ) var(--a63-if-dark, color-mix(in oklab, var(--a63-text-accent) 48%, var(--surface-dark-11)))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "text/secondary",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "stable",
-      "tier": "public",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--a63-text-accent",
-        "--surface-dark-11"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-text-secondary",
@@ -16254,6 +16353,31 @@
       "name": "a63-text-tertiary",
       "cssVar": "--a63-text-tertiary",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 90%, black) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--a63-text-accent) 40%, var(--surface-dark-10)) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3) ) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "text/tertiary",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-brand-100",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-tint",
+        "--a63-text-accent",
+        "--surface-dark-10"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-text-tertiary",
+      "cssVar": "--a63-text-tertiary",
+      "type": "color",
       "value": "color-mix(in oklch, var(--a63-action-primary) 90%, black)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -16288,31 +16412,6 @@
         "--surface-dark-10"
       ],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-text-tertiary",
-      "cssVar": "--a63-text-tertiary",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 90%, black) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--a63-text-accent) 40%, var(--surface-dark-10)) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3) ) )",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "text/tertiary",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-brand-100",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--a63-surface-tint",
-        "--a63-text-accent",
-        "--surface-dark-10"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-text-tertiary",
@@ -16573,6 +16672,23 @@
       "figma": {
         "collection": "Theme",
         "path": "toggle/on/background",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-toggle-on-background",
+      "cssVar": "--a63-toggle-on-background",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "toggle/on/background",
         "mode": "Light"
       },
       "lifecycle": "preview",
@@ -16596,23 +16712,6 @@
       "tier": "internal",
       "aliases": ["--a63-text-primary"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-toggle-on-background",
-      "cssVar": "--a63-toggle-on-background",
-      "type": "color",
-      "value": "var(--a63-text-primary)",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "toggle/on/background",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-text-primary"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-toggle-on-foreground",
@@ -16674,6 +16773,23 @@
       "figma": {
         "collection": "Theme",
         "path": "toggle/on/foreground",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-page"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-toggle-on-foreground",
+      "cssVar": "--a63-toggle-on-foreground",
+      "type": "color",
+      "value": "var(--a63-surface-page)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "toggle/on/foreground",
         "mode": "Light"
       },
       "lifecycle": "preview",
@@ -16699,23 +16815,6 @@
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
     },
     {
-      "name": "a63-toggle-on-foreground",
-      "cssVar": "--a63-toggle-on-foreground",
-      "type": "color",
-      "value": "var(--a63-surface-page)",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "toggle/on/foreground",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-surface-page"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
-    },
-    {
       "name": "a63-toggle-radius",
       "cssVar": "--a63-toggle-radius",
       "type": "radius",
@@ -16730,6 +16829,22 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-toggle-radius",
+      "cssVar": "--a63-toggle-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "toggle/radius"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "a63-toggle-shadow",
@@ -16982,6 +17097,22 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-trigger-radius",
+      "cssVar": "--a63-trigger-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "trigger/radius"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "a63-trigger-shadow",
@@ -18054,6 +18185,23 @@
       "name": "a63-weather-background-color",
       "cssVar": "--a63-weather-background-color",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 34%, white 66%) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, black 78%))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "weather/background/color",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-weather-background-color",
+      "cssVar": "--a63-weather-background-color",
+      "type": "color",
       "value": "color-mix(in oklch, var(--a63-action-primary) 34%, white 66%)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -18085,21 +18233,28 @@
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
     },
     {
-      "name": "a63-weather-background-color",
-      "cssVar": "--a63-weather-background-color",
+      "name": "a63-weather-background-image",
+      "cssVar": "--a63-weather-background-image",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 34%, white 66%) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, black 78%))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "value": "var( --a63-if-light, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklch, white 28%, transparent), transparent 48% ), radial-gradient( 78% 100% at 100% 0%, color-mix(in oklch, var(--a63-action-primary) 32%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 78%, white 10%), color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-b1-900) 30%) ) ) var( --a63-if-dark, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklab, white 18%, transparent), transparent 48% ), radial-gradient( 88% 110% at 100% 0%, color-mix(in oklab, var(--a63-action-primary) 30%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-dark-6) 42%), color-mix(in oklab, var(--a63-action-primary) 36%, var(--surface-dark-3) 64%) ) )",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
       "layer": "theme",
       "figma": {
         "collection": "Theme",
-        "path": "weather/background/color",
-        "mode": "theme: terminal"
+        "path": "weather/background/image",
+        "mode": "Dark"
       },
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--color-b1-900",
+        "--surface-dark-3",
+        "--surface-dark-6"
+      ],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-weather-background-image",
@@ -18139,30 +18294,6 @@
       "name": "a63-weather-background-image",
       "cssVar": "--a63-weather-background-image",
       "type": "color",
-      "value": "var( --a63-if-light, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklch, white 28%, transparent), transparent 48% ), radial-gradient( 78% 100% at 100% 0%, color-mix(in oklch, var(--a63-action-primary) 32%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 78%, white 10%), color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-b1-900) 30%) ) ) var( --a63-if-dark, radial-gradient( 120% 90% at 10% 0%, color-mix(in oklab, white 18%, transparent), transparent 48% ), radial-gradient( 88% 110% at 100% 0%, color-mix(in oklab, var(--a63-action-primary) 30%, transparent), transparent 58% ), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-dark-6) 42%), color-mix(in oklab, var(--a63-action-primary) 36%, var(--surface-dark-3) 64%) ) )",
-      "sourceFile": "packages/styles/src/themes/aqua.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "weather/background/image",
-        "mode": "theme: aqua"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--color-b1-900",
-        "--surface-dark-3",
-        "--surface-dark-6"
-      ],
-      "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])"
-    },
-    {
-      "name": "a63-weather-background-image",
-      "cssVar": "--a63-weather-background-image",
-      "type": "color",
       "value": "linear-gradient(135deg, color-mix(in oklab, white 22%, transparent), transparent 44%), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--a63-surface-panel)), color-mix(in oklab, var(--a63-action-primary) 68%, var(--a63-text-primary)) )",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -18175,6 +18306,23 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--a63-surface-panel", "--a63-text-primary"],
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-background-image",
+      "cssVar": "--a63-weather-background-image",
+      "type": "color",
+      "value": "var( --a63-if-light, linear-gradient( color-mix(in oklch, var(--a63-action-primary) 18%, transparent), transparent ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 48%, white 52%), color-mix(in oklch, var(--a63-action-primary) 36%, white 64%) ) ) var( --a63-if-dark, linear-gradient( color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 30%, black 70%), color-mix(in oklch, var(--a63-action-primary) 16%, black 84%) ) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "weather/background/image",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-weather-background-image",
@@ -18211,23 +18359,6 @@
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
     },
     {
-      "name": "a63-weather-background-image",
-      "cssVar": "--a63-weather-background-image",
-      "type": "color",
-      "value": "var( --a63-if-light, linear-gradient( color-mix(in oklch, var(--a63-action-primary) 18%, transparent), transparent ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 48%, white 52%), color-mix(in oklch, var(--a63-action-primary) 36%, white 64%) ) ) var( --a63-if-dark, linear-gradient( color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 30%, black 70%), color-mix(in oklch, var(--a63-action-primary) 16%, black 84%) ) )",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "weather/background/image",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
-    },
-    {
       "name": "a63-weather-border-color",
       "cssVar": "--a63-weather-border-color",
       "type": "color",
@@ -18241,6 +18372,23 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": ":root"
+    },
+    {
+      "name": "a63-weather-border-color",
+      "cssVar": "--a63-weather-border-color",
+      "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 32%, transparent) ) var(--a63-if-dark, color-mix(in oklch, white 14%, transparent))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "weather/border/color",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-weather-border-color",
@@ -18274,23 +18422,6 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-weather-border-color",
-      "cssVar": "--a63-weather-border-color",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 32%, transparent) ) var(--a63-if-dark, color-mix(in oklch, white 14%, transparent))",
-      "sourceFile": "packages/styles/src/themes/aqua.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "weather/border/color",
-        "mode": "theme: aqua"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='aqua']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-weather-border-color",
@@ -18799,6 +18930,23 @@
       "name": "a63-weather-divider-color",
       "cssVar": "--a63-weather-divider-color",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 38%, transparent) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 36%, transparent))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "weather/divider/color",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-weather-divider-color",
+      "cssVar": "--a63-weather-divider-color",
+      "type": "color",
       "value": "color-mix(in oklch, var(--a63-action-primary) 38%, transparent)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -18828,23 +18976,6 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-weather-divider-color",
-      "cssVar": "--a63-weather-divider-color",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 38%, transparent) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 36%, transparent))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "weather/divider/color",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-weather-foreground",
@@ -18897,6 +19028,23 @@
       "name": "a63-weather-foreground",
       "cssVar": "--a63-weather-foreground",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 82%, var(--surface-light-12)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 26%, white 74%))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "weather/foreground",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light", "--surface-light-12"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-weather-foreground",
+      "cssVar": "--a63-weather-foreground",
+      "type": "color",
       "value": "color-mix( in oklab, var(--a63-action-primary) 82%, var(--surface-light-12) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -18926,23 +19074,6 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-weather-foreground",
-      "cssVar": "--a63-weather-foreground",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 82%, var(--surface-light-12)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 26%, white 74%))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "weather/foreground",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light", "--surface-light-12"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-weather-muted-foreground",
@@ -18995,6 +19126,29 @@
       "name": "a63-weather-muted-foreground",
       "cssVar": "--a63-weather-muted-foreground",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 54%, white 46%))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "weather/muted/foreground",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-text-accent",
+        "--surface-light-10"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-weather-muted-foreground",
+      "cssVar": "--a63-weather-muted-foreground",
+      "type": "color",
       "value": "color-mix( in oklab, var(--a63-action-primary) 58%, var(--surface-light-10) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -19024,29 +19178,6 @@
       "tier": "internal",
       "aliases": ["--a63-text-accent"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-weather-muted-foreground",
-      "cssVar": "--a63-weather-muted-foreground",
-      "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-light-10)) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 54%, white 46%))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "weather/muted/foreground",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": [
-        "--a63-action-primary",
-        "--a63-if-dark",
-        "--a63-if-light",
-        "--a63-text-accent",
-        "--surface-light-10"
-      ],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-weather-text-shadow",
@@ -19099,6 +19230,23 @@
       "name": "a63-weather-text-shadow",
       "cssVar": "--a63-weather-text-shadow",
       "type": "shadow",
+      "value": "var( --a63-if-light, 0 0 10px color-mix(in oklch, var(--a63-action-primary) 22%, transparent) ) var(--a63-if-dark, 0 0 8px color-mix(in oklch, var(--a63-action-primary) 38%, transparent))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "weather/text/shadow",
+        "mode": "Dark"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-weather-text-shadow",
+      "cssVar": "--a63-weather-text-shadow",
+      "type": "shadow",
       "value": "0 0 10px color-mix(in oklch, var(--a63-action-primary) 22%, transparent)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -19128,23 +19276,6 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
-    },
-    {
-      "name": "a63-weather-text-shadow",
-      "cssVar": "--a63-weather-text-shadow",
-      "type": "shadow",
-      "value": "var( --a63-if-light, 0 0 10px color-mix(in oklch, var(--a63-action-primary) 22%, transparent) ) var(--a63-if-dark, 0 0 8px color-mix(in oklch, var(--a63-action-primary) 38%, transparent))",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "layer": "theme",
-      "figma": {
-        "collection": "Theme",
-        "path": "weather/text/shadow",
-        "mode": "theme: terminal"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-action-primary", "--a63-if-dark", "--a63-if-light"],
-      "scope": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])"
     },
     {
       "name": "a63-widget-backdrop",
@@ -19490,6 +19621,22 @@
       "tier": "internal",
       "aliases": ["--a63-overlay-radius", "--radius-xl"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-widget-radius",
+      "cssVar": "--a63-widget-radius",
+      "type": "radius",
+      "value": "var(--a63-overlay-radius, var(--radius-xl))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "widget/radius"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-overlay-radius", "--radius-xl"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "a63-widget-rim-backdrop",
@@ -28510,6 +28657,22 @@
       "scope": ":root"
     },
     {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
+    },
+    {
       "name": "radius-2xl",
       "cssVar": "--radius-2xl",
       "type": "radius",
@@ -28524,6 +28687,22 @@
       "tier": "internal",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/2xl"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "radius-2xs",
@@ -28542,6 +28721,22 @@
       "scope": ":root"
     },
     {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/2xs"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
+    },
+    {
       "name": "radius-3xl",
       "cssVar": "--radius-3xl",
       "type": "radius",
@@ -28556,6 +28751,22 @@
       "tier": "internal",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/3xl"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "radius-4xl",
@@ -28574,6 +28785,22 @@
       "scope": ":root"
     },
     {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/4xl"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
+    },
+    {
       "name": "radius-full",
       "cssVar": "--radius-full",
       "type": "radius",
@@ -28588,6 +28815,22 @@
       "tier": "internal",
       "aliases": ["--radius-xl"],
       "scope": ":root"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "calc(var(--radius-xl) * 2)",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/full"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-xl"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "radius-lg",
@@ -28606,6 +28849,22 @@
       "scope": ":root"
     },
     {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/lg"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
+    },
+    {
       "name": "radius-md",
       "cssVar": "--radius-md",
       "type": "radius",
@@ -28620,6 +28879,22 @@
       "tier": "internal",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/md"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "radius-multiplier",
@@ -28732,6 +29007,22 @@
       "scope": ":root"
     },
     {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/sm"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
+    },
+    {
       "name": "radius-xl",
       "cssVar": "--radius-xl",
       "type": "radius",
@@ -28748,6 +29039,22 @@
       "scope": ":root"
     },
     {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/xl"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
+    },
+    {
       "name": "radius-xs",
       "cssVar": "--radius-xs",
       "type": "radius",
@@ -28762,6 +29069,22 @@
       "tier": "internal",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "radius/xs"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "retro-bevel-drop",
@@ -32059,13 +32382,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/10xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-10xl-font-size",
+      "cssVar": "--typography-10xl-font-size",
+      "type": "typography",
+      "value": "calc(40px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/10xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-10xl-font-size",
+      "cssVar": "--typography-10xl-font-size",
+      "type": "typography",
+      "value": "calc(40px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/10xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-10xl-font-size",
+      "cssVar": "--typography-10xl-font-size",
+      "type": "typography",
+      "value": "calc(40px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/10xl/font/size",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-10xl-font-size",
@@ -32082,7 +32457,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-10xl-font-size",
@@ -32099,7 +32474,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-10xl-line-height",
@@ -32143,13 +32518,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/10xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-10xl-line-height",
+      "cssVar": "--typography-10xl-line-height",
+      "type": "typography",
+      "value": "calc(44px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/10xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-10xl-line-height",
+      "cssVar": "--typography-10xl-line-height",
+      "type": "typography",
+      "value": "calc(44px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/10xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-10xl-line-height",
+      "cssVar": "--typography-10xl-line-height",
+      "type": "typography",
+      "value": "calc(44px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/10xl/line/height",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-10xl-line-height",
@@ -32166,7 +32593,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-10xl-line-height",
@@ -32183,7 +32610,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-11xl-font-size",
@@ -32227,13 +32654,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/11xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-11xl-font-size",
+      "cssVar": "--typography-11xl-font-size",
+      "type": "typography",
+      "value": "calc(56px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/11xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-11xl-font-size",
+      "cssVar": "--typography-11xl-font-size",
+      "type": "typography",
+      "value": "calc(56px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/11xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-11xl-font-size",
+      "cssVar": "--typography-11xl-font-size",
+      "type": "typography",
+      "value": "calc(56px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/11xl/font/size",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-11xl-font-size",
@@ -32250,7 +32729,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-11xl-font-size",
@@ -32267,7 +32746,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-11xl-line-height",
@@ -32311,13 +32790,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/11xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-11xl-line-height",
+      "cssVar": "--typography-11xl-line-height",
+      "type": "typography",
+      "value": "calc(60px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/11xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-11xl-line-height",
+      "cssVar": "--typography-11xl-line-height",
+      "type": "typography",
+      "value": "calc(60px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/11xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-11xl-line-height",
+      "cssVar": "--typography-11xl-line-height",
+      "type": "typography",
+      "value": "calc(60px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/11xl/line/height",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-11xl-line-height",
@@ -32334,7 +32865,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-11xl-line-height",
@@ -32351,7 +32882,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xl-font-size",
@@ -32426,6 +32957,58 @@
       "name": "typography-2xl-font-size",
       "cssVar": "--typography-2xl-font-size",
       "type": "typography",
+      "value": "calc(19px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-2xl-font-size",
+      "cssVar": "--typography-2xl-font-size",
+      "type": "typography",
+      "value": "calc(20px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-2xl-font-size",
+      "cssVar": "--typography-2xl-font-size",
+      "type": "typography",
+      "value": "calc(21px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-2xl-font-size",
+      "cssVar": "--typography-2xl-font-size",
+      "type": "typography",
       "value": "calc(21px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -32437,7 +33020,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xl-font-size",
@@ -32454,7 +33037,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xl-font-size",
@@ -32471,7 +33054,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xl-line-height",
@@ -32546,6 +33129,58 @@
       "name": "typography-2xl-line-height",
       "cssVar": "--typography-2xl-line-height",
       "type": "typography",
+      "value": "calc(24px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-2xl-line-height",
+      "cssVar": "--typography-2xl-line-height",
+      "type": "typography",
+      "value": "calc(25px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-2xl-line-height",
+      "cssVar": "--typography-2xl-line-height",
+      "type": "typography",
+      "value": "calc(26px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-2xl-line-height",
+      "cssVar": "--typography-2xl-line-height",
+      "type": "typography",
       "value": "calc(26px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -32557,7 +33192,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xl-line-height",
@@ -32574,7 +33209,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xl-line-height",
@@ -32591,7 +33226,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xs-font-size",
@@ -32635,13 +33270,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/2xs/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-2xs-font-size",
+      "cssVar": "--typography-2xs-font-size",
+      "type": "typography",
+      "value": "calc(11px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xs/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-2xs-font-size",
+      "cssVar": "--typography-2xs-font-size",
+      "type": "typography",
+      "value": "calc(11px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xs/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-2xs-font-size",
+      "cssVar": "--typography-2xs-font-size",
+      "type": "typography",
+      "value": "calc(11px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/2xs/font/size",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xs-font-size",
@@ -32658,7 +33345,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xs-font-size",
@@ -32675,7 +33362,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xs-line-height",
@@ -32719,13 +33406,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/2xs/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-2xs-line-height",
+      "cssVar": "--typography-2xs-line-height",
+      "type": "typography",
+      "value": "calc(13px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xs/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-2xs-line-height",
+      "cssVar": "--typography-2xs-line-height",
+      "type": "typography",
+      "value": "calc(13px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/2xs/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-2xs-line-height",
+      "cssVar": "--typography-2xs-line-height",
+      "type": "typography",
+      "value": "calc(13px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/2xs/line/height",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xs-line-height",
@@ -32742,7 +33481,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-2xs-line-height",
@@ -32759,7 +33498,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-3xl-font-size",
@@ -32834,6 +33573,58 @@
       "name": "typography-3xl-font-size",
       "cssVar": "--typography-3xl-font-size",
       "type": "typography",
+      "value": "calc(21px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/3xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-3xl-font-size",
+      "cssVar": "--typography-3xl-font-size",
+      "type": "typography",
+      "value": "calc(23px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/3xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-3xl-font-size",
+      "cssVar": "--typography-3xl-font-size",
+      "type": "typography",
+      "value": "calc(24px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/3xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-3xl-font-size",
+      "cssVar": "--typography-3xl-font-size",
+      "type": "typography",
       "value": "calc(24px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -32845,7 +33636,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-3xl-font-size",
@@ -32862,7 +33653,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-3xl-font-size",
@@ -32879,7 +33670,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-3xl-line-height",
@@ -32954,6 +33745,58 @@
       "name": "typography-3xl-line-height",
       "cssVar": "--typography-3xl-line-height",
       "type": "typography",
+      "value": "calc(26px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/3xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-3xl-line-height",
+      "cssVar": "--typography-3xl-line-height",
+      "type": "typography",
+      "value": "calc(29px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/3xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-3xl-line-height",
+      "cssVar": "--typography-3xl-line-height",
+      "type": "typography",
+      "value": "calc(30px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/3xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-3xl-line-height",
+      "cssVar": "--typography-3xl-line-height",
+      "type": "typography",
       "value": "calc(30px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -32965,7 +33808,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-3xl-line-height",
@@ -32982,7 +33825,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-3xl-line-height",
@@ -32999,7 +33842,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-4xl-font-size",
@@ -33074,6 +33917,58 @@
       "name": "typography-4xl-font-size",
       "cssVar": "--typography-4xl-font-size",
       "type": "typography",
+      "value": "calc(23px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/4xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-4xl-font-size",
+      "cssVar": "--typography-4xl-font-size",
+      "type": "typography",
+      "value": "calc(25px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/4xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-4xl-font-size",
+      "cssVar": "--typography-4xl-font-size",
+      "type": "typography",
+      "value": "calc(27px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/4xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-4xl-font-size",
+      "cssVar": "--typography-4xl-font-size",
+      "type": "typography",
       "value": "calc(27px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33085,7 +33980,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-4xl-font-size",
@@ -33102,7 +33997,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-4xl-font-size",
@@ -33119,7 +34014,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-4xl-line-height",
@@ -33194,6 +34089,58 @@
       "name": "typography-4xl-line-height",
       "cssVar": "--typography-4xl-line-height",
       "type": "typography",
+      "value": "calc(29px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/4xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-4xl-line-height",
+      "cssVar": "--typography-4xl-line-height",
+      "type": "typography",
+      "value": "calc(31px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/4xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-4xl-line-height",
+      "cssVar": "--typography-4xl-line-height",
+      "type": "typography",
+      "value": "calc(34px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/4xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-4xl-line-height",
+      "cssVar": "--typography-4xl-line-height",
+      "type": "typography",
       "value": "calc(34px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33205,7 +34152,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-4xl-line-height",
@@ -33222,7 +34169,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-4xl-line-height",
@@ -33239,7 +34186,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-5xl-font-size",
@@ -33314,6 +34261,58 @@
       "name": "typography-5xl-font-size",
       "cssVar": "--typography-5xl-font-size",
       "type": "typography",
+      "value": "calc(26px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/5xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-5xl-font-size",
+      "cssVar": "--typography-5xl-font-size",
+      "type": "typography",
+      "value": "calc(28px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/5xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-5xl-font-size",
+      "cssVar": "--typography-5xl-font-size",
+      "type": "typography",
+      "value": "calc(30px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/5xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-5xl-font-size",
+      "cssVar": "--typography-5xl-font-size",
+      "type": "typography",
       "value": "calc(30px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33325,7 +34324,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-5xl-font-size",
@@ -33342,7 +34341,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-5xl-font-size",
@@ -33359,7 +34358,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-5xl-line-height",
@@ -33434,6 +34433,58 @@
       "name": "typography-5xl-line-height",
       "cssVar": "--typography-5xl-line-height",
       "type": "typography",
+      "value": "calc(33px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/5xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-5xl-line-height",
+      "cssVar": "--typography-5xl-line-height",
+      "type": "typography",
+      "value": "calc(35px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/5xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-5xl-line-height",
+      "cssVar": "--typography-5xl-line-height",
+      "type": "typography",
+      "value": "calc(38px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/5xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-5xl-line-height",
+      "cssVar": "--typography-5xl-line-height",
+      "type": "typography",
       "value": "calc(38px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33445,7 +34496,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-5xl-line-height",
@@ -33462,7 +34513,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-5xl-line-height",
@@ -33479,7 +34530,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-6xl-font-size",
@@ -33554,6 +34605,58 @@
       "name": "typography-6xl-font-size",
       "cssVar": "--typography-6xl-font-size",
       "type": "typography",
+      "value": "calc(28px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/6xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-6xl-font-size",
+      "cssVar": "--typography-6xl-font-size",
+      "type": "typography",
+      "value": "calc(31px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/6xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-6xl-font-size",
+      "cssVar": "--typography-6xl-font-size",
+      "type": "typography",
+      "value": "calc(34px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/6xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-6xl-font-size",
+      "cssVar": "--typography-6xl-font-size",
+      "type": "typography",
       "value": "calc(34px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33565,7 +34668,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-6xl-font-size",
@@ -33582,7 +34685,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-6xl-font-size",
@@ -33599,7 +34702,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-6xl-line-height",
@@ -33674,6 +34777,58 @@
       "name": "typography-6xl-line-height",
       "cssVar": "--typography-6xl-line-height",
       "type": "typography",
+      "value": "calc(35px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/6xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-6xl-line-height",
+      "cssVar": "--typography-6xl-line-height",
+      "type": "typography",
+      "value": "calc(39px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/6xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-6xl-line-height",
+      "cssVar": "--typography-6xl-line-height",
+      "type": "typography",
+      "value": "calc(43px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/6xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-6xl-line-height",
+      "cssVar": "--typography-6xl-line-height",
+      "type": "typography",
       "value": "calc(43px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33685,7 +34840,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-6xl-line-height",
@@ -33702,7 +34857,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-6xl-line-height",
@@ -33719,7 +34874,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-7xl-font-size",
@@ -33794,6 +34949,58 @@
       "name": "typography-7xl-font-size",
       "cssVar": "--typography-7xl-font-size",
       "type": "typography",
+      "value": "calc(31px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/7xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-7xl-font-size",
+      "cssVar": "--typography-7xl-font-size",
+      "type": "typography",
+      "value": "calc(35px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/7xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-7xl-font-size",
+      "cssVar": "--typography-7xl-font-size",
+      "type": "typography",
+      "value": "calc(38px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/7xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-7xl-font-size",
+      "cssVar": "--typography-7xl-font-size",
+      "type": "typography",
       "value": "calc(38px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33805,7 +35012,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-7xl-font-size",
@@ -33822,7 +35029,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-7xl-font-size",
@@ -33839,7 +35046,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-7xl-line-height",
@@ -33914,6 +35121,58 @@
       "name": "typography-7xl-line-height",
       "cssVar": "--typography-7xl-line-height",
       "type": "typography",
+      "value": "calc(39px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/7xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-7xl-line-height",
+      "cssVar": "--typography-7xl-line-height",
+      "type": "typography",
+      "value": "calc(44px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/7xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-7xl-line-height",
+      "cssVar": "--typography-7xl-line-height",
+      "type": "typography",
+      "value": "calc(48px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/7xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-7xl-line-height",
+      "cssVar": "--typography-7xl-line-height",
+      "type": "typography",
       "value": "calc(48px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -33925,7 +35184,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-7xl-line-height",
@@ -33942,7 +35201,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-7xl-line-height",
@@ -33959,7 +35218,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-8xl-font-size",
@@ -34034,6 +35293,58 @@
       "name": "typography-8xl-font-size",
       "cssVar": "--typography-8xl-font-size",
       "type": "typography",
+      "value": "calc(35px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/8xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-8xl-font-size",
+      "cssVar": "--typography-8xl-font-size",
+      "type": "typography",
+      "value": "calc(39px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/8xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-8xl-font-size",
+      "cssVar": "--typography-8xl-font-size",
+      "type": "typography",
+      "value": "calc(43px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/8xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-8xl-font-size",
+      "cssVar": "--typography-8xl-font-size",
+      "type": "typography",
       "value": "calc(43px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -34045,7 +35356,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-8xl-font-size",
@@ -34062,7 +35373,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-8xl-font-size",
@@ -34079,7 +35390,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-8xl-line-height",
@@ -34154,6 +35465,58 @@
       "name": "typography-8xl-line-height",
       "cssVar": "--typography-8xl-line-height",
       "type": "typography",
+      "value": "calc(44px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/8xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-8xl-line-height",
+      "cssVar": "--typography-8xl-line-height",
+      "type": "typography",
+      "value": "calc(49px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/8xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-8xl-line-height",
+      "cssVar": "--typography-8xl-line-height",
+      "type": "typography",
+      "value": "calc(54px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/8xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-8xl-line-height",
+      "cssVar": "--typography-8xl-line-height",
+      "type": "typography",
       "value": "calc(54px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -34165,7 +35528,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-8xl-line-height",
@@ -34182,7 +35545,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-8xl-line-height",
@@ -34199,7 +35562,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-9xl-font-size",
@@ -34274,6 +35637,58 @@
       "name": "typography-9xl-font-size",
       "cssVar": "--typography-9xl-font-size",
       "type": "typography",
+      "value": "calc(39px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/9xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-9xl-font-size",
+      "cssVar": "--typography-9xl-font-size",
+      "type": "typography",
+      "value": "calc(44px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/9xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-9xl-font-size",
+      "cssVar": "--typography-9xl-font-size",
+      "type": "typography",
+      "value": "calc(49px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/9xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-9xl-font-size",
+      "cssVar": "--typography-9xl-font-size",
+      "type": "typography",
       "value": "calc(49px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -34285,7 +35700,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-9xl-font-size",
@@ -34302,7 +35717,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-9xl-font-size",
@@ -34319,7 +35734,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-9xl-line-height",
@@ -34394,6 +35809,58 @@
       "name": "typography-9xl-line-height",
       "cssVar": "--typography-9xl-line-height",
       "type": "typography",
+      "value": "calc(49px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/9xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-9xl-line-height",
+      "cssVar": "--typography-9xl-line-height",
+      "type": "typography",
+      "value": "calc(55px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/9xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-9xl-line-height",
+      "cssVar": "--typography-9xl-line-height",
+      "type": "typography",
+      "value": "calc(61px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/9xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-9xl-line-height",
+      "cssVar": "--typography-9xl-line-height",
+      "type": "typography",
       "value": "calc(61px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -34405,7 +35872,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-9xl-line-height",
@@ -34422,7 +35889,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-9xl-line-height",
@@ -34439,7 +35906,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-base-font-size",
@@ -34483,13 +35950,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/base/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-base-font-size",
+      "cssVar": "--typography-base-font-size",
+      "type": "typography",
+      "value": "calc(15px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/base/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-base-font-size",
+      "cssVar": "--typography-base-font-size",
+      "type": "typography",
+      "value": "calc(15px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/base/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-base-font-size",
+      "cssVar": "--typography-base-font-size",
+      "type": "typography",
+      "value": "calc(15px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/base/font/size",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-base-font-size",
@@ -34506,7 +36025,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-base-font-size",
@@ -34523,7 +36042,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-base-line-height",
@@ -34567,13 +36086,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/base/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-base-line-height",
+      "cssVar": "--typography-base-line-height",
+      "type": "typography",
+      "value": "calc(23px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/base/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-base-line-height",
+      "cssVar": "--typography-base-line-height",
+      "type": "typography",
+      "value": "calc(23px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/base/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-base-line-height",
+      "cssVar": "--typography-base-line-height",
+      "type": "typography",
+      "value": "calc(23px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/base/line/height",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-base-line-height",
@@ -34590,7 +36161,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-base-line-height",
@@ -34607,7 +36178,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-lg-font-size",
@@ -34664,6 +36235,58 @@
       "name": "typography-lg-font-size",
       "cssVar": "--typography-lg-font-size",
       "type": "typography",
+      "value": "calc(16px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/lg/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-lg-font-size",
+      "cssVar": "--typography-lg-font-size",
+      "type": "typography",
+      "value": "calc(17px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/lg/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-lg-font-size",
+      "cssVar": "--typography-lg-font-size",
+      "type": "typography",
+      "value": "calc(17px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/lg/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-lg-font-size",
+      "cssVar": "--typography-lg-font-size",
+      "type": "typography",
       "value": "calc(17px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -34675,7 +36298,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-lg-font-size",
@@ -34692,7 +36315,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-lg-font-size",
@@ -34709,7 +36332,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-lg-line-height",
@@ -34766,6 +36389,58 @@
       "name": "typography-lg-line-height",
       "cssVar": "--typography-lg-line-height",
       "type": "typography",
+      "value": "calc(24px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/lg/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-lg-line-height",
+      "cssVar": "--typography-lg-line-height",
+      "type": "typography",
+      "value": "calc(26px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/lg/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-lg-line-height",
+      "cssVar": "--typography-lg-line-height",
+      "type": "typography",
+      "value": "calc(26px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/lg/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-lg-line-height",
+      "cssVar": "--typography-lg-line-height",
+      "type": "typography",
       "value": "calc(26px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -34777,7 +36452,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-lg-line-height",
@@ -34794,7 +36469,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-lg-line-height",
@@ -34811,7 +36486,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-scale",
@@ -34987,13 +36662,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/sm/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-sm-font-size",
+      "cssVar": "--typography-sm-font-size",
+      "type": "typography",
+      "value": "calc(13px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/sm/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-sm-font-size",
+      "cssVar": "--typography-sm-font-size",
+      "type": "typography",
+      "value": "calc(13px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/sm/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-sm-font-size",
+      "cssVar": "--typography-sm-font-size",
+      "type": "typography",
+      "value": "calc(13px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/sm/font/size",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-sm-font-size",
@@ -35010,7 +36737,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-sm-font-size",
@@ -35027,7 +36754,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-sm-line-height",
@@ -35071,13 +36798,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/sm/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-sm-line-height",
+      "cssVar": "--typography-sm-line-height",
+      "type": "typography",
+      "value": "calc(20px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/sm/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-sm-line-height",
+      "cssVar": "--typography-sm-line-height",
+      "type": "typography",
+      "value": "calc(20px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/sm/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-sm-line-height",
+      "cssVar": "--typography-sm-line-height",
+      "type": "typography",
+      "value": "calc(20px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/sm/line/height",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-sm-line-height",
@@ -35094,7 +36873,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-sm-line-height",
@@ -35111,7 +36890,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xl-font-size",
@@ -35168,6 +36947,58 @@
       "name": "typography-xl-font-size",
       "cssVar": "--typography-xl-font-size",
       "type": "typography",
+      "value": "calc(18px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xl/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-xl-font-size",
+      "cssVar": "--typography-xl-font-size",
+      "type": "typography",
+      "value": "calc(18px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xl/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-xl-font-size",
+      "cssVar": "--typography-xl-font-size",
+      "type": "typography",
+      "value": "calc(19px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xl/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-xl-font-size",
+      "cssVar": "--typography-xl-font-size",
+      "type": "typography",
       "value": "calc(19px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -35179,7 +37010,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xl-font-size",
@@ -35196,7 +37027,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xl-font-size",
@@ -35213,7 +37044,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xl-line-height",
@@ -35270,6 +37101,58 @@
       "name": "typography-xl-line-height",
       "cssVar": "--typography-xl-line-height",
       "type": "typography",
+      "value": "calc(23px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xl/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-xl-line-height",
+      "cssVar": "--typography-xl-line-height",
+      "type": "typography",
+      "value": "calc(23px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xl/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-xl-line-height",
+      "cssVar": "--typography-xl-line-height",
+      "type": "typography",
+      "value": "calc(24px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xl/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-xl-line-height",
+      "cssVar": "--typography-xl-line-height",
+      "type": "typography",
       "value": "calc(24px * var(--typography-scale, 1))",
       "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
       "layer": "foundation",
@@ -35281,7 +37164,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xl-line-height",
@@ -35298,7 +37181,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xl-line-height",
@@ -35315,7 +37198,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xs-font-size",
@@ -35359,13 +37242,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/xs/font/size"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-xs-font-size",
+      "cssVar": "--typography-xs-font-size",
+      "type": "typography",
+      "value": "calc(12px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xs/font/size",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-xs-font-size",
+      "cssVar": "--typography-xs-font-size",
+      "type": "typography",
+      "value": "calc(12px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xs/font/size",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-xs-font-size",
+      "cssVar": "--typography-xs-font-size",
+      "type": "typography",
+      "value": "calc(12px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/xs/font/size",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xs-font-size",
@@ -35382,7 +37317,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xs-font-size",
@@ -35399,7 +37334,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xs-line-height",
@@ -35443,13 +37378,65 @@
       "layer": "foundation",
       "figma": {
         "collection": "Foundation",
+        "path": "typography/xs/line/height"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]"
+    },
+    {
+      "name": "typography-xs-line-height",
+      "cssVar": "--typography-xs-line-height",
+      "type": "typography",
+      "value": "calc(18px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xs/line/height",
+        "mode": "@media (min-width: 40rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 40rem)"]
+    },
+    {
+      "name": "typography-xs-line-height",
+      "cssVar": "--typography-xs-line-height",
+      "type": "typography",
+      "value": "calc(18px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "typography/xs/line/height",
+        "mode": "@media (min-width: 48rem)"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-scale"],
+      "scope": "[data-a63-type-scale]",
+      "conditions": ["@media (min-width: 48rem)"]
+    },
+    {
+      "name": "typography-xs-line-height",
+      "cssVar": "--typography-xs-line-height",
+      "type": "typography",
+      "value": "calc(18px * var(--typography-scale, 1))",
+      "sourceFile": "packages/styles/src/tokens/foundation/typography.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
         "path": "typography/xs/line/height",
         "mode": "window-size: md"
       },
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']"
+      "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl'], [data-window-size='md'] [data-a63-type-scale], [data-window-size='lg'] [data-a63-type-scale], [data-window-size='xl'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xs-line-height",
@@ -35466,7 +37453,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='sm']"
+      "scope": "[data-window-size='sm'], [data-window-size='sm'] [data-a63-type-scale]"
     },
     {
       "name": "typography-xs-line-height",
@@ -35483,7 +37470,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-scale"],
-      "scope": "[data-window-size='xs']"
+      "scope": "[data-window-size='xs'], [data-window-size='xs'] [data-a63-type-scale]"
     },
     {
       "name": "z-layer-base",

@@ -86,9 +86,11 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 
 **Type scale** — *global typographic scale.*
 - ✅ `--typography-scale` via `tokens/type-scale.css`
+- ✅ nested scopes — a `[data-a63-type-scale]` scope gets every type step again (per breakpoint and window size), so a nested `UIProvider` rescales its own text
 
 **Radius** — *corner multiplier across the shared ramp.*
 - ✅ `--radius-multiplier` via `tokens/radius.css`
+- ✅ nested scopes — every token built on the multiplier (the `--radius-*` ramp, `--a63-control-radius` and the slots that read it) is declared again on `[data-a63-radius]`, so a nested scope recomputes its corners; themes that set the control radius restate it there
 
 **Font** — *UI type personality.*
 - ✅ font family mapping via `tokens/font.css`

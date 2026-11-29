@@ -85,6 +85,60 @@ describe('radius scale axis', () => {
   })
 })
 
+describe('nested personalization scopes', () => {
+  function nested(attributes: Record<string, string>, style: Partial<CSSStyleDeclaration>) {
+    const scope = document.createElement('div')
+    for (const [name, value] of Object.entries(attributes)) scope.setAttribute(name, value)
+    const probe = document.createElement('div')
+    Object.assign(probe.style, style)
+    scope.appendChild(probe)
+    document.body.appendChild(scope)
+    return { probe, remove: () => scope.remove() }
+  }
+
+  it('recomputes the radius ramp on a nested [data-a63-radius] scope', () => {
+    const { probe, remove } = nested(
+      { 'data-a63-radius': 'round' },
+      {
+        borderRadius: 'var(--radius-lg)',
+      }
+    )
+    // lg = 10px * 1.5 inside the scope, while :root stays at 10px
+    expect(getComputedStyle(probe).borderRadius).toBe('15px')
+    remove()
+  })
+
+  it('keeps a theme control radius inside a nested radius scope', () => {
+    const theme = document.createElement('div')
+    theme.setAttribute('data-a63-theme', 'aqua')
+    document.body.appendChild(theme)
+    const scope = document.createElement('div')
+    scope.setAttribute('data-a63-radius', 'none')
+    const probe = document.createElement('div')
+    probe.style.borderRadius = 'var(--a63-control-radius)'
+    scope.appendChild(probe)
+    theme.appendChild(scope)
+    // aqua's control radius is the md step, which the none scope takes to 0
+    expect(getComputedStyle(probe).borderRadius).toBe('0px')
+    scope.setAttribute('data-a63-radius', 'round')
+    // md = 10px * 0.8 * 1.5
+    expect(getComputedStyle(probe).borderRadius).toBe('12px')
+    theme.remove()
+  })
+
+  it('recomputes the type steps on a nested [data-a63-type-scale] scope', () => {
+    const { probe, remove } = nested(
+      { 'data-a63-type-scale': 'large' },
+      {
+        fontSize: 'var(--typography-base-font-size)',
+      }
+    )
+    // base 15px * 1.2 inside the scope
+    expect(getComputedStyle(probe).fontSize).toBe('18px')
+    remove()
+  })
+})
+
 describe('type scale axis', () => {
   it('maps each [data-a63-type-scale] value to --typography-scale', () => {
     const el = root()
