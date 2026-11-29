@@ -616,67 +616,35 @@
       "score": {
         "axe": 0,
         "errors": 0,
-        "escapeCount": 3,
+        "escapeCount": 0,
         "failedChecks": [],
         "fidelity": 1,
         "overflow": 0,
-        "visual": 89,
-        "visualSpread": 1
+        "visual": 85,
+        "visualSpread": 2
       },
       "source": {
-        "escapes": [
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "rule": "raw-control",
-            "line": 121,
-            "match": "<a>"
-          },
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "rule": "component-override",
-            "line": 256,
-            "match": "TableCell font-medium"
-          },
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "rule": "component-override",
-            "line": 257,
-            "match": "TableCell text-muted-foreground"
-          }
-        ],
+        "escapes": [],
         "byRule": {
           "craft": 0,
           "literal-color": 0,
           "inline-style": 0,
           "arbitrary-value": 0,
           "arbitrary-selector": 0,
-          "raw-control": 1,
-          "component-override": 2,
+          "raw-control": 0,
+          "component-override": 0,
           "off-system-import": 0,
           "custom-css": 0
         },
-        "escapeCount": 3,
-        "gaps": [
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "line": 120,
-            "text": "SidebarHeader has no product-name or brand slot, so the home link is a raw anchor."
-          },
-          {
-            "file": "src/screens/desktop-dashboard.tsx",
-            "line": 254,
-            "text": "Table has no emphasis for a row's key column or muted secondary cells, so the cells take type and color utilities."
-          }
-        ],
-        "loc": 259,
+        "escapeCount": 0,
+        "gaps": [],
+        "loc": 260,
         "components": 29,
-        "share": 0.9574468085106383
+        "share": 0.96
       },
       "verdict": {
-        "pass": false,
-        "reasons": [
-          "3 escapes (max 2)"
-        ]
+        "pass": true,
+        "reasons": []
       }
     },
     {
@@ -1258,8 +1226,8 @@
         "failedChecks": [],
         "fidelity": 1,
         "overflow": 0,
-        "visual": 84,
-        "visualSpread": 2
+        "visual": 83,
+        "visualSpread": 1
       },
       "source": {
         "escapes": [
@@ -1968,8 +1936,8 @@
         "failedChecks": [],
         "fidelity": 1,
         "overflow": 0,
-        "visual": 85,
-        "visualSpread": 4
+        "visual": 83,
+        "visualSpread": 3
       },
       "source": {
         "escapes": [],
@@ -2454,8 +2422,8 @@
         "failedChecks": [],
         "fidelity": 1,
         "overflow": 0,
-        "visual": 83,
-        "visualSpread": 3
+        "visual": 85,
+        "visualSpread": 2
       },
       "source": {
         "escapes": [],
@@ -3066,8 +3034,8 @@
         "failedChecks": [],
         "fidelity": 1,
         "overflow": 0,
-        "visual": 85,
-        "visualSpread": 1
+        "visual": 84,
+        "visualSpread": 3
       },
       "source": {
         "escapes": [],

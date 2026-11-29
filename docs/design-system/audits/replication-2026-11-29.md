@@ -6,18 +6,18 @@ Thresholds (`benchmarks/replication/thresholds.json`): at most 2 escapes, 0 axe 
 
 | Screen | Escapes | Visual | Fidelity | Gaps | axe | LOC | Components | System share | Meets thresholds |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --- |
-| Desktop dashboard | 3 | 89 ±0.5 | 100% | 2 | 0 | 259 | 29 | 96% | no: 3 escapes (max 2) |
-| Desktop list and detail | 2 | 84 ±1 | 100% | 2 | 0 | 248 | 22 | 95% | yes |
-| Phone chat | 0 | 85 ±2 | 100% | 0 | 0 | 107 | 9 | 100% | yes |
-| Phone onboarding | 0 | 83 ±1.5 | 100% | 1 | 0 | 88 | 6 | 100% | yes |
-| Phone settings | 0 | 85 ±0.5 | 100% | 2 | 0 | 192 | 13 | 88% | yes |
-| **All** | **5** | | **100%** | **7** | **0** | **894** | | | **4/5** |
+| Desktop dashboard | 0 | 85 ±1 | 100% | 0 | 0 | 260 | 29 | 96% | yes |
+| Desktop list and detail | 2 | 83 ±0.5 | 100% | 2 | 0 | 248 | 22 | 95% | yes |
+| Phone chat | 0 | 83 ±1.5 | 100% | 0 | 0 | 107 | 9 | 100% | yes |
+| Phone onboarding | 0 | 85 ±1 | 100% | 1 | 0 | 88 | 6 | 100% | yes |
+| Phone settings | 0 | 84 ±1.5 | 100% | 2 | 0 | 192 | 13 | 88% | yes |
+| **All** | **2** | | **100%** | **5** | **0** | **895** | | | **5/5** |
 
 ## Escapes by rule
 
 | Screen | craft | literal-color | inline-style | arbitrary-value | arbitrary-selector | raw-control | component-override | off-system-import | custom-css |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: |
-| desktop-dashboard | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
+| desktop-dashboard | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | desktop-inbox | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | phone-chat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | phone-onboarding | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -29,26 +29,15 @@ A finance or analytics dashboard: a sidebar of navigation with the workspace nam
 
 All 13 checks pass in every theme and mode.
 
-**Escapes:**
+**Visual judge** (3 runs): reference 32/33/32, hierarchy 16/16/17, spacing 11/12/11, surfaces 13/13/13, themes 9/9/8, polish 4/3/3.
 
-- `raw-control` src/screens/desktop-dashboard.tsx:121 `<a>`
-- `component-override` src/screens/desktop-dashboard.tsx:256 `TableCell font-medium`
-- `component-override` src/screens/desktop-dashboard.tsx:257 `TableCell text-muted-foreground`
-
-**Gaps:**
-
-- SidebarHeader has no product-name or brand slot, so the home link is a raw anchor. (src/screens/desktop-dashboard.tsx:120)
-- Table has no emphasis for a row's key column or muted secondary cells, so the cells take type and color utilities. (src/screens/desktop-dashboard.tsx:254)
-
-**Visual judge** (3 runs): reference 33/33/33, hierarchy 18/18/18, spacing 12/12/12, surfaces 13/13/13, themes 8/9/9, polish 4/4/4.
-
-- Sidebar background and divider stop around 80% of page height, leaving the lower-left area unfinished in every theme
-- Breakdown card has a large empty area below the four bars, so it looks unbalanced next to the full chart
-- The user block sits far below the nav but above the page bottom, with no clear anchor
-- Retro themes use heavy offset borders on every card, which look doubled and busy against the table and chart
-- The 'AO' avatar initials and the inactive segmented-control labels have low contrast in light mode
-- The 'This year' area fill overlaps 'Last year', so the light-mode chart fills look muddy and similar in tone
-- The sidebar nav has no section grouping, and the workspace name is plain text without a logo mark
+- The sidebar background and border stop about 80% down the page, leaving a strip with no sidebar at the bottom.
+- The breakdown card is half empty because four bars fill only the top of a card as tall as the chart.
+- Last year's teal fill is heavier than this year's, so the comparison series looks more important.
+- The workspace name 'Ledgerly' is small plain text with no mark, so the sidebar has a weak anchor.
+- The user block sits right where the shortened sidebar ends instead of at the bottom of the viewport.
+- The table columns are spread unevenly, leaving a large empty gap between Status and Amount.
+- The retro and terminal themes have small differences in card borders and chip contrast, but they hold up overall.
 
 ## Desktop list and detail
 
@@ -66,16 +55,16 @@ All 12 checks pass in every theme and mode.
 - Item has no unread (bold) state, so the title weight is set by hand. (src/screens/desktop-inbox.tsx:131)
 - Item has no meta slot beside the title, so the time and unread dot are a flex row. (src/screens/desktop-inbox.tsx:132)
 
-**Visual judge** (3 runs): reference 31/31/30, hierarchy 17/17/17, spacing 12/12/11, surfaces 12/12/12, themes 9/9/9, polish 4/4/4.
+**Visual judge** (3 runs): reference 30/30/30, hierarchy 17/16/17, spacing 12/11/11, surfaces 12/12/12, themes 8/9/9, polish 4/4/4.
 
-- Each unread dot sits inside a bordered circle, so it looks like a radio button or control, not a status dot
-- The list rows are tall and airy, not dense; only about seven and a half conversations fit in the pane
-- Avatars are tiny with very small initials, too weak beside the large sender names in the rows and the sender block
-- In light mode the unread count is plain grey text, not a badge; dark mode shows a pill, so the two modes don't match
-- The detail pane leaves a large empty area below the reply form, so the composer looks stranded mid-screen
-- In light mode the list and detail panes are nearly the same colour, so the split relies on a faint divider
-- The list row previews are bigger than the reply bubble text, so the thread reads quieter than the list
-- The status and priority badges sit under the subject, not in the sender block, which weakens the sender metadata grouping
+- List rows are tall and airy, so only about seven fit; the reference calls for a dense conversation list.
+- Unread dots sit inside circular outlined rings, so they look like radio buttons or controls rather than quiet indicators.
+- Avatars are tiny, low-contrast initials in thin outlines, too weak next to the large sender names.
+- In light mode the '3 unread' badge has almost no pill background and reads as plain text beside the heading.
+- A large empty area sits below the reply form, so the detail pane feels top-heavy and unfinished.
+- The terminal light theme fills the textarea with saturated blue, which clashes with the restrained surfaces elsewhere.
+- The tabs' underline track stops short of the list width and does not align with the search field's edge.
+- Only one thread message has a bubble surface, so the original and the reply have inconsistent containers.
 
 ## Phone chat
 
@@ -83,16 +72,15 @@ A one-to-one messaging conversation on a phone: a compact top bar with a back bu
 
 All 14 checks pass in every theme and mode.
 
-**Visual judge** (3 runs): reference 32/32/32, hierarchy 17/17/17, spacing 12/11/11, surfaces 13/12/12, themes 9/9/8, polish 4/3/3.
+**Visual judge** (3 runs): reference 31/32/32, hierarchy 16/16/17, spacing 11/12/11, surfaces 12/11/12, themes 9/8/9, polish 3/3/4.
 
-- Timestamps often wrap to their own line, which leaves tall bubbles with a wasted line on short messages like 'The courier said before noon.'
-- Grouped bubbles keep full radius on every side, so consecutive messages from the same sender don't read as one cluster.
-- The send button is a faint gray circle and is hard to see, especially in dark mode.
-- The header avatar looks clipped or faint, and the presence dot overlaps its initials awkwardly.
-- The composer pill border is heavy compared with the hairline top divider, so the bottom area has a doubled boundary.
-- A large empty gap sits between the last message and the composer, which leaves the transcript looking unbalanced.
-- The terminal theme's tinted composer fill clashes with its plain transcript surface.
-- Incoming bubbles start far from the edge to make room for avatars, while outgoing bubbles sit tight to the edge, so the side margins don't match.
+- Grouped bubbles are stretched to the same width, so short messages like 'The courier said before noon.' sit in oversized bubbles
+- Timestamps wrap onto their own line in short bubbles, which adds empty height and makes bubble heights uneven
+- Composer pill has a heavy dark outline in light mode that pulls more weight than the transcript
+- Grouped bubbles all use the same corner radius, with no tail or tighter inner corners to show grouping
+- The header avatar is small and the presence dot crowds its initials
+- Disabled grey send button reads as a faint placeholder, not a clear action
+- Large empty gap between the last message and the composer leaves the transcript top-heavy
 
 ## Phone onboarding
 
@@ -104,14 +92,15 @@ All 9 checks pass in every theme and mode.
 
 - no illustration or spot-art primitive for empty and first-run screens; the shapes are composed from category utilities. (src/screens/phone-onboarding.tsx:30)
 
-**Visual judge** (3 runs): reference 31/31/31, hierarchy 17/17/17, spacing 11/11/10, surfaces 13/12/12, themes 9/8/9, polish 4/3/4.
+**Visual judge** (3 runs): reference 31/32/31, hierarchy 17/17/17, spacing 11/11/11, surfaces 13/13/13, themes 8/9/9, polish 4/4/4.
 
-- Large empty band between the page dots and the footer leaves the content stranded and the whole layout looking top-heavy
-- Title wraps with a one-word orphan ('place'), which weakens the display headline
-- Illustration panel sits tight under the header divider: its top gap is smaller than its side margins
-- Title and body are set too close together compared with the generous gaps around them
-- Hairline dividers on both the header and the footer box in the content and add needless chrome to a carousel
-- Aqua and retro themes render the Continue button with a glossy or bevelled border that crowds its label at small size
+- Large empty gap between page dots and footer leaves the lower middle stranded and the text block floating
+- Title wraps to leave a single orphan word 'place' on line two
+- Body text sits tight under the title compared with the generous space elsewhere
+- Illustration shapes are cropped hard at the panel edges, so the art looks accidentally clipped rather than composed
+- Header and footer divider rules add extra boundaries the carousel doesn't need
+- Aqua and retro Continue buttons have heavy bevels and borders that look busy at small size
+- Terminal theme colours the title blue, so it competes with the primary button
 
 ## Phone settings
 
@@ -124,13 +113,13 @@ All 12 checks pass in every theme and mode.
 - ItemMedia variant="icon" has no hue prop, and a solid category fill has no paired foreground token, so the tile uses the subtle pair through utilities. (src/screens/phone-settings.tsx:37)
 - no section header for an inset group; the group caption is a plain styled paragraph. (src/screens/phone-settings.tsx:88)
 
-**Visual judge** (3 runs): reference 31/31/31, hierarchy 17/17/17, spacing 13/12/13, surfaces 12/12/12, themes 8/8/8, polish 4/4/4.
+**Visual judge** (3 runs): reference 31/31/31, hierarchy 17/17/17, spacing 12/13/13, surfaces 12/12/12, themes 8/9/8, polish 3/4/3.
 
-- Row icons are bare glyphs, not proper icon tiles; they look small and weak next to 17pt labels
-- Switch thumbs are stretched pills that nearly fill the track, so they read as heavy and odd
-- In dark mode, the off switch shows a bright white thumb on a faint outlined track, so on and off are hard to tell apart
-- In light themes, the off switch track has low contrast and almost disappears on the white card
-- Light-mode cards rely on a faint border with no tonal lift, so groups barely separate from the grey page
-- Icon tints vary per row (red, pink, purple, green, grey) without a clear system, which adds a little noise
-- Big empty gap between Sign out and the tab bar while content sits high; vertical rhythm feels slightly uneven
+- Off switch is weak: in light mode the pale track barely shows, and in dark mode a bright white thumb sits on a near-invisible track
+- Icon tiles barely read as tiles: small glyphs on faint tinted squares, undersized next to the row labels
+- The current tab (Settings) differs from the others only by slightly darker text, with no accent or fill
+- Switch thumbs are oversized pills that almost fill the track, so they look unlike a native switch
+- Light-mode cards use both a hairline border and a white fill on the light grey page, which doubles the boundary
+- Search field contrast is low in light mode; its grey fill nearly matches the page
+- The terminal theme's monospace body text makes rows denser and the email harder to read at small size
 
