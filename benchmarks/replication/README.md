@@ -17,6 +17,7 @@ pnpm replication --out /tmp/replication        # print the report, save screensh
 pnpm replication --screen phone-chat           # one screen
 pnpm replication --write                       # also write docs/design-system/audits/replication-<date>.md and JSON
 pnpm replication --check                       # exit 1 when a screen misses thresholds.json
+pnpm replication --judge --judge-runs 3        # add the visual judge's score (calls `claude -p`)
 ```
 
 It needs Playwright's Chromium. Set `CHROMIUM_PATH` to use a preinstalled Chromium instead.
@@ -40,6 +41,7 @@ It needs Playwright's Chromium. Set `CHROMIUM_PATH` to use a preinstalled Chromi
 | **Escapes** | Every place a screen did what the system should have done: a `check:craft` violation at the consumer token tier, a literal color, a `style` prop, an arbitrary value that reads no token, an arbitrary selector, an interactive HTML element that is not a component's `render` element, a color/type/border/radius/shadow utility on a system component, an import from outside the published entry points, a CSS rule. Counted per occurrence (`scripts/design-system/lib/replication.mjs`). |
 | **Fidelity** | The share of the reference's checks that pass (`references/<id>.json`): roles, names, counts, and where things sit (docked at the bottom, on the start side, spanning the width). Every screen is rendered in the four themes, light and dark, and the worst render counts. |
 | **axe and overflow** | axe-core on every render; any render wider than its viewport. |
+| **Visual** | With `--judge`, a fresh `claude -p` with only the Read tool scores each screen out of 100 from its contact sheet and its Modern light and dark renders, against the reference in words: reference 35, hierarchy 20, spacing 15, surfaces 15, themes 10, polish 5. It never sees the source. `--judge-runs n` repeats it and reports the mean and spread. It also lists the most visible issues, which are often the system's. |
 | **Gaps** | The `gap:` comments, listed. |
 | **Cost** | Lines of code, distinct system components used, and the system share of JSX elements. |
 
@@ -50,10 +52,15 @@ pilot found a composer that did not span the screen.
 
 ## Thresholds
 
-`thresholds.json` holds the bar a screen must meet: at most 2 escapes, no axe violation and no
-overflow. Structural fidelity is reported but does not gate (`minFidelity: null`): it saturates
-once a screen has its parts, so it cannot tell a good rebuild from a passable one. The launch bar
-for open-sourcing is all five screens meeting the thresholds.
+`thresholds.json` holds the bar a screen must meet: at most 2 escapes, no axe violation, no
+overflow, and a visual score of at least 80 when the judge runs. Structural fidelity is reported
+but does not gate (`minFidelity: null`): it saturates once a screen has its parts, so it cannot
+tell a good rebuild from a passable one. The launch bar for open-sourcing is all five screens
+meeting the thresholds.
+
+The visual minimum is provisional. In the first calibration (three runs per screen, 2026-11-29)
+the screens scored 80 to 88 and no screen's runs were more than 7 points apart. Raise the minimum
+once more runs show where a good screen lands.
 
 ## Add a screen
 

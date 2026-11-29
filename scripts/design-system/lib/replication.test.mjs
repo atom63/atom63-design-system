@@ -6,6 +6,8 @@ import {
   findGaps,
   findSyntaxEscapes,
   meetsThresholds,
+  judgePrompt,
+  parseJudge,
   measureScreen,
   parseReference,
   toMatcher,
@@ -125,4 +127,27 @@ test('references must not name a real product', () => {
   assert.throws(() => parseReference(JSON.stringify(reference), 'x'), /real product/)
   reference.pattern = 'A music home screen'
   assert.equal(parseReference(JSON.stringify(reference), 'x').id, 'x')
+})
+
+test('the judge reply is validated per criterion and totalled', () => {
+  const reply = `Here you go {"scores":{"reference":30,"hierarchy":18,"spacing":12,"surfaces":13,"themes":9,"polish":4},"issues":["Tab bar icons are small"]}`
+  assert.deepEqual(parseJudge(reply).total, 86)
+  assert.throws(() => parseJudge('{"scores":{"reference":40}}'), /reference 40/)
+  assert.throws(() => parseJudge('no json'), /without a JSON/)
+})
+
+test('the judge prompt names the images and never the source', () => {
+  const prompt = judgePrompt(
+    { form: 'phone', pattern: 'A settings list.', regions: ['Title'], title: 'Settings' },
+    ['sheet.png', 'light.png']
+  )
+  assert.match(prompt, /sheet\.png, light\.png/)
+  assert.doesNotMatch(prompt, /atom63|tsx|component/i)
+})
+
+test('a visual minimum gates only when the judge ran', () => {
+  const thresholds = { maxAxe: 0, maxEscapes: 2, minVisual: 75 }
+  const base = { axe: 0, escapeCount: 0, fidelity: 1, overflow: 0 }
+  assert.equal(meetsThresholds(base, thresholds).pass, true)
+  assert.equal(meetsThresholds({ ...base, visual: 70 }, thresholds).pass, false)
 })

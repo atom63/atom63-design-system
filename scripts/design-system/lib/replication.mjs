@@ -270,6 +270,12 @@ export function meetsThresholds(screen, thresholds) {
     reasons.push(
       `fidelity ${Math.round(screen.fidelity * 100)}% (min ${Math.round(thresholds.minFidelity * 100)}%)`
     )
+  if (
+    typeof thresholds.minVisual === 'number' &&
+    typeof screen.visual === 'number' &&
+    screen.visual < thresholds.minVisual
+  )
+    reasons.push(`visual ${screen.visual} (min ${thresholds.minVisual})`)
   if (screen.axe > thresholds.maxAxe) reasons.push(`${screen.axe} axe violations`)
   if (screen.overflow > 0) reasons.push(`${screen.overflow} renders overflow the viewport`)
   return { pass: reasons.length === 0, reasons }
@@ -308,4 +314,72 @@ export function parseReference(json, id) {
   }
   if (problems.length) throw new Error(`references/${id}.json: ${problems.join('; ')}`)
   return reference
+}
+
+/** The visual judge's rubric: criterion → points. */
+export const judgeRubric = {
+  reference: 35,
+  hierarchy: 20,
+  spacing: 15,
+  surfaces: 15,
+  themes: 10,
+  polish: 5,
+}
+
+/**
+ * The prompt for the visual judge. It sees the reference in words and the
+ * screenshots in its folder, never the source, so it scores what a person sees.
+ * @param {{ title: string, form: string, pattern: string, regions?: string[] }} reference
+ * @param {string[]} images file names in the judge's folder
+ */
+export function judgePrompt(reference, images) {
+  return [
+    'You are a senior product designer scoring a UI rebuild from screenshots only.',
+    `The target is a ${reference.form} screen: ${reference.title}.`,
+    '',
+    `Reference pattern: ${reference.pattern}`,
+    ...(reference.regions?.length
+      ? ['', 'Regions the reference has:', ...reference.regions.map(region => `- ${region}`)]
+      : []),
+    '',
+    `Read these images in this folder with the Read tool before scoring: ${images.join(', ')}.`,
+    'The first is a contact sheet of the screen in four themes, light and dark; the others are full-size renders.',
+    'Judge only what is visible. Do not reward or punish the choice of theme, brand colour or sample copy.',
+    '',
+    'Score each criterion with an integer from 0 to its maximum:',
+    `- reference (${judgeRubric.reference}): does it read as the reference pattern, with every region present, in the right place and proportion?`,
+    `- hierarchy (${judgeRubric.hierarchy}): is the most important thing the most prominent, with a clear reading order?`,
+    `- spacing (${judgeRubric.spacing}): consistent density, alignment and rhythm; nothing cramped, stranded or misaligned.`,
+    `- surfaces (${judgeRubric.surfaces}): type scale, colour and surfaces used with restraint; boundaries not doubled; legible contrast.`,
+    `- themes (${judgeRubric.themes}): does it hold up in every theme and mode on the contact sheet?`,
+    `- polish (${judgeRubric.polish}): would it pass as a shipped product screen?`,
+    '',
+    'Reply with only a JSON object, no prose and no code fence:',
+    '{"scores":{"reference":0,"hierarchy":0,"spacing":0,"surfaces":0,"themes":0,"polish":0},"issues":["the most important visible problems, most severe first, each under 25 words"]}',
+  ].join('\n')
+}
+
+/**
+ * Parses and validates the judge's reply.
+ * @returns {{ total: number, scores: Record<string, number>, issues: string[] }}
+ */
+export function parseJudge(text) {
+  const start = text.indexOf('{')
+  const end = text.lastIndexOf('}')
+  if (start < 0 || end < start) throw new Error('The judge replied without a JSON object')
+  const reply = JSON.parse(text.slice(start, end + 1))
+  const scores = {}
+  for (const [criterion, max] of Object.entries(judgeRubric)) {
+    const value = reply.scores?.[criterion]
+    if (!Number.isInteger(value) || value < 0 || value > max) {
+      throw new Error(
+        `The judge scored ${criterion} ${value}; expected an integer from 0 to ${max}`
+      )
+    }
+    scores[criterion] = value
+  }
+  const issues = Array.isArray(reply.issues)
+    ? reply.issues.filter(issue => typeof issue === 'string').slice(0, 8)
+    : []
+  return { issues, scores, total: Object.values(scores).reduce((sum, value) => sum + value, 0) }
 }

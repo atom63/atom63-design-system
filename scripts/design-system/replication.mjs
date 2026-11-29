@@ -15,13 +15,25 @@
  * --out    where screenshots go (default: a temporary directory, printed)
  * --write  write docs/design-system/audits/replication-<date>.md and its JSON
  * --check  exit 1 when a screen misses the thresholds in thresholds.json
+ * --judge  score each screen's screenshots with a visual judge (`claude -p`, Read tool only),
+ *          which sees the reference in words and the images, never the source
+ * --judge-model <id>  the judge's model (default: the CLI's default)
+ * --judge-runs <n>    judge each screen n times and report the mean and spread (default 1)
  */
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { execFile } from 'node:child_process'
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { parseArgs } from 'node:util'
+import { parseArgs, promisify } from 'node:util'
 
 import axe from 'axe-core'
 import { chromium } from 'playwright'
@@ -31,8 +43,10 @@ import { roleTokens, tokenTiers } from './lib/craft-rules.mjs'
 import {
   escapeRules,
   fidelity,
+  judgePrompt,
   measureScreen,
   meetsThresholds,
+  parseJudge,
   parseReference,
   toMatcher,
 } from './lib/replication.mjs'
@@ -48,6 +62,9 @@ const { values: args } = parseArgs({
     check: { type: 'boolean' },
     out: { type: 'string' },
     screen: { type: 'string' },
+    judge: { type: 'boolean' },
+    'judge-model': { type: 'string' },
+    'judge-runs': { type: 'string' },
     write: { type: 'boolean' },
   },
 })
@@ -273,6 +290,51 @@ try {
   server.stop()
 }
 
+/* ---------- visual judge ---------- */
+
+/** One judge run: a fresh `claude -p` in a folder that holds only the screenshots. */
+async function judge(screen) {
+  const folder = mkdtempSync(path.join(tmpdir(), `judge-${screen.id}-`))
+  const images = ['sheet.png', 'light.png', 'dark.png']
+  copyFileSync(path.join(outDir, `${screen.id}-sheet.png`), path.join(folder, images[0]))
+  copyFileSync(path.join(outDir, `${screen.id}-modern-light.png`), path.join(folder, images[1]))
+  copyFileSync(path.join(outDir, `${screen.id}-modern-dark.png`), path.join(folder, images[2]))
+  const cliArgs = [
+    '-p',
+    judgePrompt(screen.reference, images),
+    '--allowedTools',
+    'Read',
+    '--output-format',
+    'json',
+  ]
+  if (args['judge-model']) cliArgs.push('--model', args['judge-model'])
+  let lastError
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const { stdout } = await promisify(execFile)('claude', cliArgs, {
+        cwd: folder,
+        maxBuffer: 16 * 1024 * 1024,
+        timeout: 10 * 60 * 1000,
+      })
+      const envelope = JSON.parse(stdout)
+      return { ...parseJudge(envelope.result ?? ''), cost: envelope.total_cost_usd ?? null }
+    } catch (error) {
+      lastError = error
+    }
+  }
+  throw new Error(`The visual judge failed for ${screen.id}: ${lastError}`)
+}
+
+if (args.judge) {
+  const runs = Math.max(1, Number(args['judge-runs'] ?? 1))
+  await Promise.all(
+    screens.map(async screen => {
+      screen.judge = []
+      for (let run = 0; run < runs; run++) screen.judge.push(await judge(screen))
+    })
+  )
+}
+
 /* ---------- scores ---------- */
 
 for (const screen of screens) {
@@ -296,6 +358,11 @@ for (const screen of screens) {
     fidelity: Math.min(...screen.renders.map(render => render.fidelity)),
     overflow: screen.renders.filter(render => render.overflow > 0).length,
   }
+  if (screen.judge?.length) {
+    const totals = screen.judge.map(run => run.total)
+    screen.score.visual = Math.round(totals.reduce((sum, value) => sum + value, 0) / totals.length)
+    screen.score.visualSpread = Math.max(...totals) - Math.min(...totals)
+  }
   screen.verdict = meetsThresholds(screen.score, thresholds)
 }
 
@@ -308,21 +375,25 @@ lines.push(
   ''
 )
 lines.push(
-  `Thresholds (\`benchmarks/replication/thresholds.json\`): at most ${thresholds.maxEscapes} escapes, ${thresholds.maxAxe} axe violations, no overflow${typeof thresholds.minFidelity === 'number' ? `, fidelity at least ${percent(thresholds.minFidelity)}` : '; structural fidelity is reported but does not gate'}. The launch bar is every screen meeting them.`,
+  `Thresholds (\`benchmarks/replication/thresholds.json\`): at most ${thresholds.maxEscapes} escapes, ${thresholds.maxAxe} axe violations, no overflow${typeof thresholds.minFidelity === 'number' ? `, fidelity at least ${percent(thresholds.minFidelity)}` : '; structural fidelity is reported but does not gate'}${typeof thresholds.minVisual === 'number' ? `, and a visual judge score of at least ${thresholds.minVisual}/100 when the judge runs (provisional until calibrated)` : ''}. The launch bar is every screen meeting them.`,
   ''
 )
 lines.push(
-  '| Screen | Escapes | Fidelity | Gaps | axe | LOC | Components | System share | Meets thresholds |'
+  '| Screen | Escapes | Visual | Fidelity | Gaps | axe | LOC | Components | System share | Meets thresholds |'
 )
-lines.push('| --- | --: | --: | --: | --: | --: | --: | --: | --- |')
+lines.push('| --- | --: | --: | --: | --: | --: | --: | --: | --: | --- |')
+const visualCell = score =>
+  score.visual === undefined
+    ? '–'
+    : `${score.visual}${score.visualSpread ? ` ±${score.visualSpread / 2}` : ''}`
 for (const screen of screens) {
   lines.push(
-    `| ${screen.reference.title} | ${screen.score.escapeCount} | ${percent(screen.score.fidelity)} | ${screen.source.gaps.length} | ${screen.score.axe} | ${screen.source.loc} | ${screen.source.components} | ${screen.source.share === null ? '–' : percent(screen.source.share)} | ${screen.verdict.pass ? 'yes' : `no: ${screen.verdict.reasons.join(', ')}`} |`
+    `| ${screen.reference.title} | ${screen.score.escapeCount} | ${visualCell(screen.score)} | ${percent(screen.score.fidelity)} | ${screen.source.gaps.length} | ${screen.score.axe} | ${screen.source.loc} | ${screen.source.components} | ${screen.source.share === null ? '–' : percent(screen.source.share)} | ${screen.verdict.pass ? 'yes' : `no: ${screen.verdict.reasons.join(', ')}`} |`
   )
 }
 const total = key => screens.reduce((sum, screen) => sum + screen.score[key], 0)
 lines.push(
-  `| **All** | **${total('escapeCount')}** | **${percent(Math.min(...screens.map(screen => screen.score.fidelity)))}** | **${screens.reduce((sum, screen) => sum + screen.source.gaps.length, 0)}** | **${total('axe')}** | **${screens.reduce((sum, screen) => sum + screen.source.loc, 0)}** | | | **${screens.filter(screen => screen.verdict.pass).length}/${screens.length}** |`,
+  `| **All** | **${total('escapeCount')}** | | **${percent(Math.min(...screens.map(screen => screen.score.fidelity)))}** | **${screens.reduce((sum, screen) => sum + screen.source.gaps.length, 0)}** | **${total('axe')}** | **${screens.reduce((sum, screen) => sum + screen.source.loc, 0)}** | | | **${screens.filter(screen => screen.verdict.pass).length}/${screens.length}** |`,
   ''
 )
 lines.push('## Escapes by rule', '')
@@ -356,6 +427,17 @@ for (const screen of screens) {
   if (screen.source.gaps.length) {
     lines.push('**Gaps:**', '')
     for (const gap of screen.source.gaps) lines.push(`- ${gap.text} (${gap.file}:${gap.line})`)
+    lines.push('')
+  }
+  if (screen.judge?.length) {
+    const scores = Object.keys(screen.judge[0].scores)
+      .map(key => `${key} ${screen.judge.map(run => run.scores[key]).join('/')}`)
+      .join(', ')
+    lines.push(
+      `**Visual judge** (${screen.judge.length} run${screen.judge.length > 1 ? 's' : ''}): ${scores}.`,
+      ''
+    )
+    for (const issue of screen.judge[0].issues) lines.push(`- ${issue}`)
     lines.push('')
   }
   const axeIds = [...new Set(screen.renders.flatMap(render => render.axe.map(entry => entry.id)))]
