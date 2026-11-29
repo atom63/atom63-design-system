@@ -63,7 +63,13 @@ A product theme of your own goes on its own `[data-a63-theme]` value, so it comp
 }
 ```
 
-Load your stylesheet after Atom63's. Until the tokens move into a cascade layer, an override wins by source order and selector weight, so keep it at least as specific as the selector it replaces.
+Atom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:
+
+```css
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+```
+
+CSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.
 
 ## What not to touch
 

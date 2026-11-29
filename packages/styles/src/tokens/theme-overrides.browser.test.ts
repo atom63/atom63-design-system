@@ -138,3 +138,46 @@ describe('theme-private material under data-a63-theme', () => {
     expect(b3Control).not.toBe(b1Control)
   })
 })
+
+describe("a consumer's unlayered override wins over the token layers", () => {
+  const override = (css: string): HTMLStyleElement => {
+    // First in <head>: before Atom63's own stylesheet, so source order alone
+    // would let Atom63 win. The cascade layers have to make the override win.
+    const style = document.createElement('style')
+    style.textContent = css
+    document.head.prepend(style)
+    return style
+  }
+
+  it('on :root, in light and dark mode', () => {
+    const style = override(':root { --a63-action-primary: rgb(1, 2, 3); }')
+    for (const mode of ['light', 'dark']) {
+      root().setAttribute('data-a63-mode', mode)
+      root().classList.add(mode)
+      expect(cssVar('--a63-action-primary')).toBe('rgb(1, 2, 3)')
+      root().classList.remove(mode)
+    }
+    style.remove()
+  })
+
+  it('under every built-in theme', () => {
+    const style = override(':root { --a63-surface-page: rgb(4, 5, 6); }')
+    for (const theme of ['modern', 'aqua', 'retro', 'terminal']) {
+      for (const mode of ['light', 'dark']) {
+        root().setAttribute('data-a63-theme', theme)
+        root().setAttribute('data-a63-mode', mode)
+        root().classList.add(mode)
+        expect(cssVar('--a63-surface-page'), `${theme} ${mode}`).toBe('rgb(4, 5, 6)')
+        root().classList.remove(mode)
+      }
+    }
+    style.remove()
+  })
+
+  it('for a product theme on its own data-a63-theme value', () => {
+    const style = override("[data-a63-theme='acme'] { --a63-surface-panel: rgb(7, 8, 9); }")
+    root().setAttribute('data-a63-theme', 'acme')
+    expect(cssVar('--a63-surface-panel')).toBe('rgb(7, 8, 9)')
+    style.remove()
+  })
+})
