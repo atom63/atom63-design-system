@@ -118,7 +118,15 @@
 
 ### T1-2 cascade layer：消费方的覆盖一定生效
 
-> **状态（2026-11-29）：未做。** 按“已定的决定”第 3 条，它要和 F1a 同一个 minor 发，发之前在 atom63-vite 跑视觉对比。
+> **状态（2026-11-29）：已做，顺序有改动。** 实际顺序是
+> `@layer theme, base, components, utilities, a63.tokens, a63.themes;`，Atom63 的两个 layer 排在 Tailwind 之后，
+> 不是上面写的之前。原因：Tailwind 的 `theme` layer 会重新声明一部分同名变量（`tailwind/theme.css` 里
+> `--radius-sm: var(--radius-sm)`，以及消费方 `@import "tailwindcss"` 带来的默认 `--color-*`、`--radius-*`），
+> 排在它下面的话 Atom63 的值会输给它，`--radius-sm` 还会变成自引用而失效。排在后面时，和 Tailwind 各 layer
+> 的关系与今天“不在 layer 里”一样，变化只有一处：消费方不在 layer 里的覆盖一定赢。
+> 生成器（`build-css-from-dtcg.mjs`）把每个 token 文件的声明包进 `a63.tokens` 或 `a63.themes`，
+> 自带 `@layer base` 的规则留在外面，每个文件开头都重复一次顺序声明。所有轴组合的计算值
+> （`atom63.computed-values.json`）、manifest 和 Figma 模型除空白外零变化。发版前仍要在 atom63-vite 跑视觉对比。
 
 - **做什么：**
   - 所有 token 声明（foundation、semantic、contract、theme）包进一个具名 layer，

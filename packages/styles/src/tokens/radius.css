@@ -13,27 +13,30 @@
  * radius.css) already multiplies by, so one attribute rescales every corner.
  * `default` = 1 restates the foundation default so a subtree can override back.
  */
-:root {
-  --a63-avatar-radius: 50%;
-  --a63-radius-control: var(--radius-lg);
-}
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root {
+    --a63-avatar-radius: 50%;
+    --a63-radius-control: var(--radius-lg);
+  }
 
-[data-a63-radius='none'] {
-  --a63-avatar-radius: 0;
-  --radius-multiplier: 0;
-}
+  [data-a63-radius='none'] {
+    --a63-avatar-radius: 0;
+    --radius-multiplier: 0;
+  }
 
-[data-a63-radius='subtle'] {
-  --a63-avatar-radius: var(--radius-full);
-  --radius-multiplier: 0.5;
-}
+  [data-a63-radius='subtle'] {
+    --a63-avatar-radius: var(--radius-full);
+    --radius-multiplier: 0.5;
+  }
 
-[data-a63-radius='default'] {
-  --a63-avatar-radius: 50%;
-  --radius-multiplier: 1;
-}
+  [data-a63-radius='default'] {
+    --a63-avatar-radius: 50%;
+    --radius-multiplier: 1;
+  }
 
-[data-a63-radius='round'] {
-  --a63-avatar-radius: 50%;
-  --radius-multiplier: 1.5;
+  [data-a63-radius='round'] {
+    --a63-avatar-radius: 50%;
+    --radius-multiplier: 1.5;
+  }
 }

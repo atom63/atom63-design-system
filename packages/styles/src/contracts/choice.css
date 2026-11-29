@@ -20,16 +20,19 @@
  * gloss to its checked fill; Checkbox and Radio use the same hooks on their
  * boxes and indicators.
  */
-@import './choice.native.css';
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './choice.native.css' layer(a63.tokens);
 
-:root {
-  --a63-choice-thumb: var(--a63-selection-thumb);
-  --a63-choice-thumb-fg: var(--a63-selection-thumb-fg);
-  --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
-  --a63-choice-border-width: var(--a63-control-border-width);
-  --a63-choice-focus-ring-width: var(--a63-control-focus-ring-width);
-  --a63-choice-feedback-duration: var(--a63-control-feedback-duration);
-  --a63-choice-feedback-ease: var(--a63-control-feedback-ease);
-  --a63-choice-box-shadow: none;
-  --a63-choice-box-shadow-checked: none;
+@layer a63.tokens {
+  :root {
+    --a63-choice-thumb: var(--a63-selection-thumb);
+    --a63-choice-thumb-fg: var(--a63-selection-thumb-fg);
+    --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
+    --a63-choice-border-width: var(--a63-control-border-width);
+    --a63-choice-focus-ring-width: var(--a63-control-focus-ring-width);
+    --a63-choice-feedback-duration: var(--a63-control-feedback-duration);
+    --a63-choice-feedback-ease: var(--a63-control-feedback-ease);
+    --a63-choice-box-shadow: none;
+    --a63-choice-box-shadow-checked: none;
+  }
 }

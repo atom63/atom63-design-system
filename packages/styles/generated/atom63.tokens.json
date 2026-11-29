@@ -962,7 +962,7 @@
       "name": "a63-action-neutral",
       "cssVar": "--a63-action-neutral",
       "type": "color",
-      "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-3) 60%, white)) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14%) )",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-3) 60%, white) ) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14%) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "figma": {
@@ -5405,7 +5405,7 @@
       "name": "a63-category-emerald-subtle",
       "cssVar": "--a63-category-emerald-subtle",
       "type": "color",
-      "value": "color-mix(in oklab, var(--a63-category-emerald) 14%, transparent)",
+      "value": "color-mix( in oklab, var(--a63-category-emerald) 14%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -5487,7 +5487,7 @@
       "name": "a63-category-fuchsia-subtle",
       "cssVar": "--a63-category-fuchsia-subtle",
       "type": "color",
-      "value": "color-mix(in oklab, var(--a63-category-fuchsia) 14%, transparent)",
+      "value": "color-mix( in oklab, var(--a63-category-fuchsia) 14%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -5897,7 +5897,7 @@
       "name": "a63-category-neutral-subtle",
       "cssVar": "--a63-category-neutral-subtle",
       "type": "color",
-      "value": "color-mix(in oklab, var(--a63-category-neutral) 14%, transparent)",
+      "value": "color-mix( in oklab, var(--a63-category-neutral) 14%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -7391,7 +7391,7 @@
       "name": "a63-choice-card-checked-border",
       "cssVar": "--a63-choice-card-checked-border",
       "type": "color",
-      "value": "color-mix(in oklch, var(--a63-action-primary) 20%, transparent)",
+      "value": "color-mix( in oklch, var(--a63-action-primary) 20%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -7408,7 +7408,7 @@
       "name": "a63-choice-card-checked-border",
       "cssVar": "--a63-choice-card-checked-border",
       "type": "color",
-      "value": "color-mix(in oklch, var(--a63-action-primary) 30%, transparent)",
+      "value": "color-mix( in oklch, var(--a63-action-primary) 30%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -9191,7 +9191,7 @@
       "name": "a63-control-outline-background",
       "cssVar": "--a63-control-outline-background",
       "type": "color",
-      "value": "color-mix(in oklab, var(--a63-border-control) 32%, transparent)",
+      "value": "color-mix( in oklab, var(--a63-border-control) 32%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -10118,7 +10118,7 @@
       "name": "a63-field-background",
       "cssVar": "--a63-field-background",
       "type": "color",
-      "value": "color-mix(in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary))",
+      "value": "color-mix( in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "figma": {
@@ -13210,7 +13210,7 @@
       "name": "a63-selected-accent-background",
       "cssVar": "--a63-selected-accent-background",
       "type": "color",
-      "value": "color-mix(in oklch, var(--a63-action-primary) 12%, transparent)",
+      "value": "color-mix( in oklch, var(--a63-action-primary) 12%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -13227,7 +13227,7 @@
       "name": "a63-selected-accent-background",
       "cssVar": "--a63-selected-accent-background",
       "type": "color",
-      "value": "color-mix(in oklch, var(--a63-action-primary) 12%, transparent)",
+      "value": "color-mix( in oklch, var(--a63-action-primary) 12%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -13244,7 +13244,7 @@
       "name": "a63-selected-accent-background",
       "cssVar": "--a63-selected-accent-background",
       "type": "color",
-      "value": "color-mix(in oklch, var(--a63-action-primary) 12%, transparent)",
+      "value": "color-mix( in oklch, var(--a63-action-primary) 12%, transparent )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -15957,7 +15957,7 @@
       "name": "a63-text-primary",
       "cssVar": "--a63-text-primary",
       "type": "color",
-      "value": "var(--a63-if-light, color-mix(in oklch, var(--a63-action-primary) 70%, black)) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 62%, white))",
+      "value": "var( --a63-if-light, color-mix(in oklch, var(--a63-action-primary) 70%, black) ) var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 62%, white))",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "figma": {
@@ -18049,7 +18049,7 @@
       "name": "a63-weather-background-image",
       "cssVar": "--a63-weather-background-image",
       "type": "color",
-      "value": "var( --a63-if-light, linear-gradient(color-mix(in oklch, var(--a63-action-primary) 18%, transparent), transparent), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 48%, white 52%), color-mix(in oklch, var(--a63-action-primary) 36%, white 64%) ) ) var( --a63-if-dark, linear-gradient(color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 30%, black 70%), color-mix(in oklch, var(--a63-action-primary) 16%, black 84%) ) )",
+      "value": "var( --a63-if-light, linear-gradient( color-mix(in oklch, var(--a63-action-primary) 18%, transparent), transparent ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 48%, white 52%), color-mix(in oklch, var(--a63-action-primary) 36%, white 64%) ) ) var( --a63-if-dark, linear-gradient( color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent ), linear-gradient( 135deg, color-mix(in oklch, var(--a63-action-primary) 30%, black 70%), color-mix(in oklch, var(--a63-action-primary) 16%, black 84%) ) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "figma": {

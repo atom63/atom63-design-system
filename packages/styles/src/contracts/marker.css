@@ -16,10 +16,13 @@
  * to default at :root. Default is `none` — modern and terminal are flat pills
  * (spec: "terminal none"); aqua and retro give it keycap character.
  */
-:root {
-  /* `0 0 #0000` rather than `none`: recipes compose this into comma-separated
-        box-shadow lists (e.g. `var(--a63-marker-shadow), <focus ring>`), and `none`
-        is only legal as the sole value — it would invalidate the whole declaration
-        and silently drop the focus ring. This paints nothing. */
-  --a63-marker-shadow: 0 0 #0000;
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root {
+    /* `0 0 #0000` rather than `none`: recipes compose this into comma-separated
+          box-shadow lists (e.g. `var(--a63-marker-shadow), <focus ring>`), and `none`
+          is only legal as the sole value — it would invalidate the whole declaration
+          and silently drop the focus ring. This paints nothing. */
+    --a63-marker-shadow: 0 0 #0000;
+  }
 }
