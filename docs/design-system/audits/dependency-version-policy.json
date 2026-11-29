@@ -21,21 +21,21 @@
   "packages": [
     {
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.15",
+      "version": "0.1.0-beta.16",
       "dir": "packages/styles",
       "peerDependencies": {},
       "dependencies": { "tw-animate-css": "1.4.0" }
     },
     {
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.14",
+      "version": "0.2.0-beta.15",
       "dir": "packages/ui-foundation",
       "peerDependencies": {},
       "dependencies": {}
     },
     {
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.24",
+      "version": "0.2.0-beta.25",
       "dir": "packages/ui-react",
       "peerDependencies": {
         "react": "^19.1.0",
@@ -59,7 +59,7 @@
     },
     {
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.15",
+      "version": "0.4.0-beta.16",
       "dir": "packages/mdx",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
