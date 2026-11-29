@@ -1,0 +1,145 @@
+{
+  "scope": "k06-surfaces: round-4 re-check of separator, scroll-area",
+  "reviewedAt": "2026-11-29",
+  "round": 4,
+  "reviewedCommit": "a8fd7ff2",
+  "notes": "Round 4 is a targeted re-check at a8fd7ff2 of the subjects in this scope that missed ready in round 3 by one criterion: separator, scroll-area. Only that criterion was re-scored from source, tests and baselines; the other criteria carry their round-3 scores, after checking that the fix PRs (#384, #377, and #388 for scroll-area) did not touch what they rest on. Commands run: vitest on the 11 components (13 files, 107 tests pass), a jsdom probe of a resolved toast.promise, and a Playwright forced-colors check of separator.css. K3 stays provisional until YZ sees the contact sheet; K10 n/a (iOS in backlog).",
+  "subjects": [
+    {
+      "subject": "separator",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/separator/separator.tsx:19-36 wraps Base UI Separator, spreads props; variant/orientation match separator.json. `decorative` boolean stands in for the contract's modes axis (decorative/semantic) - P3."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/separator/separator.css:47-55 (#384): under forced-colors the solid and gradient rules paint background-color CanvasText with no gradient; resizable.css:96-100 and item.css:427-433 do the same for the Resizable handle and inset ItemGroup dividers. Checked directly: a Playwright page with separator.css under emulateMedia({forcedColors:'active'}) computes rgb(0, 0, 0) for both rules (rgb(221, 221, 221) and transparent without it). r3-k06-surfaces-5 fixed. Caveat (r4-k06-surfaces-1): the new ForcedColors baseline (ui-react-separator-forced-colors-chromium-linux.png) still shows the light grey rule, so the visual harness's forced-colors capture is not proving what it claims."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/storybook/visual/__screenshots__/ui-react-separator-themes-chromium-linux.png, separator-gradient.png: hairline and fade read in all themes. Provisional."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Modes decorative/semantic captured (ui-react-separator-decorative/semantic-chromium-linux.png); no interactive states apply."
+        },
+        {
+          "criterion": "K5",
+          "score": null,
+          "evidence": "n/a: no size axis, target or text."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Gradient fade is symmetric (separator.css:31-44) so it mirrors correctly; vertical uses min-block-size (line 23)."
+        },
+        {
+          "criterion": "K7",
+          "score": null,
+          "evidence": "n/a: a 1px rule has no phone or touch behaviour."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). `pnpm -s atom63 component separator`: guidance on decorative vs semantic; examples Semantic and Decorative."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/separator/separator.test.tsx: 4 tests incl. AT exposure; 8 baselines; SSR sweep."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    },
+    {
+      "subject": "scroll-area",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/scroll-area/scroll-area.tsx:15-64 options scrollFade/scrollbarGutter/showScrollbarOnHover map to contract options; viewportProps/viewportRef forwarded (test line 58); root props spread."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Base UI viewport is focusable when it overflows (ScrollAreaViewport.js:305 tabIndex 0) with a focus-visible outline (scroll-area.css:34-36); reduced motion (124-128)."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/storybook/visual/__screenshots__/ui-react-scrollarea-themes-chromium-linux.png and scrollarea-options.png: thin overlay thumb on border-control token. Provisional."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). hover/scrolling via data-hovering/data-scrolling (scroll-area.css:95-107), captured in options baseline; focus-visible not baselined."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Scrollbar widens to 0.75rem under data-a63-input='touch' (scroll-area.css:120-122); endpoints baseline."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/scroll-area/scroll-area.css:40-58 (#384, #388): the horizontal fades read --scroll-area-fade-inline-start-to/-end-to, which swap under :dir(rtl); Base UI 1.6 (ScrollAreaViewport.mjs:132-142) measures --scroll-area-overflow-x-start from the inline start when its DirectionProvider says rtl, which UIProvider dir sets (provider.tsx:94-97). #388 adds scrollFade=\"horizontal\"|\"vertical\" (scroll-area.tsx:15-20, tests scroll-area.test.tsx:28-54). r3-k06-surfaces-18 fixed. P3: no RTL story or browser test captures the fade, and a page that sets dir=\"rtl\" without UIProvider dir leaves Base UI measuring in LTR."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Native scrolling preserved; overscroll-behavior-x contain (scroll-area.css:30-32)."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). `pnpm -s atom63 component scroll-area`: constrain the viewport; 6 examples."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/scroll-area/scroll-area.test.tsx: 5 tests incl. ResizeObserver overflow updates; 6 baselines; SSR sweep."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "r4-k06-surfaces-1",
+      "subject": "separator",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "The `decorative` boolean stands in for the contract's modes axis (decorative/semantic).",
+      "evidence": "Carried from r3-k06-surfaces-6 (unchanged at a8fd7ff2). Carried from r2-k06-surfaces-12. packages/ui-react/src/components/separator/separator.tsx:11,21; separator.json lists.modes [decorative, semantic].",
+      "fix": "Accept mode=\"decorative\"|\"semantic\" (keep decorative as a deprecated alias) or drop modes from the contract.",
+      "kind": "fix",
+      "scope": "k06-surfaces"
+    },
+    {
+      "id": "r4-k06-surfaces-2",
+      "subject": "separator",
+      "criterion": "K2",
+      "severity": "P3",
+      "summary": "The ForcedColors baseline shows the normal light grey rule, so the visual harness does not actually capture forced colors for this story (the CSS itself works).",
+      "evidence": "apps/storybook/visual/__screenshots__/ui-react-separator-forced-colors-chromium-linux.png draws the rule in light grey; apps/storybook/visual/commands.ts:16-22 emulateForcedColors and .storybook/visual.setup.ts:49-53 are meant to turn it on for *--forced-colors stories; a standalone Playwright page with the same CSS under emulateMedia({forcedColors:\"active\"}) computes CanvasText (rgb(0, 0, 0)).",
+      "fix": "Find why the forced-colors emulation does not reach the story frame at capture time (order of emulateForcedColors and render, or the browser mode the runner uses), then re-capture every *-forced-colors baseline.",
+      "kind": "bug",
+      "scope": "k06-surfaces"
+    }
+  ]
+}

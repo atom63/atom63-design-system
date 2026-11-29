@@ -1,0 +1,403 @@
+{
+  "generatedAt": "2026-11-29",
+  "round": 4,
+  "base": "main a8fd7ff2",
+  "scope": "targeted re-check of the 11 web and React subjects that missed ready in round 3 by one criterion (iOS in backlog)",
+  "totals": {
+    "subjects": 186,
+    "rechecked": 11,
+    "readyRechecked": 10,
+    "readyCarriedFromR3": 39,
+    "ready": 49,
+    "note": "The other 175 subjects keep their round-3 scores; their sources were not re-reviewed. The contracts-scope subjects input (C2) and checkbox (C1) are separate subjects and stay not ready."
+  },
+  "scopes": [
+    {
+      "id": "k01-actions",
+      "file": "docs/design-system/audits/readiness-r4/k01-actions.json",
+      "subjects": 1,
+      "ready": 1,
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 2
+      },
+      "headline": "1 of 1 re-checked subjects ready (button-group ready)."
+    },
+    {
+      "id": "k02-choice",
+      "file": "docs/design-system/audits/readiness-r4/k02-choice.json",
+      "subjects": 2,
+      "ready": 2,
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 3
+      },
+      "headline": "2 of 2 re-checked subjects ready (checkbox ready, segmented-control ready)."
+    },
+    {
+      "id": "k03-form",
+      "file": "docs/design-system/audits/readiness-r4/k03-form.json",
+      "subjects": 1,
+      "ready": 1,
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 1
+      },
+      "headline": "1 of 1 re-checked subjects ready (input ready)."
+    },
+    {
+      "id": "k04-overlays",
+      "file": "docs/design-system/audits/readiness-r4/k04-overlays.json",
+      "subjects": 2,
+      "ready": 1,
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 1,
+        "P3": 2
+      },
+      "headline": "1 of 2 re-checked subjects ready (sheet ready, toaster not ready)."
+    },
+    {
+      "id": "k06-surfaces",
+      "file": "docs/design-system/audits/readiness-r4/k06-surfaces.json",
+      "subjects": 2,
+      "ready": 2,
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 2
+      },
+      "headline": "2 of 2 re-checked subjects ready (separator ready, scroll-area ready)."
+    },
+    {
+      "id": "k07-frame",
+      "file": "docs/design-system/audits/readiness-r4/k07-frame.json",
+      "subjects": 1,
+      "ready": 1,
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "headline": "1 of 1 re-checked subjects ready (app-view ready)."
+    },
+    {
+      "id": "k08-feedback",
+      "file": "docs/design-system/audits/readiness-r4/k08-feedback.json",
+      "subjects": 2,
+      "ready": 2,
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 3
+      },
+      "headline": "2 of 2 re-checked subjects ready (empty ready, animated-check ready)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "r4-k01-actions-1",
+      "subject": "button-group",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "ButtonGroupProvider/useButtonGroupContext is exported but no component reads it; the docs say members flatten through it.",
+      "evidence": "Carried from r3-k01-actions-3 (unchanged at a8fd7ff2). Carried from r2-k01-actions-7. packages/ui-react/src/components/button-group/button-group-context.tsx:18; button-group/index.ts:3",
+      "fix": "Wire members to the context or drop the export and the docs claim.",
+      "kind": "fix",
+      "scope": "k01-actions"
+    },
+    {
+      "id": "r4-k01-actions-2",
+      "subject": "button-group",
+      "criterion": "K5",
+      "severity": "P3",
+      "summary": "The touch pad is block-only: an icon-only member at either end of a scrolling group still loses the outer half of its widened hit area, and no story asserts the 44px target.",
+      "evidence": "packages/ui-react/src/components/button-group/button-group.css:40-55 sets padding-block only; button.css:131-140 centres the 44px ::before on each member.",
+      "fix": "Add the same pad on the inline axis (or accept it and say so), and give ButtonGroup a touch story that measures the target like SegmentedControl MobileOverflow.",
+      "kind": "polish",
+      "scope": "k01-actions"
+    },
+    {
+      "id": "r4-k02-choice-1",
+      "subject": "segmented-control",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "Segments still cannot take their own props (aria, data, test ids); only tabClassName reaches them.",
+      "evidence": "Carried from r3-k02-choice-3 (unchanged at a8fd7ff2). Carried from r2-k02-choice-3 (root half fixed). packages/ui-react/src/components/segmented-control/segmented-control.tsx:15-20,40,161-170",
+      "fix": "Allow per-item extra props or a renderItem.",
+      "kind": "fix",
+      "scope": "k02-choice"
+    },
+    {
+      "id": "r4-k02-choice-2",
+      "subject": "checkbox",
+      "criterion": "K2",
+      "severity": "P3",
+      "summary": "Checkbox has no forced-colors rule or capture, unlike Radio.",
+      "evidence": "Carried from r3-k02-choice-25 (unchanged at a8fd7ff2). Carried from r2-k02-choice-26. packages/ui-react/src/components/checkbox/checkbox.css (no forced-colors block); radio/radio.css:124-136",
+      "fix": "Add a ForcedColors story and map checked to Highlight if needed.",
+      "kind": "fix",
+      "scope": "k02-choice"
+    },
+    {
+      "id": "r4-k02-choice-3",
+      "subject": "checkbox",
+      "criterion": "K4",
+      "severity": "P3",
+      "summary": "Checked-invalid looks exactly like checked: the accent indicator covers the danger border.",
+      "evidence": "packages/ui-react/src/components/checkbox/checkbox.css:82-111; ui-react-checkbox-states-chromium-linux.png (the 7th box matches the 2nd). Radio uses the same border-only invalid rule.",
+      "fix": "Give the checked invalid box a danger indicator or a danger ring outside the fill, in Checkbox and Radio alike.",
+      "kind": "polish",
+      "scope": "k02-choice"
+    },
+    {
+      "id": "r4-k03-form-1",
+      "subject": "input",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "unstyled and shadow are boolean chrome modifiers beside the variant axis.",
+      "evidence": "Carried from r3-k03-form-17 (unchanged at a8fd7ff2). Carried from r2-k03-form-24. packages/ui-react/src/components/input/input.tsx; packages/ui-foundation/contracts/components/input.json extensionProps",
+      "fix": "Decide whether they fold into variants.",
+      "kind": "yz-decision",
+      "scope": "k03-form"
+    },
+    {
+      "id": "r4-k04-overlays-1",
+      "subject": "sheet",
+      "criterion": "K3",
+      "severity": "P3",
+      "summary": "Sheet edges and inset radius bypass the overlay contract tokens.",
+      "evidence": "Carried from r3-k04-overlays-17 (unchanged at a8fd7ff2). Carried from r2-k04-overlays-31. packages/ui-react/src/components/sheet/sheet.css:105,113,123,134,149,156,173 (--a63-control-border-width, now also on the new logical sides) and 174,221-222 (--radius-2xl); #377 does not touch sheet.css.",
+      "fix": "Use --a63-overlay-border-width/style and var(--a63-overlay-radius, var(--radius-2xl)).",
+      "kind": "fix",
+      "scope": "k04-overlays"
+    },
+    {
+      "id": "r4-k04-overlays-2",
+      "subject": "toaster",
+      "criterion": "K2",
+      "severity": "P2",
+      "summary": "A resolved toast.promise is announced as \"Loading: Success: …\": Sonner keeps the hidden loader in the DOM after the promise settles, and the loader now carries the \"Loading:\" status word.",
+      "evidence": "sonner@2.0.8 dist/index.mjs:690-698,854 renders getLoadingIcon() (icons.loading wrapped in .sonner-loader[data-visible=false], opacity 0) beside the success icon whenever toast.promise is set; packages/ui-react/src/components/toaster/toaster.tsx:191-194 puts the status word inside icons.loading. A jsdom render of toast.promise(p, {loading, success}) after resolve gives the toast text \"Loading:Success:Saved\".",
+      "fix": "Hide the word while the loader is hidden, for example `.a63-Toaster .sonner-loader[data-visible='false'] .a63-Toast-status { display: none }`, and add a browser or jsdom test for a resolved promise toast.",
+      "kind": "bug",
+      "scope": "k04-overlays"
+    },
+    {
+      "id": "r4-k04-overlays-3",
+      "subject": "toaster",
+      "criterion": "K2",
+      "severity": "P3",
+      "summary": "A toast raised with its own icon (toast.error(msg, { icon })) loses the status word, since the word travels inside the default icons.",
+      "evidence": "packages/ui-react/src/components/toaster/toaster.tsx:48-55,186-195; sonner dist/index.mjs:704 prefers toast.icon over icons[type].",
+      "fix": "Document that a custom icon drops the status word, or render the word from a classNames/title hook that does not depend on the icon.",
+      "kind": "polish",
+      "scope": "k04-overlays"
+    },
+    {
+      "id": "r4-k06-surfaces-1",
+      "subject": "separator",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "The `decorative` boolean stands in for the contract's modes axis (decorative/semantic).",
+      "evidence": "Carried from r3-k06-surfaces-6 (unchanged at a8fd7ff2). Carried from r2-k06-surfaces-12. packages/ui-react/src/components/separator/separator.tsx:11,21; separator.json lists.modes [decorative, semantic].",
+      "fix": "Accept mode=\"decorative\"|\"semantic\" (keep decorative as a deprecated alias) or drop modes from the contract.",
+      "kind": "fix",
+      "scope": "k06-surfaces"
+    },
+    {
+      "id": "r4-k06-surfaces-2",
+      "subject": "separator",
+      "criterion": "K2",
+      "severity": "P3",
+      "summary": "The ForcedColors baseline shows the normal light grey rule, so the visual harness does not actually capture forced colors for this story (the CSS itself works).",
+      "evidence": "apps/storybook/visual/__screenshots__/ui-react-separator-forced-colors-chromium-linux.png draws the rule in light grey; apps/storybook/visual/commands.ts:16-22 emulateForcedColors and .storybook/visual.setup.ts:49-53 are meant to turn it on for *--forced-colors stories; a standalone Playwright page with the same CSS under emulateMedia({forcedColors:\"active\"}) computes CanvasText (rgb(0, 0, 0)).",
+      "fix": "Find why the forced-colors emulation does not reach the story frame at capture time (order of emulateForcedColors and render, or the browser mode the runner uses), then re-capture every *-forced-colors baseline.",
+      "kind": "bug",
+      "scope": "k06-surfaces"
+    },
+    {
+      "id": "r4-k08-feedback-1",
+      "subject": "animated-check",
+      "criterion": "K5",
+      "severity": "P3",
+      "summary": "The draw animation uses a literal 300ms ease-out instead of motion tokens, and every instance injects its own <style> block.",
+      "evidence": "Carried from r3-k08-feedback-14 (unchanged at a8fd7ff2). Carried from r2-k08-23; unchanged at f7e5e419. animated-check.tsx:6-32,70.",
+      "fix": "Read duration/easing from --a63-motion-* tokens and move the CSS to the shared stylesheet.",
+      "kind": "fix",
+      "scope": "k08-feedback"
+    },
+    {
+      "id": "r4-k08-feedback-2",
+      "subject": "empty",
+      "criterion": "K5",
+      "severity": "P3",
+      "summary": "Empty uses literal font sizes that bypass the type-scale tokens.",
+      "evidence": "Carried from r3-k08-feedback-17 (unchanged at a8fd7ff2). Carried from r2-k08-26. packages/ui-react/src/components/empty/empty.css:103 font-size: 0.875rem.",
+      "fix": "Use --typography-sm-font-size / --typography-xs-font-size.",
+      "kind": "fix",
+      "scope": "k08-feedback"
+    },
+    {
+      "id": "r4-k08-feedback-3",
+      "subject": "empty",
+      "criterion": "K3",
+      "severity": "P3",
+      "summary": "Empty and FeedbackState cover the same states with different visuals (dashed bordered card vs borderless column), both stable.",
+      "evidence": "Carried from r3-k08-feedback-19 (unchanged at a8fd7ff2). Carried from r2-k08-28; unchanged at f7e5e419. empty.css:19 vs feedback-state.css:8-26; apps/storybook/visual/__screenshots__/ui-react-empty-themes and ui-react-feedbackstate-themes baselines.",
+      "fix": "YZ to decide whether FeedbackState should compose Empty (one look) or whether the two stay distinct, and say when to use each in the catalog.",
+      "kind": "yz-decision",
+      "scope": "k08-feedback"
+    }
+  ],
+  "previous": [
+    {
+      "id": "r3-k01-actions-2",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 button-group.css:40-55 pads the scroll box by the touch shortfall."
+    },
+    {
+      "id": "r3-k01-actions-3",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k02-choice-1",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#377 segmented-control.css --segment-touch-floor; MobileOverflow asserts 44px."
+    },
+    {
+      "id": "r3-k02-choice-2",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#377 terminal.css gives the dark selected segment a phosphor-tinted plate and a brighter label (ui-react-segmentedcontrol-themes baseline)."
+    },
+    {
+      "id": "r3-k02-choice-3",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k02-choice-4",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#377 segmented-control.mdx lists the --a63-segment-* tokens the recipe reads."
+    },
+    {
+      "id": "r3-k02-choice-14",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 checkbox.stories.tsx:36-37 renders invalid and checked-invalid."
+    },
+    {
+      "id": "r3-k02-choice-25",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k03-form-2",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 input.css:115-122 autofill rule."
+    },
+    {
+      "id": "r3-k03-form-17",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k04-overlays-17",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k04-overlays-25",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#377 sheet.json defaultSide inline-end."
+    },
+    {
+      "id": "r3-k04-overlays-26",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#377 visually hidden status word per toned toast, translatable via statusLabels."
+    },
+    {
+      "id": "r3-k04-overlays-27",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#377 toaster.css colours toned icons with --a63-status-*."
+    },
+    {
+      "id": "r3-k06-surfaces-5",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 separator.css forced-colors rule (verified under Playwright forced-colors emulation)."
+    },
+    {
+      "id": "r3-k06-surfaces-6",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k06-surfaces-18",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 fades swap under :dir(rtl)."
+    },
+    {
+      "id": "r3-k07-frame-21",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 neutral default names Sidebar and Bottom bar."
+    },
+    {
+      "id": "r3-k08-feedback-10",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 expanded/defaultExpanded/onExpandedChange."
+    },
+    {
+      "id": "r3-k08-feedback-13",
+      "status": "fixed",
+      "severityNow": "none",
+      "evidence": "#384 Themes story and baseline."
+    },
+    {
+      "id": "r3-k08-feedback-14",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k08-feedback-17",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    },
+    {
+      "id": "r3-k08-feedback-19",
+      "status": "open",
+      "severityNow": "P3",
+      "evidence": "Unchanged at a8fd7ff2; carried into this round."
+    }
+  ]
+}
