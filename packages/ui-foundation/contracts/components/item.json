@@ -2,7 +2,7 @@
   "$schema": "../schema/component-intent.schema.json",
   "component": "item",
   "maturity": "stable",
-  "description": "Faithful to prod @atom63/ui item: the Item container has variant (default/outline/muted) + size (md/sm/xs); ItemMedia has its own variant (default/icon/image), and an image takes aspect (square/portrait/landscape, data-aspect): square is the default, portrait is 3:4 and landscape is 4:3, each on the size ramp's height. The DS recipe reads these off data-variant / data-size, and styles a row with aria-current or data-selected as current or selected. ItemGroup takes variant (default/inset): inset is a rounded card with hairline dividers, the grouped settings list. ItemGroup surface (card/muted, data-surface) fills an inset group: card (the default) is the panel fill for a grey page, muted is the grey fill for a white page. A selected or current row follows tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the opt-in primary wash with accent text. tone destructive draws a row that does something irreversible (Sign out, Delete account) in the danger text color, its title and icons included; selected, it takes the neutral fill.",
+  "description": "Faithful to prod @atom63/ui item: the Item container has variant (default/outline/muted) + size (md/sm/xs); ItemMedia has its own variant (default/icon/image), and an image takes aspect (square/portrait/landscape, data-aspect): square is the default, portrait is 3:4 and landscape is 4:3, each on the size ramp's height. The DS recipe reads these off data-variant / data-size, and styles a row with aria-current or data-selected as current or selected. ItemGroup takes variant (default/inset): inset is a rounded card with hairline dividers, the grouped settings list. ItemGroup surface (card/muted, data-surface) fills an inset group: card (the default) is the panel fill for a grey page, muted is the grey fill for a white page. A selected or current row follows tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the opt-in primary wash with accent text. tone destructive draws a row that does something irreversible (Sign out, Delete account) in the danger text color, its title and icons included; selected, it takes the neutral fill. unread (data-unread) marks a row the reader has not opened yet, as in an inbox: its title takes the strong weight and its ItemMeta leads with an accent dot. ItemMeta is a short trailing value on the title line (a time, a count), in secondary text. ItemMedia hue (one of the 18 category hues, data-hue) draws an icon media as a filled tile in that hue's subtle pair, the coloured settings tile. ItemGroupLabel and ItemGroupDescription are the caption above an inset group and the note below it.",
   "lists": {
     "variants": ["default", "outline", "muted"],
     "sizes": {
@@ -14,14 +14,37 @@
     "tones": ["neutral", "accent", "destructive"],
     "mediaVariants": ["default", "icon", "image"],
     "mediaAspects": ["square", "portrait", "landscape"],
+    "mediaHues": [
+      "red",
+      "orange",
+      "amber",
+      "yellow",
+      "lime",
+      "green",
+      "emerald",
+      "teal",
+      "cyan",
+      "sky",
+      "blue",
+      "indigo",
+      "violet",
+      "purple",
+      "fuchsia",
+      "pink",
+      "rose",
+      "neutral"
+    ],
     "groupVariants": ["default", "inset"],
     "groupSurfaces": ["card", "muted"],
     "slots": [
       "item-group",
+      "item-group-label",
+      "item-group-description",
       "item",
       "item-media",
       "item-content",
       "item-title",
+      "item-meta",
       "item-description",
       "item-actions",
       "item-header",
@@ -55,6 +78,9 @@
     },
     "mediaAspects": {
       "$ref": "#/lists/mediaAspects"
+    },
+    "mediaHues": {
+      "$ref": "#/lists/mediaHues"
     },
     "slots": {
       "$ref": "#/lists/slots"
@@ -127,10 +153,11 @@
     "accessibilityOutcomes": ["preserves-row-order", "hides-dividers-from-assistive-technology"],
     "platformAdaptations": {
       "react": [
-        "ItemGroup variant=\"inset\" draws the group; a heading above it and a note below it belong to the page.",
+        "ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.",
         "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.",
         "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.",
-        "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg."
+        "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.",
+        "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."
       ],
       "swiftUI": [
         "AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.",

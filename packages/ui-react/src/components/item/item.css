@@ -349,6 +349,50 @@
   -webkit-box-orient: vertical;
 }
 
+/* ItemMeta sits on the title line, after the title: ItemContent becomes a
+   two-column grid, the title takes the first column and truncates, the meta the
+   second, and every other part spans both. */
+.a63-ItemContent:has(> .a63-ItemMeta) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: var(--a63-space-2);
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > * {
+  grid-column: 1 / -1;
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > .a63-ItemTitle {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > .a63-ItemMeta {
+  grid-column: 2;
+  grid-row: 1;
+}
+.a63-ItemMeta {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--a63-space-1);
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-control-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* unread: a row the reader has not opened yet. */
+.a63-Item[data-unread] .a63-ItemTitle {
+  font-weight: var(--a63-type-body-font-weight-strong, 600);
+}
+.a63-Item[data-unread] .a63-ItemMeta::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--a63-action-primary);
+}
+
 .a63-ItemDescription {
   color: var(--a63-text-secondary);
   font-size: var(--a63-control-font-size-secondary, var(--a63-type-subhead-font-size));
@@ -463,4 +507,108 @@
     > .a63-Item::before {
     background-color: CanvasText;
   }
+}
+
+/* ── Inset group caption and note ───────────────────────────────────────── */
+/* Outside the card, in line with the row text (the row's inline padding). */
+.a63-ItemGroupLabel,
+.a63-ItemGroupDescription {
+  padding-inline: var(--a63-space-4);
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-type-footnote-font-size, var(--a63-control-font-size-xs));
+  line-height: var(--a63-type-footnote-line-height, 1.4);
+}
+.a63-ItemGroupLabel {
+  padding-block-end: var(--a63-space-2);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.a63-ItemGroupDescription {
+  padding-block-start: var(--a63-space-2);
+}
+
+/* ── Icon tile ──────────────────────────────────────────────────────────── */
+/* An icon media with a hue is a filled tile in the hue's subtle pair. */
+.a63-ItemMedia[data-variant='icon'][data-hue] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--item-media-fill);
+  color: var(--item-media-ink);
+}
+.a63-Item[data-size='md'] .a63-ItemMedia[data-variant='icon'][data-hue] {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.a63-ItemMedia[data-hue='red'] {
+  --item-media-fill: var(--a63-category-red-subtle);
+  --item-media-ink: var(--a63-category-red-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='orange'] {
+  --item-media-fill: var(--a63-category-orange-subtle);
+  --item-media-ink: var(--a63-category-orange-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='amber'] {
+  --item-media-fill: var(--a63-category-amber-subtle);
+  --item-media-ink: var(--a63-category-amber-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='yellow'] {
+  --item-media-fill: var(--a63-category-yellow-subtle);
+  --item-media-ink: var(--a63-category-yellow-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='lime'] {
+  --item-media-fill: var(--a63-category-lime-subtle);
+  --item-media-ink: var(--a63-category-lime-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='green'] {
+  --item-media-fill: var(--a63-category-green-subtle);
+  --item-media-ink: var(--a63-category-green-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='emerald'] {
+  --item-media-fill: var(--a63-category-emerald-subtle);
+  --item-media-ink: var(--a63-category-emerald-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='teal'] {
+  --item-media-fill: var(--a63-category-teal-subtle);
+  --item-media-ink: var(--a63-category-teal-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='cyan'] {
+  --item-media-fill: var(--a63-category-cyan-subtle);
+  --item-media-ink: var(--a63-category-cyan-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='sky'] {
+  --item-media-fill: var(--a63-category-sky-subtle);
+  --item-media-ink: var(--a63-category-sky-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='blue'] {
+  --item-media-fill: var(--a63-category-blue-subtle);
+  --item-media-ink: var(--a63-category-blue-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='indigo'] {
+  --item-media-fill: var(--a63-category-indigo-subtle);
+  --item-media-ink: var(--a63-category-indigo-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='violet'] {
+  --item-media-fill: var(--a63-category-violet-subtle);
+  --item-media-ink: var(--a63-category-violet-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='purple'] {
+  --item-media-fill: var(--a63-category-purple-subtle);
+  --item-media-ink: var(--a63-category-purple-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='fuchsia'] {
+  --item-media-fill: var(--a63-category-fuchsia-subtle);
+  --item-media-ink: var(--a63-category-fuchsia-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='pink'] {
+  --item-media-fill: var(--a63-category-pink-subtle);
+  --item-media-ink: var(--a63-category-pink-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='rose'] {
+  --item-media-fill: var(--a63-category-rose-subtle);
+  --item-media-ink: var(--a63-category-rose-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='neutral'] {
+  --item-media-fill: var(--a63-category-neutral-subtle);
+  --item-media-ink: var(--a63-category-neutral-subtle-foreground);
 }

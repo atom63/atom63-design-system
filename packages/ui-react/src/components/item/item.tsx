@@ -4,6 +4,7 @@ import {
   type ItemGroupSurface,
   type ItemGroupVariant,
   type ItemMediaAspect,
+  type ItemMediaHue,
   type ItemMediaVariant,
   type ItemSize,
   type ItemSizeAlias,
@@ -59,6 +60,45 @@ export function ItemGroup({
   )
 }
 
+export type ItemGroupLabelProps = useRender.ComponentProps<'div'>
+
+/**
+ * The caption above an `inset` ItemGroup, outside the card and in line with the row text. Render it
+ * as a heading for the page's outline (`render={<h2 />}`), and point the group's `aria-labelledby`
+ * at its id.
+ */
+export function ItemGroupLabel({
+  className,
+  render,
+  ...props
+}: ItemGroupLabelProps): React.ReactElement {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      {
+        className: cn('a63-ItemGroupLabel', className),
+        'data-slot': 'item-group-label',
+      } as React.ComponentProps<'div'>,
+      props
+    ),
+    render,
+  })
+}
+
+/** The note below an `inset` ItemGroup: what its settings do, in secondary text. */
+export function ItemGroupDescription({
+  className,
+  ...props
+}: React.ComponentProps<'p'>): React.ReactElement {
+  return (
+    <p
+      className={cn('a63-ItemGroupDescription', className)}
+      data-slot="item-group-description"
+      {...props}
+    />
+  )
+}
+
 export type ItemSeparatorProps = React.ComponentProps<typeof Separator>
 
 export function ItemSeparator({ className, ...props }: ItemSeparatorProps): React.ReactElement {
@@ -86,6 +126,12 @@ export type ItemProps = useRender.ComponentProps<'div'> & {
    * irreversible (Sign out, Delete account) in the danger text color.
    */
   tone?: ItemTone
+  /**
+   * Marks a row the reader has not opened yet, as in an inbox. The title takes the strong
+   * weight and an ItemMeta leads with an accent dot. The dot is decorative, so say "unread"
+   * in the row's accessible name too (for example with visually hidden text).
+   */
+  unread?: boolean
 }
 
 export function Item({
@@ -93,6 +139,7 @@ export function Item({
   variant = itemContract.defaultVariant,
   size: sizeProp = itemContract.defaultSize,
   tone = itemContract.defaultTone,
+  unread = false,
   render,
   ...props
 }: ItemProps): React.ReactElement {
@@ -107,6 +154,7 @@ export function Item({
         'data-size': size,
         'data-slot': 'item',
         'data-tone': tone,
+        'data-unread': unread ? '' : undefined,
         'data-variant': variant,
       } as React.ComponentProps<'div'>,
       props
@@ -116,6 +164,7 @@ export function Item({
       size,
       slot: 'item',
       tone,
+      unread,
       variant,
     },
   })
@@ -138,18 +187,25 @@ export type ItemMediaProps = React.ComponentProps<'div'> & {
    * at the square's height. The width follows the height.
    */
   aspect?: ItemMediaAspect
+  /**
+   * Draws an `icon` media as a filled tile in one of the category hues (its subtle fill and
+   * foreground), the coloured icon of a settings row. The tile is 28px, 32px in an `md` row.
+   */
+  hue?: ItemMediaHue
 }
 
 export function ItemMedia({
   className,
   variant = itemContract.defaultMediaVariant,
   aspect = itemContract.defaultMediaAspect,
+  hue,
   ...props
 }: ItemMediaProps): React.ReactElement {
   return (
     <div
       className={cn('a63-ItemMedia', className)}
       data-aspect={variant === 'image' ? aspect : undefined}
+      data-hue={variant === 'icon' ? hue : undefined}
       data-slot="item-media"
       data-variant={variant}
       {...props}
@@ -185,6 +241,17 @@ export function ItemTitle({ className, render, ...props }: ItemTitleProps): Reac
     ),
     render,
   })
+}
+
+/**
+ * A short value at the end of the title line: a time, a date or a count, in secondary text.
+ * Place it in ItemContent right after ItemTitle; the title truncates before it.
+ */
+export function ItemMeta({
+  className,
+  ...props
+}: React.ComponentProps<'span'>): React.ReactElement {
+  return <span className={cn('a63-ItemMeta', className)} data-slot="item-meta" {...props} />
 }
 
 export function ItemDescription({

@@ -2404,7 +2404,7 @@ export const crossRendererContracts: readonly [{
     readonly sharedOutcomes: readonly ["rows-keep-reading-order", "dividers-are-decorative"];
     readonly accessibilityOutcomes: readonly ["preserves-row-order", "hides-dividers-from-assistive-technology"];
     readonly platformAdaptations: {
-        readonly react: readonly ["ItemGroup variant=\"inset\" draws the group; a heading above it and a note below it belong to the page.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg."];
+        readonly react: readonly ["ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.", "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."];
         readonly swiftUI: readonly ["AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.", "AtomListSection(surface: .muted) fills the section with surfaceMuted for a surfacePanel page; the default .card fill sits on surfacePage.", "AtomListSection rows are at least 52pt tall, scaled with Dynamic Type, and the section has an 18pt continuous corner.", "AtomValueRow(_:value:emphasizesValue:showsDisclosure:) is the label, value and chevron row.", "Rows pad themselves with atomListRowInsets() inside their tap area, so a NavigationLink or Button row is tappable edge to edge; Atom63 rows do it already, and a custom row takes the modifier inside its label."];
     };
 }, {
@@ -3301,6 +3301,8 @@ export interface ItemContract {
     // (undocumented)
     mediaAspects: readonly ItemMediaAspect[];
     // (undocumented)
+    mediaHues: readonly ItemMediaHue[];
+    // (undocumented)
     mediaVariants: readonly ItemMediaVariant[];
     // (undocumented)
     sizes: readonly ItemSize[];
@@ -3329,7 +3331,8 @@ export const itemContract: {
     sizes: readonly ["md", "sm", "xs"];
     mediaVariants: readonly ["default", "icon", "image"];
     mediaAspects: readonly ["square", "portrait", "landscape"];
-    slots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
+    mediaHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+    slots: readonly ["item-group", "item-group-label", "item-group-description", "item", "item-media", "item-content", "item-title", "item-meta", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
     states: readonly ["rest", "hover", "focus-visible", "selected", "current"];
     visualArchetypes: readonly ["surface"];
     groupVariants: readonly ["default", "inset"];
@@ -3356,6 +3359,12 @@ export type ItemMediaAspect = (typeof itemMediaAspects)[number];
 export const itemMediaAspects: readonly ["square", "portrait", "landscape"];
 
 // @public (undocumented)
+export type ItemMediaHue = (typeof itemMediaHues)[number];
+
+// @public (undocumented)
+export const itemMediaHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+
+// @public (undocumented)
 export type ItemMediaVariant = (typeof itemMediaVariants)[number];
 
 // @public (undocumented)
@@ -3379,7 +3388,7 @@ export const itemSizes: readonly ["md", "sm", "xs"];
 export type ItemSlot = (typeof itemSlots)[number];
 
 // @public (undocumented)
-export const itemSlots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
+export const itemSlots: readonly ["item-group", "item-group-label", "item-group-description", "item", "item-media", "item-content", "item-title", "item-meta", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
 
 // @public (undocumented)
 export type ItemState = (typeof itemStates)[number];

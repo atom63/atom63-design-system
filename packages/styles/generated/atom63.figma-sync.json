@@ -6,7 +6,7 @@
     "collections": 14,
     "variables": 1170,
     "aliasValues": 816,
-    "skipped": 530,
+    "skipped": 532,
     "computed": 66
   },
   "collections": [
@@ -22436,6 +22436,14 @@
     {
       "token": "--a63-selected-foreground",
       "reason": "context scope: [data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "token": "--a63-selection-track-off",
+      "reason": "theme value not representable, kept its default: retro-dark: (empty)"
+    },
+    {
+      "token": "--a63-selection-track-off",
+      "reason": "unresolvable value: (empty)"
     },
     {
       "token": "--a63-skeleton-base",

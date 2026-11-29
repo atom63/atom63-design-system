@@ -392,12 +392,16 @@ export {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemHeader,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
 } from './components/item'
 export type {
+  ItemGroupLabelProps,
   ItemGroupProps,
   ItemMediaProps,
   ItemProps,

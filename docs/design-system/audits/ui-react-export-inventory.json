@@ -47,8 +47,8 @@
     ]
   },
   "counts": {
-    "rootValueExports": 446,
-    "rootTypeExports": 223,
+    "rootValueExports": 449,
+    "rootTypeExports": 224,
     "packageExportKeys": 88,
     "cssExportKeys": 80
   },
@@ -2391,11 +2391,23 @@
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
+          "name": "ItemGroupDescription",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "ItemGroupLabel",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
           "name": "ItemHeader",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
           "name": "ItemMedia",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "ItemMeta",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
@@ -2408,6 +2420,10 @@
         }
       ],
       "types": [
+        {
+          "name": "ItemGroupLabelProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
         {
           "name": "ItemGroupProps",
           "proposedTier": "beta-supported-composition-conditional"

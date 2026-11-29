@@ -12,6 +12,7 @@ import {
   ItemDescription,
   ItemGroup,
   ItemMedia,
+  ItemMeta,
   ItemTitle,
   SearchField,
   Separator,
@@ -128,25 +129,18 @@ function ListPane() {
                   </Avatar>
                 </ItemMedia>
                 <ItemContent>
-                  {/* gap: Item has no unread (bold) state, so the title weight is set by hand. */}
-                  {/* gap: Item has no meta slot beside the title, so the time and unread dot are a flex row. */}
-                  <div className="flex items-center gap-2">
-                    <ItemTitle className={conversation.unread ? 'font-semibold' : 'font-normal'}>
-                      {conversation.from}
-                    </ItemTitle>
-                    <span className="text-muted-foreground ms-auto shrink-0 text-xs">
-                      {conversation.time}
-                    </span>
-                  </div>
+                  <ItemTitle>
+                    {conversation.unread ? <span className="sr-only">Unread: </span> : null}
+                    {conversation.from}
+                  </ItemTitle>
+                  <ItemMeta>{conversation.time}</ItemMeta>
                   <span className="truncate text-sm">{conversation.subject}</span>
                   <ItemDescription className="line-clamp-1">{conversation.preview}</ItemDescription>
                 </ItemContent>
-                {conversation.unread ? (
-                  <Badge aria-label="Unread" className="self-start" dot="blue" variant="outline" />
-                ) : null}
               </a>
             }
             size="sm"
+            unread={conversation.unread}
           />
         ))}
       </ItemGroup>

@@ -1,5 +1,5 @@
 import { itemContract, itemMediaAspects, itemTones, themes } from '@atom63/ui-foundation'
-import { Bookmark, ChevronRight } from 'lucide-react'
+import { Bell, Bookmark, ChevronRight, Globe, Moon } from 'lucide-react'
 import {
   Button,
   Item,
@@ -8,9 +8,14 @@ import {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
+  Avatar,
+  AvatarFallback,
   Switch,
   UIProvider,
 } from '@atom63/ui-react'
@@ -162,6 +167,63 @@ export const Tones: Story = {
   ),
 }
 
+/* unread and ItemMeta: an inbox list. An unread row takes the strong title
+   weight and its meta leads with an accent dot; the hidden text says so. */
+const conversations = [
+  {
+    from: 'Maya Chen',
+    initials: 'MC',
+    preview: 'The courier picked it up this morning.',
+    time: '9:41',
+    unread: true,
+  },
+  {
+    from: 'Leo Park',
+    initials: 'LP',
+    preview: 'Can we move the review to Thursday?',
+    time: '8:02',
+    unread: true,
+  },
+  {
+    from: 'Billing',
+    initials: 'BI',
+    preview: 'Your November invoice is ready.',
+    time: 'Mon',
+    unread: false,
+  },
+]
+
+export const UnreadAndMeta: Story = {
+  render: () => (
+    <ItemGroup style={{ width: 'min(360px, 100%)' }}>
+      {conversations.map((conversation, index) => (
+        <Item
+          key={conversation.from}
+          render={
+            <a aria-current={index === 0 ? 'true' : undefined} href={`#${conversation.initials}`}>
+              <ItemMedia>
+                <Avatar size="sm">
+                  <AvatarFallback>{conversation.initials}</AvatarFallback>
+                </Avatar>
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>
+                  {conversation.unread ? <span className="sr-only">Unread: </span> : null}
+                  {conversation.from}
+                </ItemTitle>
+                <ItemMeta>{conversation.time}</ItemMeta>
+                <ItemDescription>{conversation.preview}</ItemDescription>
+              </ItemContent>
+            </a>
+          }
+          size="sm"
+          unread={conversation.unread}
+        />
+      ))}
+    </ItemGroup>
+  ),
+}
+
 /* variant="inset": the grouped settings list, each row a label with its value
    in bold and a chevron (the web side of iOS AtomValueRow). */
 export const InsetGroup: Story = {
@@ -191,6 +253,48 @@ export const InsetGroup: Story = {
         ))}
       </ItemGroup>
     </div>
+  ),
+}
+
+/* A section of a settings page: the caption above the inset group (ItemGroupLabel,
+   as a heading), icon tiles in the category hues (ItemMedia hue) and the note
+   below the group (ItemGroupDescription). */
+export const InsetGroupSection: Story = {
+  render: () => (
+    <section
+      aria-labelledby="item-section-notifications"
+      style={{ background: 'var(--a63-surface-page)', padding: 16, width: 360 }}
+    >
+      {/* eslint-disable-next-line jsx-a11y/heading-has-content -- ItemGroupLabel passes its children into the h2 */}
+      <ItemGroupLabel id="item-section-notifications" render={<h2 />}>
+        Notifications
+      </ItemGroupLabel>
+      <ItemGroup variant="inset">
+        {(
+          [
+            ['Push notifications', 'red', <Bell aria-hidden key="bell" />, true],
+            ['Quiet hours', 'indigo', <Moon aria-hidden key="moon" />, false],
+            ['Language', 'green', <Globe aria-hidden key="globe" />, false],
+          ] as const
+        ).map(([label, hue, icon, checked]) => (
+          // eslint-disable-next-line jsx-a11y/label-has-associated-control -- the label wraps the Switch, passed in as the Item children
+          <Item key={label} render={<label />} size="sm">
+            <ItemMedia hue={hue} variant="icon">
+              {icon}
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{label}</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <Switch defaultChecked={checked} />
+            </ItemActions>
+          </Item>
+        ))}
+      </ItemGroup>
+      <ItemGroupDescription>
+        Quiet hours silence everything except calls from your favourites.
+      </ItemGroupDescription>
+    </section>
   ),
 }
 

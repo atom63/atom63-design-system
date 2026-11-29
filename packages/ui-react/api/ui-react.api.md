@@ -91,6 +91,7 @@ import { InputVariant } from '@atom63/ui-foundation';
 import { ItemGroupSurface } from '@atom63/ui-foundation';
 import { ItemGroupVariant } from '@atom63/ui-foundation';
 import { ItemMediaAspect } from '@atom63/ui-foundation';
+import { ItemMediaHue } from '@atom63/ui-foundation';
 import { ItemMediaVariant } from '@atom63/ui-foundation';
 import { ItemSize } from '@atom63/ui-foundation';
 import { ItemSizeAlias } from '@atom63/ui-foundation';
@@ -1780,6 +1781,15 @@ export function ItemFooter(input: React$1.ComponentProps<'div'>): React$1.ReactE
 export function ItemGroup(input: ItemGroupProps): React$1.ReactElement;
 
 // @public
+export function ItemGroupDescription(input: React$1.ComponentProps<'p'>): React$1.ReactElement;
+
+// @public
+export function ItemGroupLabel(input: ItemGroupLabelProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ItemGroupLabelProps = useRender.ComponentProps<'div'>;
+
+// @public
 export type ItemGroupProps = React$1.ComponentProps<'div'> & {
     variant?: ItemGroupVariant;
     surface?: ItemGroupSurface;
@@ -1795,13 +1805,18 @@ export function ItemMedia(input: ItemMediaProps): React$1.ReactElement;
 export type ItemMediaProps = React$1.ComponentProps<'div'> & {
     variant?: ItemMediaVariant;
     aspect?: ItemMediaAspect;
+    hue?: ItemMediaHue;
 };
+
+// @public
+export function ItemMeta(input: React$1.ComponentProps<'span'>): React$1.ReactElement;
 
 // @public (undocumented)
 export type ItemProps = useRender.ComponentProps<'div'> & {
     variant?: ItemVariant;
     size?: ItemSize | ItemSizeAlias;
     tone?: ItemTone;
+    unread?: boolean;
 };
 
 // @public (undocumented)

@@ -392,6 +392,15 @@
                   "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
                 }
               }
+            },
+            "selection": {
+              "track": {
+                "off": {
+                  "$type": "color",
+                  "$value": "{surface.light.10}",
+                  "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
+                }
+              }
             }
           }
         }
@@ -595,6 +604,15 @@
                   "$type": "color",
                   "$value": "{surface.dark.12}",
                   "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
+                }
+              }
+            },
+            "selection": {
+              "track": {
+                "off": {
+                  "$type": "color",
+                  "$value": "{surface.dark.9}",
+                  "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
                 }
               }
             }

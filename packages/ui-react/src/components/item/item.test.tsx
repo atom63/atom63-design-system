@@ -8,8 +8,11 @@ import {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemHeader,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
 } from './item'
@@ -178,5 +181,47 @@ describe('Item', () => {
     expect(link).toHaveAttribute('data-slot', 'item-title')
     expect(container.querySelectorAll('[role="listitem"]')).toHaveLength(1)
     expect(link.contains(getByRole('button', { name: 'Move' }))).toBe(false)
+  })
+  it('marks an unread row and lays ItemMeta on the title line', () => {
+    const { container } = render(
+      <Item unread>
+        <ItemContent>
+          <ItemTitle>Maya Chen</ItemTitle>
+          <ItemMeta>9:41</ItemMeta>
+        </ItemContent>
+      </Item>
+    )
+    expect(container.querySelector('[data-slot="item"]')).toHaveAttribute('data-unread', '')
+    expect(container.querySelector('[data-slot="item-meta"]')).toHaveTextContent('9:41')
+    const { container: read } = render(<Item />)
+    expect(read.querySelector('[data-slot="item"]')).not.toHaveAttribute('data-unread')
+  })
+  it('draws a hued icon tile and the inset group caption and note', () => {
+    const { container, getByRole } = render(
+      <section aria-labelledby="caption">
+        {/* eslint-disable-next-line jsx-a11y/heading-has-content -- ItemGroupLabel passes its children into the h2 */}
+        <ItemGroupLabel id="caption" render={<h2 />}>
+          General
+        </ItemGroupLabel>
+        <ItemGroup variant="inset">
+          <Item>
+            <ItemMedia hue="green" variant="icon" />
+            <ItemMedia hue="green" />
+          </Item>
+        </ItemGroup>
+        <ItemGroupDescription>Applies to every device.</ItemGroupDescription>
+      </section>
+    )
+    expect(getByRole('heading', { level: 2, name: 'General' })).toHaveAttribute(
+      'data-slot',
+      'item-group-label'
+    )
+    const [tile, plain] = container.querySelectorAll('[data-slot="item-media"]')
+    expect(tile).toHaveAttribute('data-hue', 'green')
+    // A hue only draws a tile on an icon media.
+    expect(plain).not.toHaveAttribute('data-hue')
+    expect(container.querySelector('[data-slot="item-group-description"]')).toHaveTextContent(
+      'Applies to every device.'
+    )
   })
 })
