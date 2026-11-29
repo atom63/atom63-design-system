@@ -11,7 +11,7 @@ Images, video and the media viewer ship from two entry points of `@atom63/ui-rea
 
 ## Images and video
 
-`Image` reserves its box with `aspectRatio`, lazy-loads, and shows a skeleton until the picture arrives. `Video` takes a list of `sources`; `VideoDialog` plays a file, YouTube or Vimeo video in a dialog opened by its `trigger`.
+`Image` reserves its box with `aspectRatio`, lazy-loads, and shows a skeleton until the picture arrives. It draws a 1px edge just inside the picture, the primary text colour at 10%, so a photo or screenshot close to the page colour still reads as bounded; turn it off for one image with `[data-slot='image']::after { content: none; }`. `Video` takes a list of `sources`; `VideoDialog` plays a file, YouTube or Vimeo video in a dialog opened by its `trigger`.
 
 ```tsx
 import { Button } from '@atom63/ui-react'

@@ -298,7 +298,8 @@ const LoadedImage = ({
 
   return (
     <div
-      className={cn('relative', getAspectRatioClass(), className, containerClassName)}
+      className={cn('a63-Image relative', getAspectRatioClass(), className, containerClassName)}
+      data-slot="image"
       ref={shouldUseLazy ? lazyRef : undefined}
       style={aspectRatioStyle}
       {...props}
@@ -472,7 +473,13 @@ const ResponsiveImage = ({
 
   return (
     <div
-      className={cn('relative', !natural && 'overflow-hidden', className, containerClassName)}
+      className={cn(
+        'a63-Image relative',
+        !natural && 'overflow-hidden',
+        className,
+        containerClassName
+      )}
+      data-slot="image"
       style={{ ...ratioStyle, ...style }}
       {...props}
     >

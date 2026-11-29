@@ -1,0 +1,23 @@
+/* Image edge: a 1px line drawn just inside the picture, so a photo or a
+   screenshot whose own edge is close to the page colour still reads as a
+   bounded surface. Text-primary at 10% is near-black in light mode and
+   near-white in dark mode, never tinted, so it reads as an edge rather than
+   grime on any picture. It sits on an ::after over the image, so it follows
+   the container's radius, costs no layout space and never takes a click.
+   Opt out per image with `[data-slot='image']::after { content: none; }`. */
+.a63-Image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  outline: 1px solid color-mix(in oklch, var(--a63-text-primary) 10%, transparent);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .a63-Image::after {
+    content: none;
+  }
+}
