@@ -19,7 +19,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const Heading = `h${level}` as const
   return (
-    <div className={`${styles.header} ${styles[variant]}`}>
+    <div className={[styles.header, styles[variant]].filter(Boolean).join(' ')}>
       <div className={styles.content}>
         <Heading className={styles.title}>{title}</Heading>
         {description && <p className={styles.description}>{description}</p>}

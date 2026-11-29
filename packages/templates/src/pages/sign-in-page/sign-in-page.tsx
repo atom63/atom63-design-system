@@ -117,7 +117,10 @@ export function SignInPage({ onSignIn = demoSignIn }: SignInPageProps) {
               <Field>
                 <div className="flex items-baseline justify-between gap-4">
                   <FieldLabel htmlFor={passwordId}>Password</FieldLabel>
-                  <a className={`${linkClass} text-sm`} href="#reset-password">
+                  <a
+                    className={[linkClass, 'text-sm'].filter(Boolean).join(' ')}
+                    href="#reset-password"
+                  >
                     Forgot password?
                   </a>
                 </div>

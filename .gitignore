@@ -72,6 +72,10 @@ apps/storybook/.vitest-attachments/
 apps/storybook/visual/__screenshots__/*-darwin.png
 apps/storybook/visual/__screenshots__/*-win32.png
 apps/storybook/storybook-static/
+# Docs visual regression: results, the report, and baselines made outside CI's container.
+apps/docs/visual/__results__/
+apps/docs/visual/__report__/
+
 # Failure screenshots of the a11y contract tests.
 apps/storybook/a11y/__screenshots__/
 

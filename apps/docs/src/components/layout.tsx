@@ -17,6 +17,7 @@ import { useTheme } from '../theme'
 import { DesignSystemAppearanceMenu } from './appearance/design-system-appearance-menu'
 import { DocsSearch } from './docs-search'
 import { NavSidebar } from './nav-sidebar'
+import { clsx } from 'clsx'
 
 /** Pages that get their own header link, beside the documentation sections. */
 const HEADER_PAGES: ReadonlyArray<{ area: DocAreaId; label: string; slug: string }> = [
@@ -151,13 +152,10 @@ export function Layout({
               }}
             >
               <Container
-                // A class list, not a template string: the formatter trims a leading space inside one.
-                className={[
+                className={clsx(
                   'docs-workspace relative min-h-full gap-0',
-                  hideSidebar && 'docs-workspace-full',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                  hideSidebar && 'docs-workspace-full'
+                )}
                 maxWidth="wider"
                 padding="none"
               >
@@ -229,17 +227,20 @@ function AnimatedHamburgerIcon({ open }: { open: boolean }) {
   return (
     <span aria-hidden className="relative block size-4">
       <span
-        className={`${lineClassName} ${open ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-[3px]'}`}
+        className={clsx(lineClassName, open ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-[3px]')}
       />
       <span
-        className={`${lineClassName} top-1/2 -translate-y-1/2 ${
+        className={clsx(
+          lineClassName,
+          'top-1/2 -translate-y-1/2',
           open ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
-        }`}
+        )}
       />
       <span
-        className={`${lineClassName} ${
+        className={clsx(
+          lineClassName,
           open ? 'top-1/2 -translate-y-1/2 -rotate-45' : 'bottom-[3px]'
-        }`}
+        )}
       />
     </span>
   )

@@ -54,7 +54,7 @@ export function MdxSourceEditor({ value, onChange, className }: MdxSourceEditorP
   }, [])
 
   return (
-    <div className={`bg-card/40 h-full overflow-auto ${className ?? ''}`}>
+    <div className={['bg-card/40 h-full overflow-auto', className ?? ''].filter(Boolean).join(' ')}>
       <Editor
         highlight={highlight}
         onValueChange={onChange}

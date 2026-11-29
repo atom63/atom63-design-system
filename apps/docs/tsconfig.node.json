@@ -8,5 +8,5 @@
     // It also reads the craft rubric, a JSDoc-typed .mjs module under scripts/.
     "allowJs": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "visual/**/*.ts"]
 }

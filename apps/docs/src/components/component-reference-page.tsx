@@ -18,6 +18,7 @@ import { getComponentDoc } from '../lib/component-docs'
 import { ComponentContractSection } from './component-contract-section'
 import { ComponentGuidanceSection } from './component-guidance'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
+import { clsx } from 'clsx'
 
 type StoryArgs = Record<string, unknown>
 
@@ -216,7 +217,10 @@ function GeneratedComponentExample({
         data-preview-profile={previewProfile}
       >
         <div
-          className={`flex w-full min-w-full justify-center ${previewProfileClassNames[previewProfile]}`}
+          className={clsx(
+            'flex w-full min-w-full justify-center',
+            previewProfileClassNames[previewProfile]
+          )}
           data-component-preview-stage=""
         >
           <div className="flex w-full max-w-full flex-wrap [&>*]:mx-auto">
