@@ -1212,6 +1212,82 @@
           ]
         },
         {
+          "name": "surface/control/hover",
+          "token": "--a63-surface-control-hover",
+          "type": "COLOR",
+          "values": {
+            "modern-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "modern-dark": {
+              "value": {
+                "r": 0.227451,
+                "g": 0.227451,
+                "b": 0.227451,
+                "a": 0.8
+              }
+            },
+            "aqua-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "aqua-dark": {
+              "value": {
+                "r": 0.227451,
+                "g": 0.227451,
+                "b": 0.227451,
+                "a": 0.8
+              }
+            },
+            "retro-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "retro-dark": {
+              "value": {
+                "r": 0.227451,
+                "g": 0.227451,
+                "b": 0.227451,
+                "a": 0.8
+              }
+            },
+            "terminal-light": {
+              "value": {
+                "r": 0.909804,
+                "g": 0.909804,
+                "b": 0.909804,
+                "a": 0.8
+              }
+            },
+            "terminal-dark": {
+              "value": {
+                "r": 0.192157,
+                "g": 0.192157,
+                "b": 0.192157,
+                "a": 0.8
+              }
+            }
+          },
+          "codeSyntax": "var(--a63-surface-control-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        {
           "name": "surface/highlight/opacity",
           "token": "--a63-surface-highlight-opacity",
           "type": "FLOAT",
@@ -17557,34 +17633,6 @@
           ]
         },
         {
-          "name": "surface/control/hover",
-          "token": "--a63-surface-control-hover",
-          "type": "COLOR",
-          "values": {
-            "light": {
-              "value": {
-                "r": 0.909804,
-                "g": 0.909804,
-                "b": 0.909804,
-                "a": 0.8
-              }
-            },
-            "dark": {
-              "value": {
-                "r": 0.227451,
-                "g": 0.227451,
-                "b": 0.227451,
-                "a": 0.8
-              }
-            }
-          },
-          "codeSyntax": "var(--a63-surface-control-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
-        },
-        {
           "name": "surface/muted",
           "token": "--a63-surface-muted",
           "type": "COLOR",
@@ -23858,10 +23906,11 @@
     },
     {
       "token": "--a63-surface-control-hover",
-      "collection": "Mode",
+      "collection": "Theme",
       "variesOn": [
         "mode",
-        "surface"
+        "surface",
+        "theme"
       ],
       "expression": "color-mix( in srgb, color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ), transparent 20% )"
     },

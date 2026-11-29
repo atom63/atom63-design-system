@@ -159,6 +159,7 @@ import { Switch as Switch_2 } from '@base-ui/react/switch';
 import { SwitchSize } from '@atom63/ui-foundation';
 import { TabBarTone } from '@atom63/ui-foundation';
 import { TableAlign } from '@atom63/ui-foundation';
+import { TableEmphasisLevel } from '@atom63/ui-foundation';
 import { TableSize } from '@atom63/ui-foundation';
 import { TableSizeAlias } from '@atom63/ui-foundation';
 import { TableStickyEdge } from '@atom63/ui-foundation';
@@ -2872,6 +2873,7 @@ export type TableCellProps = Omit<React$1.ComponentProps<'td'>, 'align'> & {
     align?: TableAlign;
     sticky?: TableStickyEdge;
     wrap?: boolean;
+    emphasis?: TableEmphasisLevel;
 };
 
 // @public (undocumented)

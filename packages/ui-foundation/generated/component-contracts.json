@@ -3364,7 +3364,7 @@
       "source": "packages/ui-foundation/contracts/components/table.json",
       "exportName": "tableContract",
       "maturity": "stable",
-      "description": "The tabular-data set: a horizontally scrollable container around a semantic <table>. The container takes size (md/sm) and variant (default/plain); TableHead and TableCell can pin to the start or end edge. The DS recipe reads these off data-size / data-variant / data-sticky. The container also takes tone (neutral/accent, data-tone), which colours selected rows: neutral is the muted fill with primary text, accent the opt-in primary wash with accent text. Sorting is controlled and data-agnostic: Table takes sort and onSortChange, and a TableHead with a sortKey renders a button with a direction icon and carries aria-sort while its column is sorted; the caller sorts the rows.",
+      "description": "The tabular-data set: a horizontally scrollable container around a semantic <table>. The container takes size (md/sm) and variant (default/plain); TableHead and TableCell can pin to the start or end edge. The DS recipe reads these off data-size / data-variant / data-sticky. The container also takes tone (neutral/accent, data-tone), which colours selected rows: neutral is the muted fill with primary text, accent the opt-in primary wash with accent text. Sorting is controlled and data-agnostic: Table takes sort and onSortChange, and a TableHead with a sortKey renders a button with a direction icon and carries aria-sort while its column is sorted; the caller sorts the rows. A body cell takes emphasis (strong/muted, data-emphasis): strong draws a row's key column, such as a name, at the medium weight; muted draws secondary cells, such as a date, in secondary text.",
       "axes": [
         { "name": "variants", "values": ["default", "plain"], "default": "default" },
         {
@@ -3375,6 +3375,7 @@
         },
         { "name": "stickyEdges", "values": ["start", "end"] },
         { "name": "aligns", "values": ["start", "end"] },
+        { "name": "emphasisLevels", "values": ["strong", "muted"] },
         { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
       ],
       "slots": [

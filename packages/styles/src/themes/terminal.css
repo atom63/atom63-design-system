@@ -171,6 +171,16 @@
     --a63-border-subtle: color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
     --a63-surface-page: color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary));
     --a63-surface-panel: color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary));
+    /* The hover and selection plate in dark, one step darker than the other themes: the phosphor text is lighter blue than their white, and on the shared step it fell to about 4.4:1. */
+    --a63-surface-control-hover: color-mix(
+      in srgb,
+      color-mix(
+        in oklab,
+        var(--surface-dark-5) calc(100% - var(--a63-surface-tint)),
+        var(--a63-brand-600) var(--a63-surface-tint)
+      ),
+      transparent 20%
+    );
     --a63-field-background: color-mix(
       in oklab,
       var(--surface-dark-1) 90%,

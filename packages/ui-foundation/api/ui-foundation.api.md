@@ -5578,6 +5578,8 @@ export interface TableContract {
     // (undocumented)
     defaultVariant: TableVariant;
     // (undocumented)
+    emphasisLevels: readonly TableEmphasisLevel[];
+    // (undocumented)
     sizes: readonly TableSize[];
     // (undocumented)
     slots: readonly TableSlot[];
@@ -5602,11 +5604,18 @@ export const tableContract: {
     sizes: readonly ["md", "sm"];
     stickyEdges: readonly ["start", "end"];
     aligns: readonly ["start", "end"];
+    emphasisLevels: readonly ["strong", "muted"];
     states: readonly ["rest", "row-hover", "row-selected", "sort-ascending", "sort-descending"];
     slots: readonly ["table-container", "table", "table-header", "table-body", "table-footer", "table-row", "table-head", "table-cell", "table-caption", "table-sort-button"];
     visualArchetypes: readonly ["surface"];
     tones: readonly ["neutral", "accent"];
 };
+
+// @public (undocumented)
+export type TableEmphasisLevel = (typeof tableEmphasisLevels)[number];
+
+// @public (undocumented)
+export const tableEmphasisLevels: readonly ["strong", "muted"];
 
 // @public (undocumented)
 export type TableSize = (typeof tableSizes)[number];

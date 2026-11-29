@@ -469,6 +469,16 @@
                 "$extensions": {
                   "io.atom63.derive": "color-mix(in oklab, {surface.dark.2} 92%, {a63.action.primary})"
                 }
+              },
+              "control": {
+                "hover": {
+                  "$type": "color",
+                  "$value": "{surface.dark.5}",
+                  "$extensions": {
+                    "io.atom63.derive": "color-mix( in srgb, color-mix( in oklab, {surface.dark.5} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ), transparent 20% )"
+                  },
+                  "$description": "The hover and selection plate in dark, one step darker than the other themes: the phosphor text is lighter blue than their white, and on the shared step it fell to about 4.4:1."
+                }
               }
             },
             "field": {

@@ -62,9 +62,9 @@
   ],
   "summary": {
     "sourceFiles": 57,
-    "declarations": 2335,
+    "declarations": 2336,
     "uniqueCssVariables": 1222,
-    "figmaMappedDeclarations": 2268,
+    "figmaMappedDeclarations": 2269,
     "publicCssVariables": 59
   },
   "publicTier": {
@@ -14955,6 +14955,23 @@
         "--surface-light-1"
       ],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-surface-control-hover",
+      "cssVar": "--a63-surface-control-hover",
+      "type": "color",
+      "value": "color-mix( in srgb, color-mix( in oklab, var(--surface-dark-5) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ), transparent 20% )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "surface/control/hover",
+        "mode": "Dark"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-brand-600", "--a63-surface-tint", "--surface-dark-5"],
+      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
     },
     {
       "name": "a63-surface-control-hover",

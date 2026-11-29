@@ -1232,6 +1232,7 @@ export {
 } from './components/switch/switch-contract'
 export {
   tableAligns,
+  tableEmphasisLevels,
   tableContract,
   tableSizeAliases,
   tableSizes,
@@ -1244,6 +1245,7 @@ export {
 } from './components/table'
 export type {
   TableAlign,
+  TableEmphasisLevel,
   TableContract,
   TableSize,
   TableSizeAlias,
