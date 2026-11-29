@@ -16,47 +16,50 @@
  * multiplier is declared again on [data-a63-radius]: a nested scope recomputes
  * the ramp instead of inheriting the corners :root resolved.
  */
-:root {
-  --a63-avatar-radius: 50%;
-  --a63-radius-control: var(--radius-lg);
-}
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root {
+    --a63-avatar-radius: 50%;
+    --a63-radius-control: var(--radius-lg);
+  }
 
-[data-a63-radius='none'] {
-  --a63-avatar-radius: 0;
-  --radius-multiplier: 0;
-}
+  [data-a63-radius='none'] {
+    --a63-avatar-radius: 0;
+    --radius-multiplier: 0;
+  }
 
-[data-a63-radius='subtle'] {
-  --a63-avatar-radius: var(--radius-full);
-  --radius-multiplier: 0.5;
-}
+  [data-a63-radius='subtle'] {
+    --a63-avatar-radius: var(--radius-full);
+    --radius-multiplier: 0.5;
+  }
 
-[data-a63-radius='default'] {
-  --a63-avatar-radius: 50%;
-  --radius-multiplier: 1;
-}
+  [data-a63-radius='default'] {
+    --a63-avatar-radius: 50%;
+    --radius-multiplier: 1;
+  }
 
-[data-a63-radius='round'] {
-  --a63-avatar-radius: 50%;
-  --radius-multiplier: 1.5;
-}
+  [data-a63-radius='round'] {
+    --a63-avatar-radius: 50%;
+    --radius-multiplier: 1.5;
+  }
 
-[data-a63-radius] {
-  --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
-  --radius-2xs: calc(var(--corner-radius) * 0.2 * var(--radius-multiplier));
-  --radius-xs: calc(var(--corner-radius) * 0.4 * var(--radius-multiplier));
-  --radius-sm: calc(var(--corner-radius) * 0.6 * var(--radius-multiplier));
-  --radius-md: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
-  --radius-lg: calc(var(--corner-radius) * var(--radius-multiplier));
-  --radius-xl: calc(var(--corner-radius) * 1.4 * var(--radius-multiplier));
-  --radius-2xl: calc(var(--corner-radius) * 1.8 * var(--radius-multiplier));
-  --radius-3xl: calc(var(--corner-radius) * 2.2 * var(--radius-multiplier));
-  --radius-4xl: calc(var(--corner-radius) * 2.6 * var(--radius-multiplier));
-  --radius-full: calc(var(--radius-xl) * 2);
-  --a63-radius-control: var(--radius-lg);
-  --a63-action-control-radius: var(--a63-control-radius);
-  --a63-control-radius: var(--a63-radius-control);
-  --a63-toggle-radius: var(--a63-control-radius);
-  --a63-trigger-radius: var(--a63-control-radius);
-  --a63-widget-radius: var(--a63-overlay-radius, var(--radius-xl));
+  [data-a63-radius] {
+    --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+    --radius-2xs: calc(var(--corner-radius) * 0.2 * var(--radius-multiplier));
+    --radius-xs: calc(var(--corner-radius) * 0.4 * var(--radius-multiplier));
+    --radius-sm: calc(var(--corner-radius) * 0.6 * var(--radius-multiplier));
+    --radius-md: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+    --radius-lg: calc(var(--corner-radius) * var(--radius-multiplier));
+    --radius-xl: calc(var(--corner-radius) * 1.4 * var(--radius-multiplier));
+    --radius-2xl: calc(var(--corner-radius) * 1.8 * var(--radius-multiplier));
+    --radius-3xl: calc(var(--corner-radius) * 2.2 * var(--radius-multiplier));
+    --radius-4xl: calc(var(--corner-radius) * 2.6 * var(--radius-multiplier));
+    --radius-full: calc(var(--radius-xl) * 2);
+    --a63-radius-control: var(--radius-lg);
+    --a63-action-control-radius: var(--a63-control-radius);
+    --a63-control-radius: var(--a63-radius-control);
+    --a63-toggle-radius: var(--a63-control-radius);
+    --a63-trigger-radius: var(--a63-control-radius);
+    --a63-widget-radius: var(--a63-overlay-radius, var(--radius-xl));
+  }
 }

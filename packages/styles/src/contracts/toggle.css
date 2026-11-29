@@ -19,32 +19,35 @@
  * mode block repeats it so a nested light or dark scope resolves it against
  * its own action roles.
  */
-:root {
-  --a63-toggle-border-width: var(--a63-segment-border-width);
-  --a63-toggle-gap: var(--a63-control-gap);
-  --a63-toggle-group-gap: var(--a63-segment-gap);
-  --a63-toggle-radius: var(--a63-control-radius);
-  --a63-toggle-shadow: none;
-  --a63-toggle-shadow-active: none;
-  --a63-toggle-text-shadow: none;
-  --a63-toggle-disabled-opacity: 0.56;
-}
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root {
+    --a63-toggle-border-width: var(--a63-segment-border-width);
+    --a63-toggle-gap: var(--a63-control-gap);
+    --a63-toggle-group-gap: var(--a63-segment-gap);
+    --a63-toggle-radius: var(--a63-control-radius);
+    --a63-toggle-shadow: none;
+    --a63-toggle-shadow-active: none;
+    --a63-toggle-text-shadow: none;
+    --a63-toggle-disabled-opacity: 0.56;
+  }
 
-:root,
-.light,
-[data-a63-mode='light'] {
-  --a63-toggle-on-background: var(--a63-action-neutral);
-  --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
-}
+  :root,
+  .light,
+  [data-a63-mode='light'] {
+    --a63-toggle-on-background: var(--a63-action-neutral);
+    --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
+  }
 
-:is(.dark, [data-a63-mode='dark']) {
-  --a63-toggle-on-background: var(--a63-action-neutral);
-  --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
-}
+  :is(.dark, [data-a63-mode='dark']) {
+    --a63-toggle-on-background: var(--a63-action-neutral);
+    --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
+  }
 
-[data-a63-brand],
-[data-a63-surface] {
-  /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
-  --a63-toggle-on-background: var(--a63-action-neutral);
-  --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
+  [data-a63-brand],
+  [data-a63-surface] {
+    /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
+    --a63-toggle-on-background: var(--a63-action-neutral);
+    --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
+  }
 }
