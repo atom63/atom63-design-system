@@ -54,8 +54,14 @@ describe('MermaidDiagram', () => {
   })
 
   it('loads no fonts from a third party', async () => {
-    const { container } = render(<MermaidDiagram chart={'graph TD\n  A-->B'} />)
+    // A class diagram, whose members the renderer sets in a Google font.
+    const { container } = render(
+      <MermaidDiagram chart={'classDiagram\n  class Token {\n    +String name\n  }'} />
+    )
     await waitFor(() => expect(container.querySelector('svg[role="img"] style')).not.toBeNull())
-    expect(container.innerHTML).not.toContain('@import')
+    const css = container.querySelector('svg[role="img"] style')?.textContent ?? ''
+    expect(css).not.toContain('@import')
+    expect(css).not.toContain('JetBrains Mono')
+    expect(css).toContain('.mono { font-family: var(--font-mono')
   })
 })
