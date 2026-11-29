@@ -19,19 +19,20 @@ One owner controls the whole chain: DTCG tokens, component contracts, React and 
 | `Atom63UI` | SwiftUI | Native iOS components generated from the same tokens, distributed with Swift Package Manager |
 | Figma plugin | Figma | Syncs the tokens into Figma variables, one collection per personalization axis |
 
-Install the web packages from the `beta` tag:
+Install the web packages from the `beta` tag, then follow [Installation](/start/start-installation) to load the stylesheet and set the theme:
 
 ```bash
 pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 ```
 
-Coding agents can ask the system before they write UI: `atom63 build <idea>` from `@atom63/cli` (also an MCP server, `atom63 mcp`) returns the closest [templates](/patterns/pattern-templates), the components they use, and the rules.
+Coding agents can ask the system before they write UI: `atom63 build <idea>` from `@atom63/cli` (also an MCP server, `atom63 mcp`) returns the closest [templates](/patterns/pattern-templates), the components they use, and the rules. [For AI agents](/start/start-ai-agents) sets it up.
 
 ## Start here
 
-1. **[Understand the architecture](/architecture)** — how tokens, contracts, themes, and renderers fit together.
-2. **[Inspect the foundations](/foundations)** — color, type, surfaces, motion, and interaction, from raw values to semantic roles.
-3. **[Browse the components](/components)** — live examples and the contract each component follows.
+1. **[Install Atom63](/start/start-installation)** — add the packages to a React app, with or without Tailwind CSS, or to a SwiftUI app.
+2. **[Browse the components](/components)** — live examples and the contract each component follows.
+3. **[Inspect the foundations](/foundations)** — color, type, surfaces, motion, and interaction, from raw values to semantic roles.
+4. **[Understand the architecture](/architecture)** — how tokens, contracts, themes, and renderers fit together.
 
 ## Use it as a reference
 

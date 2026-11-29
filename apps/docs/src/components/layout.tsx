@@ -11,6 +11,7 @@ import {
   navDomainForArea,
 } from '../lib/doc-pages'
 import { pathForDoc } from '../lib/doc-routing'
+import { site } from '../lib/site-meta'
 import { useDocScrollRestoration } from '../lib/use-doc-scroll-restoration'
 import { useTheme } from '../theme'
 import { DesignSystemAppearanceMenu } from './appearance/design-system-appearance-menu'
@@ -21,10 +22,18 @@ type LayoutProps = {
   activeArea: DocAreaId
   children: ReactNode
   activeSection?: string
+  /** Leave out the docs navigation, for a full-width page such as the landing page. */
+  hideSidebar?: boolean
   sidebar?: ReactNode
 }
 
-export function Layout({ activeArea, children, activeSection, sidebar }: LayoutProps) {
+export function Layout({
+  activeArea,
+  children,
+  activeSection,
+  hideSidebar = false,
+  sidebar,
+}: LayoutProps) {
   const { theme, toggle } = useTheme()
   const activeDomain = navDomainForArea(activeArea)
   const scrollKey = pathForDoc(activeArea, activeSection)
@@ -84,6 +93,23 @@ export function Layout({ activeArea, children, activeSection, sidebar }: LayoutP
               <div className="flex shrink-0 items-center gap-[var(--a63-space-1)]">
                 <DocsSearch />
                 <Button
+                  className="size-11 lg:size-9"
+                  nativeButton={false}
+                  render={
+                    <a
+                      aria-label="Atom63 on GitHub"
+                      href={site.repository}
+                      rel="noopener"
+                      target="_blank"
+                    />
+                  }
+                  size="icon-sm"
+                  tone="muted"
+                  variant="ghost"
+                >
+                  <GitHubMark />
+                </Button>
+                <Button
                   aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                   className="size-11 lg:size-9"
                   onClick={toggle}
@@ -109,11 +135,15 @@ export function Layout({ activeArea, children, activeSection, sidebar }: LayoutP
               }}
             >
               <Container
-                className="docs-workspace relative min-h-full gap-0"
+                className={`docs-workspace relative min-h-full gap-0${hideSidebar ? ' docs-workspace-full' : ''}`}
                 maxWidth="wider"
                 padding="none"
               >
-                {sidebar ?? <NavSidebar activeArea={activeArea} activeSection={activeSection} />}
+                {hideSidebar
+                  ? null
+                  : (sidebar ?? (
+                      <NavSidebar activeArea={activeArea} activeSection={activeSection} />
+                    ))}
                 <SidebarInset
                   className="docs-reading-canvas min-h-full min-w-0 overflow-visible"
                   id="design-system-main"
@@ -190,5 +220,14 @@ function AnimatedHamburgerIcon({ open }: { open: boolean }) {
         }`}
       />
     </span>
+  )
+}
+
+/** GitHub's mark; lucide-react ships no brand icons. */
+function GitHubMark() {
+  return (
+    <svg aria-hidden fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3" />
+    </svg>
   )
 }

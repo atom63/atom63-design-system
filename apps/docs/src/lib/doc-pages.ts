@@ -2,8 +2,6 @@ import { type ComponentType, type LazyExoticComponent, lazy } from 'react'
 import type { DocAreaId, PageSection } from './doc-taxonomy'
 import {
   areaForSection,
-  DEFAULT_DOC_AREA,
-  DEFAULT_DOC_SLUG,
   DOC_AREA_DEFAULTS,
   DOC_AREA_IDS,
   DOC_AREA_LABELS,
@@ -70,6 +68,7 @@ function buildSectionItems() {
     decision: [],
     foundation: [],
     pattern: [],
+    start: [],
     theme: [],
   }
 
@@ -184,6 +183,7 @@ function buildDocAreas(): Record<DocAreaId, DocArea> {
     components: componentDocArea(buckets),
     foundations: docArea(buckets, 'foundations', DOC_AREA_SECTIONS.foundations),
     patterns: docArea(buckets, 'patterns', DOC_AREA_SECTIONS.patterns),
+    start: docArea(buckets, 'start', DOC_AREA_SECTIONS.start),
     themes: docArea(buckets, 'themes', DOC_AREA_SECTIONS.themes),
   }
 }
@@ -217,12 +217,6 @@ export type DocNavEntry = NavItem & { sectionTitle: string }
 
 /** Sidebar reading order for one area, flattened for breadcrumbs and prev/next. */
 function flattenArea(area: DocArea): DocNavEntry[] {
-  const siteHome: DocNavEntry = {
-    area: DEFAULT_DOC_AREA,
-    label: 'Design system home',
-    sectionTitle: 'Start here',
-    slug: DEFAULT_DOC_SLUG,
-  }
   const start: DocNavEntry = {
     area: area.id,
     label: area.startLabel,
@@ -234,8 +228,8 @@ function flattenArea(area: DocArea): DocNavEntry[] {
     section.items.map(item => ({ ...item, sectionTitle: section.title }))
   )
 
-  const areaEntries = [start, ...rest.filter(item => item.slug !== area.defaultSlug)]
-  return area.id === DEFAULT_DOC_AREA ? [siteHome, ...areaEntries] : areaEntries
+  // The site home is the default page of the Get started area.
+  return [start, ...rest.filter(item => item.slug !== area.defaultSlug)]
 }
 
 const AREA_READING_ORDER = Object.fromEntries(
