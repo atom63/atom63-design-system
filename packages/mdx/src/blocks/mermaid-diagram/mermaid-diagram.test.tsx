@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MermaidDiagram } from './mermaid-diagram'
 
@@ -51,5 +51,11 @@ describe('MermaidDiagram', () => {
   it('renders the default (non-animated) path unchanged', () => {
     expect(() => render(<MermaidDiagram chart={chart} />)).not.toThrow()
     expect(screen.getByText('Rendering diagram...')).toBeInTheDocument()
+  })
+
+  it('loads no fonts from a third party', async () => {
+    const { container } = render(<MermaidDiagram chart={'graph TD\n  A-->B'} />)
+    await waitFor(() => expect(container.querySelector('svg[role="img"] style')).not.toBeNull())
+    expect(container.innerHTML).not.toContain('@import')
   })
 })

@@ -1,14 +1,16 @@
 import { clsx } from 'clsx'
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
-type FoundationPreviewPanelProps = {
-  children: ReactNode
-  className?: string
-}
+type FoundationPreviewPanelProps = ComponentProps<'div'>
 
-export function FoundationPreviewPanel({ children, className }: FoundationPreviewPanelProps) {
+export function FoundationPreviewPanel({
+  children,
+  className,
+  ...props
+}: FoundationPreviewPanelProps) {
   return (
     <div
+      {...props}
       className={clsx(
         'foundation-preview not-prose not-mdx my-5 border-y border-border py-3 text-xs',
         className

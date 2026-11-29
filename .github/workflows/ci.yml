@@ -293,6 +293,14 @@ jobs:
           pnpm --filter @atom63/docs test
           pnpm --filter @atom63/docs build
 
+      # Every page the site lists in llms.txt, plus the landing page, at a
+      # desktop width in light mode and a phone width in dark mode: one h1,
+      # no horizontal overflow, no axe violations and no console errors.
+      - name: Check docs routes in a browser
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm check:docs-routes
+
       - name: Check Figma token sync package
         run: |
           pnpm --filter @atom63/figma test

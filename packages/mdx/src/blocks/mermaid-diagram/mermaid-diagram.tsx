@@ -141,6 +141,14 @@ function MermaidControlButton({
   )
 }
 
+/**
+ * beautiful-mermaid adds `@import` rules that load the `font` it was given
+ * from Google Fonts. The font here is the page's own font stack, not a Google
+ * font, so the request can only fail, and it would send every reader's
+ * address to a third party. The diagram inherits the page's fonts instead.
+ */
+const FONT_IMPORT = /@import url\((['"])https:\/\/fonts\.googleapis\.com\/.*?\1\);?/g
+
 function renderDiagram(chart: string, renderMermaidSVG: RenderMermaidSvg): RenderResult {
   try {
     return {
@@ -159,7 +167,7 @@ function renderDiagram(chart: string, renderMermaidSVG: RenderMermaidSvg): Rende
         padding: 16,
         surface: 'color-mix(in oklch, var(--a63-surface-panel) 88%, var(--a63-text-primary) 12%)',
         transparent: true,
-      }),
+      }).replace(FONT_IMPORT, ''),
     }
   } catch (error) {
     return {

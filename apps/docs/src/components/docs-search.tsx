@@ -255,7 +255,6 @@ export function DocsSearch() {
   return (
     <>
       <Button
-        aria-label="Search docs"
         className="hidden h-9 w-auto text-muted-foreground hover:text-foreground lg:flex"
         onClick={openSearch}
         size="md"
@@ -263,6 +262,8 @@ export function DocsSearch() {
         variant="outline"
       >
         <SearchIcon aria-hidden />
+        {/* Named by its text, so the visible shortcut is part of the name. */}
+        <span className="sr-only">Search docs</span>
         <Kbd size="sm">{shortcut}</Kbd>
       </Button>
       <Button
@@ -377,7 +378,6 @@ export function DocsSearchLauncher() {
 
   return (
     <Button
-      aria-label="Search documentation"
       className="not-prose my-8 flex h-12 w-full max-w-xl justify-between px-3.5 text-sm text-muted-foreground hover:text-foreground"
       onClick={openSearch}
       size="lg"

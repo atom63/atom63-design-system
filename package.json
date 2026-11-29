@@ -28,6 +28,7 @@
     "check:example:dashboard": "node scripts/design-system/check-example-dashboard.mjs",
     "check:registry": "node scripts/design-system/build-registry.mjs --check",
     "check:templates": "node scripts/design-system/check-templates.mjs",
+    "check:docs-routes": "node scripts/design-system/check-docs-routes.mjs",
     "check:dependency-version-policy": "node scripts/design-system/audit-dependency-version-policy.mjs",
     "check:ds-pack-smoke": "node scripts/design-system/smoke-packed-ui-react.mjs",
     "check:ds-registry-smoke": "node scripts/design-system/smoke-registry-ui-react.mjs",
