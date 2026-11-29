@@ -65,17 +65,18 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@atom63/ui-react": "workspace:*",
     "lucide-react": "^1.78.0",
     "motion": "^14.14.0"
   },
   "peerDependencies": {
+    "@atom63/ui-react": "workspace:^",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
+    "@atom63/ui-react": "workspace:*",
     "@storybook/react-vite": "^10.6.8",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
@@ -87,13 +88,13 @@
     "axe-core": "^4.14.0",
     "eslint": "10.15.0",
     "jsdom": "catalog:",
+    "playwright": "1.65.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^10.6.8",
     "tsup": "^9.0.0",
     "typescript": "catalog:",
     "vitest": "catalog:",
-    "vitest-axe": "^0.1.0",
-    "playwright": "1.65.1"
+    "vitest-axe": "^0.1.0"
   }
 }

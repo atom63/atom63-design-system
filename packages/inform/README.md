@@ -3,8 +3,11 @@
 The Atom63 inform pattern: one message model, one arbiter, four surfaces.
 
 ```bash
-pnpm add @atom63/inform @atom63/ui-react
+pnpm add @atom63/inform @atom63/ui-react react-hook-form
 ```
+
+`@atom63/ui-react` is a peer dependency, so the app owns the one copy that the surfaces and its
+own components share; `react-hook-form` is a required peer of `@atom63/ui-react`.
 
 ```css
 @import '@atom63/styles';
