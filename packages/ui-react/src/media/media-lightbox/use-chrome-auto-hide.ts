@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 /** How long the chrome stays up after the last sign of activity. */
 const CHROME_IDLE_MS = 2500
 
-type ChromeHoldReason = 'drag' | 'focus' | 'hover'
+type ChromeHoldReason = 'content' | 'drag' | 'focus' | 'hover'
 
 export interface ChromeAutoHide {
   /** Whether the dock and floating controls should currently be shown. */
@@ -100,8 +100,15 @@ export function isRevealingPointer(event: { pointerType?: string }): boolean {
  * click that moves DOM focus directly between two dock buttons correctly
  * holds the chrome too, which is desirable: the user's pointer is right
  * there either way, and the hover hold would otherwise cover it anyway.
+ *
+ * **`pinned`** holds the chrome up for as long as it is true: the preset sets
+ * it while the item on screen is `render` content. Auto-hide exists so a photo
+ * can be seen edge to edge; a page is read and needs its controls, and a
+ * pointer over an iframe sends its moves to the iframe's own document, never
+ * to this window, so nothing would ever reveal the chrome again. A touch tap
+ * still toggles it.
  */
-export function useChromeAutoHide(open: boolean): ChromeAutoHide {
+export function useChromeAutoHide(open: boolean, pinned = false): ChromeAutoHide {
   const [visible, setVisibleState] = useState(true)
   // `toggle` needs the current value synchronously; the state is what renders.
   const visibleRef = useRef(true)
@@ -173,6 +180,16 @@ export function useChromeAutoHide(open: boolean): ChromeAutoHide {
     scheduleHide()
     return clearIdleTimer
   }, [open, clearIdleTimer, scheduleHide, setVisible])
+
+  useEffect(() => {
+    if (!open || !pinned) {
+      return
+    }
+    hold('content')
+    return () => {
+      release('content')
+    }
+  }, [open, pinned, hold, release])
 
   // A drag that started inside the dock can carry the pointer past its
   // bounds before it lets go, so the release has to be caught globally
