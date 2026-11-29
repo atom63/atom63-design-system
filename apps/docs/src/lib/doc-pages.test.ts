@@ -19,8 +19,9 @@ import { componentCatalogItems, componentDocSlug } from './component-catalog'
 import { LEGACY_DOC_SLUG_ALIASES, labelFromSlug } from './doc-taxonomy'
 
 describe('DOC_AREA_IDS', () => {
-  it('contains the five reader-facing knowledge areas', () => {
+  it('contains the six reader-facing knowledge areas', () => {
     expect([...DOC_AREA_IDS]).toEqual([
+      'start',
       'architecture',
       'foundations',
       'themes',
@@ -31,14 +32,16 @@ describe('DOC_AREA_IDS', () => {
 })
 
 describe('navigation domains', () => {
-  it('compresses five content areas into two global contexts', () => {
+  it('compresses six content areas into two global contexts', () => {
     expect([...DOC_NAV_DOMAIN_IDS]).toEqual(['system', 'components'])
     expect(DOC_NAV_DOMAINS.system.areaIds).toEqual([
-      'architecture',
+      'start',
       'foundations',
       'themes',
       'patterns',
+      'architecture',
     ])
+    expect(DOC_NAV_DOMAINS.system.defaultArea).toBe('start')
     expect(navDomainForArea('themes')).toBe('system')
     expect(navDomainForArea('components')).toBe('components')
   })
@@ -79,8 +82,12 @@ describe('isDocAreaId', () => {
 })
 
 describe('areaForSlug', () => {
-  it('maps home and architecture pages to architecture', () => {
-    expect(areaForSlug('home')).toBe('architecture')
+  it('maps home and get-started pages to start', () => {
+    expect(areaForSlug('home')).toBe('start')
+    expect(areaForSlug('start-installation')).toBe('start')
+  })
+
+  it('maps architecture pages to architecture', () => {
     expect(areaForSlug('architecture-overview')).toBe('architecture')
   })
 
@@ -174,9 +181,9 @@ describe('legacy area URLs', () => {
 })
 
 describe('site home navigation', () => {
-  it('keeps the home page searchable and connected to the architecture reading order', () => {
+  it('keeps the home page searchable and leads into installation', () => {
     expect(getAllDocEntries().some(entry => entry.slug === 'home')).toBe(true)
-    expect(getDocNavigation('architecture', 'home').next?.slug).toBe('architecture-overview')
+    expect(getDocNavigation('start', 'home').next?.slug).toBe('start-installation')
   })
 })
 
@@ -202,9 +209,7 @@ describe('PAGES', () => {
     expect(new Set(slugs).size).toBe(slugs.length)
     expect([...slugs].sort()).toEqual(Object.keys(PAGES).sort())
     for (const entry of entries) {
-      expect(entry.label).toBe(
-        entry.slug === 'home' ? 'Design system home' : labelFromSlug(entry.slug)
-      )
+      expect(entry.label).toBe(labelFromSlug(entry.slug))
     }
   })
 

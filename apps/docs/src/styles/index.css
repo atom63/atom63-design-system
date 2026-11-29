@@ -398,6 +398,16 @@ body {
   }
 }
 
+/* A full-width page (the landing page): one column, no sidebar or rail lines. */
+.docs-workspace.docs-workspace-full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.docs-workspace.docs-workspace-full::before,
+.docs-workspace.docs-workspace-full::after {
+  display: none;
+}
+
 @media (min-width: 1280px) {
   .docs-workspace::after {
     right: 16rem;

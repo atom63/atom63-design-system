@@ -3,17 +3,21 @@
  * when generating `llms.txt` and the markdown twins.
  */
 
-export type DocAreaId = 'architecture' | 'foundations' | 'themes' | 'components' | 'patterns'
+export type DocAreaId =
+  'start' | 'architecture' | 'foundations' | 'themes' | 'components' | 'patterns'
 
 export type LegacyDocAreaId = 'system'
 
 export type DocNavDomainId = 'system' | 'components'
 
 export type PageSection =
-  'architecture' | 'component' | 'decision' | 'foundation' | 'pattern' | 'theme'
+  'architecture' | 'component' | 'decision' | 'foundation' | 'pattern' | 'start' | 'theme'
 
 /** Nav label when slug-based inference is wrong. */
 export const NAV_LABEL_OVERRIDES: Record<string, string> = {
+  home: 'Introduction',
+  'architecture-appearance-ui': 'Appearance UI',
+  'start-ai-agents': 'For AI agents',
   'component-overview': 'Overview',
   'decision-adrs': 'Decision records',
   'decision-adr-0001-base-ui-primitive-layer': 'ADR 0001: Base UI primitives',
@@ -80,10 +84,12 @@ export const SECTION_ORDER: Partial<Record<PageSection, string[]>> = {
     'pattern-mdx-blocks',
     'pattern-templates',
   ],
+  start: ['start-installation', 'start-ai-agents'],
   theme: ['theme-overview', 'theme-system', 'theme-extending'],
 }
 
 export const DOC_AREA_DEFAULTS: Record<DocAreaId, string> = {
+  start: 'home',
   architecture: 'architecture-overview',
   components: 'component-overview',
   foundations: 'foundation-designing-in-code',
@@ -92,6 +98,7 @@ export const DOC_AREA_DEFAULTS: Record<DocAreaId, string> = {
 }
 
 export const DOC_AREA_LABELS: Record<DocAreaId, string> = {
+  start: 'Get started',
   architecture: 'Architecture',
   components: 'Components',
   foundations: 'Foundations',
@@ -100,6 +107,7 @@ export const DOC_AREA_LABELS: Record<DocAreaId, string> = {
 }
 
 export const DOC_AREA_SECTIONS = {
+  start: [['start', 'Get started']],
   architecture: [
     ['architecture', 'Architecture'],
     ['decision', 'Decisions'],
@@ -111,6 +119,7 @@ export const DOC_AREA_SECTIONS = {
 } as const satisfies Record<DocAreaId, ReadonlyArray<readonly [PageSection, string]>>
 
 export const DOC_AREA_IDS = [
+  'start',
   'architecture',
   'foundations',
   'themes',
@@ -135,14 +144,16 @@ export const DOC_NAV_DOMAINS: Record<DocNavDomainId, DocNavDomain> = {
     label: 'Components',
   },
   system: {
-    areaIds: ['architecture', 'foundations', 'themes', 'patterns'],
-    defaultArea: 'architecture',
+    // Get started leads; the architecture and decision records close the list.
+    areaIds: ['start', 'foundations', 'themes', 'patterns', 'architecture'],
+    defaultArea: 'start',
     id: 'system',
     label: 'System',
   },
 }
 
 export const DOC_AREA_NAV_DOMAINS: Record<DocAreaId, DocNavDomainId> = {
+  start: 'system',
   architecture: 'system',
   components: 'components',
   foundations: 'system',
@@ -172,6 +183,7 @@ const SECTION_PREFIXES: Array<[string, PageSection]> = [
   ['decision-', 'decision'],
   ['foundation-', 'foundation'],
   ['pattern-', 'pattern'],
+  ['start-', 'start'],
   ['theme-', 'theme'],
 ]
 
@@ -232,6 +244,8 @@ export function areaForSection(section: PageSection | null): DocAreaId {
       return 'components'
     case 'pattern':
       return 'patterns'
+    case 'start':
+      return 'start'
     default:
       return DEFAULT_DOC_AREA
   }
@@ -253,14 +267,10 @@ export function isLegacyDocAreaId(value: string | undefined): value is LegacyDoc
   return Boolean(value && Object.hasOwn(LEGACY_DOC_AREA_DEFAULTS, value))
 }
 
-export const DEFAULT_DOC_AREA: DocAreaId = 'architecture'
+export const DEFAULT_DOC_AREA: DocAreaId = 'start'
 export const DEFAULT_DOC_SLUG = 'home'
 
 export function pathForDoc(area: DocAreaId, slug = DOC_AREA_DEFAULTS[area]): string {
-  if (slug === DEFAULT_DOC_SLUG) {
-    return '/'
-  }
-
   if (slug === DOC_AREA_DEFAULTS[area]) {
     return `/${area}`
   }

@@ -19,7 +19,11 @@ function RootRoute() {
     <ThemeProvider>
       <DocDevHooks />
       <DocProviders>
-        <Layout activeArea={activeTarget.area} activeSection={activeTarget.slug}>
+        <Layout
+          activeArea={activeTarget.area}
+          activeSection={activeTarget.slug}
+          hideSidebar={location.pathname === '/'}
+        >
           <Outlet />
         </Layout>
       </DocProviders>

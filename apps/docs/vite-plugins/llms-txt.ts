@@ -60,9 +60,9 @@ export async function readEntries(pagesDir: string): Promise<DocEntry[]> {
 
   const entries = new Map<string, DocEntry>()
   entries.set('home', {
-    area: 'architecture',
+    area: 'start',
     label: 'Design system home',
-    route: '/',
+    route: '/start',
     slug: 'home',
   })
   for (const slug of slugs) {

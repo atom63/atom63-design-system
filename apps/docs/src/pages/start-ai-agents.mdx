@@ -1,0 +1,56 @@
+# For AI agents
+
+Atom63 is built to be used by coding agents as well as people. An agent can ask the system what to use before it writes UI, so it composes reviewed components with the right props and tokens instead of guessing. There are three ways in: the `atom63` command, the same commands as an MCP server, and plain-text docs.
+
+## The atom63 command
+
+Install the CLI as a dev dependency of the project:
+
+```bash
+pnpm add -D @atom63/cli@beta
+```
+
+Start each screen with `atom63 build` and the idea in your own words. It returns a kit: the closest page templates and blocks, the components they use, the foundation and the rules.
+
+```bash
+pnpm exec atom63 build billing settings page
+```
+
+The other commands answer one question each:
+
+| Command | Answers |
+| --- | --- |
+| `atom63 search <words>` | Components, templates, docs pages, story examples, tokens and public API names that match |
+| `atom63 component <slug>` | The import line, contract (axes, defaults, slots, states), related components and examples |
+| `atom63 example <slug> [story]` | A known-good usage sample to start from |
+| `atom63 token <name or words>` | A token's values per theme and mode, its Figma path and Swift name |
+| `atom63 api <name>` | A JavaScript export or SwiftUI type with its import line and docs |
+| `atom63 template <id>` | A page or block template's source |
+| `atom63 copy <id> <dir>` | Copies a template and the blocks it uses into the project |
+| `atom63 rules` | The rules for building UI with the system, with their reasons |
+
+Add `--json` to any command for a typed `{ type, data }` envelope. `atom63 manifest` lists every command, flag and error code. The answers come from an index bundled in the package, so queries need no network or build.
+
+## The MCP server
+
+`atom63 mcp` serves the same commands as read-only MCP tools over stdio. To add it to Claude Code:
+
+```bash
+claude mcp add atom63 -- npx -y @atom63/cli@beta mcp
+```
+
+Other MCP hosts take the same command, `npx -y @atom63/cli@beta mcp`, in their server settings. `copy` is left out of the MCP tools because it writes files; the agent can run it through the CLI.
+
+## Rules in AGENTS.md
+
+`atom63 agents` prints a section for the project's `AGENTS.md` (or `CLAUDE.md`): how to query the system and the rules with their reasons, between markers so it can be regenerated.
+
+```bash
+pnpm exec atom63 agents >> AGENTS.md
+```
+
+The rules cover what review keeps catching: take every color, space and radius from `--a63-*` tokens, pass only the prop values a component's contract lists, use the accent for one or two cues per view, and keep the native semantics components render. Run `atom63 rules` to read them.
+
+## Docs as text
+
+Every page of this site has a Markdown twin. Add `.md` to a page's path, or use **Copy Page** at the top of any page to paste it into a chat. [`/llms.txt`](/llms.txt) indexes every page with a one-line summary, for tools that read the [llms.txt](https://llmstxt.org) format.
