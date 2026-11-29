@@ -32,7 +32,9 @@ export type TabBarProps = Omit<React.ComponentProps<'nav'>, 'children'> & {
   tone?: TabBarTone
 }
 
-const anchor = (props: TabBarLinkProps): React.ReactElement => <a {...props} />
+const anchor = ({ children, ...props }: TabBarLinkProps): React.ReactElement => (
+  <a {...props}>{children}</a>
+)
 
 /*
  * The bottom navigation of a phone app: four or five destinations, each an

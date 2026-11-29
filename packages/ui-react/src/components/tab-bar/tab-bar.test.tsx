@@ -31,7 +31,11 @@ describe('TabBar', () => {
     render(
       <TabBar
         items={items}
-        renderLink={({ href, ...props }) => <a data-router="" href={`/app${href}`} {...props} />}
+        renderLink={({ children, href, ...props }) => (
+          <a data-router="" href={`/app${href}`} {...props}>
+            {children}
+          </a>
+        )}
       />
     )
     const link = screen.getByRole('link', { name: 'Settings' })
