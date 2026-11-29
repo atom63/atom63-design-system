@@ -1,5 +1,17 @@
 # @atom63/cli
 
+## 0.1.0-beta.10
+
+### Patch Changes
+
+- [#410](https://github.com/atom63/atom63-design-system/pull/410) [`f9d873a`](https://github.com/atom63/atom63-design-system/commit/f9d873a30aca96246d75d1bd7fd8eec9a578fe55) Thanks [@atom63](https://github.com/atom63)! - `atom63 token` says whether a token is public (with its shadcn role and whether it is read-only) or internal, and token search results mark public tokens. Rule 4 of `atom63 rules` now says to read and set only public tokens outside the design-system components, checked by the new `internal-token` craft rule.
+
+- [#413](https://github.com/atom63/atom63-design-system/pull/413) [`df1bcf2`](https://github.com/atom63/atom63-design-system/commit/df1bcf2eedde4d3cd96f2040c44d70c5123baacf) Thanks [@atom63](https://github.com/atom63)! - `MediaLightbox` treats a `render` item as a page to read. Its chrome stays up instead of idling away, since pointer moves over an iframe never reach the lightbox and nothing could bring the chrome back ([#399](https://github.com/ATOM63/atom63-design-system/issues/399)). It shows no zoom pair and takes no pinch, double-tap, wheel or key zoom; the new `MediaLightboxItem.zoomable` turns zoom back on ([#396](https://github.com/ATOM63/atom63-design-system/issues/396)). Its slide is padded clear of the chrome, so content sized `100cqw` by `100cqh` fills the clear area, and the dialog publishes the chrome's extent as `--a63-media-lightbox-inset-top` and `--a63-media-lightbox-inset-bottom`, safe areas included. The custom box is no longer held to the photo's 92vw cap, which clipped slide-sized content. Overlay Buttons in the `actions` row take the same dark glass as the toolbar, so they hold contrast above `sm` and over light content, and the counter is no longer dimmed below AA on the themed page ([#398](https://github.com/ATOM63/atom63-design-system/issues/398)).
+
+- [#415](https://github.com/atom63/atom63-design-system/pull/415) [`2f129d3`](https://github.com/atom63/atom63-design-system/commit/2f129d384e97da61be19de154863941dd6ca1f16) Thanks [@atom63](https://github.com/atom63)! - The status text tokens `--a63-text-warning`, `--a63-text-success` and `--a63-text-info` join the public tier, next to `--a63-text-danger`. They are the only status colours that keep AA 4.5:1 for text, so products need them; `atom63 token` now reports them as public and stable, and `check:craft` no longer flags them as internal. The public tier now has 62 tokens, with a ceiling of 64.
+
+- [#405](https://github.com/atom63/atom63-design-system/pull/405) [`0b04982`](https://github.com/atom63/atom63-design-system/commit/0b049827b4b39ee8eb818944b7854df2c4d0e5f5) Thanks [@atom63](https://github.com/atom63)! - Add text-safe status roles: `--a63-text-info`, `--a63-text-success` and `--a63-text-warning` (with the existing `--a63-text-danger`), exposed to Tailwind as `text-info-text`, `text-success-text`, `text-warning-text` and `text-destructive-text` and to the shadcn compat sheet as `--info-text` and so on. They keep WCAG AA 4.5:1 on the page, the panel and the muted fill in every theme and mode. The status accents (`--a63-status-*`, `text-warning`) stay for dots, bars, borders and icons: the warning accent is about 3.5:1 on the light page, too low for body text. Fixes [#400](https://github.com/ATOM63/atom63-design-system/issues/400).
+
 ## 0.1.0-beta.9
 
 ### Patch Changes
