@@ -502,7 +502,9 @@ export const Dark: Story = { ...GalleryOfThree, globals: { mode: 'dark' } }
 
 /* Opens on mount; the checks wait out the backdrop's fade, which axe would
    otherwise see half-drawn over the page behind it. */
-const settleOpen = () => new Promise(resolve => setTimeout(resolve, 1000))
+const settleOpen = async (): Promise<void> => {
+  await new Promise<void>(resolve => setTimeout(resolve, 1000))
+}
 
 export const RenderPages: Story = {
   render: () => <OpenPages />,
