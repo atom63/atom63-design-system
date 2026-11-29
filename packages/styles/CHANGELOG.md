@@ -1,5 +1,21 @@
 # @atom63/styles
 
+## 0.1.0-beta.15
+
+### Minor Changes
+
+- [#410](https://github.com/atom63/atom63-design-system/pull/410) [`f9d873a`](https://github.com/atom63/atom63-design-system/commit/f9d873a30aca96246d75d1bd7fd8eec9a578fe55) Thanks [@atom63](https://github.com/atom63)! - Add a public token tier. `src/tokens/public-tier.json` (exported as `@atom63/styles/tokens/public-tier.json`) lists the 59 tokens a product may read and override: the semantic roles behind the shadcn role table, the brand ramp (read-only), the scale knobs, the safe-area insets (read-only) and the media tokens. The token manifest (`@atom63/styles/tokens.json`) now gives every entry a `tier` (`public` or `internal`), marks the public ones `lifecycle: stable`, and adds a `publicTier` map and a `summary.publicCssVariables` count. No token value changes.
+
+- [#405](https://github.com/atom63/atom63-design-system/pull/405) [`0b04982`](https://github.com/atom63/atom63-design-system/commit/0b049827b4b39ee8eb818944b7854df2c4d0e5f5) Thanks [@atom63](https://github.com/atom63)! - Add text-safe status roles: `--a63-text-info`, `--a63-text-success` and `--a63-text-warning` (with the existing `--a63-text-danger`), exposed to Tailwind as `text-info-text`, `text-success-text`, `text-warning-text` and `text-destructive-text` and to the shadcn compat sheet as `--info-text` and so on. They keep WCAG AA 4.5:1 on the page, the panel and the muted fill in every theme and mode. The status accents (`--a63-status-*`, `text-warning`) stay for dots, bars, borders and icons: the warning accent is about 3.5:1 on the light page, too low for body text. Fixes [#400](https://github.com/ATOM63/atom63-design-system/issues/400).
+
+- [#411](https://github.com/atom63/atom63-design-system/pull/411) [`c5345ca`](https://github.com/atom63/atom63-design-system/commit/c5345caa1ce855b8a7f1beebd6b9b2727446f53d) Thanks [@atom63](https://github.com/atom63)! - Put every token, contract and theme declaration in a cascade layer: tokens and contracts in `a63.tokens`, themes in `a63.themes`, after Tailwind's layers (`@layer theme, base, components, utilities, a63.tokens, a63.themes;`, stated at the top of every generated token file). A consumer's own unlayered override, such as `:root { --a63-action-primary: … }` or `[data-a63-theme='mine'] { … }`, now wins in every mode and theme whatever the load order. No computed token value changes. **Migration:** an override written inside a cascade layer of your own (for example `@layer base { :root { --a63-… } }`) now loses to Atom63's value; move it out of the layer.
+
+### Patch Changes
+
+- [#412](https://github.com/atom63/atom63-design-system/pull/412) [`fa6e1a9`](https://github.com/atom63/atom63-design-system/commit/fa6e1a945de87ee9e23a00c3869408eeb88752cb) Thanks [@atom63](https://github.com/atom63)! - Nested `UIProvider` scopes now apply every personalization axis. A nested `radius` scope recomputes the `--radius-*` ramp and the control radius (aqua, retro and terminal keep their own control radius there), and a nested `typeScale` scope recomputes every type step at each breakpoint and window size; both used to keep the values `:root` resolved. Aqua's tinted surfaces and terminal's phosphor palette now follow a mode set on a nested scope, and a theme-only scope under a mode set by the `<html>` class, keyed to the nearest mode scope. `UIProvider mode="system"` now stamps the OS colour scheme and follows changes to it, where it always stamped light.
+
+- [#415](https://github.com/atom63/atom63-design-system/pull/415) [`2f129d3`](https://github.com/atom63/atom63-design-system/commit/2f129d384e97da61be19de154863941dd6ca1f16) Thanks [@atom63](https://github.com/atom63)! - The status text tokens `--a63-text-warning`, `--a63-text-success` and `--a63-text-info` join the public tier, next to `--a63-text-danger`. They are the only status colours that keep AA 4.5:1 for text, so products need them; `atom63 token` now reports them as public and stable, and `check:craft` no longer flags them as internal. The public tier now has 62 tokens, with a ceiling of 64.
+
 ## 0.1.0-beta.14
 
 ### Patch Changes
