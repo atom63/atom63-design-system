@@ -1,5 +1,18 @@
 # @atom63/styles
 
+## 0.1.0-beta.16
+
+### Patch Changes
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add Stat, a key figure on a dashboard: a label, the value in the title-1 role in tabular figures, and an optional change with its comparison (`change={{ direction, text, tone }}`, `comparison`). Direction picks the arrow and tone the colour, separately, so a rising cost can read as bad news. It renders a description list and draws no surface: put it in a Card. The shadcn bridge now defines the title-1 and subhead line-height type tokens and `--a63-text-success` it reads.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Fixes from the replication benchmark's visual judge:
+  
+  - Avatar initials scale with the frame, at 40% of its diameter, so two letters keep clear space to the edge and the status badge at every size and form factor ([#421](https://github.com/ATOM63/atom63-design-system/issues/421)).
+  - The Aqua gloss highlight on a Button follows the button's shape: on a wide rounded rectangle it spans the face instead of floating as a pill in the middle; pill buttons keep a pill highlight ([#424](https://github.com/ATOM63/atom63-design-system/issues/424)).
+  - In the Terminal theme, incoming Message bubbles draw their text in a neutral colour through the new `--a63-message-incoming-foreground` hook, so a conversation no longer reads as a run of links ([#423](https://github.com/ATOM63/atom63-design-system/issues/423)).
+  - In the Terminal theme's dark mode, the hover and selection plate (`--a63-surface-control-hover`) is one step darker, so phosphor text on a selected row keeps 4.5:1.
+
 ## 0.1.0-beta.15
 
 ### Minor Changes
