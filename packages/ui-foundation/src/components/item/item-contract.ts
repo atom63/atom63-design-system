@@ -17,16 +17,41 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // selected, it takes the neutral fill. unread (data-unread) marks a row the reader has not opened
 // yet, as in an inbox: its title takes the strong weight and its ItemMeta leads with an accent dot.
 // ItemMeta is a short trailing value on the title line (a time, a count), in secondary text.
+// ItemMedia hue (one of the 18 category hues, data-hue) draws an icon media as a filled tile in that
+// hue's subtle pair, the coloured settings tile. ItemGroupLabel and ItemGroupDescription are the
+// caption above an inset group and the note below it.
 
 export const itemVariants = ['default', 'outline', 'muted'] as const
 export const itemSizes = ['md', 'sm', 'xs'] as const
 export const itemTones = ['neutral', 'accent', 'destructive'] as const
 export const itemMediaVariants = ['default', 'icon', 'image'] as const
 export const itemMediaAspects = ['square', 'portrait', 'landscape'] as const
+export const itemMediaHues = [
+  'red',
+  'orange',
+  'amber',
+  'yellow',
+  'lime',
+  'green',
+  'emerald',
+  'teal',
+  'cyan',
+  'sky',
+  'blue',
+  'indigo',
+  'violet',
+  'purple',
+  'fuchsia',
+  'pink',
+  'rose',
+  'neutral',
+] as const
 export const itemGroupVariants = ['default', 'inset'] as const
 export const itemGroupSurfaces = ['card', 'muted'] as const
 export const itemSlots = [
   'item-group',
+  'item-group-label',
+  'item-group-description',
   'item',
   'item-media',
   'item-content',
@@ -46,6 +71,7 @@ export type ItemSize = (typeof itemSizes)[number]
 export type ItemTone = (typeof itemTones)[number]
 export type ItemMediaVariant = (typeof itemMediaVariants)[number]
 export type ItemMediaAspect = (typeof itemMediaAspects)[number]
+export type ItemMediaHue = (typeof itemMediaHues)[number]
 export type ItemGroupVariant = (typeof itemGroupVariants)[number]
 export type ItemGroupSurface = (typeof itemGroupSurfaces)[number]
 export type ItemSlot = (typeof itemSlots)[number]
@@ -79,6 +105,7 @@ export interface ItemContract {
   sizes: readonly ItemSize[]
   mediaVariants: readonly ItemMediaVariant[]
   mediaAspects: readonly ItemMediaAspect[]
+  mediaHues: readonly ItemMediaHue[]
   slots: readonly ItemSlot[]
   states: readonly ItemState[]
   visualArchetypes: readonly ItemVisualArchetype[]
@@ -99,6 +126,7 @@ export const itemContract = {
   sizes: itemSizes,
   mediaVariants: itemMediaVariants,
   mediaAspects: itemMediaAspects,
+  mediaHues: itemMediaHues,
   slots: itemSlots,
   states: itemStates,
   visualArchetypes: itemVisualArchetypes,

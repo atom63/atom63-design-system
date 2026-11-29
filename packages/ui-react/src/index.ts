@@ -392,6 +392,8 @@ export {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemHeader,
   ItemMedia,
   ItemMeta,
@@ -399,6 +401,7 @@ export {
   ItemTitle,
 } from './components/item'
 export type {
+  ItemGroupLabelProps,
   ItemGroupProps,
   ItemMediaProps,
   ItemProps,
