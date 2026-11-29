@@ -151,6 +151,8 @@
     --a63-toggle-on-foreground: var(--a63-surface-page);
     /* Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link. */
     --a63-message-incoming-foreground: var(--surface-light-12);
+    /* The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on. */
+    --a63-selection-track-off: var(--surface-light-10);
   }
 
   [data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']),
@@ -217,6 +219,8 @@
     --a63-segment-selected-foreground: color-mix(in oklch, var(--a63-text-accent) 72%, white);
     /* Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link. */
     --a63-message-incoming-foreground: var(--surface-dark-12);
+    /* The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on. */
+    --a63-selection-track-off: var(--surface-dark-9);
   }
 
   [data-a63-theme='terminal'],
@@ -344,6 +348,8 @@
     --a63-toggle-on-foreground: var(--a63-surface-page);
     --a63-message-incoming-foreground: var(--a63-if-light, var(--surface-light-12))
       var(--a63-if-dark, var(--surface-dark-12));
+    --a63-selection-track-off: var(--a63-if-light, var(--surface-light-10))
+      var(--a63-if-dark, var(--surface-dark-9));
     --a63-segment-selected-background: var(--a63-if-light, var(--a63-surface-muted))
       var(
         --a63-if-dark,

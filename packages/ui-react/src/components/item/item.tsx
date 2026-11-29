@@ -86,6 +86,12 @@ export type ItemProps = useRender.ComponentProps<'div'> & {
    * irreversible (Sign out, Delete account) in the danger text color.
    */
   tone?: ItemTone
+  /**
+   * Marks a row the reader has not opened yet, as in an inbox. The title takes the strong
+   * weight and an ItemMeta leads with an accent dot. The dot is decorative, so say "unread"
+   * in the row's accessible name too (for example with visually hidden text).
+   */
+  unread?: boolean
 }
 
 export function Item({
@@ -93,6 +99,7 @@ export function Item({
   variant = itemContract.defaultVariant,
   size: sizeProp = itemContract.defaultSize,
   tone = itemContract.defaultTone,
+  unread = false,
   render,
   ...props
 }: ItemProps): React.ReactElement {
@@ -107,6 +114,7 @@ export function Item({
         'data-size': size,
         'data-slot': 'item',
         'data-tone': tone,
+        'data-unread': unread ? '' : undefined,
         'data-variant': variant,
       } as React.ComponentProps<'div'>,
       props
@@ -116,6 +124,7 @@ export function Item({
       size,
       slot: 'item',
       tone,
+      unread,
       variant,
     },
   })
@@ -185,6 +194,17 @@ export function ItemTitle({ className, render, ...props }: ItemTitleProps): Reac
     ),
     render,
   })
+}
+
+/**
+ * A short value at the end of the title line: a time, a date or a count, in secondary text.
+ * Place it in ItemContent right after ItemTitle; the title truncates before it.
+ */
+export function ItemMeta({
+  className,
+  ...props
+}: React.ComponentProps<'span'>): React.ReactElement {
+  return <span className={cn('a63-ItemMeta', className)} data-slot="item-meta" {...props} />
 }
 
 export function ItemDescription({

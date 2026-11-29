@@ -3329,7 +3329,7 @@ export const itemContract: {
     sizes: readonly ["md", "sm", "xs"];
     mediaVariants: readonly ["default", "icon", "image"];
     mediaAspects: readonly ["square", "portrait", "landscape"];
-    slots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
+    slots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-meta", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
     states: readonly ["rest", "hover", "focus-visible", "selected", "current"];
     visualArchetypes: readonly ["surface"];
     groupVariants: readonly ["default", "inset"];
@@ -3379,7 +3379,7 @@ export const itemSizes: readonly ["md", "sm", "xs"];
 export type ItemSlot = (typeof itemSlots)[number];
 
 // @public (undocumented)
-export const itemSlots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
+export const itemSlots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-meta", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
 
 // @public (undocumented)
 export type ItemState = (typeof itemStates)[number];

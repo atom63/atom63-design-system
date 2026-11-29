@@ -14,6 +14,8 @@
  * var(--a63-selection-X, <live semantic>), so mode/theme/brand read from the
  * switch's own scope — never frozen through a :root indirection.
  *
+ * Off, the track is filled with --a63-border-input and has no visible edge.
+ *
  * Color overrides (consumers): set `--switch-track`, `--switch-accent`,
  * `--switch-border`, and/or `--switch-focus-ring` on the root. Thumb fill/ink
  * default to `--a63-selection-thumb` / `--a63-selection-thumb-fg` (white knob +
@@ -23,8 +25,11 @@
 .a63-Switch {
   --switch-thumb: var(--a63-switch-thumb-size);
   --switch-thumb-aspect: var(--a63-switch-thumb-aspect, 1);
-  --switch-track: var(--a63-selection-track-off, var(--a63-surface-muted));
-  --switch-border: var(--a63-selection-border, var(--a63-border-input));
+  /* The off track is a solid fill at the input border's contrast (3:1 on the
+     surface, WCAG 1.4.11) with its border in the same colour, so off and on are
+     the same filled pill and only the colour changes. */
+  --switch-track: var(--a63-selection-track-off, var(--a63-border-input));
+  --switch-border: var(--a63-selection-border, var(--switch-track));
   --switch-accent: var(--a63-selection-accent, var(--a63-action-primary));
   --switch-focus-ring: var(--a63-selection-focus-ring, var(--a63-focus-ring));
   --switch-thumb-bg: var(--a63-selection-thumb);
@@ -136,6 +141,7 @@
 
 .a63-Switch:hover:not([data-disabled]):not([data-checked]) {
   border-color: color-mix(in oklch, var(--switch-border), var(--a63-text-primary) 20%);
+  background-color: color-mix(in oklch, var(--switch-track), var(--a63-text-primary) 20%);
 }
 
 .a63-Switch:active:not([data-disabled]) .a63-Switch-thumb {

@@ -349,6 +349,50 @@
   -webkit-box-orient: vertical;
 }
 
+/* ItemMeta sits on the title line, after the title: ItemContent becomes a
+   two-column grid, the title takes the first column and truncates, the meta the
+   second, and every other part spans both. */
+.a63-ItemContent:has(> .a63-ItemMeta) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: var(--a63-space-2);
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > * {
+  grid-column: 1 / -1;
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > .a63-ItemTitle {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > .a63-ItemMeta {
+  grid-column: 2;
+  grid-row: 1;
+}
+.a63-ItemMeta {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--a63-space-1);
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-control-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* unread: a row the reader has not opened yet. */
+.a63-Item[data-unread] .a63-ItemTitle {
+  font-weight: var(--a63-type-body-font-weight-strong, 600);
+}
+.a63-Item[data-unread] .a63-ItemMeta::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--a63-action-primary);
+}
+
 .a63-ItemDescription {
   color: var(--a63-text-secondary);
   font-size: var(--a63-control-font-size-secondary, var(--a63-type-subhead-font-size));

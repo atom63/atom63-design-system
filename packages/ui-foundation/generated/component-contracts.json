@@ -2095,7 +2095,7 @@
       "source": "packages/ui-foundation/contracts/components/item.json",
       "exportName": "itemContract",
       "maturity": "stable",
-      "description": "Faithful to prod @atom63/ui item: the Item container has variant (default/outline/muted) + size (md/sm/xs); ItemMedia has its own variant (default/icon/image), and an image takes aspect (square/portrait/landscape, data-aspect): square is the default, portrait is 3:4 and landscape is 4:3, each on the size ramp's height. The DS recipe reads these off data-variant / data-size, and styles a row with aria-current or data-selected as current or selected. ItemGroup takes variant (default/inset): inset is a rounded card with hairline dividers, the grouped settings list. ItemGroup surface (card/muted, data-surface) fills an inset group: card (the default) is the panel fill for a grey page, muted is the grey fill for a white page. A selected or current row follows tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the opt-in primary wash with accent text. tone destructive draws a row that does something irreversible (Sign out, Delete account) in the danger text color, its title and icons included; selected, it takes the neutral fill.",
+      "description": "Faithful to prod @atom63/ui item: the Item container has variant (default/outline/muted) + size (md/sm/xs); ItemMedia has its own variant (default/icon/image), and an image takes aspect (square/portrait/landscape, data-aspect): square is the default, portrait is 3:4 and landscape is 4:3, each on the size ramp's height. The DS recipe reads these off data-variant / data-size, and styles a row with aria-current or data-selected as current or selected. ItemGroup takes variant (default/inset): inset is a rounded card with hairline dividers, the grouped settings list. ItemGroup surface (card/muted, data-surface) fills an inset group: card (the default) is the panel fill for a grey page, muted is the grey fill for a white page. A selected or current row follows tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the opt-in primary wash with accent text. tone destructive draws a row that does something irreversible (Sign out, Delete account) in the danger text color, its title and icons included; selected, it takes the neutral fill. unread (data-unread) marks a row the reader has not opened yet, as in an inbox: its title takes the strong weight and its ItemMeta leads with an accent dot. ItemMeta is a short trailing value on the title line (a time, a count), in secondary text.",
       "axes": [
         { "name": "variants", "values": ["default", "outline", "muted"], "default": "default" },
         {
@@ -2120,6 +2120,7 @@
         "item-media",
         "item-content",
         "item-title",
+        "item-meta",
         "item-description",
         "item-actions",
         "item-header",
