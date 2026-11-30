@@ -1,6 +1,6 @@
 import { RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { router } from './router'
 import './styles/index.css'
 
@@ -9,8 +9,21 @@ if (!rootElement) {
   throw new Error('Root element not found')
 }
 
-createRoot(rootElement).render(
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
   </StrictMode>
 )
+
+// The build prerenders each page into its own HTML file and marks the root with
+// the route it rendered (scripts/prerender.mjs). Hydrate only that route: any
+// other URL is served the landing page's file as a fallback, so start fresh there.
+if (rootElement.dataset.prerendered === window.location.pathname) {
+  // Tells the router the markup came from the server, so it renders the same
+  // tree the prerender did (no client-only Suspense around the matches).
+  router.ssr = { manifest: undefined }
+  void router.load().then(() => hydrateRoot(rootElement, app))
+} else {
+  rootElement.replaceChildren()
+  createRoot(rootElement).render(app)
+}

@@ -41,7 +41,7 @@ export function Layout({
   hideSidebar = false,
   sidebar,
 }: LayoutProps) {
-  const { theme, toggle } = useTheme()
+  const { isDark, toggle } = useTheme()
   const activeDomain = navDomainForArea(activeArea)
   const activeHeaderPage = HEADER_PAGES.find(page => page.slug === activeSection)?.slug
   const scrollKey = pathForDoc(activeArea, activeSection)
@@ -127,14 +127,14 @@ export function Layout({
                   <GitHubMark />
                 </Button>
                 <Button
-                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                  aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                   className="size-11 lg:size-9"
                   onClick={toggle}
                   size="icon-sm"
                   type="button"
                   variant="ghost"
                 >
-                  {theme === 'dark' ? <Sun aria-hidden /> : <Moon aria-hidden />}
+                  {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
                 </Button>
                 <DocsSidebarToggle />
               </div>

@@ -8,7 +8,7 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import remarkFrontmatter from 'remark-frontmatter'
 import remarkGfm from 'remark-gfm'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
-import { defaultClientConditions, defineConfig, type Plugin } from 'vite'
+import { defaultClientConditions, defaultServerConditions, defineConfig, type Plugin } from 'vite'
 import { changelogDataPlugin } from './vite-plugins/changelog-data'
 import { llmsTxtPlugin } from './vite-plugins/llms-txt'
 import { pageMetaPlugin } from './vite-plugins/page-meta'
@@ -48,6 +48,15 @@ export default defineConfig({
     // @mdx-js/react too: repository Markdown under docs/ is compiled outside this
     // app, and its provider import must resolve from here.
     dedupe: ['react', 'react-dom', '@mdx-js/react'],
+  },
+  // The prerender build (src/entry-server.tsx): bundle the workspace packages
+  // from source, as the client does, and load the rest from node_modules.
+  ssr: {
+    noExternal: [/^@atom63\//],
+    resolve: {
+      conditions: ['@atom63/source', ...defaultServerConditions],
+      externalConditions: ['@atom63/source'],
+    },
   },
   plugins: [
     storyStylesheets(),
