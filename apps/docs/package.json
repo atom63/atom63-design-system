@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "lint": "eslint . --cache --max-warnings 1",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:visual": "playwright test -c visual/playwright.config.ts"
   },
   "dependencies": {
     "@atom63/agent": "workspace:*",
@@ -36,6 +37,7 @@
     "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
     "@mdx-js/rollup": "^3.1.1",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/router-plugin": "^1.169.0",

@@ -42,7 +42,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div
       // With the dock on, the page ends above it.
-      className={`portfolio-root bg-background text-foreground flex min-h-screen flex-col ${isOn('dock') ? 'pb-24' : ''}`}
+      className={[
+        'portfolio-root bg-background text-foreground flex min-h-screen flex-col',
+        isOn('dock') ? 'pb-24' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       data-a63-brand={brand}
       data-a63-font={font}
       data-a63-radius={radius}

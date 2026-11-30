@@ -19,6 +19,7 @@ import { spawnServer, stopCommand } from './command.mjs'
 const VIEWPORTS = {
   desktop: { width: 1280, height: 800 },
   phone: { width: 390, height: 844 },
+  wide: { width: 2300, height: 1300 },
 }
 const MODES = ['light', 'dark']
 
@@ -52,7 +53,7 @@ async function preview(appDir) {
   throw new Error('vite preview did not start')
 }
 
-const ALL_COMBINATIONS = Object.keys(VIEWPORTS).flatMap(viewport =>
+const ALL_COMBINATIONS = ['desktop', 'phone'].flatMap(viewport =>
   MODES.map(mode => ({ mode, viewport }))
 )
 
@@ -60,15 +61,25 @@ const ALL_COMBINATIONS = Object.keys(VIEWPORTS).flatMap(viewport =>
  * @param {{
  *   appDir: string,
  *   routes: string[],
- *   combinations?: Array<{ viewport: 'desktop' | 'phone', mode: 'light' | 'dark' }>,
+ *   combinations?: Array<{ viewport: 'desktop' | 'phone' | 'wide', mode: 'light' | 'dark' }>,
  *   exclude?: string,
+ *   minMainWidth?: (viewportWidth: number) => number,
  * }} options `routes` are paths to open, appended to the preview URL
  *   (`/invoices`, `/#invoices`). `combinations` limits the widths and modes
  *   (every width in both modes by default). `exclude` is a selector for
  *   content the `h1` count and axe leave out, such as embedded examples.
+ *   `minMainWidth` fails a page whose `<main>` is narrower than it returns
+ *   for the viewport's width, which catches a layout that collapses into a
+ *   column (`wide` is 2300px, for checking that on a large screen).
  * @returns {Promise<{ checked: number, problems: string[], summary: string }>}
  */
-export async function checkRoutes({ appDir, routes, combinations = ALL_COMBINATIONS, exclude }) {
+export async function checkRoutes({
+  appDir,
+  routes,
+  combinations = ALL_COMBINATIONS,
+  exclude,
+  minMainWidth,
+}) {
   const server = await preview(appDir)
   const browser = await chromium.launch()
   const problems = []
@@ -96,17 +107,28 @@ export async function checkRoutes({ appDir, routes, combinations = ALL_COMBINATI
         await page.goto(`${server.url}${route}`, { waitUntil: 'networkidle' })
         await page.waitForTimeout(300)
 
-        const { headings, overflow } = await page.evaluate(
+        const { headings, mainWidth, overflow } = await page.evaluate(
           excluded => ({
             headings: [...document.querySelectorAll('h1')].filter(
               heading => !excluded || !heading.closest(excluded)
             ).length,
+            mainWidth: Math.round(
+              document.querySelector('main')?.getBoundingClientRect().width ?? 0
+            ),
             overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           }),
           exclude
         )
         if (headings !== 1) problems.push(`${label}: renders ${headings} h1 elements, expected 1`)
         if (overflow > 0) problems.push(`${label}: is ${overflow}px wider than the viewport`)
+        if (minMainWidth) {
+          const required = Math.round(minMainWidth(viewport.width))
+          if (mainWidth < required) {
+            problems.push(
+              `${label}: its <main> is ${mainWidth}px wide, expected at least ${required}px; the layout may have collapsed into a column`
+            )
+          }
+        }
 
         await page.addScriptTag({ content: axe.source })
         const violations = await page.evaluate(async excluded => {

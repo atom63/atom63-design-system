@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { FoundationPreviewPanel } from './foundation/preview-panel'
+import { clsx } from 'clsx'
 
 type TokenSwatchProps = {
   className?: string
@@ -12,7 +13,7 @@ export function TokenSwatch({ name, className, hint, variable }: TokenSwatchProp
   return (
     <div className="flex items-center gap-3 rounded-md border border-border bg-background/70 p-2.5">
       <div
-        className={`size-8 shrink-0 rounded-sm border border-border ${className ?? ''}`}
+        className={clsx('size-8 shrink-0 rounded-sm border border-border', className ?? '')}
         style={variable ? { backgroundColor: `var(${variable})` } : undefined}
       />
       <div>

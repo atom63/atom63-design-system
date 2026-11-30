@@ -24,6 +24,7 @@ import {
 } from '@atom63/ui-react'
 import { CircleAlert, CircleCheck, FileText } from 'lucide-react'
 import { type ComponentType, Fragment, useId } from 'react'
+import { clsx } from 'clsx'
 
 type CraftExample = { caption: string; Example: ComponentType }
 
@@ -48,12 +49,12 @@ function SettingRow({
 }) {
   const id = useId()
   return (
-    <div className={`flex items-center justify-between gap-4 ${className}`}>
+    <div className={clsx('flex items-center justify-between gap-4', className)}>
       <div className="min-w-0">
         <p className="text-sm font-medium" id={id}>
           {label}
         </p>
-        <p className={`text-xs text-muted-foreground ${descriptionClassName}`}>{description}</p>
+        <p className={clsx('text-xs text-muted-foreground', descriptionClassName)}>{description}</p>
       </div>
       <Switch aria-labelledby={id} defaultChecked={label === 'Mentions'} size="sm" />
     </div>
@@ -62,7 +63,7 @@ function SettingRow({
 
 function SpacingGood() {
   return (
-    <div className={`${frame} p-4`}>
+    <div className={clsx(frame, 'p-4')}>
       <p className="mb-2 text-sm font-semibold">Notifications</p>
       {settings.map((setting, index) => (
         <Fragment key={setting.label}>
@@ -78,7 +79,7 @@ function SpacingBad() {
   const rows = ['pt-1 pb-4', 'py-2', 'pt-5 pb-1']
   const gaps = ['mt-3', 'mt-0', 'mt-1.5']
   return (
-    <div className={`${frame} px-3 py-5`}>
+    <div className={clsx(frame, 'px-3 py-5')}>
       <p className="mb-6 text-sm font-semibold">Notifications</p>
       {settings.map((setting, index) => (
         <SettingRow
@@ -94,7 +95,7 @@ function SpacingBad() {
 
 function HierarchyGood() {
   return (
-    <div className={`${frame} p-4`}>
+    <div className={clsx(frame, 'p-4')}>
       <p className="text-base font-semibold">Publish changes</p>
       <p className="mt-1 text-sm text-muted-foreground">
         12 pages change. Readers see them right away.
@@ -113,7 +114,7 @@ function HierarchyGood() {
 
 function HierarchyBad() {
   return (
-    <div className={`${frame} p-4`}>
+    <div className={clsx(frame, 'p-4')}>
       <p className="text-sm font-semibold">Publish changes</p>
       <p className="mt-1 text-sm font-semibold">12 pages change. Readers see them right away.</p>
       <div className="mt-4 flex flex-wrap justify-end gap-2">
@@ -134,7 +135,7 @@ function HierarchyBad() {
 function AlignmentGood() {
   const id = useId()
   return (
-    <div className={`${frame} p-4`}>
+    <div className={clsx(frame, 'p-4')}>
       <label className="text-sm font-medium" htmlFor={id}>
         Find a page
       </label>
@@ -152,7 +153,7 @@ function AlignmentGood() {
 function AlignmentBad() {
   const id = useId()
   return (
-    <div className={`${frame} p-4`}>
+    <div className={clsx(frame, 'p-4')}>
       <label className="block text-center text-sm font-medium" htmlFor={id}>
         Find a page
       </label>
@@ -190,7 +191,7 @@ function StatesGood() {
 
 function StatesBad() {
   return (
-    <div className={`${frame} p-4`}>
+    <div className={clsx(frame, 'p-4')}>
       <p className="text-sm font-semibold">Invoices</p>
       <p className="mt-2 text-sm text-muted-foreground">No data</p>
     </div>
@@ -199,7 +200,7 @@ function StatesBad() {
 
 function MotionGood() {
   return (
-    <div className={`${frame} overflow-hidden`}>
+    <div className={clsx(frame, 'overflow-hidden')}>
       <Collapsible>
         <CollapsibleTrigger
           className="w-full justify-between rounded-none"
@@ -220,7 +221,7 @@ function MotionGood() {
 
 function MotionBad() {
   return (
-    <div className={`${frame} flex items-center justify-between gap-3 p-4`}>
+    <div className={clsx(frame, 'flex items-center justify-between gap-3 p-4')}>
       <p className="text-sm font-medium">Advanced options</p>
       <Badge className="motion-safe:animate-bounce" size="sm" variant="primary">
         New
@@ -237,7 +238,7 @@ const services = [
 
 function AccessibilityGood() {
   return (
-    <ul className={`${frame} divide-y divide-border`}>
+    <ul className={clsx(frame, 'divide-y divide-border')}>
       {services.map(service => (
         <li className="flex items-center justify-between gap-3 px-4 py-2.5" key={service.name}>
           <span className="text-sm font-medium">{service.name}</span>
@@ -253,12 +254,15 @@ function AccessibilityGood() {
 
 function AccessibilityBad() {
   return (
-    <ul className={`${frame} divide-y divide-border`}>
+    <ul className={clsx(frame, 'divide-y divide-border')}>
       {services.map(service => (
         <li className="flex items-center justify-between gap-3 px-4 py-2.5" key={service.name}>
           <span className="text-sm font-medium">{service.name}</span>
           <span
-            className={`size-2 rounded-full ${service.healthy ? 'bg-success' : 'bg-destructive'}`}
+            className={clsx(
+              'size-2 rounded-full',
+              service.healthy ? 'bg-success' : 'bg-destructive'
+            )}
           />
         </li>
       ))}
@@ -268,7 +272,7 @@ function AccessibilityBad() {
 
 function TokensGood() {
   return (
-    <div className={`${frame} p-4`}>
+    <div className={clsx(frame, 'p-4')}>
       <p className="text-xs text-muted-foreground">Monthly plan</p>
       <p className="mt-1 text-2xl font-semibold tabular-nums">$24</p>
       <Button className="mt-4 w-full" size="sm">

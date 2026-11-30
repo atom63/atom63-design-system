@@ -36,6 +36,25 @@ export function react(options) {
       },
     ]),
     {
+      // A hard error, outside the ratchet: build class names with `cn()`,
+      // `clsx()` or an array, never a template string. The Tailwind Prettier
+      // plugin trims the spaces at the ends of the strings inside a template,
+      // which glued `gap-0` to `docs-workspace-full` and collapsed the docs
+      // landing page into a 300px column.
+      files: ['**/*.tsx'],
+      rules: {
+        'no-restricted-syntax': [
+          'error',
+          {
+            selector:
+              'JSXAttribute[name.name=/^(className|class)$/] > JSXExpressionContainer > TemplateLiteral[expressions.length>0]',
+            message:
+              "Build className with cn(), clsx() or an array, not a template string: Prettier's Tailwind plugin trims the spaces inside it and can glue two classes together.",
+          },
+        ],
+      },
+    },
+    {
       // Storybook's `render` IS a component boundary — Storybook mounts it as one,
       // so hooks inside it are safe. rules-of-hooks can't see that through its
       // naming heuristic (a fn called `render` isn't PascalCase), so it fires on

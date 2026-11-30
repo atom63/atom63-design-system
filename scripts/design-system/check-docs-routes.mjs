@@ -6,7 +6,9 @@
  * count and axe: Storybook renders and audits each of them.
  *
  * Desktop in light mode and phone in dark mode cover both widths and both
- * modes in half the time of every combination.
+ * modes in half the time of every combination. The pages people land on are
+ * also opened at 2300px, and every page fails when its <main> has collapsed
+ * into a narrow column (a glued class name once did that to the landing page).
  *
  * Needs `pnpm --filter @atom63/docs build` first, and Playwright's Chromium.
  *
@@ -58,6 +60,17 @@ function isStoryArtifact(problem) {
 const requested = process.argv.slice(2)
 const routes = requested.length > 0 ? requested : docsRoutes(readFileSync(llmsPath, 'utf8'))
 
+/** The pages people land on, opened at a large-screen width too. */
+const LANDING_ROUTES = [
+  '/',
+  '/start/start-installation',
+  '/themes/theme-builder',
+  '/patterns/pattern-templates',
+]
+
+// At least 70% of the viewport, up to 900px: the docs column is about 1000px wide.
+const minMainWidth = viewportWidth => Math.min(viewportWidth * 0.7, 900)
+
 const { problems: found, summary } = await checkRoutes({
   appDir,
   combinations: [
@@ -65,14 +78,27 @@ const { problems: found, summary } = await checkRoutes({
     { mode: 'dark', viewport: 'phone' },
   ],
   exclude: '.doc-example-shell',
+  minMainWidth,
   routes,
 })
-const problems = found.filter(problem => !isStoryArtifact(problem))
+const wideRoutes = LANDING_ROUTES.filter(route => routes.includes(route))
+const wide =
+  wideRoutes.length > 0
+    ? await checkRoutes({
+        appDir,
+        combinations: [{ mode: 'dark', viewport: 'wide' }],
+        exclude: '.doc-example-shell',
+        minMainWidth,
+        routes: wideRoutes,
+      })
+    : { problems: [], summary: '' }
+const checked = wide.summary ? `${summary}; at 2300px, ${wide.summary}` : summary
+const problems = [...found, ...wide.problems].filter(problem => !isStoryArtifact(problem))
 
 if (problems.length > 0) {
   process.stderr.write(
-    `The docs site fails its route check (${summary}):\n  ${problems.join('\n  ')}\n`
+    `The docs site fails its route check (${checked}):\n  ${problems.join('\n  ')}\n`
   )
   process.exit(1)
 }
-process.stdout.write(`The docs site passes its route check (${summary}).\n`)
+process.stdout.write(`The docs site passes its route check (${checked}).\n`)

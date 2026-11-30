@@ -14,6 +14,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { templateSourceLoaders } from '../lib/template-stories'
 import { useTheme } from '../theme'
+import { clsx } from 'clsx'
 
 const STORYBOOK = 'https://storybook.system.atom63.io/?path=/story/'
 const REGISTRY = 'https://system.atom63.io/r/'
@@ -113,7 +114,10 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
         <TabsPanel value="preview">
           <div className="flex justify-center overflow-hidden rounded-xl bg-muted p-2">
             <iframe
-              className={`${frameHeight} max-w-full rounded-lg bg-background transition-[width] duration-300 motion-reduce:transition-none`}
+              className={clsx(
+                frameHeight,
+                'max-w-full rounded-lg bg-background transition-[width] duration-300 motion-reduce:transition-none'
+              )}
               // The frame reads the site's mode when it loads, so reload it when the mode changes.
               key={isDark ? 'dark' : 'light'}
               loading="lazy"

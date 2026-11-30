@@ -18,6 +18,7 @@ import { ATOM63_FLYOUT_TRANSITION_CSS } from '../../lib/motion'
 import { AppearancePanel } from './appearance-panel'
 import type { AppearanceSectionId } from './appearance-panel'
 import type { PersonalizationController } from '../core/types'
+import { cn } from '../../lib/cn'
 
 const DEFAULT_SHORTCUT_LABEL = 'Cmd+,'
 const FLYOUT_CLOSED_TRANSFORM = 'translate3d(0, calc(100% + 0.75rem), 0)'
@@ -197,7 +198,7 @@ export function AppearanceMenu({
             style={getMenuMotionStyle(visible, reduceMotion)}
           >
             <Frame
-              className={`bg-muted/78 shadow-xl backdrop-blur-2xl ${panelClassName ?? ''}`}
+              className={cn('bg-muted/78 shadow-xl backdrop-blur-2xl', panelClassName ?? '')}
               style={{ maxHeight: 'min(86svh, 42rem)' }}
             >
               <FramePanel className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background/84 p-0 backdrop-blur-xl">

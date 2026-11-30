@@ -68,7 +68,7 @@ export function CopyButton({
 
   return (
     <Button
-      className={`${copied ? styles.copied : ''} ${className ?? ''}`}
+      className={[copied ? styles.copied : '', className ?? ''].filter(Boolean).join(' ')}
       disabled={disabled}
       onClick={handleClick}
       size={resolvedSize}

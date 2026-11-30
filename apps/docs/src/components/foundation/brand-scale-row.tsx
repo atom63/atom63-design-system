@@ -1,5 +1,6 @@
 import { BRAND_SCALES, NEUTRAL_SCALES } from '../../foundation/token-meta'
 import { FoundationPreviewPanel } from './preview-panel'
+import { clsx } from 'clsx'
 
 const BRAND_500: Record<string, string> = {
   b1: 'bg-b1-500',
@@ -27,7 +28,7 @@ export function BrandScaleRow() {
           key={id}
           className="flex items-center gap-3 rounded-md border border-border bg-background/70 p-2.5"
         >
-          <div className={`size-8 shrink-0 rounded-sm border border-border ${BRAND_500[id]}`} />
+          <div className={clsx('size-8 shrink-0 rounded-sm border border-border', BRAND_500[id])} />
           <div>
             <p className="font-mono text-xs text-foreground">{id}</p>
             <p className="text-xs text-muted-foreground">{label}</p>
@@ -47,7 +48,7 @@ export function NeutralScaleRow() {
           key={id}
           className="flex items-center gap-3 rounded-md border border-border bg-background/70 p-2.5"
         >
-          <div className={`size-8 shrink-0 rounded-sm border border-border ${NEUTRAL_9[id]}`} />
+          <div className={clsx('size-8 shrink-0 rounded-sm border border-border', NEUTRAL_9[id])} />
           <div>
             <p className="font-mono text-xs text-foreground">{id}</p>
             <p className="text-xs text-muted-foreground">{label}</p>

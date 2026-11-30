@@ -73,7 +73,7 @@ function MobileMenu({ nav }: { nav: NavItem[] }) {
                   <Link
                     activeOptions={{ exact: item.to === '/' }}
                     activeProps={{ 'aria-current': 'page', className: 'text-foreground' }}
-                    className={`${linkClassName} block text-base`}
+                    className={[linkClassName, 'block text-base'].filter(Boolean).join(' ')}
                     to={item.to}
                   >
                     {item.label}
