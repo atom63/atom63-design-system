@@ -77,11 +77,11 @@
   },
   "summary": {
     "sourceFamilies": 85,
-    "sourceExports": 675,
+    "sourceExports": 677,
     "sourceTierCounts": {
       "monitor-high-risk": 79,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 371,
+      "beta-supported-core": 373,
       "beta-supported-composition-conditional": 194
     },
     "sourceActionCounts": {
@@ -659,11 +659,11 @@
       "source": "./components/avatar",
       "family": "components/avatar",
       "kind": "component-family",
-      "totalExports": 11,
+      "totalExports": 12,
       "valueExports": 7,
-      "typeExports": 4,
+      "typeExports": 5,
       "tierCounts": {
-        "beta-supported-core": 10,
+        "beta-supported-core": 11,
         "preview-experimental-candidate": 1
       },
       "dominantTier": "beta-supported-core",
@@ -2355,11 +2355,11 @@
       "source": "./components/spot",
       "family": "components/spot",
       "kind": "component-family",
-      "totalExports": 2,
+      "totalExports": 3,
       "valueExports": 1,
-      "typeExports": 1,
+      "typeExports": 2,
       "tierCounts": {
-        "beta-supported-core": 2
+        "beta-supported-core": 3
       },
       "dominantTier": "beta-supported-core",
       "blockingTier": "beta-supported-core",
@@ -2371,7 +2371,7 @@
         "external packed-consumer smoke",
         "dependency and public type compatibility review"
       ],
-      "notableSymbols": ["Spot", "SpotProps"],
+      "notableSymbols": ["Spot", "SpotHue", "SpotProps"],
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {

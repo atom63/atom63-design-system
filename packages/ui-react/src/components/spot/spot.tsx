@@ -68,3 +68,5 @@ export function Spot({
     </div>
   )
 }
+
+export type { SpotHue }
