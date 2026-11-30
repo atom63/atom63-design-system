@@ -100,6 +100,13 @@ export const rules = [
       'the component passed is your own code, and whether it spreads the props it receives shows only when it renders.',
   },
   {
+    id: 'two-way-transitions',
+    rule: 'When one view hands over to another (a command list and a chat, a list and its detail, two tab panels), give every element that leaves an exit and every element that arrives an entry, in both directions. Exits are short and do not stagger; entries fade or rise in, groups may stagger; the exit and the entry overlap so the container is never empty. Under reduced motion the swap is instant.',
+    why: 'A hard cut on one side of a transition reads as a glitch, and the way back is as visible as the way there; designing only the forward trip leaves half the transition broken. An empty container between views reads as a load.',
+    unchecked:
+      'which elements leave and arrive is a render-time fact the source does not show; it is left to review, with recorded frames of both directions.',
+  },
+  {
     id: 'accessible-by-default',
     rule: 'Keep the native semantics components render (buttons, links, labels, dialogs) and give every icon-only control an accessible name.',
     why: 'Assistive technology reads the roles, states and names those elements carry.',
