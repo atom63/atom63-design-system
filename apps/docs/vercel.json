@@ -90,12 +90,12 @@
     },
     {
       "source": "/architecture/architecture-appearance-ui",
-      "destination": "/themes/appearance-ui",
+      "destination": "/docs/appearance-ui",
       "statusCode": 301
     },
     {
       "source": "/architecture/architecture-appearance-ui.md",
-      "destination": "/themes/appearance-ui.md",
+      "destination": "/docs/appearance-ui.md",
       "statusCode": 301
     },
     {
@@ -270,12 +270,12 @@
     },
     {
       "source": "/foundations/foundation-personalization",
-      "destination": "/themes/personalization",
+      "destination": "/docs/personalization",
       "statusCode": 301
     },
     {
       "source": "/foundations/foundation-personalization.md",
-      "destination": "/themes/personalization.md",
+      "destination": "/docs/personalization.md",
       "statusCode": 301
     },
     {
@@ -440,22 +440,22 @@
     },
     {
       "source": "/themes/theme-extending",
-      "destination": "/themes/extending",
+      "destination": "/docs/extending",
       "statusCode": 301
     },
     {
       "source": "/themes/theme-extending.md",
-      "destination": "/themes/extending.md",
+      "destination": "/docs/extending.md",
       "statusCode": 301
     },
     {
       "source": "/themes/theme-system",
-      "destination": "/themes/system",
+      "destination": "/docs/theme-system",
       "statusCode": 301
     },
     {
       "source": "/themes/theme-system.md",
-      "destination": "/themes/system.md",
+      "destination": "/docs/theme-system.md",
       "statusCode": 301
     },
     {
@@ -466,6 +466,56 @@
     {
       "source": "/components/component-overview.md",
       "destination": "/components.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/appearance-ui",
+      "destination": "/docs/appearance-ui",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/appearance-ui.md",
+      "destination": "/docs/appearance-ui.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/extending",
+      "destination": "/docs/extending",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/extending.md",
+      "destination": "/docs/extending.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/overview",
+      "destination": "/docs/theming",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/overview.md",
+      "destination": "/docs/theming.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/personalization",
+      "destination": "/docs/personalization",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/personalization.md",
+      "destination": "/docs/personalization.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/system",
+      "destination": "/docs/theme-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/system.md",
+      "destination": "/docs/theme-system.md",
       "statusCode": 301
     },
     {

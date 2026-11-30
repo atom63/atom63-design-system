@@ -4,6 +4,7 @@ import {
   DEFAULT_DOC_AREA,
   DEFAULT_DOC_SLUG,
   DOC_AREA_DEFAULTS,
+  DOC_AREA_IDS,
   type DocAreaId,
   isDocAreaId,
   isLegacyDocAreaId,
@@ -45,7 +46,11 @@ export function resolveDocTarget(areaOrSlug?: string, segment?: string): Resolve
       return { area: areaOrSlug, slug: DOC_AREA_DEFAULTS[areaOrSlug] }
     }
     const current = slugCandidatesForAddress(areaOrSlug, segment).find(slug => slug in PAGES)
-    const slug = current ?? pageSlug(segment)
+    // A page that moved to another area keeps its last segment (`/themes/personalization`).
+    const moved = DOC_AREA_IDS.flatMap(area => slugCandidatesForAddress(area, segment)).find(
+      slug => slug in PAGES
+    )
+    const slug = current ?? pageSlug(segment) ?? moved
     return slug ? target(slug) : { area: areaOrSlug, slug: DOC_AREA_DEFAULTS[areaOrSlug] }
   }
 

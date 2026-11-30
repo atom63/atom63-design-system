@@ -57,8 +57,9 @@ describe('areaForSlug', () => {
     expect(areaForSlug('foundation-colors')).toBe('docs')
     expect(areaForSlug('pattern-inform')).toBe('docs')
     expect(areaForSlug('decision-adr-0005-themes-as-axes')).toBe('docs')
-    expect(areaForSlug('foundation-personalization')).toBe('themes')
-    expect(areaForSlug('architecture-appearance-ui')).toBe('themes')
+    expect(areaForSlug('foundation-personalization')).toBe('docs')
+    expect(areaForSlug('architecture-appearance-ui')).toBe('docs')
+    expect(areaForSlug('theme-builder')).toBe('themes')
     expect(areaForSlug('pattern-templates')).toBe('blocks')
     expect(areaForSlug('component-button')).toBe('components')
     expect(areaForSlug('component-sidebar')).toBe('components')
@@ -75,6 +76,7 @@ describe('DOC_AREAS', () => {
       'Get started',
       'Guides',
       'Foundations',
+      'Theming',
       'Packages',
       'Architecture',
     ])
@@ -112,8 +114,8 @@ describe('page addresses', () => {
     expect(pathForSlug('component-button')).toBe('/components/button')
     expect(pathForSlug('pattern-templates')).toBe('/blocks')
     expect(pathForSlug('theme-builder')).toBe('/themes')
-    expect(pathForSlug('theme-overview')).toBe('/themes/overview')
-    expect(pathForSlug('foundation-personalization')).toBe('/themes/personalization')
+    expect(pathForSlug('theme-overview')).toBe('/docs/theming')
+    expect(pathForSlug('foundation-personalization')).toBe('/docs/personalization')
   })
 
   it('are unique and resolve back to their page', () => {
@@ -135,8 +137,9 @@ describe('old addresses', () => {
     expect(resolveDocTarget('foundations').slug).toBe('foundation-designing-in-code')
     expect(resolveDocTarget('architecture').slug).toBe('architecture-overview')
     expect(resolveDocTarget('system').slug).toBe('home')
+    expect(resolveDocTarget('themes', 'personalization').slug).toBe('foundation-personalization')
     expect(resolveDocTarget('foundations', 'foundation-personalization')).toEqual({
-      area: 'themes',
+      area: 'docs',
       slug: 'foundation-personalization',
     })
   })
@@ -147,11 +150,11 @@ describe('old addresses', () => {
       slug: 'component-contract',
     })
     expect(resolveDocTarget('architecture', 'architecture-theme-system')).toEqual({
-      area: 'themes',
+      area: 'docs',
       slug: 'theme-system',
     })
     expect(resolveDocTarget('architecture', 'architecture-implementation-status')).toEqual({
-      area: 'themes',
+      area: 'docs',
       slug: 'foundation-personalization',
     })
     const movedThemePages = [
