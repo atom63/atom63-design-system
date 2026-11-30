@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "Atom63UI",
-  "symbolCount": 583,
+  "symbolCount": 596,
   "symbols": [
     {
       "id": "s:8Atom63UI10AtomAmountV",
@@ -1192,6 +1192,76 @@
       "path": "AtomTextField.body",
       "declaration": "var body: some View { get }",
       "source": "AtomTextField.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastToneO",
+      "kind": "swift.enum",
+      "path": "AtomToastTone",
+      "declaration": "enum AtomToastTone",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastToneO4infoyA2CmF",
+      "kind": "swift.enum.case",
+      "path": "AtomToastTone.info",
+      "declaration": "case info",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastToneO5erroryA2CmF",
+      "kind": "swift.enum.case",
+      "path": "AtomToastTone.error",
+      "declaration": "case error",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastToneO7defaultyA2CmF",
+      "kind": "swift.enum.case",
+      "path": "AtomToastTone.default",
+      "declaration": "case `default`",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastToneO7loadingyA2CmF",
+      "kind": "swift.enum.case",
+      "path": "AtomToastTone.loading",
+      "declaration": "case loading",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastToneO7successyA2CmF",
+      "kind": "swift.enum.case",
+      "path": "AtomToastTone.success",
+      "declaration": "case success",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastToneO7warningyA2CmF",
+      "kind": "swift.enum.case",
+      "path": "AtomToastTone.warning",
+      "declaration": "case warning",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastViewV",
+      "kind": "swift.struct",
+      "path": "AtomToastView",
+      "declaration": "struct AtomToastView",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastViewV4bodyQrvp",
+      "kind": "swift.property",
+      "path": "AtomToastView.body",
+      "declaration": "var body: some View { get }",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomToastViewVyAcA0cD0Vcfc",
+      "kind": "swift.init",
+      "path": "AtomToastView.init(_:)",
+      "declaration": "init(_ toast: AtomToast)",
+      "source": "AtomToast.swift"
     },
     {
       "id": "s:8Atom63UI13AtomTrackToneO",
@@ -3028,10 +3098,10 @@
       "source": "AtomSyncStatusView.swift"
     },
     {
-      "id": "s:8Atom63UI18AtomSyncStatusViewV6intentAcA0cD6IntentO_tcfc",
+      "id": "s:8Atom63UI18AtomSyncStatusViewV6intent5labelAcA0cD6IntentO_SSSgtcfc",
       "kind": "swift.init",
-      "path": "AtomSyncStatusView.init(intent:)",
-      "declaration": "init(intent: AtomSyncIntent)",
+      "path": "AtomSyncStatusView.init(intent:label:)",
+      "declaration": "init(intent: AtomSyncIntent, label: String? = nil)",
       "source": "AtomSyncStatusView.swift"
     },
     {
@@ -4050,10 +4120,17 @@
       "source": "AtomToast.swift"
     },
     {
-      "id": "s:8Atom63UI9AtomToastV11systemImageSSvp",
+      "id": "s:8Atom63UI9AtomToastV11systemImageSSSgvp",
       "kind": "swift.property",
       "path": "AtomToast.systemImage",
-      "declaration": "let systemImage: String",
+      "declaration": "let systemImage: String?",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI9AtomToastV15defaultDurations0F0VvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomToast.defaultDuration",
+      "declaration": "static let defaultDuration: Duration",
       "source": "AtomToast.swift"
     },
     {
@@ -4064,10 +4141,17 @@
       "source": "AtomToast.swift"
     },
     {
-      "id": "s:8Atom63UI9AtomToastV2id7message11systemImage7variantAC10Foundation4UUIDV_S2SAA0cD7VariantOtcfc",
+      "id": "s:8Atom63UI9AtomToastV2id7message4tone11systemImage7variant8durationAC10Foundation4UUIDV_SSAA0cD4ToneOSSSgAA0cD7VariantOs8DurationVSgtcfc",
       "kind": "swift.init",
-      "path": "AtomToast.init(id:message:systemImage:variant:)",
-      "declaration": "init(id: UUID = UUID(), message: String, systemImage: String = \"checkmark.circle.fill\", variant: AtomToastVariant = .standard)",
+      "path": "AtomToast.init(id:message:tone:systemImage:variant:duration:)",
+      "declaration": "init(id: UUID = UUID(), message: String, tone: AtomToastTone = .default, systemImage: String? = nil, variant: AtomToastVariant = .standard, duration: Duration? = AtomToast.defaultDuration)",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI9AtomToastV4toneAA0cD4ToneOvp",
+      "kind": "swift.property",
+      "path": "AtomToast.tone",
+      "declaration": "let tone: AtomToastTone",
       "source": "AtomToast.swift"
     },
     {
@@ -4082,6 +4166,13 @@
       "kind": "swift.property",
       "path": "AtomToast.variant",
       "declaration": "let variant: AtomToastVariant",
+      "source": "AtomToast.swift"
+    },
+    {
+      "id": "s:8Atom63UI9AtomToastV8durations8DurationVSgvp",
+      "kind": "swift.property",
+      "path": "AtomToast.duration",
+      "declaration": "let duration: Duration?",
       "source": "AtomToast.swift"
     }
   ],
@@ -5049,6 +5140,81 @@
     {
       "source": "s:8Atom63UI13AtomTextFieldV4bodyQrvp",
       "target": "s:8Atom63UI13AtomTextFieldV",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO",
+      "target": "external:CaseIterable",
+      "kind": "conformsTo"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO",
+      "target": "external:Equatable",
+      "kind": "conformsTo"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO",
+      "target": "external:Hashable",
+      "kind": "conformsTo"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO",
+      "target": "external:RawRepresentable",
+      "kind": "conformsTo"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO",
+      "target": "external:Sendable",
+      "kind": "conformsTo"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO4infoyA2CmF",
+      "target": "s:8Atom63UI13AtomToastToneO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO5erroryA2CmF",
+      "target": "s:8Atom63UI13AtomToastToneO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO7defaultyA2CmF",
+      "target": "s:8Atom63UI13AtomToastToneO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO7loadingyA2CmF",
+      "target": "s:8Atom63UI13AtomToastToneO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO7successyA2CmF",
+      "target": "s:8Atom63UI13AtomToastToneO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastToneO7warningyA2CmF",
+      "target": "s:8Atom63UI13AtomToastToneO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastViewV",
+      "target": "external:Sendable",
+      "kind": "conformsTo"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastViewV",
+      "target": "external:View",
+      "kind": "conformsTo"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastViewV4bodyQrvp",
+      "target": "s:8Atom63UI13AtomToastViewV",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomToastViewVyAcA0cD0Vcfc",
+      "target": "s:8Atom63UI13AtomToastViewV",
       "kind": "memberOf"
     },
     {
@@ -6927,7 +7093,7 @@
       "kind": "memberOf"
     },
     {
-      "source": "s:8Atom63UI18AtomSyncStatusViewV6intentAcA0cD6IntentO_tcfc",
+      "source": "s:8Atom63UI18AtomSyncStatusViewV6intent5labelAcA0cD6IntentO_SSSgtcfc",
       "target": "s:8Atom63UI18AtomSyncStatusViewV",
       "kind": "memberOf"
     },
@@ -7962,7 +8128,12 @@
       "kind": "conformsTo"
     },
     {
-      "source": "s:8Atom63UI9AtomToastV11systemImageSSvp",
+      "source": "s:8Atom63UI9AtomToastV11systemImageSSSgvp",
+      "target": "s:8Atom63UI9AtomToastV",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI9AtomToastV15defaultDurations0F0VvpZ",
       "target": "s:8Atom63UI9AtomToastV",
       "kind": "memberOf"
     },
@@ -7972,7 +8143,12 @@
       "kind": "memberOf"
     },
     {
-      "source": "s:8Atom63UI9AtomToastV2id7message11systemImage7variantAC10Foundation4UUIDV_S2SAA0cD7VariantOtcfc",
+      "source": "s:8Atom63UI9AtomToastV2id7message4tone11systemImage7variant8durationAC10Foundation4UUIDV_SSAA0cD4ToneOSSSgAA0cD7VariantOs8DurationVSgtcfc",
+      "target": "s:8Atom63UI9AtomToastV",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI9AtomToastV4toneAA0cD4ToneOvp",
       "target": "s:8Atom63UI9AtomToastV",
       "kind": "memberOf"
     },
@@ -7983,6 +8159,11 @@
     },
     {
       "source": "s:8Atom63UI9AtomToastV7variantAA0cD7VariantOvp",
+      "target": "s:8Atom63UI9AtomToastV",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI9AtomToastV8durations8DurationVSgvp",
       "target": "s:8Atom63UI9AtomToastV",
       "kind": "memberOf"
     }
