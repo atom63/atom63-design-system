@@ -44,7 +44,7 @@ export function AgentDemo() {
   const runtime = useOwnedAgentRuntime(() =>
     createAgentRuntime({ getSystemPrompt: () => 'You are a demo.', transport: cannedTransport })
   )
-  const state = useSyncExternalStore(runtime.subscribe, runtime.getState)
+  const state = useSyncExternalStore(runtime.subscribe, runtime.getState, runtime.getState)
   const chrome = useAgentChromeController({ runtime })
   const composerStatus =
     state.status === 'submitted' || state.status === 'streaming' ? state.status : 'idle'
@@ -267,7 +267,7 @@ import { useSyncExternalStore } from 'react'
 
 function Chat() {
   const runtime = useOwnedAgentRuntime(() => createAgentRuntime({ getSystemPrompt, transport }))
-  const state = useSyncExternalStore(runtime.subscribe, runtime.getState)
+  const state = useSyncExternalStore(runtime.subscribe, runtime.getState, runtime.getState)
   // Render state.messages, bind state.draft to the input, call runtime.send on submit.
 }
 ```

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @atom63/ui-foundation build && vite",
-    "build": "pnpm --filter @atom63/ui-foundation build && tsc -b && vite build",
+    "build": "pnpm --filter @atom63/ui-foundation build && tsc -b && vite build && pnpm build:prerender",
+    "build:prerender": "vite build --ssr src/entry-server.tsx --outDir dist-server --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "lint": "eslint . --cache --max-warnings 1",
