@@ -24,5 +24,5 @@ Tailwind.
   `InformFlyoutStack` and the icon, media and dismiss slots. Controlled components, usable without
   the runtime.
 
-See the design system's [Inform pattern page](https://system.atom63.io/patterns/pattern-inform) for
+See the design system's [Inform pattern page](https://system.atom63.io/docs/inform) for
 the message model, the arbiter and when to use each surface.

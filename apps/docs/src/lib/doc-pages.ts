@@ -1,14 +1,11 @@
 import { type ComponentType, type LazyExoticComponent, lazy } from 'react'
 import type { DocAreaId, PageSection } from './doc-taxonomy'
 import {
-  areaForSection,
+  areaSectionSlugs,
   DOC_AREA_DEFAULTS,
   DOC_AREA_IDS,
   DOC_AREA_LABELS,
-  DOC_AREA_SECTIONS,
   labelFromSlug,
-  parsePageSection,
-  sortSlugs,
 } from './doc-taxonomy'
 import {
   componentCatalogGroups,
@@ -24,15 +21,12 @@ const authoredPageSlugs = new Set(Object.keys(pageModules).map(slugFromPath))
 export type { DocAreaId, PageSection }
 export {
   areaForSlug,
-  DOC_NAV_DOMAIN_IDS,
-  DOC_NAV_DOMAINS,
   DOC_AREA_DEFAULTS,
   DOC_AREA_IDS,
   DOC_AREA_LABELS,
   isDocAreaId,
-  navDomainForArea,
+  pathForSlug,
 } from './doc-taxonomy'
-export type { DocNavDomainId } from './doc-taxonomy'
 
 export type NavItem = {
   area: DocAreaId
@@ -61,130 +55,67 @@ export function isAuthoredPageSlug(slug: string): boolean {
   return authoredPageSlugs.has(slug)
 }
 
-function buildSectionItems() {
-  const buckets: Record<PageSection, NavItem[]> = {
-    architecture: [],
-    component: [],
-    decision: [],
-    foundation: [],
-    pattern: [],
-    start: [],
-    theme: [],
-  }
+/** Every page the site has: the authored MDX pages and one generated page per catalog component. */
+const ALL_PAGE_SLUGS = [
+  ...new Set([
+    ...authoredPageSlugs,
+    ...componentCatalogItems.map(item => componentDocSlug(item.slug)),
+  ]),
+]
 
-  for (const path of Object.keys(pageModules)) {
-    const slug = slugFromPath(path)
-    const section = parsePageSection(slug)
-    if (!section) {
-      continue
-    }
-
-    buckets[section].push({
-      area: areaForSection(section),
-      label: labelFromSlug(slug),
-      slug,
-    })
-  }
-
-  for (const item of componentCatalogItems) {
-    const slug = componentDocSlug(item.slug)
-    if (buckets.component.some(candidate => candidate.slug === slug)) {
-      continue
-    }
-
-    buckets.component.push({
-      area: 'components',
-      label: labelFromSlug(slug),
-      slug,
-    })
-  }
-
-  return buckets
+function navItem(area: DocAreaId, slug: string): NavItem {
+  return { area, label: labelFromSlug(slug), slug }
 }
 
-function sortItems(section: PageSection, items: NavItem[]): NavItem[] {
-  const bySlug = new Map(items.map(item => [item.slug, item]))
-  return sortSlugs(
-    section,
-    items.map(item => item.slug)
-  ).flatMap(slug => {
-    const item = bySlug.get(slug)
-    return item ? [item] : []
-  })
-}
-
-function itemsWithoutDefault(items: NavItem[], defaultSlug: string) {
-  return items.filter(item => item.slug !== defaultSlug)
-}
-
-function sectionsWithItems(title: string, items: NavItem[]): NavSection[] {
-  return items.length === 0 ? [] : [{ title, items }]
-}
-
-function areaSection(
-  buckets: Record<PageSection, NavItem[]>,
-  section: PageSection,
-  title: string,
-  defaultSlug: string
-): NavSection[] {
-  return sectionsWithItems(
-    title,
-    sortItems(section, itemsWithoutDefault(buckets[section], defaultSlug))
-  )
-}
-
-function docArea(
-  buckets: Record<PageSection, NavItem[]>,
-  id: DocAreaId,
-  sections: ReadonlyArray<readonly [PageSection, string]>
-): DocArea {
+function docArea(id: DocAreaId): DocArea {
   const defaultSlug = DOC_AREA_DEFAULTS[id]
   return {
     defaultSlug,
     id,
     label: DOC_AREA_LABELS[id],
-    sections: sections.flatMap(([section, title]) =>
-      areaSection(buckets, section, title, defaultSlug)
-    ),
+    sections: areaSectionSlugs(id, ALL_PAGE_SLUGS)
+      .filter(section => section.slugs.length > 0)
+      .map(section => ({
+        title: section.title,
+        items: section.slugs.map(slug => navItem(id, slug)),
+      })),
     startLabel: labelFromSlug(defaultSlug),
   }
 }
 
-function componentDocArea(buckets: Record<PageSection, NavItem[]>): DocArea {
-  const defaultSlug = DOC_AREA_DEFAULTS.components
-  const componentItems = new Map(buckets.component.map(item => [item.slug, item]))
+/** Components: the overview pages, then the catalog by group. */
+function componentDocArea(): DocArea {
+  const area = docArea('components')
   const catalogSlugs = new Set(componentCatalogItems.map(item => componentDocSlug(item.slug)))
-  const contractItems = sortItems(
-    'component',
-    buckets.component.filter(item => item.slug !== defaultSlug && !catalogSlugs.has(item.slug))
-  )
-  const catalogSections = componentCatalogGroups.flatMap(group => {
-    const items = group.items.flatMap(item => {
-      const navItem = componentItems.get(componentDocSlug(item.slug))
-      return navItem ? [navItem] : []
-    })
-    return sectionsWithItems(group.title, items)
-  })
-
-  return {
-    defaultSlug,
-    id: 'components',
-    label: DOC_AREA_LABELS.components,
-    sections: [...sectionsWithItems('Contract', contractItems), ...catalogSections],
-    startLabel: labelFromSlug(defaultSlug),
+  const listed = new Set(area.sections.flatMap(section => section.items.map(item => item.slug)))
+  const unlisted = ALL_PAGE_SLUGS.filter(
+    slug => slug.startsWith('component-') && !catalogSlugs.has(slug) && !listed.has(slug)
+  ).sort()
+  const [overview, ...rest] = area.sections
+  const overviewSection: NavSection = {
+    title: overview?.title ?? 'Overview',
+    items: [...(overview?.items ?? []), ...unlisted.map(slug => navItem('components', slug))],
   }
+  const catalogSections = componentCatalogGroups.flatMap(group =>
+    group.items.length === 0
+      ? []
+      : [
+          {
+            title: group.title,
+            items: group.items.map(item => navItem('components', componentDocSlug(item.slug))),
+          },
+        ]
+  )
+
+  return { ...area, sections: [overviewSection, ...rest, ...catalogSections] }
 }
 
 function buildDocAreas(): Record<DocAreaId, DocArea> {
-  const buckets = buildSectionItems()
-
   return {
-    architecture: docArea(buckets, 'architecture', DOC_AREA_SECTIONS.architecture),
-    components: componentDocArea(buckets),
-    foundations: docArea(buckets, 'foundations', DOC_AREA_SECTIONS.foundations),
-    patterns: docArea(buckets, 'patterns', DOC_AREA_SECTIONS.patterns),
-    start: docArea(buckets, 'start', DOC_AREA_SECTIONS.start),
-    themes: docArea(buckets, 'themes', DOC_AREA_SECTIONS.themes),
+    blocks: docArea('blocks'),
+    components: componentDocArea(),
+    docs: docArea('docs'),
+    themes: docArea('themes'),
   }
 }
 
@@ -217,19 +148,9 @@ export type DocNavEntry = NavItem & { sectionTitle: string }
 
 /** Sidebar reading order for one area, flattened for breadcrumbs and prev/next. */
 function flattenArea(area: DocArea): DocNavEntry[] {
-  const start: DocNavEntry = {
-    area: area.id,
-    label: area.startLabel,
-    sectionTitle: 'Start here',
-    slug: area.defaultSlug,
-  }
-
-  const rest = area.sections.flatMap(section =>
+  return area.sections.flatMap(section =>
     section.items.map(item => ({ ...item, sectionTitle: section.title }))
   )
-
-  // The site home is the default page of the Get started area.
-  return [start, ...rest.filter(item => item.slug !== area.defaultSlug)]
 }
 
 const AREA_READING_ORDER = Object.fromEntries(

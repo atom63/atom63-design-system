@@ -30,7 +30,7 @@ const docsQueries = [
   'Ask the design system before writing UI. Its documentation is published for agents:',
   '',
   '- `https://system.atom63.io/llms.txt` lists every page with a one-line summary.',
-  '- Every page has a Markdown twin at its path plus `.md`, for example `https://system.atom63.io/components/component-dialog.md`. A component page gives the import line, the contract (axes, defaults, slots, states, web and iOS) and related components.',
+  '- Every page has a Markdown twin at its path plus `.md`, for example `https://system.atom63.io/components/dialog.md`. A component page gives the import line, the contract (axes, defaults, slots, states, web and iOS) and related components.',
   '- Start each screen from the closest page or block template: `https://system.atom63.io/r/registry.json` lists them with a description each, and `npx shadcn add https://system.atom63.io/r/<id>.json` installs one with the blocks it uses.',
   '- Start from a component that exists before writing markup of your own.',
 ]

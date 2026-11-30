@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test'
 /** The pages people land on, by the name their screenshots take. */
 const PAGES = {
   landing: '/',
-  installation: '/start/start-installation',
-  'theme-builder': '/themes/theme-builder',
-  templates: '/patterns/pattern-templates',
+  installation: '/docs/installation',
+  'theme-builder': '/themes',
+  templates: '/blocks',
 } as const
 
 /** A phone, a laptop and a large desktop screen. */

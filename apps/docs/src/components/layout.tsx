@@ -4,12 +4,7 @@ import { Container } from '@atom63/ui-react/layout'
 import { Link } from '@tanstack/react-router'
 import { Moon, Sun } from 'lucide-react'
 import type { ReactNode } from 'react'
-import {
-  DOC_NAV_DOMAIN_IDS,
-  DOC_NAV_DOMAINS,
-  type DocAreaId,
-  navDomainForArea,
-} from '../lib/doc-pages'
+import { DOC_AREA_IDS, DOC_AREA_LABELS, type DocAreaId } from '../lib/doc-pages'
 import { pathForDoc } from '../lib/doc-routing'
 import { site } from '../lib/site-meta'
 import { useDocScrollRestoration } from '../lib/use-doc-scroll-restoration'
@@ -18,12 +13,6 @@ import { DesignSystemAppearanceMenu } from './appearance/design-system-appearanc
 import { DocsSearch } from './docs-search'
 import { NavSidebar } from './nav-sidebar'
 import { clsx } from 'clsx'
-
-/** Pages that get their own header link, beside the documentation sections. */
-const HEADER_PAGES: ReadonlyArray<{ area: DocAreaId; label: string; slug: string }> = [
-  { area: 'patterns', label: 'Templates', slug: 'pattern-templates' },
-  { area: 'themes', label: 'Themes', slug: 'theme-builder' },
-]
 
 type LayoutProps = {
   activeArea: DocAreaId
@@ -42,8 +31,6 @@ export function Layout({
   sidebar,
 }: LayoutProps) {
   const { isDark, toggle } = useTheme()
-  const activeDomain = navDomainForArea(activeArea)
-  const activeHeaderPage = HEADER_PAGES.find(page => page.slug === activeSection)?.slug
   const scrollKey = pathForDoc(activeArea, activeSection)
 
   useDocScrollRestoration(scrollKey)
@@ -80,27 +67,13 @@ export function Layout({
                 aria-label="Documentation sections"
                 className="ml-1 hidden scrollbar-none items-center gap-1 overflow-x-auto md:flex"
               >
-                {DOC_NAV_DOMAIN_IDS.map(domainId => {
-                  const domain = DOC_NAV_DOMAINS[domainId]
-                  const isActive = activeDomain === domainId && !activeHeaderPage
-
-                  return (
-                    <HeaderNavLink
-                      isActive={isActive}
-                      key={domainId}
-                      to={pathForDoc(domain.defaultArea)}
-                    >
-                      {domain.label}
-                    </HeaderNavLink>
-                  )
-                })}
-                {HEADER_PAGES.map(page => (
+                {DOC_AREA_IDS.map(areaId => (
                   <HeaderNavLink
-                    isActive={activeHeaderPage === page.slug}
-                    key={page.slug}
-                    to={pathForDoc(page.area, page.slug)}
+                    isActive={!hideSidebar && activeArea === areaId}
+                    key={areaId}
+                    to={pathForDoc(areaId)}
                   >
-                    {page.label}
+                    {DOC_AREA_LABELS[areaId]}
                   </HeaderNavLink>
                 ))}
               </nav>

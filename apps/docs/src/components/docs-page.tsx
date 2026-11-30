@@ -1,6 +1,7 @@
 import { MdxPageSkeleton, PageTableOfContents } from '@atom63/mdx/blocks'
 import { Container, Page, ReaderLayout, Section } from '@atom63/ui-react/layout'
-import { Suspense } from 'react'
+import { useLocation, useNavigate } from '@tanstack/react-router'
+import { Suspense, useEffect } from 'react'
 import { componentSlugFromDocSlug } from '../lib/component-catalog'
 import { DEFAULT_DOC_SLUG, pathForDoc, resolveDocTarget } from '../lib/doc-routing'
 import { DOC_AREA_DEFAULTS, getDocNavigation, isAuthoredPageSlug, PAGES } from '../lib/doc-pages'
@@ -36,9 +37,18 @@ export function DocsPage({ area, slug }: DocsPageProps) {
       ? componentSlugFromDocSlug(activeTarget.slug)
       : null
   const pagePath = pathForDoc(activeTarget.area, activeTarget.slug)
+  const location = useLocation()
+  const navigate = useNavigate()
   const markdownPath = pagePath === '/' ? '/index.md' : `${pagePath}.md`
 
   useHashScroll(activeTarget.slug)
+
+  // An old address (`/components/component-button`, `/start`) shows the page and moves to its current address.
+  useEffect(() => {
+    if (location.pathname !== pagePath) {
+      void navigate({ hash: location.hash, replace: true, to: pagePath })
+    }
+  }, [location.hash, location.pathname, navigate, pagePath])
 
   return (
     <Page noPadding render={<div />}>
