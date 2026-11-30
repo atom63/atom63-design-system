@@ -1,0 +1,141 @@
+# Next.js
+
+Set up Atom63 in a Next.js app that uses the App Router. Components render in Server Components, the mode is set before the first paint, and dialogs and menus follow the same mode as the page.
+
+## Requirements
+
+Atom63 needs React 19.2 or later, so use Next.js 16 or later. Next.js 15 ships React 19.1, and its build fails on an import from React that 19.1 does not have.
+
+## 1. Create the app and install
+
+```bash
+pnpm create next-app@latest my-app --app --ts
+cd my-app
+pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
+```
+
+`react-hook-form` is a peer dependency of `@atom63/ui-react`. Install it even if the app has no forms.
+
+## 2. Paint the page from tokens
+
+Replace the contents of `app/globals.css` with a `body` rule that takes its colors and font from tokens:
+
+```css
+/* app/globals.css */
+body {
+  margin: 0;
+  background-color: var(--a63-surface-page);
+  color: var(--a63-text-primary);
+  font-family: var(--a63-font-app);
+}
+```
+
+If the app uses Tailwind CSS v4, use the stack in [With Tailwind CSS](/docs/installation#with-tailwind-css) instead of the single stylesheet import below, and keep the `body` rule.
+
+## 3. Add a theme provider
+
+`createThemeProvider` keeps the choice of light, dark or system, stores it, and updates the class on `<html>`. It uses state, so it lives in a Client Component:
+
+```tsx
+// app/theme-provider.tsx
+'use client'
+
+import { createThemeProvider } from '@atom63/ui-react/theme'
+
+export const { ThemeProvider, useTheme } = createThemeProvider({
+  storageKey: 'app-theme',
+  defaultTheme: 'system',
+  modes: ['light', 'dark', 'system'],
+})
+```
+
+## 4. Set up the root layout
+
+Import the stylesheet, put the mode and theme on `<html>`, and add a script that applies the stored mode before the page paints:
+
+```tsx
+// app/layout.tsx
+import '@atom63/ui-react/styles.css'
+import './globals.css'
+
+import type { ReactNode } from 'react'
+
+import { ThemeProvider } from './theme-provider'
+
+const modeScript = `try{var m=localStorage.getItem('app-theme')||'system';var d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(d?'dark':'light')}catch(e){}`
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html className="light" data-a63-theme="modern" lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+- **The mode lives on `<html>`.** Dialogs, menus and toasts render at the end of `<body>`. On `<html>`, they read the same mode as the page; on a wrapper inside `<body>`, a dark page would open a light dialog.
+- **The script runs before the first paint.** The server cannot know the visitor's choice, so it renders `light`, and the script switches to the stored or system mode before anything shows.
+- **`suppressHydrationWarning`** tells React that the class on `<html>` may differ from the server markup. It applies to that element only.
+- **The storage key** in the script must match `storageKey` in the provider.
+
+## 5. Render components
+
+Components render in Server Components, with no `'use client'`:
+
+```tsx
+// app/page.tsx
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input } from '@atom63/ui-react'
+
+import { ModeToggle } from './mode-toggle'
+
+export default function Page() {
+  return (
+    <main>
+      <Card>
+        <CardHeader>
+          <Badge>Beta</Badge>
+          <CardTitle>Invite a collaborator</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Input aria-label="Email address" placeholder="you@example.com" type="email" />
+          <Button type="button" variant="primary">
+            Send invite
+          </Button>
+        </CardContent>
+      </Card>
+      <ModeToggle />
+    </main>
+  )
+}
+```
+
+Anything that handles an event or reads the theme is a Client Component:
+
+```tsx
+// app/mode-toggle.tsx
+'use client'
+
+import { Button } from '@atom63/ui-react'
+
+import { useTheme } from './theme-provider'
+
+export function ModeToggle() {
+  const { isDark, toggleTheme } = useTheme()
+  return (
+    <Button onClick={toggleTheme} type="button" variant="outline">
+      {isDark ? 'Light mode' : 'Dark mode'}
+    </Button>
+  )
+}
+```
+
+## Next steps
+
+- [Dark mode](/docs/dark-mode): system mode, nested dark regions and the Tailwind `dark:` variant.
+- [Theme builder](/themes): pick a theme, brand color, surface, radius and font.
+- [Browse the components](/components): a live preview, the code and the contract for each.

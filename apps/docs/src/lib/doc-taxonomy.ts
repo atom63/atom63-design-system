@@ -22,6 +22,13 @@ export const NAV_LABEL_OVERRIDES: Record<string, string> = {
   'architecture-appearance-ui': 'Appearance UI',
   'architecture-overview': 'Overview',
   'start-ai-agents': 'For AI agents',
+  'start-cli': 'CLI and MCP',
+  'start-installation-nextjs': 'Next.js',
+  'start-installation-swiftui': 'SwiftUI',
+  'start-installation-vite': 'Vite',
+  'foundation-accessibility': 'Accessibility',
+  'foundation-overview': 'Overview',
+  'theme-dark-mode': 'Dark mode',
   'component-overview': 'Overview',
   'decision-adrs': 'Decision records',
   'decision-adr-0001-base-ui-primitive-layer': 'ADR 0001: Base UI primitives',
@@ -61,7 +68,16 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
   docs: [
     {
       title: 'Get started',
-      slugs: ['home', 'start-installation', 'start-ai-agents', 'architecture-changelog'],
+      slugs: [
+        'home',
+        'start-installation',
+        'start-installation-vite',
+        'start-installation-nextjs',
+        'start-installation-swiftui',
+        'start-ai-agents',
+        'start-cli',
+        'architecture-changelog',
+      ],
     },
     {
       title: 'Guides',
@@ -76,6 +92,7 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
     {
       title: 'Foundations',
       slugs: [
+        'foundation-overview',
         'foundation-colors',
         'foundation-surface-model',
         'foundation-typography',
@@ -84,12 +101,14 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
         'foundation-z-index',
         'foundation-motion',
         'foundation-interaction-states',
+        'foundation-accessibility',
       ],
     },
     {
       title: 'Theming',
       slugs: [
         'theme-overview',
+        'theme-dark-mode',
         'theme-system',
         'foundation-personalization',
         'architecture-appearance-ui',
@@ -165,6 +184,7 @@ export const LEGACY_DOC_SLUG_ALIASES: Record<string, string> = {
 const ADDRESS_SLUG_OVERRIDES: Record<string, string> = {
   'architecture-overview': 'architecture',
   'decision-adrs': 'decisions',
+  'foundation-overview': 'foundations',
   'pattern-layout': 'page-layout',
   'pattern-templates': 'templates',
   'theme-overview': 'theming',

@@ -1,0 +1,155 @@
+# CLI and MCP
+
+`@atom63/cli` answers questions about the design system: which component to use, what props it takes, what a token resolves to, which template to start from. People run it as the `atom63` command; coding agents reach it as the same command or as an MCP server. Both read an index bundled in the package, so they need no network, no build and no API key.
+
+[For AI agents](/docs/ai-agents) covers how to set an agent up. This page is the full reference.
+
+## Install
+
+```bash
+pnpm add -D @atom63/cli@beta
+pnpm exec atom63 component button
+```
+
+Or run it without installing:
+
+```bash
+npx -y @atom63/cli@beta component button
+```
+
+## Commands
+
+| Command | Answers |
+| --- | --- |
+| `atom63 build [idea]` | A kit for what you are building: the closest page templates and blocks, the components they need, the foundation and the rules. For a phone screen it leads with `AppView layout="phone"`; for a dense screen it adds compact density. With no idea, the build playbook. |
+| `atom63 search <words>` | One ranked list of components, templates, docs pages, story examples, tokens and public API names. |
+| `atom63 component <slug>` | The import line, guidance per variant, size and state, the contract (axes, defaults, slots, states, web and iOS), related components and examples. |
+| `atom63 example <slug> [story]` | A story's code with its imports, as a known-good sample. With no story, the first story, and the names of the others. |
+| `atom63 template [id]` | With no id, the page and block templates. With an id, its source and that of the blocks it uses. |
+| `atom63 copy <id> <dir>` | Copies a template and the blocks it uses into `dir`, keeping the layout so imports resolve. Existing files are left alone. |
+| `atom63 token <name or words>` | A token by CSS variable, or the tokens that match some words: values per theme and mode, Figma path and Swift name. |
+| `atom63 api <name>` | A JavaScript export or a SwiftUI type with its import line and docs, or an entry point such as `@atom63/ui-react/media` with everything it exports. |
+| `atom63 docs <slug>` | A page of this site as Markdown. |
+| `atom63 rules` | The rules for building UI with the system, each with its reason. |
+| `atom63 agents` | The section for a project's `AGENTS.md`: how to query the system and the rules, between markers so it can be regenerated. |
+| `atom63 manifest` | Every command with its arguments, flags and response types. |
+| `atom63 mcp` | Starts the MCP server on stdio. |
+
+### Flags
+
+| Flag | On | Does |
+| --- | --- | --- |
+| `--json` | Every command | Prints a typed envelope instead of text. |
+| `--kind` | `search` | Only one kind: `component`, `template`, `token`, `doc`, `example` or `api`. |
+| `--limit` | `search` | The most results to return. |
+| `--kind` | `template` | Only `page` or `block` templates. |
+| `--force` | `copy` | Overwrite files that already exist. |
+| `--variant` | `agents` | `cli` (the default) points agents at the CLI and MCP server; `docs` points them at this site, for projects that cannot run the CLI. |
+
+## JSON output
+
+With `--json`, every answer is a `{ type, data }` envelope, so a script can switch on `type`:
+
+```bash
+atom63 search button --limit 2 --json
+```
+
+```json
+{
+  "type": "search.results",
+  "data": {
+    "query": "button",
+    "results": [
+      {
+        "kind": "component",
+        "id": "button",
+        "label": "Button",
+        "summary": "Button is the shared action primitive and defaults to safe non-submit behavior.",
+        "next": "atom63 component button"
+      }
+    ]
+  }
+}
+```
+
+A failed query returns an envelope of type `error`, with a code, a message and, where it can guess, suggestions:
+
+```json
+{
+  "type": "error",
+  "data": {
+    "code": "component.not_found",
+    "message": "No component \"buton\".",
+    "suggestions": ["button"]
+  }
+}
+```
+
+## Exit codes and errors
+
+| Exit code | Means |
+| --- | --- |
+| `0` | An answer. |
+| `1` | The query found nothing, such as an unknown component or token. |
+| `2` | The command line is wrong: an unknown command, a missing argument or a bad flag. |
+
+| Error code | Raised when |
+| --- | --- |
+| `usage.unknown_command` | The command does not exist. |
+| `usage.missing_argument` | A required argument is missing. |
+| `usage.invalid_flag` | A flag is unknown or its value is not allowed. |
+| `search.empty_query` | `search` got no words. |
+| `search.unknown_kind` | `search --kind` named a kind that does not exist. |
+| `component.not_found` | No component has that slug. |
+| `example.none` | The component has no stories. |
+| `example.not_found` | The component has no story by that name. |
+| `token.empty_query` | `token` got no name or words. |
+| `token.not_found` | No token matches. |
+| `docs.not_found` | No page has that slug. |
+| `template.not_found` | No template has that id. |
+| `api.not_found` | No export, type or entry point has that name. |
+
+Text output goes to stdout on success and stderr on failure. JSON output always goes to stdout.
+
+## MCP server
+
+`atom63 mcp` serves the commands as MCP tools over stdio, one tool per command, with the same arguments. Each result carries the readable text as `content` and the typed envelope as `structuredContent`.
+
+Add it to Claude Code:
+
+```bash
+claude mcp add atom63 -- npx -y @atom63/cli@beta mcp
+```
+
+Other hosts take the same command in their server settings. In a JSON config, such as a project's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "atom63": {
+      "command": "npx",
+      "args": ["-y", "@atom63/cli@beta", "mcp"]
+    }
+  }
+}
+```
+
+The tools are read-only and marked so with `readOnlyHint`, so hosts can run them without asking. `copy` is not served because it writes files; an agent runs it through the CLI.
+
+To offer only some tools, list them in `ATOM63_MCP_TOOLS`:
+
+```json
+{
+  "mcpServers": {
+    "atom63": {
+      "command": "npx",
+      "args": ["-y", "@atom63/cli@beta", "mcp"],
+      "env": { "ATOM63_MCP_TOOLS": "build,component,token,rules" }
+    }
+  }
+}
+```
+
+## Versions
+
+The index is built from the same sources as the packages it describes, and released with them. Keep `@atom63/cli` on the same beta as `@atom63/ui-react`, so its answers match the components the app installs.
