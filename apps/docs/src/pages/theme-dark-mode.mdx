@@ -59,9 +59,9 @@ The provider runs after the page loads, so on its own a dark-mode visitor sees a
 
 Keep the key the same as the provider's `storageKey`. The `try` covers browsers that block storage. In a server-rendered app, the server cannot know the choice, so it renders one mode and the script corrects it: add `suppressHydrationWarning` to `<html>` so React accepts the difference. The [Next.js guide](/docs/installation-nextjs) shows this in a root layout.
 
-## Native controls and scrollbars
+## Controls the browser draws
 
-Scrollbars, date pickers and other controls the browser draws follow the CSS `color-scheme` property, not the tokens. Set it with the mode so they turn dark too:
+Scrollbars take their colors from tokens. Date and time pickers, the options of a native `<select>`, autofill and the canvas behind an overscroll are drawn by the browser and follow the CSS `color-scheme` property instead. Set it with the mode so they turn dark too:
 
 ```css
 html.light {
