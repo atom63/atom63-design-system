@@ -65,12 +65,13 @@
   block-size: 44%;
 }
 
-/* orbit: a large disc behind a tilted tile, a satellite and a dot */
+/* orbit: a large disc behind a tilted tile, a satellite and a dot, all inside
+   the plate */
 .a63-Spot[data-composition='orbit'] .a63-Spot-shape[data-shape='1'] {
-  inset-block-start: -14%;
-  inset-inline-start: -14%;
-  inline-size: 62%;
-  block-size: 62%;
+  inset-block-start: 8%;
+  inset-inline-start: 8%;
+  inline-size: 50%;
+  block-size: 50%;
   opacity: 0.85;
 }
 
@@ -84,10 +85,10 @@
 }
 
 .a63-Spot[data-composition='orbit'] .a63-Spot-shape[data-shape='3'] {
-  inset-block-start: 50%;
-  inset-inline-start: 72%;
-  inline-size: 36%;
-  block-size: 36%;
+  inset-block-start: 54%;
+  inset-inline-start: 62%;
+  inline-size: 30%;
+  block-size: 30%;
   opacity: 0.9;
 }
 

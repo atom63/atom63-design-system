@@ -52,7 +52,7 @@ export function PhoneOnboarding() {
           >
             Continue
           </Button>
-          <Button className="w-full" size="lg" type="button" variant="ghost">
+          <Button className="w-full" size="lg" tone="muted" type="button" variant="ghost">
             I already have an account
           </Button>
         </div>
@@ -67,7 +67,7 @@ export function PhoneOnboarding() {
         </>
       }
     >
-      <Carousel className="flex flex-col gap-6 px-6 pt-2 pb-4" setApi={setApi}>
+      <Carousel className="flex min-h-full flex-col justify-center gap-6 px-6 py-4" setApi={setApi}>
         <CarouselContent>
           {steps.map(step => (
             <CarouselItem className="flex flex-col items-center gap-6" key={step.title}>
@@ -76,8 +76,8 @@ export function PhoneOnboarding() {
                 data-replication="illustration"
                 hues={step.hues}
               />
-              <div className="flex flex-col gap-2 text-center">
-                <h2 className="text-title-1-strong">{step.title}</h2>
+              <div className="flex flex-col gap-3 text-center">
+                <h2 className="text-title-1-strong text-balance">{step.title}</h2>
                 <p className="text-muted-foreground text-body">{step.body}</p>
               </div>
             </CarouselItem>
