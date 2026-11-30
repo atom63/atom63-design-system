@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { DOC_AREA_LABELS, isDocAreaId } from '../src/lib/doc-taxonomy'
 import { site } from '../src/lib/site-meta'
 import {
   firstParagraph,
@@ -9,6 +10,7 @@ import {
   readUiReactIndexSource,
   type DocEntry,
 } from './llms-txt'
+import { ogImagePng } from './og-image'
 
 export type PageMeta = { description: string; title: string }
 
@@ -56,7 +58,21 @@ function escapeAttribute(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 }
 
-/** The built `index.html` with one page's title, description, URL and canonical link. */
+/** Where a page's social card is served: `/og/themes/theme-builder.png`. */
+export function ogImagePath(route: string): string {
+  return `/og${route}.png`
+}
+
+/** The docs area a route belongs to, as its label: `/components/…` is "Components". */
+export function areaLabel(route: string): string | undefined {
+  const area = route.split('/')[1]
+  return isDocAreaId(area) ? DOC_AREA_LABELS[area] : undefined
+}
+
+/**
+ * The built `index.html` with one page's title, description, URL, canonical
+ * link and, for a docs page, its own social card.
+ */
 export function pageHtml(html: string, route: string, meta: PageMeta | null): string {
   const url = `${site.url}${route === '/' ? '' : route}`
   const title = meta ? `${meta.title} | ${site.name}` : site.name
@@ -72,6 +88,11 @@ export function pageHtml(html: string, route: string, meta: PageMeta | null): st
   page = set(page, /(<meta\s+property="og:image:alt"\s+content=")[^"]*"/, title)
   page = set(page, /(<meta\s+name="twitter:title"\s+content=")[^"]*"/, title)
   page = set(page, /(<meta\s+name="twitter:description"\s+content=")[^"]*"/, description)
+  if (meta) {
+    const image = `${site.url}${ogImagePath(route)}`
+    page = set(page, /(<meta\s+property="og:image"\s+content=")[^"]*"/, image)
+    page = set(page, /(<meta\s+name="twitter:image"\s+content=")[^"]*"/, image)
+  }
   return page.replace('</head>', `    <link rel="canonical" href="${url}" />\n  </head>`)
 }
 
@@ -91,7 +112,9 @@ export function robotsTxt(): string {
  * `virtual:atom63-page-meta` module the client applies on navigation, and,
  * in the build, one HTML file per route (`/themes/theme-builder.html`, served
  * as `/themes/theme-builder`) whose head already carries them, so link
- * previews and crawlers see the page rather than the site. Also writes
+ * previews and crawlers see the page rather than the site. Each docs page
+ * also gets a social card (`/og/<route>.png`) with its area, title and
+ * description; the landing page keeps the brand card. Also writes
  * `sitemap.xml` and `robots.txt`.
  */
 export function pageMetaPlugin(appRoot: string): Plugin {
@@ -138,6 +161,15 @@ export function pageMetaPlugin(appRoot: string): Plugin {
           await fs.writeFile(file, pageHtml(html, route, pageMeta))
         })
       )
+      // One card at a time: each render holds a full-size bitmap in memory.
+      for (const [route, pageMeta] of meta) {
+        const file = path.join(outDir, ogImagePath(route).slice(1))
+        await fs.mkdir(path.dirname(file), { recursive: true })
+        await fs.writeFile(
+          file,
+          await ogImagePng(appRoot, { eyebrow: areaLabel(route), ...pageMeta })
+        )
+      }
     },
   }
 }
