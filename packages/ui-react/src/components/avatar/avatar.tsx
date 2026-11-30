@@ -147,4 +147,4 @@ export function AvatarGroupCount({
 }
 
 export { AvatarPrimitive }
-export type { AvatarSize }
+export type { AvatarHue, AvatarSize }
