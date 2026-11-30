@@ -56,7 +56,7 @@ function AssistantCard() {
         <CardTitle>Assistant</CardTitle>
         <CardDescription>Release notes draft</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col justify-between gap-4">
+      <CardContent className="flex flex-1 flex-col justify-end gap-4">
         <ChatMessageList>
           <ChatMessage from="user">Summarize what changed in the last beta.</ChatMessage>
           <ChatMessage from="assistant">

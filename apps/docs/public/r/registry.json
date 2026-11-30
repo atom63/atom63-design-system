@@ -8,7 +8,7 @@
       "name": "app-view",
       "type": "registry:page",
       "title": "App view",
-      "description": "A full-window product view with no site header or footer, built on the AppView frame from @atom63/ui-react/layout: a top bar across the window, a side panel and the main region below it, and an optional bar docked at the bottom, such as a media player or a status bar. chrome=\"flush\" runs the columns to the window edges, split by borders, instead of rounded cards. layout=\"phone\" makes it a phone app screen: edge to edge, the top bar optional, safe-area aware, phone-sized type and controls (body 17px, 44px controls), and the tab-bar block docked at the bottom. overlay floats content over the main region, such as a scroll-to-bottom button. For a dense product view (a table, an inbox, an issue tracker, an admin dashboard, a file list), wrap it in <UIProvider density=\"compact\">. Import AppView; copy only the sample pages to adapt them.",
+      "description": "A full-window product view with no site header or footer, built on the `AppView` frame from `@atom63/ui-react/layout`: a top bar across the window, a side panel and the main region below it, and an optional bar docked at the bottom, such as a media player or a status bar. `chrome=\"flush\"` runs the columns to the window edges, split by borders, instead of rounded cards. `layout=\"phone\"` makes it a phone app screen: edge to edge, the top bar optional, safe-area aware, phone-sized type and controls (body 17px, 44px controls), and the `tab-bar` block docked at the bottom. `overlay` floats content over the main region, such as a scroll-to-bottom button. For a dense product view (a table, an inbox, an issue tracker, an admin dashboard, a file list), wrap it in `<UIProvider density=\"compact\">`. Import `AppView`; copy only the sample pages to adapt them.",
       "dependencies": [
         "@atom63/ui-react",
         "lucide-react"
@@ -55,7 +55,7 @@
       "name": "chat-page",
       "type": "registry:page",
       "title": "Chat page",
-      "description": "A full-page AI assistant: past conversations in the sidebar with a new chat button, the open conversation in a 48rem reading column with replies at its full width, and the one-row composer at the bottom of the same column. With no messages it is the start screen: a large greeting, the composer and suggestion chips. Uses the chat-panel block for the conversation; wire it to @atom63/agent or any runtime through props.",
+      "description": "A full-page AI assistant: past conversations in the sidebar with a new chat button, the open conversation in a 48rem reading column with replies at its full width, and the one-row composer at the bottom of the same column. With no messages it is the start screen: a large greeting, the composer and suggestion chips. Uses the `chat-panel` block for the conversation; wire it to `@atom63/agent` or any runtime through props.",
       "dependencies": [
         "@atom63/ui-foundation",
         "@atom63/ui-react",
@@ -231,7 +231,7 @@
       "name": "reading-page",
       "type": "registry:page",
       "title": "Reading page",
-      "description": "A long-form reading page for an article, a blog post or a docs page, built on ReaderLayout from @atom63/ui-react/layout: Page owns the main landmark, Container the width, Section the space around the document, and ReaderLayout a centred reading column with a table-of-contents rail beside it on wide screens. reserveAside keeps the column the same width on pages with no rail. Inside an app shell, give Page render={<div />} so the document keeps one main landmark.",
+      "description": "A long-form reading page for an article, a blog post or a docs page, built on `ReaderLayout` from `@atom63/ui-react/layout`: `Page` owns the main landmark, `Container` the width, `Section` the space around the document, and `ReaderLayout` a centred reading column with a table-of-contents rail beside it on wide screens. `reserveAside` keeps the column the same width on pages with no rail. Inside an app shell, give `Page` `render={<div />}` so the document keeps one main landmark.",
       "dependencies": [
         "@atom63/ui-react"
       ],
@@ -456,7 +456,7 @@
       "name": "chat-panel",
       "type": "registry:block",
       "title": "Chat panel",
-      "description": "An AI assistant beside the product: a side panel with a header, the transcript (user bubbles, plain assistant replies with tool steps, typing dots and copy and feedback actions), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. ChatThread is the same conversation without the panel, for a full page. Wire it to @atom63/agent or any runtime through props.",
+      "description": "An AI assistant beside the product: a side panel with a header, the transcript (user bubbles, plain assistant replies with tool steps, typing dots and copy and feedback actions), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. `ChatThread` is the same conversation without the panel, for a full page. Wire it to `@atom63/agent` or any runtime through props.",
       "dependencies": [
         "@atom63/ui-foundation",
         "@atom63/ui-react",
@@ -765,7 +765,7 @@
       "name": "tab-bar",
       "type": "registry:block",
       "title": "Tab bar",
-      "description": "The bottom navigation of a phone app: four or five destinations as an icon over a label, the current one marked with aria-current. Pass it to the AppView tabBar slot, which gives it the bottom safe-area inset.",
+      "description": "The bottom navigation of a phone app: four or five destinations as an icon over a label, the current one marked with `aria-current`. Pass it to the `AppView` `tabBar` slot, which gives it the bottom safe-area inset.",
       "dependencies": [],
       "registryDependencies": [],
       "categories": [
