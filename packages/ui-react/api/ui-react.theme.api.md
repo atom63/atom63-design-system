@@ -93,6 +93,7 @@ export interface AppearanceSectionProps {
     children: ReactNode;
     // (undocumented)
     title: string;
+    value?: ReactNode;
 }
 
 // @public (undocumented)
@@ -468,6 +469,7 @@ export interface VisualChoiceControlProps<T extends string> {
     className?: string;
     // (undocumented)
     columns?: 3 | 4;
+    hideLabels?: boolean;
     label: string;
     // (undocumented)
     onChange: (value: T) => void;
