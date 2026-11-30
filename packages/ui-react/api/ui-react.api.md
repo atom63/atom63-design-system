@@ -502,6 +502,8 @@ export interface AvatarGroupCountProps extends React$1.ComponentProps<'div'> {
     label?: string;
 }
 
+export { AvatarHue }
+
 // @public (undocumented)
 export function AvatarImage(input: AvatarPrimitive.Image.Props): React$1.ReactElement;
 
@@ -2819,6 +2821,8 @@ export function Spinner(input: React$1.ComponentProps<'svg'>): React$1.ReactElem
 
 // @public
 export function Spot(input: SpotProps): React$1.ReactElement;
+
+export { SpotHue }
 
 // @public (undocumented)
 export type SpotProps = React$1.ComponentProps<'div'> & {

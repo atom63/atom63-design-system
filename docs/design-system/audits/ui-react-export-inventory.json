@@ -48,7 +48,7 @@
   },
   "counts": {
     "rootValueExports": 450,
-    "rootTypeExports": 225,
+    "rootTypeExports": 227,
     "packageExportKeys": 89,
     "cssExportKeys": 81
   },
@@ -1040,6 +1040,10 @@
         },
         {
           "name": "AvatarGroupCountProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "AvatarHue",
           "proposedTier": "beta-supported-core"
         },
         {
@@ -3498,6 +3502,10 @@
         }
       ],
       "types": [
+        {
+          "name": "SpotHue",
+          "proposedTier": "beta-supported-core"
+        },
         {
           "name": "SpotProps",
           "proposedTier": "beta-supported-core"
