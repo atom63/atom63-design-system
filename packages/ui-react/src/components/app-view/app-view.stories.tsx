@@ -248,6 +248,21 @@ export const PhoneWithDockedBar: Story = {
 }
 
 /*
+ * barDividers="hidden": the top bar and the docked bar sit on the page with no
+ * hairline, for a screen such as onboarding.
+ */
+export const PhoneWithoutBarDividers: Story = {
+  args: {
+    barDividers: 'hidden',
+    bottomBar: <Player />,
+    children: <TrackList />,
+    layout: 'phone',
+    topBar: <TopBar />,
+  },
+  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),
+}
+
+/*
  * A phone screen with a docked bar, the tab bar and an overlay: the overlay
  * floats over the end of the main region, above the docked bar, and does not scroll.
  */

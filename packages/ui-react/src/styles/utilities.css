@@ -1266,6 +1266,9 @@
     line-height: 0;
     vertical-align: baseline;
   }
+  .font-\(family-name\:--a63-font-app\) {
+    font-family: var(--a63-font-app);
+  }
   .font-mono {
     font-family: var(--font-family-mono);
   }
@@ -1643,6 +1646,9 @@
   }
   .data-starting-style\:opacity-0[data-starting-style] {
     opacity: 0%;
+  }
+  .data-\[labels\=hidden\]\:min-h-16[data-labels="hidden"] {
+    min-height: calc(var(--spacing) * 16);
   }
   .data-\[state\=checked\]\:border-\[var\(--a63-action-primary\)\][data-state="checked"] {
     border-color: var(--a63-action-primary);

@@ -1,4 +1,5 @@
 import {
+  type AppViewBarDivider,
   type AppViewChrome,
   type AppViewLayout,
   type AppViewTopBarSpan,
@@ -25,6 +26,12 @@ export type AppViewProps = Omit<React.ComponentProps<'div'>, 'children'> & {
    * window edges, split by borders. `phone` is always flush.
    */
   chrome?: AppViewChrome
+  /**
+   * The hairlines that split a flush view's top bar and docked bar from the
+   * main region. `visible` (the default) draws them; `hidden` drops both, for a
+   * screen whose bars sit on the page, such as onboarding.
+   */
+  barDividers?: AppViewBarDivider
   /** The bar across the top. It takes the top safe-area inset. */
   topBar?: React.ReactNode
   /**
@@ -90,6 +97,7 @@ export function AppView({
   aside,
   asideLabel = 'Details',
   asideWidth,
+  barDividers = appViewContract.defaultBarDividers,
   bottomBar,
   bottomBarLabel = 'Bottom bar',
   children,
@@ -138,6 +146,7 @@ export function AppView({
       className={cn('a63-AppView', className)}
       data-a63-form-factor={layout === 'phone' ? 'phone' : undefined}
       data-aside={aside && isWindow ? '' : undefined}
+      data-bar-dividers={barDividers === 'hidden' ? 'hidden' : undefined}
       data-bottom-inset={bottomInset}
       data-chrome={layout === 'phone' ? 'flush' : chrome}
       data-layout={layout}

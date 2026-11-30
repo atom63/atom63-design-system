@@ -1,8 +1,9 @@
 'use client'
 
 import { type CSSProperties, useId } from 'react'
+import { Button } from '../../components/button'
 import { cn } from '../../lib/cn'
-import type { ColorMode, FontFamily, RadiusScale, TypeScale } from '../core/types'
+import type { ColorMode, FontFamily, RadiusScale, ThemeId, TypeScale } from '../core/types'
 
 /*
  * appearance-previews — the four rich preview visuals ported from the old
@@ -237,6 +238,24 @@ export function RadiusPreview({ radius, selected }: { radius: RadiusScale; selec
       data-slot="appearance-radius-preview"
     >
       <span className="block h-4 w-12" style={style} />
+    </span>
+  )
+}
+
+/* A theme card shows a small primary button drawn by that theme, so its radius, material and
+   type read at a glance. Only the theme attribute is set: the mode-independent part of the
+   theme (shape, material, font) applies, and colours keep following the page's mode. */
+export function ThemePreview({ theme }: { theme: ThemeId }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-12 w-full items-center justify-center font-(family-name:--a63-font-app)"
+      data-a63-theme={theme}
+      data-slot="appearance-theme-preview"
+    >
+      <Button render={<span />} size="xs" tabIndex={-1} variant="primary">
+        Aa
+      </Button>
     </span>
   )
 }

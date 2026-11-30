@@ -4,6 +4,7 @@
 
 ```ts
 
+import { AppViewBarDivider } from '@atom63/ui-foundation';
 import { AppViewChrome } from '@atom63/ui-foundation';
 import { AppViewLayout } from '@atom63/ui-foundation';
 import { AppViewTopBarSpan } from '@atom63/ui-foundation';
@@ -23,6 +24,7 @@ export type AppViewProps = Omit<React_2.ComponentProps<'div'>, 'children'> & {
     children: React_2.ReactNode;
     layout?: AppViewLayout;
     chrome?: AppViewChrome;
+    barDividers?: AppViewBarDivider;
     topBar?: React_2.ReactNode;
     topBarSpan?: AppViewTopBarSpan;
     rail?: React_2.ReactNode;

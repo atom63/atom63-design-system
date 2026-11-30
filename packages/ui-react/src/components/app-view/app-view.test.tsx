@@ -57,6 +57,17 @@ describe('AppView', () => {
     expect(slot(container, 'panel')).toBeNull()
   })
 
+  it('marks hidden bar dividers only when asked', () => {
+    const { container, rerender } = render(<AppView layout="phone">Main</AppView>)
+    expect(container.firstElementChild).not.toHaveAttribute('data-bar-dividers')
+    rerender(
+      <AppView barDividers="hidden" layout="phone">
+        Main
+      </AppView>
+    )
+    expect(container.firstElementChild).toHaveAttribute('data-bar-dividers', 'hidden')
+  })
+
   it('gives the bottom inset to the tab bar, else the docked bar, else the main region', () => {
     const owner = (ui: React.ReactElement) =>
       slot(render(ui).container, '')?.getAttribute('data-bottom-inset')

@@ -41,6 +41,7 @@ export function PhoneOnboarding() {
   const [api, setApi] = useState<CarouselApi>()
   return (
     <AppView
+      barDividers="hidden"
       bottomBar={
         <div className="flex flex-col gap-2 pt-2 pb-[max(env(safe-area-inset-bottom),1rem)]">
           <Button
