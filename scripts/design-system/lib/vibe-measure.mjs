@@ -17,7 +17,14 @@
  */
 import ts from 'typescript'
 
-import { declaredTokens, scanCss, scanSource } from './craft-rules.mjs'
+import {
+  declaredTokens,
+  scanCss,
+  scanSource,
+} from '../../../packages/eslint-plugin/src/core/craft.mjs'
+import { interactiveHtml } from '../../../packages/eslint-plugin/src/core/escapes.mjs'
+
+export { interactiveHtml }
 
 /** Files the measures read: source under `src/`, not declaration files. */
 export function isMeasuredFile(relative) {
@@ -93,21 +100,6 @@ export function findLiterals(relative, text) {
   const literalColors = [...outsideUtilities.matchAll(LITERAL_COLOR)].map(([match]) => match)
   return { paletteUtilities, literalColors }
 }
-
-/** HTML elements a person operates. Layout and text elements do not count. */
-export const interactiveHtml = new Set([
-  'a',
-  'button',
-  'details',
-  'dialog',
-  'form',
-  'input',
-  'label',
-  'option',
-  'select',
-  'summary',
-  'textarea',
-])
 
 /** Icon packages: their components are pictures, not UI the system could provide. */
 const iconPackages = /^(?:lucide-react|@radix-ui\/react-icons|react-icons)(?:\/|$)/

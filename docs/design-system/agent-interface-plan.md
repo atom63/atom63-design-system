@@ -32,7 +32,7 @@ reachable from one place:
 | Guidance and contract as Markdown | `component-docs.ts`, `component-contract.ts` (#60) | docs tests |
 | Tokens: CSS var, value, layer, Figma path, Swift name | `packages/styles/generated/atom63.tokens.json`, Swift map | `check:tokens`, `check:figma`, parity tests |
 | Examples | co-located `*.stories.tsx` in ui-react and mdx | Storybook render, axe and visual tests |
-| Craft rules | `scripts/design-system/lib/craft-rules.mjs` | `check:craft` |
+| Craft rules | `packages/eslint-plugin/src/core/craft.mjs` | `check:craft` |
 | Docs pages | `apps/docs` `llms.txt` and per-page `.md` | docs build |
 
 ## Reference: Astryx

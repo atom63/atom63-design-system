@@ -834,6 +834,15 @@ importers:
         specifier: workspace:*
         version: link:../cli
 
+  packages/eslint-plugin:
+    devDependencies:
+      eslint:
+        specifier: 10.15.0
+        version: 10.15.0(jiti@2.7.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   packages/figma:
     devDependencies:
       '@atom63/eslint-config':

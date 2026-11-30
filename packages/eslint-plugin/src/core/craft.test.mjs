@@ -10,7 +10,7 @@ import {
   scanCss,
   scanSource,
   tokenTiers,
-} from './craft-rules.mjs'
+} from './craft.mjs'
 
 const rules = found => found.map(({ rule, match, line }) => `${line} ${rule} ${match}`)
 

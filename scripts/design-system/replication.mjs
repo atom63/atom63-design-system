@@ -39,7 +39,7 @@ import axe from 'axe-core'
 import { chromium } from 'playwright'
 
 import { spawnServer, stopCommand } from './lib/command.mjs'
-import { roleTokens, tokenTiers } from './lib/craft-rules.mjs'
+import { roleTokens, tokenTiers } from '../../packages/eslint-plugin/src/core/craft.mjs'
 import {
   escapeRules,
   fidelity,

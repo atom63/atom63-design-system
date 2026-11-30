@@ -3,7 +3,7 @@
  * focus styles outside `:focus-visible`, focus rings drawn as box-shadows,
  * reads of `--a63-*` variables that do not exist, tokens painted outside
  * their role, and internal tokens used outside the component packages (see
- * lib/craft-rules.mjs).
+ * packages/eslint-plugin/src/core/craft.mjs).
  * A name is known when the token manifest lists it or any styles source or
  * scanned file declares it.
  *
@@ -28,7 +28,7 @@ import {
   scanCss,
   scanSource,
   tokenTiers,
-} from './lib/craft-rules.mjs'
+} from '../../packages/eslint-plugin/src/core/craft.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const baselinePath = path.join(root, 'docs/design-system/audits/craft-baseline.json')
