@@ -15,7 +15,7 @@ for (const [name, route] of Object.entries(PAGES)) {
   for (const width of WIDTHS) {
     test(`${name} at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
-      await page.goto(route, { waitUntil: 'networkidle' })
+      await page.goto(route, { waitUntil: 'load' })
       await page.locator('h1').first().waitFor()
       // A string, because this config is type-checked without the DOM library.
       await page.evaluate('document.fonts.ready.then(() => true)')
