@@ -2,6 +2,7 @@ import Testing
 
 @testable import Atom63UI
 
+@MainActor
 struct AtomListPatternTests {
   @Test
   func pageDotsClampToThePagesThereAre() {
@@ -9,6 +10,13 @@ struct AtomListPatternTests {
     #expect(AtomPageDots.page(1, count: 3) == 1)
     #expect(AtomPageDots.page(3, count: 3) == 2)
     #expect(AtomPageDots.page(2, count: 0) == 0)
+  }
+
+  @Test
+  func everySyncIntentHasItsOwnDefaultLabel() {
+    let labels = AtomSyncIntent.allCases.map(AtomSyncStatusView.defaultLabel(for:))
+    #expect(labels.allSatisfy { !$0.isEmpty })
+    #expect(Set(labels).count == AtomSyncIntent.allCases.count)
   }
 
   @Test

@@ -12,6 +12,21 @@ const items: TabBarItem[] = [
   { href: '#settings', icon: <Settings />, label: 'Settings' },
 ]
 
+const badgeItems: TabBarItem[] = [
+  { href: '#home', icon: <House />, label: 'Home' },
+  { badge: 120, href: '#search', icon: <Search />, label: 'Search' },
+  {
+    badge: 8,
+    badgeLabel: '8 waiting',
+    current: true,
+    href: '#library',
+    icon: <Library />,
+    label: 'Library',
+  },
+  { badge: true, href: '#profile', icon: <User />, label: 'Profile' },
+  { href: '#settings', icon: <Settings />, label: 'Settings' },
+]
+
 const meta = {
   title: 'UI React/TabBar',
   component: TabBar,
@@ -54,13 +69,20 @@ export const LongLabels: Story = {
   },
 }
 
+/** A count on Library, a capped count on Search and a dot on Profile. */
+export const Badges: Story = {
+  args: {
+    items: badgeItems,
+  },
+}
+
 export const Themes: Story = {
   render: args => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
-            <TabBar {...args} label={`Main (${theme} ${mode})`} />
+            <TabBar {...args} items={badgeItems} label={`Main (${theme} ${mode})`} />
           </UIProvider>
         ))
       )}

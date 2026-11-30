@@ -2866,6 +2866,8 @@ export function TabBar(input: TabBarProps): React$1.ReactElement;
 
 // @public (undocumented)
 export interface TabBarItem {
+    badge?: number | string | boolean;
+    badgeLabel?: string;
     current?: boolean;
     // (undocumented)
     href: string;

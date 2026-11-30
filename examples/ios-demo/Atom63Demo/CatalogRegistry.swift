@@ -47,6 +47,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
   case confirmationDialog
   case destinationLink
   case tabs
+  case tabBar
   case appBar
   case formField
   case textField
@@ -91,7 +92,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       .foundations
     case .button, .iconButton, .actionBar, .menu, .sheet, .confirmationDialog:
       .actions
-    case .destinationLink, .tabs, .appBar:
+    case .destinationLink, .tabs, .tabBar, .appBar:
       .navigation
     case .formField, .textField, .textEditor, .toggle, .picker, .search, .segmentedControl,
       .toggleGroup, .radioGroup, .slider, .datePicker, .formMessage:
@@ -120,6 +121,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .confirmationDialog: "Confirmation dialog"
     case .destinationLink: "Destination link"
     case .tabs: "Tabs"
+    case .tabBar: "Tab bar"
     case .formField: "Form field"
     case .textField: "Text field"
     case .textEditor: "Text editor"
@@ -172,6 +174,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .confirmationDialog: "exclamationmark.bubble"
     case .destinationLink: "arrow.up.right.square"
     case .tabs: "square.split.2x1"
+    case .tabBar: "dock.rectangle"
     case .formField: "rectangle.and.pencil.and.ellipsis"
     case .textField: "text.cursor"
     case .textEditor: "text.alignleft"
@@ -236,6 +239,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "Internal and external destinations that preserve native navigation and announce external behavior."
     case .tabs:
       "Peer destination or content selection with one visible selected state and associated content."
+    case .tabBar:
+      "App-level sections in a TabView, with a count badge on a destination that has waiting items."
     case .formField:
       "Label, control, support, focus, and error anatomy with standalone, grouped Form, and sheet presentation ownership."
     case .textField:
@@ -321,6 +326,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .confirmationDialog: "alert(_:isPresented:actions:message:)"
     case .destinationLink: "NavigationLink / Link"
     case .tabs: "AtomTabRow"
+    case .tabBar: "TabView"
     case .formField: "AtomFormField"
     case .textField: "AtomTextField"
     case .textEditor: "AtomTextEditor"
@@ -385,6 +391,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "NavigationLink(\"Project\", value: project)\nLink(\"Documentation\", destination: docsURL)"
     case .tabs:
       "AtomTabRow(\"Project sections\", selection: $section, tabs: [\n  AtomTab(\"Overview\", value: .overview),\n  AtomTab(\"Activity\", systemImage: \"clock\", value: .activity),\n])"
+    case .tabBar:
+      "TabView {\n  BoardView()\n    .tabItem { Label(\"Board\", systemImage: \"square.grid.2x2\") }\n    .badge(waitingCount)\n}"
     case .formField:
       "AtomFormField(\"Code\", supportingText: \"Six digits\") {\n  TextField(\"Code\", text: $code)\n}\n.atomFormPresentation(.grouped)"
     case .textField:

@@ -6,6 +6,7 @@ import { DocProviders } from '../components/doc-providers'
 import { Layout } from '../components/layout'
 import { usePageMeta } from '../hooks/use-page-meta'
 import { resolveDocTarget } from '../lib/doc-routing'
+import { SIDEBARLESS_AREAS } from '../lib/doc-taxonomy'
 import { site } from '../lib/site-meta'
 import { ThemeProvider } from '../theme'
 
@@ -36,7 +37,8 @@ function RootRoute() {
         <Layout
           activeArea={activeTarget.area}
           activeSection={activeTarget.slug}
-          hideSidebar={location.pathname === '/'}
+          hideSidebar={location.pathname === '/' || SIDEBARLESS_AREAS.has(activeTarget.area)}
+          isLanding={location.pathname === '/'}
         >
           <Outlet />
         </Layout>

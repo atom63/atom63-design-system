@@ -203,6 +203,7 @@ export type {
   AmountVisualArchetype,
 } from './components/amount/amount-contract'
 export {
+  appViewBarDividers,
   appViewChromes,
   appViewContract,
   appViewLayouts,
@@ -211,6 +212,7 @@ export {
   appViewVisualArchetypes,
 } from './components/app-view/app-view-contract'
 export type {
+  AppViewBarDivider,
   AppViewChrome,
   AppViewContract,
   AppViewLayout,

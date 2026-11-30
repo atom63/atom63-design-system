@@ -20,12 +20,14 @@ import { pathForDoc } from '../lib/doc-routing'
 import { clsx } from 'clsx'
 
 type NavSidebarProps = {
-  activeArea: DocAreaId
+  activeArea?: DocAreaId
   activeSection?: string
+  /** Only the links between areas, for a phone on a page without a sidebar. */
+  areaNavOnly?: boolean
 }
 
-export function NavSidebar({ activeArea, activeSection }: NavSidebarProps) {
-  const docArea = DOC_AREAS[activeArea]
+export function NavSidebar({ activeArea, activeSection, areaNavOnly = false }: NavSidebarProps) {
+  const docArea = activeArea && !areaNavOnly ? DOC_AREAS[activeArea] : undefined
 
   return (
     <Sidebar
@@ -35,24 +37,26 @@ export function NavSidebar({ activeArea, activeSection }: NavSidebarProps) {
     >
       <MobileAreaNav activeArea={activeArea} />
 
-      <SidebarContent className="docs-sidebar-content">
-        <ScrollArea
-          className="min-h-0 flex-1"
-          scrollFade
-          showScrollbarOnHover
-          viewportClassName="docs-sidebar-scroll-viewport pt-2"
-        >
-          <nav aria-label={`${docArea.label} pages`}>
-            {docArea.sections.map(section => (
-              <SidebarNavSection
-                activeSection={activeSection}
-                key={section.title}
-                section={section}
-              />
-            ))}
-          </nav>
-        </ScrollArea>
-      </SidebarContent>
+      {docArea ? (
+        <SidebarContent className="docs-sidebar-content">
+          <ScrollArea
+            className="min-h-0 flex-1"
+            scrollFade
+            showScrollbarOnHover
+            viewportClassName="docs-sidebar-scroll-viewport pt-2"
+          >
+            <nav aria-label={`${docArea.label} pages`}>
+              {docArea.sections.map(section => (
+                <SidebarNavSection
+                  activeSection={activeSection}
+                  key={section.title}
+                  section={section}
+                />
+              ))}
+            </nav>
+          </ScrollArea>
+        </SidebarContent>
+      ) : null}
     </Sidebar>
   )
 }
@@ -80,7 +84,7 @@ function SidebarNavSection({
   )
 }
 
-function MobileAreaNav({ activeArea }: { activeArea: DocAreaId }) {
+function MobileAreaNav({ activeArea }: { activeArea?: DocAreaId }) {
   const { isMobile } = useSidebar()
 
   if (!isMobile) return null

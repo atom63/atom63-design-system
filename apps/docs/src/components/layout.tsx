@@ -20,6 +20,8 @@ type LayoutProps = {
   activeSection?: string
   /** Leave out the docs navigation, for a full-width page such as the landing page. */
   hideSidebar?: boolean
+  /** The landing page, which belongs to no area. */
+  isLanding?: boolean
   sidebar?: ReactNode
 }
 
@@ -28,6 +30,7 @@ export function Layout({
   children,
   activeSection,
   hideSidebar = false,
+  isLanding = false,
   sidebar,
 }: LayoutProps) {
   const { isDark, toggle } = useTheme()
@@ -69,7 +72,7 @@ export function Layout({
               >
                 {DOC_AREA_IDS.map(areaId => (
                   <HeaderNavLink
-                    isActive={!hideSidebar && activeArea === areaId}
+                    isActive={!isLanding && activeArea === areaId}
                     key={areaId}
                     to={pathForDoc(areaId)}
                   >
@@ -132,11 +135,11 @@ export function Layout({
                 maxWidth="wider"
                 padding="none"
               >
-                {hideSidebar
-                  ? null
-                  : (sidebar ?? (
-                      <NavSidebar activeArea={activeArea} activeSection={activeSection} />
-                    ))}
+                {hideSidebar ? (
+                  <MobileAreaNavSidebar activeArea={isLanding ? undefined : activeArea} />
+                ) : (
+                  (sidebar ?? <NavSidebar activeArea={activeArea} activeSection={activeSection} />)
+                )}
                 <SidebarInset
                   className="docs-reading-canvas min-h-full min-w-0 overflow-visible"
                   id="design-system-main"
@@ -173,6 +176,12 @@ function HeaderNavLink({
       {children}
     </Link>
   )
+}
+
+/** A page without a sidebar still needs the area links on a phone, where the header hides them. */
+function MobileAreaNavSidebar({ activeArea }: { activeArea?: DocAreaId }) {
+  const { isMobile } = useSidebar()
+  return isMobile ? <NavSidebar activeArea={activeArea} areaNavOnly /> : null
 }
 
 function DocsSidebarToggle() {

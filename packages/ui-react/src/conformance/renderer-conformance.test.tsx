@@ -56,6 +56,7 @@ import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '../
 import { Skeleton } from '../components/skeleton'
 import { Slider } from '../components/slider'
 import { Switch } from '../components/switch'
+import { TabBar } from '../components/tab-bar'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '../components/tabs'
 import { Textarea } from '../components/textarea'
 import { Toaster } from '../components/toaster'
@@ -325,6 +326,21 @@ const verifiedEvidence = [
       'exposes-tab-labels',
       'exposes-selected-state',
       'associates-selection-with-visible-content',
+    ],
+    verifiesMotionRecipe: false,
+  },
+  {
+    contractId: 'tab-bar',
+    implementedStates: ['rest', 'current'],
+    verifiedSharedOutcomes: [
+      'one-destination-is-current',
+      'a-badge-shows-a-count-on-its-destination',
+      'a-zero-count-draws-no-badge',
+    ],
+    verifiedAccessibilityOutcomes: [
+      'names-each-destination',
+      'exposes-the-current-destination',
+      'reads-the-badge-with-its-destination',
     ],
     verifiesMotionRecipe: false,
   },
@@ -1162,6 +1178,26 @@ describe('React renderer conformance', () => {
     expect(onValueChange.mock.calls[0]?.[0]).toBe('activity')
     expect(screen.getByRole('tab', { name: 'Activity' })).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByText('Activity content')).toBeVisible()
+  })
+
+  it('verifies the tab bar marks one current destination and reads its badge', () => {
+    const { container } = render(
+      <TabBar
+        items={[
+          { badge: 8, current: true, href: '#board', icon: <svg />, label: 'Board' },
+          { badge: 0, href: '#inbox', icon: <svg />, label: 'Inbox' },
+          { href: '#me', icon: <svg />, label: 'Me' },
+        ]}
+      />
+    )
+
+    const board = screen.getByRole('link', { name: 'Board, 8' })
+    expect(board).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Inbox' })).not.toHaveAttribute('aria-current')
+    expect(screen.getByRole('link', { name: 'Me' })).not.toHaveAttribute('aria-current')
+    const badges = container.querySelectorAll('[data-slot="tab-bar-badge"]')
+    expect(badges).toHaveLength(1)
+    expect(board).toContainElement(badges[0] as HTMLElement)
   })
 
   it('verifies pagination state tones, announcements, and retry recovery', () => {
