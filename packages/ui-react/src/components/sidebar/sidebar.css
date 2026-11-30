@@ -145,6 +145,20 @@
   background-color: transparent;
   transition: width 200ms linear;
 }
+/* variant=sidebar: the gap paints the sidebar's fill and inner divider, so the
+   column runs the full height of a page taller than the viewport (the fixed
+   container covers only the viewport; a full-page capture, a print or an
+   overscroll shows what lies below it). Under data-side='right' the gap's
+   rotation puts the divider on the inner edge. */
+.a63-Sidebar-root[data-variant='sidebar'] .a63-Sidebar-gap {
+  box-sizing: border-box;
+  height: 100%;
+  border-inline-end: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg);
+}
+.a63-Sidebar-root[data-variant='sidebar'][data-collapsible='offcanvas'] .a63-Sidebar-gap {
+  border-inline-end-width: 0;
+}
 .a63-Sidebar-root[data-collapsible='offcanvas'] .a63-Sidebar-gap {
   width: 0;
 }

@@ -37,6 +37,7 @@ import {
   Plus,
   Settings,
   Users,
+  Wallet,
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -93,7 +94,7 @@ const compact = new Intl.NumberFormat('en-US', {
 
 function Kpi({ delta, label, up, value }: (typeof kpis)[number]) {
   return (
-    <Card data-replication="kpi" padding="none">
+    <Card data-replication="kpi" padding="none" variant="elevated">
       <CardContent padding="md">
         <Stat
           change={{
@@ -119,7 +120,23 @@ export function DesktopDashboard() {
           <SidebarHeader>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton render={<a href="#overview">Ledgerly</a>} size="lg" />
+                <SidebarMenuButton
+                  render={
+                    <a href="#overview">
+                      <Avatar hue="blue" shape="square" size="sm">
+                        <AvatarFallback>
+                          <Wallet aria-hidden />
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="truncate font-semibold">Ledgerly</span>
+                        <span className="text-muted-foreground truncate text-xs">Finance</span>
+                      </span>
+                    </a>
+                  }
+                  size="lg"
+                  tooltip="Ledgerly"
+                />
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarHeader>
@@ -194,7 +211,7 @@ export function DesktopDashboard() {
           </section>
 
           <div className="grid grid-cols-3 gap-4">
-            <Card className="col-span-2" padding="none">
+            <Card className="col-span-2" padding="none" variant="elevated">
               <CardContent className="flex flex-col gap-4" padding="md">
                 <div className="flex flex-col gap-1">
                   <CardTitle render={<h2 />}>Revenue</CardTitle>
@@ -214,7 +231,7 @@ export function DesktopDashboard() {
                 />
               </CardContent>
             </Card>
-            <Card padding="none">
+            <Card padding="none" variant="elevated">
               <CardContent className="flex flex-col gap-4" padding="md">
                 <div className="flex flex-col gap-1">
                   <CardTitle render={<h2 />}>Revenue by channel</CardTitle>
@@ -238,7 +255,7 @@ export function DesktopDashboard() {
             </Card>
           </div>
 
-          <Card padding="none">
+          <Card padding="none" variant="elevated">
             <CardContent className="flex flex-col gap-2" padding="md">
               <CardTitle render={<h2 />}>Recent transactions</CardTitle>
               <Table>

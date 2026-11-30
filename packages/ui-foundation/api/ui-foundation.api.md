@@ -694,6 +694,8 @@ export interface AvatarContract {
     // (undocumented)
     defaultSize: AvatarSize;
     // (undocumented)
+    hues: readonly AvatarHue[];
+    // (undocumented)
     rings: readonly AvatarRing[];
     // (undocumented)
     shapes: readonly AvatarShape[];
@@ -712,6 +714,7 @@ export const avatarContract: {
     defaultShape: "circle";
     defaultSize: "md";
     compositions: readonly ["standalone", "badge", "group"];
+    hues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
     rings: readonly ["unseen", "seen"];
     shapes: readonly ["circle", "square"];
     sizes: readonly ["xs", "sm", "md", "lg"];
@@ -719,6 +722,12 @@ export const avatarContract: {
     states: readonly ["loading", "loaded", "fallback"];
     visualArchetypes: readonly ["marker"];
 };
+
+// @public (undocumented)
+export type AvatarHue = (typeof avatarHues)[number];
+
+// @public (undocumented)
+export const avatarHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
 
 // @public (undocumented)
 export type AvatarRing = (typeof avatarRings)[number];
@@ -2272,7 +2281,7 @@ export const crossRendererContracts: readonly [{
     readonly sharedOutcomes: readonly ["accessible-name-is-preserved", "fallback-preserves-identity", "loading-does-not-expose-empty-image"];
     readonly accessibilityOutcomes: readonly ["exposes-accessible-name", "fallback-preserves-identity"];
     readonly platformAdaptations: {
-        readonly react: readonly ["Uses browser image loading and DOM fallback composition.", "The square shape and the ring are web-only for now."];
+        readonly react: readonly ["Uses browser image loading and DOM fallback composition.", "The square shape, the ring and the fallback hue are web-only for now."];
         readonly swiftUI: readonly ["Uses native image decoding and SwiftUI loading phases.", "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."];
     };
 }, {
