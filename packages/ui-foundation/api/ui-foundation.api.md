@@ -480,6 +480,12 @@ export type AnimatedCheckVisualArchetype = (typeof animatedCheckVisualArchetypes
 export const animatedCheckVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export type AppViewBarDivider = (typeof appViewBarDividers)[number];
+
+// @public (undocumented)
+export const appViewBarDividers: readonly ["visible", "hidden"];
+
+// @public (undocumented)
 export type AppViewChrome = (typeof appViewChromes)[number];
 
 // @public (undocumented)
@@ -488,7 +494,11 @@ export const appViewChromes: readonly ["inset", "flush"];
 // @public (undocumented)
 export interface AppViewContract {
     // (undocumented)
+    barDividers: readonly AppViewBarDivider[];
+    // (undocumented)
     chromes: readonly AppViewChrome[];
+    // (undocumented)
+    defaultBarDividers: AppViewBarDivider;
     // (undocumented)
     defaultChrome: AppViewChrome;
     // (undocumented)
@@ -510,9 +520,11 @@ export const appViewContract: {
     defaultLayout: "window";
     defaultChrome: "inset";
     defaultTopBarSpan: "window";
+    defaultBarDividers: "visible";
     layouts: readonly ["window", "phone"];
     chromes: readonly ["inset", "flush"];
     topBarSpans: readonly ["window", "main"];
+    barDividers: readonly ["visible", "hidden"];
     slots: readonly ["app-view", "app-view-top-bar", "app-view-body", "app-view-rail", "app-view-panel", "app-view-content", "app-view-main", "app-view-overlay", "app-view-aside", "app-view-bottom-bar", "app-view-tab-bar"];
     visualArchetypes: readonly ["surface"];
 };
