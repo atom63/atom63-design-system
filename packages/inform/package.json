@@ -62,8 +62,8 @@
   },
   "peerDependencies": {
     "@atom63/ui-react": "workspace:^",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@atom63/eslint-config": "workspace:*",

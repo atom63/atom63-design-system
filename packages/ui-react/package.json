@@ -184,8 +184,8 @@
     "tailwind-merge": "^3.7.1"
   },
   "peerDependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "react-hook-form": "^7.81.0"
   },
   "devDependencies": {

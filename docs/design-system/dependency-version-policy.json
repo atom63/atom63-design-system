@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "beta-policy-active-stable-pending",
   "supportedReact": {
-    "peerRange": "^19.1.0",
+    "peerRange": "^19.2.0",
     "testedVersion": "19.3.1",
     "packages": ["@atom63/ui-react"]
   },
