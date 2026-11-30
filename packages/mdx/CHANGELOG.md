@@ -1,5 +1,14 @@
 # @atom63/mdx
 
+## 0.4.0-beta.17
+
+### Patch Changes
+
+- [#440](https://github.com/atom63/atom63-design-system/pull/440) [`cb6ae1b`](https://github.com/atom63/atom63-design-system/commit/cb6ae1b0dfdc50101b6cb6e88189070e1c5960ef) Thanks [@atom63](https://github.com/atom63)! - Build class names with `cn()` or a joined array instead of template strings. `AppearanceMenu`'s `panelClassName` now merges through `cn()`, so it can override the panel's own fill and shadow classes.
+- Updated dependencies [[`cbb1046`](https://github.com/atom63/atom63-design-system/commit/cbb10468e9a4da216c7434782ff9948a9ab662ea), [`7f67c71`](https://github.com/atom63/atom63-design-system/commit/7f67c714b58a5ec7f763d0fff9bfb2f43cae4713), [`cb6ae1b`](https://github.com/atom63/atom63-design-system/commit/cb6ae1b0dfdc50101b6cb6e88189070e1c5960ef), [`3dfd57a`](https://github.com/atom63/atom63-design-system/commit/3dfd57a6eb663ee01668932a696d372578d0fcfd), [`17fadda`](https://github.com/atom63/atom63-design-system/commit/17fadda05a0f1f470a0062ff10dfc22e42c328db), [`218de41`](https://github.com/atom63/atom63-design-system/commit/218de41ddd069ba9ddecc653e8e51340c48e245a), [`cceec9f`](https://github.com/atom63/atom63-design-system/commit/cceec9f8d267b158f8cdcd7224bbfa87e11f84b7), [`218de41`](https://github.com/atom63/atom63-design-system/commit/218de41ddd069ba9ddecc653e8e51340c48e245a), [`40a67e0`](https://github.com/atom63/atom63-design-system/commit/40a67e04ccab532c34b28ecc582be3cc657bec60)]:
+  - @atom63/ui-react@0.2.0-beta.26
+  - @atom63/styles@0.1.0-beta.17
+
 ## 0.4.0-beta.16
 
 ### Patch Changes

@@ -14,4 +14,5 @@ export const publishedPackageDirs = [
   'packages/agent',
   'packages/widgets',
   'packages/cli',
+  'packages/create',
 ]

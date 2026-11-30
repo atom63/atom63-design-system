@@ -1,5 +1,32 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.26
+
+### Minor Changes
+
+- [#439](https://github.com/atom63/atom63-design-system/pull/439) [`cbb1046`](https://github.com/atom63/atom63-design-system/commit/cbb10468e9a4da216c7434782ff9948a9ab662ea) Thanks [@atom63](https://github.com/atom63)! - Add Spot, a small geometric illustration drawn from the category palette for onboarding steps, empty states and feature intros that have no artwork. It has three compositions (`orbit`, `stack`, `scatter`), a `square` or `wide` aspect, a `muted` or `none` plate, and up to three category `hues`. Children render as a centred mark on a raised tile. The shapes follow the theme and the mode and are hidden from assistive technology.
+
+- [#442](https://github.com/atom63/atom63-design-system/pull/442) [`7f67c71`](https://github.com/atom63/atom63-design-system/commit/7f67c714b58a5ec7f763d0fff9bfb2f43cae4713) Thanks [@atom63](https://github.com/atom63)! - Avatar takes a `hue`, one of the 18 category hues, which tints its fallback with the hue's subtle fill and text: a workspace or app mark in a sidebar header, or initials told apart by colour. The default stays neutral, and an image is unaffected. The hue is web-only for now, like the square shape.
+  
+  The desktop Sidebar (`variant="sidebar"`) now paints its fill and inner divider on the in-flow gap as well, so the column runs the full height of a page taller than the viewport instead of stopping at the bottom of the fixed panel.
+
+- [#435](https://github.com/atom63/atom63-design-system/pull/435) [`17fadda`](https://github.com/atom63/atom63-design-system/commit/17fadda05a0f1f470a0062ff10dfc22e42c328db) Thanks [@atom63](https://github.com/atom63)! - Item: `ItemMedia` takes a `hue` (one of the 18 category hues) that draws an `icon` media as a filled tile in that hue's subtle pair, the coloured icon of a settings row. New `ItemGroupLabel` and `ItemGroupDescription` are the caption above an inset `ItemGroup` and the note below it, in line with the row text.
+
+- [#432](https://github.com/atom63/atom63-design-system/pull/432) [`218de41`](https://github.com/atom63/atom63-design-system/commit/218de41ddd069ba9ddecc653e8e51340c48e245a) Thanks [@atom63](https://github.com/atom63)! - Item takes `unread` for a row the reader has not opened yet, as in an inbox: its title takes the strong weight and its ItemMeta leads with an accent dot. ItemMeta is a new slot for a short value at the end of the title line (a time, a date or a count) in secondary text; the title truncates before it.
+
+### Patch Changes
+
+- [#440](https://github.com/atom63/atom63-design-system/pull/440) [`cb6ae1b`](https://github.com/atom63/atom63-design-system/commit/cb6ae1b0dfdc50101b6cb6e88189070e1c5960ef) Thanks [@atom63](https://github.com/atom63)! - Build class names with `cn()` or a joined array instead of template strings. `AppearanceMenu`'s `panelClassName` now merges through `cn()`, so it can override the panel's own fill and shadow classes.
+
+- [#446](https://github.com/atom63/atom63-design-system/pull/446) [`3dfd57a`](https://github.com/atom63/atom63-design-system/commit/3dfd57a6eb663ee01668932a696d372578d0fcfd) Thanks [@atom63](https://github.com/atom63)! - Export the `AvatarHue` and `SpotHue` types, and lay an Avatar's hue fill over the page surface so its initials keep their contrast on a selected or hovered row.
+
+- [#448](https://github.com/atom63/atom63-design-system/pull/448) [`cceec9f`](https://github.com/atom63/atom63-design-system/commit/cceec9f8d267b158f8cdcd7224bbfa87e11f84b7) Thanks [@atom63](https://github.com/atom63)! - Spot's `orbit` composition keeps its disc and satellite inside the plate instead of cropping them at the edge.
+
+- [#432](https://github.com/atom63/atom63-design-system/pull/432) [`218de41`](https://github.com/atom63/atom63-design-system/commit/218de41ddd069ba9ddecc653e8e51340c48e245a) Thanks [@atom63](https://github.com/atom63)! - Switch draws its off state as a filled grey track with no outline, so off and on are the same pill in two colours. The track keeps 3:1 against the surface (WCAG 1.4.11) with `--a63-border-input`, and Terminal sets a neutral `--a63-selection-track-off` so an off switch no longer reads as on in the phosphor colour. Fixes [#422](https://github.com/ATOM63/atom63-design-system/issues/422).
+- Updated dependencies [[`cbb1046`](https://github.com/atom63/atom63-design-system/commit/cbb10468e9a4da216c7434782ff9948a9ab662ea), [`7f67c71`](https://github.com/atom63/atom63-design-system/commit/7f67c714b58a5ec7f763d0fff9bfb2f43cae4713), [`17fadda`](https://github.com/atom63/atom63-design-system/commit/17fadda05a0f1f470a0062ff10dfc22e42c328db), [`218de41`](https://github.com/atom63/atom63-design-system/commit/218de41ddd069ba9ddecc653e8e51340c48e245a), [`218de41`](https://github.com/atom63/atom63-design-system/commit/218de41ddd069ba9ddecc653e8e51340c48e245a), [`40a67e0`](https://github.com/atom63/atom63-design-system/commit/40a67e04ccab532c34b28ecc582be3cc657bec60)]:
+  - @atom63/ui-foundation@0.2.0-beta.16
+  - @atom63/styles@0.1.0-beta.17
+
 ## 0.2.0-beta.25
 
 ### Minor Changes

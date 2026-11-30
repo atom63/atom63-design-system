@@ -9,23 +9,24 @@
     "packages/agent/package.json",
     "packages/widgets/package.json",
     "packages/cli/package.json",
+    "packages/create/package.json",
     "docs/design-system/package-export-tiers.json"
   ],
   "summary": {
-    "packageCount": 8,
-    "publishableCount": 8,
+    "packageCount": 9,
+    "publishableCount": 9,
     "privateCount": 0,
     "packagesWithExports": 8,
-    "packagesWithFilesWhitelist": 8,
+    "packagesWithFilesWhitelist": 9,
     "packagesWithPeerDependencies": 5,
-    "packagesWithPublishAccess": 8
+    "packagesWithPublishAccess": 9
   },
   "packages": [
     {
       "directory": "packages/styles",
       "manifestPath": "packages/styles/package.json",
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.16",
+      "version": "0.1.0-beta.17",
       "private": false,
       "exports": {
         ".": "./src/index.css",
@@ -181,7 +182,7 @@
       "directory": "packages/ui-foundation",
       "manifestPath": "packages/ui-foundation/package.json",
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.15",
+      "version": "0.2.0-beta.16",
       "private": false,
       "exports": {
         ".": {
@@ -209,7 +210,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.25",
+      "version": "0.2.0-beta.26",
       "private": false,
       "exports": {
         ".": {
@@ -449,7 +450,7 @@
       "directory": "packages/mdx",
       "manifestPath": "packages/mdx/package.json",
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.16",
+      "version": "0.4.0-beta.17",
       "private": false,
       "exports": {
         ".": {
@@ -704,7 +705,7 @@
       "directory": "packages/cli",
       "manifestPath": "packages/cli/package.json",
       "name": "@atom63/cli",
-      "version": "0.1.0-beta.10",
+      "version": "0.1.0-beta.11",
       "private": false,
       "exports": {
         ".": "./src/core.mjs",
@@ -713,6 +714,26 @@
       },
       "exportKeys": [".", "./agent-index.json", "./agents-md"],
       "files": ["generated", "src", "!src/**/*.test.mjs"],
+      "sideEffects": null,
+      "peerDependencies": {},
+      "qualityScripts": {
+        "test": "node --test \"src/**/*.test.mjs\""
+      },
+      "publishConfig": {
+        "access": "public"
+      },
+      "publishAccess": "public",
+      "exportTiers": null
+    },
+    {
+      "directory": "packages/create",
+      "manifestPath": "packages/create/package.json",
+      "name": "@atom63/create",
+      "version": "0.1.0-beta.2",
+      "private": false,
+      "exports": null,
+      "exportKeys": [],
+      "files": ["src", "!src/**/*.test.mjs", "starter", "versions.json"],
       "sideEffects": null,
       "peerDependencies": {},
       "qualityScripts": {
