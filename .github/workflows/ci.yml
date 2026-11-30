@@ -161,6 +161,7 @@ jobs:
           pnpm check:agents-md
           pnpm --filter @atom63/cli test
           pnpm --filter @atom63/eslint-plugin test
+          pnpm --filter @atom63/eslint-plugin check:data
           pnpm ds:new scaffold-probe --dry-run --ios --archetype marker --category feedback-and-utilities \
             --summary "Probe that the scaffold still finds every registry anchor." \
             --usage "Never written: the dry run only resolves the registry edits." \
