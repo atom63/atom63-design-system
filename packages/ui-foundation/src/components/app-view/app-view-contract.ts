@@ -9,10 +9,12 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // panel is 18rem wide; panelWidth (or --a63-app-view-panel-width) changes it. A window can add a
 // rail before the panel (an icon column, 4rem, from md up) and an aside after the main region (a
 // thread or details pane, 22rem, from lg up); topBarSpan="main" starts the top bar after the rail
-// and panel, which then run full height. Each safe-area inset has one owner: the top bar takes the
-// top inset (with no top bar, the first block of the main region pads itself); the tab bar takes the
-// bottom inset, else the docked bar, else the main region; the root takes the inline insets. On iOS
-// the frame is native structure (NavigationStack, toolbar, safeAreaInset with AtomActionBar and
+// and panel, which then run full height. A flush view splits its top bar and docked bar from the
+// main region with a hairline; barDividers="hidden" drops both, for a screen such as onboarding
+// whose bars sit on the page. Each safe-area inset has one owner: the top bar takes the top inset
+// (with no top bar, the first block of the main region pads itself); the tab bar takes the bottom
+// inset, else the docked bar, else the main region; the root takes the inline insets. On iOS the
+// frame is native structure (NavigationStack, toolbar, safeAreaInset with AtomActionBar and
 // AtomTabRow), not a component; the top-bar slot is the native navigation bar for a plain
 // back-and-title screen, and AtomAppBar (placed with .atomAppBar) for a bar the native one cannot
 // draw: icon buttons floating over media, a search field across the bar, or a compact bar.
@@ -20,6 +22,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 export const appViewLayouts = ['window', 'phone'] as const
 export const appViewChromes = ['inset', 'flush'] as const
 export const appViewTopBarSpans = ['window', 'main'] as const
+export const appViewBarDividers = ['visible', 'hidden'] as const
 export const appViewSlots = [
   'app-view',
   'app-view-top-bar',
@@ -38,6 +41,7 @@ export const appViewVisualArchetypes = ['surface'] as const satisfies readonly V
 export type AppViewLayout = (typeof appViewLayouts)[number]
 export type AppViewChrome = (typeof appViewChromes)[number]
 export type AppViewTopBarSpan = (typeof appViewTopBarSpans)[number]
+export type AppViewBarDivider = (typeof appViewBarDividers)[number]
 export type AppViewSlot = (typeof appViewSlots)[number]
 export type AppViewVisualArchetype = (typeof appViewVisualArchetypes)[number]
 
@@ -45,9 +49,11 @@ export interface AppViewContract {
   defaultLayout: AppViewLayout
   defaultChrome: AppViewChrome
   defaultTopBarSpan: AppViewTopBarSpan
+  defaultBarDividers: AppViewBarDivider
   layouts: readonly AppViewLayout[]
   chromes: readonly AppViewChrome[]
   topBarSpans: readonly AppViewTopBarSpan[]
+  barDividers: readonly AppViewBarDivider[]
   slots: readonly AppViewSlot[]
   visualArchetypes: readonly AppViewVisualArchetype[]
 }
@@ -56,9 +62,11 @@ export const appViewContract = {
   defaultLayout: 'window',
   defaultChrome: 'inset',
   defaultTopBarSpan: 'window',
+  defaultBarDividers: 'visible',
   layouts: appViewLayouts,
   chromes: appViewChromes,
   topBarSpans: appViewTopBarSpans,
+  barDividers: appViewBarDividers,
   slots: appViewSlots,
   visualArchetypes: appViewVisualArchetypes,
 } satisfies AppViewContract

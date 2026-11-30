@@ -232,6 +232,12 @@
   padding-block-end: max(var(--a63-space-2), var(--a63-app-view-inset-bottom));
 }
 
+/* barDividers="hidden": the top bar and the docked bar sit on the page with no hairline. */
+.a63-AppView[data-bar-dividers='hidden'] [data-slot='app-view-top-bar'],
+.a63-AppView[data-bar-dividers='hidden'] > [data-slot='app-view-bottom-bar'] {
+  border-block-width: 0;
+}
+
 /* Phone: body-size text, so the screen inherits the phone type step. */
 .a63-AppView[data-layout='phone'] {
   font-size: var(--typography-base-font-size);
