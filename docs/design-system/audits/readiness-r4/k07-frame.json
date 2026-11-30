@@ -1,0 +1,66 @@
+{
+  "scope": "layer3-batch7-app-frame-and-data: round-4 re-check of app-view",
+  "reviewedAt": "2026-11-29",
+  "round": 4,
+  "reviewedCommit": "a8fd7ff2",
+  "notes": "Round 4 is a targeted re-check at a8fd7ff2 of the subjects in this scope that missed ready in round 3 by one criterion: app-view. Only that criterion was re-scored from source, tests and baselines; the other criteria carry their round-3 scores, after checking that the fix PRs (#384, #377, and #388 for scroll-area) did not touch what they rest on. Commands run: vitest on the 11 components (13 files, 107 tests pass), a jsdom probe of a resolved toast.promise, and a Playwright forced-colors check of separator.css. K3 stays provisional until YZ sees the contact sheet; K10 n/a (iOS in backlog).",
+  "subjects": [
+    {
+      "subject": "app-view",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): packages/ui-react/src/components/app-view/app-view.tsx:11-35 props layout/chrome/topBarSpan match appViewContract axes (pnpm -s atom63 component app-view: layouts window|phone, chromes inset|flush, topBarSpans window|main); defaults read from appViewContract (:96,:98,:109); rest props and ref spread on root (:147). Not a composition part, so no render/asChild needed."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/app-view/app-view.tsx:47,74,94,101 (#384): the side panel and docked bar default to the neutral names \"Sidebar\" and \"Bottom bar\" (JSDoc says to name them after what they hold); app-view.test.tsx:38-46,100 assert the defaults. r3-k07-frame-21 fixed."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): Provisional (YZ confirms). apps/storybook/visual/__screenshots__/ui-react-appview-rail-panel-and-aside-chromium-linux.png: clean flush three-column frame, sidebar surface for rail/panel, hairline splits; templates-pages-app-view-themes-chromium-linux.png covers 4 themes x 2 modes."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): Structural frame; the applicable states are its region combinations, each with a baseline: ui-react-appview-{flush,phone-with-docked-bar,phone-with-overlay,phone-with-tab-bar,with-rail,with-aside,top-bar-over-main,rail-panel-and-aside}-chromium-linux.png. Focus-visible on scroll regions is not captured."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): No size axis. Density is delegated to UIProvider density=\"compact\" (app-view.tsx:86-87); layout='phone' stamps data-a63-form-factor='phone' (:139) which raises controls to 44px (control-height tokens, atom63 token --a63-control-height-lg phone row). Widths are caller-set lengths (:115-119)."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): app-view.css uses logical properties throughout (inset-inline-end :~99, border-inline-end/start, padding-inline); rail/panel/main/aside are in DOM reading order so they mirror. No RightToLeft story or baseline to prove it."
+        },
+        {
+          "criterion": "K7",
+          "score": 4,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): Phone layout with three phone baselines (ui-react-appview-phone-with-*), templates-pages-app-view-edge-to-edge-phone baseline, and a test that pins one owner per safe-area inset (app-view.test.tsx:50 'gives the bottom inset to the tab bar, else the docked bar, else the main region'); app-view.css:10-16 inset variables."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): pnpm -s atom63 component app-view: import line, specific guidance (phone, flush, panelWidth, rail, aside, topBarSpan), contract table, 9 examples. Docs do not warn that the default region names are 'Library'/'Player'."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Unchanged since r2 (no diff 099d1eba..f7e5e419 in packages/ui-react/src/components/app-view/): app-view.test.tsx: 11 behaviour tests (regions, insets, widths, span, phone omissions); 9 visual baselines; SSR via apps/storybook/ssr/ssr.test.tsx renders every story."
+        },
+        {
+          "criterion": "K10",
+          "score": "n/a",
+          "evidence": "iOS in backlog"
+        }
+      ]
+    }
+  ],
+  "findings": []
+}

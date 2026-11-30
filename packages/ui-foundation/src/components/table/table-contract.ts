@@ -10,6 +10,8 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // with primary text, accent the opt-in primary wash with accent text. Sorting is controlled and
 // data-agnostic: Table takes sort and onSortChange, and a TableHead with a sortKey renders a button
 // with a direction icon and carries aria-sort while its column is sorted; the caller sorts the rows.
+// A body cell takes emphasis (strong/muted, data-emphasis): strong draws a row's key column, such as
+// a name, at the medium weight; muted draws secondary cells, such as a date, in secondary text.
 
 export const tableVariants = ['default', 'plain'] as const
 export const tableSizes = ['md', 'sm'] as const
@@ -18,6 +20,10 @@ export const tableStickyEdges = ['start', 'end'] as const
 // How a head or body cell aligns its content. start is the default; end aligns the content to the
 // inline end with tabular figures, for numbers and money, so digits line up.
 export const tableAligns = ['start', 'end'] as const
+// How much a body cell stands out: `strong` is a row's key column (a name or title) at the medium
+// weight; `muted` is a secondary value (a date, an id) in secondary text. Leave it unset for
+// ordinary cells.
+export const tableEmphasisLevels = ['strong', 'muted'] as const
 export const tableStates = [
   'rest',
   'row-hover',
@@ -44,6 +50,7 @@ export type TableSize = (typeof tableSizes)[number]
 export type TableTone = (typeof tableTones)[number]
 export type TableStickyEdge = (typeof tableStickyEdges)[number]
 export type TableAlign = (typeof tableAligns)[number]
+export type TableEmphasisLevel = (typeof tableEmphasisLevels)[number]
 export type TableState = (typeof tableStates)[number]
 export type TableSlot = (typeof tableSlots)[number]
 export type TableVisualArchetype = (typeof tableVisualArchetypes)[number]
@@ -62,6 +69,7 @@ export interface TableContract {
   sizes: readonly TableSize[]
   stickyEdges: readonly TableStickyEdge[]
   aligns: readonly TableAlign[]
+  emphasisLevels: readonly TableEmphasisLevel[]
   states: readonly TableState[]
   slots: readonly TableSlot[]
   visualArchetypes: readonly TableVisualArchetype[]
@@ -76,6 +84,7 @@ export const tableContract = {
   sizes: tableSizes,
   stickyEdges: tableStickyEdges,
   aligns: tableAligns,
+  emphasisLevels: tableEmphasisLevels,
   states: tableStates,
   slots: tableSlots,
   visualArchetypes: tableVisualArchetypes,

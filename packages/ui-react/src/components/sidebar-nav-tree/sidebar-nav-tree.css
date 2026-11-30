@@ -72,7 +72,6 @@
 .a63-SidebarNavTree-item[data-active='true'],
 .a63-SidebarNavTree-item[data-active='true']:hover {
   background-color: var(--sidebar-accent);
-  font-weight: 500;
   color: var(--sidebar-fg);
 }
 .a63-SidebarNavTree-item[data-active='true'][data-tone='accent'] {

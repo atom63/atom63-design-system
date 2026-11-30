@@ -90,10 +90,21 @@
 
 ### T1-1 定清单和命名
 
+> **状态（2026-11-29）：已做。** 和原方案有一处不同：`tier` 没有写进各个 DTCG 源文件，
+> 而是集中在一份清单 `packages/styles/src/tokens/public-tier.json`（59 个，分五组：语义角色、品牌色阶、
+> 刻度旋钮、环境、媒体）。manifest 是从生成后的 CSS 读出来的，公开 token 又分散在十几个源文件和
+> 非 DTCG 的 CSS 里，一份清单更好审，也能直接给文档和消费方读。
+> 相比原清单多了 `text-accent`、`text-danger`、`selected-*` 和四个 `safe-area-*`（只读）：
+> 模板和 AGENTS.md 规则本来就让消费方用它们。种子 token 等 T2。文档页是 Themes → Extending。
+> 2026-11-29 补：三个状态文字 token `--a63-text-warning`、`--a63-text-success`、`--a63-text-info`
+> （#405 新加，shadcn 角色 `warning-text` 等）升为 public，和已公开的 `text-danger` 成套，共 62 个。
+> 状态文字要 4.5:1，状态强调色只有 3:1，消费方写状态文字只能用它们，不公开就会被 `internal-token` 误报。
+> 上限相应从 60 放宽到 64。
+
 - **做什么：**
   - 在 DTCG 源头加一个扩展字段 `io.atom63.tier`，取值 `public` 或 `internal`。
     生成器把它写进 manifest，`atom63 token` 和文档都显示出来。
-  - 公开清单控制在 60 个以内，分五组：
+  - 公开清单控制在 64 个以内（原为 60，2026-11-29 放宽），分五组：
     - **语义角色：** F1a-1 那张 shadcn 角色名表（N3），比如 background、foreground、primary、
       primary-foreground、muted、accent、destructive、border、ring，
       以及 success、warning、info 和 chart-1..5；
@@ -111,6 +122,16 @@
 
 ### T1-2 cascade layer：消费方的覆盖一定生效
 
+> **状态（2026-11-29）：已做，顺序有改动。** 实际顺序是
+> `@layer theme, base, components, utilities, a63.tokens, a63.themes;`，Atom63 的两个 layer 排在 Tailwind 之后，
+> 不是上面写的之前。原因：Tailwind 的 `theme` layer 会重新声明一部分同名变量（`tailwind/theme.css` 里
+> `--radius-sm: var(--radius-sm)`，以及消费方 `@import "tailwindcss"` 带来的默认 `--color-*`、`--radius-*`），
+> 排在它下面的话 Atom63 的值会输给它，`--radius-sm` 还会变成自引用而失效。排在后面时，和 Tailwind 各 layer
+> 的关系与今天“不在 layer 里”一样，变化只有一处：消费方不在 layer 里的覆盖一定赢。
+> 生成器（`build-css-from-dtcg.mjs`）把每个 token 文件的声明包进 `a63.tokens` 或 `a63.themes`，
+> 自带 `@layer base` 的规则留在外面，每个文件开头都重复一次顺序声明。所有轴组合的计算值
+> （`atom63.computed-values.json`）、manifest 和 Figma 模型除空白外零变化。发版前仍要在 atom63-vite 跑视觉对比。
+
 - **做什么：**
   - 所有 token 声明（foundation、semantic、contract、theme）包进一个具名 layer，
     并在入口最前面声明顺序：`@layer a63.tokens, a63.themes, theme, base, components, utilities;`。
@@ -126,6 +147,10 @@
 - **changeset：** `@atom63/styles` minor，写明 layer 顺序。
 
 ### T1-3 `internal-token` 规则
+
+> **状态（2026-11-29）：已做。** “组件包之外”在本仓库指 `packages/templates/src` 和
+> `examples/dashboard/src`，两处当前零命中。读写只读的公开 token（品牌色阶、safe-area）也报。
+> 对 atom63-vite 跑一次放到 T5b（规则移植到 `atom63 check`）时做。
 
 - **做什么：** `check:craft` 加一条规则 `internal-token`：
   在组件包之外的代码里，读或写 `tier: internal` 的 token 时给警告，并提示最接近的公开 token。

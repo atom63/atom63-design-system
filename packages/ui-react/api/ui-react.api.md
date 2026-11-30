@@ -21,6 +21,7 @@ import { ArtPlateVeil } from '@atom63/ui-foundation';
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { AutocompleteSize } from '@atom63/ui-foundation';
 import { AutocompleteSizeAlias } from '@atom63/ui-foundation';
+import { AvatarHue } from '@atom63/ui-foundation';
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import { AvatarRing } from '@atom63/ui-foundation';
 import { AvatarShape } from '@atom63/ui-foundation';
@@ -90,6 +91,8 @@ import { InputSize } from '@atom63/ui-foundation';
 import { InputVariant } from '@atom63/ui-foundation';
 import { ItemGroupSurface } from '@atom63/ui-foundation';
 import { ItemGroupVariant } from '@atom63/ui-foundation';
+import { ItemMediaAspect } from '@atom63/ui-foundation';
+import { ItemMediaHue } from '@atom63/ui-foundation';
 import { ItemMediaVariant } from '@atom63/ui-foundation';
 import { ItemSize } from '@atom63/ui-foundation';
 import { ItemSizeAlias } from '@atom63/ui-foundation';
@@ -99,6 +102,7 @@ import { KbdSize } from '@atom63/ui-foundation';
 import { LayeredScenePlacement } from '@atom63/ui-foundation';
 import { LayeredSceneWidth } from '@atom63/ui-foundation';
 import { LoadMoreTriggerState } from '@atom63/ui-foundation';
+import { LoadMoreTriggerStateAlias } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
 import { Menu } from '@base-ui/react/menu';
@@ -151,9 +155,17 @@ import { SidebarState } from '@atom63/ui-foundation';
 import { SidebarVariant } from '@atom63/ui-foundation';
 import { Slider as Slider_2 } from '@base-ui/react/slider';
 import { SliderTone } from '@atom63/ui-foundation';
+import { SpotAspect } from '@atom63/ui-foundation';
+import { SpotComposition } from '@atom63/ui-foundation';
+import { SpotHue } from '@atom63/ui-foundation';
+import { SpotPlate } from '@atom63/ui-foundation';
+import { StatDirection } from '@atom63/ui-foundation';
+import { StatTone } from '@atom63/ui-foundation';
 import { Switch as Switch_2 } from '@base-ui/react/switch';
 import { SwitchSize } from '@atom63/ui-foundation';
+import { TabBarTone } from '@atom63/ui-foundation';
 import { TableAlign } from '@atom63/ui-foundation';
+import { TableEmphasisLevel } from '@atom63/ui-foundation';
 import { TableSize } from '@atom63/ui-foundation';
 import { TableSizeAlias } from '@atom63/ui-foundation';
 import { TableStickyEdge } from '@atom63/ui-foundation';
@@ -377,6 +389,7 @@ export type Atom63ThemeMode = Exclude<Mode, 'system'>;
 
 // @public (undocumented)
 export interface Atom63ThemeProps extends useRender.ComponentProps<'div'> {
+    formFactor?: FormFactor;
     // (undocumented)
     mode?: Atom63ThemeMode;
     // (undocumented)
@@ -489,6 +502,8 @@ export interface AvatarGroupCountProps extends React$1.ComponentProps<'div'> {
     label?: string;
 }
 
+export { AvatarHue }
+
 // @public (undocumented)
 export function AvatarImage(input: AvatarPrimitive.Image.Props): React$1.ReactElement;
 
@@ -496,6 +511,7 @@ export { AvatarPrimitive }
 
 // @public (undocumented)
 export type AvatarProps = AvatarPrimitive.Root.Props & {
+    hue?: AvatarHue;
     ring?: boolean | AvatarRing;
     shape?: AvatarShape;
     size?: AvatarSize | AvatarSizeAlias;
@@ -799,6 +815,8 @@ export type ChatMessageProps = React$1.ComponentProps<'article'> & {
     actions?: React$1.ReactNode;
     appearance?: ChatMessageAppearance;
     avatar?: React$1.ReactNode;
+    error?: React$1.ReactNode;
+    errorIcon?: React$1.ReactNode;
     label?: string;
     streaming?: boolean;
 };
@@ -1241,6 +1259,7 @@ export function DrawerContent(input: DrawerContentProps): React$1.ReactElement;
 export type DrawerContentProps = Omit<Drawer_2.Popup.Props, 'children'> & {
     children?: React$1.ReactNode;
     contentProps?: Drawer_2.Content.Props;
+    gutter?: string;
     portalProps?: Drawer_2.Portal.Props;
     viewportProps?: Drawer_2.Viewport.Props;
 };
@@ -1395,6 +1414,9 @@ export interface EmptyErrorDetailLabels {
 export type EmptyErrorDetailProps = React$1.ComponentProps<'div'> & {
     error: string;
     labels?: EmptyErrorDetailLabels;
+    expanded?: boolean;
+    defaultExpanded?: boolean;
+    onExpandedChange?: (expanded: boolean) => void;
 };
 
 // @public (undocumented)
@@ -1586,6 +1608,9 @@ export function FormControl(input: React$1.ComponentProps<'div'> & {
 // @public (undocumented)
 export function FormDescription(input: React$1.ComponentProps<'p'>): React$1.JSX.Element;
 
+// @public
+export type FormFactor = 'phone' | 'default';
+
 // @public (undocumented)
 export const FormField: <TFieldValues extends FieldValues = FieldValues, TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>>(input: ControllerProps<TFieldValues, TName>) => React$1.JSX.Element;
 
@@ -1764,6 +1789,15 @@ export function ItemFooter(input: React$1.ComponentProps<'div'>): React$1.ReactE
 export function ItemGroup(input: ItemGroupProps): React$1.ReactElement;
 
 // @public
+export function ItemGroupDescription(input: React$1.ComponentProps<'p'>): React$1.ReactElement;
+
+// @public
+export function ItemGroupLabel(input: ItemGroupLabelProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ItemGroupLabelProps = useRender.ComponentProps<'div'>;
+
+// @public
 export type ItemGroupProps = React$1.ComponentProps<'div'> & {
     variant?: ItemGroupVariant;
     surface?: ItemGroupSurface;
@@ -1778,13 +1812,19 @@ export function ItemMedia(input: ItemMediaProps): React$1.ReactElement;
 // @public (undocumented)
 export type ItemMediaProps = React$1.ComponentProps<'div'> & {
     variant?: ItemMediaVariant;
+    aspect?: ItemMediaAspect;
+    hue?: ItemMediaHue;
 };
+
+// @public
+export function ItemMeta(input: React$1.ComponentProps<'span'>): React$1.ReactElement;
 
 // @public (undocumented)
 export type ItemProps = useRender.ComponentProps<'div'> & {
     variant?: ItemVariant;
     size?: ItemSize | ItemSizeAlias;
     tone?: ItemTone;
+    unread?: boolean;
 };
 
 // @public (undocumented)
@@ -1793,8 +1833,11 @@ export function ItemSeparator(input: ItemSeparatorProps): React$1.ReactElement;
 // @public (undocumented)
 export type ItemSeparatorProps = React$1.ComponentProps<typeof Separator>;
 
+// @public
+export function ItemTitle(input: ItemTitleProps): React$1.ReactElement;
+
 // @public (undocumented)
-export function ItemTitle(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
+export type ItemTitleProps = useRender.ComponentProps<'div'>;
 
 // @public (undocumented)
 export function Kbd(input: KbdProps): React$1.ReactElement;
@@ -1878,8 +1921,7 @@ export interface LoadMoreTriggerProps {
     onRetry?: () => void;
     // (undocumented)
     retryLabel?: string;
-    // (undocumented)
-    state?: Exclude<LoadMoreTriggerState, 'custom'>;
+    state?: Exclude<LoadMoreTriggerState, 'custom'> | LoadMoreTriggerStateAlias;
     // (undocumented)
     variant?: LoadMoreTriggerVariant;
 }
@@ -2325,13 +2367,16 @@ export interface ScrollableListProps extends Omit<React.ComponentProps<'div'>, '
 
 // @public (undocumented)
 export function ScrollArea(input: ScrollArea_2.Root.Props & {
-    scrollFade?: boolean;
+    scrollFade?: ScrollAreaScrollFade;
     scrollbarGutter?: boolean;
     showScrollbarOnHover?: boolean;
     viewportClassName?: string;
     viewportProps?: ScrollAreaViewportProps;
     viewportRef?: React$1.Ref<HTMLDivElement>;
 }): React$1.JSX.Element;
+
+// @public (undocumented)
+export type ScrollAreaScrollFade = boolean | 'both' | 'horizontal' | 'vertical';
 
 // @public (undocumented)
 export type ScrollAreaViewportProps = Omit<ScrollArea_2.Viewport.Props, 'children' | 'className' | 'ref'> & {
@@ -2774,6 +2819,38 @@ export function SliderValue(input: Slider_2.Value.Props): React$1.ReactElement;
 // @public (undocumented)
 export function Spinner(input: React$1.ComponentProps<'svg'>): React$1.ReactElement;
 
+// @public
+export function Spot(input: SpotProps): React$1.ReactElement;
+
+export { SpotHue }
+
+// @public (undocumented)
+export type SpotProps = React$1.ComponentProps<'div'> & {
+    composition?: SpotComposition;
+    aspect?: SpotAspect;
+    plate?: SpotPlate;
+    hues?: readonly SpotHue[];
+};
+
+// @public (undocumented)
+export function Stat(input: StatProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface StatChange {
+    direction: StatDirection;
+    text: string;
+    tone?: StatTone;
+}
+
+// @public (undocumented)
+export type StatProps = Omit<React$1.ComponentProps<'dl'>, 'children'> & {
+    label: React$1.ReactNode;
+    value: React$1.ReactNode;
+    change?: StatChange;
+    comparison?: React$1.ReactNode;
+    icon?: React$1.ReactNode;
+};
+
 // @public (undocumented)
 export function Switch(input: SwitchProps): React$1.ReactElement;
 
@@ -2782,6 +2859,33 @@ export type SwitchProps = Omit<Switch_2.Root.Props, 'className'> & {
     className?: string;
     children?: React$1.ReactNode;
     size?: SwitchSize;
+};
+
+// @public (undocumented)
+export function TabBar(input: TabBarProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface TabBarItem {
+    current?: boolean;
+    // (undocumented)
+    href: string;
+    icon: React$1.ReactNode;
+    // (undocumented)
+    label: string;
+}
+
+// @public (undocumented)
+export type TabBarLinkProps = React$1.AnchorHTMLAttributes<HTMLAnchorElement> & {
+    href: string;
+    'data-slot': 'tab-bar-item';
+};
+
+// @public (undocumented)
+export type TabBarProps = Omit<React$1.ComponentProps<'nav'>, 'children'> & {
+    items: readonly TabBarItem[];
+    label?: string;
+    renderLink?: (props: TabBarLinkProps) => React$1.ReactElement;
+    tone?: TabBarTone;
 };
 
 // @public (undocumented)
@@ -2807,6 +2911,7 @@ export type TableCellProps = Omit<React$1.ComponentProps<'td'>, 'align'> & {
     align?: TableAlign;
     sticky?: TableStickyEdge;
     wrap?: boolean;
+    emphasis?: TableEmphasisLevel;
 };
 
 // @public (undocumented)
@@ -2942,8 +3047,12 @@ export function Toaster(input: ToasterProps): React$1.ReactElement | null;
 
 // @public (undocumented)
 export interface ToasterProps extends ToasterProps_2 {
+    statusLabels?: Partial<Record<ToastStatus, string>>;
     variant?: ToasterVariant;
 }
+
+// @public (undocumented)
+export type ToastStatus = 'error' | 'info' | 'loading' | 'success' | 'warning';
 
 // @public (undocumented)
 export function Toggle(input: ToggleProps): React$1.ReactElement;
@@ -3032,6 +3141,7 @@ export function UIProvider(input: UIProviderProps): React$1.ReactElement;
 // @public (undocumented)
 export interface UIProviderProps extends useRender.ComponentProps<'div'>, Partial<UIEnvironment> {
     dir?: 'ltr' | 'rtl' | 'auto';
+    formFactor?: FormFactor;
 }
 
 // @public (undocumented)

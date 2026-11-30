@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  type AvatarHue,
   type AvatarRing,
   type AvatarShape,
   type AvatarSize,
@@ -13,6 +14,12 @@ import type * as React from 'react'
 import { cn } from '../../lib/cn'
 
 export type AvatarProps = AvatarPrimitive.Root.Props & {
+  /**
+   * Tints the fallback with a category hue, its subtle fill and the matching
+   * text: a workspace or app mark in a sidebar header, or initials told apart
+   * by colour. Without it the fallback is neutral. An image is unaffected.
+   */
+  hue?: AvatarHue
   /**
    * A ring for a story or new activity, set off from the face by a gap of the
    * page surface. `unseen` draws `--a63-avatar-ring-fill`, the accent unless a
@@ -32,6 +39,7 @@ export type AvatarProps = AvatarPrimitive.Root.Props & {
    sizes via data-size, and an optional status Badge / group stack. */
 export function Avatar({
   className,
+  hue,
   ring = false,
   shape = avatarContract.defaultShape,
   size = avatarContract.defaultSize,
@@ -40,6 +48,7 @@ export function Avatar({
   return (
     <AvatarPrimitive.Root
       className={cn('a63-Avatar', className)}
+      data-hue={hue}
       data-ring={ring === true ? 'unseen' : ring || undefined}
       data-shape={shape}
       data-size={size === 'default' ? 'md' : size}
@@ -138,4 +147,4 @@ export function AvatarGroupCount({
 }
 
 export { AvatarPrimitive }
-export type { AvatarSize }
+export type { AvatarHue, AvatarSize }

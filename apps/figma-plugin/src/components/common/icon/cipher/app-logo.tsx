@@ -30,7 +30,9 @@ export function AnimatedSymbol({ height = 80, colored = false, className }: Anim
 
   return (
     <div
-      className={`${styles.logo} ${colored ? styles.colored : ''} ${className || ''}`}
+      className={[styles.logo, colored ? styles.colored : '', className || '']
+        .filter(Boolean)
+        .join(' ')}
       style={{ gap, '--symbol-shift': `${shift}px` } as React.CSSProperties}
     >
       <div className={styles.spinWrapper} style={{ gap }}>
@@ -83,7 +85,9 @@ export function AnimatedLogo({
 
   return (
     <div
-      className={`${styles.logo} ${isVertical ? styles.logoVertical : ''} ${className || ''}`}
+      className={[styles.logo, isVertical ? styles.logoVertical : '', className || '']
+        .filter(Boolean)
+        .join(' ')}
       style={
         {
           gap: logoGap,
@@ -93,7 +97,7 @@ export function AnimatedLogo({
     >
       <div className={styles.spinWrapper} style={{ gap: symbolGap }}>
         <svg
-          className={`${colored ? styles.colored : ''} ${styles.symbolLeft}`}
+          className={[colored ? styles.colored : '', styles.symbolLeft].filter(Boolean).join(' ')}
           fill="none"
           height={height}
           viewBox={SYMBOL_L_SVG.viewBox}
@@ -104,7 +108,7 @@ export function AnimatedLogo({
           <path d={SYMBOL_L_SVG.path} fill="currentColor" />
         </svg>
         <svg
-          className={`${colored ? styles.colored : ''} ${styles.symbolRight}`}
+          className={[colored ? styles.colored : '', styles.symbolRight].filter(Boolean).join(' ')}
           fill="none"
           height={height}
           viewBox={SYMBOL_R_SVG.viewBox}
@@ -147,7 +151,7 @@ export function AppLogo({
       const wordmarkHeight = height * (80 / 120)
       const gap = height / 3
       return (
-        <div className={`${styles.logo} ${className || ''}`} style={{ gap }}>
+        <div className={[styles.logo, className || ''].filter(Boolean).join(' ')} style={{ gap }}>
           <svg
             className={colored ? styles.colored : undefined}
             fill="none"
@@ -175,7 +179,10 @@ export function AppLogo({
       const wordmarkHeight = height * 0.35
       const gap = height * 0.3
       return (
-        <div className={`${styles.logo} ${styles.logoVertical} ${className || ''}`} style={{ gap }}>
+        <div
+          className={[styles.logo, styles.logoVertical, className || ''].filter(Boolean).join(' ')}
+          style={{ gap }}
+        >
           <svg
             className={colored ? styles.colored : undefined}
             fill="none"
@@ -202,7 +209,7 @@ export function AppLogo({
     case 'symbol':
       return (
         <svg
-          className={`${colored ? styles.colored : ''} ${className || ''}`}
+          className={[colored ? styles.colored : '', className || ''].filter(Boolean).join(' ')}
           fill="none"
           height={height}
           viewBox={SYMBOL_SVG.viewBox}

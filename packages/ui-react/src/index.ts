@@ -65,6 +65,7 @@ export {
 export type {
   AvatarBadgeProps,
   AvatarGroupCountProps,
+  AvatarHue,
   AvatarProps,
   AvatarSize,
 } from './components/avatar'
@@ -392,16 +393,21 @@ export {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemHeader,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
 } from './components/item'
 export type {
+  ItemGroupLabelProps,
   ItemGroupProps,
   ItemMediaProps,
   ItemProps,
   ItemSeparatorProps,
+  ItemTitleProps,
 } from './components/item'
 export { Kbd, KbdGroup } from './components/kbd'
 export type { KbdProps } from './components/kbd'
@@ -525,7 +531,7 @@ export type {
   ResizablePanelProps,
 } from './components/resizable'
 export { ScrollArea, ScrollBar } from './components/scroll-area'
-export type { ScrollAreaViewportProps } from './components/scroll-area'
+export type { ScrollAreaScrollFade, ScrollAreaViewportProps } from './components/scroll-area'
 export { ScrollableList, scrollableListControlClassNames } from './components/scrollable-list'
 export type { ScrollableListProps } from './components/scrollable-list'
 export { SearchField } from './components/search-field'
@@ -623,8 +629,14 @@ export type {
 export { Skeleton } from './components/skeleton'
 export { Slider, SliderValue, type SliderProps, type SliderRootProps } from './components/slider'
 export { Spinner } from './components/spinner'
+export { Spot } from './components/spot'
+export type { SpotHue, SpotProps } from './components/spot'
+export { Stat } from './components/stat'
+export type { StatChange, StatProps } from './components/stat'
 export { Switch } from './components/switch'
 export type { SwitchProps } from './components/switch'
+export { TabBar } from './components/tab-bar'
+export type { TabBarItem, TabBarLinkProps, TabBarProps } from './components/tab-bar'
 export {
   Table,
   TableBody,
@@ -656,7 +668,7 @@ export type { TextareaProps } from './components/textarea'
 // `toast` is re-exported so consumers can raise package-styled toasts without
 // taking their own sonner dependency.
 export { Toaster, toast } from './components/toaster'
-export type { ToasterProps } from './components/toaster'
+export type { ToasterProps, ToastStatus } from './components/toaster'
 export { Toggle } from './components/toggle'
 export type { ToggleProps } from './components/toggle'
 export { ToggleGroup, ToggleGroupItem, ToggleGroupSeparator } from './components/toggle-group'
@@ -699,7 +711,7 @@ export {
 export type { ColorSampleRegion, ExtractColorOptions, ExtractedColor } from './lib/extract-color'
 export { UIProvider, useUIEnvironment } from './provider'
 export { Atom63Theme } from './atom63-theme'
-export type { Atom63ThemeMode, Atom63ThemeProps } from './atom63-theme'
+export type { Atom63ThemeMode, Atom63ThemeProps, FormFactor } from './atom63-theme'
 export type {
   Density,
   DesignLanguage,

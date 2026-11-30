@@ -9,18 +9,21 @@
  * `normal` = 1 restates the foundation default (--typography-scale defaults to 1
  * via its calc fallback) so a subtree can reset it.
  */
-[data-a63-type-scale='compact'] {
-  --typography-scale: 0.9;
-}
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  [data-a63-type-scale='compact'] {
+    --typography-scale: 0.9;
+  }
 
-[data-a63-type-scale='normal'] {
-  --typography-scale: 1;
-}
+  [data-a63-type-scale='normal'] {
+    --typography-scale: 1;
+  }
 
-[data-a63-type-scale='comfortable'] {
-  --typography-scale: 1.1;
-}
+  [data-a63-type-scale='comfortable'] {
+    --typography-scale: 1.1;
+  }
 
-[data-a63-type-scale='large'] {
-  --typography-scale: 1.2;
+  [data-a63-type-scale='large'] {
+    --typography-scale: 1.2;
+  }
 }

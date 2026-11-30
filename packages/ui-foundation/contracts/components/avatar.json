@@ -2,7 +2,7 @@
   "$schema": "../schema/component-intent.schema.json",
   "component": "avatar",
   "maturity": "stable",
-  "description": "The fallback holds initials or one icon (an assistant's sparkle, an app glyph) in a filled circle; an icon is drawn at the control icon size for the size step. A ring marks a story or new activity: unseen draws --a63-avatar-ring-fill (the accent unless a product sets it, for example to a gradient of the category palette) set off from the face by a gap of the page surface; seen draws a thin border-coloured ring.",
+  "description": "The fallback holds initials or one icon (an assistant's sparkle, an app glyph) in a filled circle, neutral by default or tinted with one of the category hues (a workspace or app mark, initials told apart by colour); an icon is drawn at the control icon size for the size step. A ring marks a story or new activity: unseen draws --a63-avatar-ring-fill (the accent unless a product sets it, for example to a gradient of the category palette) set off from the face by a gap of the page surface; seen draws a thin border-coloured ring.",
   "lists": {
     "sizes": {
       "values": ["xs", "sm", "md", "lg"],
@@ -14,6 +14,26 @@
     "states": ["loading", "loaded", "fallback"],
     "compositions": ["standalone", "badge", "group"],
     "rings": ["unseen", "seen"],
+    "hues": [
+      "red",
+      "orange",
+      "amber",
+      "yellow",
+      "lime",
+      "green",
+      "emerald",
+      "teal",
+      "cyan",
+      "sky",
+      "blue",
+      "indigo",
+      "violet",
+      "purple",
+      "fuchsia",
+      "pink",
+      "rose",
+      "neutral"
+    ],
     "slots": [
       "avatar",
       "avatar-image",
@@ -29,6 +49,9 @@
     "defaultSize": "md",
     "compositions": {
       "$ref": "#/lists/compositions"
+    },
+    "hues": {
+      "$ref": "#/lists/hues"
     },
     "rings": {
       "$ref": "#/lists/rings"
@@ -106,7 +129,7 @@
     "platformAdaptations": {
       "react": [
         "Uses browser image loading and DOM fallback composition.",
-        "The square shape and the ring are web-only for now."
+        "The square shape, the ring and the fallback hue are web-only for now."
       ],
       "swiftUI": [
         "Uses native image decoding and SwiftUI loading phases.",

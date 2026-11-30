@@ -38,7 +38,7 @@ struct Atom63TokenTests {
     )
     #expect(
       AtomPaginationIntent.allCases.map(\.rawValue)
-        == ["idle", "loading", "failed", "exhausted"]
+        == ["rest", "loading", "failed", "exhausted"]
     )
     #expect(
       AtomPaginationIntent.allCases.map(\.semanticTone)
@@ -70,7 +70,7 @@ struct Atom63TokenTests {
     #expect(pagination?.intent.contains("next collection segment") == true)
     #expect(
       pagination?.stateTones
-        == ["idle": "neutral", "loading": "info", "failed": "error", "exhausted": "success"]
+        == ["rest": "neutral", "loading": "info", "failed": "error", "exhausted": "success"]
     )
     #expect(pagination?.sharedOutcomes.contains("failure-provides-retry") == true)
     #expect(pagination?.platformAdaptations.react.isEmpty == false)

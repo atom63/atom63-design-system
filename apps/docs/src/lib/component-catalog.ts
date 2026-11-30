@@ -651,11 +651,35 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage: 'Use it for an unknown wait; use Progress when completion can be measured.',
     usageExports: ['Spinner'],
   },
+  spot: {
+    relatedSlugs: ['empty', 'art-plate', 'item'],
+    summary:
+      'Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.',
+    usage:
+      'Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.',
+    usageExports: ['Spot'],
+  },
+  stat: {
+    relatedSlugs: ['card', 'amount', 'chart', 'badge'],
+    summary:
+      'Stat is a key figure on a dashboard: a label, a value in a large tabular figure, and an optional change against an earlier period.',
+    usage:
+      'Put one Stat in each Card of a KPI row. Give the change a direction for its arrow and a tone for its colour separately, since a rising cost is bad news; write the sign into its text so it does not rely on the arrow or the colour.',
+    usageExports: ['Stat'],
+  },
   switch: {
     relatedSlugs: ['checkbox', 'toggle', 'field'],
     summary: 'Switch changes one setting between immediate on and off states.',
     usage: 'Label the setting rather than the state, and use Checkbox when submission is deferred.',
     usageExports: ['Switch'],
+  },
+  'tab-bar': {
+    relatedSlugs: ['app-view', 'tabs', 'navigation-menu'],
+    summary:
+      'Tab Bar is the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked.',
+    usage:
+      'Pass it to the AppView tabBar slot on a phone screen. Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink.',
+    usageExports: ['TabBar'],
   },
   table: {
     relatedSlugs: ['pagination', 'scroll-area'],
@@ -702,7 +726,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     summary:
       'Toaster is the app-level host for transient messages raised through the exported toast API.',
     usage:
-      'Mount one host near the app root and keep messages concise, actionable, and non-essential. Raise a toast with toast(message) for the default tone, or toast.info, toast.success, toast.warning, toast.error and toast.loading for the contract tones; toast.promise moves one toast from loading to success or error. Pass { description } for a second line and { action: { label, onClick } } for one action; set closeButton on the Toaster to give every toast a close button. The English labels are props: containerAriaLabel names the region and toastOptions.closeButtonAriaLabel the close button. Inside a nested theme region, point PortalContainerProvider at an element in that scope so the toast inherits its tokens and direction; otherwise it falls back to body. For a short status in a dark pill, as macOS and iOS draw it, use <Toaster variant="inverse" position="bottom-center" /> with toast.loading(…).',
+      'Mount one host near the app root and keep messages concise, actionable, and non-essential. Raise a toast with toast(message) for the default tone, or toast.info, toast.success, toast.warning, toast.error and toast.loading for the contract tones; toast.promise moves one toast from loading to success or error. Pass { description } for a second line and { action: { label, onClick } } for one action; set closeButton on the Toaster to give every toast a close button. The English labels are props: containerAriaLabel names the region, toastOptions.closeButtonAriaLabel the close button, and statusLabels the visually hidden status word ("Error:", "Success:") each toned toast starts with, so a screen reader hears the tone the coloured icon shows. Inside a nested theme region, point PortalContainerProvider at an element in that scope so the toast inherits its tokens and direction; otherwise it falls back to body. For a short status in a dark pill, as macOS and iOS draw it, use <Toaster variant="inverse" position="bottom-center" /> with toast.loading(…).',
     usageExports: ['Toaster', 'toast'],
   },
   toggle: {
@@ -860,6 +884,7 @@ export const componentCatalogGroups = [
       'pagination',
       'sidebar',
       'sidebar-nav-tree',
+      'tab-bar',
       'tabs',
     ]),
     title: 'Navigation',
@@ -907,6 +932,8 @@ export const componentCatalogGroups = [
       'scroll-area',
       'scrollable-list',
       'separator',
+      'spot',
+      'stat',
       'table',
     ]),
     title: 'Content and surfaces',
@@ -938,8 +965,9 @@ export function componentDocSlug(slug: string): string {
   return `component-${slug}`
 }
 
+/** A component's page: `button` -> `/components/button`. */
 export function componentDocPath(slug: string): string {
-  return `/components/${componentDocSlug(slug)}`
+  return `/components/${slug}`
 }
 
 export function componentSlugFromDocSlug(docSlug: string): string | null {

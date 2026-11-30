@@ -2,6 +2,7 @@
 export {
   tableAligns,
   tableContract,
+  tableEmphasisLevels,
   tableSizeAliases,
   tableSizes,
   tableSlots,
@@ -14,6 +15,7 @@ export {
 export type {
   TableAlign,
   TableContract,
+  TableEmphasisLevel,
   TableSize,
   TableSizeAlias,
   TableSlot,

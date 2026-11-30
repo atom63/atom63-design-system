@@ -11,7 +11,7 @@ Images, video and the media viewer ship from two entry points of `@atom63/ui-rea
 
 ## Images and video
 
-`Image` reserves its box with `aspectRatio`, lazy-loads, and shows a skeleton until the picture arrives. `Video` takes a list of `sources`; `VideoDialog` plays a file, YouTube or Vimeo video in a dialog opened by its `trigger`.
+`Image` reserves its box with `aspectRatio`, lazy-loads, and shows a skeleton until the picture arrives. It draws a 1px edge just inside the picture, the primary text colour at 10%, so a photo or screenshot close to the page colour still reads as bounded; turn it off for one image with `[data-slot='image']::after { content: none; }`. `Video` takes a list of `sources`; `VideoDialog` plays a file, YouTube or Vimeo video in a dialog opened by its `trigger`.
 
 ```tsx
 import { Button } from '@atom63/ui-react'
@@ -66,6 +66,30 @@ function Gallery({ items }: { items: MediaLightboxItem[] }) {
     </>
   )
 }
+```
+
+### Pages and embeds
+
+An item with `render` shows any React tree instead of a photo: a scrolling document, a sandboxed `<iframe>`, a 3D viewer. The viewer treats it as a page to read:
+
+- Its controls stay up. They do not idle away as they do over a photo, because pointer moves over an iframe never reach the viewer.
+- It has no zoom controls, and pinch, double-tap and wheel zoom are off. Pass `zoomable: true` to turn them back on.
+- Its slide is padded clear of the controls at the top and the dock at the bottom. Inside it, `100cqw` by `100cqh` is exactly that clear area, so `className="h-[100cqh] w-[100cqw]"` fills it. The dialog also publishes the extents as `--a63-media-lightbox-inset-top` and `--a63-media-lightbox-inset-bottom`, safe areas included.
+- Put `data-a63-no-drag` on anything that scrolls or takes a drag of its own, so a drag there scrolls it instead of paging or closing the viewer.
+
+```tsx
+const items: MediaLightboxItem[] = [
+  {
+    alt: 'Release notes',
+    id: 'notes',
+    title: 'Release notes',
+    render: (
+      <article className="h-[100cqh] w-[100cqw] overflow-y-auto" data-a63-no-drag="">
+        {notes}
+      </article>
+    ),
+  },
+]
 ```
 
 ## Lightbox parts

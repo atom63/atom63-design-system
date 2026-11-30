@@ -1,15 +1,21 @@
-import { itemContract, itemTones, themes } from '@atom63/ui-foundation'
-import { Bookmark, ChevronRight } from 'lucide-react'
+import { itemContract, itemMediaAspects, itemTones, themes } from '@atom63/ui-foundation'
+import { Bell, Bookmark, ChevronRight, Globe, Moon } from 'lucide-react'
 import {
   Button,
   Item,
   ItemActions,
   ItemContent,
   ItemDescription,
+  ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
+  Avatar,
+  AvatarFallback,
   Switch,
   UIProvider,
 } from '@atom63/ui-react'
@@ -161,6 +167,63 @@ export const Tones: Story = {
   ),
 }
 
+/* unread and ItemMeta: an inbox list. An unread row takes the strong title
+   weight and its meta leads with an accent dot; the hidden text says so. */
+const conversations = [
+  {
+    from: 'Maya Chen',
+    initials: 'MC',
+    preview: 'The courier picked it up this morning.',
+    time: '9:41',
+    unread: true,
+  },
+  {
+    from: 'Leo Park',
+    initials: 'LP',
+    preview: 'Can we move the review to Thursday?',
+    time: '8:02',
+    unread: true,
+  },
+  {
+    from: 'Billing',
+    initials: 'BI',
+    preview: 'Your November invoice is ready.',
+    time: 'Mon',
+    unread: false,
+  },
+]
+
+export const UnreadAndMeta: Story = {
+  render: () => (
+    <ItemGroup style={{ width: 'min(360px, 100%)' }}>
+      {conversations.map((conversation, index) => (
+        <Item
+          key={conversation.from}
+          render={
+            <a aria-current={index === 0 ? 'true' : undefined} href={`#${conversation.initials}`}>
+              <ItemMedia>
+                <Avatar size="sm">
+                  <AvatarFallback>{conversation.initials}</AvatarFallback>
+                </Avatar>
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>
+                  {conversation.unread ? <span className="sr-only">Unread: </span> : null}
+                  {conversation.from}
+                </ItemTitle>
+                <ItemMeta>{conversation.time}</ItemMeta>
+                <ItemDescription>{conversation.preview}</ItemDescription>
+              </ItemContent>
+            </a>
+          }
+          size="sm"
+          unread={conversation.unread}
+        />
+      ))}
+    </ItemGroup>
+  ),
+}
+
 /* variant="inset": the grouped settings list, each row a label with its value
    in bold and a chevron (the web side of iOS AtomValueRow). */
 export const InsetGroup: Story = {
@@ -190,6 +253,48 @@ export const InsetGroup: Story = {
         ))}
       </ItemGroup>
     </div>
+  ),
+}
+
+/* A section of a settings page: the caption above the inset group (ItemGroupLabel,
+   as a heading), icon tiles in the category hues (ItemMedia hue) and the note
+   below the group (ItemGroupDescription). */
+export const InsetGroupSection: Story = {
+  render: () => (
+    <section
+      aria-labelledby="item-section-notifications"
+      style={{ background: 'var(--a63-surface-page)', padding: 16, width: 360 }}
+    >
+      {/* eslint-disable-next-line jsx-a11y/heading-has-content -- ItemGroupLabel passes its children into the h2 */}
+      <ItemGroupLabel id="item-section-notifications" render={<h2 />}>
+        Notifications
+      </ItemGroupLabel>
+      <ItemGroup variant="inset">
+        {(
+          [
+            ['Push notifications', 'red', <Bell aria-hidden key="bell" />, true],
+            ['Quiet hours', 'indigo', <Moon aria-hidden key="moon" />, false],
+            ['Language', 'green', <Globe aria-hidden key="globe" />, false],
+          ] as const
+        ).map(([label, hue, icon, checked]) => (
+          // eslint-disable-next-line jsx-a11y/label-has-associated-control -- the label wraps the Switch, passed in as the Item children
+          <Item key={label} render={<label />} size="sm">
+            <ItemMedia hue={hue} variant="icon">
+              {icon}
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{label}</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <Switch defaultChecked={checked} />
+            </ItemActions>
+          </Item>
+        ))}
+      </ItemGroup>
+      <ItemGroupDescription>
+        Quiet hours silence everything except calls from your favourites.
+      </ItemGroupDescription>
+    </section>
   ),
 }
 
@@ -549,5 +654,70 @@ export const ForcedColors: Story = {
         </ItemContent>
       </Item>
     </ItemGroup>
+  ),
+}
+
+/* A portrait (3:4) or landscape (4:3) image: a cover or poster keeps its whole
+   frame instead of being cropped to a square. */
+export const MediaAspect: Story = {
+  render: () => (
+    <ItemGroup style={{ width: 'min(360px, 100%)' }}>
+      {itemMediaAspects.map((aspect, index) => (
+        <Item key={aspect} variant="outline">
+          <ItemMedia aspect={aspect} variant="image">
+            <span
+              aria-hidden
+              style={{
+                background: `var(--a63-category-${['blue', 'green', 'orange'][index]})`,
+                display: 'block',
+                height: '100%',
+                width: '100%',
+              }}
+            />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{aspect}</ItemTitle>
+            <ItemDescription>ItemMedia variant="image" aspect="{aspect}"</ItemDescription>
+          </ItemContent>
+        </Item>
+      ))}
+    </ItemGroup>
+  ),
+}
+
+/* A row whose title is a link and which also carries its own buttons. The title
+   link covers the row (a stretched link), so the whole row opens the project,
+   while the buttons in the footer stay separate controls. One list item. */
+export const StretchedLink: Story = {
+  render: () => (
+    <div style={{ background: 'var(--a63-surface-page)', padding: 16, width: 'min(392px, 100%)' }}>
+      <ItemGroup variant="inset">
+        <Item>
+          <ItemContent>
+            <ItemTitle render={<a href="#project-white-model">白模动画</a>} />
+            <ItemDescription>Probably belongs to an existing project.</ItemDescription>
+          </ItemContent>
+          <ItemFooter>
+            <ItemActions>
+              <Button size="xs" type="button" variant="outline">
+                Move here
+              </Button>
+              <Button size="xs" tone="muted" type="button" variant="ghost">
+                Choose another
+              </Button>
+            </ItemActions>
+          </ItemFooter>
+        </Item>
+        <Item>
+          <ItemContent>
+            <ItemTitle render={<a href="#project-poster">Poster series</a>} />
+            <ItemDescription>12 images</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <ChevronRight aria-hidden />
+          </ItemActions>
+        </Item>
+      </ItemGroup>
+    </div>
   ),
 }

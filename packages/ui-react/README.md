@@ -8,15 +8,17 @@ contracts and `@atom63/styles` tokens.
 
 ## Install
 
-The package name is `@atom63/ui-react`, with React 19 and React DOM 19 as peer
-dependencies. It is available as a public npm beta, not a stable API. Install
-the explicit `beta` tags:
+The package name is `@atom63/ui-react`. It is available as a public npm beta,
+not a stable API. Install the explicit `beta` tags:
 
 ```sh
-pnpm add @atom63/styles@beta @atom63/ui-react@beta
+pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 ```
 
-Add React 19 and React DOM 19 if the app does not already provide them. For the
+Its peer dependencies are React 19, React DOM 19 and `react-hook-form` 7. All
+three are required: `react-hook-form` is a peer even for apps without forms, so
+`Form` and the app's own `useForm` share one copy. Add React 19 and React DOM 19
+if the app does not already provide them. For the
 complete external-consumer path, start with the
 [public beta quickstart](../../docs/design-system/quickstart.md).
 

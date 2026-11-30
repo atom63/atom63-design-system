@@ -1,0 +1,259 @@
+/*
+ * Spot recipe: the SURFACE archetype. A square stage (centred in a wide
+ * Spot) holds four shapes laid out by data-composition; each shape reads its
+ * colour from the category palette through data-hue, so the art follows the
+ * theme and the mode. Tokens only: no literal colors, logical directions.
+ */
+
+.a63-Spot {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  isolation: isolate;
+}
+
+.a63-Spot[data-aspect='wide'] {
+  aspect-ratio: 2;
+}
+
+.a63-Spot[data-plate='muted'] {
+  background-color: var(--a63-surface-muted);
+}
+
+.a63-Spot-shapes {
+  position: relative;
+  grid-area: 1 / 1;
+  justify-self: center;
+  block-size: 100%;
+  aspect-ratio: 1;
+}
+
+.a63-Spot-shape {
+  position: absolute;
+  background-color: var(--spot-fill);
+  border-radius: 50%;
+}
+
+.a63-Spot-shape[data-shape='4'] {
+  background-color: var(--spot-soft);
+}
+
+.a63-Spot-mark {
+  z-index: 1;
+  display: grid;
+  grid-area: 1 / 1;
+  place-self: center;
+  place-items: center;
+  block-size: 34%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background-color: var(--a63-surface-page);
+  box-shadow: 0 12px 24px -8px color-mix(in oklch, var(--a63-shadow-color) 22%, transparent);
+  color: var(--a63-text-primary);
+}
+
+.a63-Spot[data-aspect='wide'] .a63-Spot-mark {
+  block-size: 40%;
+}
+
+.a63-Spot-mark > svg {
+  inline-size: 44%;
+  block-size: 44%;
+}
+
+/* orbit: a large disc behind a tilted tile, a satellite and a dot, all inside
+   the plate */
+.a63-Spot[data-composition='orbit'] .a63-Spot-shape[data-shape='1'] {
+  inset-block-start: 8%;
+  inset-inline-start: 8%;
+  inline-size: 50%;
+  block-size: 50%;
+  opacity: 0.85;
+}
+
+.a63-Spot[data-composition='orbit'] .a63-Spot-shape[data-shape='2'] {
+  inset-block-start: 27%;
+  inset-inline-start: 27%;
+  inline-size: 46%;
+  block-size: 46%;
+  border-radius: 22%;
+  rotate: 12deg;
+}
+
+.a63-Spot[data-composition='orbit'] .a63-Spot-shape[data-shape='3'] {
+  inset-block-start: 54%;
+  inset-inline-start: 62%;
+  inline-size: 30%;
+  block-size: 30%;
+  opacity: 0.9;
+}
+
+.a63-Spot[data-composition='orbit'] .a63-Spot-shape[data-shape='4'] {
+  inset-block-start: 72%;
+  inset-inline-start: 22%;
+  inline-size: 10%;
+  block-size: 10%;
+}
+
+/* stack: two fanned cards, a coin and a dot */
+.a63-Spot[data-composition='stack'] .a63-Spot-shape[data-shape='1'],
+.a63-Spot[data-composition='stack'] .a63-Spot-shape[data-shape='2'] {
+  inline-size: 58%;
+  block-size: 40%;
+  border-radius: 14% / 20%;
+}
+
+.a63-Spot[data-composition='stack'] .a63-Spot-shape[data-shape='1'] {
+  inset-block-start: 20%;
+  inset-inline-start: 12%;
+  rotate: -10deg;
+}
+
+.a63-Spot[data-composition='stack'] .a63-Spot-shape[data-shape='2'] {
+  inset-block-start: 38%;
+  inset-inline-start: 28%;
+  rotate: 6deg;
+}
+
+.a63-Spot[data-composition='stack'] .a63-Spot-shape[data-shape='3'] {
+  inset-block-start: 10%;
+  inset-inline-start: 64%;
+  inline-size: 26%;
+  block-size: 26%;
+}
+
+.a63-Spot[data-composition='stack'] .a63-Spot-shape[data-shape='4'] {
+  inset-block-start: 76%;
+  inset-inline-start: 16%;
+  inline-size: 10%;
+  block-size: 10%;
+}
+
+/* scatter: a horizon, a triangle, a tilted tile and a dot */
+.a63-Spot[data-composition='scatter'] .a63-Spot-shape[data-shape='1'] {
+  inset-block-start: 66%;
+  inset-inline-start: -30%;
+  inline-size: 160%;
+  block-size: 160%;
+}
+
+.a63-Spot[data-composition='scatter'] .a63-Spot-shape[data-shape='2'] {
+  inset-block-start: 18%;
+  inset-inline-start: 14%;
+  inline-size: 38%;
+  block-size: 34%;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  rotate: -8deg;
+}
+
+.a63-Spot[data-composition='scatter'] .a63-Spot-shape[data-shape='3'] {
+  inset-block-start: 24%;
+  inset-inline-start: 58%;
+  inline-size: 28%;
+  block-size: 28%;
+  border-radius: 18%;
+  rotate: 18deg;
+}
+
+.a63-Spot[data-composition='scatter'] .a63-Spot-shape[data-shape='4'] {
+  inset-block-start: 8%;
+  inset-inline-start: 48%;
+  inline-size: 12%;
+  block-size: 12%;
+}
+
+/* hues: the category palette, fill and its subtle step */
+.a63-Spot-shape[data-hue='red'] {
+  --spot-fill: var(--a63-category-red);
+  --spot-soft: var(--a63-category-red-subtle);
+}
+
+.a63-Spot-shape[data-hue='orange'] {
+  --spot-fill: var(--a63-category-orange);
+  --spot-soft: var(--a63-category-orange-subtle);
+}
+
+.a63-Spot-shape[data-hue='amber'] {
+  --spot-fill: var(--a63-category-amber);
+  --spot-soft: var(--a63-category-amber-subtle);
+}
+
+.a63-Spot-shape[data-hue='yellow'] {
+  --spot-fill: var(--a63-category-yellow);
+  --spot-soft: var(--a63-category-yellow-subtle);
+}
+
+.a63-Spot-shape[data-hue='lime'] {
+  --spot-fill: var(--a63-category-lime);
+  --spot-soft: var(--a63-category-lime-subtle);
+}
+
+.a63-Spot-shape[data-hue='green'] {
+  --spot-fill: var(--a63-category-green);
+  --spot-soft: var(--a63-category-green-subtle);
+}
+
+.a63-Spot-shape[data-hue='emerald'] {
+  --spot-fill: var(--a63-category-emerald);
+  --spot-soft: var(--a63-category-emerald-subtle);
+}
+
+.a63-Spot-shape[data-hue='teal'] {
+  --spot-fill: var(--a63-category-teal);
+  --spot-soft: var(--a63-category-teal-subtle);
+}
+
+.a63-Spot-shape[data-hue='cyan'] {
+  --spot-fill: var(--a63-category-cyan);
+  --spot-soft: var(--a63-category-cyan-subtle);
+}
+
+.a63-Spot-shape[data-hue='sky'] {
+  --spot-fill: var(--a63-category-sky);
+  --spot-soft: var(--a63-category-sky-subtle);
+}
+
+.a63-Spot-shape[data-hue='blue'] {
+  --spot-fill: var(--a63-category-blue);
+  --spot-soft: var(--a63-category-blue-subtle);
+}
+
+.a63-Spot-shape[data-hue='indigo'] {
+  --spot-fill: var(--a63-category-indigo);
+  --spot-soft: var(--a63-category-indigo-subtle);
+}
+
+.a63-Spot-shape[data-hue='violet'] {
+  --spot-fill: var(--a63-category-violet);
+  --spot-soft: var(--a63-category-violet-subtle);
+}
+
+.a63-Spot-shape[data-hue='purple'] {
+  --spot-fill: var(--a63-category-purple);
+  --spot-soft: var(--a63-category-purple-subtle);
+}
+
+.a63-Spot-shape[data-hue='fuchsia'] {
+  --spot-fill: var(--a63-category-fuchsia);
+  --spot-soft: var(--a63-category-fuchsia-subtle);
+}
+
+.a63-Spot-shape[data-hue='pink'] {
+  --spot-fill: var(--a63-category-pink);
+  --spot-soft: var(--a63-category-pink-subtle);
+}
+
+.a63-Spot-shape[data-hue='rose'] {
+  --spot-fill: var(--a63-category-rose);
+  --spot-soft: var(--a63-category-rose-subtle);
+}
+
+.a63-Spot-shape[data-hue='neutral'] {
+  --spot-fill: var(--a63-category-neutral);
+  --spot-soft: var(--a63-category-neutral-subtle);
+}

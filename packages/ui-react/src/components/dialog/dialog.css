@@ -200,6 +200,8 @@
 }
 
 .a63-Dialog-title {
+  /* Even lines when a title wraps, not a last word on its own. */
+  text-wrap: balance;
   font-weight: 600;
   font-size: var(--typography-xl-font-size);
   line-height: var(--typography-xl-line-height);

@@ -16,9 +16,36 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import * as React from 'react'
 
+import type { FormFactor } from './atom63-theme'
 import { cn } from './lib/cn'
 
 const UIEnvironmentContext = React.createContext<UIEnvironment>(defaultUIEnvironment)
+
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+
+function subscribeToColorScheme(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => {}
+  const query = window.matchMedia(DARK_QUERY)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+const prefersDark = (): boolean =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(DARK_QUERY).matches
+
+/* The OS colour scheme, kept current. The server render and hydration read
+   light, then the client corrects it, so the markup still matches. */
+const subscribeToNothing = (): (() => void) => () => {}
+
+function usePrefersDark(enabled: boolean): boolean {
+  return React.useSyncExternalStore(
+    enabled ? subscribeToColorScheme : subscribeToNothing,
+    enabled ? prefersDark : () => false,
+    () => false
+  )
+}
 
 export interface UIProviderProps extends useRender.ComponentProps<'div'>, Partial<UIEnvironment> {
   /**
@@ -28,6 +55,12 @@ export interface UIProviderProps extends useRender.ComponentProps<'div'>, Partia
    * than only on `<html>`, or those parts keep stepping left-to-right.
    */
   dir?: 'ltr' | 'rtl' | 'auto'
+  /**
+   * `phone` stamps `data-a63-form-factor="phone"`: phone type steps and control sizing for this
+   * scope, without AppView's layout or scrolling. Portaled overlays render outside the scope, so
+   * a phone-only app sets the attribute on `<html>` too.
+   */
+  formFactor?: FormFactor
 }
 
 export function UIProvider({
@@ -36,6 +69,7 @@ export function UIProvider({
   density,
   designLanguage,
   dir,
+  formFactor,
   input,
   mode,
   render,
@@ -62,7 +96,9 @@ export function UIProvider({
       }) satisfies UIEnvironment,
     [brand, density, designLanguage, input, mode, parent, surface, theme]
   )
-  const resolvedMode = mode === 'system' ? 'light' : mode
+  const systemDark = usePrefersDark(mode === 'system')
+  // `system` follows the OS preference, so the scope stamps the mode it resolves to.
+  const resolvedMode = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode
   const defaultProps = {
     className: cn('a63-UIProvider', className),
     ...(brand !== undefined && { 'data-a63-brand': brand }),
@@ -73,6 +109,7 @@ export function UIProvider({
     ...(surface !== undefined && { 'data-a63-surface': surface }),
     ...(theme !== undefined && { 'data-a63-theme': theme }),
     ...(dir !== undefined && { dir }),
+    ...(formFactor !== undefined && { 'data-a63-form-factor': formFactor }),
   }
 
   const element = useRender({

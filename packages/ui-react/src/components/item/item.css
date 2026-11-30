@@ -29,11 +29,22 @@
   overflow: hidden;
   border-radius: var(--a63-inset-group-radius, var(--radius-lg));
   background-color: var(--a63-surface-panel);
+  /* In light mode the panel fill sits within a hair of the page (#fcfcfc on
+     #f9f9f9), so the card's edge would vanish: a subtle hairline draws it there.
+     Dark mode has the contrast in the fill and keeps no edge. The mode switch
+     comes from the --a63-if-light / --a63-if-dark tokens, not a selector. An
+     inset shadow, so it adds no size and stays inside the rounded clip. */
+  box-shadow: var(
+      --a63-if-light,
+      inset 0 0 0 var(--a63-control-border-width) var(--a63-border-subtle)
+    )
+    var(--a63-if-dark, none);
 }
 /* surface="muted": the grey card for a white page. A row's hover (half the muted
    fill) would vanish on it, so it darkens the card's own fill instead. */
 .a63-ItemGroup[data-variant='inset'][data-surface='muted'] {
   background-color: var(--a63-surface-muted);
+  box-shadow: none;
 }
 .a63-ItemGroup[data-variant='inset'][data-surface='muted']
   > :where(a, button, [role='button'], [role='link']).a63-Item:hover,
@@ -111,7 +122,11 @@
   border-radius: var(--radius-lg);
   color: inherit;
   font-family: var(--a63-control-font-family);
-  font-size: var(--a63-control-font-size-sm);
+  /* Row text sits on the type roles, not the control ramp: a title reads at body
+     size and its description at subheadline size, the same as the prose around
+     the list (15/13 at desktop, 17/15 on a phone). xs rows stay on the control
+     ramp for dense menus. */
+  font-size: var(--a63-type-body-font-size);
   text-decoration: none;
   outline: none;
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
@@ -186,6 +201,37 @@
   color: var(--a63-selected-accent-foreground);
 }
 
+/* tone="destructive": a row that does something irreversible (Sign out,
+   Delete account) draws its title and icons in the danger text
+   color. Selected, it keeps the neutral fill. */
+.a63-Item[data-tone='destructive'],
+.a63-Item[data-tone='destructive'] :is(.a63-ItemTitle, svg) {
+  color: var(--a63-text-danger);
+}
+
+/* On the muted side surfaces (an AppView panel or rail, a sidebar) the muted
+   selected fill is the surface itself, so a selected row takes the sidebar's
+   own active fill, and the accent wash is laid over the page surface, where
+   its contrast is tested, as the sidebar's accent item does. */
+:is([data-slot='app-view-panel'], [data-slot='app-view-rail'], [data-slot='sidebar'])
+  .a63-Item:is(
+    [aria-current]:not([aria-current='false']),
+    [data-selected]:not([data-selected='false'])
+  ) {
+  background-color: var(--a63-surface-control-hover);
+}
+:is([data-slot='app-view-panel'], [data-slot='app-view-rail'], [data-slot='sidebar'])
+  .a63-Item[data-tone='accent']:is(
+    [aria-current]:not([aria-current='false']),
+    [data-selected]:not([data-selected='false'])
+  ) {
+  background-color: var(--a63-surface-page);
+  background-image: linear-gradient(
+    var(--a63-selected-accent-background),
+    var(--a63-selected-accent-background)
+  );
+}
+
 /* Sizes (gap + padding). Block padding comes from the row contract so the
    design-language axis can retune row density; inline padding stays local. */
 .a63-Item[data-size='md'] {
@@ -230,19 +276,35 @@
   width: 1rem;
   height: 1rem;
 }
+/* An image keeps its height on the size ramp; aspect sets the width from it. */
 .a63-ItemMedia[data-variant='image'] {
-  width: 2.5rem;
   height: 2.5rem;
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--radius-sm);
 }
+.a63-ItemMedia[data-variant='image'][data-aspect='portrait'] {
+  aspect-ratio: 3 / 4;
+}
+.a63-ItemMedia[data-variant='image'][data-aspect='landscape'] {
+  aspect-ratio: 4 / 3;
+}
+/* A portrait cover is taller than a square: it takes the next rung up, so its
+   width stays close to a square's and the row keeps its rhythm. */
+.a63-Item[data-size='md'] .a63-ItemMedia[data-variant='image'][data-aspect='portrait'] {
+  height: 3rem;
+}
 .a63-Item[data-size='sm'] .a63-ItemMedia[data-variant='image'] {
-  width: 2rem;
   height: 2rem;
 }
+.a63-Item[data-size='sm'] .a63-ItemMedia[data-variant='image'][data-aspect='portrait'] {
+  height: 2.5rem;
+}
 .a63-Item[data-size='xs'] .a63-ItemMedia[data-variant='image'] {
-  width: 1.5rem;
   height: 1.5rem;
+}
+.a63-Item[data-size='xs'] .a63-ItemMedia[data-variant='image'][data-aspect='portrait'] {
+  height: 2rem;
 }
 .a63-ItemMedia[data-variant='image'] img {
   width: 100%;
@@ -272,7 +334,7 @@
   width: fit-content;
   align-items: center;
   gap: var(--a63-space-2);
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-type-body-font-size);
   font-weight: 500;
   line-height: 1.375;
   text-underline-offset: 4px;
@@ -287,9 +349,53 @@
   -webkit-box-orient: vertical;
 }
 
+/* ItemMeta sits on the title line, after the title: ItemContent becomes a
+   two-column grid, the title takes the first column and truncates, the meta the
+   second, and every other part spans both. */
+.a63-ItemContent:has(> .a63-ItemMeta) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: var(--a63-space-2);
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > * {
+  grid-column: 1 / -1;
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > .a63-ItemTitle {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+}
+.a63-ItemContent:has(> .a63-ItemMeta) > .a63-ItemMeta {
+  grid-column: 2;
+  grid-row: 1;
+}
+.a63-ItemMeta {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--a63-space-1);
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-control-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* unread: a row the reader has not opened yet. */
+.a63-Item[data-unread] .a63-ItemTitle {
+  font-weight: var(--a63-type-body-font-weight-strong, 600);
+}
+.a63-Item[data-unread] .a63-ItemMeta::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--a63-action-primary);
+}
+
 .a63-ItemDescription {
   color: var(--a63-text-secondary);
-  font-size: var(--a63-control-font-size-secondary, var(--a63-control-font-size-sm));
+  font-size: var(--a63-control-font-size-secondary, var(--a63-type-subhead-font-size));
   font-weight: 400;
   line-height: 1.5;
   text-align: start;
@@ -298,6 +404,10 @@
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.a63-Item[data-size='xs'],
+.a63-Item[data-size='xs'] .a63-ItemTitle {
+  font-size: var(--a63-control-font-size-sm);
 }
 .a63-Item[data-size='xs'] .a63-ItemDescription {
   font-size: var(--a63-control-font-size-xs);
@@ -310,15 +420,71 @@
   color: var(--a63-text-accent);
 }
 
+/* ── Stretched link ─────────────────────────────────────────────────────── */
+/* An ItemTitle rendered as a link or button is the row's primary action. Its
+   ::after covers the row, so the whole row is the hit area, and the row draws
+   the hover and the focus ring. Actions, header and footer sit above the cover,
+   so their own buttons stay separate targets. */
+.a63-Item:has(.a63-ItemTitle:is(a, button)) {
+  position: relative;
+  min-height: max(
+    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    var(--a63-row-min-size)
+  );
+}
+.a63-ItemTitle:is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--a63-type-body-font-size);
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.a63-Item[data-size='xs'] .a63-ItemTitle:is(a, button) {
+  font-size: var(--a63-control-font-size-sm);
+}
+.a63-ItemTitle:is(a, button)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.a63-Item:has(.a63-ItemTitle:is(a, button)):hover {
+  background-color: color-mix(in oklch, var(--a63-selected-background) 50%, transparent);
+}
+.a63-Item:has(.a63-ItemTitle:is(a, button):focus-visible) {
+  border-color: var(--a63-focus-ring);
+  outline: var(--a63-control-focus-ring-width) solid
+    color-mix(in oklch, var(--a63-focus-ring) 50%, transparent);
+}
+/* Inside an inset card the outer ring would be clipped, so it goes inside. */
+.a63-ItemGroup[data-variant='inset'] .a63-Item:has(.a63-ItemTitle:is(a, button):focus-visible) {
+  outline-offset: calc(var(--a63-control-focus-ring-width) * -1);
+}
+.a63-Item:has(.a63-ItemTitle:is(a, button))
+  :is(.a63-ItemActions, .a63-ItemHeader, .a63-ItemFooter, .a63-ItemDescription a) {
+  position: relative;
+  z-index: 1;
+}
+
 /* ── Actions / Header / Footer ──────────────────────────────────────────── */
+/* Action rows wrap: buttons keep their label width, so a row too narrow for
+   all of them moves the last ones to a new line instead of clipping them. */
 .a63-ItemActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--a63-space-2);
 }
 .a63-ItemHeader,
 .a63-ItemFooter {
   display: flex;
+  flex-wrap: wrap;
   flex-basis: 100%;
   align-items: center;
   justify-content: space-between;
@@ -332,4 +498,117 @@
   .a63-Item[data-selected]:not([data-selected='false']) {
     border-color: Highlight;
   }
+
+  /* The inset dividers are backgrounds, which forced colors repaint as Canvas. */
+  .a63-ItemGroup[data-variant='inset'] > :is(.a63-Item, .a63-ItemGroup-entry) + .a63-Item::before,
+  .a63-ItemGroup[data-variant='inset']
+    > :is(.a63-Item, .a63-ItemGroup-entry)
+    + .a63-ItemGroup-entry
+    > .a63-Item::before {
+    background-color: CanvasText;
+  }
+}
+
+/* ── Inset group caption and note ───────────────────────────────────────── */
+/* Outside the card, in line with the row text (the row's inline padding). */
+.a63-ItemGroupLabel,
+.a63-ItemGroupDescription {
+  padding-inline: var(--a63-space-4);
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-type-footnote-font-size, var(--a63-control-font-size-xs));
+  line-height: var(--a63-type-footnote-line-height, 1.4);
+}
+.a63-ItemGroupLabel {
+  padding-block-end: var(--a63-space-2);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.a63-ItemGroupDescription {
+  padding-block-start: var(--a63-space-2);
+}
+
+/* ── Icon tile ──────────────────────────────────────────────────────────── */
+/* An icon media with a hue is a filled tile in the hue's subtle pair. */
+.a63-ItemMedia[data-variant='icon'][data-hue] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--item-media-fill);
+  color: var(--item-media-ink);
+}
+.a63-Item[data-size='md'] .a63-ItemMedia[data-variant='icon'][data-hue] {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.a63-ItemMedia[data-hue='red'] {
+  --item-media-fill: var(--a63-category-red-subtle);
+  --item-media-ink: var(--a63-category-red-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='orange'] {
+  --item-media-fill: var(--a63-category-orange-subtle);
+  --item-media-ink: var(--a63-category-orange-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='amber'] {
+  --item-media-fill: var(--a63-category-amber-subtle);
+  --item-media-ink: var(--a63-category-amber-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='yellow'] {
+  --item-media-fill: var(--a63-category-yellow-subtle);
+  --item-media-ink: var(--a63-category-yellow-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='lime'] {
+  --item-media-fill: var(--a63-category-lime-subtle);
+  --item-media-ink: var(--a63-category-lime-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='green'] {
+  --item-media-fill: var(--a63-category-green-subtle);
+  --item-media-ink: var(--a63-category-green-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='emerald'] {
+  --item-media-fill: var(--a63-category-emerald-subtle);
+  --item-media-ink: var(--a63-category-emerald-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='teal'] {
+  --item-media-fill: var(--a63-category-teal-subtle);
+  --item-media-ink: var(--a63-category-teal-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='cyan'] {
+  --item-media-fill: var(--a63-category-cyan-subtle);
+  --item-media-ink: var(--a63-category-cyan-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='sky'] {
+  --item-media-fill: var(--a63-category-sky-subtle);
+  --item-media-ink: var(--a63-category-sky-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='blue'] {
+  --item-media-fill: var(--a63-category-blue-subtle);
+  --item-media-ink: var(--a63-category-blue-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='indigo'] {
+  --item-media-fill: var(--a63-category-indigo-subtle);
+  --item-media-ink: var(--a63-category-indigo-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='violet'] {
+  --item-media-fill: var(--a63-category-violet-subtle);
+  --item-media-ink: var(--a63-category-violet-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='purple'] {
+  --item-media-fill: var(--a63-category-purple-subtle);
+  --item-media-ink: var(--a63-category-purple-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='fuchsia'] {
+  --item-media-fill: var(--a63-category-fuchsia-subtle);
+  --item-media-ink: var(--a63-category-fuchsia-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='pink'] {
+  --item-media-fill: var(--a63-category-pink-subtle);
+  --item-media-ink: var(--a63-category-pink-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='rose'] {
+  --item-media-fill: var(--a63-category-rose-subtle);
+  --item-media-ink: var(--a63-category-rose-subtle-foreground);
+}
+.a63-ItemMedia[data-hue='neutral'] {
+  --item-media-fill: var(--a63-category-neutral-subtle);
+  --item-media-ink: var(--a63-category-neutral-subtle-foreground);
 }

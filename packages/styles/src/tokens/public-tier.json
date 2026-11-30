@@ -1,0 +1,272 @@
+{
+  "$description": "The public token tier: the tokens a product or a coding agent may read and override to make Atom63 its own. scripts/generate-token-manifest.mjs stamps these tier=public and lifecycle=stable in the manifest and every other token tier=internal; check:craft warns when code outside the design system's own recipes reads or writes an internal token, or writes a read-only one. Keep this list at 64 tokens or fewer. See docs/design-system/token-optimization-plan.md (T1) and the docs page 'Extend Atom63'.",
+  "groups": [
+    {
+      "id": "roles",
+      "label": "Semantic roles",
+      "description": "The shadcn role table (src/tailwind/roles.json) resolves to these tokens; role names the shadcn name. Override them per mode, on [data-a63-mode].",
+      "tokens": {
+        "--a63-surface-page": {
+          "role": "background",
+          "description": "The page background."
+        },
+        "--a63-text-primary": {
+          "role": "foreground",
+          "description": "Body text and icons on every surface; also card-, popover- and accent-foreground."
+        },
+        "--a63-surface-panel": {
+          "role": "card",
+          "description": "Cards, panels and sheets that sit on the page."
+        },
+        "--a63-surface-overlay": {
+          "role": "popover",
+          "description": "Menus, popovers, tooltips and dialogs that float above the page."
+        },
+        "--a63-surface-muted": {
+          "role": "muted",
+          "description": "A quiet fill for secondary areas; also secondary."
+        },
+        "--a63-text-secondary": {
+          "role": "muted-foreground",
+          "description": "Supporting text, descriptions and resting secondary actions."
+        },
+        "--a63-text-accent": {
+          "description": "Text and icons in the brand colour, such as links and one or two accent cues; holds contrast on the page where primary as text would not."
+        },
+        "--a63-text-danger": {
+          "description": "Error and destructive text."
+        },
+        "--a63-text-warning": {
+          "role": "warning-text",
+          "description": "Warning text on a plain surface, such as a count or label; keeps AA 4.5:1 where the warning accent would not."
+        },
+        "--a63-text-success": {
+          "role": "success-text",
+          "description": "Success text on a plain surface; keeps AA 4.5:1 where the success accent would not."
+        },
+        "--a63-text-info": {
+          "role": "info-text",
+          "description": "Informational text on a plain surface; keeps AA 4.5:1 where the info accent would not."
+        },
+        "--a63-surface-control": {
+          "role": "surface-sunken",
+          "description": "The resting fill of inputs, tracks and other controls."
+        },
+        "--a63-surface-control-hover": {
+          "role": "accent",
+          "description": "The neutral hover and highlight plate. Not the brand colour."
+        },
+        "--a63-border-subtle": {
+          "role": "border",
+          "description": "Hairlines between and around surfaces."
+        },
+        "--a63-border-input": {
+          "role": "input",
+          "description": "The border of text fields, selects and other inputs."
+        },
+        "--a63-focus-ring": {
+          "role": "ring",
+          "description": "The keyboard focus outline."
+        },
+        "--a63-action-primary": {
+          "role": "primary",
+          "description": "The main action and links in the brand colour."
+        },
+        "--a63-action-primary-foreground": {
+          "role": "primary-foreground",
+          "description": "Text and icons on primary."
+        },
+        "--a63-action-danger": {
+          "role": "destructive",
+          "description": "Destructive actions and errors."
+        },
+        "--a63-action-danger-foreground": {
+          "role": "destructive-foreground",
+          "description": "Text and icons on destructive."
+        },
+        "--a63-selected-background": {
+          "role": "selected",
+          "description": "The fill of a selected row, item or option."
+        },
+        "--a63-selected-foreground": {
+          "role": "selected-foreground",
+          "description": "Text and icons on selected."
+        },
+        "--a63-status-info": {
+          "role": "info",
+          "description": "Informational status."
+        },
+        "--a63-status-info-foreground": {
+          "role": "info-foreground",
+          "description": "Text and icons on info."
+        },
+        "--a63-status-success": {
+          "role": "success",
+          "description": "Success status."
+        },
+        "--a63-status-success-foreground": {
+          "role": "success-foreground",
+          "description": "Text and icons on success."
+        },
+        "--a63-status-warning": {
+          "role": "warning",
+          "description": "Warning status."
+        },
+        "--a63-status-warning-foreground": {
+          "role": "warning-foreground",
+          "description": "Text and icons on warning."
+        },
+        "--a63-chart-1": {
+          "role": "chart-1",
+          "description": "Chart series 1. Follows primary by default."
+        },
+        "--a63-chart-2": {
+          "role": "chart-2",
+          "description": "Chart series 2."
+        },
+        "--a63-chart-3": {
+          "role": "chart-3",
+          "description": "Chart series 3."
+        },
+        "--a63-chart-4": {
+          "role": "chart-4",
+          "description": "Chart series 4."
+        },
+        "--a63-chart-5": {
+          "role": "chart-5",
+          "description": "Chart series 5."
+        }
+      }
+    },
+    {
+      "id": "brand",
+      "label": "Brand ramp",
+      "description": "Derived from the brand axis. Read them; change the brand with data-a63-brand (or, later, a brand seed) instead of overriding a step.",
+      "tokens": {
+        "--a63-brand-50": {
+          "description": "Brand ramp step 50.",
+          "readOnly": true
+        },
+        "--a63-brand-100": {
+          "description": "Brand ramp step 100.",
+          "readOnly": true
+        },
+        "--a63-brand-200": {
+          "description": "Brand ramp step 200.",
+          "readOnly": true
+        },
+        "--a63-brand-300": {
+          "description": "Brand ramp step 300.",
+          "readOnly": true
+        },
+        "--a63-brand-400": {
+          "description": "Brand ramp step 400.",
+          "readOnly": true
+        },
+        "--a63-brand-500": {
+          "description": "Brand ramp step 500.",
+          "readOnly": true
+        },
+        "--a63-brand-600": {
+          "description": "Brand ramp step 600.",
+          "readOnly": true
+        },
+        "--a63-brand-700": {
+          "description": "Brand ramp step 700.",
+          "readOnly": true
+        },
+        "--a63-brand-800": {
+          "description": "Brand ramp step 800.",
+          "readOnly": true
+        },
+        "--a63-brand-900": {
+          "description": "Brand ramp step 900.",
+          "readOnly": true
+        },
+        "--a63-brand-950": {
+          "description": "Brand ramp step 950.",
+          "readOnly": true
+        }
+      }
+    },
+    {
+      "id": "scale",
+      "label": "Scale knobs",
+      "description": "Single multipliers and stacks the personalization axes set.",
+      "tokens": {
+        "--radius-multiplier": {
+          "description": "Scales every radius token. 0 squares the corners; set it through the radius axis or override it."
+        },
+        "--a63-density-scale": {
+          "description": "Scales control heights and padding. Set it through the density axis."
+        },
+        "--typography-scale": {
+          "description": "Scales the type ramp. Set it through the type-scale axis."
+        },
+        "--a63-font-app": {
+          "description": "The app's text font stack."
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "label": "Environment",
+      "description": "Set by the platform and UIProvider. Read them; do not override.",
+      "tokens": {
+        "--a63-safe-area-top": {
+          "description": "The device safe-area inset at the top edge.",
+          "readOnly": true
+        },
+        "--a63-safe-area-right": {
+          "description": "The device safe-area inset at the right edge.",
+          "readOnly": true
+        },
+        "--a63-safe-area-bottom": {
+          "description": "The device safe-area inset at the bottom edge.",
+          "readOnly": true
+        },
+        "--a63-safe-area-left": {
+          "description": "The device safe-area inset at the left edge.",
+          "readOnly": true
+        }
+      }
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "description": "For controls drawn over photos or video; they hold contrast on any image and do not follow the theme.",
+      "tokens": {
+        "--a63-media-stage": {
+          "description": "The backdrop behind a photo or video, such as a lightbox stage."
+        },
+        "--a63-media-surface": {
+          "description": "The panel colour around media, such as a player's chrome."
+        },
+        "--a63-media-scrim": {
+          "description": "The veil behind a media overlay."
+        },
+        "--a63-on-media-foreground": {
+          "description": "Text and icons drawn over a photo or video."
+        },
+        "--a63-on-media-surface": {
+          "description": "A plate behind controls over media."
+        },
+        "--a63-on-media-surface-strong": {
+          "description": "A stronger plate behind controls over media, for hover and press."
+        },
+        "--a63-on-media-border": {
+          "description": "A hairline around controls over media."
+        },
+        "--a63-on-media-ring": {
+          "description": "The focus outline over media."
+        },
+        "--a63-on-media-veil": {
+          "description": "A light shade laid over media to lift contrast."
+        },
+        "--a63-on-media-veil-strong": {
+          "description": "A stronger shade laid over media."
+        }
+      }
+    }
+  ]
+}

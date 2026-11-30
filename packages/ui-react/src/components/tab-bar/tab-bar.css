@@ -1,0 +1,92 @@
+/*
+ * TabBar recipe — the SEGMENT archetype, as a phone's bottom navigation.
+ * Each destination is a link at least 56px tall with a 24px icon over an
+ * xs label. The bar is the page surface with a hairline
+ * above it; AppView's tabBar slot docks it and pads the bottom safe area.
+ * Rest items are the secondary text color; the current one is the selected
+ * text color (tone neutral) or the accent text color (tone accent). Tokens
+ * only, logical directions, focus on :focus-visible.
+ */
+
+.a63-TabBar {
+  box-sizing: border-box;
+  border-block-start: 1px solid var(--a63-border-subtle);
+  background-color: var(--a63-surface-page);
+}
+
+.a63-TabBar-list {
+  display: flex;
+  max-inline-size: 32rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.a63-TabBar-list > li {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.a63-TabBar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a63-space-0_5);
+  min-block-size: 3.5rem;
+  padding-inline: var(--a63-space-1);
+  color: var(--a63-text-secondary);
+  font-size: var(--typography-xs-font-size);
+  font-weight: 500;
+  line-height: var(--typography-xs-line-height);
+  text-decoration: none;
+  transition: color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.a63-TabBar-item:hover {
+  color: var(--a63-text-primary);
+}
+
+.a63-TabBar-item:focus-visible {
+  outline: 2px solid var(--a63-focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--a63-control-radius);
+}
+
+.a63-TabBar-item[aria-current='page'] {
+  color: var(--a63-selected-foreground);
+}
+
+.a63-TabBar[data-tone='accent'] .a63-TabBar-item[aria-current='page'] {
+  color: var(--a63-text-accent);
+}
+
+.a63-TabBar-icon {
+  display: inline-flex;
+}
+
+.a63-TabBar-icon > svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.a63-TabBar-label {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-TabBar-item {
+    transition: none;
+  }
+}
+
+/* Forced colors drop the selected text color, so the current item is underlined. */
+@media (forced-colors: active) {
+  .a63-TabBar-item[aria-current='page'] .a63-TabBar-label {
+    text-decoration: underline;
+  }
+}

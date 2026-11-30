@@ -21,10 +21,5 @@
   "slot-not-rendered | menu.slots | menu-positioner": 1,
   "slot-not-rendered | menu.slots | menu-separator": 1,
   "slot-not-rendered | menu.slots | menu-shortcut": 1,
-  "slot-not-rendered | menu.slots | menu-sub-trigger": 1,
-  "synonym | field.states | default -> rest": 1,
-  "synonym | input.states | focus -> focus-visible": 1,
-  "synonym | load-more-trigger.states | idle -> rest": 1,
-  "synonym | search-field.states | focus -> focus-visible": 1,
-  "synonym | textarea.states | focus -> focus-visible": 1
+  "slot-not-rendered | menu.slots | menu-sub-trigger": 1
 }

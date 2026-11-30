@@ -1,18 +1,28 @@
 {
   "name": "@atom63/create",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.1",
   "description": "Create a new project on the Atom63 design system: a site, docs or a product app, with React and Tailwind CSS wired to the tokens",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atom63/atom63-design-system.git",
+    "directory": "packages/create"
+  },
   "type": "module",
   "bin": {
     "create-atom63": "./src/index.mjs"
   },
   "files": [
     "src",
-    "starter"
+    "!src/**/*.test.mjs",
+    "starter",
+    "versions.json"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
+    "prepack": "node scripts/bake-versions.mjs",
     "test": "node --test \"src/**/*.test.mjs\""
   },
   "dependencies": {

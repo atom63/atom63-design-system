@@ -1,5 +1,45 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.15
+
+### Minor Changes
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add Stat, a key figure on a dashboard: a label, the value in the title-1 role in tabular figures, and an optional change with its comparison (`change={{ direction, text, tone }}`, `comparison`). Direction picks the arrow and tone the colour, separately, so a rising cost can read as bad news. It renders a description list and draws no surface: put it in a Card. The shadcn bridge now defines the title-1 and subhead line-height type tokens and `--a63-text-success` it reads.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add TabBar, the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked by `aria-current`. Pass it to AppView's `tabBar` slot; `renderLink` renders destinations through a router, and `tone="accent"` colours the current one in the accent.
+
+- [#420](https://github.com/atom63/atom63-design-system/pull/420) [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f) Thanks [@atom63](https://github.com/atom63)! - `ChatMessage` has an error state: pass `error` (the reason, such as `message.error?.message` from `@atom63/agent`) and it shows under the reply in the danger text colour, with a replaceable `errorIcon`, sets `data-state="error"`, and hides the empty content of a reply that failed before any text arrived. Put the retry button in `actions`. The contract lists the `error` state and the `chat-message-error` slot.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Item takes `tone="destructive"` for a row that removes or signs out, drawing its title and icon in the danger text colour. On an AppView panel or rail and in a Sidebar, a selected Item now fills with the control hover surface, and its accent tone keeps text contrast, instead of matching the panel surface; a filled Input or SearchField there takes the same fill so it stays visible.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - TableCell takes `emphasis`: `strong` draws a row's key column (a name, a title) at the medium weight, and `muted` draws a secondary value (a date, an id) in secondary text, without type or colour utilities on the cell.
+
+## 0.2.0-beta.14
+
+### Minor Changes
+
+- [#403](https://github.com/atom63/atom63-design-system/pull/403) [`a738222`](https://github.com/atom63/atom63-design-system/commit/a73822250b04c60a55c73dcf019b3566fed6785c) Thanks [@atom63](https://github.com/atom63)! - Contracts use the canonical state and slot names. Input, Textarea and SearchField name their keyboard focus state `focus-visible` (was `focus`), Field and LoadMoreTrigger name their resting state `rest` (was `default` and `idle`), and each keeps the earlier name as a deprecated alias (`inputStateAliases`, `fieldStateAliases`, `loadMoreTriggerStateAliases`, …). `LoadMoreTrigger` now sets `data-state="rest"` where it set `idle`, and still accepts `state="idle"`. SidebarNavTree's contract lists the `data-slot` values it renders as `slots` (`sidebarNavTreeSlots`), replacing the `parts` list (`sidebarNavTreeParts`). ToggleGroup's contract now lists the `sizes` and `tones` its props accept, with their defaults.
+
+## 0.2.0-beta.13
+
+### Minor Changes
+
+- [#395](https://github.com/atom63/atom63-design-system/pull/395) [`ca7e14b`](https://github.com/atom63/atom63-design-system/commit/ca7e14b1d3c845511c04c3a3ee3c8fe2c8f89504) Thanks [@atom63](https://github.com/atom63)! - Item fixes from the board review ([#390](https://github.com/ATOM63/atom63-design-system/issues/390), [#391](https://github.com/ATOM63/atom63-design-system/issues/391), [#392](https://github.com/ATOM63/atom63-design-system/issues/392), [#393](https://github.com/ATOM63/atom63-design-system/issues/393)).
+  
+  - Item titles and descriptions read the type roles: body for the title and subheadline for the description (15 and 13 at desktop, unchanged 17 and 15 on a phone), so a list no longer reads a step smaller than the prose around it. `xs` rows stay on the control ramp.
+  - An `inset` ItemGroup draws a `--a63-border-subtle` hairline in light mode, where the panel fill sits within a hair of the page. Dark mode and `surface="muted"` are unchanged.
+  - `ItemMedia` takes `aspect` (`square`, `portrait`, `landscape`; contract `mediaAspects`). A portrait image is 3:4 and one size step taller than a square (48×36 in an `md` row); landscape is 4:3.
+  - `ItemTitle` takes `render`. Rendered as a link or button it becomes the row's primary action (a stretched link): the whole row is its hit area and draws the hover and focus ring, while buttons in ItemActions, ItemHeader and ItemFooter stay separate controls. Use it instead of `Item render={<a />}` when the row also has its own buttons.
+  - The shadcn bridge defines `--a63-type-body-font-size` and `--a63-type-subhead-font-size`.
+
+### Patch Changes
+
+- [#377](https://github.com/atom63/atom63-design-system/pull/377) [`5b987d8`](https://github.com/atom63/atom63-design-system/commit/5b987d850a0f46a70f6855a5536289b054f71335) Thanks [@atom63](https://github.com/atom63)! - Sheet's default side is now `inline-end`: unchanged in left-to-right pages, and a sheet opens from the left in right-to-left pages. Pass `side="right"` to keep the physical right edge.
+  
+  SegmentedControl's track grows to the minimum touch target on a coarse pointer, because the scrolling track clips hit areas drawn outside it. In the terminal theme's dark mode the selected segment takes a phosphor-tinted plate and a brighter label than the resting segments.
+  
+  Toaster colours each toned toast's icon with its status colour and starts it with a visually hidden status word ("Error:", "Success:"), which the new `statusLabels` prop translates. Textarea has a RightToLeft story.
+
 ## 0.2.0-beta.12
 
 ### Minor Changes

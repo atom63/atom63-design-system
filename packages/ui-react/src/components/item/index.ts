@@ -5,9 +5,19 @@ export {
   ItemDescription,
   ItemFooter,
   ItemGroup,
+  ItemGroupDescription,
+  ItemGroupLabel,
   ItemHeader,
   ItemMedia,
+  ItemMeta,
   ItemSeparator,
   ItemTitle,
 } from './item'
-export type { ItemGroupProps, ItemMediaProps, ItemProps, ItemSeparatorProps } from './item'
+export type {
+  ItemGroupLabelProps,
+  ItemGroupProps,
+  ItemMediaProps,
+  ItemProps,
+  ItemSeparatorProps,
+  ItemTitleProps,
+} from './item'

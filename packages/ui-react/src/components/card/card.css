@@ -274,6 +274,8 @@
 }
 
 .a63-Card-title {
+  /* Even lines when a title wraps, not a last word on its own. */
+  text-wrap: balance;
   color: var(--a63-text-primary);
   font-size: var(--typography-xl-font-size);
   font-weight: 700;
@@ -315,6 +317,7 @@
 /* ── Footer / action ───────────────────────────────────────────────────── */
 .a63-Card-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--a63-space-2);
   margin-top: auto;

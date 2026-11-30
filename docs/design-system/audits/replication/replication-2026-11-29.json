@@ -1,0 +1,3082 @@
+{
+  "date": "2026-11-29",
+  "screens": [
+    {
+      "id": "desktop-dashboard",
+      "renders": [
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-dashboard-modern-light.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-dashboard-modern-dark.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-dashboard-aqua-light.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-dashboard-aqua-dark.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-dashboard-retro-light.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-dashboard-retro-dark.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-dashboard-terminal-light.png",
+          "theme": "terminal"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sidebar",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "nav-links",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "nav-current",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "period",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "kpis",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "delta",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "chart",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "breakdown",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "table",
+              "pass": true
+            },
+            {
+              "found": 21,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 7,
+              "id": "status",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-dashboard-terminal-dark.png",
+          "theme": "terminal"
+        }
+      ],
+      "score": {
+        "axe": 0,
+        "errors": 0,
+        "escapeCount": 0,
+        "failedChecks": [],
+        "fidelity": 1,
+        "overflow": 0,
+        "visual": 85,
+        "visualSpread": 2
+      },
+      "source": {
+        "escapes": [],
+        "byRule": {
+          "craft": 0,
+          "literal-color": 0,
+          "inline-style": 0,
+          "arbitrary-value": 0,
+          "arbitrary-selector": 0,
+          "raw-control": 0,
+          "component-override": 0,
+          "off-system-import": 0,
+          "custom-css": 0
+        },
+        "escapeCount": 0,
+        "gaps": [],
+        "loc": 260,
+        "components": 29,
+        "share": 0.96
+      },
+      "verdict": {
+        "pass": true,
+        "reasons": []
+      }
+    },
+    {
+      "id": "desktop-inbox",
+      "renders": [
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-inbox-modern-light.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-inbox-modern-dark.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-inbox-aqua-light.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-inbox-aqua-dark.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-inbox-retro-light.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-inbox-retro-dark.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "desktop-inbox-terminal-light.png",
+          "theme": "terminal"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "tabs",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "rows",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "selected",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "list-start",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "subject",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "toolbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "more",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "badges",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "reply",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "desktop-inbox-terminal-dark.png",
+          "theme": "terminal"
+        }
+      ],
+      "score": {
+        "axe": 0,
+        "errors": 0,
+        "escapeCount": 2,
+        "failedChecks": [],
+        "fidelity": 1,
+        "overflow": 0,
+        "visual": 83,
+        "visualSpread": 1
+      },
+      "source": {
+        "escapes": [
+          {
+            "file": "src/screens/desktop-inbox.tsx",
+            "rule": "component-override",
+            "line": 134,
+            "match": "ItemTitle font-semibold"
+          },
+          {
+            "file": "src/screens/desktop-inbox.tsx",
+            "rule": "component-override",
+            "line": 134,
+            "match": "ItemTitle font-normal"
+          }
+        ],
+        "byRule": {
+          "craft": 0,
+          "literal-color": 0,
+          "inline-style": 0,
+          "arbitrary-value": 0,
+          "arbitrary-selector": 0,
+          "raw-control": 0,
+          "component-override": 2,
+          "off-system-import": 0,
+          "custom-css": 0
+        },
+        "escapeCount": 2,
+        "gaps": [
+          {
+            "file": "src/screens/desktop-inbox.tsx",
+            "line": 131,
+            "text": "Item has no unread (bold) state, so the title weight is set by hand."
+          },
+          {
+            "file": "src/screens/desktop-inbox.tsx",
+            "line": 132,
+            "text": "Item has no meta slot beside the title, so the time and unread dot are a flex row."
+          }
+        ],
+        "loc": 248,
+        "components": 22,
+        "share": 0.9459459459459459
+      },
+      "verdict": {
+        "pass": true,
+        "reasons": []
+      }
+    },
+    {
+      "id": "phone-chat",
+      "renders": [
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-chat-modern-light.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-chat-modern-dark.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-chat-aqua-light.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-chat-aqua-dark.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-chat-retro-light.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-chat-retro-dark.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-chat-terminal-light.png",
+          "theme": "terminal"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "back",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "call",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "presence",
+              "pass": true
+            },
+            {
+              "found": 2,
+              "id": "day",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "messages",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "incoming-start",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "outgoing-end",
+              "pass": true
+            },
+            {
+              "found": 9,
+              "id": "time",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-dock",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "composer-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "send",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "attach",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-chat-terminal-dark.png",
+          "theme": "terminal"
+        }
+      ],
+      "score": {
+        "axe": 0,
+        "errors": 0,
+        "escapeCount": 0,
+        "failedChecks": [],
+        "fidelity": 1,
+        "overflow": 0,
+        "visual": 83,
+        "visualSpread": 3
+      },
+      "source": {
+        "escapes": [],
+        "byRule": {
+          "craft": 0,
+          "literal-color": 0,
+          "inline-style": 0,
+          "arbitrary-value": 0,
+          "arbitrary-selector": 0,
+          "raw-control": 0,
+          "component-override": 0,
+          "off-system-import": 0,
+          "custom-css": 0
+        },
+        "escapeCount": 0,
+        "gaps": [],
+        "loc": 107,
+        "components": 9,
+        "share": 1
+      },
+      "verdict": {
+        "pass": true,
+        "reasons": []
+      }
+    },
+    {
+      "id": "phone-onboarding",
+      "renders": [
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-onboarding-modern-light.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-onboarding-modern-dark.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-onboarding-aqua-light.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-onboarding-aqua-dark.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-onboarding-retro-light.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-onboarding-retro-dark.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-onboarding-terminal-light.png",
+          "theme": "terminal"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "skip",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "steps",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-count",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "illustration",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "step-title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "primary-wide",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "secondary",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-onboarding-terminal-dark.png",
+          "theme": "terminal"
+        }
+      ],
+      "score": {
+        "axe": 0,
+        "errors": 0,
+        "escapeCount": 0,
+        "failedChecks": [],
+        "fidelity": 1,
+        "overflow": 0,
+        "visual": 85,
+        "visualSpread": 2
+      },
+      "source": {
+        "escapes": [],
+        "byRule": {
+          "craft": 0,
+          "literal-color": 0,
+          "inline-style": 0,
+          "arbitrary-value": 0,
+          "arbitrary-selector": 0,
+          "raw-control": 0,
+          "component-override": 0,
+          "off-system-import": 0,
+          "custom-css": 0
+        },
+        "escapeCount": 0,
+        "gaps": [
+          {
+            "file": "src/screens/phone-onboarding.tsx",
+            "line": 30,
+            "text": "no illustration or spot-art primitive for empty and first-run screens; the shapes are composed from category utilities."
+          }
+        ],
+        "loc": 88,
+        "components": 6,
+        "share": 1
+      },
+      "verdict": {
+        "pass": true,
+        "reasons": []
+      }
+    },
+    {
+      "id": "phone-settings",
+      "renders": [
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-settings-modern-light.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-settings-modern-dark.png",
+          "theme": "modern"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-settings-aqua-light.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-settings-aqua-dark.png",
+          "theme": "aqua"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-settings-retro-light.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-settings-retro-dark.png",
+          "theme": "retro"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "light",
+          "overflow": 0,
+          "shot": "phone-settings-terminal-light.png",
+          "theme": "terminal"
+        },
+        {
+          "axe": [],
+          "checks": [
+            {
+              "found": 1,
+              "id": "title",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "search",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "account",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "avatar",
+              "pass": true
+            },
+            {
+              "found": 3,
+              "id": "switches",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "switch-off",
+              "pass": true
+            },
+            {
+              "found": 5,
+              "id": "groups",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "value-rows",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "sign-out",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tabbar",
+              "pass": true
+            },
+            {
+              "found": 1,
+              "id": "tab-current",
+              "pass": true
+            },
+            {
+              "found": 4,
+              "id": "tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "fidelity": 1,
+          "mode": "dark",
+          "overflow": 0,
+          "shot": "phone-settings-terminal-dark.png",
+          "theme": "terminal"
+        }
+      ],
+      "score": {
+        "axe": 0,
+        "errors": 0,
+        "escapeCount": 0,
+        "failedChecks": [],
+        "fidelity": 1,
+        "overflow": 0,
+        "visual": 84,
+        "visualSpread": 3
+      },
+      "source": {
+        "escapes": [],
+        "byRule": {
+          "craft": 0,
+          "literal-color": 0,
+          "inline-style": 0,
+          "arbitrary-value": 0,
+          "arbitrary-selector": 0,
+          "raw-control": 0,
+          "component-override": 0,
+          "off-system-import": 0,
+          "custom-css": 0
+        },
+        "escapeCount": 0,
+        "gaps": [
+          {
+            "file": "src/screens/phone-settings.tsx",
+            "line": 37,
+            "text": "ItemMedia variant=\"icon\" has no hue prop, and a solid category fill has no paired foreground token, so the tile uses the subtle pair through utilities."
+          },
+          {
+            "file": "src/screens/phone-settings.tsx",
+            "line": 88,
+            "text": "no section header for an inset group; the group caption is a plain styled paragraph."
+          }
+        ],
+        "loc": 192,
+        "components": 13,
+        "share": 0.875
+      },
+      "verdict": {
+        "pass": true,
+        "reasons": []
+      }
+    }
+  ],
+  "thresholds": {
+    "maxEscapes": 2,
+    "maxAxe": 0,
+    "minFidelity": null,
+    "minVisual": 80
+  }
+}

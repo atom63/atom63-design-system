@@ -6,8 +6,10 @@ import {
   inMain,
   landmarkParameters,
   phoneGlobals,
+  tabletGlobals,
   ThemeMatrix,
   themeMatrixParameters,
+  wideGlobals,
 } from '../../story-matrix'
 import { AuthCard } from './auth-card'
 
@@ -46,6 +48,10 @@ type Story = StoryObj<typeof meta>
 export const Desktop: Story = {}
 
 export const Phone: Story = { globals: phoneGlobals }
+
+export const Tablet: Story = { globals: tabletGlobals }
+
+export const Wide: Story = { globals: wideGlobals }
 
 export const Themes: Story = {
   parameters: themeMatrixParameters,

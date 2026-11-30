@@ -31,6 +31,15 @@ const textPairs = [
   { fg: '--a63-status-success-subtle-foreground', bg: '--a63-surface-panel', min: AA_TEXT },
   { fg: '--a63-status-warning-subtle-foreground', bg: '--a63-surface-page', min: AA_TEXT },
   { fg: '--a63-status-warning-subtle-foreground', bg: '--a63-surface-panel', min: AA_TEXT },
+  // Status-coloured text on a plain surface (#400): the page, the panel (cards)
+  // and the muted fill. The status accent itself is about 3.5:1 there.
+  ...(['info', 'success', 'warning'] as const).flatMap(status =>
+    (['--a63-surface-page', '--a63-surface-panel', '--a63-surface-muted'] as const).map(bg => ({
+      fg: `--a63-text-${status}` as const,
+      bg,
+      min: AA_TEXT,
+    }))
+  ),
 ] as const
 
 const actionPairs = [
@@ -391,6 +400,57 @@ describe('nested brand-only and surface-only scopes', () => {
   })
 })
 
+/* A UIProvider may set only the mode inside a themed root, or only the theme under
+   a root whose mode comes from the html class. Either way the scope resolves the
+   theme's mode roles as a scope that sets both. */
+describe('nested mode-only and theme-only scopes', () => {
+  function compare(nested: HTMLElement, theme: string, mode: string, label: string) {
+    const reference = document.createElement('div')
+    reference.setAttribute('data-a63-theme', theme)
+    reference.setAttribute('data-a63-mode', mode)
+    document.body.replaceChildren(nested, reference)
+    const failures: string[] = []
+    for (const role of scopedRoles) {
+      const got = resolvePaintedColor(role, 'color', nested)
+      const want = resolvePaintedColor(role, 'color', reference)
+      if (got !== want) failures.push(`${label} ${role}: ${got}, want ${want}`)
+    }
+    return failures
+  }
+
+  it('resolve a mode-only scope inside a themed root', () => {
+    const failures: string[] = []
+    for (const theme of themes) {
+      for (const rootMode of modes) {
+        applyThemeMode(theme, rootMode)
+        for (const mode of modes) {
+          const nested = document.createElement('div')
+          nested.setAttribute('data-a63-mode', mode)
+          failures.push(...compare(nested, theme, mode, `${theme} root ${rootMode} > mode ${mode}`))
+        }
+      }
+    }
+    expect(failures, failures.join('\n')).toEqual([])
+  })
+
+  it('resolve a theme-only scope under a class-mode root', () => {
+    const failures: string[] = []
+    for (const theme of themes) {
+      for (const mode of modes) {
+        root().removeAttribute('data-a63-theme')
+        root().removeAttribute('data-a63-mode')
+        root().classList.remove('dark', 'light')
+        root().classList.add(mode)
+        const nested = document.createElement('div')
+        nested.setAttribute('data-a63-theme', theme)
+        failures.push(...compare(nested, theme, mode, `${mode} root > theme ${theme}`))
+      }
+    }
+    root().classList.remove('dark', 'light')
+    expect(failures, failures.join('\n')).toEqual([])
+  })
+})
+
 /* The surface-tint slider (0-100%) bends the page, panel and muted surfaces toward
    the brand. The second and third text greys keep 4.5:1 on all three at every
    tint, on every brand, theme and mode. */
@@ -428,6 +488,81 @@ describe('surface tint contrast (WCAG AA)', () => {
                   `tint ${tint} ${brand} ${theme}/${mode} ${fg} on ${bg}: ${ratio.toFixed(2)}:1 < ${AA_TEXT}:1`
                 )
               }
+            }
+          }
+        }
+      }
+    }
+    expect(failures, failures.join('\n')).toEqual([])
+  })
+})
+
+/* Tinted chips and icon tiles (`bg-warning-subtle text-warning-subtle-foreground`,
+   `bg-category-<hue>-subtle text-category-<hue>-subtle-foreground`) paint the
+   -subtle-foreground on its own 14% wash, which sits over the page or a panel.
+   The pair has to hold 4.5:1 on the composited wash, not only on the bare surface. */
+const categoryHues = [
+  'red',
+  'orange',
+  'amber',
+  'yellow',
+  'lime',
+  'green',
+  'emerald',
+  'teal',
+  'cyan',
+  'sky',
+  'blue',
+  'indigo',
+  'violet',
+  'purple',
+  'fuchsia',
+  'pink',
+  'rose',
+  'neutral',
+  'slate',
+  'gray',
+  'zinc',
+  'stone',
+] as const
+
+const tintedPairs = [
+  ...(['info', 'success', 'warning'] as const).map(status => ({
+    fg: `--a63-status-${status}-subtle-foreground`,
+    wash: `--a63-status-${status}-subtle`,
+  })),
+  ...categoryHues.map(hue => ({
+    fg: `--a63-category-${hue}-subtle-foreground`,
+    wash: `--a63-category-${hue}-subtle`,
+  })),
+]
+
+function composite(top: Rgb, bottom: Rgb): Rgb {
+  const a = Math.min(1, Math.max(0, top.a))
+  return {
+    r: top.r * a + bottom.r * (1 - a),
+    g: top.g * a + bottom.g * (1 - a),
+    b: top.b * a + bottom.b * (1 - a),
+    a: 1,
+  }
+}
+
+describe('tinted chip contrast (WCAG AA)', () => {
+  it('keeps each -subtle-foreground at 4.5:1 on its own wash over the page and panel', () => {
+    const failures: string[] = []
+    for (const theme of themes) {
+      for (const mode of modes) {
+        applyThemeMode(theme, mode)
+        for (const surface of ['--a63-surface-page', '--a63-surface-panel'] as const) {
+          const surfaceRgb = parseCssColor(resolvePaintedColor(surface, 'background'))
+          for (const { fg, wash } of tintedPairs) {
+            const washRgb = parseCssColor(resolvePaintedColor(wash, 'background'))
+            const fgRgb = parseCssColor(resolvePaintedColor(fg, 'color'))
+            const ratio = contrastRatio(fgRgb, composite(washRgb, surfaceRgb))
+            if (ratio < AA_TEXT) {
+              failures.push(
+                `${theme}/${mode} ${fg} on ${wash} over ${surface}: ${ratio.toFixed(2)}:1 < ${AA_TEXT}:1`
+              )
             }
           }
         }

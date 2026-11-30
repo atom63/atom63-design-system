@@ -179,6 +179,41 @@ export const MobileOverflow: Story = {
     if (!track || track.scrollWidth <= track.clientWidth)
       throw new Error('The overflow track does not scroll')
     expectSelectedInView(canvasElement, 'At rest')
+    /* The scrolling track clips hit areas drawn outside it, so on touch the track
+       itself reaches the 44px target. */
+    const segment = track.querySelector<HTMLElement>('.a63-SegmentedControl-item')
+    const hitArea = segment ? getComputedStyle(segment, '::after') : null
+    const insetBlock = hitArea ? -Number.parseFloat(hitArea.insetBlockStart) : 0
+    const targetHeight = (segment?.getBoundingClientRect().height ?? 0) + 2 * insetBlock
+    if (targetHeight < 44)
+      throw new Error(`A touch segment's target is ${targetHeight}px tall, below 44px`)
+  },
+}
+
+/* A phone layout on a fine pointer (a desktop preview of the phone shell, an
+   emulator): every size still reaches the 44px touch target (#401). */
+export const PhoneTarget: Story = {
+  tags: ['!manifest'],
+  render: () => (
+    <UIProvider input="pointer">
+      <div data-a63-form-factor="phone" style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+        {segmentedControlSizes.map(size => (
+          <Demo key={size} size={size} />
+        ))}
+      </div>
+    </UIProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    await frame()
+    for (const segment of canvasElement.querySelectorAll<HTMLElement>(
+      '.a63-SegmentedControl-item'
+    )) {
+      const hitArea = getComputedStyle(segment, '::after')
+      const insetBlock = -Number.parseFloat(hitArea.insetBlockStart)
+      const targetHeight = segment.getBoundingClientRect().height + 2 * insetBlock
+      if (targetHeight < 44 - 0.5)
+        throw new Error(`A phone segment's target is ${targetHeight}px tall, below 44px`)
+    }
   },
 }
 

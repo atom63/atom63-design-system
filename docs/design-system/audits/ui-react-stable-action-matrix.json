@@ -76,37 +76,37 @@
     }
   },
   "summary": {
-    "sourceFamilies": 82,
-    "sourceExports": 658,
+    "sourceFamilies": 85,
+    "sourceExports": 677,
     "sourceTierCounts": {
       "monitor-high-risk": 79,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 359,
-      "beta-supported-composition-conditional": 189
+      "beta-supported-core": 373,
+      "beta-supported-composition-conditional": 194
     },
     "sourceActionCounts": {
       "assign-owner-and-evidence": 15,
       "move-to-preview-or-approve": 15,
       "document-before-stable": 12,
-      "keep-stable-candidate": 40
+      "keep-stable-candidate": 43
     },
     "sourcePriorityCounts": {
       "P0": 30,
       "P1": 12,
-      "P2": 40
+      "P2": 43
     },
-    "packageSubpaths": 86,
+    "packageSubpaths": 89,
     "subpathActionCounts": {
       "assign-owner-and-evidence": 1,
       "keep-preview-subpath-or-add-evidence": 2,
       "keep-preview-labeled": 1,
       "document-subpath-contract": 2,
-      "keep-import-path-stable": 80
+      "keep-import-path-stable": 83
     },
     "subpathPriorityCounts": {
       "P0": 4,
       "P1": 2,
-      "P2": 80
+      "P2": 83
     }
   },
   "sourceActions": [
@@ -659,11 +659,11 @@
       "source": "./components/avatar",
       "family": "components/avatar",
       "kind": "component-family",
-      "totalExports": 11,
+      "totalExports": 12,
       "valueExports": 7,
-      "typeExports": 4,
+      "typeExports": 5,
       "tierCounts": {
-        "beta-supported-core": 10,
+        "beta-supported-core": 11,
         "preview-experimental-candidate": 1
       },
       "dominantTier": "beta-supported-core",
@@ -1325,11 +1325,11 @@
       "source": "./components/item",
       "family": "components/item",
       "kind": "component-family",
-      "totalExports": 14,
-      "valueExports": 10,
-      "typeExports": 4,
+      "totalExports": 19,
+      "valueExports": 13,
+      "typeExports": 6,
       "tierCounts": {
-        "beta-supported-composition-conditional": 14
+        "beta-supported-composition-conditional": 19
       },
       "dominantTier": "beta-supported-composition-conditional",
       "blockingTier": "beta-supported-composition-conditional",
@@ -1348,12 +1348,12 @@
         "ItemDescription",
         "ItemFooter",
         "ItemGroup",
+        "ItemGroupDescription",
+        "ItemGroupLabel",
         "ItemHeader",
         "ItemMedia",
-        "ItemSeparator",
-        "ItemTitle",
-        "ItemGroupProps",
-        "ItemMediaProps"
+        "ItemMeta",
+        "ItemSeparator"
       ],
       "policyNote": "Needs authored composition guidance or equivalent usage docs before stable."
     },
@@ -1495,11 +1495,11 @@
       "source": "./atom63-theme",
       "family": "atom63-theme",
       "kind": "module",
-      "totalExports": 3,
+      "totalExports": 4,
       "valueExports": 1,
-      "typeExports": 2,
+      "typeExports": 3,
       "tierCounts": {
-        "beta-supported-core": 3
+        "beta-supported-core": 4
       },
       "dominantTier": "beta-supported-core",
       "blockingTier": "beta-supported-core",
@@ -1511,7 +1511,7 @@
         "external packed-consumer smoke",
         "dependency and public type compatibility review"
       ],
-      "notableSymbols": ["Atom63Theme", "Atom63ThemeMode", "Atom63ThemeProps"],
+      "notableSymbols": ["Atom63Theme", "Atom63ThemeMode", "Atom63ThemeProps", "FormFactor"],
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
@@ -2212,11 +2212,11 @@
       "source": "./components/scroll-area",
       "family": "components/scroll-area",
       "kind": "component-family",
-      "totalExports": 3,
+      "totalExports": 4,
       "valueExports": 2,
-      "typeExports": 1,
+      "typeExports": 2,
       "tierCounts": {
-        "beta-supported-core": 3
+        "beta-supported-core": 4
       },
       "dominantTier": "beta-supported-core",
       "blockingTier": "beta-supported-core",
@@ -2228,7 +2228,12 @@
         "external packed-consumer smoke",
         "dependency and public type compatibility review"
       ],
-      "notableSymbols": ["ScrollArea", "ScrollBar", "ScrollAreaViewportProps"],
+      "notableSymbols": [
+        "ScrollArea",
+        "ScrollBar",
+        "ScrollAreaScrollFade",
+        "ScrollAreaViewportProps"
+      ],
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
@@ -2347,6 +2352,52 @@
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
+      "source": "./components/spot",
+      "family": "components/spot",
+      "kind": "component-family",
+      "totalExports": 3,
+      "valueExports": 1,
+      "typeExports": 2,
+      "tierCounts": {
+        "beta-supported-core": 3
+      },
+      "dominantTier": "beta-supported-core",
+      "blockingTier": "beta-supported-core",
+      "recommendedAction": "keep-stable-candidate",
+      "priority": "P2",
+      "stableDecision": "Keep in root for stable after standard QA.",
+      "requiredEvidence": [
+        "visual QA for representative states",
+        "external packed-consumer smoke",
+        "dependency and public type compatibility review"
+      ],
+      "notableSymbols": ["Spot", "SpotHue", "SpotProps"],
+      "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
+    },
+    {
+      "source": "./components/stat",
+      "family": "components/stat",
+      "kind": "component-family",
+      "totalExports": 3,
+      "valueExports": 1,
+      "typeExports": 2,
+      "tierCounts": {
+        "beta-supported-core": 3
+      },
+      "dominantTier": "beta-supported-core",
+      "blockingTier": "beta-supported-core",
+      "recommendedAction": "keep-stable-candidate",
+      "priority": "P2",
+      "stableDecision": "Keep in root for stable after standard QA.",
+      "requiredEvidence": [
+        "visual QA for representative states",
+        "external packed-consumer smoke",
+        "dependency and public type compatibility review"
+      ],
+      "notableSymbols": ["Stat", "StatChange", "StatProps"],
+      "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
+    },
+    {
       "source": "./components/switch",
       "family": "components/switch",
       "kind": "component-family",
@@ -2367,6 +2418,29 @@
         "dependency and public type compatibility review"
       ],
       "notableSymbols": ["Switch", "SwitchProps"],
+      "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
+    },
+    {
+      "source": "./components/tab-bar",
+      "family": "components/tab-bar",
+      "kind": "component-family",
+      "totalExports": 4,
+      "valueExports": 1,
+      "typeExports": 3,
+      "tierCounts": {
+        "beta-supported-core": 4
+      },
+      "dominantTier": "beta-supported-core",
+      "blockingTier": "beta-supported-core",
+      "recommendedAction": "keep-stable-candidate",
+      "priority": "P2",
+      "stableDecision": "Keep in root for stable after standard QA.",
+      "requiredEvidence": [
+        "visual QA for representative states",
+        "external packed-consumer smoke",
+        "dependency and public type compatibility review"
+      ],
+      "notableSymbols": ["TabBar", "TabBarItem", "TabBarLinkProps", "TabBarProps"],
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
@@ -2465,11 +2539,11 @@
       "source": "./components/toaster",
       "family": "components/toaster",
       "kind": "component-family",
-      "totalExports": 3,
+      "totalExports": 4,
       "valueExports": 2,
-      "typeExports": 1,
+      "typeExports": 2,
       "tierCounts": {
-        "beta-supported-core": 3
+        "beta-supported-core": 4
       },
       "dominantTier": "beta-supported-core",
       "blockingTier": "beta-supported-core",
@@ -2481,7 +2555,7 @@
         "external packed-consumer smoke",
         "dependency and public type compatibility review"
       ],
-      "notableSymbols": ["toast", "Toaster", "ToasterProps"],
+      "notableSymbols": ["toast", "Toaster", "ToasterProps", "ToastStatus"],
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
@@ -3290,9 +3364,36 @@
       "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
     },
     {
+      "subpath": "./recipes/spot.css",
+      "kind": "css",
+      "target": "./src/components/spot/spot.css",
+      "recommendedAction": "keep-import-path-stable",
+      "priority": "P2",
+      "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
+      "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
+    },
+    {
+      "subpath": "./recipes/stat.css",
+      "kind": "css",
+      "target": "./src/components/stat/stat.css",
+      "recommendedAction": "keep-import-path-stable",
+      "priority": "P2",
+      "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
+      "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
+    },
+    {
       "subpath": "./recipes/switch.css",
       "kind": "css",
       "target": "./src/components/switch/switch.css",
+      "recommendedAction": "keep-import-path-stable",
+      "priority": "P2",
+      "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
+      "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
+    },
+    {
+      "subpath": "./recipes/tab-bar.css",
+      "kind": "css",
+      "target": "./src/components/tab-bar/tab-bar.css",
       "recommendedAction": "keep-import-path-stable",
       "priority": "P2",
       "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",

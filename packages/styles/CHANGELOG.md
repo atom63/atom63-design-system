@@ -1,5 +1,63 @@
 # @atom63/styles
 
+## 0.1.0-beta.16
+
+### Patch Changes
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add Stat, a key figure on a dashboard: a label, the value in the title-1 role in tabular figures, and an optional change with its comparison (`change={{ direction, text, tone }}`, `comparison`). Direction picks the arrow and tone the colour, separately, so a rising cost can read as bad news. It renders a description list and draws no surface: put it in a Card. The shadcn bridge now defines the title-1 and subhead line-height type tokens and `--a63-text-success` it reads.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Fixes from the replication benchmark's visual judge:
+  
+  - Avatar initials scale with the frame, at 40% of its diameter, so two letters keep clear space to the edge and the status badge at every size and form factor ([#421](https://github.com/ATOM63/atom63-design-system/issues/421)).
+  - The Aqua gloss highlight on a Button follows the button's shape: on a wide rounded rectangle it spans the face instead of floating as a pill in the middle; pill buttons keep a pill highlight ([#424](https://github.com/ATOM63/atom63-design-system/issues/424)).
+  - In the Terminal theme, incoming Message bubbles draw their text in a neutral colour through the new `--a63-message-incoming-foreground` hook, so a conversation no longer reads as a run of links ([#423](https://github.com/ATOM63/atom63-design-system/issues/423)).
+  - In the Terminal theme's dark mode, the hover and selection plate (`--a63-surface-control-hover`) is one step darker, so phosphor text on a selected row keeps 4.5:1.
+
+## 0.1.0-beta.15
+
+### Minor Changes
+
+- [#410](https://github.com/atom63/atom63-design-system/pull/410) [`f9d873a`](https://github.com/atom63/atom63-design-system/commit/f9d873a30aca96246d75d1bd7fd8eec9a578fe55) Thanks [@atom63](https://github.com/atom63)! - Add a public token tier. `src/tokens/public-tier.json` (exported as `@atom63/styles/tokens/public-tier.json`) lists the 59 tokens a product may read and override: the semantic roles behind the shadcn role table, the brand ramp (read-only), the scale knobs, the safe-area insets (read-only) and the media tokens. The token manifest (`@atom63/styles/tokens.json`) now gives every entry a `tier` (`public` or `internal`), marks the public ones `lifecycle: stable`, and adds a `publicTier` map and a `summary.publicCssVariables` count. No token value changes.
+
+- [#405](https://github.com/atom63/atom63-design-system/pull/405) [`0b04982`](https://github.com/atom63/atom63-design-system/commit/0b049827b4b39ee8eb818944b7854df2c4d0e5f5) Thanks [@atom63](https://github.com/atom63)! - Add text-safe status roles: `--a63-text-info`, `--a63-text-success` and `--a63-text-warning` (with the existing `--a63-text-danger`), exposed to Tailwind as `text-info-text`, `text-success-text`, `text-warning-text` and `text-destructive-text` and to the shadcn compat sheet as `--info-text` and so on. They keep WCAG AA 4.5:1 on the page, the panel and the muted fill in every theme and mode. The status accents (`--a63-status-*`, `text-warning`) stay for dots, bars, borders and icons: the warning accent is about 3.5:1 on the light page, too low for body text. Fixes [#400](https://github.com/ATOM63/atom63-design-system/issues/400).
+
+- [#411](https://github.com/atom63/atom63-design-system/pull/411) [`c5345ca`](https://github.com/atom63/atom63-design-system/commit/c5345caa1ce855b8a7f1beebd6b9b2727446f53d) Thanks [@atom63](https://github.com/atom63)! - Put every token, contract and theme declaration in a cascade layer: tokens and contracts in `a63.tokens`, themes in `a63.themes`, after Tailwind's layers (`@layer theme, base, components, utilities, a63.tokens, a63.themes;`, stated at the top of every generated token file). A consumer's own unlayered override, such as `:root { --a63-action-primary: … }` or `[data-a63-theme='mine'] { … }`, now wins in every mode and theme whatever the load order. No computed token value changes. **Migration:** an override written inside a cascade layer of your own (for example `@layer base { :root { --a63-… } }`) now loses to Atom63's value; move it out of the layer.
+
+### Patch Changes
+
+- [#412](https://github.com/atom63/atom63-design-system/pull/412) [`fa6e1a9`](https://github.com/atom63/atom63-design-system/commit/fa6e1a945de87ee9e23a00c3869408eeb88752cb) Thanks [@atom63](https://github.com/atom63)! - Nested `UIProvider` scopes now apply every personalization axis. A nested `radius` scope recomputes the `--radius-*` ramp and the control radius (aqua, retro and terminal keep their own control radius there), and a nested `typeScale` scope recomputes every type step at each breakpoint and window size; both used to keep the values `:root` resolved. Aqua's tinted surfaces and terminal's phosphor palette now follow a mode set on a nested scope, and a theme-only scope under a mode set by the `<html>` class, keyed to the nearest mode scope. `UIProvider mode="system"` now stamps the OS colour scheme and follows changes to it, where it always stamped light.
+
+- [#415](https://github.com/atom63/atom63-design-system/pull/415) [`2f129d3`](https://github.com/atom63/atom63-design-system/commit/2f129d384e97da61be19de154863941dd6ca1f16) Thanks [@atom63](https://github.com/atom63)! - The status text tokens `--a63-text-warning`, `--a63-text-success` and `--a63-text-info` join the public tier, next to `--a63-text-danger`. They are the only status colours that keep AA 4.5:1 for text, so products need them; `atom63 token` now reports them as public and stable, and `check:craft` no longer flags them as internal. The public tier now has 62 tokens, with a ceiling of 64.
+
+## 0.1.0-beta.14
+
+### Patch Changes
+
+- [#378](https://github.com/atom63/atom63-design-system/pull/378) [`a43c257`](https://github.com/atom63/atom63-design-system/commit/a43c257d9e4141d70c9b4de4adad1d472c3a52d6) Thanks [@atom63](https://github.com/atom63)! - Darken the light-mode `--a63-category-pink-subtle-foreground` and
+  `--a63-category-rose-subtle-foreground` from the 700 to the 800 step, so tinted pink and rose chips
+  and icon tiles (`bg-category-pink-subtle text-category-pink-subtle-foreground`) hold 4.5:1 on their
+  own wash in every theme; they measured 4.42:1 and 4.41:1 in Aqua. A new contrast test checks every
+  status and category `-subtle-foreground` on its wash over the page and the panel.
+
+- [#395](https://github.com/atom63/atom63-design-system/pull/395) [`ca7e14b`](https://github.com/atom63/atom63-design-system/commit/ca7e14b1d3c845511c04c3a3ee3c8fe2c8f89504) Thanks [@atom63](https://github.com/atom63)! - Item fixes from the board review ([#390](https://github.com/ATOM63/atom63-design-system/issues/390), [#391](https://github.com/ATOM63/atom63-design-system/issues/391), [#392](https://github.com/ATOM63/atom63-design-system/issues/392), [#393](https://github.com/ATOM63/atom63-design-system/issues/393)).
+  
+  - Item titles and descriptions read the type roles: body for the title and subheadline for the description (15 and 13 at desktop, unchanged 17 and 15 on a phone), so a list no longer reads a step smaller than the prose around it. `xs` rows stay on the control ramp.
+  - An `inset` ItemGroup draws a `--a63-border-subtle` hairline in light mode, where the panel fill sits within a hair of the page. Dark mode and `surface="muted"` are unchanged.
+  - `ItemMedia` takes `aspect` (`square`, `portrait`, `landscape`; contract `mediaAspects`). A portrait image is 3:4 and one size step taller than a square (48×36 in an `md` row); landscape is 4:3.
+  - `ItemTitle` takes `render`. Rendered as a link or button it becomes the row's primary action (a stretched link): the whole row is its hit area and draws the hover and focus ring, while buttons in ItemActions, ItemHeader and ItemFooter stay separate controls. Use it instead of `Item render={<a />}` when the row also has its own buttons.
+  - The shadcn bridge defines `--a63-type-body-font-size` and `--a63-type-subhead-font-size`.
+
+- [#377](https://github.com/atom63/atom63-design-system/pull/377) [`5b987d8`](https://github.com/atom63/atom63-design-system/commit/5b987d850a0f46a70f6855a5536289b054f71335) Thanks [@atom63](https://github.com/atom63)! - Sheet's default side is now `inline-end`: unchanged in left-to-right pages, and a sheet opens from the left in right-to-left pages. Pass `side="right"` to keep the physical right edge.
+  
+  SegmentedControl's track grows to the minimum touch target on a coarse pointer, because the scrolling track clips hit areas drawn outside it. In the terminal theme's dark mode the selected segment takes a phosphor-tinted plate and a brighter label than the resting segments.
+  
+  Toaster colours each toned toast's icon with its status colour and starts it with a visually hidden status word ("Error:", "Success:"), which the new `statusLabels` prop translates. Textarea has a RightToLeft story.
+
+- [#380](https://github.com/atom63/atom63-design-system/pull/380) [`759862d`](https://github.com/atom63/atom63-design-system/commit/759862d8328a66181d9f175685729b2e97831988) Thanks [@atom63](https://github.com/atom63)! - Add two public token slots for things consumers used to reach into internals for ([#366](https://github.com/ATOM63/atom63-design-system/issues/366), [#367](https://github.com/ATOM63/atom63-design-system/issues/367)).
+  
+  - `DrawerContent` takes a `gutter` prop: how far a top or bottom drawer stops short of the opposite screen edge, as a CSS length. It sets the new public `--a63-drawer-gutter` variable on that drawer's viewport; a theme or `:root` can set the same variable for every drawer. The default stays 6rem, and the resolved value stays readable as `--a63-drawer-viewport-gutter`, so existing overrides keep working.
+  - `--a63-control-radius` is now documented as the public slot for the corner radius of controls in a scope. A container can set it to round the controls inside it (Button, Input, Textarea, Select, Badge, Tabs, menu triggers). Toggle, ToggleGroup and SegmentedControl keep their own slots. The radius foundation page has a new section on it.
+
 ## 0.1.0-beta.13
 
 ### Patch Changes

@@ -80,7 +80,7 @@ describe('generated component references', () => {
         container.querySelector('[role="tab"][aria-selected="true"]')?.textContent,
         `${item.slug} preview tab`
       ).toBe('Preview')
-      expect(container.textContent, `${item.slug} source tab`).toContain('Story source')
+      expect(container.textContent, `${item.slug} source tab`).toContain('Code')
 
       await act(async () => {
         root.unmount()

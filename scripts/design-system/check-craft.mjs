@@ -1,8 +1,9 @@
 /**
  * Craft lint for the design-system packages: raw colors, physical directions,
  * focus styles outside `:focus-visible`, focus rings drawn as box-shadows,
- * reads of `--a63-*` variables that do not exist and tokens painted outside
- * their role (see lib/craft-rules.mjs).
+ * reads of `--a63-*` variables that do not exist, tokens painted outside
+ * their role, and internal tokens used outside the component packages (see
+ * lib/craft-rules.mjs).
  * A name is known when the token manifest lists it or any styles source or
  * scanned file declares it.
  *
@@ -22,9 +23,11 @@ import {
   compareToBaseline,
   countViolations,
   declaredTokens,
+  nearestPublicToken,
   roleTokens,
   scanCss,
   scanSource,
+  tokenTiers,
 } from './lib/craft-rules.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -40,6 +43,11 @@ const sourceRoots = [
   'apps/figma-plugin/src',
   'examples/dashboard/src',
 ]
+// Code that ships to consumers as their own (templates copied by `atom63 copy`,
+// the example apps) is held to the public token tier, like a consumer's app.
+// The component packages' recipes are the tokens' implementation and may read
+// internal tokens.
+const consumerRoots = ['packages/templates/src', 'examples/dashboard/src']
 // Generated from the recipes, so its literals are the recipes' literals.
 const generated = new Set(['packages/ui-react/src/styles/utilities.css'])
 
@@ -82,11 +90,15 @@ const roles = roleTokens(
   JSON.parse(readFileSync(path.join(root, 'packages/styles/src/tailwind/roles.json'), 'utf8'))
 )
 
+const tiers = tokenTiers(manifest.entries, manifest.publicTier)
+const isConsumer = file => consumerRoots.some(consumerRoot => file.startsWith(`${consumerRoot}/`))
+
 const violations = []
 for (const { file, text } of sources) {
+  const fileTiers = isConsumer(file) ? tiers : undefined
   const found = /\.s?css$/.test(file)
-    ? scanCss(text, { knownTokens })
-    : scanSource(text, { knownTokens, roles })
+    ? scanCss(text, { knownTokens, tiers: fileTiers })
+    : scanSource(text, { knownTokens, roles, tiers: fileTiers })
   for (const violation of found) violations.push({ file, ...violation })
 }
 
@@ -111,7 +123,12 @@ if (added.length > 0) {
     const lines = violations
       .filter(v => v.rule === rule && v.file === file && v.match === match)
       .map(v => v.line)
-    process.stderr.write(`  ${file}:${lines.join(',')}  ${rule}  ${match}\n`)
+    const nearest =
+      rule === 'internal-token'
+        ? nearestPublicToken(match, manifest.entries, manifest.publicTier)
+        : null
+    const hint = nearest ? `  (closest public token: ${nearest})` : ''
+    process.stderr.write(`  ${file}:${lines.join(',')}  ${rule}  ${match}${hint}\n`)
   }
 }
 if (resolved.length > 0) {

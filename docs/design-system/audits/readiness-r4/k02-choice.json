@@ -1,0 +1,156 @@
+{
+  "scope": "Layer 3 (K1-K10), batch 2 choice and range: round-4 re-check of checkbox, segmented-control",
+  "reviewedAt": "2026-11-29",
+  "round": 4,
+  "reviewedCommit": "a8fd7ff2",
+  "notes": "Round 4 is a targeted re-check at a8fd7ff2 of the subjects in this scope that missed ready in round 3 by one criterion: checkbox, segmented-control. Only that criterion was re-scored from source, tests and baselines; the other criteria carry their round-3 scores, after checking that the fix PRs (#384, #377, and #388 for scroll-area) did not touch what they rest on. Commands run: vitest on the 11 components (13 files, 107 tests pass), a jsdom probe of a resolved toast.promise, and a Playwright forced-colors check of separator.css. K3 stays provisional until YZ sees the contact sheet; K10 n/a (iOS in backlog).",
+  "subjects": [
+    {
+      "subject": "checkbox",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/checkbox/checkbox.tsx:9-14 string className, contract sizes, props and ref spread to Base UI. Unchanged since r2."
+        },
+        {
+          "criterion": "K2",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). APG checkbox pattern played (apps/storybook/a11y/patterns.test.ts); focus ring on :focus-visible; reduced motion. Invalid edge now --a63-border-danger (checkbox.css:110), which contrast.browser.test.ts holds at 3:1 (packages/styles/src/tokens/contrast.browser.test.ts:66-68). Still no forced-colors rule or capture."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/storybook/visual/__screenshots__/ui-react-checkbox-themes-chromium-linux.png. Provisional."
+        },
+        {
+          "criterion": "K4",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/checkbox/checkbox.stories.tsx:36-37 (#384) adds invalid and checked-invalid to States; apps/storybook/visual/__screenshots__/ui-react-checkbox-states-chromium-linux.png shows the unchecked invalid box with the danger border. r3-k02-choice-14 fixed. Polish (P3): checked-invalid is drawn exactly like checked, because the accent indicator covers the danger border (checkbox.css:82-111); Radio shares the pattern."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). sm/md only; ::after min-target floor; Endpoints with touch. Unchanged."
+        },
+        {
+          "criterion": "K6",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). No physical properties; no directional parts."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Touch endpoint baseline; 44px on coarse input."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). checkbox.mdx (tokens line updated for border-danger) and `atom63 component checkbox`."
+        },
+        {
+          "criterion": "K9",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). checkbox.test.tsx 6 tests, APG keyboard test, 8 baselines, SSR smoke."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    },
+    {
+      "subject": "segmented-control",
+      "ready": true,
+      "scores": [
+        {
+          "criterion": "K1",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/segmented-control/segmented-control.tsx:22-46,138-153 is now a Base UI RadioGroup: aria-label/aria-labelledby and other root props land on the radiogroup root (tested segmented-control.test.tsx:97-116,134), controlled and uncontrolled work (:28-38,88), title only in the icon variant (:169). Items are still data-only (:15-20; only tabClassName reaches a segment)."
+        },
+        {
+          "criterion": "K2",
+          "score": 4,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Radio group semantics (segmented-control.tsx:55-60), arrow keys move and select (segmented-control.test.tsx:118-132), and the APG radio pattern is played on the Playground story (apps/storybook/a11y/patterns.test.ts, segmentedControlContract binding, webOnly). Forced colors map the plate to Highlight (segmented-control.css:250-259). r2-k02-choice-2 fixed."
+        },
+        {
+          "criterion": "K3",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). apps/storybook/visual/__screenshots__/ui-react-segmentedcontrol-themes-chromium-linux.png: raised plate per theme. In terminal dark the selected plate barely steps off the field-coloured track and the label colour barely changes, so the neutral selection is quiet. Provisional."
+        },
+        {
+          "criterion": "K4",
+          "score": 4,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). States story with a disabled segment (packages/ui-react/src/components/segmented-control/segmented-control.stories.tsx:215-226), Hover (:228) and FocusVisible (:236) via visualState, kept by apps/storybook/visual/__screenshots__/ui-react-segmentedcontrol-states, -hover and -focus-visible baselines. r2-k02-choice-14 fixed."
+        },
+        {
+          "criterion": "K5",
+          "score": 3,
+          "evidence": "packages/ui-react/src/components/segmented-control/segmented-control.css:18-28,232,245-251 (#377): --segment-touch-floor (min-target + 2 x border) joins the height max(), so on a coarse pointer the scrolling track grows until each segment's hit area reaches 44px (48px floor at lg); on a fine pointer it never applies. segmented-control.stories.tsx:166-190 MobileOverflow (UIProvider input=\"touch\") measures segment height plus the ::after insets and fails below 44px. r3-k02-choice-1 fixed; r3-k02-choice-2 (terminal dark plate) and -4 (docs tokens) fixed in the same PR. Note: on touch, sm and md render at the same height (the floor wins), which is the intended trade."
+        },
+        {
+          "criterion": "K6",
+          "score": 4,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). Indicator offset is measured from the physical left in either direction (segmented-control.css:176-177, craft-allow note; segmented-control.tsx:101) and reveal() reads direction (:122-123); RightToLeft story (stories:245) kept by apps/storybook/visual/__screenshots__/ui-react-segmentedcontrol-right-to-left-chromium-linux.png; labels truncate (css:165-169). r2-k02-choice-18 fixed."
+        },
+        {
+          "criterion": "K7",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). MobileOverflow under touch keeps the selected segment in view (stories:166-183); touch-action pan-x, scroll-snap (css:42-46)."
+        },
+        {
+          "criterion": "K8",
+          "score": 3,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/segmented-control/segmented-control.mdx and `atom63 component segmented-control` describe the radio-group semantics and naming. segmented-control.mdx:28 still names --a63-surface-control/page rather than the --a63-segment-* tokens the recipe reads."
+        },
+        {
+          "criterion": "K9",
+          "score": 4,
+          "evidence": "Carried from r3 (source unchanged for this criterion since f7e5e419). packages/ui-react/src/components/segmented-control/segmented-control.test.tsx 11 tests incl. arrow keys, naming, ref; APG radio pattern test; 13 baselines incl. hover/focus/RTL; SSR smoke."
+        },
+        {
+          "criterion": "K10",
+          "score": null,
+          "evidence": "n/a: iOS in backlog"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "r4-k02-choice-1",
+      "subject": "segmented-control",
+      "criterion": "K1",
+      "severity": "P3",
+      "summary": "Segments still cannot take their own props (aria, data, test ids); only tabClassName reaches them.",
+      "evidence": "Carried from r3-k02-choice-3 (unchanged at a8fd7ff2). Carried from r2-k02-choice-3 (root half fixed). packages/ui-react/src/components/segmented-control/segmented-control.tsx:15-20,40,161-170",
+      "fix": "Allow per-item extra props or a renderItem.",
+      "kind": "fix",
+      "scope": "k02-choice"
+    },
+    {
+      "id": "r4-k02-choice-2",
+      "subject": "checkbox",
+      "criterion": "K2",
+      "severity": "P3",
+      "summary": "Checkbox has no forced-colors rule or capture, unlike Radio.",
+      "evidence": "Carried from r3-k02-choice-25 (unchanged at a8fd7ff2). Carried from r2-k02-choice-26. packages/ui-react/src/components/checkbox/checkbox.css (no forced-colors block); radio/radio.css:124-136",
+      "fix": "Add a ForcedColors story and map checked to Highlight if needed.",
+      "kind": "fix",
+      "scope": "k02-choice"
+    },
+    {
+      "id": "r4-k02-choice-3",
+      "subject": "checkbox",
+      "criterion": "K4",
+      "severity": "P3",
+      "summary": "Checked-invalid looks exactly like checked: the accent indicator covers the danger border.",
+      "evidence": "packages/ui-react/src/components/checkbox/checkbox.css:82-111; ui-react-checkbox-states-chromium-linux.png (the 7th box matches the 2nd). Radio uses the same border-only invalid rule.",
+      "fix": "Give the checked invalid box a danger indicator or a danger ring outside the fill, in Checkbox and Radio alike.",
+      "kind": "polish",
+      "scope": "k02-choice"
+    }
+  ]
+}

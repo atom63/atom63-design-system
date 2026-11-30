@@ -694,6 +694,8 @@ export interface AvatarContract {
     // (undocumented)
     defaultSize: AvatarSize;
     // (undocumented)
+    hues: readonly AvatarHue[];
+    // (undocumented)
     rings: readonly AvatarRing[];
     // (undocumented)
     shapes: readonly AvatarShape[];
@@ -712,6 +714,7 @@ export const avatarContract: {
     defaultShape: "circle";
     defaultSize: "md";
     compositions: readonly ["standalone", "badge", "group"];
+    hues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
     rings: readonly ["unseen", "seen"];
     shapes: readonly ["circle", "square"];
     sizes: readonly ["xs", "sm", "md", "lg"];
@@ -719,6 +722,12 @@ export const avatarContract: {
     states: readonly ["loading", "loaded", "fallback"];
     visualArchetypes: readonly ["marker"];
 };
+
+// @public (undocumented)
+export type AvatarHue = (typeof avatarHues)[number];
+
+// @public (undocumented)
+export const avatarHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
 
 // @public (undocumented)
 export type AvatarRing = (typeof avatarRings)[number];
@@ -1442,8 +1451,8 @@ export const chatMessageContract: {
     roles: readonly ["user", "assistant"];
     defaultAppearance: "plain";
     appearances: readonly ["plain", "bubble"];
-    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-actions"];
-    states: readonly ["rest", "streaming"];
+    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-error", "chat-message-actions"];
+    states: readonly ["rest", "streaming", "error"];
     visualArchetypes: readonly ["surface"];
 };
 
@@ -1457,13 +1466,13 @@ export const chatMessageRoles: readonly ["user", "assistant"];
 export type ChatMessageSlot = (typeof chatMessageSlots)[number];
 
 // @public (undocumented)
-export const chatMessageSlots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-actions"];
+export const chatMessageSlots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-error", "chat-message-actions"];
 
 // @public (undocumented)
 export type ChatMessageState = (typeof chatMessageStates)[number];
 
 // @public (undocumented)
-export const chatMessageStates: readonly ["rest", "streaming"];
+export const chatMessageStates: readonly ["rest", "streaming", "error"];
 
 // @public (undocumented)
 export type ChatMessageVisualArchetype = (typeof chatMessageVisualArchetypes)[number];
@@ -1975,7 +1984,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomFormField";
     readonly intent: "Associate a control with its label, supporting description, and validation feedback.";
     readonly parity: "strict";
-    readonly requiredStates: readonly ["default", "invalid", "disabled"];
+    readonly requiredStates: readonly ["rest", "invalid", "disabled"];
     readonly sharedOutcomes: readonly ["label-identifies-control", "description-explains-input", "invalid-state-exposes-error"];
     readonly accessibilityOutcomes: readonly ["associates-label", "associates-description", "announces-error"];
     readonly platformAdaptations: {
@@ -1991,7 +2000,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomTextField";
     readonly intent: "Capture a single-line text value with visible focus and validation state.";
     readonly parity: "platform-adaptive";
-    readonly requiredStates: readonly ["rest", "focus", "disabled", "invalid"];
+    readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["value-remains-editable-when-enabled", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
     readonly platformAdaptations: {
@@ -2007,7 +2016,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomTextEditor";
     readonly intent: "Capture a multi-line text value while preserving editing and validation semantics.";
     readonly parity: "platform-adaptive";
-    readonly requiredStates: readonly ["rest", "focus", "disabled", "invalid"];
+    readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["multi-line-value-remains-editable", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
     readonly platformAdaptations: {
@@ -2231,7 +2240,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "searchable(text:prompt:)";
     readonly intent: "Find or filter relevant content by editing a query without leaving the current collection.";
     readonly parity: "platform-adaptive";
-    readonly requiredStates: readonly ["empty", "query", "focus", "disabled"];
+    readonly requiredStates: readonly ["empty", "query", "focus-visible", "disabled"];
     readonly sharedOutcomes: readonly ["editing-updates-the-query", "clear-empties-the-query-and-preserves-input-context", "submit-commits-the-current-query-once", "disabled-search-prevents-editing-and-clear"];
     readonly accessibilityOutcomes: readonly ["exposes-search-input-role-and-label", "clear-action-has-an-accessible-label", "disabled-state-is-exposed"];
     readonly platformAdaptations: {
@@ -2272,7 +2281,7 @@ export const crossRendererContracts: readonly [{
     readonly sharedOutcomes: readonly ["accessible-name-is-preserved", "fallback-preserves-identity", "loading-does-not-expose-empty-image"];
     readonly accessibilityOutcomes: readonly ["exposes-accessible-name", "fallback-preserves-identity"];
     readonly platformAdaptations: {
-        readonly react: readonly ["Uses browser image loading and DOM fallback composition.", "The square shape and the ring are web-only for now."];
+        readonly react: readonly ["Uses browser image loading and DOM fallback composition.", "The square shape, the ring and the fallback hue are web-only for now."];
         readonly swiftUI: readonly ["Uses native image decoding and SwiftUI loading phases.", "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."];
     };
 }, {
@@ -2355,9 +2364,9 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomLoadMoreView";
     readonly intent: "Load the next collection segment and communicate recovery or completion.";
     readonly parity: "strict";
-    readonly requiredStates: readonly ["idle", "loading", "failed", "exhausted"];
+    readonly requiredStates: readonly ["rest", "loading", "failed", "exhausted"];
     readonly stateTones: {
-        readonly idle: "neutral";
+        readonly rest: "neutral";
         readonly loading: "info";
         readonly failed: "error";
         readonly exhausted: "success";
@@ -2404,7 +2413,7 @@ export const crossRendererContracts: readonly [{
     readonly sharedOutcomes: readonly ["rows-keep-reading-order", "dividers-are-decorative"];
     readonly accessibilityOutcomes: readonly ["preserves-row-order", "hides-dividers-from-assistive-technology"];
     readonly platformAdaptations: {
-        readonly react: readonly ["ItemGroup variant=\"inset\" draws the group; a heading above it and a note below it belong to the page.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg."];
+        readonly react: readonly ["ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.", "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."];
         readonly swiftUI: readonly ["AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.", "AtomListSection(surface: .muted) fills the section with surfaceMuted for a surfacePanel page; the default .card fill sits on surfacePage.", "AtomListSection rows are at least 52pt tall, scaled with Dynamic Type, and the section has an 18pt continuous corner.", "AtomValueRow(_:value:emphasizesValue:showsDisclosure:) is the label, value and chevron row.", "Rows pad themselves with atomListRowInsets() inside their tap area, so a NavigationLink or Button row is tappable edge to edge; Atom63 rows do it already, and a custom row takes the modifier inside its label."];
     };
 }, {
@@ -2871,7 +2880,7 @@ export const fieldContract: {
     legendVariants: readonly ["legend", "label"];
     orientations: readonly ["vertical", "horizontal", "responsive"];
     slots: readonly ["field-set", "field-legend", "field-group", "field", "field-content", "field-label", "field-title", "field-description", "field-separator", "field-separator-content", "field-error"];
-    states: readonly ["default", "invalid", "disabled"];
+    states: readonly ["rest", "invalid", "disabled"];
     visualArchetypes: readonly ["field", "choice"];
 };
 
@@ -2896,8 +2905,16 @@ export const fieldSlots: readonly ["field-set", "field-legend", "field-group", "
 // @public (undocumented)
 export type FieldState = (typeof fieldStates)[number];
 
+// @public @deprecated (undocumented)
+export type FieldStateAlias = keyof typeof fieldStateAliases;
+
+// @public
+export const fieldStateAliases: {
+    readonly default: "rest";
+};
+
 // @public (undocumented)
-export const fieldStates: readonly ["default", "invalid", "disabled"];
+export const fieldStates: readonly ["rest", "invalid", "disabled"];
 
 // @public (undocumented)
 export type FieldVisualArchetype = (typeof fieldVisualArchetypes)[number];
@@ -3135,7 +3152,7 @@ export const inputContract: {
     defaultSize: "md";
     defaultVariant: "default";
     slots: readonly ["input-control", "input"];
-    states: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+    states: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
     variants: readonly ["default", "filled", "plain"];
     tokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.height", "field.paddingInline", "field.fontSize"];
     sizes: readonly ["sm", "md", "lg"];
@@ -3241,8 +3258,16 @@ export const inputSlots: readonly ["input-control", "input"];
 // @public (undocumented)
 export type InputState = (typeof inputStates)[number];
 
+// @public @deprecated (undocumented)
+export type InputStateAlias = keyof typeof inputStateAliases;
+
+// @public
+export const inputStateAliases: {
+    readonly focus: "focus-visible";
+};
+
 // @public (undocumented)
-export const inputStates: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+export const inputStates: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
 
 // @public (undocumented)
 export type InputTokenSlot = (typeof inputTokenSlots)[number];
@@ -3269,6 +3294,8 @@ export interface ItemContract {
     // (undocumented)
     defaultGroupVariant: ItemGroupVariant;
     // (undocumented)
+    defaultMediaAspect: ItemMediaAspect;
+    // (undocumented)
     defaultMediaVariant: ItemMediaVariant;
     // (undocumented)
     defaultSize: ItemSize;
@@ -3280,6 +3307,10 @@ export interface ItemContract {
     groupSurfaces: readonly ItemGroupSurface[];
     // (undocumented)
     groupVariants: readonly ItemGroupVariant[];
+    // (undocumented)
+    mediaAspects: readonly ItemMediaAspect[];
+    // (undocumented)
+    mediaHues: readonly ItemMediaHue[];
     // (undocumented)
     mediaVariants: readonly ItemMediaVariant[];
     // (undocumented)
@@ -3301,18 +3332,21 @@ export const itemContract: {
     defaultVariant: "default";
     defaultSize: "md";
     defaultMediaVariant: "default";
+    defaultMediaAspect: "square";
     defaultGroupVariant: "default";
     defaultGroupSurface: "card";
     defaultTone: "neutral";
     variants: readonly ["default", "outline", "muted"];
     sizes: readonly ["md", "sm", "xs"];
     mediaVariants: readonly ["default", "icon", "image"];
-    slots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
+    mediaAspects: readonly ["square", "portrait", "landscape"];
+    mediaHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+    slots: readonly ["item-group", "item-group-label", "item-group-description", "item", "item-media", "item-content", "item-title", "item-meta", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
     states: readonly ["rest", "hover", "focus-visible", "selected", "current"];
     visualArchetypes: readonly ["surface"];
     groupVariants: readonly ["default", "inset"];
     groupSurfaces: readonly ["card", "muted"];
-    tones: readonly ["neutral", "accent"];
+    tones: readonly ["neutral", "accent", "destructive"];
 };
 
 // @public (undocumented)
@@ -3326,6 +3360,18 @@ export type ItemGroupVariant = (typeof itemGroupVariants)[number];
 
 // @public (undocumented)
 export const itemGroupVariants: readonly ["default", "inset"];
+
+// @public (undocumented)
+export type ItemMediaAspect = (typeof itemMediaAspects)[number];
+
+// @public (undocumented)
+export const itemMediaAspects: readonly ["square", "portrait", "landscape"];
+
+// @public (undocumented)
+export type ItemMediaHue = (typeof itemMediaHues)[number];
+
+// @public (undocumented)
+export const itemMediaHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
 
 // @public (undocumented)
 export type ItemMediaVariant = (typeof itemMediaVariants)[number];
@@ -3351,7 +3397,7 @@ export const itemSizes: readonly ["md", "sm", "xs"];
 export type ItemSlot = (typeof itemSlots)[number];
 
 // @public (undocumented)
-export const itemSlots: readonly ["item-group", "item", "item-media", "item-content", "item-title", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
+export const itemSlots: readonly ["item-group", "item-group-label", "item-group-description", "item", "item-media", "item-content", "item-title", "item-meta", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
 
 // @public (undocumented)
 export type ItemState = (typeof itemStates)[number];
@@ -3371,7 +3417,7 @@ export const itemStates: readonly ["rest", "hover", "focus-visible", "selected",
 export type ItemTone = (typeof itemTones)[number];
 
 // @public (undocumented)
-export const itemTones: readonly ["neutral", "accent"];
+export const itemTones: readonly ["neutral", "accent", "destructive"];
 
 // @public (undocumented)
 export type ItemVariant = (typeof itemVariants)[number];
@@ -3544,7 +3590,7 @@ export interface LoadMoreTriggerContract {
 export const loadMoreTriggerContract: {
     defaultVariant: "default";
     slots: readonly ["load-more-trigger", "load-more-trigger-message", "load-more-trigger-icon", "load-more-trigger-spinner", "load-more-trigger-action"];
-    states: readonly ["idle", "loading", "failed", "exhausted", "hidden", "custom"];
+    states: readonly ["rest", "loading", "failed", "exhausted", "hidden", "custom"];
     variants: readonly ["default", "minimal", "prominent"];
     visualArchetypes: readonly ["surface", "action"];
 };
@@ -3558,8 +3604,16 @@ export const loadMoreTriggerSlots: readonly ["load-more-trigger", "load-more-tri
 // @public (undocumented)
 export type LoadMoreTriggerState = (typeof loadMoreTriggerStates)[number];
 
+// @public @deprecated (undocumented)
+export type LoadMoreTriggerStateAlias = keyof typeof loadMoreTriggerStateAliases;
+
+// @public
+export const loadMoreTriggerStateAliases: {
+    readonly idle: "rest";
+};
+
 // @public (undocumented)
-export const loadMoreTriggerStates: readonly ["idle", "loading", "failed", "exhausted", "hidden", "custom"];
+export const loadMoreTriggerStates: readonly ["rest", "loading", "failed", "exhausted", "hidden", "custom"];
 
 // @public (undocumented)
 export type LoadMoreTriggerVariant = (typeof loadMoreTriggerVariants)[number];
@@ -4742,7 +4796,7 @@ export interface SearchFieldContract {
 export const searchFieldContract: {
     defaultVariant: "default";
     slots: readonly ["search-field", "search-field-icon", "input", "search-field-clear", "search-field-end"];
-    states: readonly ["empty", "query", "focus", "disabled"];
+    states: readonly ["empty", "query", "focus-visible", "disabled"];
     variants: readonly ["default", "filled", "plain"];
     visualArchetypes: readonly ["field", "action"];
 };
@@ -4756,8 +4810,16 @@ export const searchFieldSlots: readonly ["search-field", "search-field-icon", "i
 // @public (undocumented)
 export type SearchFieldState = (typeof searchFieldStates)[number];
 
+// @public @deprecated (undocumented)
+export type SearchFieldStateAlias = keyof typeof searchFieldStateAliases;
+
+// @public
+export const searchFieldStateAliases: {
+    readonly focus: "focus-visible";
+};
+
 // @public (undocumented)
-export const searchFieldStates: readonly ["empty", "query", "focus", "disabled"];
+export const searchFieldStates: readonly ["empty", "query", "focus-visible", "disabled"];
 
 // @public (undocumented)
 export type SearchFieldVisualArchetype = (typeof searchFieldVisualArchetypes)[number];
@@ -4993,7 +5055,7 @@ export interface SheetContract {
 // @public (undocumented)
 export const sheetContract: {
     defaultFooterVariant: "default";
-    defaultSide: "right";
+    defaultSide: "inline-end";
     defaultVariant: "default";
     footerVariants: readonly ["default", "bare"];
     sides: readonly ["right", "left", "top", "bottom", "inline-start", "inline-end"];
@@ -5133,7 +5195,7 @@ export interface SidebarNavTreeContract {
     // (undocumented)
     defaultTone: SidebarNavTreeTone;
     // (undocumented)
-    parts: readonly SidebarNavTreePart[];
+    slots: readonly SidebarNavTreeSlot[];
     // (undocumented)
     states: readonly SidebarNavTreeState[];
     // (undocumented)
@@ -5144,7 +5206,7 @@ export interface SidebarNavTreeContract {
 
 // @public (undocumented)
 export const sidebarNavTreeContract: {
-    parts: readonly ["group", "group-trigger", "link-item", "collapsible-item", "toggle", "sub-list", "sub-link-item"];
+    slots: readonly ["sidebar-group", "sidebar-group-label", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "collapsible-trigger", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
     defaultTone: "neutral";
     states: readonly ["rest", "hover", "current", "expanded", "collapsed", "focus-visible"];
     visualArchetypes: readonly ["action", "trigger"];
@@ -5152,10 +5214,10 @@ export const sidebarNavTreeContract: {
 };
 
 // @public (undocumented)
-export type SidebarNavTreePart = (typeof sidebarNavTreeParts)[number];
+export type SidebarNavTreeSlot = (typeof sidebarNavTreeSlots)[number];
 
 // @public (undocumented)
-export const sidebarNavTreeParts: readonly ["group", "group-trigger", "link-item", "collapsible-item", "toggle", "sub-list", "sub-link-item"];
+export const sidebarNavTreeSlots: readonly ["sidebar-group", "sidebar-group-label", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "collapsible-trigger", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
 
 // @public (undocumented)
 export type SidebarNavTreeState = (typeof sidebarNavTreeStates)[number];
@@ -5352,6 +5414,142 @@ export type SpinnerVisualArchetype = (typeof spinnerVisualArchetypes)[number];
 export const spinnerVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export type SpotAspect = (typeof spotAspects)[number];
+
+// @public (undocumented)
+export const spotAspects: readonly ["square", "wide"];
+
+// @public (undocumented)
+export type SpotComposition = (typeof spotCompositions)[number];
+
+// @public (undocumented)
+export const spotCompositions: readonly ["orbit", "stack", "scatter"];
+
+// @public (undocumented)
+export interface SpotContract {
+    // (undocumented)
+    aspects: readonly SpotAspect[];
+    // (undocumented)
+    compositions: readonly SpotComposition[];
+    // (undocumented)
+    defaultAspect: SpotAspect;
+    // (undocumented)
+    defaultComposition: SpotComposition;
+    // (undocumented)
+    defaultPlate: SpotPlate;
+    // (undocumented)
+    hues: readonly SpotHue[];
+    // (undocumented)
+    plates: readonly SpotPlate[];
+    // (undocumented)
+    slots: readonly SpotSlot[];
+    // (undocumented)
+    states: readonly SpotState[];
+    // (undocumented)
+    visualArchetypes: readonly SpotVisualArchetype[];
+}
+
+// @public (undocumented)
+export const spotContract: {
+    defaultComposition: "orbit";
+    compositions: readonly ["orbit", "stack", "scatter"];
+    defaultAspect: "square";
+    aspects: readonly ["square", "wide"];
+    defaultPlate: "muted";
+    plates: readonly ["muted", "none"];
+    hues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+    slots: readonly ["spot", "spot-shape", "spot-mark"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type SpotHue = (typeof spotHues)[number];
+
+// @public (undocumented)
+export const spotHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+
+// @public (undocumented)
+export type SpotPlate = (typeof spotPlates)[number];
+
+// @public (undocumented)
+export const spotPlates: readonly ["muted", "none"];
+
+// @public (undocumented)
+export type SpotSlot = (typeof spotSlots)[number];
+
+// @public (undocumented)
+export const spotSlots: readonly ["spot", "spot-shape", "spot-mark"];
+
+// @public (undocumented)
+export type SpotState = (typeof spotStates)[number];
+
+// @public (undocumented)
+export const spotStates: readonly ["rest"];
+
+// @public (undocumented)
+export type SpotVisualArchetype = (typeof spotVisualArchetypes)[number];
+
+// @public (undocumented)
+export const spotVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
+export interface StatContract {
+    // (undocumented)
+    defaultTone: StatTone;
+    // (undocumented)
+    directions: readonly StatDirection[];
+    // (undocumented)
+    slots: readonly StatSlot[];
+    // (undocumented)
+    states: readonly StatState[];
+    // (undocumented)
+    tones: readonly StatTone[];
+    // (undocumented)
+    visualArchetypes: readonly StatVisualArchetype[];
+}
+
+// @public (undocumented)
+export const statContract: {
+    directions: readonly ["up", "down"];
+    defaultTone: "neutral";
+    tones: readonly ["neutral", "positive", "negative"];
+    slots: readonly ["stat", "stat-label", "stat-value", "stat-change", "stat-comparison"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type StatDirection = (typeof statDirections)[number];
+
+// @public (undocumented)
+export const statDirections: readonly ["up", "down"];
+
+// @public (undocumented)
+export type StatSlot = (typeof statSlots)[number];
+
+// @public (undocumented)
+export const statSlots: readonly ["stat", "stat-label", "stat-value", "stat-change", "stat-comparison"];
+
+// @public (undocumented)
+export type StatState = (typeof statStates)[number];
+
+// @public (undocumented)
+export const statStates: readonly ["rest"];
+
+// @public (undocumented)
+export type StatTone = (typeof statTones)[number];
+
+// @public (undocumented)
+export const statTones: readonly ["neutral", "positive", "negative"];
+
+// @public (undocumented)
+export type StatVisualArchetype = (typeof statVisualArchetypes)[number];
+
+// @public (undocumented)
+export const statVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
 export type Surface = (typeof surfaces)[number];
 
 // @public (undocumented)
@@ -5415,6 +5613,53 @@ export type SwitchVisualArchetype = (typeof switchVisualArchetypes)[number];
 export const switchVisualArchetypes: readonly ["choice"];
 
 // @public (undocumented)
+export interface TabBarContract {
+    // (undocumented)
+    defaultTone: TabBarTone;
+    // (undocumented)
+    slots: readonly TabBarSlot[];
+    // (undocumented)
+    states: readonly TabBarState[];
+    // (undocumented)
+    tones: readonly TabBarTone[];
+    // (undocumented)
+    visualArchetypes: readonly TabBarVisualArchetype[];
+}
+
+// @public (undocumented)
+export const tabBarContract: {
+    defaultTone: "neutral";
+    tones: readonly ["neutral", "accent"];
+    slots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"];
+    states: readonly ["rest", "hover", "current", "focus-visible"];
+    visualArchetypes: readonly ["segment"];
+};
+
+// @public (undocumented)
+export type TabBarSlot = (typeof tabBarSlots)[number];
+
+// @public (undocumented)
+export const tabBarSlots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"];
+
+// @public (undocumented)
+export type TabBarState = (typeof tabBarStates)[number];
+
+// @public (undocumented)
+export const tabBarStates: readonly ["rest", "hover", "current", "focus-visible"];
+
+// @public (undocumented)
+export type TabBarTone = (typeof tabBarTones)[number];
+
+// @public (undocumented)
+export const tabBarTones: readonly ["neutral", "accent"];
+
+// @public (undocumented)
+export type TabBarVisualArchetype = (typeof tabBarVisualArchetypes)[number];
+
+// @public (undocumented)
+export const tabBarVisualArchetypes: readonly ["segment"];
+
+// @public (undocumented)
 export type TableAlign = (typeof tableAligns)[number];
 
 // @public (undocumented)
@@ -5430,6 +5675,8 @@ export interface TableContract {
     defaultTone: TableTone;
     // (undocumented)
     defaultVariant: TableVariant;
+    // (undocumented)
+    emphasisLevels: readonly TableEmphasisLevel[];
     // (undocumented)
     sizes: readonly TableSize[];
     // (undocumented)
@@ -5455,11 +5702,18 @@ export const tableContract: {
     sizes: readonly ["md", "sm"];
     stickyEdges: readonly ["start", "end"];
     aligns: readonly ["start", "end"];
+    emphasisLevels: readonly ["strong", "muted"];
     states: readonly ["rest", "row-hover", "row-selected", "sort-ascending", "sort-descending"];
     slots: readonly ["table-container", "table", "table-header", "table-body", "table-footer", "table-row", "table-head", "table-cell", "table-caption", "table-sort-button"];
     visualArchetypes: readonly ["surface"];
     tones: readonly ["neutral", "accent"];
 };
+
+// @public (undocumented)
+export type TableEmphasisLevel = (typeof tableEmphasisLevels)[number];
+
+// @public (undocumented)
+export const tableEmphasisLevels: readonly ["strong", "muted"];
 
 // @public (undocumented)
 export type TableSize = (typeof tableSizes)[number];
@@ -5623,7 +5877,7 @@ export const textareaContract: {
     defaultVariant: "default";
     sizes: readonly ["sm", "md", "lg"];
     variants: readonly ["default", "filled", "plain"];
-    states: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+    states: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
     slots: readonly ["textarea-control", "textarea"];
     tokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.paddingInline", "field.paddingBlock", "field.fontSize", "field.minHeight"];
     visualArchetypes: readonly ["field"];
@@ -5644,8 +5898,16 @@ export const textareaSlots: readonly ["textarea-control", "textarea"];
 // @public (undocumented)
 export type TextareaState = (typeof textareaStates)[number];
 
+// @public @deprecated (undocumented)
+export type TextareaStateAlias = keyof typeof textareaStateAliases;
+
+// @public
+export const textareaStateAliases: {
+    readonly focus: "focus-visible";
+};
+
 // @public (undocumented)
-export const textareaStates: readonly ["rest", "hover", "focus", "disabled", "invalid"];
+export const textareaStates: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
 
 // @public (undocumented)
 export type TextareaTokenSlot = (typeof textareaTokenSlots)[number];
@@ -5813,17 +6075,25 @@ export interface ToggleGroupContract {
     // (undocumented)
     defaultSelectionMode: ToggleGroupSelectionMode;
     // (undocumented)
+    defaultSize: ToggleSize;
+    // (undocumented)
+    defaultTone: ToggleTone;
+    // (undocumented)
     defaultVariant: ToggleGroupVariant;
     // (undocumented)
     orientations: readonly ToggleGroupOrientation[];
     // (undocumented)
     selectionModes: readonly ToggleGroupSelectionMode[];
     // (undocumented)
+    sizes: readonly ToggleSize[];
+    // (undocumented)
     slots: readonly ToggleGroupSlot[];
     // (undocumented)
     states: readonly ToggleGroupState[];
     // (undocumented)
     tokenSlots: readonly ToggleGroupTokenSlot[];
+    // (undocumented)
+    tones: readonly ToggleTone[];
     // (undocumented)
     variants: readonly ToggleGroupVariant[];
     // (undocumented)
@@ -5835,6 +6105,10 @@ export const toggleGroupContract: {
     defaultVariant: "segmented";
     defaultOrientation: "horizontal";
     defaultSelectionMode: "single";
+    defaultSize: "md";
+    defaultTone: "neutral";
+    sizes: readonly ["sm", "md", "lg"];
+    tones: readonly ["neutral", "accent", "subtle"];
     variants: readonly ["segmented", "pills", "ghost"];
     orientations: readonly ["horizontal", "vertical"];
     selectionModes: readonly ["single", "multiple"];
@@ -6094,7 +6368,7 @@ export const visualArchetypes: {
         readonly id: "segment";
         readonly label: "Segmented selection";
         readonly description: "One-of-many peer selections presented as a shared track or grouped row.";
-        readonly components: readonly ["SegmentedControl", "Tabs"];
+        readonly components: readonly ["SegmentedControl", "Tabs", "TabBar"];
         readonly contracts: readonly ["control", "track", "segment"];
     };
     readonly marker: {
@@ -6129,7 +6403,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot"];
         readonly contracts: readonly ["surface"];
     };
 };

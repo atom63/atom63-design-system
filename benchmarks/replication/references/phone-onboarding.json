@@ -1,0 +1,80 @@
+{
+  "id": "phone-onboarding",
+  "title": "Phone onboarding",
+  "form": "phone",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "pattern": "The first-run carousel of a phone app: the app name and a skip control at the top, three swipeable steps each with a large illustration panel filling the upper half and a display-size title with a short body centered under it, a page indicator of dots, and a full-width primary button with a quiet secondary sign-in action docked at the bottom.",
+  "regions": [
+    "App name (h1) at the top start and a skip control at the top end",
+    "Illustration panel (decorative) in the upper half, drawn from the category palette",
+    "Display title and one or two lines of body, centered",
+    "Page indicator: three steps, the current one marked",
+    "Full-width primary 'Continue' button and a secondary 'I already have an account' action at the bottom"
+  ],
+  "checks": [
+    {
+      "id": "title",
+      "label": "One h1 (the app name)",
+      "role": "heading",
+      "level": 1
+    },
+    {
+      "id": "skip",
+      "label": "Skip control at the top",
+      "role": "button",
+      "name": "/skip/i",
+      "position": "top"
+    },
+    {
+      "id": "steps",
+      "label": "Page indicator names each of three steps",
+      "role": "button",
+      "name": "/1 of 3/",
+      "min": 1
+    },
+    {
+      "id": "step-count",
+      "label": "Exactly three step controls",
+      "role": "button",
+      "name": "/of 3/",
+      "min": 3,
+      "max": 3
+    },
+    {
+      "id": "illustration",
+      "label": "Illustration panel in the upper half",
+      "selector": "[data-replication='illustration']",
+      "position": "upper"
+    },
+    {
+      "id": "step-title",
+      "label": "Step title is a centered heading",
+      "role": "heading",
+      "level": 2,
+      "textAlign": "center"
+    },
+    {
+      "id": "primary",
+      "label": "Primary Continue button at the bottom",
+      "role": "button",
+      "name": "/continue/i",
+      "position": "bottom"
+    },
+    {
+      "id": "primary-wide",
+      "label": "Primary button spans the width",
+      "role": "button",
+      "name": "/continue/i",
+      "minWidthRatio": 0.8
+    },
+    {
+      "id": "secondary",
+      "label": "Secondary sign-in action",
+      "role": "button",
+      "name": "/already have an account|sign in/i"
+    }
+  ]
+}

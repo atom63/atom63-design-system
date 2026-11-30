@@ -1,0 +1,82 @@
+import { PublicTokenTable, publicTokenCount } from '../components/foundation/public-token-table'
+
+# Extend Atom63
+
+A product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.
+
+## What you can change
+
+There are {publicTokenCount} public tokens, in five groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
+
+### Semantic roles
+
+The colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.
+
+<PublicTokenTable group="roles" />
+
+### Brand ramp
+
+Eleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.
+
+<PublicTokenTable group="brand" />
+
+### Scale knobs
+
+Single multipliers the personalization axes set. Change them through the axis where there is one.
+
+<PublicTokenTable group="scale" />
+
+### Environment
+
+Set by the platform and `UIProvider`. Read them for layout; do not override them.
+
+<PublicTokenTable group="environment" />
+
+### Media
+
+For controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.
+
+<PublicTokenTable group="media" />
+
+## How to override
+
+Write overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:
+
+```css
+[data-a63-mode='light'] {
+  --a63-action-primary: oklch(0.55 0.2 260);
+  --a63-surface-page: oklch(0.99 0 0);
+}
+
+[data-a63-mode='dark'] {
+  --a63-action-primary: oklch(0.7 0.16 260);
+  --a63-surface-page: oklch(0.16 0 0);
+}
+```
+
+A product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:
+
+```css
+[data-a63-theme='acme'] {
+  --a63-surface-panel: oklch(0.97 0.01 80);
+  --radius-multiplier: 1.25;
+}
+```
+
+Atom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:
+
+```css
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+```
+
+CSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.
+
+## What not to touch
+
+Contract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.
+
+If a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.
+
+## Why there are no component variants to add
+
+Variants are part of a component's contract. React, SwiftUI, Figma, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in one renderer only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).

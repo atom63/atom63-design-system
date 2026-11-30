@@ -211,11 +211,14 @@ export function ChatThread({
   if (messages.length === 0) {
     return (
       <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-4 py-8">
-        <div className={`${column} flex flex-col gap-6`}>
+        <div className={[column, 'flex flex-col gap-6'].filter(Boolean).join(' ')}>
           <h2
-            className={`font-heading text-foreground text-center font-semibold ${
-              layout === 'page' ? 'text-3xl' : 'text-xl'
-            }`}
+            className={[
+              'font-heading text-foreground text-center font-semibold',
+              layout === 'page' ? 'text-3xl' : 'text-xl',
+            ]
+              .filter(Boolean)
+              .join(' ')}
           >
             {greeting}
           </h2>

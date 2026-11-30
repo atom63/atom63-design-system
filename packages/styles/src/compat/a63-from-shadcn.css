@@ -46,6 +46,7 @@
   --a63-status-danger: var(--destructive);
   --a63-status-danger-foreground: var(--destructive-foreground, white);
   --a63-text-danger: var(--destructive);
+  --a63-text-success: var(--success, oklch(0.5 0.13 150));
   --a63-border-danger: var(--destructive);
   /* Chart series (the Chart recipe) from shadcn's chart palette. */
   --a63-chart-1: var(--chart-1);
@@ -373,6 +374,15 @@
   --a63-space-2_5: 0.625rem;
   --a63-space-3_5: 0.875rem;
   --a63-font-app: inherit;
+  /* Body and subheadline: the row text of an Item (title and description). */
+  --a63-type-body-font-size: 0.875rem;
+  --a63-type-subhead-font-size: 0.8125rem;
+  --a63-type-subhead-line-height: 1.25rem;
+  /* Title 1: the value of a Stat. */
+  --a63-type-title-1-font-size: 1.75rem;
+  --a63-type-title-1-line-height: 2.25rem;
+  --a63-type-title-1-font-weight: 400;
+  --a63-type-title-1-font-weight-strong: 600;
   --a63-type-display-font-size: 2.5rem;
   --a63-type-display-line-height: 2.75rem;
   --a63-type-display-font-weight: 600;

@@ -2,6 +2,7 @@
 export {
   avatarCompositions,
   avatarContract,
+  avatarHues,
   avatarRings,
   avatarShapes,
   avatarSizeAliases,
@@ -13,6 +14,7 @@ export {
 export type {
   AvatarComposition,
   AvatarContract,
+  AvatarHue,
   AvatarRing,
   AvatarShape,
   AvatarSize,

@@ -71,6 +71,7 @@ export type {
 export {
   avatarCompositions,
   avatarContract,
+  avatarHues,
   avatarRings,
   avatarShapes,
   avatarSizeAliases,
@@ -82,6 +83,7 @@ export {
 export type {
   AvatarComposition,
   AvatarContract,
+  AvatarHue,
   AvatarRing,
   AvatarShape,
   AvatarSize,
@@ -593,6 +595,7 @@ export {
   fieldLegendVariants,
   fieldOrientations,
   fieldSlots,
+  fieldStateAliases,
   fieldStates,
   fieldVisualArchetypes,
 } from './components/field'
@@ -628,6 +631,7 @@ export type {
   FieldOrientation,
   FieldSlot,
   FieldState,
+  FieldStateAlias,
   FieldVisualArchetype,
 } from './components/field'
 export type {
@@ -670,6 +674,7 @@ export {
   inputGroupVisualArchetypes,
   inputSizes,
   inputSlots,
+  inputStateAliases,
   inputStates,
   inputTokenSlots,
   inputVariants,
@@ -684,6 +689,7 @@ export type {
   InputSize,
   InputSlot,
   InputState,
+  InputStateAlias,
   InputTokenSlot,
   InputVariant,
   InputVisualArchetype,
@@ -706,6 +712,8 @@ export {
   itemContract,
   itemGroupSurfaces,
   itemGroupVariants,
+  itemMediaAspects,
+  itemMediaHues,
   itemMediaVariants,
   itemSizeAliases,
   itemSizes,
@@ -720,6 +728,8 @@ export type {
   ItemContract,
   ItemGroupSurface,
   ItemGroupVariant,
+  ItemMediaAspect,
+  ItemMediaHue,
   ItemMediaVariant,
   ItemSize,
   ItemSizeAlias,
@@ -775,6 +785,7 @@ export type {
 export {
   loadMoreTriggerContract,
   loadMoreTriggerSlots,
+  loadMoreTriggerStateAliases,
   loadMoreTriggerStates,
   loadMoreTriggerVariants,
   loadMoreTriggerVisualArchetypes,
@@ -783,6 +794,7 @@ export type {
   LoadMoreTriggerContract,
   LoadMoreTriggerSlot,
   LoadMoreTriggerState,
+  LoadMoreTriggerStateAlias,
   LoadMoreTriggerVariant,
   LoadMoreTriggerVisualArchetype,
 } from './components/load-more-trigger/load-more-trigger-contract'
@@ -1020,6 +1032,7 @@ export type {
 export {
   searchFieldContract,
   searchFieldSlots,
+  searchFieldStateAliases,
   searchFieldStates,
   searchFieldVisualArchetypes,
 } from './components/search-field'
@@ -1027,6 +1040,7 @@ export type {
   SearchFieldContract,
   SearchFieldSlot,
   SearchFieldState,
+  SearchFieldStateAlias,
   SearchFieldVisualArchetype,
 } from './components/search-field'
 export {
@@ -1126,7 +1140,7 @@ export {
 } from './components/sidebar/sidebar-contract'
 export {
   sidebarNavTreeContract,
-  sidebarNavTreeParts,
+  sidebarNavTreeSlots,
   sidebarNavTreeStateAliases,
   sidebarNavTreeStates,
   sidebarNavTreeTones,
@@ -1176,7 +1190,7 @@ export type {
 } from './components/skeleton'
 export type {
   SidebarNavTreeContract,
-  SidebarNavTreePart,
+  SidebarNavTreeSlot,
   SidebarNavTreeState,
   SidebarNavTreeStateAlias,
   SidebarNavTreeTone,
@@ -1198,6 +1212,42 @@ export type {
 export { selectionTokenSlots } from './components/selection'
 export type { SelectionTokenSlot } from './components/selection'
 export {
+  spotAspects,
+  spotCompositions,
+  spotContract,
+  spotHues,
+  spotPlates,
+  spotSlots,
+  spotStates,
+  spotVisualArchetypes,
+} from './components/spot/spot-contract'
+export type {
+  SpotAspect,
+  SpotComposition,
+  SpotContract,
+  SpotHue,
+  SpotPlate,
+  SpotSlot,
+  SpotState,
+  SpotVisualArchetype,
+} from './components/spot/spot-contract'
+export {
+  statContract,
+  statDirections,
+  statSlots,
+  statStates,
+  statTones,
+  statVisualArchetypes,
+} from './components/stat/stat-contract'
+export type {
+  StatContract,
+  StatDirection,
+  StatSlot,
+  StatState,
+  StatTone,
+  StatVisualArchetype,
+} from './components/stat/stat-contract'
+export {
   switchContract,
   switchSizes,
   switchSlots,
@@ -1206,6 +1256,7 @@ export {
 } from './components/switch/switch-contract'
 export {
   tableAligns,
+  tableEmphasisLevels,
   tableContract,
   tableSizeAliases,
   tableSizes,
@@ -1218,6 +1269,7 @@ export {
 } from './components/table'
 export type {
   TableAlign,
+  TableEmphasisLevel,
   TableContract,
   TableSize,
   TableSizeAlias,
@@ -1263,6 +1315,7 @@ export {
   textareaContract,
   textareaSizes,
   textareaSlots,
+  textareaStateAliases,
   textareaStates,
   textareaTokenSlots,
   textareaVariants,
@@ -1273,6 +1326,7 @@ export type {
   TextareaSize,
   TextareaSlot,
   TextareaState,
+  TextareaStateAlias,
   TextareaTokenSlot,
   TextareaVariant,
   TextareaVisualArchetype,
@@ -1287,6 +1341,20 @@ export type {
   TabsVariant,
   TabsVisualArchetype,
 } from './components/tabs'
+export {
+  tabBarContract,
+  tabBarTones,
+  tabBarSlots,
+  tabBarStates,
+  tabBarVisualArchetypes,
+} from './components/tab-bar/tab-bar-contract'
+export type {
+  TabBarContract,
+  TabBarTone,
+  TabBarSlot,
+  TabBarState,
+  TabBarVisualArchetype,
+} from './components/tab-bar/tab-bar-contract'
 export {
   toggleGroupContract,
   toggleGroupOrientations,

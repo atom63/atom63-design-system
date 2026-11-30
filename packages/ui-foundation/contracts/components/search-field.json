@@ -3,7 +3,12 @@
   "component": "search-field",
   "maturity": "stable",
   "lists": {
-    "states": ["empty", "query", "focus", "disabled"],
+    "states": {
+      "values": ["empty", "query", "focus-visible", "disabled"],
+      "deprecatedAliases": {
+        "focus": "focus-visible"
+      }
+    },
     "slots": [
       "search-field",
       "search-field-icon",
@@ -35,7 +40,7 @@
     "swiftUIRenderer": "searchable(text:prompt:)",
     "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
     "parity": "platform-adaptive",
-    "requiredStates": ["empty", "query", "focus", "disabled"],
+    "requiredStates": ["empty", "query", "focus-visible", "disabled"],
     "sharedOutcomes": [
       "editing-updates-the-query",
       "clear-empties-the-query-and-preserves-input-context",

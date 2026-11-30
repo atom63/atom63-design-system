@@ -296,9 +296,7 @@
               "background": {
                 "$type": "color",
                 "$value": "{surface.light.2}",
-                "$extensions": {
-                  "io.atom63.derive": "color-mix( in oklab, {surface.light.2} 86%, {a63.action.primary} )"
-                }
+                "$description": "A neutral field fill: the phosphor border marks the field, so a blue-tinted fill would read as a field stuck in focus."
               }
             },
             "action": {
@@ -383,6 +381,24 @@
                   "$value": "{a63.surface.page}"
                 }
               }
+            },
+            "message": {
+              "incoming": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{surface.light.12}",
+                  "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
+                }
+              }
+            },
+            "selection": {
+              "track": {
+                "off": {
+                  "$type": "color",
+                  "$value": "{surface.light.10}",
+                  "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
+                }
+              }
             }
           }
         }
@@ -459,6 +475,16 @@
                 "$value": "{surface.dark.2}",
                 "$extensions": {
                   "io.atom63.derive": "color-mix(in oklab, {surface.dark.2} 92%, {a63.action.primary})"
+                }
+              },
+              "control": {
+                "hover": {
+                  "$type": "color",
+                  "$value": "{surface.dark.5}",
+                  "$extensions": {
+                    "io.atom63.derive": "color-mix( in srgb, color-mix( in oklab, {surface.dark.5} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ), transparent 20% )"
+                  },
+                  "$description": "The hover and selection plate in dark, one step darker than the other themes: the phosphor text is lighter blue than their white, and on the shared step it fell to about 4.4:1."
                 }
               }
             },
@@ -549,6 +575,44 @@
                   "$value": "{a63.surface.page}"
                 }
               }
+            },
+            "segment": {
+              "selected": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{surface.dark.3}",
+                  "$extensions": {
+                    "io.atom63.derive": "color-mix(in oklab, {surface.dark.3} 82%, {a63.action.primary} 18%)"
+                  },
+                  "$description": "Selected segment plate in dark: a phosphor-tinted step above the field-coloured track, so the selection reads without the gel other themes draw."
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.text.accent}",
+                  "$extensions": {
+                    "io.atom63.derive": "color-mix(in oklch, {a63.text.accent} 72%, white)"
+                  },
+                  "$description": "Selected segment label in dark: brighter than the resting label (text-secondary), which in dark terminal is lighter than text-primary."
+                }
+              }
+            },
+            "message": {
+              "incoming": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{surface.dark.12}",
+                  "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
+                }
+              }
+            },
+            "selection": {
+              "track": {
+                "off": {
+                  "$type": "color",
+                  "$value": "{surface.dark.9}",
+                  "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
+                }
+              }
             }
           }
         }
@@ -556,6 +620,26 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])"
+        }
+      }
+    },
+    "04-data-a63-theme-terminal-radius-scope": {
+      "sources": [
+        {
+          "a63": {
+            "control": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.sm}",
+                "$description": "Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there."
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='terminal'] [data-a63-radius]"
         }
       }
     }
@@ -569,13 +653,16 @@
     },
     {
       "$ref": "#/sets/03-data-a63-theme-terminal-is-dark-data-a63-mode-da"
+    },
+    {
+      "$ref": "#/sets/04-data-a63-theme-terminal-radius-scope"
     }
   ],
   "$extensions": {
     "io.atom63.css": {
       "imports": ["./terminal.native.css"],
       "rescope": {
-        "selector": "[data-a63-theme='terminal']:is([data-a63-brand], [data-a63-surface]), [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface])",
+        "selector": "[data-a63-theme='terminal'],\n[data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
         "light": "02-data-a63-theme-terminal-is-root-light-data-a63-m",
         "dark": "03-data-a63-theme-terminal-is-dark-data-a63-mode-da",
         "base": "01-data-a63-theme-terminal"

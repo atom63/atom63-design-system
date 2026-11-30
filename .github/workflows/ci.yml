@@ -256,6 +256,8 @@ jobs:
           pnpm --filter @atom63/widgets test
       - name: Typecheck templates
         run: pnpm --filter @atom63/templates typecheck
+      - name: Typecheck the replication benchmark
+        run: pnpm --filter atom63-replication-benchmark typecheck
 
       # Generates an app with @atom63/create, installs it against the packed
       # packages, builds it, then adds a shadcn component and builds again.
@@ -291,6 +293,14 @@ jobs:
           pnpm --filter @atom63/docs test
           pnpm --filter @atom63/docs build
 
+      # Every page the site lists in llms.txt, plus the landing page, at a
+      # desktop width in light mode and a phone width in dark mode: one h1,
+      # no horizontal overflow, no axe violations and no console errors.
+      - name: Check docs routes in a browser
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm check:docs-routes
+
       - name: Check Figma token sync package
         run: |
           pnpm --filter @atom63/figma test
@@ -312,7 +322,7 @@ jobs:
   storybook:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    container: mcr.microsoft.com/playwright:v1.65.0-noble
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
 
     steps:
       - name: Check out repository
@@ -356,7 +366,7 @@ jobs:
     # Firefox and WebKit need their sandbox, which the image's default root user
     # cannot create; Playwright's CI docs run the container as the runner user.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --user 1001
 
     steps:
@@ -383,7 +393,7 @@ jobs:
   visual:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    container: mcr.microsoft.com/playwright:v1.65.0-noble
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
 
     steps:
       - name: Check out repository
@@ -413,6 +423,46 @@ jobs:
         with:
           name: visual-results
           path: apps/storybook/visual/__diff__
+          if-no-files-found: ignore
+
+  # Screenshots of the docs pages people land on (landing, installation, theme
+  # builder, templates) at 390, 1280 and 2300px, against committed Linux
+  # baselines made in this same container; visual.yml regenerates them. It
+  # catches a layout that breaks without failing any other check, like the
+  # landing page that once collapsed into a 300px column on large screens.
+  docs-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable pnpm with Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Compare docs pages with baselines
+        run: |
+          pnpm --filter @atom63/docs build
+          pnpm --filter @atom63/docs test:visual
+
+      # The report holds each failed page's expected, actual and diff images. A
+      # page with no baseline yet fails too; run visual.yml on the branch to make one.
+      - name: Upload screenshot results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-visual-results
+          path: apps/docs/visual/__report__
           if-no-files-found: ignore
 
   ios:
@@ -518,7 +568,8 @@ jobs:
   # adding or splitting jobs never needs a settings change.
   ci-status:
     if: always()
-    needs: [changes, verify, docs, storybook, cross-browser, visual, ios, ios-snapshots]
+    needs:
+      [changes, verify, docs, storybook, cross-browser, visual, docs-visual, ios, ios-snapshots]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

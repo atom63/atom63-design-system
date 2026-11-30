@@ -1,6 +1,7 @@
 import { MdxPageSkeleton, PageTableOfContents } from '@atom63/mdx/blocks'
 import { Container, Page, ReaderLayout, Section } from '@atom63/ui-react/layout'
-import { Suspense } from 'react'
+import { useLocation, useNavigate } from '@tanstack/react-router'
+import { Suspense, useEffect } from 'react'
 import { componentSlugFromDocSlug } from '../lib/component-catalog'
 import { DEFAULT_DOC_SLUG, pathForDoc, resolveDocTarget } from '../lib/doc-routing'
 import { DOC_AREA_DEFAULTS, getDocNavigation, isAuthoredPageSlug, PAGES } from '../lib/doc-pages'
@@ -12,12 +13,16 @@ import {
   DocPageActions,
   DocPageFooterNav,
 } from './doc-page-chrome'
+import { ComponentContractSection } from './component-contract-section'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
 
 type DocsPageProps = {
   area?: string
   slug?: string
 }
+
+/** Pages that need the reading column's full width, so they leave out the table of contents. */
+const WIDE_PAGE_SLUGS = new Set(['pattern-templates', 'theme-builder'])
 
 export function DocsPage({ area, slug }: DocsPageProps) {
   const activeTarget = resolveDocTarget(area, slug)
@@ -32,9 +37,18 @@ export function DocsPage({ area, slug }: DocsPageProps) {
       ? componentSlugFromDocSlug(activeTarget.slug)
       : null
   const pagePath = pathForDoc(activeTarget.area, activeTarget.slug)
+  const location = useLocation()
+  const navigate = useNavigate()
   const markdownPath = pagePath === '/' ? '/index.md' : `${pagePath}.md`
 
   useHashScroll(activeTarget.slug)
+
+  // An old address (`/components/component-button`, `/start`) shows the page and moves to its current address.
+  useEffect(() => {
+    if (location.pathname !== pagePath) {
+      void navigate({ hash: location.hash, replace: true, to: pagePath })
+    }
+  }, [location.hash, location.pathname, navigate, pagePath])
 
   return (
     <Page noPadding render={<div />}>
@@ -46,9 +60,17 @@ export function DocsPage({ area, slug }: DocsPageProps) {
           spacing="tight"
         >
           <ReaderLayout
-            aside={<PageTableOfContents headingSelector={DOC_TOC_HEADING_SELECTOR} />}
+            aside={
+              WIDE_PAGE_SLUGS.has(activeTarget.slug) ? undefined : (
+                <PageTableOfContents headingSelector={DOC_TOC_HEADING_SELECTOR} />
+              )
+            }
             asideClassName="docs-page-aside p-0"
-            className="docs-reader-layout"
+            className={
+              WIDE_PAGE_SLUGS.has(activeTarget.slug)
+                ? 'docs-reader-layout docs-reader-layout-wide'
+                : 'docs-reader-layout'
+            }
             contentClassName="docs-reader-column !space-y-0"
           >
             <div className="docs-reader-surface">
@@ -62,8 +84,12 @@ export function DocsPage({ area, slug }: DocsPageProps) {
                 <MDXContentProvider>
                   <Suspense fallback={<MdxPageSkeleton showRail={false} variant="docs" />}>
                     <MdxPage />
+                    {/* An authored component page ends like a generated one: contract, import, related. */}
                     {authoredComponentSlug ? (
-                      <ComponentReferenceUtilities componentSlug={authoredComponentSlug} />
+                      <>
+                        <ComponentContractSection componentSlug={authoredComponentSlug} />
+                        <ComponentReferenceUtilities componentSlug={authoredComponentSlug} />
+                      </>
                     ) : null}
                   </Suspense>
                 </MDXContentProvider>

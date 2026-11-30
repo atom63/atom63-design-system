@@ -47,10 +47,10 @@
     ]
   },
   "counts": {
-    "rootValueExports": 444,
-    "rootTypeExports": 214,
-    "packageExportKeys": 86,
-    "cssExportKeys": 78
+    "rootValueExports": 450,
+    "rootTypeExports": 227,
+    "packageExportKeys": 89,
+    "cssExportKeys": 81
   },
   "packageExportKeys": [
     ".",
@@ -127,7 +127,10 @@
     "./recipes/sidebar.css",
     "./recipes/skeleton.css",
     "./recipes/slider.css",
+    "./recipes/spot.css",
+    "./recipes/stat.css",
     "./recipes/switch.css",
+    "./recipes/tab-bar.css",
     "./recipes/table.css",
     "./recipes/tabs.css",
     "./recipes/text-ticker.css",
@@ -208,7 +211,10 @@
     "./recipes/sidebar.css",
     "./recipes/skeleton.css",
     "./recipes/slider.css",
+    "./recipes/spot.css",
+    "./recipes/stat.css",
     "./recipes/switch.css",
+    "./recipes/tab-bar.css",
     "./recipes/table.css",
     "./recipes/tabs.css",
     "./recipes/text-ticker.css",
@@ -620,9 +626,24 @@
       "target": "./src/components/slider/slider.css"
     },
     {
+      "subpath": "./recipes/spot.css",
+      "kind": "css",
+      "target": "./src/components/spot/spot.css"
+    },
+    {
+      "subpath": "./recipes/stat.css",
+      "kind": "css",
+      "target": "./src/components/stat/stat.css"
+    },
+    {
       "subpath": "./recipes/switch.css",
       "kind": "css",
       "target": "./src/components/switch/switch.css"
+    },
+    {
+      "subpath": "./recipes/tab-bar.css",
+      "kind": "css",
+      "target": "./src/components/tab-bar/tab-bar.css"
     },
     {
       "subpath": "./recipes/table.css",
@@ -700,6 +721,10 @@
         },
         {
           "name": "Atom63ThemeProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "FormFactor",
           "proposedTier": "beta-supported-core"
         }
       ]
@@ -1015,6 +1040,10 @@
         },
         {
           "name": "AvatarGroupCountProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "AvatarHue",
           "proposedTier": "beta-supported-core"
         },
         {
@@ -2373,11 +2402,23 @@
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
+          "name": "ItemGroupDescription",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "ItemGroupLabel",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
           "name": "ItemHeader",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
           "name": "ItemMedia",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "ItemMeta",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
@@ -2390,6 +2431,10 @@
         }
       ],
       "types": [
+        {
+          "name": "ItemGroupLabelProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
         {
           "name": "ItemGroupProps",
           "proposedTier": "beta-supported-composition-conditional"
@@ -2404,6 +2449,10 @@
         },
         {
           "name": "ItemSeparatorProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "ItemTitleProps",
           "proposedTier": "beta-supported-composition-conditional"
         }
       ]
@@ -3000,6 +3049,10 @@
       ],
       "types": [
         {
+          "name": "ScrollAreaScrollFade",
+          "proposedTier": "beta-supported-core"
+        },
+        {
           "name": "ScrollAreaViewportProps",
           "proposedTier": "beta-supported-core"
         }
@@ -3441,6 +3494,44 @@
       "types": []
     },
     {
+      "source": "./components/spot",
+      "values": [
+        {
+          "name": "Spot",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "SpotHue",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "SpotProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
+      "source": "./components/stat",
+      "values": [
+        {
+          "name": "Stat",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "StatChange",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "StatProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
       "source": "./components/switch",
       "values": [
         {
@@ -3451,6 +3542,29 @@
       "types": [
         {
           "name": "SwitchProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
+      "source": "./components/tab-bar",
+      "values": [
+        {
+          "name": "TabBar",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "TabBarItem",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "TabBarLinkProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "TabBarProps",
           "proposedTier": "beta-supported-core"
         }
       ]
@@ -3622,6 +3736,10 @@
       "types": [
         {
           "name": "ToasterProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "ToastStatus",
           "proposedTier": "beta-supported-core"
         }
       ]

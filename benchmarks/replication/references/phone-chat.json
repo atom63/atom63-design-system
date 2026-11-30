@@ -1,0 +1,103 @@
+{
+  "id": "phone-chat",
+  "title": "Phone chat",
+  "form": "phone",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "pattern": "A one-to-one messaging conversation on a phone: a compact top bar with a back button, the contact's avatar, name and presence, and a call action; the transcript of bubbles, the other person's on the start side in a neutral fill and mine on the end side in the accent, grouped under a day separator with timestamps; a composer docked at the bottom with an attach button, a growing text field and a send button.",
+  "regions": [
+    "Top bar: back button, avatar, name (h1) with 'Online' under it, call button at the end",
+    "Day separator 'Today' centered in the transcript",
+    "At least eight messages alternating sides, incoming on the start side, outgoing on the end side",
+    "A timestamp on messages",
+    "Composer docked at the bottom: attach, text field, send"
+  ],
+  "checks": [
+    {
+      "id": "title",
+      "label": "Contact name is the h1",
+      "role": "heading",
+      "level": 1
+    },
+    {
+      "id": "back",
+      "label": "Back button",
+      "role": "button",
+      "name": "/back/i"
+    },
+    {
+      "id": "call",
+      "label": "Call action",
+      "role": "button",
+      "name": "/call/i"
+    },
+    {
+      "id": "presence",
+      "label": "Presence line",
+      "text": "Online"
+    },
+    {
+      "id": "day",
+      "label": "Day separator",
+      "text": "Today"
+    },
+    {
+      "id": "messages",
+      "label": "At least eight messages",
+      "role": "article",
+      "min": 8
+    },
+    {
+      "id": "incoming-start",
+      "label": "Incoming messages sit on the start side",
+      "selector": "[data-direction='incoming'], [data-replication='incoming']",
+      "side": "start",
+      "min": 1
+    },
+    {
+      "id": "outgoing-end",
+      "label": "Outgoing messages sit on the end side",
+      "selector": "[data-direction='outgoing'], [data-replication='outgoing']",
+      "side": "end",
+      "min": 1
+    },
+    {
+      "id": "time",
+      "label": "Message timestamps",
+      "text": "/\\d{1,2}:\\d{2}/"
+    },
+    {
+      "id": "composer",
+      "label": "A message text field",
+      "role": "textbox",
+      "name": "/message/i"
+    },
+    {
+      "id": "composer-dock",
+      "label": "Composer docked at the bottom",
+      "role": "textbox",
+      "name": "/message/i",
+      "position": "bottom"
+    },
+    {
+      "id": "composer-wide",
+      "label": "Composer spans the screen width",
+      "selector": "[data-slot='chat-composer'], form:has(textarea)",
+      "minWidthRatio": 0.8
+    },
+    {
+      "id": "send",
+      "label": "Send button",
+      "role": "button",
+      "name": "/send/i"
+    },
+    {
+      "id": "attach",
+      "label": "Attach button",
+      "role": "button",
+      "name": "/attach|add/i"
+    }
+  ]
+}

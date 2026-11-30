@@ -183,9 +183,13 @@ async function inlineCss(relativePath, seen = new Set()) {
   const source = await readFile(filePath, 'utf8')
   const parts = []
   let last = 0
-  for (const match of source.matchAll(/@import\s+['"](\.[^'"]+)['"]\s*;/g)) {
+  for (const match of source.matchAll(
+    /@import\s+['"](\.[^'"]+)['"](?:\s+layer\(([\w.-]+)\))?\s*;/g
+  )) {
     parts.push(source.slice(last, match.index))
-    parts.push(await inlineCss(path.join(path.dirname(relativePath), match[1]), seen))
+    const inlined = await inlineCss(path.join(path.dirname(relativePath), match[1]), seen)
+    // `@import '…' layer(name)` puts the file in that cascade layer.
+    parts.push(match[2] ? `@layer ${match[2]} {\n${inlined}\n}\n` : inlined)
     last = match.index + match[0].length
   }
   parts.push(source.slice(last))

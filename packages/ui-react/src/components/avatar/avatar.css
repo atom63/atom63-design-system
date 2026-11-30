@@ -83,13 +83,94 @@
   border-radius: var(--a63-avatar-radius, var(--radius-pill));
   background-color: var(--a63-surface-muted);
   color: var(--a63-text-secondary);
-  font-size: var(--a63-control-font-size-sm);
+  /* Initials scale with the frame, at 40% of its diameter, so two letters keep
+     clear space to the edge at every size and form factor (a control font
+     size grows on phones while the frame does not). */
+  font-size: calc(var(--avatar-size) * 0.4);
 }
 .a63-Avatar[data-size='xs'] .a63-Avatar-fallback {
   font-size: calc(var(--a63-control-font-size-xs) - 2px);
 }
-.a63-Avatar[data-size='sm'] .a63-Avatar-fallback {
-  font-size: var(--a63-control-font-size-xs);
+
+/* hue: the fallback takes a category hue's subtle fill and its text, for a
+   workspace or app mark or initials told apart by colour. The subtle fill is
+   translucent, so it is laid over the page surface: the initials keep the same
+   contrast on a selected or hovered row as on the page. */
+.a63-Avatar[data-hue] .a63-Avatar-fallback {
+  background: linear-gradient(var(--avatar-hue), var(--avatar-hue)), var(--a63-surface-page);
+  color: var(--avatar-hue-foreground);
+}
+.a63-Avatar[data-hue='red'] {
+  --avatar-hue: var(--a63-category-red-subtle);
+  --avatar-hue-foreground: var(--a63-category-red-subtle-foreground);
+}
+.a63-Avatar[data-hue='orange'] {
+  --avatar-hue: var(--a63-category-orange-subtle);
+  --avatar-hue-foreground: var(--a63-category-orange-subtle-foreground);
+}
+.a63-Avatar[data-hue='amber'] {
+  --avatar-hue: var(--a63-category-amber-subtle);
+  --avatar-hue-foreground: var(--a63-category-amber-subtle-foreground);
+}
+.a63-Avatar[data-hue='yellow'] {
+  --avatar-hue: var(--a63-category-yellow-subtle);
+  --avatar-hue-foreground: var(--a63-category-yellow-subtle-foreground);
+}
+.a63-Avatar[data-hue='lime'] {
+  --avatar-hue: var(--a63-category-lime-subtle);
+  --avatar-hue-foreground: var(--a63-category-lime-subtle-foreground);
+}
+.a63-Avatar[data-hue='green'] {
+  --avatar-hue: var(--a63-category-green-subtle);
+  --avatar-hue-foreground: var(--a63-category-green-subtle-foreground);
+}
+.a63-Avatar[data-hue='emerald'] {
+  --avatar-hue: var(--a63-category-emerald-subtle);
+  --avatar-hue-foreground: var(--a63-category-emerald-subtle-foreground);
+}
+.a63-Avatar[data-hue='teal'] {
+  --avatar-hue: var(--a63-category-teal-subtle);
+  --avatar-hue-foreground: var(--a63-category-teal-subtle-foreground);
+}
+.a63-Avatar[data-hue='cyan'] {
+  --avatar-hue: var(--a63-category-cyan-subtle);
+  --avatar-hue-foreground: var(--a63-category-cyan-subtle-foreground);
+}
+.a63-Avatar[data-hue='sky'] {
+  --avatar-hue: var(--a63-category-sky-subtle);
+  --avatar-hue-foreground: var(--a63-category-sky-subtle-foreground);
+}
+.a63-Avatar[data-hue='blue'] {
+  --avatar-hue: var(--a63-category-blue-subtle);
+  --avatar-hue-foreground: var(--a63-category-blue-subtle-foreground);
+}
+.a63-Avatar[data-hue='indigo'] {
+  --avatar-hue: var(--a63-category-indigo-subtle);
+  --avatar-hue-foreground: var(--a63-category-indigo-subtle-foreground);
+}
+.a63-Avatar[data-hue='violet'] {
+  --avatar-hue: var(--a63-category-violet-subtle);
+  --avatar-hue-foreground: var(--a63-category-violet-subtle-foreground);
+}
+.a63-Avatar[data-hue='purple'] {
+  --avatar-hue: var(--a63-category-purple-subtle);
+  --avatar-hue-foreground: var(--a63-category-purple-subtle-foreground);
+}
+.a63-Avatar[data-hue='fuchsia'] {
+  --avatar-hue: var(--a63-category-fuchsia-subtle);
+  --avatar-hue-foreground: var(--a63-category-fuchsia-subtle-foreground);
+}
+.a63-Avatar[data-hue='pink'] {
+  --avatar-hue: var(--a63-category-pink-subtle);
+  --avatar-hue-foreground: var(--a63-category-pink-subtle-foreground);
+}
+.a63-Avatar[data-hue='rose'] {
+  --avatar-hue: var(--a63-category-rose-subtle);
+  --avatar-hue-foreground: var(--a63-category-rose-subtle-foreground);
+}
+.a63-Avatar[data-hue='neutral'] {
+  --avatar-hue: var(--a63-category-neutral-subtle);
+  --avatar-hue-foreground: var(--a63-category-neutral-subtle-foreground);
 }
 
 /* An icon fallback (an assistant's sparkle, an app glyph) sits inside the

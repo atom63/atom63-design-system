@@ -1,5 +1,41 @@
 # @atom63/mdx
 
+## 0.4.0-beta.16
+
+### Patch Changes
+
+- [#429](https://github.com/atom63/atom63-design-system/pull/429) [`cf400c6`](https://github.com/atom63/atom63-design-system/commit/cf400c6afdd996121fed9c3483f41f297100be27) Thanks [@atom63](https://github.com/atom63)! - `MermaidDiagram` loads no fonts from Google. The renderer added `@import` rules for its `font` option (the page's own font stack, so the request always failed) and for JetBrains Mono, which it used for class diagram members. Both requests sent every reader's address to a third party and broke under a strict CSP. The imports are dropped, and class members now use the page's monospace font, so class diagrams change from JetBrains Mono to the theme's mono face.
+- Updated dependencies [[`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7)]:
+  - @atom63/ui-react@0.2.0-beta.25
+  - @atom63/styles@0.1.0-beta.16
+
+## 0.4.0-beta.15
+
+### Minor Changes
+
+- [#404](https://github.com/atom63/atom63-design-system/pull/404) [`d3e527c`](https://github.com/atom63/atom63-design-system/commit/d3e527c1b230a776637041087d6089f9e9d60c15) Thanks [@atom63](https://github.com/atom63)! - Take `@atom63/ui-react` as a peer dependency instead of an exact-pinned dependency. The published range is `^` the `@atom63/ui-react` version each package was built against, so an app installs one copy of `@atom63/ui-react` and these packages render with it, rather than each pulling its own pinned copy. Apps must now install `@atom63/ui-react` themselves, along with its required peer `react-hook-form`; the install docs say so.
+
+### Patch Changes
+
+- Updated dependencies [[`29e8260`](https://github.com/atom63/atom63-design-system/commit/29e8260c37326d457232b1d14d81255474add031), [`a738222`](https://github.com/atom63/atom63-design-system/commit/a73822250b04c60a55c73dcf019b3566fed6785c), [`df1bcf2`](https://github.com/atom63/atom63-design-system/commit/df1bcf2eedde4d3cd96f2040c44d70c5123baacf), [`fa6e1a9`](https://github.com/atom63/atom63-design-system/commit/fa6e1a945de87ee9e23a00c3869408eeb88752cb), [`2f129d3`](https://github.com/atom63/atom63-design-system/commit/2f129d384e97da61be19de154863941dd6ca1f16), [`f9d873a`](https://github.com/atom63/atom63-design-system/commit/f9d873a30aca96246d75d1bd7fd8eec9a578fe55), [`0b04982`](https://github.com/atom63/atom63-design-system/commit/0b049827b4b39ee8eb818944b7854df2c4d0e5f5), [`2f129d3`](https://github.com/atom63/atom63-design-system/commit/2f129d384e97da61be19de154863941dd6ca1f16), [`0b04982`](https://github.com/atom63/atom63-design-system/commit/0b049827b4b39ee8eb818944b7854df2c4d0e5f5), [`c5345ca`](https://github.com/atom63/atom63-design-system/commit/c5345caa1ce855b8a7f1beebd6b9b2727446f53d)]:
+  - @atom63/ui-react@0.2.0-beta.24
+  - @atom63/styles@0.1.0-beta.15
+
+## 0.4.0-beta.14
+
+### Patch Changes
+
+- [#379](https://github.com/atom63/atom63-design-system/pull/379) [`af1aeeb`](https://github.com/atom63/atom63-design-system/commit/af1aeeb08a3f8979a9a73b027a720e5600aac30a) Thanks [@atom63](https://github.com/atom63)! - Raise the minimum `lucide-react` to `^1.78.0` (ui-react, mdx, widgets), `react-resizable-panels` to `^4.24.1` and `tailwind-merge` to `^3.7.1` (ui-react).
+
+- [#378](https://github.com/atom63/atom63-design-system/pull/378) [`a43c257`](https://github.com/atom63/atom63-design-system/commit/a43c257d9e4141d70c9b4de4adad1d472c3a52d6) Thanks [@atom63](https://github.com/atom63)! - Keep `PageTableOfContents` and `ComparisonPair` text at 4.5:1 in light mode. Inactive inline links,
+  inactive depth-3 rail links and the comparison badge and switch labels now read in
+  `--a63-text-secondary` at full strength instead of an alpha-dimmed mix of a text token, which
+  dropped depth-3 links to 3.31:1 on a light surface. Depth-3 links still step down through their
+  smaller size and indent.
+- Updated dependencies [[`4369b49`](https://github.com/atom63/atom63-design-system/commit/4369b494a2838cf68c1976f3a22b203685bb0e55), [`1206029`](https://github.com/atom63/atom63-design-system/commit/12060292b40e0704a603ab8f54484392567953dd), [`a43c257`](https://github.com/atom63/atom63-design-system/commit/a43c257d9e4141d70c9b4de4adad1d472c3a52d6), [`af1aeeb`](https://github.com/atom63/atom63-design-system/commit/af1aeeb08a3f8979a9a73b027a720e5600aac30a), [`ca7e14b`](https://github.com/atom63/atom63-design-system/commit/ca7e14b1d3c845511c04c3a3ee3c8fe2c8f89504), [`ca7e14b`](https://github.com/atom63/atom63-design-system/commit/ca7e14b1d3c845511c04c3a3ee3c8fe2c8f89504), [`5b987d8`](https://github.com/atom63/atom63-design-system/commit/5b987d850a0f46a70f6855a5536289b054f71335), [`8ac4924`](https://github.com/atom63/atom63-design-system/commit/8ac4924d1271e9243d2061598449eb6a663b7e67), [`14f2481`](https://github.com/atom63/atom63-design-system/commit/14f248101418ff39e72731be3f4f82cfebbdd761), [`759862d`](https://github.com/atom63/atom63-design-system/commit/759862d8328a66181d9f175685729b2e97831988)]:
+  - @atom63/ui-react@0.2.0-beta.23
+  - @atom63/styles@0.1.0-beta.14
+
 ## 0.4.0-beta.13
 
 ### Patch Changes

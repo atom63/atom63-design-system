@@ -110,7 +110,7 @@ public enum AtomComponentContracts {
       swiftUIRendererByVariant: [],
       intent: "Associate a control with its label, supporting description, and validation feedback.",
       parity: .strict,
-      requiredStates: ["default", "invalid", "disabled"],
+      requiredStates: ["rest", "invalid", "disabled"],
       stateTones: [:],
       sharedOutcomes: ["label-identifies-control", "description-explains-input", "invalid-state-exposes-error"],
       accessibilityOutcomes: ["associates-label", "associates-description", "announces-error"],
@@ -127,7 +127,7 @@ public enum AtomComponentContracts {
       swiftUIRendererByVariant: [],
       intent: "Capture a single-line text value with visible focus and validation state.",
       parity: .platformAdaptive,
-      requiredStates: ["rest", "focus", "disabled", "invalid"],
+      requiredStates: ["rest", "focus-visible", "disabled", "invalid"],
       stateTones: [:],
       sharedOutcomes: ["value-remains-editable-when-enabled", "focus-is-visible", "invalid-state-is-announced"],
       accessibilityOutcomes: ["exposes-label", "exposes-value", "announces-invalid"],
@@ -144,7 +144,7 @@ public enum AtomComponentContracts {
       swiftUIRendererByVariant: [],
       intent: "Capture a multi-line text value while preserving editing and validation semantics.",
       parity: .platformAdaptive,
-      requiredStates: ["rest", "focus", "disabled", "invalid"],
+      requiredStates: ["rest", "focus-visible", "disabled", "invalid"],
       stateTones: [:],
       sharedOutcomes: ["multi-line-value-remains-editable", "focus-is-visible", "invalid-state-is-announced"],
       accessibilityOutcomes: ["exposes-label", "exposes-value", "announces-invalid"],
@@ -382,7 +382,7 @@ public enum AtomComponentContracts {
       swiftUIRendererByVariant: [],
       intent: "Find or filter relevant content by editing a query without leaving the current collection.",
       parity: .platformAdaptive,
-      requiredStates: ["empty", "query", "focus", "disabled"],
+      requiredStates: ["empty", "query", "focus-visible", "disabled"],
       stateTones: [:],
       sharedOutcomes: ["editing-updates-the-query", "clear-empties-the-query-and-preserves-input-context", "submit-commits-the-current-query-once", "disabled-search-prevents-editing-and-clear"],
       accessibilityOutcomes: ["exposes-search-input-role-and-label", "clear-action-has-an-accessible-label", "disabled-state-is-exposed"],
@@ -421,7 +421,7 @@ public enum AtomComponentContracts {
       sharedOutcomes: ["accessible-name-is-preserved", "fallback-preserves-identity", "loading-does-not-expose-empty-image"],
       accessibilityOutcomes: ["exposes-accessible-name", "fallback-preserves-identity"],
       motion: nil,
-      platformAdaptations: AtomPlatformAdaptations(react: ["Uses browser image loading and DOM fallback composition.", "The square shape and the ring are web-only for now."], swiftUI: ["Uses native image decoding and SwiftUI loading phases.", "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."])
+      platformAdaptations: AtomPlatformAdaptations(react: ["Uses browser image loading and DOM fallback composition.", "The square shape, the ring and the fallback hue are web-only for now."], swiftUI: ["Uses native image decoding and SwiftUI loading phases.", "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."])
     ),
     AtomComponentContract(
       id: "empty",
@@ -501,8 +501,8 @@ public enum AtomComponentContracts {
       swiftUIRendererByVariant: [],
       intent: "Load the next collection segment and communicate recovery or completion.",
       parity: .strict,
-      requiredStates: ["idle", "loading", "failed", "exhausted"],
-      stateTones: ["idle": "neutral", "loading": "info", "failed": "error", "exhausted": "success"],
+      requiredStates: ["rest", "loading", "failed", "exhausted"],
+      stateTones: ["rest": "neutral", "loading": "info", "failed": "error", "exhausted": "success"],
       sharedOutcomes: ["loading-is-announced", "failure-provides-retry", "exhaustion-is-announced", "existing-items-remain-stable-while-appending"],
       accessibilityOutcomes: ["announces-loading", "exposes-retry-action", "announces-exhausted"],
       motion: nil,
@@ -540,7 +540,7 @@ public enum AtomComponentContracts {
       sharedOutcomes: ["rows-keep-reading-order", "dividers-are-decorative"],
       accessibilityOutcomes: ["preserves-row-order", "hides-dividers-from-assistive-technology"],
       motion: nil,
-      platformAdaptations: AtomPlatformAdaptations(react: ["ItemGroup variant=\"inset\" draws the group; a heading above it and a note below it belong to the page.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg."], swiftUI: ["AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.", "AtomListSection(surface: .muted) fills the section with surfaceMuted for a surfacePanel page; the default .card fill sits on surfacePage.", "AtomListSection rows are at least 52pt tall, scaled with Dynamic Type, and the section has an 18pt continuous corner.", "AtomValueRow(_:value:emphasizesValue:showsDisclosure:) is the label, value and chevron row.", "Rows pad themselves with atomListRowInsets() inside their tap area, so a NavigationLink or Button row is tappable edge to edge; Atom63 rows do it already, and a custom row takes the modifier inside its label."])
+      platformAdaptations: AtomPlatformAdaptations(react: ["ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.", "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."], swiftUI: ["AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.", "AtomListSection(surface: .muted) fills the section with surfaceMuted for a surfacePanel page; the default .card fill sits on surfacePage.", "AtomListSection rows are at least 52pt tall, scaled with Dynamic Type, and the section has an 18pt continuous corner.", "AtomValueRow(_:value:emphasizesValue:showsDisclosure:) is the label, value and chevron row.", "Rows pad themselves with atomListRowInsets() inside their tap area, so a NavigationLink or Button row is tappable edge to edge; Atom63 rows do it already, and a custom row takes the modifier inside its label."])
     ),
     AtomComponentContract(
       id: "carousel",

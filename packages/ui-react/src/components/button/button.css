@@ -103,21 +103,31 @@
     box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  /* A button keeps its label's width: siblings in a crowded row never squeeze
+     a short action down to an ellipsis ("写…"). Only a label wider than the
+     whole container truncates, through max-width. A row that may not fit
+     should wrap (CardFooter, ItemHeader, ItemFooter and ItemActions do). */
+  flex-shrink: 0;
   max-width: 100%;
   user-select: none;
   white-space: nowrap;
 }
 
 /* Gloss reflection panel — a defined rounded highlight in the top of the button
-   (the aqua glass shape). Invisible unless a theme sets --button-highlight. */
+   (the aqua glass shape). Invisible unless a theme sets --button-highlight.
+   It follows the button's own shape: its side inset is the smaller of 9% and
+   three quarters of the button's radius, and its corners are that radius less
+   the 2px top inset, so on a wide rounded rectangle it spans the face like a
+   gel highlight instead of floating as a pill in the middle, while a pill
+   button keeps a pill highlight. */
 .a63-Button::after {
   content: '';
   position: absolute;
   top: 2px;
-  inset-inline: 9%;
+  inset-inline: min(9%, calc(var(--button-radius) * 0.75));
   z-index: 0;
   height: 42%;
-  border-radius: 999px;
+  border-radius: max(calc(var(--button-radius) - 2px), 2px);
   background: var(--button-highlight);
   opacity: var(--button-highlight-opacity);
   pointer-events: none;
@@ -458,6 +468,70 @@
   --button-state-active-background: var(--a63-control-outline-hover-background);
   --button-state-active-border-color: var(--a63-control-outline-hover-border);
   border-style: dashed;
+}
+
+/* Optical padding for pills (shape="round" and dashed, labelled sizes).
+   A rounded end sits differently from a square one in two ways, and each end
+   is corrected for whatever child lands on it:
+   - An icon is pulled outward so it is concentric with the cap: its distance
+     from the curve equals its distance from the top and bottom,
+     (height - icon) / 2 from the outer edge, border included.
+   - A label is pushed inward by the area the curve cuts away, averaged over
+     the height: r × (1 - π/4) ≈ 0.2146 × r, with r the real half-height (never
+     the 9999px of --radius-pill, which would blow the formula up).
+   Built from the control tokens rather than 1lh, like the height above.
+   Icon-only and tile sizes are square or stacked; link has no box. */
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  ) {
+  --button-pill-half: calc(var(--button-height) / 2);
+  --button-pill-icon-edge: calc(
+    var(--button-pill-half) - var(--button-icon-size) / 2 - var(--button-border-width) -
+      var(--button-padding-inline)
+  );
+  --button-pill-label-edge: calc(var(--button-pill-half) * 0.2146);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > svg:first-child {
+  margin-inline-start: var(--button-pill-icon-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > svg:last-child {
+  margin-inline-end: var(--button-pill-icon-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > .a63-Button-text:first-child {
+  margin-inline-start: var(--button-pill-label-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > .a63-Button-text:last-child {
+  margin-inline-end: var(--button-pill-label-edge);
 }
 
 .a63-Button[data-variant='ghost'] {

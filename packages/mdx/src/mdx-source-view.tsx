@@ -52,7 +52,12 @@ export function MdxSourceView({ source, activeRange, className }: MdxSourceViewP
 
   return (
     <div
-      className={`bg-card/40 relative h-full overflow-auto font-mono text-xs [&_code]:leading-[1.5em] [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:p-3 [&_pre]:leading-[1.5em] ${className ?? ''}`}
+      className={[
+        'bg-card/40 relative h-full overflow-auto font-mono text-xs [&_code]:leading-[1.5em] [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:p-3 [&_pre]:leading-[1.5em]',
+        className ?? '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {overlay}
       {html ? (

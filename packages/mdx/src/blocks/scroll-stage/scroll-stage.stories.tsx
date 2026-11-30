@@ -35,7 +35,12 @@ type Story = StoryObj<typeof meta>
 function MediaPanel({ label, className }: { label: string; className: string }) {
   return (
     <div
-      className={`border-border flex h-full min-h-80 items-center justify-center rounded-lg border text-4xl font-semibold ${className}`}
+      className={[
+        'border-border flex h-full min-h-80 items-center justify-center rounded-lg border text-4xl font-semibold',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {label}
     </div>

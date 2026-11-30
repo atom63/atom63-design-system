@@ -123,7 +123,28 @@ function catalog() {
  * packages use the range this repo already tests with; an exact pin becomes
  * a caret range so the app can take patch fixes.
  */
+/**
+ * The published package carries the versions in `versions.json`, written from
+ * this repo at pack time (`prepack`), because the repo files they come from
+ * do not ship. In the repo, the versions come from the repo.
+ */
+const bakedVersionsPath = path.join(packageRoot, 'versions.json')
+
 export function resolveVersions() {
+  if (!existsSync(path.join(repoRoot, 'pnpm-workspace.yaml')) && existsSync(bakedVersionsPath)) {
+    return JSON.parse(readFileSync(bakedVersionsPath, 'utf8'))
+  }
+  return versionsFromRepo()
+}
+
+/** Write the versions a published starter installs (the package's `prepack`). */
+export function bakeVersions() {
+  const versions = versionsFromRepo()
+  writeFileSync(bakedVersionsPath, `${JSON.stringify(versions, null, 2)}\n`)
+  return versions
+}
+
+function versionsFromRepo() {
   const pinned = catalog()
   const docs = readJson('apps/docs/package.json')
   const rootManifest = readJson('package.json')

@@ -29,36 +29,39 @@
  * At every other radius scale (subtle/default/round), the inset/gapped rhythm is
  * restored for rounded highlights.
  */
-@import './menu.native.css';
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './menu.native.css' layer(a63.tokens);
 
-:root {
-  /* ── Popup box metrics (surface treatment = OVERLAY contract) ──────────── */
-  --a63-menu-popup-padding: var(--a63-space-1);
-  /* NOTE: --a63-menu-popup-radius and --a63-menu-item-radius are NOT declared
-     here. Radius is a THEME-VARYING axis (themes set --a63-overlay-radius /
-     --a63-control-radius), so declaring them at :root would freeze them to the
-     root (modern) value and inherit it into every theme — the same resolve-at-
-     declaration trap as the colour hooks. They are read at the recipe use-site:
-       popup  -> var(--a63-menu-popup-radius, var(--a63-overlay-radius, --radius-lg))
-       item   -> popup radius - popup border - popup padding (concentric inset)
-     A theme MAY set --a63-menu-*-radius under [data-a63-theme] to override.
-     ── Item geometry ─────────────────────────────────────────────────────── */
-  --a63-menu-item-padding-block: var(--a63-space-1_5);
-  --a63-menu-item-padding-inline: var(--a63-space-2);
-  /* icon <-> label gap WITHIN an item */
-  --a63-menu-item-gap: var(--a63-space-2);
-  --a63-menu-item-font-size: var(--a63-control-font-size-sm);
-  /* checkbox / radio / inset indent */
-  --a63-menu-item-inset: 2rem;
-  /* vertical gap BETWEEN items/rows */
-  --a63-menu-gap: var(--a63-space-0_5);
-  --a63-menu-highlight-shadow: none;
-  /* ── Disabled fade (foreground-only intent, like Button) ───────────────── */
-  --a63-menu-disabled-opacity: 0.56;
-}
+@layer a63.tokens {
+  :root {
+    /* ── Popup box metrics (surface treatment = OVERLAY contract) ──────────── */
+    --a63-menu-popup-padding: var(--a63-space-1);
+    /* NOTE: --a63-menu-popup-radius and --a63-menu-item-radius are NOT declared
+       here. Radius is a THEME-VARYING axis (themes set --a63-overlay-radius /
+       --a63-control-radius), so declaring them at :root would freeze them to the
+       root (modern) value and inherit it into every theme — the same resolve-at-
+       declaration trap as the colour hooks. They are read at the recipe use-site:
+         popup  -> var(--a63-menu-popup-radius, var(--a63-overlay-radius, --radius-lg))
+         item   -> popup radius - popup border - popup padding (concentric inset)
+       A theme MAY set --a63-menu-*-radius under [data-a63-theme] to override.
+       ── Item geometry ─────────────────────────────────────────────────────── */
+    --a63-menu-item-padding-block: var(--a63-space-1_5);
+    --a63-menu-item-padding-inline: var(--a63-space-2);
+    /* icon <-> label gap WITHIN an item */
+    --a63-menu-item-gap: var(--a63-space-2);
+    --a63-menu-item-font-size: var(--a63-control-font-size-sm);
+    /* checkbox / radio / inset indent */
+    --a63-menu-item-inset: 2rem;
+    /* vertical gap BETWEEN items/rows */
+    --a63-menu-gap: var(--a63-space-0_5);
+    --a63-menu-highlight-shadow: none;
+    /* ── Disabled fade (foreground-only intent, like Button) ───────────────── */
+    --a63-menu-disabled-opacity: 0.56;
+  }
 
-[data-a63-radius='none'] {
-  --a63-menu-gap: 0;
-  --a63-menu-item-radius: 0;
-  --a63-menu-popup-padding: 0;
+  [data-a63-radius='none'] {
+    --a63-menu-gap: 0;
+    --a63-menu-item-radius: 0;
+    --a63-menu-popup-padding: 0;
+  }
 }

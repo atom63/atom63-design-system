@@ -66,7 +66,7 @@ describe('the component doc block', () => {
         size: { sm: 'Compact rows and toolbars.' },
         state: { rest: 'Resting appearance.', hover: 'Pointer over an enabled button.' },
       },
-      docsPath: '/components/component-button',
+      docsPath: '/components/button',
     })
     expect(Object.keys(doc.axisGuidance.variant)).toEqual(axes.Variant)
   })

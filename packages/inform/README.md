@@ -3,8 +3,11 @@
 The Atom63 inform pattern: one message model, one arbiter, four surfaces.
 
 ```bash
-pnpm add @atom63/inform @atom63/ui-react
+pnpm add @atom63/inform @atom63/ui-react react-hook-form
 ```
+
+`@atom63/ui-react` is a peer dependency, so the app owns the one copy that the surfaces and its
+own components share; `react-hook-form` is a required peer of `@atom63/ui-react`.
 
 ```css
 @import '@atom63/styles';
@@ -21,5 +24,5 @@ Tailwind.
   `InformFlyoutStack` and the icon, media and dismiss slots. Controlled components, usable without
   the runtime.
 
-See the design system's [Inform pattern page](https://system.atom63.io/patterns/pattern-inform) for
+See the design system's [Inform pattern page](https://system.atom63.io/docs/inform) for
 the message model, the arbiter and when to use each surface.

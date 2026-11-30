@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Radius contract.\n\nA stable intent name over the radius anchor/multiplier model for executable UI\nrecipes. Raw --radius-* primitives remain available for other needs.\n\nRadius personalization axis.\n\n[data-a63-radius] sets the multiplier the whole --radius-* scale (foundation/\nradius.css) already multiplies by, so one attribute rescales every corner.\n`default` = 1 restates the foundation default so a subtree can override back.",
+  "description": "Radius contract.\n\nA stable intent name over the radius anchor/multiplier model for executable UI\nrecipes. Raw --radius-* primitives remain available for other needs.\n\nRadius personalization axis.\n\n[data-a63-radius] sets the multiplier the whole --radius-* scale (foundation/\nradius.css) already multiplies by, so one attribute rescales every corner.\n`default` = 1 restates the foundation default so a subtree can override back.\nThe --radius-* ramp is computed on :root, so every token built on the\nmultiplier is declared again on [data-a63-radius]: a nested scope recomputes\nthe ramp instead of inheriting the corners :root resolved.",
   "sets": {
     "base": {
       "sources": [
@@ -27,6 +27,15 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": ":root"
+        }
+      }
+    },
+    "radius-scope": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-radius]",
+          "rederive": "{radius.multiplier}"
         }
       }
     }
@@ -122,6 +131,9 @@
     },
     {
       "$ref": "#/modifiers/radius"
+    },
+    {
+      "$ref": "#/sets/radius-scope"
     }
   ],
   "$extensions": {

@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Root export symbols: **658** across **82** source families.
-- Package export-map subpaths: **86**.
+- Root export symbols: **677** across **85** source families.
+- Package export-map subpaths: **89**.
 - P0 root/source families: **30**.
 - P1 root/source families: **12**.
 - P0 package subpaths: **4**.
@@ -27,8 +27,8 @@
 
 ### Root export tier counts
 
-- `beta-supported-composition-conditional`: 189
-- `beta-supported-core`: 359
+- `beta-supported-composition-conditional`: 194
+- `beta-supported-core`: 373
 - `monitor-high-risk`: 79
 - `preview-experimental-candidate`: 31
 
@@ -52,7 +52,7 @@
 | `hooks/use-extract-color`         | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |       3 | `monitor-high-risk`: 3                                                                     | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
 | `lib/extract-color`               | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |      10 | `monitor-high-risk`: 10                                                                    | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
 | `components/alert-dialog`         | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      18 | `beta-supported-core`: 16<br>`preview-experimental-candidate`: 2                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
-| `components/avatar`               | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      11 | `beta-supported-core`: 10<br>`preview-experimental-candidate`: 1                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
+| `components/avatar`               | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      12 | `beta-supported-core`: 11<br>`preview-experimental-candidate`: 1                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/button-group`         | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       7 | `beta-supported-core`: 5<br>`preview-experimental-candidate`: 2                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/command`              | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      21 | `beta-supported-composition-conditional`: 20<br>`preview-experimental-candidate`: 1        | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/dialog`               | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      19 | `beta-supported-core`: 17<br>`preview-experimental-candidate`: 2                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
@@ -87,7 +87,7 @@
 | `components/feedback-state`   | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |       8 | `beta-supported-composition-conditional`: 8  | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/frame`            | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |       8 | `beta-supported-composition-conditional`: 8  | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/hover-card`       | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |       4 | `beta-supported-composition-conditional`: 4  | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
-| `components/item`             | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      14 | `beta-supported-composition-conditional`: 14 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
+| `components/item`             | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      19 | `beta-supported-composition-conditional`: 19 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/menubar`          | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      18 | `beta-supported-composition-conditional`: 18 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/preview-card`     | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |       4 | `beta-supported-composition-conditional`: 4  | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/sidebar`          | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      30 | `beta-supported-composition-conditional`: 30 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |

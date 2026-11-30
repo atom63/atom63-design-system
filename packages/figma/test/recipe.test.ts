@@ -257,6 +257,28 @@ describe('the real Button recipe', () => {
       { what: '.a63-Button > span.a63-Button-indicator-label', reason: 'descendant' },
       // The web-only shape axis is not a Figma variant property yet.
       { what: ".a63-Button[data-shape='round']", reason: 'unsupported selector' },
+      // Pill optical padding (round + dashed) moves children by edge margins, which
+      // the Figma model does not draw yet.
+      {
+        what: ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] )",
+        reason: 'descendant',
+      },
+      {
+        what: ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > svg:first-child",
+        reason: 'descendant',
+      },
+      {
+        what: ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > svg:last-child",
+        reason: 'descendant',
+      },
+      {
+        what: ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > .a63-Button-text:first-child",
+        reason: 'descendant',
+      },
+      {
+        what: ".a63-Button:is([data-shape='round'], [data-variant='dashed']):not( [data-size^='icon'], [data-size='tile'], [data-variant='link'] ) .a63-Button-label > .a63-Button-text:last-child",
+        reason: 'descendant',
+      },
       // Nor is the web-only tone (ghost + muted).
       {
         what: ".a63-Button[data-variant='ghost'][data-tone='muted']",

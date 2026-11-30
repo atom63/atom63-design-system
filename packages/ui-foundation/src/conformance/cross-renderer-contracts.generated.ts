@@ -122,7 +122,7 @@ export const crossRendererContracts = [
     "intent": "Associate a control with its label, supporting description, and validation feedback.",
     "parity": "strict",
     "requiredStates": [
-      "default",
+      "rest",
       "invalid",
       "disabled"
     ],
@@ -156,7 +156,7 @@ export const crossRendererContracts = [
     "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
-      "focus",
+      "focus-visible",
       "disabled",
       "invalid"
     ],
@@ -192,7 +192,7 @@ export const crossRendererContracts = [
     "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
-      "focus",
+      "focus-visible",
       "disabled",
       "invalid"
     ],
@@ -663,7 +663,7 @@ export const crossRendererContracts = [
     "requiredStates": [
       "empty",
       "query",
-      "focus",
+      "focus-visible",
       "disabled"
     ],
     "sharedOutcomes": [
@@ -753,7 +753,7 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses browser image loading and DOM fallback composition.",
-        "The square shape and the ring are web-only for now."
+        "The square shape, the ring and the fallback hue are web-only for now."
       ],
       "swiftUI": [
         "Uses native image decoding and SwiftUI loading phases.",
@@ -907,13 +907,13 @@ export const crossRendererContracts = [
     "intent": "Load the next collection segment and communicate recovery or completion.",
     "parity": "strict",
     "requiredStates": [
-      "idle",
+      "rest",
       "loading",
       "failed",
       "exhausted"
     ],
     "stateTones": {
-      "idle": "neutral",
+      "rest": "neutral",
       "loading": "info",
       "failed": "error",
       "exhausted": "success"
@@ -999,10 +999,11 @@ export const crossRendererContracts = [
     ],
     "platformAdaptations": {
       "react": [
-        "ItemGroup variant=\"inset\" draws the group; a heading above it and a note below it belong to the page.",
+        "ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.",
         "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.",
         "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.",
-        "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg."
+        "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.",
+        "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."
       ],
       "swiftUI": [
         "AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.",

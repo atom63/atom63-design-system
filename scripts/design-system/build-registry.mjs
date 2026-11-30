@@ -52,7 +52,7 @@ function item(template) {
     })),
     categories: [template.category],
     meta: { readiness: template.readiness, tags: template.tags },
-    docs: 'Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates',
+    docs: 'Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks',
   }
 }
 
@@ -64,7 +64,7 @@ outputs.set(
   json({
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'atom63',
-    homepage: 'https://system.atom63.io/patterns/pattern-templates',
+    homepage: 'https://system.atom63.io/blocks',
     items: index.templates.map(template => {
       const { files, ...rest } = item(template)
       return { ...rest, files: files.map(({ content, ...file }) => file) }

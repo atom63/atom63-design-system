@@ -8,7 +8,12 @@
       "description": "Field chrome. default: the outlined form field. filled: a muted fill with no resting border, for search and filter fields with an icon and placeholder. plain: no border or fill and a separator below, for a field inside a menu, popover or command palette.",
       "values": ["default", "filled", "plain"]
     },
-    "states": ["rest", "hover", "focus", "disabled", "invalid"],
+    "states": {
+      "values": ["rest", "hover", "focus-visible", "disabled", "invalid"],
+      "deprecatedAliases": {
+        "focus": "focus-visible"
+      }
+    },
     "slots": {
       "description": "Two-part anatomy (mirrors Base UI / production @atom63/ui input): a control wrapper owns the chrome, the inner input is the transparent text field.",
       "values": ["input-control", "input"]
@@ -166,9 +171,6 @@
         }
       }
     },
-    "stateAliases": {
-      "focus": "focus-visible"
-    },
     "axes": {
       "variant": ["default", "filled"]
     }
@@ -180,7 +182,7 @@
     "swiftUIRenderer": "AtomTextField",
     "intent": "Capture a single-line text value with visible focus and validation state.",
     "parity": "platform-adaptive",
-    "requiredStates": ["rest", "focus", "disabled", "invalid"],
+    "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
     "sharedOutcomes": [
       "value-remains-editable-when-enabled",
       "focus-is-visible",

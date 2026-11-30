@@ -28,7 +28,7 @@ import {
 } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { DOC_AREA_IDS, DOC_AREAS, type DocAreaId, type NavItem } from '../lib/doc-pages'
-import { DEFAULT_DOC_AREA, DEFAULT_DOC_SLUG, pathForDoc } from '../lib/doc-routing'
+import { DEFAULT_DOC_SLUG, pathForDoc } from '../lib/doc-routing'
 import { type DocSearchRecord, loadDocSearchIndex, searchDocs } from '../lib/doc-search'
 import { useTheme } from '../theme'
 
@@ -114,21 +114,16 @@ function buildActionGroup(toggleTheme: () => void, theme: string): DocsSearchGro
 function buildPageGroups(): DocsSearchGroup[] {
   return DOC_AREA_IDS.map(areaId => {
     const area = DOC_AREAS[areaId]
-    const siteHomeItem: DocsSearchPage = {
-      area: DEFAULT_DOC_AREA,
-      areaLabel: area.label,
-      id: 'site-home',
-      keywords: ['ATOM63', 'design system', 'home', 'overview'],
-      path: pathForDoc(DEFAULT_DOC_AREA, DEFAULT_DOC_SLUG),
-      section: 'Start here',
-      title: 'Design system home',
-      type: 'page',
-    }
     const startItem: DocsSearchPage = {
       area: areaId,
       areaLabel: area.label,
       id: `${areaId}:start`,
-      keywords: [area.label, area.startLabel, area.defaultSlug],
+      keywords: [
+        area.label,
+        area.startLabel,
+        area.defaultSlug,
+        ...(area.defaultSlug === DEFAULT_DOC_SLUG ? ['ATOM63', 'design system', 'home'] : []),
+      ],
       path: pathForDoc(areaId),
       section: 'Start here',
       title: area.startLabel,
@@ -141,7 +136,7 @@ function buildPageGroups(): DocsSearchGroup[] {
 
     return {
       id: areaId,
-      items: [...(areaId === DEFAULT_DOC_AREA ? [siteHomeItem] : []), startItem, ...sectionItems],
+      items: [startItem, ...sectionItems],
       label: area.label,
     }
   })
@@ -260,7 +255,6 @@ export function DocsSearch() {
   return (
     <>
       <Button
-        aria-label="Search docs"
         className="hidden h-9 w-auto text-muted-foreground hover:text-foreground lg:flex"
         onClick={openSearch}
         size="md"
@@ -268,6 +262,8 @@ export function DocsSearch() {
         variant="outline"
       >
         <SearchIcon aria-hidden />
+        {/* Named by its text, so the visible shortcut is part of the name. */}
+        <span className="sr-only">Search docs</span>
         <Kbd size="sm">{shortcut}</Kbd>
       </Button>
       <Button
@@ -382,7 +378,6 @@ export function DocsSearchLauncher() {
 
   return (
     <Button
-      aria-label="Search documentation"
       className="not-prose my-8 flex h-12 w-full max-w-xl justify-between px-3.5 text-sm text-muted-foreground hover:text-foreground"
       onClick={openSearch}
       size="lg"

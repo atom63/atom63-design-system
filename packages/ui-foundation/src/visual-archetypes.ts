@@ -79,7 +79,7 @@ export const visualArchetypes = {
     id: 'segment',
     label: 'Segmented selection',
     description: 'One-of-many peer selections presented as a shared track or grouped row.',
-    components: ['SegmentedControl', 'Tabs'],
+    components: ['SegmentedControl', 'Tabs', 'TabBar'],
     contracts: ['control', 'track', 'segment'],
   },
   marker: {
@@ -152,6 +152,8 @@ export const visualArchetypes = {
       'ArtPlate',
       'LayeredScene',
       'Chart',
+      'Stat',
+      'Spot',
     ],
     contracts: ['surface'],
   },

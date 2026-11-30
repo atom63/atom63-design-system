@@ -26,7 +26,10 @@ function SkeletonRows({ rows }: { rows: readonly { key: string; width: string }[
   return (
     <div className="space-y-2.5">
       {rows.map(row => (
-        <Skeleton className={`h-4 rounded-sm ${row.width}`} key={row.key} />
+        <Skeleton
+          className={['h-4 rounded-sm', row.width].filter(Boolean).join(' ')}
+          key={row.key}
+        />
       ))}
     </div>
   )

@@ -2,6 +2,7 @@
 export {
   loadMoreTriggerContract,
   loadMoreTriggerSlots,
+  loadMoreTriggerStateAliases,
   loadMoreTriggerStates,
   loadMoreTriggerVariants,
   loadMoreTriggerVisualArchetypes,
@@ -10,6 +11,7 @@ export type {
   LoadMoreTriggerContract,
   LoadMoreTriggerSlot,
   LoadMoreTriggerState,
+  LoadMoreTriggerStateAlias,
   LoadMoreTriggerVariant,
   LoadMoreTriggerVisualArchetype,
 } from './load-more-trigger-contract'

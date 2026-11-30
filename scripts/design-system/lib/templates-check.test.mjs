@@ -116,13 +116,15 @@ test('fails a flagship template without its tablet and wide stories', () => {
   ]).join('\n')
   assert.match(problems, /blocks\/page-header: stories file has no `Tablet` story/)
   assert.doesNotMatch(problems, /`Wide` story/)
-  const other = { ...block(metadata({ id: 'auth-card' })), id: 'auth-card' }
-  other.files = [{ path: 'blocks/auth-card/auth-card.tsx', source: metadata({ id: 'auth-card' }) }]
+  const other = { ...block(metadata({ id: 'activity-list' })), id: 'activity-list' }
+  other.files = [
+    { path: 'blocks/activity-list/activity-list.tsx', source: metadata({ id: 'activity-list' }) },
+  ]
   other.storySource =
     'const meta = { parameters: landmarkParameters }\nexport const Desktop = {}\nexport const Phone = {}\nexport const Themes = {}\n'
   assert.doesNotMatch(
     checkTemplates([other, page('')]).join('\n'),
-    /auth-card: stories file has no/
+    /activity-list: stories file has no/
   )
 })
 

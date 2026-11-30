@@ -41,92 +41,105 @@
  * width does not apply it; a phone layout stamps it (AppView layout="phone"). The type roles
  * are redeclared on the same scope (type-roles.css), so text-body and the other roles follow it.
  */
-@import './environment.native.css';
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './environment.native.css' layer(a63.tokens);
 
-:root {
-  /* An extra multiplier recipes apply to control heights. It stays 1 in every density: density reaches sizes through --a63-space-unit, which the control heights are built on, so scaling them again would shrink controls twice. */
-  --a63-density-scale: 1;
-  --a63-editable-font-size-min: 0px;
-  /* Two different numbers, deliberately separate:
-        - min-size   = RENDERED geometry floor. WCAG 2.5.8 pointer minimum (24px).
-                       Touch raises it only to 32px — the smallest rendered control
-                       observed in shipping iOS apps (measured 30.6–31.5pt across two
-                       apps). Apple's Accessibility page publishes an iOS
-     minimum control size* of 28x28pt, so a 32pt rendered floor
-                       sits above the documented minimum and below the 44pt default.
-                       https://developer.apple.com/design/human-interface-guidelines/accessibility
-        - min-target = INTERACTION floor. Touch raises it to 44px per Apple HIG.
-        Recipes must floor their height ramp with min-size and expand the touch
-        region with min-target. Flooring rendered height with min-target is what
-        collapses the xs/sm/md ramp to a single 44px rung on every phone.
-        See docs/design-system/web-ios-token-parity.md. */
-  --a63-control-min-size: 1.5rem;
-  --a63-control-min-size-lg: var(--a63-control-min-size);
-  --a63-control-min-size-xl: var(--a63-control-min-size);
-  --a63-control-min-target: 1.5rem;
-  --a63-control-min-target-lg: var(--a63-control-min-target);
-  /* Rendered floor for a full-width ROW (a list/panel row whose whole width is
-        the target), as opposed to a compact control sitting inside one. A row
-        cannot borrow the pseudo-element trick: rows live in clipping containers
-        (rounded panels, scroll areas) that cut an overhanging pseudo off, so the
-        row's own height has to BE the target. 44px on touch — Apple's HIG default,
-        and our own measurement of shipping iOS apps put primary rows and
-        full-width controls at 42.4-44.1pt (docs/design-system/web-ios-token-parity.md).
-        Equal to min-size on fine pointers, so desktop is unchanged. */
-  --a63-row-min-size: var(--a63-control-min-size);
-}
-
-@media (max-width: 40rem) {
+@layer a63.tokens {
   :root {
-    --a63-editable-font-size-min: 1rem;
+    /* An extra multiplier recipes apply to control heights. It stays 1 in every density: density reaches sizes through --a63-space-unit, which the control heights are built on, so scaling them again would shrink controls twice. */
+    --a63-density-scale: 1;
+    --a63-editable-font-size-min: 0px;
+    /* Two different numbers, deliberately separate:
+          - min-size   = RENDERED geometry floor. WCAG 2.5.8 pointer minimum (24px).
+                         Touch raises it only to 32px — the smallest rendered control
+                         observed in shipping iOS apps (measured 30.6–31.5pt across two
+                         apps). Apple's Accessibility page publishes an iOS
+       minimum control size* of 28x28pt, so a 32pt rendered floor
+                         sits above the documented minimum and below the 44pt default.
+                         https://developer.apple.com/design/human-interface-guidelines/accessibility
+          - min-target = INTERACTION floor. Touch raises it to 44px per Apple HIG.
+          Recipes must floor their height ramp with min-size and expand the touch
+          region with min-target. Flooring rendered height with min-target is what
+          collapses the xs/sm/md ramp to a single 44px rung on every phone.
+          See docs/design-system/web-ios-token-parity.md. */
+    --a63-control-min-size: 1.5rem;
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
+    --a63-control-min-target: 1.5rem;
+    --a63-control-min-target-lg: var(--a63-control-min-target);
+    /* Rendered floor for a full-width ROW (a list/panel row whose whole width is
+          the target), as opposed to a compact control sitting inside one. A row
+          cannot borrow the pseudo-element trick: rows live in clipping containers
+          (rounded panels, scroll areas) that cut an overhanging pseudo off, so the
+          row's own height has to BE the target. 44px on touch — Apple's HIG default,
+          and our own measurement of shipping iOS apps put primary rows and
+          full-width controls at 42.4-44.1pt (docs/design-system/web-ios-token-parity.md).
+          Equal to min-size on fine pointers, so desktop is unchanged. */
+    --a63-row-min-size: var(--a63-control-min-size);
   }
-}
 
-:is([data-a63-density='compact'], [data-density='compact']) {
-  --a63-space-unit: calc(var(--spacing-1) * 0.875);
-}
+  @media (max-width: 40rem) {
+    :root {
+      --a63-editable-font-size-min: 1rem;
+    }
+  }
 
-:is([data-a63-density='comfortable'], [data-density='comfortable']) {
-  --a63-space-unit: var(--spacing-1);
-}
+  :is([data-a63-density='compact'], [data-density='compact']) {
+    --a63-space-unit: calc(var(--spacing-1) * 0.875);
+  }
 
-:is([data-a63-density], [data-density]) {
-  --a63-space-1: var(--a63-space-unit);
-  --a63-space-2: calc(var(--a63-space-unit) * 2);
-  --a63-space-3: calc(var(--a63-space-unit) * 3);
-  --a63-space-4: calc(var(--a63-space-unit) * 4);
-  --a63-space-5: calc(var(--a63-space-unit) * 5);
-  --a63-space-6: calc(var(--a63-space-unit) * 6);
-  --a63-space-0_5: calc(var(--a63-space-unit) * 0.5);
-  --a63-space-1_5: calc(var(--a63-space-unit) * 1.5);
-  --a63-space-2_5: calc(var(--a63-space-unit) * 2.5);
-  --a63-space-3_5: calc(var(--a63-space-unit) * 3.5);
-  --a63-action-control-gap: var(--a63-control-gap);
-  --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 6), 1px);
-  --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 7), 1px);
-  --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 8), 1px);
-  --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
-  --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
-  --a63-control-padding-inline-xs: var(--a63-space-2);
-  --a63-control-padding-inline-sm: var(--a63-space-2_5);
-  --a63-control-padding-inline-md: var(--a63-space-3);
-  --a63-control-padding-inline-lg: var(--a63-space-3_5);
-  --a63-control-padding-inline-xl: var(--a63-space-4);
-  --a63-control-gap: var(--a63-space-2);
-  --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
-  --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
-  --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
-  --a63-menu-popup-padding: var(--a63-space-1);
-  --a63-menu-item-padding-block: var(--a63-space-1_5);
-  --a63-menu-item-padding-inline: var(--a63-space-2);
-  --a63-menu-item-gap: var(--a63-space-2);
-  --a63-menu-gap: var(--a63-space-0_5);
-  --a63-toggle-gap: var(--a63-control-gap);
-  --a63-trigger-gap: var(--a63-control-gap);
-}
+  :is([data-a63-density='comfortable'], [data-density='comfortable']) {
+    --a63-space-unit: var(--spacing-1);
+  }
 
-@media (pointer: coarse) {
-  :root {
+  :is([data-a63-density], [data-density]) {
+    --a63-space-1: var(--a63-space-unit);
+    --a63-space-2: calc(var(--a63-space-unit) * 2);
+    --a63-space-3: calc(var(--a63-space-unit) * 3);
+    --a63-space-4: calc(var(--a63-space-unit) * 4);
+    --a63-space-5: calc(var(--a63-space-unit) * 5);
+    --a63-space-6: calc(var(--a63-space-unit) * 6);
+    --a63-space-0_5: calc(var(--a63-space-unit) * 0.5);
+    --a63-space-1_5: calc(var(--a63-space-unit) * 1.5);
+    --a63-space-2_5: calc(var(--a63-space-unit) * 2.5);
+    --a63-space-3_5: calc(var(--a63-space-unit) * 3.5);
+    --a63-action-control-gap: var(--a63-control-gap);
+    --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 6), 1px);
+    --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 7), 1px);
+    --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 8), 1px);
+    --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
+    --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
+    --a63-control-padding-inline-xs: var(--a63-space-2);
+    --a63-control-padding-inline-sm: var(--a63-space-2_5);
+    --a63-control-padding-inline-md: var(--a63-space-3);
+    --a63-control-padding-inline-lg: var(--a63-space-3_5);
+    --a63-control-padding-inline-xl: var(--a63-space-4);
+    --a63-control-gap: var(--a63-space-2);
+    --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
+    --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
+    --a63-menu-popup-padding: var(--a63-space-1);
+    --a63-menu-item-padding-block: var(--a63-space-1_5);
+    --a63-menu-item-padding-inline: var(--a63-space-2);
+    --a63-menu-item-gap: var(--a63-space-2);
+    --a63-menu-gap: var(--a63-space-0_5);
+    --a63-toggle-gap: var(--a63-control-gap);
+    --a63-trigger-gap: var(--a63-control-gap);
+  }
+
+  @media (pointer: coarse) {
+    :root {
+      --a63-control-min-size: 2rem;
+      --a63-control-min-size-lg: var(--a63-control-min-size);
+      --a63-control-min-size-xl: var(--a63-control-min-size);
+      --a63-control-min-target: 2.75rem;
+      --a63-control-min-target-lg: 3rem;
+      --a63-control-min-target-xl: 3.25rem;
+      --a63-row-min-size: 2.75rem;
+    }
+  }
+
+  :is([data-a63-input='touch'], [data-input='touch']) {
     --a63-control-min-size: 2rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
@@ -135,142 +148,132 @@
     --a63-control-min-target-xl: 3.25rem;
     --a63-row-min-size: 2.75rem;
   }
-}
 
-:is([data-a63-input='touch'], [data-input='touch']) {
-  --a63-control-min-size: 2rem;
-  --a63-control-min-size-lg: var(--a63-control-min-size);
-  --a63-control-min-size-xl: var(--a63-control-min-size);
-  --a63-control-min-target: 2.75rem;
-  --a63-control-min-target-lg: 3rem;
-  --a63-control-min-target-xl: 3.25rem;
-  --a63-row-min-size: 2.75rem;
-}
+  :is(
+    [data-a63-input='pointer'],
+    [data-input='pointer'],
+    [data-a63-input='keyboard'],
+    [data-input='keyboard']
+  ) {
+    --a63-control-min-size: 1.5rem;
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
+    --a63-control-min-target: 1.5rem;
+    --a63-control-min-target-lg: var(--a63-control-min-target);
+    --a63-control-min-target-xl: var(--a63-control-min-target);
+    --a63-row-min-size: var(--a63-control-min-size);
+  }
 
-:is(
-  [data-a63-input='pointer'],
-  [data-input='pointer'],
-  [data-a63-input='keyboard'],
-  [data-input='keyboard']
-) {
-  --a63-control-min-size: 1.5rem;
-  --a63-control-min-size-lg: var(--a63-control-min-size);
-  --a63-control-min-size-xl: var(--a63-control-min-size);
-  --a63-control-min-target: 1.5rem;
-  --a63-control-min-target-lg: var(--a63-control-min-target);
-  --a63-control-min-target-xl: var(--a63-control-min-target);
-  --a63-row-min-size: var(--a63-control-min-size);
-}
+  :is([data-a63-design-language='ios'], [data-design-language='ios']),
+  :is([data-a63-design-language='ios'], [data-design-language='ios'])
+    :is([data-a63-density], [data-density]) {
+    --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
+    --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
+    --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 11), 1px);
+    --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 12), 1px);
+    --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
+    --a63-control-padding-inline-xs: var(--a63-space-3);
+    --a63-control-padding-inline-sm: var(--a63-space-3_5);
+    --a63-control-padding-inline-md: var(--a63-space-4);
+    --a63-control-padding-inline-lg: var(--a63-space-5);
+    --a63-control-padding-inline-xl: var(--a63-space-6);
+    --a63-control-font-weight: 600;
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-sm-font-size);
+    --a63-control-font-size-md: var(--typography-base-font-size);
+    --a63-control-font-size-lg: var(--typography-lg-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    --a63-control-icon-size-xs: 0.875rem;
+    --a63-control-icon-size-sm: 1rem;
+    --a63-control-icon-size-md: 1.125rem;
+    --a63-control-icon-size-lg: 1.25rem;
+    --a63-control-icon-size-xl: 1.375rem;
+    --a63-control-feedback-ease: var(--a63-motion-ease-emphasized);
+    /* Rows stop padding their way to height and let the control ramp floor them,
+          so a single-line row lands on 44pt and a two-line row on ~59pt, instead of
+          52pt and 75pt. Targets are from our measurement study, not a published
+          Apple row height — there isn't one. */
+    --a63-row-padding-block-xs: round(nearest, var(--a63-space-1), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-1_5), 1px);
+    --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);
+    /* Larger, iconic iOS pill switch (web default is 1rem in selection.css). */
+    --a63-switch-thumb-size: 1.375rem;
+  }
 
-:is([data-a63-design-language='ios'], [data-design-language='ios']),
-:is([data-a63-design-language='ios'], [data-design-language='ios'])
-  :is([data-a63-density], [data-density]) {
-  --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
-  --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
-  --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 11), 1px);
-  --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 12), 1px);
-  --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
-  --a63-control-padding-inline-xs: var(--a63-space-3);
-  --a63-control-padding-inline-sm: var(--a63-space-3_5);
-  --a63-control-padding-inline-md: var(--a63-space-4);
-  --a63-control-padding-inline-lg: var(--a63-space-5);
-  --a63-control-padding-inline-xl: var(--a63-space-6);
-  --a63-control-font-weight: 600;
-  --a63-control-font-size-xs: var(--typography-xs-font-size);
-  --a63-control-font-size-sm: var(--typography-sm-font-size);
-  --a63-control-font-size-md: var(--typography-base-font-size);
-  --a63-control-font-size-lg: var(--typography-lg-font-size);
-  --a63-control-font-size-xl: var(--typography-lg-font-size);
-  --a63-control-icon-size-xs: 0.875rem;
-  --a63-control-icon-size-sm: 1rem;
-  --a63-control-icon-size-md: 1.125rem;
-  --a63-control-icon-size-lg: 1.25rem;
-  --a63-control-icon-size-xl: 1.375rem;
-  --a63-control-feedback-ease: var(--a63-motion-ease-emphasized);
-  /* Rows stop padding their way to height and let the control ramp floor them,
-        so a single-line row lands on 44pt and a two-line row on ~59pt, instead of
-        52pt and 75pt. Targets are from our measurement study, not a published
-        Apple row height — there isn't one. */
-  --a63-row-padding-block-xs: round(nearest, var(--a63-space-1), 1px);
-  --a63-row-padding-block-sm: round(nearest, var(--a63-space-1_5), 1px);
-  --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);
-  /* Larger, iconic iOS pill switch (web default is 1rem in selection.css). */
-  --a63-switch-thumb-size: 1.375rem;
-}
-
-[data-a63-form-factor='phone'],
-[data-a63-form-factor='phone'] :is([data-a63-density], [data-density]) {
-  /* The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:
-        body 17 (base), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),
-        title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the
-        scale in order. Complete, so the phone scope wins over the viewport and window steps. */
-  --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-  --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-  --typography-xs-font-size: calc(13px * var(--typography-scale, 1));
-  --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-  --typography-sm-font-size: calc(15px * var(--typography-scale, 1));
-  --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-  --typography-base-font-size: calc(17px * var(--typography-scale, 1));
-  --typography-base-line-height: calc(22px * var(--typography-scale, 1));
-  --typography-lg-font-size: calc(18px * var(--typography-scale, 1));
-  --typography-lg-line-height: calc(24px * var(--typography-scale, 1));
-  --typography-xl-font-size: calc(19px * var(--typography-scale, 1));
-  --typography-xl-line-height: calc(24px * var(--typography-scale, 1));
-  --typography-2xl-font-size: calc(20px * var(--typography-scale, 1));
-  --typography-2xl-line-height: calc(25px * var(--typography-scale, 1));
-  --typography-3xl-font-size: calc(22px * var(--typography-scale, 1));
-  --typography-3xl-line-height: calc(28px * var(--typography-scale, 1));
-  --typography-4xl-font-size: calc(25px * var(--typography-scale, 1));
-  --typography-4xl-line-height: calc(31px * var(--typography-scale, 1));
-  --typography-5xl-font-size: calc(28px * var(--typography-scale, 1));
-  --typography-5xl-line-height: calc(34px * var(--typography-scale, 1));
-  --typography-6xl-font-size: calc(34px * var(--typography-scale, 1));
-  --typography-6xl-line-height: calc(41px * var(--typography-scale, 1));
-  --typography-7xl-font-size: calc(36px * var(--typography-scale, 1));
-  --typography-7xl-line-height: calc(44px * var(--typography-scale, 1));
-  --typography-8xl-font-size: calc(39px * var(--typography-scale, 1));
-  --typography-8xl-line-height: calc(49px * var(--typography-scale, 1));
-  --typography-9xl-font-size: calc(44px * var(--typography-scale, 1));
-  --typography-9xl-line-height: calc(55px * var(--typography-scale, 1));
-  --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-  --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-  --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-  --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
-  /* Controls on a phone: the iOS height ramp (36/40/44/48/52), and every standard control label
-        at body size (17), as iOS sets buttons, rows, fields and menus. xs stays at footnote size
-        for badges, shortcuts and initials. Weight and press feedback stay with the design language. */
-  --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
-  --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
-  --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 11), 1px);
-  --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 12), 1px);
-  --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
-  --a63-control-padding-inline-xs: var(--a63-space-3);
-  --a63-control-padding-inline-sm: var(--a63-space-3_5);
-  --a63-control-padding-inline-md: var(--a63-space-4);
-  --a63-control-padding-inline-lg: var(--a63-space-5);
-  --a63-control-padding-inline-xl: var(--a63-space-6);
-  --a63-control-font-size-xs: var(--typography-xs-font-size);
-  --a63-control-font-size-sm: var(--typography-base-font-size);
-  --a63-control-font-size-md: var(--typography-base-font-size);
-  --a63-control-font-size-lg: var(--typography-base-font-size);
-  --a63-control-font-size-xl: var(--typography-lg-font-size);
-  /* The secondary line under a title or label (an Item, Field or Form description, a Frame or
-        ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared
-        only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged. */
-  --a63-control-font-size-secondary: var(--typography-sm-font-size);
-  --a63-control-icon-size-xs: 0.875rem;
-  --a63-control-icon-size-sm: 1rem;
-  --a63-control-icon-size-md: 1.125rem;
-  --a63-control-icon-size-lg: 1.25rem;
-  --a63-control-icon-size-xl: 1.375rem;
-  --a63-row-padding-block-xs: round(nearest, var(--a63-space-1), 1px);
-  --a63-row-padding-block-sm: round(nearest, var(--a63-space-1_5), 1px);
-  --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);
-  /* The switch of a phone (iOS 26): a 22px-tall pill knob 1.6 times as wide, on a track of about 63 by 28, as measured on a 3x iPhone screenshot. The height matches the iOS design language; the wide thumb is the phone's own. */
-  --a63-switch-thumb-size: 1.375rem;
-  --a63-switch-thumb-aspect: 1.6;
-  /* The row of a phone's grouped list (ItemGroup variant="inset", default and sm rows): 52px tall, as iOS 26 Settings and a 3x reference capture both measure (51-52pt). Declared only here; the Item recipe falls back to its control-height floor elsewhere. */
-  --a63-inset-row-min-size: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
-  /* The corner of a phone's grouped-list card (ItemGroup variant="inset"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere. */
-  --a63-inset-group-radius: var(--radius-2xl);
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]) {
+    /* The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:
+          body 17 (base), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),
+          title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the
+          scale in order. Complete, so the phone scope wins over the viewport and window steps. */
+    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
+    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
+    --typography-xs-font-size: calc(13px * var(--typography-scale, 1));
+    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
+    --typography-sm-font-size: calc(15px * var(--typography-scale, 1));
+    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
+    --typography-base-font-size: calc(17px * var(--typography-scale, 1));
+    --typography-base-line-height: calc(22px * var(--typography-scale, 1));
+    --typography-lg-font-size: calc(18px * var(--typography-scale, 1));
+    --typography-lg-line-height: calc(24px * var(--typography-scale, 1));
+    --typography-xl-font-size: calc(19px * var(--typography-scale, 1));
+    --typography-xl-line-height: calc(24px * var(--typography-scale, 1));
+    --typography-2xl-font-size: calc(20px * var(--typography-scale, 1));
+    --typography-2xl-line-height: calc(25px * var(--typography-scale, 1));
+    --typography-3xl-font-size: calc(22px * var(--typography-scale, 1));
+    --typography-3xl-line-height: calc(28px * var(--typography-scale, 1));
+    --typography-4xl-font-size: calc(25px * var(--typography-scale, 1));
+    --typography-4xl-line-height: calc(31px * var(--typography-scale, 1));
+    --typography-5xl-font-size: calc(28px * var(--typography-scale, 1));
+    --typography-5xl-line-height: calc(34px * var(--typography-scale, 1));
+    --typography-6xl-font-size: calc(34px * var(--typography-scale, 1));
+    --typography-6xl-line-height: calc(41px * var(--typography-scale, 1));
+    --typography-7xl-font-size: calc(36px * var(--typography-scale, 1));
+    --typography-7xl-line-height: calc(44px * var(--typography-scale, 1));
+    --typography-8xl-font-size: calc(39px * var(--typography-scale, 1));
+    --typography-8xl-line-height: calc(49px * var(--typography-scale, 1));
+    --typography-9xl-font-size: calc(44px * var(--typography-scale, 1));
+    --typography-9xl-line-height: calc(55px * var(--typography-scale, 1));
+    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
+    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
+    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
+    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
+    /* Controls on a phone: the iOS height ramp (36/40/44/48/52), and every standard control label
+          at body size (17), as iOS sets buttons, rows, fields and menus. xs stays at footnote size
+          for badges, shortcuts and initials. Weight and press feedback stay with the design language. */
+    --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
+    --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
+    --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 11), 1px);
+    --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 12), 1px);
+    --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
+    --a63-control-padding-inline-xs: var(--a63-space-3);
+    --a63-control-padding-inline-sm: var(--a63-space-3_5);
+    --a63-control-padding-inline-md: var(--a63-space-4);
+    --a63-control-padding-inline-lg: var(--a63-space-5);
+    --a63-control-padding-inline-xl: var(--a63-space-6);
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-base-font-size);
+    --a63-control-font-size-md: var(--typography-base-font-size);
+    --a63-control-font-size-lg: var(--typography-base-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    /* The secondary line under a title or label (an Item, Field or Form description, a Frame or
+          ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared
+          only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged. */
+    --a63-control-font-size-secondary: var(--typography-sm-font-size);
+    --a63-control-icon-size-xs: 0.875rem;
+    --a63-control-icon-size-sm: 1rem;
+    --a63-control-icon-size-md: 1.125rem;
+    --a63-control-icon-size-lg: 1.25rem;
+    --a63-control-icon-size-xl: 1.375rem;
+    --a63-row-padding-block-xs: round(nearest, var(--a63-space-1), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-1_5), 1px);
+    --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);
+    /* The switch of a phone (iOS 26): a 22px-tall pill knob 1.6 times as wide, on a track of about 63 by 28, as measured on a 3x iPhone screenshot. The height matches the iOS design language; the wide thumb is the phone's own. */
+    --a63-switch-thumb-size: 1.375rem;
+    --a63-switch-thumb-aspect: 1.6;
+    /* The row of a phone's grouped list (ItemGroup variant="inset", default and sm rows): 52px tall, as iOS 26 Settings and a 3x reference capture both measure (51-52pt). Declared only here; the Item recipe falls back to its control-height floor elsewhere. */
+    --a63-inset-row-min-size: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
+    /* The corner of a phone's grouped-list card (ItemGroup variant="inset"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere. */
+    --a63-inset-group-radius: var(--radius-2xl);
+  }
 }

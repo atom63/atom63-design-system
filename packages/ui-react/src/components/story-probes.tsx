@@ -97,40 +97,6 @@ const THEME_RADIUS_SCALE: Record<string, RadiusScale> = {
   terminal: 'none', // CRT — square by default
 }
 
-const RADIUS_MULTIPLIER: Record<RadiusScale, number> = {
-  none: 0,
-  subtle: 0.5,
-  default: 1,
-  round: 1.5,
-}
-
-/**
- * Re-emit the foundation --radius-* ramp with a concrete multiplier baked in.
- *
- * The ramp is declared once at :root as `calc(--corner-radius * k * --radius-
- * multiplier)`, so it FREEZES to the root multiplier — setting [data-a63-radius]
- * (or --radius-multiplier) on a non-root wrapper does NOT re-resolve it (proven:
- * a descendant override has no effect on a :root-declared calc). To preview a
- * theme at its default radius inside a matrix (many themes on one page, none of
- * them :root), we redeclare the ramp locally on the theme wrapper. Coefficients
- * mirror packages/styles/src/tokens/foundation/radius.css.
- */
-function radiusRamp(m: number): CSSProperties {
-  return {
-    '--radius-multiplier': `${m}`,
-    '--radius-2xs': `calc(var(--corner-radius) * 0.2 * ${m})`,
-    '--radius-xs': `calc(var(--corner-radius) * 0.4 * ${m})`,
-    '--radius-sm': `calc(var(--corner-radius) * 0.6 * ${m})`,
-    '--radius-md': `calc(var(--corner-radius) * 0.8 * ${m})`,
-    '--radius': `calc(var(--corner-radius) * 0.8 * ${m})`,
-    '--radius-lg': `calc(var(--corner-radius) * ${m})`,
-    '--radius-xl': `calc(var(--corner-radius) * 1.4 * ${m})`,
-    '--radius-2xl': `calc(var(--corner-radius) * 1.8 * ${m})`,
-    '--radius-3xl': `calc(var(--corner-radius) * 2.2 * ${m})`,
-    '--radius-4xl': `calc(var(--corner-radius) * 2.6 * ${m})`,
-  } as CSSProperties
-}
-
 /**
  * Theme probe — the same content across all four skins (modern/aqua/retro/
  * terminal) x light/dark, EACH at its true default radius scale (so terminal /
@@ -150,16 +116,9 @@ export function ThemeMatrix({ children }: { children: ReactNode }) {
       {themes.map(theme => {
         const scale = THEME_RADIUS_SCALE[theme] ?? 'default'
         return (['light', 'dark'] as const).map(mode => (
-          // Stamp BOTH the radius attribute (so axis-keyed rules like the menu's
-          // 'none' flush density apply) AND the re-emitted ramp (so the frozen
-          // :root --radius-* scale actually resolves at this non-root wrapper).
-          <UIProvider
-            data-a63-radius={scale}
-            key={`${theme}-${mode}`}
-            mode={mode}
-            style={radiusRamp(RADIUS_MULTIPLIER[scale])}
-            theme={theme}
-          >
+          // The radius scope recomputes the --radius-* ramp on this wrapper, and
+          // axis-keyed rules like the menu's 'none' flush density apply.
+          <UIProvider data-a63-radius={scale} key={`${theme}-${mode}`} mode={mode} theme={theme}>
             <PreviewCard label={`${theme} / ${mode}`}>{children}</PreviewCard>
           </UIProvider>
         ))

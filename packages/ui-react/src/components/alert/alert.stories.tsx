@@ -180,6 +180,39 @@ export const RightToLeft: Story = {
   ),
 }
 
+/* The action takes its own column, so a long or translated label, or two
+   actions, narrow the text beside it instead of covering it. */
+export const LongActionLabel: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
+      <Alert variant="warning">
+        <AlertIcon>
+          <Info aria-hidden />
+        </AlertIcon>
+        <AlertTitle>同步已暂停</AlertTitle>
+        <AlertDescription>网络恢复后，未保存的更改会自动上传。</AlertDescription>
+        <AlertAction>
+          <Button size="sm" variant="ghost">
+            立即重新连接
+          </Button>
+        </AlertAction>
+      </Alert>
+      <Alert>
+        <AlertTitle>Your trial ends in three days</AlertTitle>
+        <AlertDescription>Choose a plan to keep your projects and history.</AlertDescription>
+        <AlertAction>
+          <Button size="sm" variant="ghost">
+            Not now
+          </Button>
+          <Button size="sm" variant="ghost">
+            Compare plans
+          </Button>
+        </AlertAction>
+      </Alert>
+    </div>
+  ),
+}
+
 /* Renders across all 4 DS themes × light/dark. */
 export const Themes: Story = {
   render: () => (

@@ -6,9 +6,10 @@ export const Route = createFileRoute('/$area')({
 })
 
 function AreaRoute() {
-  const { area } = Route.useParams()
+  // Read both segments from the location: during a navigation the route params
+  // can still hold the previous address while the location already has the next.
   const location = useLocation()
-  const [, , slug] = location.pathname.split('/')
+  const [, area, slug] = location.pathname.split('/')
 
   return <DocsPage area={area} slug={slug} />
 }

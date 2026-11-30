@@ -112,8 +112,10 @@ export function HostedDemo() {
 `@atom63/widgets` is the foundation for widgets: small, persistent cards that live on a desktop, a board of tiles or an agent's reply. It has the unit model that sizes and scales them, the card and surface they are drawn on, the loading, empty and error states, and the hosted shell that keeps a widget's chrome still while its content changes size. The widgets themselves (weather, listening, a clock) are built by each app on top of it.
 
 ```bash
-pnpm add @atom63/widgets
+pnpm add @atom63/widgets @atom63/ui-react react-hook-form
 ```
+
+`@atom63/ui-react` is a peer dependency: the app installs one copy and the widgets render with it. `react-hook-form` is a required peer of `@atom63/ui-react`.
 
 ```css
 @import '@atom63/styles';

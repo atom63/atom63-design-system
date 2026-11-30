@@ -1,5 +1,107 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.25
+
+### Minor Changes
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add Stat, a key figure on a dashboard: a label, the value in the title-1 role in tabular figures, and an optional change with its comparison (`change={{ direction, text, tone }}`, `comparison`). Direction picks the arrow and tone the colour, separately, so a rising cost can read as bad news. It renders a description list and draws no surface: put it in a Card. The shadcn bridge now defines the title-1 and subhead line-height type tokens and `--a63-text-success` it reads.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Add TabBar, the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked by `aria-current`. Pass it to AppView's `tabBar` slot; `renderLink` renders destinations through a router, and `tone="accent"` colours the current one in the accent.
+
+- [#420](https://github.com/atom63/atom63-design-system/pull/420) [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f) Thanks [@atom63](https://github.com/atom63)! - `ChatMessage` has an error state: pass `error` (the reason, such as `message.error?.message` from `@atom63/agent`) and it shows under the reply in the danger text colour, with a replaceable `errorIcon`, sets `data-state="error"`, and hides the empty content of a reply that failed before any text arrived. Put the retry button in `actions`. The contract lists the `error` state and the `chat-message-error` slot.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Item takes `tone="destructive"` for a row that removes or signs out, drawing its title and icon in the danger text colour. On an AppView panel or rail and in a Sidebar, a selected Item now fills with the control hover surface, and its accent tone keeps text contrast, instead of matching the panel surface; a filled Input or SearchField there takes the same fill so it stays visible.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - TableCell takes `emphasis`: `strong` draws a row's key column (a name, a title) at the medium weight, and `muted` draws a secondary value (a date, an id) in secondary text, without type or colour utilities on the cell.
+
+### Patch Changes
+
+- [#420](https://github.com/atom63/atom63-design-system/pull/420) [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f) Thanks [@atom63](https://github.com/atom63)! - `AlertAction` takes its own column beside the title and description instead of sitting over a fixed 72px reserve, so a long or translated label, or two actions, narrow the text rather than cover it.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - AppView's bottom bar stretches a single child across its width, so a ChatComposer or a full-width primary action fills the bar without a wrapper.
+
+- [#425](https://github.com/atom63/atom63-design-system/pull/425) [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7) Thanks [@atom63](https://github.com/atom63)! - Fixes from the replication benchmark's visual judge:
+  
+  - Avatar initials scale with the frame, at 40% of its diameter, so two letters keep clear space to the edge and the status badge at every size and form factor ([#421](https://github.com/ATOM63/atom63-design-system/issues/421)).
+  - The Aqua gloss highlight on a Button follows the button's shape: on a wide rounded rectangle it spans the face instead of floating as a pill in the middle; pill buttons keep a pill highlight ([#424](https://github.com/ATOM63/atom63-design-system/issues/424)).
+  - In the Terminal theme, incoming Message bubbles draw their text in a neutral colour through the new `--a63-message-incoming-foreground` hook, so a conversation no longer reads as a run of links ([#423](https://github.com/ATOM63/atom63-design-system/issues/423)).
+  - In the Terminal theme's dark mode, the hover and selection plate (`--a63-surface-control-hover`) is one step darker, so phosphor text on a selected row keeps 4.5:1.
+- Updated dependencies [[`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`79e1510`](https://github.com/atom63/atom63-design-system/commit/79e1510b0b6866f5072093c1352d19f15bc85c5f), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7), [`6075d27`](https://github.com/atom63/atom63-design-system/commit/6075d2769abdac3077b25b4e79929bdc2bad83c7)]:
+  - @atom63/ui-foundation@0.2.0-beta.15
+  - @atom63/styles@0.1.0-beta.16
+
+## 0.2.0-beta.24
+
+### Minor Changes
+
+- [#413](https://github.com/atom63/atom63-design-system/pull/413) [`df1bcf2`](https://github.com/atom63/atom63-design-system/commit/df1bcf2eedde4d3cd96f2040c44d70c5123baacf) Thanks [@atom63](https://github.com/atom63)! - `MediaLightbox` treats a `render` item as a page to read. Its chrome stays up instead of idling away, since pointer moves over an iframe never reach the lightbox and nothing could bring the chrome back ([#399](https://github.com/ATOM63/atom63-design-system/issues/399)). It shows no zoom pair and takes no pinch, double-tap, wheel or key zoom; the new `MediaLightboxItem.zoomable` turns zoom back on ([#396](https://github.com/ATOM63/atom63-design-system/issues/396)). Its slide is padded clear of the chrome, so content sized `100cqw` by `100cqh` fills the clear area, and the dialog publishes the chrome's extent as `--a63-media-lightbox-inset-top` and `--a63-media-lightbox-inset-bottom`, safe areas included. The custom box is no longer held to the photo's 92vw cap, which clipped slide-sized content. Overlay Buttons in the `actions` row take the same dark glass as the toolbar, so they hold contrast above `sm` and over light content, and the counter is no longer dimmed below AA on the themed page ([#398](https://github.com/ATOM63/atom63-design-system/issues/398)).
+
+### Patch Changes
+
+- [#414](https://github.com/atom63/atom63-design-system/pull/414) [`29e8260`](https://github.com/atom63/atom63-design-system/commit/29e8260c37326d457232b1d14d81255474add031) Thanks [@atom63](https://github.com/atom63)! - Button: `shape="round"` and `variant="dashed"` pills now pad their ends optically. An icon at either end sits concentric with the rounded cap (pulled out from the padding: at `md`, 8px from the edge instead of 13px), and a label at either end gets back the area the curve cuts away, r × (1 − π/4) (at `md`, about 16.4px instead of 13px). Icon-only and tile sizes, the default shape and `link` are unchanged.
+
+- [#403](https://github.com/atom63/atom63-design-system/pull/403) [`a738222`](https://github.com/atom63/atom63-design-system/commit/a73822250b04c60a55c73dcf019b3566fed6785c) Thanks [@atom63](https://github.com/atom63)! - Contracts use the canonical state and slot names. Input, Textarea and SearchField name their keyboard focus state `focus-visible` (was `focus`), Field and LoadMoreTrigger name their resting state `rest` (was `default` and `idle`), and each keeps the earlier name as a deprecated alias (`inputStateAliases`, `fieldStateAliases`, `loadMoreTriggerStateAliases`, …). `LoadMoreTrigger` now sets `data-state="rest"` where it set `idle`, and still accepts `state="idle"`. SidebarNavTree's contract lists the `data-slot` values it renders as `slots` (`sidebarNavTreeSlots`), replacing the `parts` list (`sidebarNavTreeParts`). ToggleGroup's contract now lists the `sizes` and `tones` its props accept, with their defaults.
+
+- [#412](https://github.com/atom63/atom63-design-system/pull/412) [`fa6e1a9`](https://github.com/atom63/atom63-design-system/commit/fa6e1a945de87ee9e23a00c3869408eeb88752cb) Thanks [@atom63](https://github.com/atom63)! - Nested `UIProvider` scopes now apply every personalization axis. A nested `radius` scope recomputes the `--radius-*` ramp and the control radius (aqua, retro and terminal keep their own control radius there), and a nested `typeScale` scope recomputes every type step at each breakpoint and window size; both used to keep the values `:root` resolved. Aqua's tinted surfaces and terminal's phosphor palette now follow a mode set on a nested scope, and a theme-only scope under a mode set by the `<html>` class, keyed to the nearest mode scope. `UIProvider mode="system"` now stamps the OS colour scheme and follows changes to it, where it always stamped light.
+
+- [#405](https://github.com/atom63/atom63-design-system/pull/405) [`0b04982`](https://github.com/atom63/atom63-design-system/commit/0b049827b4b39ee8eb818944b7854df2c4d0e5f5) Thanks [@atom63](https://github.com/atom63)! - `SegmentedControl` floors every segment's hit area at 44px inside a phone layout (`data-a63-form-factor="phone"`), also where the pointer query reads fine, such as a desktop preview of the phone shell; before, sm and md segments fell short there ([#401](https://github.com/ATOM63/atom63-design-system/issues/401)). `Toaster` hides the loader's status word once a `toast.promise` settles, so a screen reader no longer reads "Loading: Success: Saved".
+
+- [#415](https://github.com/atom63/atom63-design-system/pull/415) [`2f129d3`](https://github.com/atom63/atom63-design-system/commit/2f129d384e97da61be19de154863941dd6ca1f16) Thanks [@atom63](https://github.com/atom63)! - Polish from the harness design-craft skills:
+  
+  - Selected and current items keep their text weight, so moving the selection never reflows a row. `NavigationMenuLink` with `active` takes the selected plate (`--a63-selected-background` and `-foreground`) instead of weight 600; `SelectItem`, `SidebarMenuButton` and `SidebarNavTree` drop their weight 500 and keep their check or plate.
+  - `Image` draws a 1px edge just inside the picture (primary text at 10%), so a picture close to the page colour still reads as bounded. Opt out with `[data-slot='image']::after { content: none; }`.
+  - Dialog, AlertDialog, Sheet, Drawer and Card titles balance their lines when they wrap; Calendar day numbers use tabular figures; the Sidebar rail transitions only `translate` and `background-color`.
+- Updated dependencies [[`a738222`](https://github.com/atom63/atom63-design-system/commit/a73822250b04c60a55c73dcf019b3566fed6785c), [`fa6e1a9`](https://github.com/atom63/atom63-design-system/commit/fa6e1a945de87ee9e23a00c3869408eeb88752cb), [`2f129d3`](https://github.com/atom63/atom63-design-system/commit/2f129d384e97da61be19de154863941dd6ca1f16), [`f9d873a`](https://github.com/atom63/atom63-design-system/commit/f9d873a30aca96246d75d1bd7fd8eec9a578fe55), [`0b04982`](https://github.com/atom63/atom63-design-system/commit/0b049827b4b39ee8eb818944b7854df2c4d0e5f5), [`c5345ca`](https://github.com/atom63/atom63-design-system/commit/c5345caa1ce855b8a7f1beebd6b9b2727446f53d)]:
+  - @atom63/ui-foundation@0.2.0-beta.14
+  - @atom63/styles@0.1.0-beta.15
+
+## 0.2.0-beta.23
+
+### Minor Changes
+
+- [#395](https://github.com/atom63/atom63-design-system/pull/395) [`ca7e14b`](https://github.com/atom63/atom63-design-system/commit/ca7e14b1d3c845511c04c3a3ee3c8fe2c8f89504) Thanks [@atom63](https://github.com/atom63)! - `Atom63Theme` and `UIProvider` take `formFactor`. `formFactor="phone"` stamps `data-a63-form-factor="phone"`, so an app gets a phone's type steps and control sizing without `AppView layout="phone"`, which also makes `<main>` the scroll container. The typography docs say to set the same attribute on `<html>` for portaled overlays.
+
+- [#395](https://github.com/atom63/atom63-design-system/pull/395) [`ca7e14b`](https://github.com/atom63/atom63-design-system/commit/ca7e14b1d3c845511c04c3a3ee3c8fe2c8f89504) Thanks [@atom63](https://github.com/atom63)! - Item fixes from the board review ([#390](https://github.com/ATOM63/atom63-design-system/issues/390), [#391](https://github.com/ATOM63/atom63-design-system/issues/391), [#392](https://github.com/ATOM63/atom63-design-system/issues/392), [#393](https://github.com/ATOM63/atom63-design-system/issues/393)).
+  
+  - Item titles and descriptions read the type roles: body for the title and subheadline for the description (15 and 13 at desktop, unchanged 17 and 15 on a phone), so a list no longer reads a step smaller than the prose around it. `xs` rows stay on the control ramp.
+  - An `inset` ItemGroup draws a `--a63-border-subtle` hairline in light mode, where the panel fill sits within a hair of the page. Dark mode and `surface="muted"` are unchanged.
+  - `ItemMedia` takes `aspect` (`square`, `portrait`, `landscape`; contract `mediaAspects`). A portrait image is 3:4 and one size step taller than a square (48×36 in an `md` row); landscape is 4:3.
+  - `ItemTitle` takes `render`. Rendered as a link or button it becomes the row's primary action (a stretched link): the whole row is its hit area and draws the hover and focus ring, while buttons in ItemActions, ItemHeader and ItemFooter stay separate controls. Use it instead of `Item render={<a />}` when the row also has its own buttons.
+  - The shadcn bridge defines `--a63-type-body-font-size` and `--a63-type-subhead-font-size`.
+
+- [#380](https://github.com/atom63/atom63-design-system/pull/380) [`759862d`](https://github.com/atom63/atom63-design-system/commit/759862d8328a66181d9f175685729b2e97831988) Thanks [@atom63](https://github.com/atom63)! - Add two public token slots for things consumers used to reach into internals for ([#366](https://github.com/ATOM63/atom63-design-system/issues/366), [#367](https://github.com/ATOM63/atom63-design-system/issues/367)).
+  
+  - `DrawerContent` takes a `gutter` prop: how far a top or bottom drawer stops short of the opposite screen edge, as a CSS length. It sets the new public `--a63-drawer-gutter` variable on that drawer's viewport; a theme or `:root` can set the same variable for every drawer. The default stays 6rem, and the resolved value stays readable as `--a63-drawer-viewport-gutter`, so existing overrides keep working.
+  - `--a63-control-radius` is now documented as the public slot for the corner radius of controls in a scope. A container can set it to round the controls inside it (Button, Input, Textarea, Select, Badge, Tabs, menu triggers). Toggle, ToggleGroup and SegmentedControl keep their own slots. The radius foundation page has a new section on it.
+
+### Patch Changes
+
+- [#394](https://github.com/atom63/atom63-design-system/pull/394) [`4369b49`](https://github.com/atom63/atom63-design-system/commit/4369b494a2838cf68c1976f3a22b203685bb0e55) Thanks [@atom63](https://github.com/atom63)! - Button and Badge keep interpolated text in one label again. `<Button>归到「{name}」</Button>` and `<Badge>{code} {name}</Badge>` rendered each JSX child as its own flex item, so the label gap split one phrase and spaces between expressions were trimmed away. Each run of adjacent text children now goes in one `button-text` or `badge-label` span; only the space next to an icon is trimmed.
+
+- [#397](https://github.com/atom63/atom63-design-system/pull/397) [`1206029`](https://github.com/atom63/atom63-design-system/commit/12060292b40e0704a603ab8f54484392567953dd) Thanks [@atom63](https://github.com/atom63)! - Button no longer shrinks below its label in a crowded row (`flex-shrink: 0`), so a short action such as 「写一句」 is not cut to 「写…」 by its siblings. A label wider than the whole container still truncates. CardFooter, ItemHeader, ItemFooter and ItemActions wrap, so buttons that do not fit move to the next line instead of overflowing. Follow-up to [#387](https://github.com/ATOM63/atom63-design-system/issues/387).
+
+- [#379](https://github.com/atom63/atom63-design-system/pull/379) [`af1aeeb`](https://github.com/atom63/atom63-design-system/commit/af1aeeb08a3f8979a9a73b027a720e5600aac30a) Thanks [@atom63](https://github.com/atom63)! - Raise the minimum `lucide-react` to `^1.78.0` (ui-react, mdx, widgets), `react-resizable-panels` to `^4.24.1` and `tailwind-merge` to `^3.7.1` (ui-react).
+
+- [#377](https://github.com/atom63/atom63-design-system/pull/377) [`5b987d8`](https://github.com/atom63/atom63-design-system/commit/5b987d850a0f46a70f6855a5536289b054f71335) Thanks [@atom63](https://github.com/atom63)! - Sheet's default side is now `inline-end`: unchanged in left-to-right pages, and a sheet opens from the left in right-to-left pages. Pass `side="right"` to keep the physical right edge.
+  
+  SegmentedControl's track grows to the minimum touch target on a coarse pointer, because the scrolling track clips hit areas drawn outside it. In the terminal theme's dark mode the selected segment takes a phosphor-tinted plate and a brighter label than the resting segments.
+  
+  Toaster colours each toned toast's icon with its status colour and starts it with a visually hidden status word ("Error:", "Success:"), which the new `statusLabels` prop translates. Textarea has a RightToLeft story.
+
+- [#384](https://github.com/atom63/atom63-design-system/pull/384) [`8ac4924`](https://github.com/atom63/atom63-design-system/commit/8ac4924d1271e9243d2061598449eb6a663b7e67) Thanks [@atom63](https://github.com/atom63)! - Readiness fixes from round 3:
+  
+  - AppView's side panel and docked bar default to the neutral names "Sidebar" and "Bottom bar" instead of "Library" and "Player". Pass `panelLabel` and `bottomBarLabel` to name them after what they hold.
+  - EmptyErrorDetail can be controlled: `expanded`, `defaultExpanded` and `onExpandedChange`.
+  - Separator, the Resizable handle and inset ItemGroup dividers stay drawn in forced-colors mode.
+  - ScrollArea's `scrollFade` fades the correct horizontal edges in right-to-left scopes.
+  - Input keeps its own fill, text and caret colours when the browser autofills it.
+  - A horizontal ButtonGroup no longer clips its members' 44px touch targets on coarse pointers.
+
+- [#388](https://github.com/atom63/atom63-design-system/pull/388) [`14f2481`](https://github.com/atom63/atom63-design-system/commit/14f248101418ff39e72731be3f4f82cfebbdd761) Thanks [@atom63](https://github.com/atom63)! - `ScrollableList` no longer fades the bottom of small Buttons and Toggles. The list scrolls sideways only, so it now fades only its inline edges, and it pads the row by the amount a 32px control's 44px hit area sticks out (taking it back with a negative margin, so the row keeps its height), which keeps those hit areas tappable instead of clipped. `ScrollArea`'s `scrollFade` also accepts `"horizontal"`, `"vertical"` or `"both"` to fade only the edges of the axis that scrolls; `true` still fades all four edges. Fixes [#386](https://github.com/ATOM63/atom63-design-system/issues/386).
+- Updated dependencies [[`a43c257`](https://github.com/atom63/atom63-design-system/commit/a43c257d9e4141d70c9b4de4adad1d472c3a52d6), [`ca7e14b`](https://github.com/atom63/atom63-design-system/commit/ca7e14b1d3c845511c04c3a3ee3c8fe2c8f89504), [`5b987d8`](https://github.com/atom63/atom63-design-system/commit/5b987d850a0f46a70f6855a5536289b054f71335), [`759862d`](https://github.com/atom63/atom63-design-system/commit/759862d8328a66181d9f175685729b2e97831988)]:
+  - @atom63/styles@0.1.0-beta.14
+  - @atom63/ui-foundation@0.2.0-beta.13
+
 ## 0.2.0-beta.22
 
 ### Patch Changes

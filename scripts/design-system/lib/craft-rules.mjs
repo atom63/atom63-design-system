@@ -52,6 +52,16 @@
  *   to it (`border-destructive`). Edges use `--a63-border-danger`, text
  *   `--a63-text-danger`, icons and accents `--a63-status-danger`; button,
  *   badge and menu fills still read it as a background.
+ * - `internal-token`: code outside the component packages (templates,
+ *   examples, consumer apps) reads and writes only public tokens. Flags a read
+ *   (`var(--a63-…)`, with or without a fallback, and Tailwind's `(--a63-…)`
+ *   shorthand) or a write (`--a63-…:` in CSS, a style object or an arbitrary
+ *   property utility) of a token the manifest marks `tier: internal`, and a
+ *   write of a public token marked read-only (the brand ramp, which the brand
+ *   axis derives). Internal tokens can change in any release; the public tier
+ *   (styles' src/tokens/public-tier.json) is the stable surface. Names the
+ *   manifest does not list (a file's own hooks) pass. Runs only when the
+ *   scanner is given the tiers (`tiers`).
  *
  * Some physical directions are the point: a sheet docked to the left edge, or
  * an optical nudge on a glyph that never mirrors. CSS rules scoped to
@@ -104,6 +114,10 @@ const TOKEN_READ = /var\(\s*(--a63-[\w-]+)\s*\)|(?<=[\w-])\((--a63-[\w-]+)\)/g
 // `--a63-name:` in CSS, `'--a63-name':` in a style object, `[--a63-name:` in a
 // utility, and a whole string `'--a63-name'`, the name a script sets at runtime.
 const TOKEN_DECLARATION = /(?<![\w-])(--a63-[\w-]+)['"]?\s*:|(?<=['"`])(--a63-[\w-]+)(?=['"`])/g
+
+// Every read of an `--a63-*` name, fallback or not, and every write of one.
+const ANY_TOKEN_READ = /var\(\s*(--a63-[\w-]+)|(?<=[\w-])\((--a63-[\w-]+)\)/g
+const TOKEN_WRITE = /(?<![\w-])(--a63-[\w-]+)['"]?\s*:(?!:)/g
 
 const DATA_SIDE = /\[data-side=['"]?(?:left|right)\b/
 const ALLOW = /craft-allow:\s*([a-z-]+)/g
@@ -180,6 +194,82 @@ function unknownTokens(src, knownTokens) {
   return found
 }
 
+/**
+ * `internal-token` violations in comment-blanked source. `tiers` maps a
+ * manifest token to `{ tier, readOnly }`.
+ * @param {string} src
+ * @param {Map<string, { tier: string, readOnly?: boolean }> | undefined} tiers
+ */
+function internalTokens(src, tiers) {
+  if (!tiers) return []
+  const found = []
+  for (const match of src.matchAll(ANY_TOKEN_READ)) {
+    const name = match[1] ?? match[2]
+    if (tiers.get(name)?.tier === 'internal') {
+      found.push({ rule: 'internal-token', match: name, line: lineAt(src, match.index) })
+    }
+  }
+  for (const match of src.matchAll(TOKEN_WRITE)) {
+    const name = match[1]
+    const token = tiers.get(name)
+    if (token?.tier === 'internal' || token?.readOnly) {
+      found.push({ rule: 'internal-token', match: `${name}:`, line: lineAt(src, match.index) })
+    }
+  }
+  return found
+}
+
+/**
+ * The public token closest to an internal one: the first public token its
+ * value reads, following aliases, or null. Read-only tokens are skipped: they
+ * are not something to set instead.
+ * @param {string} name
+ * @param {{ cssVar: string, tier?: string, aliases?: string[] }[]} entries manifest entries
+ * @param {Record<string, { readOnly?: boolean }>} [publicTier] the manifest's `publicTier`
+ * @returns {string | null}
+ */
+export function nearestPublicToken(name, entries, publicTier = {}) {
+  const byVar = new Map()
+  for (const entry of entries) {
+    if (!byVar.has(entry.cssVar)) byVar.set(entry.cssVar, [])
+    byVar.get(entry.cssVar).push(entry)
+  }
+  const seen = new Set()
+  let frontier = [name.replace(/:$/, '')]
+  while (frontier.length > 0) {
+    const next = []
+    for (const cssVar of frontier) {
+      if (seen.has(cssVar)) continue
+      seen.add(cssVar)
+      for (const entry of byVar.get(cssVar) ?? []) {
+        for (const alias of entry.aliases ?? []) {
+          if (byVar.get(alias)?.[0]?.tier === 'public' && !publicTier[alias]?.readOnly) return alias
+          next.push(alias)
+        }
+      }
+    }
+    frontier = next
+  }
+  return null
+}
+
+/**
+ * Manifest entries as the `tiers` map the scanners take.
+ * @param {{ cssVar: string, tier?: string }[]} entries
+ * @param {Record<string, { readOnly?: boolean }>} [publicTier] the manifest's `publicTier`
+ */
+export function tokenTiers(entries, publicTier = {}) {
+  const tiers = new Map()
+  for (const entry of entries) {
+    if (!entry.tier || tiers.has(entry.cssVar)) continue
+    tiers.set(entry.cssVar, {
+      tier: entry.tier,
+      ...(publicTier[entry.cssVar]?.readOnly ? { readOnly: true } : {}),
+    })
+  }
+  return tiers
+}
+
 /** True when the flat rule body starting at `start` only removes the outline. */
 function onlyResetsFocus(src, start) {
   const end = src.indexOf('}', start)
@@ -193,12 +283,12 @@ function onlyResetsFocus(src, start) {
 
 /**
  * @param {string} css
- * @param {{ knownTokens?: Iterable<string> }} [options]
+ * @param {{ knownTokens?: Iterable<string>, tiers?: Map<string, { tier: string, readOnly?: boolean }> }} [options]
  * @returns {{ rule: string, match: string, line: number }[]}
  */
-export function scanCss(css, { knownTokens } = {}) {
+export function scanCss(css, { knownTokens, tiers } = {}) {
   const src = blank(css, CSS_COMMENT)
-  const found = unknownTokens(src, knownTokens)
+  const found = [...unknownTokens(src, knownTokens), ...internalTokens(src, tiers)]
   const selectors = []
   // A declaration is `name: value` ending at `;` or `}`; a selector ends at `{`.
   const statement = /([^{};]*)([{};])/g
@@ -264,13 +354,14 @@ export function scanCss(css, { knownTokens } = {}) {
  * `cva()` and template strings are all covered, and arbitrary values keep
  * their parentheses.
  * @param {string} source
- * @param {{ knownTokens?: Iterable<string>, roles?: Record<string, string> }} [options]
- *   `roles` maps a Tailwind color role (`primary`) to the token it reads.
+ * @param {{ knownTokens?: Iterable<string>, roles?: Record<string, string>, tiers?: Map<string, { tier: string, readOnly?: boolean }> }} [options]
+ *   `roles` maps a Tailwind color role (`primary`) to the token it reads;
+ *   `tiers` turns on `internal-token`.
  * @returns {{ rule: string, match: string, line: number }[]}
  */
-export function scanSource(source, { knownTokens, roles = {} } = {}) {
+export function scanSource(source, { knownTokens, roles = {}, tiers } = {}) {
   const src = blank(source, JS_COMMENT)
-  const found = unknownTokens(src, knownTokens)
+  const found = [...unknownTokens(src, knownTokens), ...internalTokens(src, tiers)]
   const token = /[^\s"'`{}]+/g
   let m
   while ((m = token.exec(src))) {

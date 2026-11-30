@@ -21,6 +21,7 @@ import { DOC_AREA_LABELS } from '../lib/doc-pages'
 import { pathForDoc } from '../lib/doc-routing'
 import { loadDocSource } from '../lib/doc-source'
 import { docNavSurface } from '../lib/doc-surfaces'
+import { clsx } from 'clsx'
 
 export const DOC_TOC_HEADING_SELECTOR = '[data-mdx-content] h2, article h2'
 
@@ -38,6 +39,7 @@ export function DocBreadcrumb({
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         <li>
           <Link
+            activeOptions={{ exact: true }}
             className="rounded-sm transition-colors hover:text-foreground"
             to={pathForDoc(area)}
           >
@@ -85,9 +87,12 @@ function FooterNavLink({
 
   return (
     <Link
-      className={`group flex flex-col gap-1 rounded-lg border p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${docNavSurface} ${
+      activeOptions={{ exact: true }}
+      className={clsx(
+        'group flex flex-col gap-1 rounded-lg border p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+        docNavSurface,
         isNext ? 'sm:col-start-2 sm:items-end sm:text-right' : ''
-      }`}
+      )}
       to={pathForDoc(entry.area, entry.slug)}
     >
       <span className="flex items-center gap-1.5 text-xs text-muted-foreground">

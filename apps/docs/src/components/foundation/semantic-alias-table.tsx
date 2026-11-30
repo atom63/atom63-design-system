@@ -3,7 +3,13 @@ import { FoundationPreviewPanel } from './preview-panel'
 
 export function SemanticAliasTable() {
   return (
-    <FoundationPreviewPanel className="overflow-x-auto p-0">
+    // The table scrolls sideways on narrow screens, so it takes focus to scroll from the keyboard.
+    <FoundationPreviewPanel
+      aria-label="Semantic aliases"
+      className="overflow-x-auto p-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      role="region"
+      tabIndex={0}
+    >
       <table className="w-full min-w-160 border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border bg-muted/40">

@@ -234,6 +234,8 @@
 }
 
 .a63-Sheet-title {
+  /* Even lines when a title wraps, not a last word on its own. */
+  text-wrap: balance;
   font-weight: 600;
   font-size: var(--typography-lg-font-size, 1.25rem);
   line-height: var(--typography-lg-line-height);

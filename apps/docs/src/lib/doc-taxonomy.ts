@@ -3,17 +3,25 @@
  * when generating `llms.txt` and the markdown twins.
  */
 
-export type DocAreaId = 'architecture' | 'foundations' | 'themes' | 'components' | 'patterns'
+/**
+ * The site has four areas, one per top navigation entry. A page's slug keeps
+ * the prefix of its source file (`component-button`, `foundation-colors`); its
+ * address drops it (`/components/button`, `/docs/colors`).
+ */
+export type DocAreaId = 'docs' | 'components' | 'blocks' | 'themes'
 
-export type LegacyDocAreaId = 'system'
-
-export type DocNavDomainId = 'system' | 'components'
+/** Areas the site had before the four-entry navigation; their addresses still resolve. */
+export type LegacyDocAreaId = 'architecture' | 'foundations' | 'patterns' | 'start' | 'system'
 
 export type PageSection =
-  'architecture' | 'component' | 'decision' | 'foundation' | 'pattern' | 'theme'
+  'architecture' | 'component' | 'decision' | 'foundation' | 'pattern' | 'start' | 'theme'
 
 /** Nav label when slug-based inference is wrong. */
 export const NAV_LABEL_OVERRIDES: Record<string, string> = {
+  home: 'Introduction',
+  'architecture-appearance-ui': 'Appearance UI',
+  'architecture-overview': 'Overview',
+  'start-ai-agents': 'For AI agents',
   'component-overview': 'Overview',
   'decision-adrs': 'Decision records',
   'decision-adr-0001-base-ui-primitive-layer': 'ADR 0001: Base UI primitives',
@@ -31,126 +39,109 @@ export const NAV_LABEL_OVERRIDES: Record<string, string> = {
   'pattern-agent': 'Agent runtime',
   'pattern-mdx': 'MDX content',
   'pattern-mdx-blocks': 'MDX blocks',
+  'pattern-templates': 'Page templates',
+  'theme-builder': 'Theme builder',
+  'theme-overview': 'Theme axes',
+  'theme-extending': 'Extend Atom63',
 }
 
-export const SECTION_ORDER: Partial<Record<PageSection, string[]>> = {
-  architecture: [
-    'architecture-overview',
-    'architecture-appearance-ui',
-    'architecture-changelog',
-    'architecture-preview-exports',
+export type DocSectionSpec = {
+  /** Further pages that belong here, after `slugs`, in slug order. */
+  match?: (slug: string) => boolean
+  slugs: readonly string[]
+  title: string
+}
+
+/**
+ * Each area's sidebar, in reading order. The area's default page leads its
+ * first section. The component catalog groups follow the Components sections;
+ * they come from `component-catalog.ts`.
+ */
+export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
+  docs: [
+    {
+      title: 'Get started',
+      slugs: ['home', 'start-installation', 'start-ai-agents', 'architecture-changelog'],
+    },
+    {
+      title: 'Guides',
+      slugs: [
+        'foundation-designing-in-code',
+        'foundation-craft-rubric',
+        'pattern-layout',
+        'pattern-section-header',
+        'pattern-local-layout',
+      ],
+    },
+    {
+      title: 'Foundations',
+      slugs: [
+        'foundation-colors',
+        'foundation-surface-model',
+        'foundation-typography',
+        'foundation-radius',
+        'foundation-effects',
+        'foundation-z-index',
+        'foundation-motion',
+        'foundation-interaction-states',
+      ],
+    },
+    {
+      title: 'Packages',
+      slugs: [
+        'pattern-inform',
+        'pattern-agent',
+        'pattern-widgets',
+        'pattern-media',
+        'pattern-mdx',
+        'pattern-mdx-blocks',
+      ],
+    },
+    {
+      title: 'Architecture',
+      slugs: ['architecture-overview', 'architecture-preview-exports', 'decision-adrs'],
+      match: slug => slug.startsWith('decision-adr-'),
+    },
   ],
-  component: ['component-overview', 'component-contract'],
-  decision: [
-    'decision-adrs',
-    'decision-adr-0001-base-ui-primitive-layer',
-    'decision-adr-0002-dtcg-single-token-source',
-    'decision-adr-0003-one-component-contract',
-    'decision-adr-0004-shadcn-close-not-identical',
-    'decision-adr-0005-themes-as-axes',
-    'decision-adr-0006-agent-interface',
-    'decision-adr-0007-readiness-bar-and-review',
-    'decision-adr-0008-figma-scratchpad-code-source',
-    'decision-adr-0009-opinionated-open-source-for-ai-products',
-    'decision-roadmap',
-    'decision-token-optimization-plan',
+  components: [{ title: 'Overview', slugs: ['component-overview', 'component-contract'] }],
+  blocks: [{ title: 'Blocks', slugs: ['pattern-templates'] }],
+  themes: [
+    {
+      title: 'Themes',
+      slugs: [
+        'theme-builder',
+        'theme-overview',
+        'theme-system',
+        'foundation-personalization',
+        'architecture-appearance-ui',
+        'theme-extending',
+      ],
+    },
   ],
-  foundation: [
-    'foundation-personalization',
-    'foundation-designing-in-code',
-    'foundation-craft-rubric',
-    'foundation-colors',
-    'foundation-surface-model',
-    'foundation-typography',
-    'foundation-radius',
-    'foundation-effects',
-    'foundation-z-index',
-    'foundation-motion',
-    'foundation-interaction-states',
-  ],
-  pattern: [
-    'pattern-layout',
-    'pattern-section-header',
-    'pattern-local-layout',
-    'pattern-inform',
-    'pattern-agent',
-    'pattern-widgets',
-    'pattern-media',
-    'pattern-mdx',
-    'pattern-mdx-blocks',
-    'pattern-templates',
-  ],
-  theme: ['theme-overview', 'theme-system'],
 }
 
 export const DOC_AREA_DEFAULTS: Record<DocAreaId, string> = {
-  architecture: 'architecture-overview',
+  docs: 'home',
   components: 'component-overview',
-  foundations: 'foundation-designing-in-code',
-  patterns: 'pattern-layout',
-  themes: 'theme-overview',
+  blocks: 'pattern-templates',
+  themes: 'theme-builder',
 }
 
 export const DOC_AREA_LABELS: Record<DocAreaId, string> = {
-  architecture: 'Architecture',
+  docs: 'Docs',
   components: 'Components',
-  foundations: 'Foundations',
-  patterns: 'Patterns',
+  blocks: 'Blocks',
   themes: 'Themes',
 }
 
-export const DOC_AREA_SECTIONS = {
-  architecture: [
-    ['architecture', 'Architecture'],
-    ['decision', 'Decisions'],
-  ],
-  components: [['component', 'Components']],
-  foundations: [['foundation', 'Foundations']],
-  patterns: [['pattern', 'Patterns']],
-  themes: [['theme', 'Theme architecture']],
-} as const satisfies Record<DocAreaId, ReadonlyArray<readonly [PageSection, string]>>
+export const DOC_AREA_IDS = ['docs', 'components', 'blocks', 'themes'] as const
 
-export const DOC_AREA_IDS = [
-  'architecture',
-  'foundations',
-  'themes',
-  'components',
-  'patterns',
-] as const
-
-export type DocNavDomain = {
-  areaIds: readonly DocAreaId[]
-  defaultArea: DocAreaId
-  id: DocNavDomainId
-  label: string
-}
-
-export const DOC_NAV_DOMAIN_IDS = ['system', 'components'] as const
-
-export const DOC_NAV_DOMAINS: Record<DocNavDomainId, DocNavDomain> = {
-  components: {
-    areaIds: ['components'],
-    defaultArea: 'components',
-    id: 'components',
-    label: 'Components',
-  },
-  system: {
-    areaIds: ['architecture', 'foundations', 'themes', 'patterns'],
-    defaultArea: 'architecture',
-    id: 'system',
-    label: 'System',
-  },
-}
-
-export const DOC_AREA_NAV_DOMAINS: Record<DocAreaId, DocNavDomainId> = {
-  architecture: 'system',
-  components: 'components',
-  foundations: 'system',
-  patterns: 'system',
-  themes: 'system',
-}
-
+/** The page an old area address (`/start`, `/patterns`) opened. */
 export const LEGACY_DOC_AREA_DEFAULTS: Record<LegacyDocAreaId, string> = {
+  architecture: 'architecture-overview',
+  foundations: 'foundation-designing-in-code',
+  patterns: 'pattern-layout',
+  start: 'home',
   system: 'home',
 }
 
@@ -166,12 +157,21 @@ export const LEGACY_DOC_SLUG_ALIASES: Record<string, string> = {
   'theme-tabs': 'component-tabs',
 }
 
+/** Address segment when dropping the slug's prefix would be unclear or collide. */
+const ADDRESS_SLUG_OVERRIDES: Record<string, string> = {
+  'architecture-overview': 'architecture',
+  'decision-adrs': 'decisions',
+  'pattern-layout': 'page-layout',
+  'pattern-templates': 'templates',
+}
+
 const SECTION_PREFIXES: Array<[string, PageSection]> = [
   ['component-', 'component'],
   ['architecture-', 'architecture'],
   ['decision-', 'decision'],
   ['foundation-', 'foundation'],
   ['pattern-', 'pattern'],
+  ['start-', 'start'],
   ['theme-', 'theme'],
 ]
 
@@ -219,68 +219,78 @@ export function parsePageSection(slug: string): PageSection | null {
   return null
 }
 
-export function areaForSection(section: PageSection | null): DocAreaId {
-  switch (section) {
-    case 'architecture':
-    case 'decision':
-      return 'architecture'
-    case 'foundation':
-      return 'foundations'
-    case 'theme':
-      return 'themes'
-    case 'component':
-      return 'components'
-    case 'pattern':
-      return 'patterns'
-    default:
-      return DEFAULT_DOC_AREA
+/** Which area a page sits in: the area whose sidebar lists it. */
+export function areaForSlug(slug: string): DocAreaId {
+  for (const area of DOC_AREA_IDS) {
+    for (const section of DOC_AREA_SECTIONS[area]) {
+      if (section.slugs.includes(slug) || section.match?.(slug)) {
+        return area
+      }
+    }
   }
+  return slug.startsWith('component-') ? 'components' : DEFAULT_DOC_AREA
 }
 
-export function areaForSlug(slug: string): DocAreaId {
-  return areaForSection(parsePageSection(slug))
+/** The slugs of each section of `area`, from every page slug the site has. */
+export function areaSectionSlugs(
+  area: DocAreaId,
+  allSlugs: Iterable<string>
+): Array<{ slugs: string[]; title: string }> {
+  const known = new Set(allSlugs)
+  return DOC_AREA_SECTIONS[area].map(section => {
+    const listed = section.slugs.filter(slug => known.has(slug))
+    const matched = section.match
+      ? [...known].filter(slug => !listed.includes(slug) && section.match?.(slug)).sort()
+      : []
+    return { slugs: [...listed, ...matched], title: section.title }
+  })
 }
 
 export function isDocAreaId(value: string | undefined): value is DocAreaId {
   return Boolean(value && (DOC_AREA_IDS as readonly string[]).includes(value))
 }
 
-export function navDomainForArea(area: DocAreaId): DocNavDomainId {
-  return DOC_AREA_NAV_DOMAINS[area]
-}
-
 export function isLegacyDocAreaId(value: string | undefined): value is LegacyDocAreaId {
   return Boolean(value && Object.hasOwn(LEGACY_DOC_AREA_DEFAULTS, value))
 }
 
-export const DEFAULT_DOC_AREA: DocAreaId = 'architecture'
+export const DEFAULT_DOC_AREA: DocAreaId = 'docs'
 export const DEFAULT_DOC_SLUG = 'home'
 
-export function pathForDoc(area: DocAreaId, slug = DOC_AREA_DEFAULTS[area]): string {
-  if (slug === DEFAULT_DOC_SLUG) {
-    return '/'
+/** The last segment of a page's address: its slug without the prefix. */
+export function addressSlug(slug: string): string {
+  const override = ADDRESS_SLUG_OVERRIDES[slug]
+  if (override) {
+    return override
   }
+  for (const [prefix] of SECTION_PREFIXES) {
+    if (slug.startsWith(prefix)) {
+      return slug.slice(prefix.length)
+    }
+  }
+  return slug
+}
 
+/** The slugs whose address in `area` could be `segment`. */
+export function slugCandidatesForAddress(area: DocAreaId, segment: string): string[] {
+  const overridden = Object.entries(ADDRESS_SLUG_OVERRIDES)
+    .filter(([slug, address]) => address === segment && areaForSlug(slug) === area)
+    .map(([slug]) => slug)
+  const prefixed = SECTION_PREFIXES.map(([prefix]) => `${prefix}${segment}`)
+  return [...overridden, ...prefixed, segment].filter(
+    slug => areaForSlug(slug) === area && addressSlug(slug) === segment
+  )
+}
+
+export function pathForDoc(area: DocAreaId, slug = DOC_AREA_DEFAULTS[area]): string {
   if (slug === DOC_AREA_DEFAULTS[area]) {
     return `/${area}`
   }
 
-  return `/${area}/${slug}`
+  return `/${area}/${addressSlug(slug)}`
 }
 
-export function sortSlugs(section: PageSection, slugs: string[]): string[] {
-  const ordered = SECTION_ORDER[section] ?? []
-
-  return [...slugs].sort((a, b) => {
-    const aIndex = ordered.indexOf(a)
-    const bIndex = ordered.indexOf(b)
-
-    if (aIndex !== -1 || bIndex !== -1) {
-      if (aIndex === -1) return 1
-      if (bIndex === -1) return -1
-      return aIndex - bIndex
-    }
-
-    return labelFromSlug(a).localeCompare(labelFromSlug(b))
-  })
+/** A page's address, from its slug alone. */
+export function pathForSlug(slug: string): string {
+  return pathForDoc(areaForSlug(slug), slug)
 }

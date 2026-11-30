@@ -1,9 +1,12 @@
 import { Toaster } from '@atom63/ui-react'
 import { createRootRoute, Outlet, useLocation } from '@tanstack/react-router'
+import { useMemo } from 'react'
+import pageMeta from 'virtual:atom63-page-meta'
 import { DocProviders } from '../components/doc-providers'
 import { Layout } from '../components/layout'
 import { usePageMeta } from '../hooks/use-page-meta'
 import { resolveDocTarget } from '../lib/doc-routing'
+import { site } from '../lib/site-meta'
 import { ThemeProvider } from '../theme'
 
 export const Route = createRootRoute({
@@ -15,11 +18,26 @@ function RootRoute() {
   const [, area, slug] = location.pathname.split('/')
   const activeTarget = resolveDocTarget(area, slug)
 
+  // A template preview fills its frame on its own, with no docs chrome around it.
+  if (location.pathname.startsWith('/preview/')) {
+    return (
+      <ThemeProvider>
+        <DocProviders>
+          <Outlet />
+        </DocProviders>
+      </ThemeProvider>
+    )
+  }
+
   return (
     <ThemeProvider>
       <DocDevHooks />
       <DocProviders>
-        <Layout activeArea={activeTarget.area} activeSection={activeTarget.slug}>
+        <Layout
+          activeArea={activeTarget.area}
+          activeSection={activeTarget.slug}
+          hideSidebar={location.pathname === '/'}
+        >
           <Outlet />
         </Layout>
       </DocProviders>
@@ -29,7 +47,15 @@ function RootRoute() {
 }
 
 function DocDevHooks() {
-  usePageMeta()
+  const { pathname } = useLocation()
+  const overrides = useMemo(() => {
+    const meta = pageMeta[pathname]
+    const url = `${site.url}${pathname === '/' ? '' : pathname}`
+    return meta
+      ? { description: meta.description, ogTitle: meta.title, ogUrl: url, title: meta.title }
+      : { ogUrl: url }
+  }, [pathname])
+  usePageMeta(overrides)
 
   return null
 }

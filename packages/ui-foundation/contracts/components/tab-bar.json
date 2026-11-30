@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "tab-bar",
+  "maturity": "preview",
+  "description": "The bottom navigation of a phone app: a nav landmark holding four or five destinations, each a link of at least 56px with an icon over a short label. The current destination carries aria-current=\"page\" and the selected text color; tone accent (data-tone) opts it into the accent color. The bar does not fix itself to the viewport: AppView's tabBar slot docks it and gives it the bottom safe-area inset. Links render as anchors unless renderLink returns a router's link.",
+  "lists": {
+    "tones": ["neutral", "accent"],
+    "slots": ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"],
+    "states": ["rest", "hover", "current", "focus-visible"],
+    "visualArchetypes": ["segment"]
+  },
+  "contract": {
+    "defaultTone": "neutral",
+    "tones": {
+      "$ref": "#/lists/tones"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

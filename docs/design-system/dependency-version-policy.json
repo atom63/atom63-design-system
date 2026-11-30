@@ -24,6 +24,13 @@
       "@atom63/ui-react"
     ]
   },
+  "workspacePeerDependencies": {
+    "@atom63/ui-react": {
+      "range": "workspace:^",
+      "packages": ["@atom63/mdx", "@atom63/inform", "@atom63/widgets"],
+      "reason": "These packages render @atom63/ui-react components inside the app's own tree, so the app owns the one copy they share; publishing rewrites workspace:^ to ^ the version they were built against."
+    }
+  },
   "typeVisibleDependencies": {
     "@atom63/ui-react": [
       {
@@ -46,7 +53,7 @@
       },
       {
         "name": "lucide-react",
-        "currentRange": "^1.70.0",
+        "currentRange": "^1.78.0",
         "policy": "default-icon-implementation-not-required-contract",
         "reason": "The package provides default icons but must keep user-provided icon systems possible."
       }
@@ -73,7 +80,6 @@
     },
     "@atom63/mdx": {
       "@atom63/styles": "workspace-beta-internal; exact-published-before-stable",
-      "@atom63/ui-react": "workspace-beta-internal; exact-published-before-stable",
       "@base-ui/react": "pin-exact-through-beta",
       "@mdx-js/mdx": "compatible-range-ok",
       "@mdx-js/react": "compatible-range-ok",
@@ -85,14 +91,11 @@
       "react-simple-code-editor": "monitor-minor-compatible-range",
       "shiki": "monitor-minor-compatible-range"
     },
-    "@atom63/inform": {
-      "@atom63/ui-react": "workspace-beta-internal; exact-published-before-stable"
-    },
+    "@atom63/inform": {},
     "@atom63/agent": {
       "zustand": "compatible-range-ok"
     },
     "@atom63/widgets": {
-      "@atom63/ui-react": "workspace-beta-internal; exact-published-before-stable",
       "lucide-react": "compatible-range-ok-user-replaceable-icons",
       "motion": "monitor-minor-compatible-range"
     },

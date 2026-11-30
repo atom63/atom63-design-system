@@ -362,9 +362,32 @@
       "source": "packages/ui-foundation/contracts/components/avatar.json",
       "exportName": "avatarContract",
       "maturity": "stable",
-      "description": "The fallback holds initials or one icon (an assistant's sparkle, an app glyph) in a filled circle; an icon is drawn at the control icon size for the size step. A ring marks a story or new activity: unseen draws --a63-avatar-ring-fill (the accent unless a product sets it, for example to a gradient of the category palette) set off from the face by a gap of the page surface; seen draws a thin border-coloured ring.",
+      "description": "The fallback holds initials or one icon (an assistant's sparkle, an app glyph) in a filled circle, neutral by default or tinted with one of the category hues (a workspace or app mark, initials told apart by colour); an icon is drawn at the control icon size for the size step. A ring marks a story or new activity: unseen draws --a63-avatar-ring-fill (the accent unless a product sets it, for example to a gradient of the category palette) set off from the face by a gap of the page surface; seen draws a thin border-coloured ring.",
       "axes": [
         { "name": "compositions", "values": ["standalone", "badge", "group"] },
+        {
+          "name": "hues",
+          "values": [
+            "red",
+            "orange",
+            "amber",
+            "yellow",
+            "lime",
+            "green",
+            "emerald",
+            "teal",
+            "cyan",
+            "sky",
+            "blue",
+            "indigo",
+            "violet",
+            "purple",
+            "fuchsia",
+            "pink",
+            "rose",
+            "neutral"
+          ]
+        },
         { "name": "rings", "values": ["unseen", "seen"] },
         { "name": "shapes", "values": ["circle", "square"], "default": "circle" },
         {
@@ -426,7 +449,7 @@
         "platformAdaptations": {
           "react": [
             "Uses browser image loading and DOM fallback composition.",
-            "The square shape and the ring are web-only for now."
+            "The square shape, the ring and the fallback hue are web-only for now."
           ],
           "swiftUI": [
             "Uses native image decoding and SwiftUI loading phases.",
@@ -1256,9 +1279,10 @@
         "chat-message-avatar",
         "chat-message-body",
         "chat-message-content",
+        "chat-message-error",
         "chat-message-actions"
       ],
-      "states": ["rest", "streaming"],
+      "states": ["rest", "streaming", "error"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
@@ -1865,7 +1889,8 @@
         "field-separator-content",
         "field-error"
       ],
-      "states": ["default", "invalid", "disabled"],
+      "states": ["rest", "invalid", "disabled"],
+      "stateAliases": { "default": "rest" },
       "tokenSlots": [],
       "visualArchetypes": ["field", "choice"],
       "intent": {
@@ -1912,7 +1937,7 @@
         "swiftUIRenderer": "AtomFormField",
         "intent": "Associate a control with its label, supporting description, and validation feedback.",
         "parity": "strict",
-        "requiredStates": ["default", "invalid", "disabled"],
+        "requiredStates": ["rest", "invalid", "disabled"],
         "sharedOutcomes": [
           "label-identifies-control",
           "description-explains-input",
@@ -2000,7 +2025,8 @@
         { "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" }
       ],
       "slots": ["input-control", "input"],
-      "states": ["rest", "hover", "focus", "disabled", "invalid"],
+      "states": ["rest", "hover", "focus-visible", "disabled", "invalid"],
+      "stateAliases": { "focus": "focus-visible" },
       "tokenSlots": [
         "field.background",
         "field.border",
@@ -2062,7 +2088,6 @@
             }
           }
         },
-        "stateAliases": { "focus": "focus-visible" },
         "axes": { "variant": ["default", "filled"] }
       },
       "crossRenderer": {
@@ -2072,7 +2097,7 @@
         "swiftUIRenderer": "AtomTextField",
         "intent": "Capture a single-line text value with visible focus and validation state.",
         "parity": "platform-adaptive",
-        "requiredStates": ["rest", "focus", "disabled", "invalid"],
+        "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
         "sharedOutcomes": [
           "value-remains-editable-when-enabled",
           "focus-is-visible",
@@ -2093,7 +2118,7 @@
       "source": "packages/ui-foundation/contracts/components/item.json",
       "exportName": "itemContract",
       "maturity": "stable",
-      "description": "Faithful to prod @atom63/ui item: the Item container has variant (default/outline/muted) + size (md/sm/xs); ItemMedia has its own variant (default/icon/image). The DS recipe reads these off data-variant / data-size, and styles a row with aria-current or data-selected as current or selected. ItemGroup takes variant (default/inset): inset is a rounded card with hairline dividers, the grouped settings list. ItemGroup surface (card/muted, data-surface) fills an inset group: card (the default) is the panel fill for a grey page, muted is the grey fill for a white page. A selected or current row follows tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the opt-in primary wash with accent text.",
+      "description": "Faithful to prod @atom63/ui item: the Item container has variant (default/outline/muted) + size (md/sm/xs); ItemMedia has its own variant (default/icon/image), and an image takes aspect (square/portrait/landscape, data-aspect): square is the default, portrait is 3:4 and landscape is 4:3, each on the size ramp's height. The DS recipe reads these off data-variant / data-size, and styles a row with aria-current or data-selected as current or selected. ItemGroup takes variant (default/inset): inset is a rounded card with hairline dividers, the grouped settings list. ItemGroup surface (card/muted, data-surface) fills an inset group: card (the default) is the panel fill for a grey page, muted is the grey fill for a white page. A selected or current row follows tone (neutral/accent, data-tone): neutral is the muted fill with primary text, accent is the opt-in primary wash with accent text. tone destructive draws a row that does something irreversible (Sign out, Delete account) in the danger text color, its title and icons included; selected, it takes the neutral fill. unread (data-unread) marks a row the reader has not opened yet, as in an inbox: its title takes the strong weight and its ItemMeta leads with an accent dot. ItemMeta is a short trailing value on the title line (a time, a count), in secondary text. ItemMedia hue (one of the 18 category hues, data-hue) draws an icon media as a filled tile in that hue's subtle pair, the coloured settings tile. ItemGroupLabel and ItemGroupDescription are the caption above an inset group and the note below it.",
       "axes": [
         { "name": "variants", "values": ["default", "outline", "muted"], "default": "default" },
         {
@@ -2103,16 +2128,47 @@
           "default": "md"
         },
         { "name": "mediaVariants", "values": ["default", "icon", "image"], "default": "default" },
+        {
+          "name": "mediaAspects",
+          "values": ["square", "portrait", "landscape"],
+          "default": "square"
+        },
+        {
+          "name": "mediaHues",
+          "values": [
+            "red",
+            "orange",
+            "amber",
+            "yellow",
+            "lime",
+            "green",
+            "emerald",
+            "teal",
+            "cyan",
+            "sky",
+            "blue",
+            "indigo",
+            "violet",
+            "purple",
+            "fuchsia",
+            "pink",
+            "rose",
+            "neutral"
+          ]
+        },
         { "name": "groupVariants", "values": ["default", "inset"], "default": "default" },
         { "name": "groupSurfaces", "values": ["card", "muted"], "default": "card" },
-        { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
+        { "name": "tones", "values": ["neutral", "accent", "destructive"], "default": "neutral" }
       ],
       "slots": [
         "item-group",
+        "item-group-label",
+        "item-group-description",
         "item",
         "item-media",
         "item-content",
         "item-title",
+        "item-meta",
         "item-description",
         "item-actions",
         "item-header",
@@ -2162,10 +2218,11 @@
         ],
         "platformAdaptations": {
           "react": [
-            "ItemGroup variant=\"inset\" draws the group; a heading above it and a note below it belong to the page.",
+            "ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.",
             "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.",
             "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.",
-            "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg."
+            "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.",
+            "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."
           ],
           "swiftUI": [
             "AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.",
@@ -2234,7 +2291,8 @@
         "load-more-trigger-spinner",
         "load-more-trigger-action"
       ],
-      "states": ["idle", "loading", "failed", "exhausted", "hidden", "custom"],
+      "states": ["rest", "loading", "failed", "exhausted", "hidden", "custom"],
+      "stateAliases": { "idle": "rest" },
       "tokenSlots": [],
       "visualArchetypes": ["surface", "action"],
       "intent": {
@@ -2263,9 +2321,9 @@
         "swiftUIRenderer": "AtomLoadMoreView",
         "intent": "Load the next collection segment and communicate recovery or completion.",
         "parity": "strict",
-        "requiredStates": ["idle", "loading", "failed", "exhausted"],
+        "requiredStates": ["rest", "loading", "failed", "exhausted"],
         "stateTones": {
-          "idle": "neutral",
+          "rest": "neutral",
           "loading": "info",
           "failed": "error",
           "exhausted": "success"
@@ -2808,7 +2866,8 @@
         "search-field-clear",
         "search-field-end"
       ],
-      "states": ["empty", "query", "focus", "disabled"],
+      "states": ["empty", "query", "focus-visible", "disabled"],
+      "stateAliases": { "focus": "focus-visible" },
       "tokenSlots": [],
       "visualArchetypes": ["field", "action"],
       "crossRenderer": {
@@ -2818,7 +2877,7 @@
         "swiftUIRenderer": "searchable(text:prompt:)",
         "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
         "parity": "platform-adaptive",
-        "requiredStates": ["empty", "query", "focus", "disabled"],
+        "requiredStates": ["empty", "query", "focus-visible", "disabled"],
         "sharedOutcomes": [
           "editing-updates-the-query",
           "clear-empties-the-query-and-preserves-input-context",
@@ -3041,7 +3100,7 @@
         {
           "name": "sides",
           "values": ["right", "left", "top", "bottom", "inline-start", "inline-end"],
-          "default": "right"
+          "default": "inline-end"
         },
         { "name": "variants", "values": ["default", "inset"], "default": "default" }
       ],
@@ -3068,22 +3127,19 @@
       "source": "packages/ui-foundation/contracts/components/sidebar-nav-tree.json",
       "exportName": "sidebarNavTreeContract",
       "maturity": "stable",
-      "axes": [
-        {
-          "name": "parts",
-          "values": [
-            "group",
-            "group-trigger",
-            "link-item",
-            "collapsible-item",
-            "toggle",
-            "sub-list",
-            "sub-link-item"
-          ]
-        },
-        { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
+      "axes": [{ "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }],
+      "slots": [
+        "sidebar-group",
+        "sidebar-group-label",
+        "sidebar-group-content",
+        "sidebar-menu",
+        "sidebar-menu-item",
+        "sidebar-menu-button",
+        "collapsible-trigger",
+        "sidebar-menu-sub",
+        "sidebar-menu-sub-item",
+        "sidebar-menu-sub-button"
       ],
-      "slots": [],
       "states": ["rest", "hover", "current", "expanded", "collapsed", "focus-visible"],
       "stateAliases": { "active": "current" },
       "tokenSlots": [],
@@ -3274,6 +3330,58 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "spot": {
+      "source": "packages/ui-foundation/contracts/components/spot.json",
+      "exportName": "spotContract",
+      "maturity": "preview",
+      "description": "A small geometric illustration drawn from the category palette, for onboarding steps, empty states and feature intros that have no artwork. It is decorative: the shapes are hidden from assistive technology, and an optional centred mark (an icon or a glyph) is the only content.",
+      "axes": [
+        { "name": "compositions", "values": ["orbit", "stack", "scatter"], "default": "orbit" },
+        { "name": "aspects", "values": ["square", "wide"], "default": "square" },
+        { "name": "plates", "values": ["muted", "none"], "default": "muted" },
+        {
+          "name": "hues",
+          "values": [
+            "red",
+            "orange",
+            "amber",
+            "yellow",
+            "lime",
+            "green",
+            "emerald",
+            "teal",
+            "cyan",
+            "sky",
+            "blue",
+            "indigo",
+            "violet",
+            "purple",
+            "fuchsia",
+            "pink",
+            "rose",
+            "neutral"
+          ]
+        }
+      ],
+      "slots": ["spot", "spot-shape", "spot-mark"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
+    "stat": {
+      "source": "packages/ui-foundation/contracts/components/stat.json",
+      "exportName": "statContract",
+      "maturity": "preview",
+      "description": "A key figure, as a dashboard's KPI row draws it: a description list whose term is the label (secondary text) and whose first definition is the value (the title-1 role, strong, in tabular figures). An optional change follows as a second definition: an arrow for its direction, its text and, after it, the comparison in secondary text. Direction (data-direction) picks the arrow and tone (data-tone) the colour, separately, because a rising cost is bad news; the change's text carries its sign, so the figure never relies on the arrow or the colour alone. Stat draws no surface of its own: put it in a Card.",
+      "axes": [
+        { "name": "directions", "values": ["up", "down"] },
+        { "name": "tones", "values": ["neutral", "positive", "negative"], "default": "neutral" }
+      ],
+      "slots": ["stat", "stat-label", "stat-value", "stat-change", "stat-comparison"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
     "switch": {
       "source": "packages/ui-foundation/contracts/components/switch.json",
       "exportName": "switchContract",
@@ -3330,11 +3438,22 @@
         }
       }
     },
+    "tab-bar": {
+      "source": "packages/ui-foundation/contracts/components/tab-bar.json",
+      "exportName": "tabBarContract",
+      "maturity": "preview",
+      "description": "The bottom navigation of a phone app: a nav landmark holding four or five destinations, each a link of at least 56px with an icon over a short label. The current destination carries aria-current=\"page\" and the selected text color; tone accent (data-tone) opts it into the accent color. The bar does not fix itself to the viewport: AppView's tabBar slot docks it and gives it the bottom safe-area inset. Links render as anchors unless renderLink returns a router's link.",
+      "axes": [{ "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }],
+      "slots": ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"],
+      "states": ["rest", "hover", "current", "focus-visible"],
+      "tokenSlots": [],
+      "visualArchetypes": ["segment"]
+    },
     "table": {
       "source": "packages/ui-foundation/contracts/components/table.json",
       "exportName": "tableContract",
       "maturity": "stable",
-      "description": "The tabular-data set: a horizontally scrollable container around a semantic <table>. The container takes size (md/sm) and variant (default/plain); TableHead and TableCell can pin to the start or end edge. The DS recipe reads these off data-size / data-variant / data-sticky. The container also takes tone (neutral/accent, data-tone), which colours selected rows: neutral is the muted fill with primary text, accent the opt-in primary wash with accent text. Sorting is controlled and data-agnostic: Table takes sort and onSortChange, and a TableHead with a sortKey renders a button with a direction icon and carries aria-sort while its column is sorted; the caller sorts the rows.",
+      "description": "The tabular-data set: a horizontally scrollable container around a semantic <table>. The container takes size (md/sm) and variant (default/plain); TableHead and TableCell can pin to the start or end edge. The DS recipe reads these off data-size / data-variant / data-sticky. The container also takes tone (neutral/accent, data-tone), which colours selected rows: neutral is the muted fill with primary text, accent the opt-in primary wash with accent text. Sorting is controlled and data-agnostic: Table takes sort and onSortChange, and a TableHead with a sortKey renders a button with a direction icon and carries aria-sort while its column is sorted; the caller sorts the rows. A body cell takes emphasis (strong/muted, data-emphasis): strong draws a row's key column, such as a name, at the medium weight; muted draws secondary cells, such as a date, in secondary text.",
       "axes": [
         { "name": "variants", "values": ["default", "plain"], "default": "default" },
         {
@@ -3345,6 +3464,7 @@
         },
         { "name": "stickyEdges", "values": ["start", "end"] },
         { "name": "aligns", "values": ["start", "end"] },
+        { "name": "emphasisLevels", "values": ["strong", "muted"] },
         { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
       ],
       "slots": [
@@ -3484,7 +3604,8 @@
         { "name": "variants", "values": ["default", "filled", "plain"], "default": "default" }
       ],
       "slots": ["textarea-control", "textarea"],
-      "states": ["rest", "hover", "focus", "disabled", "invalid"],
+      "states": ["rest", "hover", "focus-visible", "disabled", "invalid"],
+      "stateAliases": { "focus": "focus-visible" },
       "tokenSlots": [
         "field.background",
         "field.border",
@@ -3538,7 +3659,7 @@
         "swiftUIRenderer": "AtomTextEditor",
         "intent": "Capture a multi-line text value while preserving editing and validation semantics.",
         "parity": "platform-adaptive",
-        "requiredStates": ["rest", "focus", "disabled", "invalid"],
+        "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
         "sharedOutcomes": [
           "multi-line-value-remains-editable",
           "focus-is-visible",
@@ -3624,6 +3745,8 @@
       "maturity": "stable",
       "description": "`segmented` (default) welds the items into one bar; `pills` draws each item as a separate filled capsule with a gap, for filter rows such as Playlists / Artists / Albums; `ghost` leaves the items as plain text and gives only the selected one a soft fill, for quiet filters in a toolbar such as All / Read / Unread.",
       "axes": [
+        { "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "tones", "values": ["neutral", "accent", "subtle"], "default": "neutral" },
         { "name": "variants", "values": ["segmented", "pills", "ghost"], "default": "segmented" },
         { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" },
         { "name": "selectionModes", "values": ["single", "multiple"], "default": "single" }

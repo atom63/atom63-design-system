@@ -47,7 +47,7 @@ its own route, link or section when it is on; nothing else needs to change.
 
 ### The assistant
 
-The assistant runs on [`@atom63/agent`](https://system.atom63.io/patterns/pattern-agent) and draws
+The assistant runs on [`@atom63/agent`](https://system.atom63.io/docs/agent) and draws
 with the chat panel block (`src/templates/blocks/chat-panel`), so it streams, stops and clears like
 a real chat. Out of the box it answers offline from your own content (`answers.ts`), with no model
 and no API key.
@@ -81,7 +81,7 @@ export const transport: AgentTransport = {
 
 A mini app is a `<MiniApp>` in `src/modules/dock/dock.tsx`: a dock button that opens a small
 window. A widget is a `<Tile>` in `src/modules/widgets/widget-board.tsx`, built on the
-[`@atom63/widgets`](https://system.atom63.io/patterns/pattern-widgets) card.
+[`@atom63/widgets`](https://system.atom63.io/docs/widgets) card.
 
 ## The creative layer
 
@@ -101,7 +101,7 @@ mode and focus rings keep working.
 | `font` | `sans`, `serif`, `mono`, `pixel` | The type personality |
 
 `src/components/site-layout.tsx` stamps them as `data-a63-*` attributes; the
-[personalization page](https://system.atom63.io/foundations/foundation-personalization) lists every
+[personalization page](https://system.atom63.io/themes/personalization) lists every
 axis.
 
 ### Theme and mode
@@ -123,7 +123,7 @@ Project covers work the same way: the `cover` in each project's frontmatter.
 ### MDX blocks
 
 Projects and posts are MDX: Markdown that can hold components. Every file can use the
-[`@atom63/mdx` blocks](https://system.atom63.io/patterns/pattern-mdx-blocks) (`Callout`, `KeyIdea`,
+[`@atom63/mdx` blocks](https://system.atom63.io/docs/mdx-blocks) (`Callout`, `KeyIdea`,
 `Steps`, `StatGrid` and `StatCard`, `FigureBlock`, `Timeline`, `Tabs`, `CodeBlock` and more), plus
 the site's own `Quote`, without importing them.
 
