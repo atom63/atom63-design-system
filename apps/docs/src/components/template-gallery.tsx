@@ -152,7 +152,7 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
 export function TemplateGallery({ kind }: { kind: TemplateEntry['kind'] }) {
   const entries = templateCatalog.filter(entry => entry.kind === kind)
   return (
-    <div className="not-prose my-6 flex flex-col gap-12" data-mdx-width="wide">
+    <div className="not-prose my-6 flex flex-col gap-12" data-mdx-width="bleed">
       {entries.map(entry => (
         <TemplateShowcase entry={entry} key={entry.id} />
       ))}
