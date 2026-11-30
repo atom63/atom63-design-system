@@ -13,7 +13,7 @@ import {
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Bot, Layers, SwatchBook } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
-import { pathForDoc } from '../../lib/doc-routing'
+import { pathForDoc, pathForSlug } from '../../lib/doc-routing'
 import { useTheme } from '../../theme'
 import { ShowcaseCards } from './showcase-cards'
 
@@ -61,7 +61,7 @@ function Hero() {
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button
           nativeButton={false}
-          render={<Link to={pathForDoc('start', 'start-installation')} />}
+          render={<Link to={pathForSlug('start-installation')} />}
           size="lg"
         >
           Get started
@@ -138,7 +138,7 @@ function Pillars() {
       <div className="grid gap-4 md:grid-cols-3">
         <Pillar
           icon={<Bot aria-hidden />}
-          link={{ label: 'Set up an agent', to: pathForDoc('start', 'start-ai-agents') }}
+          link={{ label: 'Set up an agent', to: pathForSlug('start-ai-agents') }}
           title="Agents ask before they write"
         >
           The <code>atom63</code> CLI and MCP server answer which template, component, props and
@@ -147,7 +147,7 @@ function Pillars() {
         </Pillar>
         <Pillar
           icon={<Layers aria-hidden />}
-          link={{ label: 'See the architecture', to: pathForDoc('architecture') }}
+          link={{ label: 'See the architecture', to: pathForSlug('architecture-overview') }}
           title="One source, three renderers"
         >
           DTCG tokens and one component contract drive React, SwiftUI and Figma variables. A
@@ -155,7 +155,7 @@ function Pillars() {
         </Pillar>
         <Pillar
           icon={<SwatchBook aria-hidden />}
-          link={{ label: 'Explore themes', to: pathForDoc('themes') }}
+          link={{ label: 'Explore themes', to: pathForSlug('theme-overview') }}
           title="Themes are axes, not forks"
         >
           Theme, brand, mode and density are independent axes. Change one and every component
@@ -214,7 +214,7 @@ function ClosingCallToAction() {
       </p>
       <Button
         nativeButton={false}
-        render={<Link to={pathForDoc('start', 'start-installation')} />}
+        render={<Link to={pathForSlug('start-installation')} />}
         size="lg"
       >
         Read the installation guide

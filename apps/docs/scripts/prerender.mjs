@@ -13,7 +13,7 @@ const serverEntry = path.join(appRoot, 'dist-server/entry-server.js')
 
 const EMPTY_ROOT = '<div id="root"></div>'
 
-/** The built file for a route: `/` is index.html, `/start` is start.html. */
+/** The built file for a route: `/` is index.html, `/docs` is docs.html. */
 export function htmlFileFor(route) {
   return path.join(distDir, route === '/' ? 'index.html' : `${route.slice(1)}.html`)
 }

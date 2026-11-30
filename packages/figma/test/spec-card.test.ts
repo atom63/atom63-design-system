@@ -23,7 +23,7 @@ const doc: ComponentDoc = {
     size: { sm: 'Compact rows.', md: 'Default.' },
     state: { rest: 'Resting.', hover: 'Pointer over it.', disabled: 'Label fades.' },
   },
-  docsPath: '/components/component-button',
+  docsPath: '/components/button',
 }
 const model: ComponentModel = { ...buttonModelFixture, doc }
 const { doc: _doc, ...withoutDoc } = model

@@ -5,12 +5,6 @@
   "cleanUrls": true,
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
   "ignoreCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = \"main\" ]; then exit 1; fi; case \"$VERCEL_GIT_COMMIT_MESSAGE\" in *\"[preview]\"*) exit 1;; esac; exit 0",
-  "rewrites": [
-    {
-      "source": "/((?!assets/).*)",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -41,6 +35,459 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/system",
+      "destination": "/docs",
+      "statusCode": 301
+    },
+    {
+      "source": "/system/:slug",
+      "destination": "/docs",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture",
+      "destination": "/docs/architecture",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture.md",
+      "destination": "/docs/architecture.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations",
+      "destination": "/docs/designing-in-code",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations.md",
+      "destination": "/docs/designing-in-code.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns",
+      "destination": "/docs/page-layout",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns.md",
+      "destination": "/docs/page-layout.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/start",
+      "destination": "/docs",
+      "statusCode": 301
+    },
+    {
+      "source": "/start.md",
+      "destination": "/docs.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/architecture-appearance-ui",
+      "destination": "/themes/appearance-ui",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/architecture-appearance-ui.md",
+      "destination": "/themes/appearance-ui.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/architecture-changelog",
+      "destination": "/docs/changelog",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/architecture-changelog.md",
+      "destination": "/docs/changelog.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/architecture-preview-exports",
+      "destination": "/docs/preview-exports",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/architecture-preview-exports.md",
+      "destination": "/docs/preview-exports.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0001-base-ui-primitive-layer",
+      "destination": "/docs/adr-0001-base-ui-primitive-layer",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0001-base-ui-primitive-layer.md",
+      "destination": "/docs/adr-0001-base-ui-primitive-layer.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0002-dtcg-single-token-source",
+      "destination": "/docs/adr-0002-dtcg-single-token-source",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0002-dtcg-single-token-source.md",
+      "destination": "/docs/adr-0002-dtcg-single-token-source.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0003-one-component-contract",
+      "destination": "/docs/adr-0003-one-component-contract",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0003-one-component-contract.md",
+      "destination": "/docs/adr-0003-one-component-contract.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0004-shadcn-close-not-identical",
+      "destination": "/docs/adr-0004-shadcn-close-not-identical",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0004-shadcn-close-not-identical.md",
+      "destination": "/docs/adr-0004-shadcn-close-not-identical.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0005-themes-as-axes",
+      "destination": "/docs/adr-0005-themes-as-axes",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0005-themes-as-axes.md",
+      "destination": "/docs/adr-0005-themes-as-axes.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0006-agent-interface",
+      "destination": "/docs/adr-0006-agent-interface",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0006-agent-interface.md",
+      "destination": "/docs/adr-0006-agent-interface.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0007-readiness-bar-and-review",
+      "destination": "/docs/adr-0007-readiness-bar-and-review",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0007-readiness-bar-and-review.md",
+      "destination": "/docs/adr-0007-readiness-bar-and-review.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0008-figma-scratchpad-code-source",
+      "destination": "/docs/adr-0008-figma-scratchpad-code-source",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0008-figma-scratchpad-code-source.md",
+      "destination": "/docs/adr-0008-figma-scratchpad-code-source.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0009-opinionated-open-source-for-ai-products",
+      "destination": "/docs/adr-0009-opinionated-open-source-for-ai-products",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0009-opinionated-open-source-for-ai-products.md",
+      "destination": "/docs/adr-0009-opinionated-open-source-for-ai-products.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adrs",
+      "destination": "/docs/decisions",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adrs.md",
+      "destination": "/docs/decisions.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-colors",
+      "destination": "/docs/colors",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-colors.md",
+      "destination": "/docs/colors.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-craft-rubric",
+      "destination": "/docs/craft-rubric",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-craft-rubric.md",
+      "destination": "/docs/craft-rubric.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-effects",
+      "destination": "/docs/effects",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-effects.md",
+      "destination": "/docs/effects.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-interaction-states",
+      "destination": "/docs/interaction-states",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-interaction-states.md",
+      "destination": "/docs/interaction-states.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-motion",
+      "destination": "/docs/motion",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-motion.md",
+      "destination": "/docs/motion.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-personalization",
+      "destination": "/themes/personalization",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-personalization.md",
+      "destination": "/themes/personalization.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-radius",
+      "destination": "/docs/radius",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-radius.md",
+      "destination": "/docs/radius.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-surface-model",
+      "destination": "/docs/surface-model",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-surface-model.md",
+      "destination": "/docs/surface-model.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-typography",
+      "destination": "/docs/typography",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-typography.md",
+      "destination": "/docs/typography.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-z-index",
+      "destination": "/docs/z-index",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-z-index.md",
+      "destination": "/docs/z-index.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-agent",
+      "destination": "/docs/agent",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-agent.md",
+      "destination": "/docs/agent.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-inform",
+      "destination": "/docs/inform",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-inform.md",
+      "destination": "/docs/inform.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-local-layout",
+      "destination": "/docs/local-layout",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-local-layout.md",
+      "destination": "/docs/local-layout.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-mdx",
+      "destination": "/docs/mdx",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-mdx.md",
+      "destination": "/docs/mdx.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-mdx-blocks",
+      "destination": "/docs/mdx-blocks",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-mdx-blocks.md",
+      "destination": "/docs/mdx-blocks.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-media",
+      "destination": "/docs/media",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-media.md",
+      "destination": "/docs/media.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-section-header",
+      "destination": "/docs/section-header",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-section-header.md",
+      "destination": "/docs/section-header.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-templates",
+      "destination": "/blocks",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-templates.md",
+      "destination": "/blocks.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-widgets",
+      "destination": "/docs/widgets",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-widgets.md",
+      "destination": "/docs/widgets.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-ai-agents",
+      "destination": "/docs/ai-agents",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-ai-agents.md",
+      "destination": "/docs/ai-agents.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-installation",
+      "destination": "/docs/installation",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-installation.md",
+      "destination": "/docs/installation.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-builder",
+      "destination": "/themes",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-builder.md",
+      "destination": "/themes.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-extending",
+      "destination": "/themes/extending",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-extending.md",
+      "destination": "/themes/extending.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-system",
+      "destination": "/themes/system",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-system.md",
+      "destination": "/themes/system.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/components/component-overview",
+      "destination": "/components",
+      "statusCode": 301
+    },
+    {
+      "source": "/components/component-overview.md",
+      "destination": "/components.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-roadmap",
+      "destination": "https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/roadmap-next.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-token-optimization-plan",
+      "destination": "https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/components/component-:slug",
+      "destination": "/components/:slug",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/).*)",
+      "destination": "/index.html"
     }
   ]
 }

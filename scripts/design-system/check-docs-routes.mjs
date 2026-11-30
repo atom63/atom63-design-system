@@ -30,7 +30,7 @@ if (!existsSync(llmsPath)) {
   process.exit(1)
 }
 
-/** Every page llms.txt links to, as a route: `/start/start-installation.md` -> `/start/start-installation`. */
+/** Every page llms.txt links to, as a route: `/docs/installation.md` -> `/docs/installation`. */
 function docsRoutes(llms) {
   const routes = [...llms.matchAll(/\]\((\/[^)\s]*)\.md\)/g)].map(([, route]) => route)
   return [...new Set(['/', ...routes])]
@@ -44,11 +44,11 @@ function docsRoutes(llms) {
  */
 const STORY_ARTIFACTS = [
   // The story mounts its own Toaster next to the site's.
-  { route: '/components/component-toaster', rule: 'landmark-unique' },
+  { route: '/components/toaster', rule: 'landmark-unique' },
   // The open card portals to the body, outside the page's landmarks.
-  { route: '/components/component-hover-card', rule: 'region' },
+  { route: '/components/hover-card', rule: 'region' },
   // AppView renders a <main> inside the site's <main>.
-  { route: '/components/component-app-view', rule: 'landmark-no-duplicate-main' },
+  { route: '/components/app-view', rule: 'landmark-no-duplicate-main' },
 ]
 
 function isStoryArtifact(problem) {
@@ -63,9 +63,9 @@ const routes = requested.length > 0 ? requested : docsRoutes(readFileSync(llmsPa
 /** The pages people land on, opened at a large-screen width too. */
 const LANDING_ROUTES = [
   '/',
-  '/start/start-installation',
-  '/themes/theme-builder',
-  '/patterns/pattern-templates',
+  '/docs/installation',
+  '/themes',
+  '/blocks',
 ]
 
 // At least 70% of the viewport, up to 900px: the docs column is about 1000px wide.

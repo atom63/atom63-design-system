@@ -965,8 +965,9 @@ export function componentDocSlug(slug: string): string {
   return `component-${slug}`
 }
 
+/** A component's page: `button` -> `/components/button`. */
 export function componentDocPath(slug: string): string {
-  return `/components/${componentDocSlug(slug)}`
+  return `/components/${slug}`
 }
 
 export function componentSlugFromDocSlug(docSlug: string): string | null {

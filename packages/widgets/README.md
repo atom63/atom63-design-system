@@ -28,5 +28,5 @@ The components ship their own stylesheet (`.a63-Widget*` classes on `--a63-*` to
 - `@atom63/widgets/runtime` — `WidgetHostedShell`, the title and content transitions, the loading
   shell, the error fallback and the transition settings.
 
-See the design system's [Widgets pattern page](https://system.atom63.io/patterns/pattern-widgets)
+See the design system's [Widgets pattern page](https://system.atom63.io/docs/widgets)
 for the unit model, the contract tokens and the hosted shell.

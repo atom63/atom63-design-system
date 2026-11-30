@@ -10,42 +10,52 @@ import {
   LEGACY_DOC_AREA_DEFAULTS,
   LEGACY_DOC_SLUG_ALIASES,
   pathForDoc,
+  pathForSlug,
+  slugCandidatesForAddress,
 } from './doc-taxonomy'
 
-export { DEFAULT_DOC_AREA, DEFAULT_DOC_SLUG, pathForDoc }
+export { DEFAULT_DOC_AREA, DEFAULT_DOC_SLUG, pathForDoc, pathForSlug }
 
 export type ResolvedDocTarget = {
   area: DocAreaId
   slug: string
 }
 
-export function resolveDocTarget(areaOrSlug?: string, slug?: string): ResolvedDocTarget {
-  const aliasedNestedSlug = slug ? LEGACY_DOC_SLUG_ALIASES[slug] : undefined
-  if (aliasedNestedSlug && aliasedNestedSlug in PAGES) {
-    return { area: areaForSlug(aliasedNestedSlug), slug: aliasedNestedSlug }
-  }
+function target(slug: string): ResolvedDocTarget {
+  return { area: areaForSlug(slug), slug }
+}
 
-  const aliasedRootSlug = areaOrSlug ? LEGACY_DOC_SLUG_ALIASES[areaOrSlug] : undefined
-  if (aliasedRootSlug && aliasedRootSlug in PAGES) {
-    return { area: areaForSlug(aliasedRootSlug), slug: aliasedRootSlug }
+/** A full slug as an old address wrote it (`component-button`), after the old aliases. */
+function pageSlug(segment: string | undefined): string | undefined {
+  if (!segment) {
+    return undefined
   }
+  const aliased = LEGACY_DOC_SLUG_ALIASES[segment] ?? segment
+  return aliased in PAGES ? aliased : undefined
+}
 
+/**
+ * The page an address opens. Current addresses (`/components/button`) and the
+ * old ones (`/components/component-button`, `/start/start-installation`,
+ * `/patterns`) both resolve; `pathForSlug(result.slug)` is the current address.
+ */
+export function resolveDocTarget(areaOrSlug?: string, segment?: string): ResolvedDocTarget {
   if (isDocAreaId(areaOrSlug)) {
-    const fallbackSlug = DOC_AREA_DEFAULTS[areaOrSlug]
-    if (slug && slug in PAGES) {
-      return { area: areaForSlug(slug), slug }
+    if (!segment) {
+      return { area: areaOrSlug, slug: DOC_AREA_DEFAULTS[areaOrSlug] }
     }
-    return { area: areaOrSlug, slug: fallbackSlug }
+    const current = slugCandidatesForAddress(areaOrSlug, segment).find(slug => slug in PAGES)
+    const slug = current ?? pageSlug(segment)
+    return slug ? target(slug) : { area: areaOrSlug, slug: DOC_AREA_DEFAULTS[areaOrSlug] }
   }
 
   if (isLegacyDocAreaId(areaOrSlug)) {
-    const fallbackSlug = LEGACY_DOC_AREA_DEFAULTS[areaOrSlug]
-    const activeSlug = slug && slug in PAGES ? slug : fallbackSlug
-    return { area: areaForSlug(activeSlug), slug: activeSlug }
+    return target(pageSlug(segment) ?? LEGACY_DOC_AREA_DEFAULTS[areaOrSlug])
   }
 
-  if (areaOrSlug && areaOrSlug in PAGES) {
-    return { area: areaForSlug(areaOrSlug), slug: areaOrSlug }
+  const rootSlug = pageSlug(areaOrSlug)
+  if (rootSlug) {
+    return target(rootSlug)
   }
 
   return { area: DEFAULT_DOC_AREA, slug: DEFAULT_DOC_SLUG }
@@ -54,8 +64,4 @@ export function resolveDocTarget(areaOrSlug?: string, slug?: string): ResolvedDo
 export function slugFromPath(pathname = window.location.pathname): string {
   const [, firstSegment, secondSegment] = pathname.split('/')
   return resolveDocTarget(firstSegment, secondSegment).slug
-}
-
-export function pathForSlug(slug: string): string {
-  return pathForDoc(areaForSlug(slug), slug)
 }
