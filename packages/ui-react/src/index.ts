@@ -628,6 +628,8 @@ export type {
 export { Skeleton } from './components/skeleton'
 export { Slider, SliderValue, type SliderProps, type SliderRootProps } from './components/slider'
 export { Spinner } from './components/spinner'
+export { Spot } from './components/spot'
+export type { SpotProps } from './components/spot'
 export { Stat } from './components/stat'
 export type { StatChange, StatProps } from './components/stat'
 export { Switch } from './components/switch'

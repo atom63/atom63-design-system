@@ -131,6 +131,7 @@
     "./recipes/sidebar.css": "./src/components/sidebar/sidebar.css",
     "./recipes/skeleton.css": "./src/components/skeleton/skeleton.css",
     "./recipes/slider.css": "./src/components/slider/slider.css",
+    "./recipes/spot.css": "./src/components/spot/spot.css",
     "./recipes/stat.css": "./src/components/stat/stat.css",
     "./recipes/switch.css": "./src/components/switch/switch.css",
     "./recipes/tab-bar.css": "./src/components/tab-bar/tab-bar.css",

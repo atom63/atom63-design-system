@@ -3895,6 +3895,14 @@
      "spinnerSlots",
      "spinnerStates",
      "spinnerVisualArchetypes",
+     "spotAspects",
+     "spotCompositions",
+     "spotContract",
+     "spotHues",
+     "spotPlates",
+     "spotSlots",
+     "spotStates",
+     "spotVisualArchetypes",
      "statContract",
      "statDirections",
      "statSlots",
@@ -4381,6 +4389,7 @@
      "Slider",
      "SliderValue",
      "Spinner",
+     "Spot",
      "Stat",
      "Switch",
      "TINT_MAX_LUMINANCE",
@@ -13533,6 +13542,123 @@
    "usage": "Mark purely decorative rules accordingly and do not use a separator as a substitute for spacing.",
    "usageExports": [
     "Separator"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
+    "axes": [
+     {
+      "name": "compositions",
+      "values": [
+       "orbit",
+       "stack",
+       "scatter"
+      ],
+      "default": "orbit"
+     },
+     {
+      "name": "aspects",
+      "values": [
+       "square",
+       "wide"
+      ],
+      "default": "square"
+     },
+     {
+      "name": "plates",
+      "values": [
+       "muted",
+       "none"
+      ],
+      "default": "muted"
+     },
+     {
+      "name": "hues",
+      "values": [
+       "red",
+       "orange",
+       "amber",
+       "yellow",
+       "lime",
+       "green",
+       "emerald",
+       "teal",
+       "cyan",
+       "sky",
+       "blue",
+       "indigo",
+       "violet",
+       "purple",
+       "fuchsia",
+       "pink",
+       "rose",
+       "neutral"
+      ]
+     }
+    ],
+    "exportName": "spotContract",
+    "slots": [
+     "spot",
+     "spot-shape",
+     "spot-mark"
+    ],
+    "source": "packages/ui-foundation/contracts/components/spot.json",
+    "states": [
+     "rest"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "SpotProps"
+    ],
+    "values": [
+     "Spot"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Spot",
+   "markdown": "# Spot\n\nSpot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { Spot } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Spot`\n\n**Types:** `SpotProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/spot.json` (`spotContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `compositions` | `orbit`, `stack`, `scatter` | `orbit` |\n| `aspects` | `square`, `wide` | `square` |\n| `plates` | `muted`, `none` | `muted` |\n| `hues` | `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, `neutral` | — |\n\n**Slots:** `spot`, `spot-shape`, `spot-mark`\n\n**States:** `rest`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Empty](/components/component-empty)\n- [Art Plate](/components/component-art-plate)\n- [Item](/components/component-item)\n",
+   "related": [
+    "empty",
+    "art-plate",
+    "item"
+   ],
+   "route": "/components/component-spot",
+   "slug": "spot",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/spot/spot.stories.tsx",
+    "names": [
+     "Playground",
+     "Compositions",
+     "WithMark",
+     "Wide",
+     "Themes"
+    ],
+    "source": "import { spotAspects, spotCompositions, spotHues, spotPlates, themes } from '@atom63/ui-foundation'\nimport { Spot, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Receipt } from 'lucide-react'\n\nconst meta = {\n  title: 'UI React/Spot',\n  component: Spot,\n  argTypes: {\n    aspect: { control: 'inline-radio', options: spotAspects },\n    composition: { control: 'inline-radio', options: spotCompositions },\n    plate: { control: 'inline-radio', options: spotPlates },\n    hues: { control: 'check', options: spotHues },\n  },\n  args: { aspect: 'square', composition: 'orbit', plate: 'muted' },\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 280 }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof Spot>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\nexport const Compositions: Story = {\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 640 }}>\n        <Story />\n      </div>\n    ),\n  ],\n  render: () => (\n    <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(3, 1fr)' }}>\n      <Spot composition=\"orbit\" hues={['sky', 'amber', 'violet']} />\n      <Spot composition=\"stack\" hues={['green', 'pink', 'blue']} />\n      <Spot composition=\"scatter\" hues={['orange', 'teal', 'indigo']} />\n    </div>\n  ),\n}\n\nexport const WithMark: Story = {\n  render: args => (\n    <Spot {...args}>\n      <Receipt aria-hidden />\n    </Spot>\n  ),\n}\n\nexport const Wide: Story = {\n  args: { aspect: 'wide', composition: 'scatter', hues: ['emerald', 'yellow', 'fuchsia'] },\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 480 }}>\n        <Story />\n      </div>\n    ),\n  ],\n}\n\nexport const Themes: Story = {\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 'auto' }}>\n        <Story />\n      </div>\n    ),\n  ],\n  render: () => (\n    <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(4, 160px)' }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div style={{ background: 'var(--a63-surface-page)', padding: '0.75rem' }}>\n              <Spot />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.",
+   "usage": "Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.",
+   "usageExports": [
+    "Spot"
    ]
   },
   {

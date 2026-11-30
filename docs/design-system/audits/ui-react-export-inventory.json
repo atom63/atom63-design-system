@@ -47,10 +47,10 @@
     ]
   },
   "counts": {
-    "rootValueExports": 449,
-    "rootTypeExports": 224,
-    "packageExportKeys": 88,
-    "cssExportKeys": 80
+    "rootValueExports": 450,
+    "rootTypeExports": 225,
+    "packageExportKeys": 89,
+    "cssExportKeys": 81
   },
   "packageExportKeys": [
     ".",
@@ -127,6 +127,7 @@
     "./recipes/sidebar.css",
     "./recipes/skeleton.css",
     "./recipes/slider.css",
+    "./recipes/spot.css",
     "./recipes/stat.css",
     "./recipes/switch.css",
     "./recipes/tab-bar.css",
@@ -210,6 +211,7 @@
     "./recipes/sidebar.css",
     "./recipes/skeleton.css",
     "./recipes/slider.css",
+    "./recipes/spot.css",
     "./recipes/stat.css",
     "./recipes/switch.css",
     "./recipes/tab-bar.css",
@@ -622,6 +624,11 @@
       "subpath": "./recipes/slider.css",
       "kind": "css",
       "target": "./src/components/slider/slider.css"
+    },
+    {
+      "subpath": "./recipes/spot.css",
+      "kind": "css",
+      "target": "./src/components/spot/spot.css"
     },
     {
       "subpath": "./recipes/stat.css",
@@ -3481,6 +3488,21 @@
         }
       ],
       "types": []
+    },
+    {
+      "source": "./components/spot",
+      "values": [
+        {
+          "name": "Spot",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "SpotProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
     },
     {
       "source": "./components/stat",
