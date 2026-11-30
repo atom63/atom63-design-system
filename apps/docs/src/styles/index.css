@@ -132,8 +132,11 @@ body {
 
 .docs-shell {
   --docs-chrome-surface: var(--a63-surface-page);
+  /* Mixed in oklab, not oklch: a neutral panel has no hue, and Chromium leaves
+     the oklch mix with a hue of none (red) where the page is tinted (Aqua,
+     Terminal), which painted the reading card pink. */
   --docs-reading-surface: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-panel) 76%,
     var(--a63-surface-page)
   );
