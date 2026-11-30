@@ -2,6 +2,7 @@ import Testing
 
 @testable import Atom63UI
 
+@MainActor
 struct AtomListPatternTests {
   @Test
   func pageDotsClampToThePagesThereAre() {
