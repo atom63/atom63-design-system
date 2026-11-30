@@ -1,84 +1,72 @@
 # Installation
 
-Add Atom63 to a React app in four steps: install the packages, load one stylesheet, wrap the app in `Atom63Theme`, and render a component. The packages are a public beta on npm, so install the `beta` tag until a stable release is announced.
+Atom63 runs in any React 19 app and in SwiftUI. Pick the guide for your stack, or start a new project from the starter. The packages are a public beta on npm, so install the `beta` tag until a stable release is announced.
 
-## 1. Install the packages
+## Pick a guide
+
+| Stack | Guide |
+| --- | --- |
+| A new Vite app, or an existing one | [Vite](/docs/installation-vite) |
+| A Next.js app with the App Router | [Next.js](/docs/installation-nextjs) |
+| An iOS or macOS app | [SwiftUI](/docs/installation-swiftui) |
+| Any other React 19 app | The steps below |
+
+## Start from the starter
+
+`@atom63/create` writes a Vite app with the packages, Tailwind CSS, the shadcn bridge, an `AGENTS.md` and sample pages already wired:
+
+```bash
+pnpm dlx @atom63/create@beta my-app --kind app
+```
+
+`--kind` picks what the sample pages are: `site` (a landing page and a blog, the default), `docs`, `app` (a product app built from the [page templates](/blocks)) or `portfolio`. The [Vite guide](/docs/installation-vite) walks through what it sets up.
+
+## Add Atom63 to any React app
+
+These four steps work in any bundler that handles CSS imports.
+
+### 1. Install the packages
 
 ```bash
 pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 ```
 
-`@atom63/ui-react` needs React 19, React DOM 19 and `react-hook-form` 7. Install `react-hook-form` even if the app has no forms: it is a peer dependency, so `Form` and the app's own `useForm` share one copy.
+`@atom63/ui-react` needs React 19.2 or later and `react-hook-form` 7. Install `react-hook-form` even if the app has no forms: it is a peer dependency, so `Form` and the app's own `useForm` share one copy.
 
-The other packages are optional and take `@atom63/ui-react` as a peer, so they render with the same copy:
+### 2. Load the stylesheet
 
-| Package | Add it for |
-| --- | --- |
-| `@atom63/mdx` | MDX prose components and blocks for docs and content sites |
-| `@atom63/inform` | Banners, dialogs, corner flyouts and spotlights driven by one message registry |
-| `@atom63/agent` | The headless chat runtime and its React hooks |
-| `@atom63/widgets` | Widget cards, units, and their loading, empty and error states |
-| `@atom63/cli` | The `atom63` command and MCP server for coding agents ([For AI agents](/docs/ai-agents)) |
-
-## 2. Load the stylesheet
-
-Import the React stylesheet once, in the app's entry file:
+Import the React stylesheet once, in the app's entry file, then give the page its background, text color and font from tokens:
 
 ```tsx
 import '@atom63/ui-react/styles.css'
+import './app.css'
 ```
 
-It holds the tokens, the reset and every component recipe. No other CSS import is needed.
-
-## 3. Wrap the app in Atom63Theme
-
-```tsx
-import { Atom63Theme } from '@atom63/ui-react'
-
-export function Root() {
-  return (
-    <Atom63Theme mode="light" theme="modern">
-      <App />
-    </Atom63Theme>
-  )
+```css
+/* app.css */
+body {
+  margin: 0;
+  background-color: var(--a63-surface-page);
+  color: var(--a63-text-primary);
+  font-family: var(--a63-font-app);
 }
 ```
 
-`mode` is `light` or `dark`. `theme` is one of the bundled themes: `modern`, `aqua`, `retro` or `terminal`. `Atom63Theme` sets the attributes every token reads, so components follow it without checking the mode themselves. It renders a `div`; pass `render={<main />}` for another element.
+`styles.css` holds the tokens, the reset and every component recipe. It styles components, not your page, so the `body` rule is yours.
 
-To follow the operating system's setting, read it once and listen for changes:
+### 3. Set the mode and theme on html
 
-```tsx
-import { Atom63Theme, type Atom63ThemeMode } from '@atom63/ui-react'
-import { useEffect, useState } from 'react'
+Put the mode class and the theme attribute on the `<html>` element:
 
-const query = '(prefers-color-scheme: dark)'
-
-function useSystemMode(): Atom63ThemeMode {
-  const [mode, setMode] = useState<Atom63ThemeMode>(() =>
-    window.matchMedia(query).matches ? 'dark' : 'light'
-  )
-  useEffect(() => {
-    const media = window.matchMedia(query)
-    const update = () => setMode(media.matches ? 'dark' : 'light')
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
-  return mode
-}
-
-export function Root() {
-  return (
-    <Atom63Theme mode={useSystemMode()} theme="modern">
-      <App />
-    </Atom63Theme>
-  )
-}
+```html
+<html lang="en" class="light" data-a63-theme="modern"></html>
 ```
 
-[Theme axes](/docs/theming) covers the axes, and [Appearance UI](/docs/appearance-ui) the ready-made controls that let people pick a mode and theme.
+Every token reads them, so components follow without checking the mode themselves. They belong on `<html>` rather than on a wrapper inside the app because dialogs, menus and toasts render at the end of `<body>`: an ancestor they share with the page is the only place both read. `theme` is one of `modern`, `aqua`, `retro` or `terminal`.
 
-## 4. Render a component
+To let people switch between light, dark and the system setting, and to keep the page from flashing the wrong mode on load, follow [Dark mode](/docs/dark-mode).
+
+### 4. Render a component
 
 Components come from the package root:
 
@@ -105,6 +93,18 @@ export function InviteCard() {
 
 A few families have their own entry point so the root stays light: `Calendar` from `@atom63/ui-react/calendar`, the media components from `@atom63/ui-react/media`, and the appearance controls from `@atom63/ui-react/theme`. Each [component page](/components) shows its import line.
 
+## Optional packages
+
+The other packages take `@atom63/ui-react` as a peer, so they render with the same copy:
+
+| Package | Add it for |
+| --- | --- |
+| `@atom63/mdx` | MDX prose components and blocks for docs and content sites |
+| `@atom63/inform` | Banners, dialogs, corner flyouts and spotlights driven by one message registry |
+| `@atom63/agent` | The headless chat runtime and its React hooks |
+| `@atom63/widgets` | Widget cards, units, and their loading, empty and error states |
+| `@atom63/cli` | The `atom63` command and MCP server for coding agents ([CLI and MCP](/docs/cli)) |
+
 ## With Tailwind CSS
 
 Atom63 needs no Tailwind, but it maps Tailwind v4 utilities onto its tokens when you use both. Replace the single stylesheet import with this stack in the app's CSS entry:
@@ -124,7 +124,7 @@ Atom63 needs no Tailwind, but it maps Tailwind v4 utilities onto its tokens when
 /* Generate the utility classes the Atom63 components use. */
 @source '../node_modules/@atom63/ui-react/dist';
 
-/* Atom63Theme puts the mode on a class, so dark: follows it, not the OS. */
+/* The mode is a class on html, so dark: follows it, not the OS. */
 @custom-variant dark (&:is(.dark *));
 ```
 
@@ -132,25 +132,9 @@ Point `@source` at `node_modules` relative to this CSS file. Then style your own
 
 If the app also uses shadcn/ui components, add `@import '@atom63/styles/compat/shadcn';` after the Tailwind import. It points shadcn's variables at the Atom63 tokens, so those components take the same colors, radius and modes.
 
-## SwiftUI
-
-`Atom63UI` renders the same tokens in SwiftUI for iOS 17 and macOS 14. Add the repository as a Swift package and depend on the `Atom63UI` product:
-
-```swift
-.package(url: "https://github.com/atom63/atom63-design-system", branch: "main")
-```
-
-```swift
-import Atom63UI
-
-AtomButton("Continue", tone: .primary) {
-    continueFlow()
-}
-```
-
 ## Next steps
 
 - [Browse the components](/components): a live preview, the code and the contract for each.
 - [For AI agents](/docs/ai-agents): let a coding agent query the system before it writes UI.
-- [Foundations](/docs/designing-in-code): the color, type, surface and motion decisions behind the tokens.
+- [Foundations](/docs/foundations): the color, type, surface and motion decisions behind the tokens.
 - [Changelog](/docs/changelog): what changed in each beta.

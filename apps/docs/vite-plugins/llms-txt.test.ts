@@ -23,13 +23,17 @@ describe('LLM documentation inventory', () => {
     expect(new Set(slugs)).toEqual(expectedSlugs)
     expect(new Set(slugs).size).toBe(slugs.length)
     expect(entries[0]?.label).toBe('Design system home')
-    expect(slugs.slice(0, 4)).toEqual([
+    expect(slugs.slice(0, 8)).toEqual([
       'home',
       'start-installation',
+      'start-installation-vite',
+      'start-installation-nextjs',
+      'start-installation-swiftui',
       'start-ai-agents',
+      'start-cli',
       'architecture-changelog',
     ])
-    expect(slugs.slice(4, 6)).toEqual(['foundation-designing-in-code', 'foundation-craft-rubric'])
+    expect(slugs.slice(8, 10)).toEqual(['foundation-designing-in-code', 'foundation-craft-rubric'])
     expect(slugs.indexOf('foundation-designing-in-code')).toBeLessThan(
       slugs.indexOf('foundation-personalization')
     )

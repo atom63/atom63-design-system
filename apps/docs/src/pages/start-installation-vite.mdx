@@ -1,0 +1,142 @@
+# Vite
+
+Set up Atom63 in a Vite and React app, either from the starter or by adding it to an app you already have. Both paths end with the same result: components that follow the theme and mode, and a page that does not flash the wrong mode on load.
+
+## Start from the starter
+
+`@atom63/create` writes a complete Vite app:
+
+```bash
+pnpm dlx @atom63/create@beta my-app --kind app
+cd my-app
+pnpm install
+pnpm dev
+```
+
+The app uses Vite, React 19, TypeScript and TanStack Router, with Tailwind CSS v4 mapped onto the tokens. It also includes:
+
+- **The shadcn bridge.** `components.json`, the `cn` helper and `@atom63/styles/compat/shadcn`, so a component added with `npx shadcn add` takes the Atom63 colors, radius and modes.
+- **An `AGENTS.md`.** It carries the rules for building UI with the system, so a coding agent in the project follows them from the first prompt.
+- **Sample pages for its kind.** `--kind` picks them: `site` (a landing page and a blog, the default), `docs` (MDX documentation with a sidebar), `app` (an app shell, a list with a detail view, settings and a first-run page, built from the [page templates](/blocks)) or `portfolio`.
+
+The sample data stays until you replace it. The pages are your code: change them freely.
+
+## Add Atom63 to an existing app
+
+### 1. Install the packages
+
+```bash
+pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
+```
+
+The app needs React 19.2 or later. `react-hook-form` is a peer dependency of `@atom63/ui-react`, so install it even without forms.
+
+### 2. Set the mode before the app loads
+
+In `index.html`, put the mode class and the theme on `<html>`, and add a short script that picks the stored or system mode before the first paint:
+
+```html
+<!doctype html>
+<html lang="en" class="light" data-a63-theme="modern">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const stored = localStorage.getItem('app-theme') ?? 'system'
+        const dark =
+          stored === 'dark' ||
+          (stored === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.replace('light', dark ? 'dark' : 'light')
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+The mode lives on `<html>` because dialogs, menus and toasts render at the end of `<body>`, outside the React root. On `<html>`, they read the same mode as the page. [Dark mode](/docs/dark-mode) explains the script.
+
+### 3. Load the styles
+
+Import the stylesheet in `src/main.tsx`, with a small CSS file that paints the page from tokens:
+
+```tsx
+import '@atom63/ui-react/styles.css'
+import './app.css'
+```
+
+```css
+/* src/app.css */
+body {
+  margin: 0;
+  background-color: var(--a63-surface-page);
+  color: var(--a63-text-primary);
+  font-family: var(--a63-font-app);
+}
+```
+
+If the app uses Tailwind CSS v4, replace both imports with the stack in [With Tailwind CSS](/docs/installation#with-tailwind-css), and keep the `body` rule in the same file.
+
+### 4. Let people switch the mode
+
+`createThemeProvider` keeps the choice of light, dark or system, stores it under the key the script reads, and updates the class on `<html>`:
+
+```tsx
+// src/theme.ts
+import { createThemeProvider } from '@atom63/ui-react/theme'
+
+export const { ThemeProvider, useTheme } = createThemeProvider({
+  storageKey: 'app-theme',
+  defaultTheme: 'system',
+  modes: ['light', 'dark', 'system'],
+})
+```
+
+```tsx
+// src/main.tsx
+import '@atom63/ui-react/styles.css'
+import './app.css'
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+import { App } from './app'
+import { ThemeProvider } from './theme'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  </StrictMode>
+)
+```
+
+Anywhere in the app, `useTheme()` returns `{ theme, setTheme, isDark }`.
+
+### 5. Render a component
+
+```tsx
+import { Button } from '@atom63/ui-react'
+
+import { useTheme } from './theme'
+
+export function App() {
+  const { isDark, setTheme } = useTheme()
+  return (
+    <Button onClick={() => setTheme(isDark ? 'light' : 'dark')} type="button" variant="outline">
+      {isDark ? 'Light mode' : 'Dark mode'}
+    </Button>
+  )
+}
+```
+
+## Next steps
+
+- [Dark mode](/docs/dark-mode): the mode script, nested dark regions and the Tailwind `dark:` variant.
+- [Theme builder](/themes): pick a theme, brand color, surface, radius and font, and copy the result.
+- [CLI and MCP](/docs/cli): let a coding agent query the system before it writes UI.
