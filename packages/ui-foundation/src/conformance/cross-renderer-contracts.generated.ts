@@ -728,6 +728,40 @@ export const crossRendererContracts = [
     }
   },
   {
+    "id": "tab-bar",
+    "foundationContract": "tab-bar",
+    "foundationAxis": "states",
+    "catalogItem": "tabBar",
+    "reactRenderer": "TabBar",
+    "swiftUIRenderer": "TabView",
+    "intent": "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.",
+    "parity": "platform-adaptive",
+    "requiredStates": [
+      "rest",
+      "current"
+    ],
+    "sharedOutcomes": [
+      "one-destination-is-current",
+      "a-badge-shows-a-count-on-its-destination",
+      "a-zero-count-draws-no-badge"
+    ],
+    "accessibilityOutcomes": [
+      "names-each-destination",
+      "exposes-the-current-destination",
+      "reads-the-badge-with-its-destination"
+    ],
+    "platformAdaptations": {
+      "react": [
+        "A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.",
+        "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the danger fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."
+      ],
+      "swiftUI": [
+        "TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.",
+        ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. iOS shows the full number rather than 99+, and has no dot: pass a short string instead."
+      ]
+    }
+  },
+  {
     "id": "avatar",
     "foundationContract": "avatar",
     "foundationAxis": "states",

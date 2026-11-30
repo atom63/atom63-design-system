@@ -2269,6 +2269,22 @@ export const crossRendererContracts: readonly [{
         readonly swiftUI: readonly ["The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.", "The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.", "The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.", "TabView stays the renderer for app-level sections such as a tab bar or sidebar.", "In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root."];
     };
 }, {
+    readonly id: "tab-bar";
+    readonly foundationContract: "tab-bar";
+    readonly foundationAxis: "states";
+    readonly catalogItem: "tabBar";
+    readonly reactRenderer: "TabBar";
+    readonly swiftUIRenderer: "TabView";
+    readonly intent: "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.";
+    readonly parity: "platform-adaptive";
+    readonly requiredStates: readonly ["rest", "current"];
+    readonly sharedOutcomes: readonly ["one-destination-is-current", "a-badge-shows-a-count-on-its-destination", "a-zero-count-draws-no-badge"];
+    readonly accessibilityOutcomes: readonly ["names-each-destination", "exposes-the-current-destination", "reads-the-badge-with-its-destination"];
+    readonly platformAdaptations: {
+        readonly react: readonly ["A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.", "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the danger fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."];
+        readonly swiftUI: readonly ["TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.", ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. iOS shows the full number rather than 99+, and has no dot: pass a short string instead."];
+    };
+}, {
     readonly id: "avatar";
     readonly foundationContract: "avatar";
     readonly foundationAxis: "states";
@@ -5630,7 +5646,7 @@ export interface TabBarContract {
 export const tabBarContract: {
     defaultTone: "neutral";
     tones: readonly ["neutral", "accent"];
-    slots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"];
+    slots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-badge", "tab-bar-label"];
     states: readonly ["rest", "hover", "current", "focus-visible"];
     visualArchetypes: readonly ["segment"];
 };
@@ -5639,7 +5655,7 @@ export const tabBarContract: {
 export type TabBarSlot = (typeof tabBarSlots)[number];
 
 // @public (undocumented)
-export const tabBarSlots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-label"];
+export const tabBarSlots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-badge", "tab-bar-label"];
 
 // @public (undocumented)
 export type TabBarState = (typeof tabBarStates)[number];

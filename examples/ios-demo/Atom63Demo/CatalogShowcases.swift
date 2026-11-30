@@ -30,6 +30,8 @@ struct CatalogShowcase: View {
       DestinationLinkShowcase()
     case .tabs:
       TabsShowcase()
+    case .tabBar:
+      TabBarShowcase()
     case .formField:
       FormFieldShowcase()
     case .textField:
@@ -143,6 +145,44 @@ private struct AppBarShowcase: View {
     } trailing: {
       AtomIconButton("Compose", systemImage: "square.and.pencil") {}
     }
+  }
+}
+
+private struct TabBarShowcase: View {
+  @State private var selection = "board"
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: AtomTokens.Space.x6) {
+      ShowcaseSection(
+        "Badges",
+        subtitle: "A count on Board and a short string on Activity; a count of 0 draws nothing."
+      ) {
+        TabView(selection: $selection) {
+          page("Home")
+            .tabItem { Label("Home", systemImage: "house") }
+            .tag("home")
+          page("Board")
+            .tabItem { Label("Board", systemImage: "square.grid.2x2") }
+            .tag("board")
+            .badge(8)
+          page("Activity")
+            .tabItem { Label("Activity", systemImage: "bell") }
+            .tag("activity")
+            .badge("New")
+          page("Profile")
+            .tabItem { Label("Profile", systemImage: "person") }
+            .tag("profile")
+            .badge(0)
+        }
+        .frame(height: 280)
+        .clipShape(.rect(cornerRadius: AtomTokens.Radius.extraLarge))
+      }
+    }
+  }
+
+  private func page(_ title: String) -> some View {
+    Text(title)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 }
 
