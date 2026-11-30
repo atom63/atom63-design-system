@@ -9,16 +9,17 @@
     "packages/agent/package.json",
     "packages/widgets/package.json",
     "packages/cli/package.json",
+    "packages/create/package.json",
     "docs/design-system/package-export-tiers.json"
   ],
   "summary": {
-    "packageCount": 8,
-    "publishableCount": 8,
+    "packageCount": 9,
+    "publishableCount": 9,
     "privateCount": 0,
     "packagesWithExports": 8,
-    "packagesWithFilesWhitelist": 8,
+    "packagesWithFilesWhitelist": 9,
     "packagesWithPeerDependencies": 5,
-    "packagesWithPublishAccess": 8
+    "packagesWithPublishAccess": 9
   },
   "packages": [
     {
@@ -713,6 +714,26 @@
       },
       "exportKeys": [".", "./agent-index.json", "./agents-md"],
       "files": ["generated", "src", "!src/**/*.test.mjs"],
+      "sideEffects": null,
+      "peerDependencies": {},
+      "qualityScripts": {
+        "test": "node --test \"src/**/*.test.mjs\""
+      },
+      "publishConfig": {
+        "access": "public"
+      },
+      "publishAccess": "public",
+      "exportTiers": null
+    },
+    {
+      "directory": "packages/create",
+      "manifestPath": "packages/create/package.json",
+      "name": "@atom63/create",
+      "version": "0.1.0-beta.1",
+      "private": false,
+      "exports": null,
+      "exportKeys": [],
+      "files": ["src", "!src/**/*.test.mjs", "starter", "versions.json"],
       "sideEffects": null,
       "peerDependencies": {},
       "qualityScripts": {
