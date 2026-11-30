@@ -3442,7 +3442,7 @@
       "source": "packages/ui-foundation/contracts/components/tab-bar.json",
       "exportName": "tabBarContract",
       "maturity": "preview",
-      "description": "The bottom navigation of a phone app: a nav landmark holding four or five destinations, each a link of at least 56px with an icon over a short label. The current destination carries aria-current=\"page\" and the selected text color; tone accent (data-tone) opts it into the accent color. The bar does not fix itself to the viewport: AppView's tabBar slot docks it and gives it the bottom safe-area inset. A destination can carry a badge: a count (capped at 99+) or a dot at the icon's top-end corner, in the danger fill with a ring in the bar's surface color, read after the label (\"Inbox, 8\"; badgeLabel overrides the words). Links render as anchors unless renderLink returns a router's link.",
+      "description": "The bottom navigation of a phone app: a nav landmark holding four or five destinations, each a link of at least 56px with an icon over a short label. The current destination carries aria-current=\"page\" and the selected text color; tone accent (data-tone) opts it into the accent color. The bar does not fix itself to the viewport: AppView's tabBar slot docks it and gives it the bottom safe-area inset. A destination can carry a badge: a count (capped at 99+) or a dot at the icon's top-end corner, in the primary (brand) fill with a ring in the bar's surface color, read after the label (\"Inbox, 8\"; badgeLabel overrides the words). Links render as anchors unless renderLink returns a router's link.",
       "axes": [{ "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }],
       "slots": [
         "tab-bar",
@@ -3476,11 +3476,11 @@
         "platformAdaptations": {
           "react": [
             "A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.",
-            "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the danger fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."
+            "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the primary (brand) fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."
           ],
           "swiftUI": [
             "TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.",
-            ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. iOS shows the full number rather than 99+, and has no dot: pass a short string instead."
+            ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. The system draws it red, not in the brand color; iOS shows the full number rather than 99+, and has no dot: pass a short string instead."
           ]
         }
       }

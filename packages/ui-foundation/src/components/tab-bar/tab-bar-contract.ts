@@ -8,9 +8,9 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // aria-current="page" and the selected text color; tone accent (data-tone) opts it into the accent
 // color. The bar does not fix itself to the viewport: AppView's tabBar slot docks it and gives it
 // the bottom safe-area inset. A destination can carry a badge: a count (capped at 99+) or a dot at
-// the icon's top-end corner, in the danger fill with a ring in the bar's surface color, read after
-// the label ("Inbox, 8"; badgeLabel overrides the words). Links render as anchors unless renderLink
-// returns a router's link.
+// the icon's top-end corner, in the primary (brand) fill with a ring in the bar's surface color,
+// read after the label ("Inbox, 8"; badgeLabel overrides the words). Links render as anchors unless
+// renderLink returns a router's link.
 
 export const tabBarTones = ['neutral', 'accent'] as const
 export const tabBarSlots = [
