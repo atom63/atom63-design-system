@@ -42,6 +42,22 @@ describe('Avatar', () => {
     expect(fallback).toHaveTextContent('AB')
   })
 
+  it('marks a hue on the root and leaves it off by default', () => {
+    const { container } = render(
+      <>
+        <Avatar hue="blue" shape="square">
+          <AvatarFallback>LG</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>AB</AvatarFallback>
+        </Avatar>
+      </>
+    )
+    const [hued, plain] = container.querySelectorAll('.a63-Avatar')
+    expect(hued).toHaveAttribute('data-hue', 'blue')
+    expect(plain).not.toHaveAttribute('data-hue')
+  })
+
   it('renders a status badge slot', () => {
     const { container } = render(
       <Avatar>

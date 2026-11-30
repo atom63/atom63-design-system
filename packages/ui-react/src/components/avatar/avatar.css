@@ -92,6 +92,81 @@
   font-size: calc(var(--a63-control-font-size-xs) - 2px);
 }
 
+/* hue: the fallback takes a category hue's subtle fill and its text, for a
+   workspace or app mark or initials told apart by colour. */
+.a63-Avatar[data-hue='red'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-red-subtle);
+  color: var(--a63-category-red-subtle-foreground);
+}
+.a63-Avatar[data-hue='orange'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-orange-subtle);
+  color: var(--a63-category-orange-subtle-foreground);
+}
+.a63-Avatar[data-hue='amber'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-amber-subtle);
+  color: var(--a63-category-amber-subtle-foreground);
+}
+.a63-Avatar[data-hue='yellow'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-yellow-subtle);
+  color: var(--a63-category-yellow-subtle-foreground);
+}
+.a63-Avatar[data-hue='lime'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-lime-subtle);
+  color: var(--a63-category-lime-subtle-foreground);
+}
+.a63-Avatar[data-hue='green'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-green-subtle);
+  color: var(--a63-category-green-subtle-foreground);
+}
+.a63-Avatar[data-hue='emerald'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-emerald-subtle);
+  color: var(--a63-category-emerald-subtle-foreground);
+}
+.a63-Avatar[data-hue='teal'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-teal-subtle);
+  color: var(--a63-category-teal-subtle-foreground);
+}
+.a63-Avatar[data-hue='cyan'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-cyan-subtle);
+  color: var(--a63-category-cyan-subtle-foreground);
+}
+.a63-Avatar[data-hue='sky'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-sky-subtle);
+  color: var(--a63-category-sky-subtle-foreground);
+}
+.a63-Avatar[data-hue='blue'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-blue-subtle);
+  color: var(--a63-category-blue-subtle-foreground);
+}
+.a63-Avatar[data-hue='indigo'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-indigo-subtle);
+  color: var(--a63-category-indigo-subtle-foreground);
+}
+.a63-Avatar[data-hue='violet'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-violet-subtle);
+  color: var(--a63-category-violet-subtle-foreground);
+}
+.a63-Avatar[data-hue='purple'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-purple-subtle);
+  color: var(--a63-category-purple-subtle-foreground);
+}
+.a63-Avatar[data-hue='fuchsia'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-fuchsia-subtle);
+  color: var(--a63-category-fuchsia-subtle-foreground);
+}
+.a63-Avatar[data-hue='pink'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-pink-subtle);
+  color: var(--a63-category-pink-subtle-foreground);
+}
+.a63-Avatar[data-hue='rose'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-rose-subtle);
+  color: var(--a63-category-rose-subtle-foreground);
+}
+.a63-Avatar[data-hue='neutral'] .a63-Avatar-fallback {
+  background-color: var(--a63-category-neutral-subtle);
+  color: var(--a63-category-neutral-subtle-foreground);
+}
+
 /* An icon fallback (an assistant's sparkle, an app glyph) sits inside the
    filled circle at the control icon size for the avatar's size step, instead
    of its own 24px default covering the frame. */

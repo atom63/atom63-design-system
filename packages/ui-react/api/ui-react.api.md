@@ -21,6 +21,7 @@ import { ArtPlateVeil } from '@atom63/ui-foundation';
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { AutocompleteSize } from '@atom63/ui-foundation';
 import { AutocompleteSizeAlias } from '@atom63/ui-foundation';
+import { AvatarHue } from '@atom63/ui-foundation';
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import { AvatarRing } from '@atom63/ui-foundation';
 import { AvatarShape } from '@atom63/ui-foundation';
@@ -508,6 +509,7 @@ export { AvatarPrimitive }
 
 // @public (undocumented)
 export type AvatarProps = AvatarPrimitive.Root.Props & {
+    hue?: AvatarHue;
     ring?: boolean | AvatarRing;
     shape?: AvatarShape;
     size?: AvatarSize | AvatarSizeAlias;

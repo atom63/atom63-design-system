@@ -421,7 +421,7 @@ public enum AtomComponentContracts {
       sharedOutcomes: ["accessible-name-is-preserved", "fallback-preserves-identity", "loading-does-not-expose-empty-image"],
       accessibilityOutcomes: ["exposes-accessible-name", "fallback-preserves-identity"],
       motion: nil,
-      platformAdaptations: AtomPlatformAdaptations(react: ["Uses browser image loading and DOM fallback composition.", "The square shape and the ring are web-only for now."], swiftUI: ["Uses native image decoding and SwiftUI loading phases.", "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."])
+      platformAdaptations: AtomPlatformAdaptations(react: ["Uses browser image loading and DOM fallback composition.", "The square shape, the ring and the fallback hue are web-only for now."], swiftUI: ["Uses native image decoding and SwiftUI loading phases.", "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."])
     ),
     AtomComponentContract(
       id: "empty",
