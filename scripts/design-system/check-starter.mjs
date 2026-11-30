@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url'
 
 import { kinds, planProject, writeProject } from '../../packages/create/src/generate.mjs'
 import { execCommandSync, spawnCommand } from './lib/command.mjs'
-import { scanCss, scanSource } from './lib/craft-rules.mjs'
+import { scanCss, scanSource } from '../../packages/eslint-plugin/src/core/craft.mjs'
 import { pnpmOverridesYaml } from './lib/pnpm-overrides.mjs'
 import { checkRoutes } from './lib/route-check.mjs'
 

@@ -16,7 +16,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { compareToBaseline } from './lib/craft-rules.mjs'
+import { compareToBaseline } from '../../packages/eslint-plugin/src/core/craft.mjs'
 import { checkContracts, checkSlots, countFindings } from './lib/contract-consistency.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')

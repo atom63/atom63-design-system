@@ -4,7 +4,7 @@ import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { scanCss, scanSource } from './craft-rules.mjs'
+import { scanCss, scanSource } from '../../../packages/eslint-plugin/src/core/craft.mjs'
 import {
   builderPrompt,
   captureFiles,

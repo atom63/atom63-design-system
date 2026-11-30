@@ -1,0 +1,33 @@
+{
+  "name": "@atom63/eslint-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ESLint rules that keep code on the Atom63 design system: its components, tokens and contracts. Runs in ESLint 9+ and in Oxlint as a JS plugin.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atom63/atom63-design-system.git",
+    "directory": "packages/eslint-plugin"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core/craft": "./src/core/craft.mjs",
+    "./core/escapes": "./src/core/escapes.mjs"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.mjs"
+  ],
+  "scripts": {
+    "test": "node --test \"src/**/*.test.mjs\""
+  },
+  "peerDependencies": {
+    "eslint": ">=9",
+    "typescript": ">=5"
+  },
+  "devDependencies": {
+    "eslint": "10.15.0",
+    "typescript": "catalog:"
+  }
+}
