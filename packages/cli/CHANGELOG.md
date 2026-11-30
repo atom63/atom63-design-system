@@ -1,5 +1,13 @@
 # @atom63/cli
 
+## 0.1.0-beta.11
+
+### Patch Changes
+
+- [#447](https://github.com/atom63/atom63-design-system/pull/447) [`318a984`](https://github.com/atom63/atom63-design-system/commit/318a984a31d6463178d6a37f5d9d6f89ef1801e8) Thanks [@atom63](https://github.com/atom63)! - The docs site moved to shorter addresses (`/components/button`, `/docs/installation`), so the agent index and the AGENTS.md block now link there. The old addresses redirect permanently.
+
+- [#456](https://github.com/atom63/atom63-design-system/pull/456) [`256ddfa`](https://github.com/atom63/atom63-design-system/commit/256ddfa4bfa41dcc8bd6028dbd6d9c719f00046a) Thanks [@atom63](https://github.com/atom63)! - Add the `two-way-transitions` rule to `atom63 rules`: when one view hands over to another, every element that leaves gets an exit and every element that arrives gets an entry, in both directions, with the exit and entry overlapping and an instant swap under reduced motion.
+
 ## 0.1.0-beta.10
 
 ### Patch Changes

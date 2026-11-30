@@ -1,5 +1,13 @@
 # @atom63/styles
 
+## 0.1.0-beta.17
+
+### Patch Changes
+
+- [#432](https://github.com/atom63/atom63-design-system/pull/432) [`218de41`](https://github.com/atom63/atom63-design-system/commit/218de41ddd069ba9ddecc653e8e51340c48e245a) Thanks [@atom63](https://github.com/atom63)! - Switch draws its off state as a filled grey track with no outline, so off and on are the same pill in two colours. The track keeps 3:1 against the surface (WCAG 1.4.11) with `--a63-border-input`, and Terminal sets a neutral `--a63-selection-track-off` so an off switch no longer reads as on in the phosphor colour. Fixes [#422](https://github.com/ATOM63/atom63-design-system/issues/422).
+
+- [#436](https://github.com/atom63/atom63-design-system/pull/436) [`40a67e0`](https://github.com/atom63/atom63-design-system/commit/40a67e04ccab532c34b28ecc582be3cc657bec60) Thanks [@atom63](https://github.com/atom63)! - Terminal theme, light mode: the field fill (`--a63-field-background`, also the segmented control's track) is a neutral surface instead of a phosphor-blue tint. The blue border still marks the field, and an empty field no longer reads as focused.
+
 ## 0.1.0-beta.16
 
 ### Patch Changes
