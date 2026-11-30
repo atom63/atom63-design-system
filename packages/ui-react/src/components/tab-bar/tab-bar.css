@@ -4,8 +4,10 @@
  * xs label. The bar is the page surface with a hairline
  * above it; AppView's tabBar slot docks it and pads the bottom safe area.
  * Rest items are the secondary text color; the current one is the selected
- * text color (tone neutral) or the accent text color (tone accent). Tokens
- * only, logical directions, focus on :focus-visible.
+ * text color (tone neutral) or the accent text color (tone accent). A badge
+ * is a primary-filled pill (a count) or dot at the icon's top-end corner, cut
+ * out of the icon by a ring in the bar's surface color, as iOS draws
+ * .badge(_:). Tokens only, logical directions, focus on :focus-visible.
  */
 
 .a63-TabBar {
@@ -28,6 +30,7 @@
 }
 
 .a63-TabBar-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -63,12 +66,62 @@
 }
 
 .a63-TabBar-icon {
+  position: relative;
   display: inline-flex;
 }
 
 .a63-TabBar-icon > svg {
   inline-size: 1.5rem;
   block-size: 1.5rem;
+}
+
+/* The badge is drawn on the icon and read after the label (the sr-only text),
+   so it never shifts the label and never sits in the icon's hidden subtree
+   alone. Its colors do not follow the item: a count stays legible whether the
+   destination is current or not. */
+.a63-TabBar-badge {
+  position: absolute;
+  inset-block-start: calc(var(--a63-space-1) * -1);
+  inset-inline-start: calc(100% - var(--a63-space-2_5));
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 1.125rem;
+  min-inline-size: 1.125rem;
+  max-inline-size: 2.75rem;
+  padding-inline: var(--a63-space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--a63-action-primary);
+  box-shadow: 0 0 0 2px var(--a63-surface-page);
+  color: var(--a63-action-primary-foreground);
+  font-size: var(--typography-2xs-font-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-TabBar-badge[data-kind='dot'] {
+  inset-block-start: 0;
+  inset-inline-start: calc(100% - var(--a63-space-2));
+  block-size: 0.625rem;
+  min-inline-size: 0.625rem;
+  padding: 0;
+}
+
+.a63-TabBar-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 .a63-TabBar-label {
@@ -84,9 +137,14 @@
   }
 }
 
-/* Forced colors drop the selected text color, so the current item is underlined. */
+/* Forced colors drop the selected text color, so the current item is underlined,
+   and drop the badge's fill and ring, so the badge keeps an outline. */
 @media (forced-colors: active) {
   .a63-TabBar-item[aria-current='page'] .a63-TabBar-label {
     text-decoration: underline;
+  }
+
+  .a63-TabBar-badge {
+    border: 1px solid CanvasText;
   }
 }

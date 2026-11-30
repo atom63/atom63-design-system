@@ -9310,12 +9310,42 @@
       "default": "neutral"
      }
     ],
+    "crossRenderer": {
+     "accessibilityOutcomes": [
+      "names-each-destination",
+      "exposes-the-current-destination",
+      "reads-the-badge-with-its-destination"
+     ],
+     "intent": "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.",
+     "parity": "platform-adaptive",
+     "platformAdaptations": {
+      "react": [
+       "A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.",
+       "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the primary (brand) fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."
+      ],
+      "swiftUI": [
+       "TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.",
+       ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. The system draws it red, not in the brand color; iOS shows the full number rather than 99+, and has no dot: pass a short string instead."
+      ]
+     },
+     "requiredStates": [
+      "rest",
+      "current"
+     ],
+     "sharedOutcomes": [
+      "one-destination-is-current",
+      "a-badge-shows-a-count-on-its-destination",
+      "a-zero-count-draws-no-badge"
+     ],
+     "swiftUIRenderer": "TabView"
+    },
     "exportName": "tabBarContract",
     "slots": [
      "tab-bar",
      "tab-bar-list",
      "tab-bar-item",
      "tab-bar-icon",
+     "tab-bar-badge",
      "tab-bar-label"
     ],
     "source": "packages/ui-foundation/contracts/components/tab-bar.json",
@@ -9348,7 +9378,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Tab Bar",
-   "markdown": "# Tab Bar\n\nTab Bar is the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Pass it to the AppView tabBar slot on a phone screen. Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { TabBar } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `TabBar`\n\n**Types:** `TabBarItem`, `TabBarLinkProps`, `TabBarProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tab-bar.json` (`tabBarContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `tones` | `neutral`, `accent` | `neutral` |\n\n**Slots:** `tab-bar`, `tab-bar-list`, `tab-bar-item`, `tab-bar-icon`, `tab-bar-label`\n\n**States:** `rest`, `hover`, `current`, `focus-visible`\n\n**Visual archetype:** Segmented selection — One-of-many peer selections presented as a shared track or grouped row.\n\n## Related components\n\n- [App View](/components/app-view)\n- [Tabs](/components/tabs)\n- [Navigation Menu](/components/navigation-menu)\n",
+   "markdown": "# Tab Bar\n\nTab Bar is the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Pass it to the AppView tabBar slot on a phone screen. Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { TabBar } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `TabBar`\n\n**Types:** `TabBarItem`, `TabBarLinkProps`, `TabBarProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tab-bar.json` (`tabBarContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `tones` | `neutral`, `accent` | `neutral` |\n\n**Slots:** `tab-bar`, `tab-bar-list`, `tab-bar-item`, `tab-bar-icon`, `tab-bar-badge`, `tab-bar-label`\n\n**States:** `rest`, `hover`, `current`, `focus-visible`\n\n**Visual archetype:** Segmented selection — One-of-many peer selections presented as a shared track or grouped row.\n\n### Web and iOS\n\nMove between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items. Rendered by `TabView` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `rest`, `current`\n\n**Shared outcomes:**\n\n- One destination is current\n- A badge shows a count on its destination\n- A zero count draws no badge\n\n**Accessibility outcomes:**\n\n- Names each destination\n- Exposes the current destination\n- Reads the badge with its destination\n\n**Platform adaptations:**\n\n- React: A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.\n- React: badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the primary (brand) fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words.\n- SwiftUI: TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.\n- SwiftUI: .badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. The system draws it red, not in the brand color; iOS shows the full number rather than 99+, and has no dot: pass a short string instead.\n\n## Related components\n\n- [App View](/components/app-view)\n- [Tabs](/components/tabs)\n- [Navigation Menu](/components/navigation-menu)\n",
    "related": [
     "app-view",
     "tabs",
@@ -9363,9 +9393,10 @@
      "Playground",
      "Tones",
      "LongLabels",
+     "Badges",
      "Themes"
     ],
-    "source": "import { tabBarTones, themes } from '@atom63/ui-foundation'\nimport { TabBar, type TabBarItem, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { House, Library, Search, Settings, User } from 'lucide-react'\n\nconst items: TabBarItem[] = [\n  { href: '#home', icon: <House />, label: 'Home' },\n  { href: '#search', icon: <Search />, label: 'Search' },\n  { current: true, href: '#library', icon: <Library />, label: 'Library' },\n  { href: '#profile', icon: <User />, label: 'Profile' },\n  { href: '#settings', icon: <Settings />, label: 'Settings' },\n]\n\nconst meta = {\n  title: 'UI React/TabBar',\n  component: TabBar,\n  argTypes: {\n    tone: { control: 'inline-radio', options: tabBarTones },\n  },\n  args: { items, tone: 'neutral' },\n  decorators: [\n    Story => (\n      <div style={{ maxWidth: 390 }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof TabBar>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\nexport const Tones: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 16 }}>\n      {tabBarTones.map(tone => (\n        <TabBar {...args} key={tone} label={`Main (${tone})`} tone={tone} />\n      ))}\n    </div>\n  ),\n}\n\nexport const LongLabels: Story = {\n  args: {\n    items: [\n      { current: true, href: '#a', icon: <House />, label: 'Overview' },\n      { href: '#b', icon: <Search />, label: 'Notifications and alerts' },\n      { href: '#c', icon: <Library />, label: 'Collections' },\n      { href: '#d', icon: <User />, label: 'Account settings' },\n    ],\n  },\n}\n\nexport const Themes: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <TabBar {...args} label={`Main (${theme} ${mode})`} />\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+    "source": "import { tabBarTones, themes } from '@atom63/ui-foundation'\nimport { TabBar, type TabBarItem, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { House, Library, Search, Settings, User } from 'lucide-react'\n\nconst items: TabBarItem[] = [\n  { href: '#home', icon: <House />, label: 'Home' },\n  { href: '#search', icon: <Search />, label: 'Search' },\n  { current: true, href: '#library', icon: <Library />, label: 'Library' },\n  { href: '#profile', icon: <User />, label: 'Profile' },\n  { href: '#settings', icon: <Settings />, label: 'Settings' },\n]\n\nconst badgeItems: TabBarItem[] = [\n  { href: '#home', icon: <House />, label: 'Home' },\n  { badge: 120, href: '#search', icon: <Search />, label: 'Search' },\n  {\n    badge: 8,\n    badgeLabel: '8 waiting',\n    current: true,\n    href: '#library',\n    icon: <Library />,\n    label: 'Library',\n  },\n  { badge: true, href: '#profile', icon: <User />, label: 'Profile' },\n  { href: '#settings', icon: <Settings />, label: 'Settings' },\n]\n\nconst meta = {\n  title: 'UI React/TabBar',\n  component: TabBar,\n  argTypes: {\n    tone: { control: 'inline-radio', options: tabBarTones },\n  },\n  args: { items, tone: 'neutral' },\n  decorators: [\n    Story => (\n      <div style={{ maxWidth: 390 }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof TabBar>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\nexport const Tones: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 16 }}>\n      {tabBarTones.map(tone => (\n        <TabBar {...args} key={tone} label={`Main (${tone})`} tone={tone} />\n      ))}\n    </div>\n  ),\n}\n\nexport const LongLabels: Story = {\n  args: {\n    items: [\n      { current: true, href: '#a', icon: <House />, label: 'Overview' },\n      { href: '#b', icon: <Search />, label: 'Notifications and alerts' },\n      { href: '#c', icon: <Library />, label: 'Collections' },\n      { href: '#d', icon: <User />, label: 'Account settings' },\n    ],\n  },\n}\n\n/** A count on Library, a capped count on Search and a dot on Profile. */\nexport const Badges: Story = {\n  args: {\n    items: badgeItems,\n  },\n}\n\nexport const Themes: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <TabBar {...args} items={badgeItems} label={`Main (${theme} ${mode})`} />\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
    },
    "summary": "Tab Bar is the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked.",
    "usage": "Pass it to the AppView tabBar slot on a phone screen. Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink.",
