@@ -283,6 +283,21 @@ public enum AtomRendererConformance {
       verifiesMotionRecipe: false
     ),
     AtomRendererConformanceEvidence(
+      contractId: "tab-bar",
+      implementedStates: ["rest", "current"],
+      verifiedSharedOutcomes: [
+        "one-destination-is-current",
+        "a-badge-shows-a-count-on-its-destination",
+        "a-zero-count-draws-no-badge",
+      ],
+      verifiedAccessibilityOutcomes: [
+        "names-each-destination",
+        "exposes-the-current-destination",
+        "reads-the-badge-with-its-destination",
+      ],
+      verifiesMotionRecipe: false
+    ),
+    AtomRendererConformanceEvidence(
       contractId: "load-more-trigger",
       implementedStates: ["rest", "loading", "failed", "exhausted"],
       verifiedSharedOutcomes: [
