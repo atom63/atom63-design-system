@@ -1,0 +1,17 @@
+/*
+ * The browser draws some UI itself: date and time pickers, the options of a
+ * native select, autofill, spelling marks and the canvas behind an overscroll.
+ * Those follow `color-scheme`, not the tokens, so it is set wherever a mode
+ * is: on the page and on any nested light or dark scope.
+ */
+@layer base {
+  :root,
+  .light,
+  [data-a63-mode='light'] {
+    color-scheme: light;
+  }
+
+  :is(.dark, [data-a63-mode='dark']) {
+    color-scheme: dark;
+  }
+}

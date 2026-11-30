@@ -4,7 +4,7 @@
   "policy": "docs/design-system/dependency-version-policy.json",
   "generatedFrom": "scripts/design-system/audit-dependency-version-policy.mjs",
   "supportedReact": {
-    "peerRange": "^19.1.0",
+    "peerRange": "^19.2.0",
     "testedVersion": "19.3.1",
     "packages": ["@atom63/ui-react"]
   },
@@ -39,8 +39,8 @@
       "version": "0.2.0-beta.26",
       "dir": "packages/ui-react",
       "peerDependencies": {
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
         "react-hook-form": "^7.81.0"
       },
       "dependencies": {
@@ -64,8 +64,8 @@
       "dir": "packages/mdx",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
       },
       "dependencies": {
         "@atom63/styles": "workspace:*",
@@ -87,8 +87,8 @@
       "dir": "packages/inform",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
       },
       "dependencies": {}
     },
@@ -105,8 +105,8 @@
       "dir": "packages/widgets",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
       },
       "dependencies": { "lucide-react": "^1.78.0", "motion": "^14.14.0" }
     },

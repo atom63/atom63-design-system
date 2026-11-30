@@ -429,8 +429,8 @@
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
         "react-hook-form": "^7.81.0"
       },
       "qualityScripts": {
@@ -524,8 +524,8 @@
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
       },
       "qualityScripts": {
         "build": "tsup && node ../../scripts/design-system/preserve-use-client.mjs",
@@ -584,8 +584,8 @@
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
       },
       "qualityScripts": {
         "build": "tsup",
@@ -679,8 +679,8 @@
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
       },
       "qualityScripts": {
         "build": "tsup",

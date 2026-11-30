@@ -1,6 +1,13 @@
 import { type Theme, themes } from '@atom63/ui-foundation'
 import { Atom63Theme, type Atom63ThemeMode, SegmentedControl } from '@atom63/ui-react'
-import { createContext, type ReactNode, useContext, useEffect, useState } from 'react'
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react'
 
 type ThemeState = {
   mode: Atom63ThemeMode
@@ -25,12 +32,22 @@ function systemMode(): Atom63ThemeMode {
 }
 
 /**
- * Mode and theme for the whole app. Atom63Theme sets the attributes every
- * token reads, so components never branch on light or dark themselves.
+ * Mode and theme for the whole app. They are stamped on <html>, so dialogs,
+ * menus and toasts, which render at the end of <body>, read the same tokens
+ * as the page; Atom63Theme gives the app's own text its color and size.
+ * Components never branch on light or dark themselves.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Atom63ThemeMode>(() => readStored().mode ?? systemMode())
   const [theme, setTheme] = useState<Theme>(() => readStored().theme ?? 'modern')
+
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.classList.remove('light', 'dark')
+    root.classList.add(mode)
+    root.dataset.a63Mode = mode
+    root.dataset.a63Theme = theme
+  }, [mode, theme])
 
   useEffect(() => {
     try {

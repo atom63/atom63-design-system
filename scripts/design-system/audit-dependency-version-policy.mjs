@@ -37,7 +37,7 @@ async function main() {
     'policy status must keep stable pending'
   )
   assert(
-    policy.supportedReact?.peerRange === '^19.1.0',
+    policy.supportedReact?.peerRange === '^19.2.0',
     'supportedReact.peerRange must match current beta peer range'
   )
   assert(
