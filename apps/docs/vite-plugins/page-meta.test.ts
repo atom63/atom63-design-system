@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { site } from '../src/lib/site-meta'
-import { clip, pageHtml, pageMetaFromMarkdown, plainText, robotsTxt, sitemapXml } from './page-meta'
+import {
+  areaLabel,
+  clip,
+  pageHtml,
+  pageMetaFromMarkdown,
+  plainText,
+  robotsTxt,
+  sitemapXml,
+} from './page-meta'
 
 const html = `<head>
     <title>Design System | ATOM63</title>
@@ -13,6 +21,8 @@ const html = `<head>
     <meta property="og:description" content="old" />
     <meta name="twitter:title" content="old" />
     <meta name="twitter:description" content="old" />
+    <meta property="og:image" content="https://system.atom63.io/og.png" />
+    <meta name="twitter:image" content="https://system.atom63.io/og.png" />
   </head>`
 
 describe('page meta', () => {
@@ -57,6 +67,19 @@ describe('page meta', () => {
       '<link rel="canonical" href="https://system.atom63.io/themes/theme-builder" />'
     )
     expect(page).not.toContain('content="old"')
+  })
+
+  it('points a docs page at its own social card and keeps the brand card on the landing page', () => {
+    const page = pageHtml(html, '/themes/theme-builder', { description: 'd', title: 't' })
+    expect(page).toContain(
+      '<meta property="og:image" content="https://system.atom63.io/og/themes/theme-builder.png"'
+    )
+    expect(page).toContain(
+      '<meta name="twitter:image" content="https://system.atom63.io/og/themes/theme-builder.png"'
+    )
+    expect(pageHtml(html, '/', null)).toContain('content="https://system.atom63.io/og.png"')
+    expect(areaLabel('/components/component-button')).toBe('Components')
+    expect(areaLabel('/')).toBeUndefined()
   })
 
   it('lists every route in the sitemap and keeps previews out of crawlers', () => {
