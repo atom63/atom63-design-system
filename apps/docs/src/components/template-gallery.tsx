@@ -64,7 +64,7 @@ function DescriptionText({ text }: { text: string }) {
       </code>
     ) : (
       part
-    ),
+    )
   )
 }
 
