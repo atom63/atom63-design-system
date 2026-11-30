@@ -61,17 +61,7 @@ Keep the key the same as the provider's `storageKey`. The `try` covers browsers 
 
 ## Controls the browser draws
 
-Scrollbars take their colors from tokens. Date and time pickers, the options of a native `<select>`, autofill and the canvas behind an overscroll are drawn by the browser and follow the CSS `color-scheme` property instead. Set it with the mode so they turn dark too:
-
-```css
-html.light {
-  color-scheme: light;
-}
-
-html.dark {
-  color-scheme: dark;
-}
-```
+Scrollbars take their colors from tokens. Date and time pickers, the options of a native `<select>`, autofill and the canvas behind an overscroll are drawn by the browser and follow the CSS `color-scheme` property instead. `@atom63/styles` sets `color-scheme` wherever the mode is set, on `<html>` and on any nested light or dark region, so they turn dark with the page.
 
 ## A dark region in a light page
 
