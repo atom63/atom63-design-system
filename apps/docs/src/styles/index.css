@@ -275,6 +275,7 @@ body {
 .docs-reader-column {
   display: flex;
   min-width: 0;
+  padding: 0;
 }
 
 /* The workspace frame already draws the page edge, so the reading column sits
