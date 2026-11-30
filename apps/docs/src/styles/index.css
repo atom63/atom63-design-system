@@ -398,6 +398,18 @@ body {
   }
 }
 
+/* A wide page (Blocks, Themes) has no sidebar and no table of contents, so its
+   gallery or builder fills the workspace instead of the reading column. */
+.docs-reader-layout.docs-reader-layout-wide,
+.docs-reader-layout-wide .docs-reader-column {
+  max-width: none;
+}
+
+/* Prose on a wide page keeps a readable line length. */
+.docs-reader-layout-wide .docs-page-flow :is(p, ul, ol):not([class]) {
+  max-width: 72ch;
+}
+
 /* A full-width page (the landing page): one column, no sidebar or rail lines. */
 .docs-workspace.docs-workspace-full {
   grid-template-columns: minmax(0, 1fr);
