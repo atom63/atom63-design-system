@@ -61,12 +61,7 @@ const requested = process.argv.slice(2)
 const routes = requested.length > 0 ? requested : docsRoutes(readFileSync(llmsPath, 'utf8'))
 
 /** The pages people land on, opened at a large-screen width too. */
-const LANDING_ROUTES = [
-  '/',
-  '/docs/installation',
-  '/themes',
-  '/blocks',
-]
+const LANDING_ROUTES = ['/', '/docs/installation', '/themes', '/blocks']
 
 // At least 70% of the viewport, up to 900px: the docs column is about 1000px wide.
 const minMainWidth = viewportWidth => Math.min(viewportWidth * 0.7, 900)

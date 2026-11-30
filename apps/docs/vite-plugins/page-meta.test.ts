@@ -57,15 +57,11 @@ describe('page meta', () => {
     })
     expect(page).toContain('<title>Theme builder | Design System | ATOM63</title>')
     expect(page).toContain('content="Pick &quot;a&quot; theme"')
-    expect(page).toContain(
-      '<meta property="og:url" content="https://system.atom63.io/themes"'
-    )
+    expect(page).toContain('<meta property="og:url" content="https://system.atom63.io/themes"')
     expect(page).toContain(
       '<meta name="twitter:title" content="Theme builder | Design System | ATOM63"'
     )
-    expect(page).toContain(
-      '<link rel="canonical" href="https://system.atom63.io/themes" />'
-    )
+    expect(page).toContain('<link rel="canonical" href="https://system.atom63.io/themes" />')
     expect(page).not.toContain('content="old"')
   })
 
