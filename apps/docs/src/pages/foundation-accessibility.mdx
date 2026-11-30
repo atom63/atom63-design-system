@@ -1,0 +1,74 @@
+# Accessibility
+
+Atom63 aims for WCAG 2.2 level AA. The components handle the parts that are the same in every app: roles, keyboard support, focus, target sizes, contrast between token pairs, reduced motion and forced colors. The app still owns the parts only it knows: labels, page structure, the order of content and the words.
+
+## What the components handle
+
+### Semantics and keyboard
+
+Interactive components are built on [Base UI](https://base-ui.com) primitives ([ADR 0001](/docs/adr-0001-base-ui-primitive-layer)), which follow the WAI-ARIA Authoring Practices. They render the native element where one exists (a `<button>`, an `<a>`, a `<label>`, a `<dialog>` role with a title) and implement the keyboard model of each pattern:
+
+- **Menus, selects, listboxes, tabs and radio groups** move focus with the arrow keys, jump with Home and End, and select with Enter or Space.
+- **Dialogs, drawers and popovers** move focus inside when they open, keep it there while modal, close on Escape, and return focus to the control that opened them.
+
+### Focus
+
+Every focusable part draws a visible focus ring on `:focus-visible`, so it shows for keyboard use and not after a click. The ring is an `outline`, not a `box-shadow`, so it survives the component's own shadow and forced-colors mode. Where a parent clips its children, the ring is inset with a negative offset rather than hidden.
+
+### Target size
+
+Controls meet the WCAG 2.2 minimum target of 24 by 24 CSS pixels with a fine pointer. On a touch screen, detected with `(pointer: coarse)` or set with `data-a63-input="touch"` on an ancestor, the targets grow to 44 pixels, the size Apple's guidelines recommend:
+
+| Token | Pointer | Touch |
+| --- | --- | --- |
+| `--a63-control-min-target` | 24px | 44px |
+| `--a63-control-min-target-lg` | 24px | 48px |
+| `--a63-control-min-target-xl` | 24px | 52px |
+| `--a63-row-min-size` | 24px | 44px |
+
+A compact control can look smaller than its target: the hit area extends past the visible box.
+
+### Contrast
+
+Colors are defined as foreground and background pairs, such as `--a63-action-primary` with `--a63-action-primary-foreground`, and each pair is reviewed for contrast in every theme and mode ([Contrast as a contract](/docs/colors#contrast-as-a-contract)). Text on a surface stays legible as long as it uses the text token meant for that surface. Over photos and video, use the `--a63-on-media-*` tokens, which hold contrast on any image.
+
+### Motion
+
+Components with motion check `prefers-reduced-motion`. Under reduced motion, transitions that move or scale things become fades or instant changes; nothing depends on motion to make sense. [Motion](/docs/motion) lists the durations and what each one is for.
+
+### Forced colors
+
+In Windows high contrast mode (`forced-colors: active`), components that draw state with a fill or shadow, such as a selected item, a checked switch or a focused field, draw it with a system color or a border instead, so the state stays visible.
+
+### Right-to-left
+
+Recipes use logical properties (`margin-inline-start`, `padding-inline`, `inset-inline-end`), so layouts mirror when the page sets `dir="rtl"`. Icons that point a direction, such as a chevron in a breadcrumb, flip with it.
+
+## What the app owns
+
+The components cannot know what your content means. These are the app's to get right:
+
+- **Name every control that has no visible text.** An icon-only Button needs `aria-label`. An Input needs a `Label`, or `aria-label` where the design has no visible label.
+- **Give each page one `h1`** and headings in order below it. Components that draw a title, such as `CardTitle`, take a `render` prop, so the heading level can follow the page.
+- **Write link and button text that makes sense alone.** "Read the changelog", not "Click here".
+- **Say what went wrong in errors.** Field errors from `Field` and `Form` are tied to their input with `aria-describedby`; the message itself is yours.
+- **Announce changes that happen out of view.** A toast is announced as a status; a result count that changes after a filter needs its own live region.
+- **Keep the reading order.** CSS order and grid placement do not change the order a screen reader follows.
+
+## How it is checked
+
+- **axe on every story.** Every Storybook story in this repository runs axe in CI. A story that breaks a rule fails the build.
+- **Keyboard contracts.** Each interactive pattern has a contract in `@atom63/ui-foundation` that lists its roles and keys, taken from the WAI-ARIA Authoring Practices. CI plays the keys against the stories bound to it and checks where focus goes.
+- **axe on every docs page.** `check:docs-routes` opens each page of this site on a desktop in light mode and on a phone in dark mode, and fails on an axe violation, more than one `h1`, horizontal overflow or a console error.
+- **Static checks.** `check:craft` reports focus styles on `:focus` instead of `:focus-visible` (`focus-visible`), focus rings drawn as shadows (`focus-ring-outline`), left and right properties where logical ones belong (`physical-properties`) and literal colors (`raw-color`).
+
+Automated checks find about a third of real problems. Test new screens with a keyboard alone and with a screen reader (VoiceOver on macOS and iOS, NVDA on Windows) before release.
+
+## SwiftUI
+
+`Atom63UI` components keep the native accessibility of the SwiftUI views they wrap and add:
+
+- **VoiceOver.** Labels and traits for custom controls, and announcements for changes such as a toast or a loading state.
+- **Dynamic Type.** Text scales with the person's size setting. Controls whose layout would break at the largest sizes, such as a toggle row, switch to a stacked layout at accessibility sizes.
+- **Increase Contrast.** Fields and borders read `colorSchemeContrast` and draw stronger edges when it is on.
+- **Reduce Motion.** Components follow it through `.atomMotionPreference(.system)`, the default.

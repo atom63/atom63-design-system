@@ -1,0 +1,51 @@
+# Foundations
+
+Foundations are the decisions every component shares: color, surfaces, type, radius, depth, layering, motion, states and accessibility. They are written once as tokens, and the React components, the SwiftUI components and the Figma library all read the same values.
+
+## How tokens are layered
+
+Each value passes through three layers:
+
+| Layer | Holds | Example | Read by |
+| --- | --- | --- | --- |
+| **Foundation** | The raw palette and scales | a blue step, the space unit | The layers above |
+| **Semantics** | A job in the interface | `--a63-surface-page`, `--a63-text-primary`, `--a63-action-primary` | App code and recipes |
+| **Contracts** | A seam shared by a family of components | `--a63-control-height-md`, `--a63-control-shadow` | Component recipes and themes |
+
+Naming the job rather than the value is what lets one component work in every theme. `--a63-action-primary` is blue in one brand and green in another, light in one mode and dark in the other; the Button that reads it never changes. App code reads public semantic tokens; `atom63 token <name>` says whether a token is public.
+
+## Axes
+
+Tokens resolve against settings stamped on an ancestor element, usually `<html>`. Each is independent of the others. The ones most apps set are:
+
+- **Theme**: the visual language (`modern`, `aqua`, `retro`, `terminal`).
+- **Brand**: the accent color.
+- **Mode**: light or dark. See [Dark mode](/docs/dark-mode).
+- **Density**: regular or compact spacing for controls and rows.
+
+Surface, radius, type scale, font and input are axes too. [Theme axes](/docs/theming) explains what each one changes; the [theme builder](/themes) lets you try them.
+
+## The foundations
+
+| Foundation | What it decides |
+| --- | --- |
+| [Colors](/docs/colors) | The palette, the semantic roles built on it, and the foreground and background pairs that hold contrast. |
+| [Surface model](/docs/surface-model) | What reads as the page, a contained object or something floating above, and which edge (border, fill or shadow) marks each. |
+| [Typography](/docs/typography) | One responsive type scale for app panels, docs prose and display type, with the font roles. |
+| [Radius](/docs/radius) | Every corner from one anchor and a multiplier, so the whole system rounds or squares together. |
+| [Effects](/docs/effects) | The shadow and blur scale, used only where something truly floats. |
+| [Z-index](/docs/z-index) | One ordered scale of layers for shells, menus, dialogs and overlays. |
+| [Motion](/docs/motion) | Durations and easings, what each animation is for, and how it behaves under reduced motion. |
+| [Interaction states](/docs/interaction-states) | How hover, press, focus, selection, disabled, invalid and loading look across components. |
+| [Accessibility](/docs/accessibility) | What the components guarantee for keyboard, focus, targets, contrast and motion, and what the app owns. |
+
+## Using them in your own UI
+
+The rules for app code are short:
+
+- Take every color, space, radius, shadow and duration from a token. A literal value ignores the theme, the brand, the mode and the density.
+- Paint text with `--a63-text-*` tokens and backgrounds with surface and fill tokens.
+- Give each element one boundary: a border, a fill or a shadow, not two.
+- Never branch on the mode; let the tokens resolve it.
+
+`atom63 rules` lists all of them with their reasons, and [Designing in code](/docs/designing-in-code) shows how they play out on a screen.

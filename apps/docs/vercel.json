@@ -219,6 +219,16 @@
       "statusCode": 301
     },
     {
+      "source": "/foundations/foundation-accessibility",
+      "destination": "/docs/accessibility",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-accessibility.md",
+      "destination": "/docs/accessibility.md",
+      "statusCode": 301
+    },
+    {
       "source": "/foundations/foundation-colors",
       "destination": "/docs/colors",
       "statusCode": 301
@@ -266,6 +276,16 @@
     {
       "source": "/foundations/foundation-motion.md",
       "destination": "/docs/motion.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-overview",
+      "destination": "/docs/foundations",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-overview.md",
+      "destination": "/docs/foundations.md",
       "statusCode": 301
     },
     {
@@ -419,6 +439,16 @@
       "statusCode": 301
     },
     {
+      "source": "/start/start-cli",
+      "destination": "/docs/cli",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-cli.md",
+      "destination": "/docs/cli.md",
+      "statusCode": 301
+    },
+    {
       "source": "/start/start-installation",
       "destination": "/docs/installation",
       "statusCode": 301
@@ -429,6 +459,36 @@
       "statusCode": 301
     },
     {
+      "source": "/start/start-installation-nextjs",
+      "destination": "/docs/installation-nextjs",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-installation-nextjs.md",
+      "destination": "/docs/installation-nextjs.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-installation-swiftui",
+      "destination": "/docs/installation-swiftui",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-installation-swiftui.md",
+      "destination": "/docs/installation-swiftui.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-installation-vite",
+      "destination": "/docs/installation-vite",
+      "statusCode": 301
+    },
+    {
+      "source": "/start/start-installation-vite.md",
+      "destination": "/docs/installation-vite.md",
+      "statusCode": 301
+    },
+    {
       "source": "/themes/theme-builder",
       "destination": "/themes",
       "statusCode": 301
@@ -436,6 +496,16 @@
     {
       "source": "/themes/theme-builder.md",
       "destination": "/themes.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-dark-mode",
+      "destination": "/docs/dark-mode",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-dark-mode.md",
+      "destination": "/docs/dark-mode.md",
       "statusCode": 301
     },
     {
