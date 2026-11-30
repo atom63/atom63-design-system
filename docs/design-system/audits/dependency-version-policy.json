@@ -16,7 +16,8 @@
     "@atom63/inform",
     "@atom63/agent",
     "@atom63/widgets",
-    "@atom63/cli"
+    "@atom63/cli",
+    "@atom63/create"
   ],
   "packages": [
     {
@@ -118,6 +119,13 @@
         "@modelcontextprotocol/server": "2.4.0",
         "zod": "^4.6.7"
       }
+    },
+    {
+      "name": "@atom63/create",
+      "version": "0.1.0-beta.1",
+      "dir": "packages/create",
+      "peerDependencies": {},
+      "dependencies": { "@atom63/cli": "workspace:*" }
     }
   ],
   "workspacePeerDependencies": {
