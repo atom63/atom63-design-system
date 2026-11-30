@@ -753,7 +753,7 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses browser image loading and DOM fallback composition.",
-        "The square shape and the ring are web-only for now."
+        "The square shape, the ring and the fallback hue are web-only for now."
       ],
       "swiftUI": [
         "Uses native image decoding and SwiftUI loading phases.",

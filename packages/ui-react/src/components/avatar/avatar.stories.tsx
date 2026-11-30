@@ -10,7 +10,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Sparkles } from 'lucide-react'
+import { Sparkles, Wallet } from 'lucide-react'
 import type { CSSProperties } from 'react'
 
 const meta = {
@@ -69,6 +69,32 @@ export const IconFallback: Story = {
           </AvatarFallback>
         </Avatar>
       ))}
+    </div>
+  ),
+}
+
+/* A hue tints the fallback with a category colour: a workspace or app mark in
+   a sidebar header, or initials told apart by colour. */
+export const Hues: Story = {
+  render: () => (
+    <div style={{ alignItems: 'center', display: 'flex', gap: 16 }}>
+      <Avatar hue="blue" shape="square">
+        <AvatarFallback>
+          <Wallet aria-hidden />
+        </AvatarFallback>
+      </Avatar>
+      <Avatar hue="green">
+        <AvatarFallback>AO</AvatarFallback>
+      </Avatar>
+      <Avatar hue="amber">
+        <AvatarFallback>MC</AvatarFallback>
+      </Avatar>
+      <Avatar hue="violet">
+        <AvatarFallback>LS</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>NB</AvatarFallback>
+      </Avatar>
     </div>
   ),
 }
