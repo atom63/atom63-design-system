@@ -111,7 +111,7 @@ export function robotsTxt(): string {
  * Gives every docs page its own title, description and canonical URL: a
  * `virtual:atom63-page-meta` module the client applies on navigation, and,
  * in the build, one HTML file per route (`/themes/theme-builder.html`, served
- * as `/themes/theme-builder`) whose head already carries them, so link
+ * as `/themes`) whose head already carries them, so link
  * previews and crawlers see the page rather than the site. Each docs page
  * also gets a social card (`/og/<route>.png`) with its area, title and
  * description; the landing page keeps the brand card. Also writes

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "atom63",
-  "homepage": "https://system.atom63.io/patterns/pattern-templates",
+  "homepage": "https://system.atom63.io/blocks",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
@@ -41,7 +41,7 @@
           "safe area"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/app-view/app-view.tsx",
@@ -83,7 +83,7 @@
           "prompt"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/chat-page/chat-page.tsx",
@@ -124,7 +124,7 @@
           "app shell"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/dashboard-page/dashboard-page.tsx",
@@ -172,7 +172,7 @@
           "search"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/list-page/list-page-data.ts",
@@ -217,7 +217,7 @@
           "app shell"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/onboarding-page/onboarding-page.tsx",
@@ -259,7 +259,7 @@
           "prose"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/reading-page/reading-page.tsx",
@@ -300,7 +300,7 @@
           "app shell"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/settings-page/settings-page.tsx",
@@ -336,7 +336,7 @@
           "validation"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/pages/sign-in-page/sign-in-page.tsx",
@@ -369,7 +369,7 @@
           "recent"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/activity-list/activity-list.tsx",
@@ -408,7 +408,7 @@
           "avatar"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/app-shell/app-shell.tsx",
@@ -442,7 +442,7 @@
           "form"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/auth-card/auth-card.tsx",
@@ -483,7 +483,7 @@
           "suggestions"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/chat-panel/chat-panel.tsx",
@@ -519,7 +519,7 @@
           "results"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/data-table-section/data-table-section.tsx",
@@ -552,7 +552,7 @@
           "view"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/detail-panel/detail-panel.tsx",
@@ -584,7 +584,7 @@
           "first run"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/empty-state/empty-state.tsx",
@@ -616,7 +616,7 @@
           "table"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/filter-bar/filter-bar.tsx",
@@ -651,7 +651,7 @@
           "first run"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/getting-started-checklist/getting-started-checklist.tsx",
@@ -682,7 +682,7 @@
           "toolbar"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/page-header/page-header.tsx",
@@ -717,7 +717,7 @@
           "danger zone"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/settings-section/settings-section.tsx",
@@ -751,7 +751,7 @@
           "loading"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/stat-row/stat-row.tsx",
@@ -783,7 +783,7 @@
           "bottom bar"
         ]
       },
-      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/patterns/pattern-templates",
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
       "files": [
         {
           "path": "templates/blocks/tab-bar/tab-bar.tsx",

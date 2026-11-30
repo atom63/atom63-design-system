@@ -40,7 +40,7 @@ The default `@atom63/styles` entry imports:
 tokens → contracts → themes → os → animations → utils
 ```
 
-Token, contract and theme declarations sit in two cascade layers: tokens and contracts in `a63.tokens`, themes in `a63.themes`, which wins over it. The layers come after Tailwind's (`@layer theme, base, components, utilities, a63.tokens, a63.themes;`), and a consumer's unlayered CSS beats them all; see [Extend Atom63](/themes/theme-extending). OS follows as a peer layer with separate `--a63-os-*` ownership; it should not compete for theme contract values.
+Token, contract and theme declarations sit in two cascade layers: tokens and contracts in `a63.tokens`, themes in `a63.themes`, which wins over it. The layers come after Tailwind's (`@layer theme, base, components, utilities, a63.tokens, a63.themes;`), and a consumer's unlayered CSS beats them all; see [Extend Atom63](/themes/extending). OS follows as a peer layer with separate `--a63-os-*` ownership; it should not compete for theme contract values.
 
 Tailwind, compatibility aliases, and renderer recipes are opt-in consumer layers. Atom63 apps currently use this order:
 

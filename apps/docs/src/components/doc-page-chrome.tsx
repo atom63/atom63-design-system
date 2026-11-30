@@ -39,6 +39,7 @@ export function DocBreadcrumb({
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         <li>
           <Link
+            activeOptions={{ exact: true }}
             className="rounded-sm transition-colors hover:text-foreground"
             to={pathForDoc(area)}
           >
@@ -86,6 +87,7 @@ function FooterNavLink({
 
   return (
     <Link
+      activeOptions={{ exact: true }}
       className={clsx(
         'group flex flex-col gap-1 rounded-lg border p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
         docNavSurface,

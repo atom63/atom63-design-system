@@ -38263,6 +38263,6 @@
         "loading": "Label keeps its width; the spinner overlays it."
       }
     },
-    "docsPath": "/components/component-button"
+    "docsPath": "/components/button"
   }
 }

@@ -5,65 +5,33 @@ import {
   DOC_AREA_IDS,
   DOC_AREA_LABELS,
   DOC_AREAS,
-  DOC_NAV_DOMAIN_IDS,
-  DOC_NAV_DOMAINS,
   getAllDocEntries,
   getDocNavigation,
   isAuthoredPageSlug,
   isDocAreaId,
-  navDomainForArea,
   PAGES,
 } from './doc-pages'
-import { resolveDocTarget } from './doc-routing'
+import { pathForSlug, resolveDocTarget } from './doc-routing'
 import { componentCatalogItems, componentDocSlug } from './component-catalog'
 import { LEGACY_DOC_SLUG_ALIASES, labelFromSlug } from './doc-taxonomy'
 
 describe('DOC_AREA_IDS', () => {
-  it('contains the six reader-facing knowledge areas', () => {
-    expect([...DOC_AREA_IDS]).toEqual([
-      'start',
-      'architecture',
-      'foundations',
-      'themes',
-      'components',
-      'patterns',
-    ])
-  })
-})
-
-describe('navigation domains', () => {
-  it('compresses six content areas into two global contexts', () => {
-    expect([...DOC_NAV_DOMAIN_IDS]).toEqual(['system', 'components'])
-    expect(DOC_NAV_DOMAINS.system.areaIds).toEqual([
-      'start',
-      'foundations',
-      'themes',
-      'patterns',
-      'architecture',
-    ])
-    expect(DOC_NAV_DOMAINS.system.defaultArea).toBe('start')
-    expect(navDomainForArea('themes')).toBe('system')
-    expect(navDomainForArea('components')).toBe('components')
+  it('has one area per top navigation entry', () => {
+    expect([...DOC_AREA_IDS]).toEqual(['docs', 'components', 'blocks', 'themes'])
   })
 })
 
 describe('DOC_AREA_DEFAULTS', () => {
-  it('each area has a default slug', () => {
-    expect(DOC_AREA_DEFAULTS.architecture).toBe('architecture-overview')
-    expect(DOC_AREA_DEFAULTS.foundations).toBe('foundation-designing-in-code')
-    expect(DOC_AREA_DEFAULTS.themes).toBe('theme-overview')
-    expect(DOC_AREA_DEFAULTS.components).toBe('component-overview')
-    expect(DOC_AREA_DEFAULTS.patterns).toBe('pattern-layout')
-  })
-})
-
-describe('DOC_AREA_LABELS', () => {
-  it('each area has a label', () => {
-    expect(DOC_AREA_LABELS.architecture).toBe('Architecture')
-    expect(DOC_AREA_LABELS.foundations).toBe('Foundations')
-    expect(DOC_AREA_LABELS.themes).toBe('Themes')
-    expect(DOC_AREA_LABELS.components).toBe('Components')
-    expect(DOC_AREA_LABELS.patterns).toBe('Patterns')
+  it('each area opens on its first page', () => {
+    expect(DOC_AREA_DEFAULTS).toEqual({
+      blocks: 'pattern-templates',
+      components: 'component-overview',
+      docs: 'home',
+      themes: 'theme-builder',
+    })
+    for (const id of DOC_AREA_IDS) {
+      expect(DOC_AREAS[id].sections[0]?.items[0]?.slug).toBe(DOC_AREA_DEFAULTS[id])
+    }
   })
 })
 
@@ -74,52 +42,44 @@ describe('isDocAreaId', () => {
     }
   })
 
-  it('returns false for invalid values', () => {
+  it('returns false for old and invalid values', () => {
     expect(isDocAreaId('system')).toBe(false)
+    expect(isDocAreaId('start')).toBe(false)
     expect(isDocAreaId('unknown')).toBe(false)
     expect(isDocAreaId(undefined)).toBe(false)
   })
 })
 
 describe('areaForSlug', () => {
-  it('maps home and get-started pages to start', () => {
-    expect(areaForSlug('home')).toBe('start')
-    expect(areaForSlug('start-installation')).toBe('start')
-  })
-
-  it('maps architecture pages to architecture', () => {
-    expect(areaForSlug('architecture-overview')).toBe('architecture')
-  })
-
-  it('maps foundation pages to foundations', () => {
-    expect(areaForSlug('foundation-colors')).toBe('foundations')
-  })
-
-  it('maps theme pages to themes', () => {
-    expect(areaForSlug('theme-overview')).toBe('themes')
-    expect(areaForSlug('theme-system')).toBe('themes')
-  })
-
-  it('maps component contracts to components', () => {
-    expect(areaForSlug('component-overview')).toBe('components')
+  it('places pages by their sidebar, not their prefix', () => {
+    expect(areaForSlug('home')).toBe('docs')
+    expect(areaForSlug('architecture-changelog')).toBe('docs')
+    expect(areaForSlug('foundation-colors')).toBe('docs')
+    expect(areaForSlug('pattern-inform')).toBe('docs')
+    expect(areaForSlug('decision-adr-0005-themes-as-axes')).toBe('docs')
+    expect(areaForSlug('foundation-personalization')).toBe('themes')
+    expect(areaForSlug('architecture-appearance-ui')).toBe('themes')
+    expect(areaForSlug('pattern-templates')).toBe('blocks')
     expect(areaForSlug('component-button')).toBe('components')
-    expect(areaForSlug('component-contract')).toBe('components')
-  })
-
-  it('maps pattern pages to patterns', () => {
-    expect(areaForSlug('pattern-layout')).toBe('patterns')
+    expect(areaForSlug('component-sidebar')).toBe('components')
   })
 })
 
 describe('DOC_AREAS', () => {
-  it('has keys for all reader-facing areas', () => {
+  it('has keys for all areas', () => {
     expect(Object.keys(DOC_AREAS).sort()).toEqual([...DOC_AREA_IDS].sort())
   })
 
-  it('groups supporting sections under their conceptual areas', () => {
-    expect(DOC_AREAS.foundations.sections.map(section => section.title)).toEqual(['Foundations'])
+  it('groups each sidebar into its sections', () => {
+    expect(DOC_AREAS.docs.sections.map(section => section.title)).toEqual([
+      'Get started',
+      'Guides',
+      'Foundations',
+      'Packages',
+      'Architecture',
+    ])
     expect(DOC_AREAS.components.sections.map(section => section.title)).toEqual([
-      'Contract',
+      'Overview',
       'Actions',
       'Forms and selection',
       'Navigation',
@@ -127,8 +87,8 @@ describe('DOC_AREAS', () => {
       'Content and surfaces',
       'Feedback and utilities',
     ])
-    expect(DOC_AREAS.themes.sections.map(section => section.title)).toEqual(['Theme architecture'])
-    expect(DOC_AREAS.patterns.sections.map(section => section.title)).toEqual(['Patterns'])
+    expect(DOC_AREAS.themes.sections.map(section => section.title)).toEqual(['Themes'])
+    expect(DOC_AREAS.blocks.sections.map(section => section.title)).toEqual(['Blocks'])
   })
 
   it('each area has required properties', () => {
@@ -137,20 +97,51 @@ describe('DOC_AREAS', () => {
       expect(area.id).toBe(id)
       expect(area.label).toBe(DOC_AREA_LABELS[id])
       expect(area.defaultSlug).toBe(DOC_AREA_DEFAULTS[id])
-      expect(area).toHaveProperty('sections')
-      expect(area).toHaveProperty('startLabel')
     }
-  })
-
-  it('labels area entry pages from their canonical page titles', () => {
-    expect(DOC_AREAS.foundations.startLabel).toBe('Designing in code')
-    expect(DOC_AREAS.patterns.startLabel).toBe('Page layout')
-    expect(DOC_AREAS.themes.startLabel).toBe('Overview')
   })
 })
 
-describe('legacy area URLs', () => {
-  it('resolve to the new conceptual area without losing the requested page', () => {
+describe('page addresses', () => {
+  it('drop the slug prefix', () => {
+    expect(pathForSlug('home')).toBe('/docs')
+    expect(pathForSlug('start-installation')).toBe('/docs/installation')
+    expect(pathForSlug('foundation-colors')).toBe('/docs/colors')
+    expect(pathForSlug('architecture-overview')).toBe('/docs/architecture')
+    expect(pathForSlug('decision-adrs')).toBe('/docs/decisions')
+    expect(pathForSlug('component-overview')).toBe('/components')
+    expect(pathForSlug('component-button')).toBe('/components/button')
+    expect(pathForSlug('pattern-templates')).toBe('/blocks')
+    expect(pathForSlug('theme-builder')).toBe('/themes')
+    expect(pathForSlug('theme-overview')).toBe('/themes/overview')
+    expect(pathForSlug('foundation-personalization')).toBe('/themes/personalization')
+  })
+
+  it('are unique and resolve back to their page', () => {
+    const paths = Object.keys(PAGES).map(pathForSlug)
+    expect(new Set(paths).size).toBe(paths.length)
+    for (const slug of Object.keys(PAGES)) {
+      const [, area, segment] = pathForSlug(slug).split('/')
+      expect(resolveDocTarget(area, segment)).toEqual({ area: areaForSlug(slug), slug })
+    }
+  })
+})
+
+describe('old addresses', () => {
+  it('still open the page they named', () => {
+    expect(resolveDocTarget('components', 'component-button').slug).toBe('component-button')
+    expect(resolveDocTarget('start', 'start-installation').slug).toBe('start-installation')
+    expect(resolveDocTarget('start').slug).toBe('home')
+    expect(resolveDocTarget('patterns').slug).toBe('pattern-layout')
+    expect(resolveDocTarget('foundations').slug).toBe('foundation-designing-in-code')
+    expect(resolveDocTarget('architecture').slug).toBe('architecture-overview')
+    expect(resolveDocTarget('system').slug).toBe('home')
+    expect(resolveDocTarget('foundations', 'foundation-personalization')).toEqual({
+      area: 'themes',
+      slug: 'foundation-personalization',
+    })
+  })
+
+  it('follow the older slug aliases', () => {
     expect(resolveDocTarget('architecture', 'architecture-component-contract')).toEqual({
       area: 'components',
       slug: 'component-contract',
@@ -160,20 +151,20 @@ describe('legacy area URLs', () => {
       slug: 'theme-system',
     })
     expect(resolveDocTarget('architecture', 'architecture-implementation-status')).toEqual({
-      area: 'foundations',
+      area: 'themes',
       slug: 'foundation-personalization',
     })
     const movedThemePages = [
-      ['theme-button', 'components', 'component-button'],
-      ['theme-button-group', 'components', 'component-button-group'],
-      ['theme-input', 'components', 'component-input'],
-      ['theme-menu-popup', 'components', 'component-dropdown-menu'],
-      ['theme-segment-control', 'components', 'component-segmented-control'],
-      ['theme-tabs', 'components', 'component-tabs'],
+      ['theme-button', 'component-button'],
+      ['theme-button-group', 'component-button-group'],
+      ['theme-input', 'component-input'],
+      ['theme-menu-popup', 'component-dropdown-menu'],
+      ['theme-segment-control', 'component-segmented-control'],
+      ['theme-tabs', 'component-tabs'],
     ] as const
-    for (const [legacySlug, area, canonicalSlug] of movedThemePages) {
+    for (const [legacySlug, canonicalSlug] of movedThemePages) {
       expect(resolveDocTarget('themes', legacySlug)).toEqual({
-        area,
+        area: 'components',
         slug: canonicalSlug,
       })
     }
@@ -183,7 +174,7 @@ describe('legacy area URLs', () => {
 describe('site home navigation', () => {
   it('keeps the home page searchable and leads into installation', () => {
     expect(getAllDocEntries().some(entry => entry.slug === 'home')).toBe(true)
-    expect(getDocNavigation('start', 'home').next?.slug).toBe('start-installation')
+    expect(getDocNavigation('docs', 'home').next?.slug).toBe('start-installation')
   })
 })
 

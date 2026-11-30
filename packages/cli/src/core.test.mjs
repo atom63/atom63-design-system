@@ -619,7 +619,7 @@ describe('component', () => {
 
   it('records each component docs route, as the docs site builds it', () => {
     const button = index.components.find(entry => entry.slug === 'button')
-    assert.equal(button.route, '/components/component-button')
+    assert.equal(button.route, '/components/button')
   })
 
   it('suggests the closest slug when one is missing', () => {

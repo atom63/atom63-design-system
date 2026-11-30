@@ -18,15 +18,12 @@ import {
 } from '../src/lib/component-docs'
 import {
   areaForSlug,
-  DOC_AREA_DEFAULTS,
+  areaSectionSlugs,
   DOC_AREA_IDS,
   DOC_AREA_LABELS,
-  DOC_AREA_SECTIONS,
   type DocAreaId,
   labelFromSlug,
-  parsePageSection,
   pathForDoc,
-  sortSlugs,
 } from '../src/lib/doc-taxonomy'
 import { mdxBlockPropsMarkdown } from '../src/lib/mdx-block-props'
 import { mdxToMarkdown } from '../src/lib/mdx-to-markdown'
@@ -59,23 +56,13 @@ export async function readEntries(pagesDir: string): Promise<DocEntry[]> {
   }
 
   const entries = new Map<string, DocEntry>()
-  entries.set('home', {
-    area: 'start',
-    label: 'Design system home',
-    route: '/start',
-    slug: 'home',
-  })
   for (const slug of slugs) {
-    if (slug === 'home') {
-      continue
-    }
-
     const area = areaForSlug(slug)
     const componentItem = componentCatalogItems.find(item => componentDocSlug(item.slug) === slug)
     entries.set(slug, {
       area,
       componentSlug: discoveredSlugs.has(slug) ? undefined : componentItem?.slug,
-      label: labelFromSlug(slug),
+      label: slug === 'home' ? 'Design system home' : labelFromSlug(slug),
       route: pathForDoc(area, slug),
       slug,
     })
@@ -91,30 +78,18 @@ export async function readEntries(pagesDir: string): Promise<DocEntry[]> {
     }
   }
 
-  append('home')
+  // The sidebar's reading order, area by area; the component catalog follows the Components sections.
   for (const area of DOC_AREA_IDS) {
-    append(DOC_AREA_DEFAULTS[area])
-
-    for (const [section] of DOC_AREA_SECTIONS[area]) {
-      const sectionSlugs = slugs.filter(slug => parsePageSection(slug) === section)
-      if (section === 'component') {
-        const catalogSlugs = new Set(componentCatalogItems.map(item => componentDocSlug(item.slug)))
-        for (const slug of sortSlugs(
-          section,
-          sectionSlugs.filter(slug => !catalogSlugs.has(slug))
-        )) {
-          append(slug)
-        }
-        for (const group of componentCatalogGroups) {
-          for (const item of group.items) {
-            append(componentDocSlug(item.slug))
-          }
-        }
-        continue
-      }
-
-      for (const slug of sortSlugs(section, sectionSlugs)) {
+    for (const section of areaSectionSlugs(area, slugs)) {
+      for (const slug of section.slugs) {
         append(slug)
+      }
+    }
+    if (area === 'components') {
+      for (const group of componentCatalogGroups) {
+        for (const item of group.items) {
+          append(componentDocSlug(item.slug))
+        }
       }
     }
   }
@@ -126,7 +101,7 @@ export async function readEntries(pagesDir: string): Promise<DocEntry[]> {
   return ordered
 }
 
-/** `/` -> `/index.md`, `/components/component-button` -> `/components/component-button.md` */
+/** `/` -> `/index.md`, `/components/button` -> `/components/button.md` */
 export function markdownRoute(route: string): string {
   return route === '/' ? '/index.md' : `${route}.md`
 }
@@ -244,7 +219,7 @@ export async function buildLlmsTxt(
   return `# ${SITE_TITLE}\n\n> ${SITE_SUMMARY}\n\n${sections.join('\n\n')}\n`
 }
 
-/** Route (`/components/component-button`) -> page slug, mirroring `pathForDoc`. */
+/** Route (`/components/button`) -> page slug, mirroring `pathForDoc`. */
 function slugForMarkdownRequest(url: string, entries: DocEntry[]): string | null {
   return entries.find(entry => markdownRoute(entry.route) === url)?.slug ?? null
 }
