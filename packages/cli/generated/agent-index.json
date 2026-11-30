@@ -2275,9 +2275,9 @@
        "declaration": "var body: some View { get }"
       },
       {
-       "name": "init(intent:)",
+       "name": "init(intent:label:)",
        "kind": "init",
-       "declaration": "init(intent: AtomSyncIntent)"
+       "declaration": "init(intent: AtomSyncIntent, label: String? = nil)"
       }
      ]
     },
@@ -2632,7 +2632,12 @@
       {
        "name": "systemImage",
        "kind": "property",
-       "declaration": "let systemImage: String"
+       "declaration": "let systemImage: String?"
+      },
+      {
+       "name": "defaultDuration",
+       "kind": "type.property",
+       "declaration": "static let defaultDuration: Duration"
       },
       {
        "name": "id",
@@ -2640,9 +2645,14 @@
        "declaration": "let id: UUID"
       },
       {
-       "name": "init(id:message:systemImage:variant:)",
+       "name": "init(id:message:tone:systemImage:variant:duration:)",
        "kind": "init",
-       "declaration": "init(id: UUID = UUID(), message: String, systemImage: String = \"checkmark.circle.fill\", variant: AtomToastVariant = .standard)"
+       "declaration": "init(id: UUID = UUID(), message: String, tone: AtomToastTone = .default, systemImage: String? = nil, variant: AtomToastVariant = .standard, duration: Duration? = AtomToast.defaultDuration)"
+      },
+      {
+       "name": "tone",
+       "kind": "property",
+       "declaration": "let tone: AtomToastTone"
       },
       {
        "name": "message",
@@ -2653,6 +2663,51 @@
        "name": "variant",
        "kind": "property",
        "declaration": "let variant: AtomToastVariant"
+      },
+      {
+       "name": "duration",
+       "kind": "property",
+       "declaration": "let duration: Duration?"
+      }
+     ]
+    },
+    {
+     "name": "AtomToastTone",
+     "kind": "enum",
+     "declaration": "enum AtomToastTone",
+     "source": "packages/ui-ios/Sources/Atom63UI/AtomToast.swift",
+     "summary": "What the toast reports. Mirrors the web Toaster's `tones`: `default` shows no symbol unless you pass one, `loading` shows a spinner, and the others show the semantic symbol of their tone.",
+     "component": null,
+     "members": [
+      {
+       "name": "info",
+       "kind": "enum.case",
+       "declaration": "case info"
+      },
+      {
+       "name": "error",
+       "kind": "enum.case",
+       "declaration": "case error"
+      },
+      {
+       "name": "default",
+       "kind": "enum.case",
+       "declaration": "case `default`"
+      },
+      {
+       "name": "loading",
+       "kind": "enum.case",
+       "declaration": "case loading"
+      },
+      {
+       "name": "success",
+       "kind": "enum.case",
+       "declaration": "case success"
+      },
+      {
+       "name": "warning",
+       "kind": "enum.case",
+       "declaration": "case warning"
       }
      ]
     },
@@ -2661,7 +2716,7 @@
      "kind": "enum",
      "declaration": "enum AtomToastVariant",
      "source": "packages/ui-ios/Sources/Atom63UI/AtomToast.swift",
-     "summary": "The toast's look. Mirrors the web Toaster's `variant` axis: `standard` is the material capsule with the symbol before the message; `inverse` is a capsule in the inverse colours (dark in light mode, light in dark mode) with the symbol after the message, for a short status such as \"Scheduling message…\".",
+     "summary": "The toast's look. Mirrors the web Toaster's `variant` axis: `standard` is a card on the panel surface with the symbol before the message; `inverse` is a capsule in the inverse colours (dark in light mode, light in dark mode) with the symbol after the message, for a short status such as \"Scheduling message…\".",
      "component": null,
      "members": [
       {
@@ -2673,6 +2728,26 @@
        "name": "standard",
        "kind": "enum.case",
        "declaration": "case standard"
+      }
+     ]
+    },
+    {
+     "name": "AtomToastView",
+     "kind": "struct",
+     "declaration": "struct AtomToastView",
+     "source": "packages/ui-ios/Sources/Atom63UI/AtomToast.swift",
+     "summary": "One toast, without the presentation. `atomToast(_:)` shows it at the top of a view and dismisses it; use the view directly to show a toast in place, as a catalog or a preview does.",
+     "component": null,
+     "members": [
+      {
+       "name": "body",
+       "kind": "property",
+       "declaration": "var body: some View { get }"
+      },
+      {
+       "name": "init(_:)",
+       "kind": "init",
+       "declaration": "init(_ toast: AtomToast)"
       }
      ]
     },
@@ -3286,7 +3361,7 @@
      "kind": "struct",
      "declaration": "struct AtomWidgetGrid",
      "source": "packages/ui-ios/Sources/Atom63UI/AtomWidget.swift",
-     "summary": "Square cells, `columns` across, sized by the grid's width. Each child takes the cells of its `atomWidgetSize` and fills the first gap it fits in, row by row, as a widget board does.",
+     "summary": "Square cells, `columns` across, sized by the grid's width. Each child takes the cells of its `atomWidgetSize` and fills the first gap it fits in, row by row, as a widget board does. A row grows past one cell only when a tile's content does not fit, as at accessibility text sizes.",
      "component": null,
      "members": [
       {
