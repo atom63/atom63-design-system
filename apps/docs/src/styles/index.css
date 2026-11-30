@@ -405,6 +405,19 @@ body {
   max-width: none;
 }
 
+/* The workspace frame already draws the page edge, so a wide page drops the
+   reading card: one boundary, not a card nested inside a frame. */
+.docs-reader-layout-wide .docs-reader-column {
+  padding: 0;
+}
+
+.docs-reader-layout-wide .docs-reader-surface {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
 /* Prose on a wide page keeps a readable line length. */
 .docs-reader-layout-wide .docs-page-flow :is(p, ul, ol):not([class]) {
   max-width: 72ch;
