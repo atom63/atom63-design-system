@@ -651,6 +651,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage: 'Use it for an unknown wait; use Progress when completion can be measured.',
     usageExports: ['Spinner'],
   },
+  spot: {
+    relatedSlugs: ['empty', 'art-plate', 'item'],
+    summary:
+      'Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.',
+    usage:
+      'Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.',
+    usageExports: ['Spot'],
+  },
   stat: {
     relatedSlugs: ['card', 'amount', 'chart', 'badge'],
     summary:
@@ -924,6 +932,7 @@ export const componentCatalogGroups = [
       'scroll-area',
       'scrollable-list',
       'separator',
+      'spot',
       'stat',
       'table',
     ]),

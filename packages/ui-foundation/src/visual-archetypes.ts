@@ -153,6 +153,7 @@ export const visualArchetypes = {
       'LayeredScene',
       'Chart',
       'Stat',
+      'Spot',
     ],
     contracts: ['surface'],
   },

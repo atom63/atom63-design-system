@@ -5405,6 +5405,86 @@ export type SpinnerVisualArchetype = (typeof spinnerVisualArchetypes)[number];
 export const spinnerVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export type SpotAspect = (typeof spotAspects)[number];
+
+// @public (undocumented)
+export const spotAspects: readonly ["square", "wide"];
+
+// @public (undocumented)
+export type SpotComposition = (typeof spotCompositions)[number];
+
+// @public (undocumented)
+export const spotCompositions: readonly ["orbit", "stack", "scatter"];
+
+// @public (undocumented)
+export interface SpotContract {
+    // (undocumented)
+    aspects: readonly SpotAspect[];
+    // (undocumented)
+    compositions: readonly SpotComposition[];
+    // (undocumented)
+    defaultAspect: SpotAspect;
+    // (undocumented)
+    defaultComposition: SpotComposition;
+    // (undocumented)
+    defaultPlate: SpotPlate;
+    // (undocumented)
+    hues: readonly SpotHue[];
+    // (undocumented)
+    plates: readonly SpotPlate[];
+    // (undocumented)
+    slots: readonly SpotSlot[];
+    // (undocumented)
+    states: readonly SpotState[];
+    // (undocumented)
+    visualArchetypes: readonly SpotVisualArchetype[];
+}
+
+// @public (undocumented)
+export const spotContract: {
+    defaultComposition: "orbit";
+    compositions: readonly ["orbit", "stack", "scatter"];
+    defaultAspect: "square";
+    aspects: readonly ["square", "wide"];
+    defaultPlate: "muted";
+    plates: readonly ["muted", "none"];
+    hues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+    slots: readonly ["spot", "spot-shape", "spot-mark"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type SpotHue = (typeof spotHues)[number];
+
+// @public (undocumented)
+export const spotHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+
+// @public (undocumented)
+export type SpotPlate = (typeof spotPlates)[number];
+
+// @public (undocumented)
+export const spotPlates: readonly ["muted", "none"];
+
+// @public (undocumented)
+export type SpotSlot = (typeof spotSlots)[number];
+
+// @public (undocumented)
+export const spotSlots: readonly ["spot", "spot-shape", "spot-mark"];
+
+// @public (undocumented)
+export type SpotState = (typeof spotStates)[number];
+
+// @public (undocumented)
+export const spotStates: readonly ["rest"];
+
+// @public (undocumented)
+export type SpotVisualArchetype = (typeof spotVisualArchetypes)[number];
+
+// @public (undocumented)
+export const spotVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
 export interface StatContract {
     // (undocumented)
     defaultTone: StatTone;
@@ -6314,7 +6394,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot"];
         readonly contracts: readonly ["surface"];
     };
 };

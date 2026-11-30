@@ -80,6 +80,7 @@
 @import '../components/chart/chart.css' layer(components);
 @import '../components/tab-bar/tab-bar.css' layer(components);
 @import '../components/stat/stat.css' layer(components);
+@import '../components/spot/spot.css' layer(components);
 @import '../media/image.css' layer(components);
 /* Document-level ::view-transition pseudos — deliberately unlayered so they are
    not outranked by an app's own transition rules. */

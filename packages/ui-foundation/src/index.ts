@@ -1210,6 +1210,26 @@ export type {
 export { selectionTokenSlots } from './components/selection'
 export type { SelectionTokenSlot } from './components/selection'
 export {
+  spotAspects,
+  spotCompositions,
+  spotContract,
+  spotHues,
+  spotPlates,
+  spotSlots,
+  spotStates,
+  spotVisualArchetypes,
+} from './components/spot/spot-contract'
+export type {
+  SpotAspect,
+  SpotComposition,
+  SpotContract,
+  SpotHue,
+  SpotPlate,
+  SpotSlot,
+  SpotState,
+  SpotVisualArchetype,
+} from './components/spot/spot-contract'
+export {
   statContract,
   statDirections,
   statSlots,
