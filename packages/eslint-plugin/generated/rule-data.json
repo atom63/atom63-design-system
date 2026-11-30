@@ -1665,202 +1665,268 @@
       "tier": "internal"
     },
     "--a63-category-amber": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-amber-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-amber-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-blue": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-blue-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-blue-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-cyan": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-cyan-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-cyan-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-emerald": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-emerald-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-emerald-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-fuchsia": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-fuchsia-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-fuchsia-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-gray": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-gray-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-gray-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-green": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-green-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-green-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-indigo": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-indigo-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-indigo-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-lime": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-lime-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-lime-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-neutral": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-neutral-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-neutral-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-orange": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-orange-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-orange-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-pink": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-pink-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-pink-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-purple": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-purple-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-purple-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-red": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-red-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-red-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-rose": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-rose-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-rose-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-sky": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-sky-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-sky-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-slate": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-slate-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-slate-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-stone": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-stone-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-stone-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-teal": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-teal-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-teal-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-violet": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-violet-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-violet-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-yellow": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-yellow-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-yellow-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-zinc": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-zinc-subtle": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-category-zinc-subtle-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-chart-1": {
       "tier": "public"

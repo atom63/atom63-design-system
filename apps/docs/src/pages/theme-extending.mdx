@@ -6,7 +6,7 @@ A product makes Atom63 its own through tokens, not through new component variant
 
 ## What you can change
 
-There are {publicTokenCount} public tokens, in five groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
+There are {publicTokenCount} public tokens, in six groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
 
 ### Semantic roles
 
@@ -37,6 +37,12 @@ Set by the platform and `UIProvider`. Read them for layout; do not override them
 For controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.
 
 <PublicTokenTable group="media" />
+
+### Category palette
+
+For content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.
+
+<PublicTokenTable group="category" />
 
 ## How to override
 
