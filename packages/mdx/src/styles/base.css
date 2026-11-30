@@ -261,8 +261,11 @@
      overlay scrollbars are invisible at rest, so the last column just looks cut
      off. The two `local` layers ride the content and cover the two `scroll`
      layers whenever that edge is flush — so the cue appears only on the side
-     that actually has more table, and nothing shows when the table fits. */
-  .mdx-table-wrapper [data-slot='table-container'] {
+     that actually has more table. Chromium does not let the `local` covers hide
+     the `scroll` shadows on a container that has nothing to scroll, so the
+     layers apply only while the Table reports `data-overflowing`; a table that
+     fits shows no cue at all. */
+  .mdx-table-wrapper [data-slot='table-container'][data-overflowing] {
     background-image:
       linear-gradient(to right, var(--a63-surface-page), transparent 2rem),
       linear-gradient(to left, var(--a63-surface-page), transparent 2rem),

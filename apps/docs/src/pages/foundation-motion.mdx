@@ -64,6 +64,17 @@ Motion should confirm state without destabilizing layout. For example, a toggle 
 
 The rule: animate the smallest thing that communicates the state change.
 
+### Every element enters and exits, both ways
+
+When one view hands over to another inside the same container, such as a command list turning into a chat, a list opening its detail, or one tab panel replacing another, look at it element by element. Each element that leaves needs an exit, each element that arrives needs an entry, and the reverse trip needs the same care as the forward one: the way back is where a missing entry usually hides.
+
+- **Exits are short and do not stagger.** What leaves should get out of the way: fade it out on `fast` or quicker.
+- **Entries fade or rise in.** Opacity plus a small upward offset (`--a63-space-1`) on `standard`. Groups may stagger top to bottom, but cap the stagger so the last group does not wait.
+- **Overlap the exit and the entry.** Keep the leaving view mounted as a layer while the arriving one comes in, so the container is never empty. An empty frame between two views reads as a load.
+- **Reduced motion swaps instantly.** End each phase on a timer rather than `animationend`, so nothing waits for an animation that never plays.
+
+Review a transition from recorded frames of both directions, not from the forward trip alone.
+
 ## Reduced motion
 
 The shared motion bridge zeros control feedback, overlay, and swipe-dismiss durations under `prefers-reduced-motion: reduce`. Component recipes also provide local alternatives; meaningful activity indicators slow down rather than disappearing. Do not use a global animation kill:
@@ -103,3 +114,4 @@ When reviewing motion, ask:
 3. Does it respect `prefers-reduced-motion`?
 4. Is the duration short enough for repeated use?
 5. Is the smallest meaningful element moving?
+6. In a transition between views, does every element that leaves have an exit and every element that arrives have an entry, in both directions?
