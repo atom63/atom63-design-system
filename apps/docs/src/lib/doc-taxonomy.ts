@@ -87,6 +87,16 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
       ],
     },
     {
+      title: 'Theming',
+      slugs: [
+        'theme-overview',
+        'theme-system',
+        'foundation-personalization',
+        'architecture-appearance-ui',
+        'theme-extending',
+      ],
+    },
+    {
       title: 'Packages',
       slugs: [
         'pattern-inform',
@@ -105,19 +115,7 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
   ],
   components: [{ title: 'Overview', slugs: ['component-overview', 'component-contract'] }],
   blocks: [{ title: 'Blocks', slugs: ['pattern-templates'] }],
-  themes: [
-    {
-      title: 'Themes',
-      slugs: [
-        'theme-builder',
-        'theme-overview',
-        'theme-system',
-        'foundation-personalization',
-        'architecture-appearance-ui',
-        'theme-extending',
-      ],
-    },
-  ],
+  themes: [{ title: 'Themes', slugs: ['theme-builder'] }],
 }
 
 export const DOC_AREA_DEFAULTS: Record<DocAreaId, string> = {
@@ -135,6 +133,12 @@ export const DOC_AREA_LABELS: Record<DocAreaId, string> = {
 }
 
 export const DOC_AREA_IDS = ['docs', 'components', 'blocks', 'themes'] as const
+
+/**
+ * Areas that are one full-width page (a gallery or a tool) rather than a set
+ * of pages to read, so they have no sidebar.
+ */
+export const SIDEBARLESS_AREAS: ReadonlySet<DocAreaId> = new Set(['blocks', 'themes'])
 
 /** The page an old area address (`/start`, `/patterns`) opened. */
 export const LEGACY_DOC_AREA_DEFAULTS: Record<LegacyDocAreaId, string> = {
@@ -163,6 +167,8 @@ const ADDRESS_SLUG_OVERRIDES: Record<string, string> = {
   'decision-adrs': 'decisions',
   'pattern-layout': 'page-layout',
   'pattern-templates': 'templates',
+  'theme-overview': 'theming',
+  'theme-system': 'theme-system',
 }
 
 const SECTION_PREFIXES: Array<[string, PageSection]> = [

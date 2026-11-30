@@ -101,7 +101,7 @@ mode and focus rings keep working.
 | `font` | `sans`, `serif`, `mono`, `pixel` | The type personality |
 
 `src/components/site-layout.tsx` stamps them as `data-a63-*` attributes; the
-[personalization page](https://system.atom63.io/themes/personalization) lists every
+[personalization page](https://system.atom63.io/docs/personalization) lists every
 axis.
 
 ### Theme and mode

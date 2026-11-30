@@ -29,6 +29,15 @@ const OLD_AREA_PREFIXES: Array<[string, OldArea]> = [
   ['theme-', 'themes'],
 ]
 
+/** Short addresses that later moved to another area, with the page each one opens. */
+const MOVED_SHORT_ADDRESSES: Record<string, string> = {
+  '/themes/appearance-ui': 'architecture-appearance-ui',
+  '/themes/extending': 'theme-extending',
+  '/themes/overview': 'theme-overview',
+  '/themes/personalization': 'foundation-personalization',
+  '/themes/system': 'theme-system',
+}
+
 /** Pages that left the site for the repository. */
 const RETIRED_PAGES: Record<string, string> = {
   'decision-roadmap': 'docs/design-system/roadmap-next.md',
@@ -80,6 +89,9 @@ export function legacyRedirects(authoredSlugs: Iterable<string>): Redirect[] {
     }
   }
   add('/components/component-overview', pathForSlug('component-overview'))
+  for (const [source, slug] of Object.entries(MOVED_SHORT_ADDRESSES)) {
+    add(source, pathForSlug(slug))
+  }
 
   for (const [slug, repoPath] of Object.entries(RETIRED_PAGES)) {
     redirects.push({
