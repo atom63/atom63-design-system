@@ -165,7 +165,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // hold, and the zoom guard) takes it to 111.1, so it moves to 112.
 // ItemGroupLabel,
 // ItemGroupDescription and ItemMedia `hue` take it to 112.2, so it moves to 113.
-const gzipBudgetBytes = 113 * 1024
+// The AppearancePanel theme preview cards and type scale readout (#460), on top
+// of AppView `barDividers` and the TabBar badge, take it to 113.1, so it moves
+// to 114.
+const gzipBudgetBytes = 114 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

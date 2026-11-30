@@ -1,7 +1,13 @@
 'use client'
 
 import type * as React from 'react'
-import { FontPreview, ModePreview, RadiusPreview, TypeScalePreview } from './appearance-previews'
+import {
+  FontPreview,
+  ModePreview,
+  RadiusPreview,
+  ThemePreview,
+  TypeScalePreview,
+} from './appearance-previews'
 import { AppearanceSection } from './appearance-section'
 import {
   BRAND_OPTIONS,
@@ -97,10 +103,15 @@ export function AppearancePanel({
         )}
         {has('theme') && (
           <AppearanceSection title="Theme">
-            <SegmentedTokenControl
+            <VisualChoiceControl
+              columns={4}
               label="Theme"
               onChange={controller.setTheme}
-              options={THEME_OPTIONS}
+              options={THEME_OPTIONS.map(o => ({
+                id: o.id,
+                name: o.name,
+                renderVisual: () => <ThemePreview theme={o.id} />,
+              }))}
               value={state.theme}
             />
           </AppearanceSection>
@@ -135,9 +146,13 @@ export function AppearancePanel({
           />
         )}
         {has('typeScale') && (
-          <AppearanceSection title="Type scale">
+          <AppearanceSection
+            title="Type scale"
+            value={TYPE_SCALE_OPTIONS.find(o => o.id === state.typeScale)?.name}
+          >
             <VisualChoiceControl
               columns={4}
+              hideLabels
               label="Type scale"
               onChange={controller.setTypeScale}
               options={TYPE_SCALE_OPTIONS.map(o => ({

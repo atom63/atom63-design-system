@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { AppearancePanel } from './appearance-panel'
@@ -53,7 +53,7 @@ describe('AppearancePanel', () => {
   it('drives the controller setter for an axis', () => {
     const setTheme = vi.fn()
     render(<AppearancePanel controller={makeController({ setTheme })} />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Aqua' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Aqua' }))
     expect(setTheme).toHaveBeenCalledWith('aqua')
   })
 
@@ -67,11 +67,26 @@ describe('AppearancePanel', () => {
     render(
       <AppearancePanel
         controller={makeController()}
-        sections={['theme', 'brand', 'surface', 'os', 'iconTheme']}
+        sections={['brand', 'surface', 'os', 'iconTheme']}
       />
     )
-    for (const name of ['Theme', 'Primary', 'Surface', 'System', 'Icons']) {
+    for (const name of ['Primary', 'Surface', 'System', 'Icons']) {
       expect(screen.getByRole('radiogroup', { name })).toBeTruthy()
     }
+  })
+
+  it('shows each theme as a named preview card', () => {
+    render(<AppearancePanel controller={makeController()} sections={['theme']} />)
+    const group = screen.getByRole('group', { name: 'Theme' })
+    for (const name of ['Modern', 'Aqua', 'Retro', 'Terminal']) {
+      expect(within(group).getByRole('button', { name })).toBeTruthy()
+    }
+  })
+
+  it('reads out the type scale, whose cards show only a preview', () => {
+    render(<AppearancePanel controller={makeController()} sections={['typeScale']} />)
+    const value = document.querySelector('[data-slot="appearance-section-value"]')
+    expect(value?.textContent).toBe('Normal')
+    expect(screen.getByRole('button', { name: 'Comfortable' })).toBeTruthy()
   })
 })
