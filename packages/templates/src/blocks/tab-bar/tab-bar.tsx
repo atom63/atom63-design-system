@@ -5,7 +5,7 @@ export const template = {
   kind: 'block',
   title: 'Tab bar',
   description:
-    'The bottom navigation of a phone app: four or five destinations as an icon over a label, the current one marked with aria-current. Pass it to the AppView tabBar slot, which gives it the bottom safe-area inset.',
+    'The bottom navigation of a phone app: four or five destinations as an icon over a label, the current one marked with `aria-current`. Pass it to the `AppView` `tabBar` slot, which gives it the bottom safe-area inset.',
   category: 'layout',
   tags: ['tab bar', 'bottom navigation', 'mobile', 'phone', 'app', 'navigation', 'bottom bar'],
   readiness: 'draft',

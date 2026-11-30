@@ -448,9 +448,12 @@ body {
     padding: 0;
   }
 
+  /* The page actions stick at --a63-space-3 from the top, so the column starts
+     there too and the breadcrumb row lines up with the table-of-contents
+     button instead of sitting above it. */
   .docs-reader-surface {
     --docs-reader-inline-padding: var(--a63-space-4);
-    padding: 0 var(--docs-reader-inline-padding) var(--a63-space-6);
+    padding: var(--a63-space-3) var(--docs-reader-inline-padding) var(--a63-space-6);
   }
 
   .docs-page-meta {

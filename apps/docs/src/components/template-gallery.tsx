@@ -51,6 +51,23 @@ function useTemplateSource(id: string, enabled: boolean): string | null {
   return source
 }
 
+/** A template description marks code with backticks, as Markdown does; render those spans as inline code. */
+function DescriptionText({ text }: { text: string }) {
+  return text.split('`').map((part, index) =>
+    index % 2 === 1 ? (
+      <code
+        className="mdx-inline-code px-1 py-0.5 font-mono text-xs leading-snug font-medium"
+        // A fixed split of a static string: the order never changes.
+        key={index}
+      >
+        {part}
+      </code>
+    ) : (
+      part
+    )
+  )
+}
+
 function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
   const titleId = useId()
   const { isDark } = useTheme()
@@ -71,7 +88,9 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
             {entry.readiness === 'ready' ? 'Ready' : 'Draft'}
           </Badge>
         </div>
-        <p className="m-0 max-w-3xl text-sm text-muted-foreground">{entry.description}</p>
+        <p className="m-0 max-w-3xl text-sm text-muted-foreground">
+          <DescriptionText text={entry.description} />
+        </p>
       </div>
       <Tabs onValueChange={value => setTab(String(value))} value={tab}>
         <div className="flex flex-wrap items-center justify-between gap-2">
