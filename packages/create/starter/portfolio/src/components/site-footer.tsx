@@ -1,3 +1,5 @@
+import { DestinationLink } from '@atom63/ui-react'
+
 import { portfolio } from '../portfolio.config'
 
 export function SiteFooter() {
@@ -10,20 +12,15 @@ export function SiteFooter() {
         </p>
         <ul className="flex flex-wrap items-center gap-4">
           <li>
-            <a className="hover:text-foreground transition-colors" href={`mailto:${email}`}>
+            <DestinationLink href={`mailto:${email}`} kind="internal" tone="muted">
               Email
-            </a>
+            </DestinationLink>
           </li>
           {links.map(link => (
             <li key={link.href}>
-              <a
-                className="hover:text-foreground transition-colors"
-                href={link.href}
-                rel="noreferrer"
-                target="_blank"
-              >
+              <DestinationLink href={link.href} kind="external" tone="muted">
                 {link.label}
-              </a>
+              </DestinationLink>
             </li>
           ))}
         </ul>

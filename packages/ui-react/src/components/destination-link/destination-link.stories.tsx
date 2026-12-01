@@ -48,6 +48,23 @@ export const Inline: Story = {
   },
 }
 
+/* Muted: footer and meta links that rest with the secondary text around them
+   and come to full contrast on hover. */
+export const Muted: Story = {
+  args: { href: '#internal', kind: 'internal' },
+  render: () => (
+    <p style={{ color: 'var(--a63-text-secondary)', display: 'flex', gap: 16, margin: 0 }}>
+      <span>Ada Lovelace · Portfolio</span>
+      <DestinationLink href="mailto:ada@example.com" kind="internal" tone="muted">
+        Email
+      </DestinationLink>
+      <DestinationLink href="https://example.com" kind="external" tone="muted">
+        GitHub
+      </DestinationLink>
+    </p>
+  ),
+}
+
 export const Themes: Story = {
   args: { href: '#internal', kind: 'internal' },
   render: () => (

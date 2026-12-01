@@ -14,6 +14,21 @@ function RouterLink({ children, href, ...props }: ComponentProps<'a'>) {
 }
 
 describe('DestinationLink', () => {
+  it('rests in the neutral tone by default and takes tone="muted"', () => {
+    render(
+      <>
+        <DestinationLink href="/a" kind="internal">
+          Neutral
+        </DestinationLink>
+        <DestinationLink href="/b" kind="internal" tone="muted">
+          Muted
+        </DestinationLink>
+      </>
+    )
+    expect(screen.getByRole('link', { name: 'Neutral' })).toHaveAttribute('data-tone', 'neutral')
+    expect(screen.getByRole('link', { name: 'Muted' })).toHaveAttribute('data-tone', 'muted')
+  })
+
   it('carries the link recipe class and merges a consumer class', () => {
     render(
       <DestinationLink className="extra" href="/projects" kind="internal">

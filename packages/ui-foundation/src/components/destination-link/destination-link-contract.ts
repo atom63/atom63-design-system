@@ -5,6 +5,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const destinationKinds = ['internal', 'external'] as const
 export const destinationLinkVariants = ['plain', 'inline'] as const
+export const destinationLinkTones = ['neutral', 'muted'] as const
 export const destinationLinkStates = ['rest', 'focus-visible'] as const
 export const destinationLinkSlots = ['destination-link', 'destination-indicator'] as const
 export const destinationLinkVisualArchetypes = [
@@ -13,13 +14,16 @@ export const destinationLinkVisualArchetypes = [
 
 export type DestinationKind = (typeof destinationKinds)[number]
 export type DestinationLinkVariant = (typeof destinationLinkVariants)[number]
+export type DestinationLinkTone = (typeof destinationLinkTones)[number]
 export type DestinationLinkState = (typeof destinationLinkStates)[number]
 export type DestinationLinkSlot = (typeof destinationLinkSlots)[number]
 export type DestinationLinkVisualArchetype = (typeof destinationLinkVisualArchetypes)[number]
 
 export interface DestinationLinkContract {
   defaultVariant: DestinationLinkVariant
+  defaultTone: DestinationLinkTone
   variants: readonly DestinationLinkVariant[]
+  tones: readonly DestinationLinkTone[]
   kinds: readonly DestinationKind[]
   slots: readonly DestinationLinkSlot[]
   states: readonly DestinationLinkState[]
@@ -28,7 +32,9 @@ export interface DestinationLinkContract {
 
 export const destinationLinkContract = {
   defaultVariant: 'plain',
+  defaultTone: 'neutral',
   variants: destinationLinkVariants,
+  tones: destinationLinkTones,
   kinds: destinationKinds,
   slots: destinationLinkSlots,
   states: destinationLinkStates,

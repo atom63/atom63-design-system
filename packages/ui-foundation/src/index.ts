@@ -533,6 +533,7 @@ export {
   destinationLinkContract,
   destinationLinkSlots,
   destinationLinkStates,
+  destinationLinkTones,
   destinationLinkVisualArchetypes,
 } from './components/destination-link'
 export type {
@@ -540,6 +541,7 @@ export type {
   DestinationLinkContract,
   DestinationLinkSlot,
   DestinationLinkState,
+  DestinationLinkTone,
   DestinationLinkVisualArchetype,
 } from './components/destination-link'
 export {

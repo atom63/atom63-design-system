@@ -4,7 +4,8 @@
  * indicator, and the surface around it carries the cue. The `inline` variant
  * is a text link in running prose, drawn like the system's other links (field
  * and empty descriptions, Button `link`) with an underline. Both get primary
- * text, accent text on hover, and an outline focus ring. An unset variant is
+ * text, accent text on hover, and an outline focus ring; `tone="muted"` rests
+ * in secondary text and comes to primary on hover. An unset variant is
  * `plain`, so only `[data-variant='inline']` draws the underline.
  */
 
@@ -21,6 +22,16 @@
 
 .a63-DestinationLink:hover {
   color: var(--a63-text-accent);
+}
+
+/* Muted rests with the text around it and comes to full contrast on hover,
+   like a muted ghost Button, rather than jumping to the accent. */
+.a63-DestinationLink[data-tone='muted'] {
+  color: var(--a63-text-secondary);
+}
+
+.a63-DestinationLink[data-tone='muted']:hover {
+  color: var(--a63-text-primary);
 }
 
 .a63-DestinationLink:focus-visible {
