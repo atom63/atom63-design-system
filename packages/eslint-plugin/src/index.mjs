@@ -9,10 +9,14 @@
  *   import atom63 from '@atom63/eslint-plugin'
  *   export default [...atom63.configs.recommended]
  */
+import { readFileSync } from 'node:fs'
+
 import * as craft from './rules/craft.mjs'
 import * as escapes from './rules/escapes.mjs'
 import noDeprecatedValue from './rules/no-deprecated-value.mjs'
 import * as warnings from './rules/warnings.mjs'
+
+const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 
 const rules = {
   'no-raw-control': escapes.noRawControl,
@@ -56,7 +60,7 @@ const jsxRules = [
 const warningRules = ['single-primary', 'ghost-needs-tone']
 
 const plugin = {
-  meta: { name: '@atom63/eslint-plugin', version: '0.0.0' },
+  meta: { name: '@atom63/eslint-plugin', version: manifest.version },
   rules,
   configs: {},
 }

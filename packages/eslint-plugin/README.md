@@ -7,7 +7,7 @@ The rules report what the design system's own checks find: `check:craft` and the
 benchmark call the same functions (`src/core`), so a consumer's lint and the benchmark's escape
 count agree.
 
-Not published yet. It runs inside this repository while the first rules settle.
+Published on npm under the `beta` tag: `pnpm add -D @atom63/eslint-plugin@beta`.
 
 ```js
 // eslint.config.js
@@ -30,33 +30,34 @@ shareable config from a plugin, so list the rules you want:
 
 ## Configs
 
-- `recommended`: every rule as a warning, so an existing codebase can adopt it and lower its count.
+- `recommended`: the craft and escape rules as errors, the two Button warnings as warnings. Pair
+  it with a baseline so an existing codebase passes today and can only get better.
 - `strict`: every rule as an error.
-- `migrate`: only `no-deprecated-value`, as an error, for a codemod pass before an upgrade.
+- `migrate`: every rule as a warning, for a first look at a codebase before any baseline exists.
 
 Each config is an array: the craft rules apply to `js/jsx/mjs/ts/tsx/mts` files, the JSX rules to
 `jsx/tsx`.
 
 ## Rules
 
-| Rule | Reports | Same as |
-| --- | --- | --- |
-| `no-raw-control` | An interactive HTML element (`<button>`, `<a>`, `<input>`, …) where the system has a component. An element passed as a component's `render` prop passes. | replication `raw-control` |
-| `no-component-override` | A `className` on an Atom63 component that repaints, resizes or reshapes what its recipe owns. | replication `component-override` |
-| `no-reach-in-selector` | A Tailwind arbitrary variant (`[&_svg]:`, `data-[…]:`) that styles a component's insides from outside. | replication `arbitrary-selector` |
-| `no-raw-value` | An arbitrary value (`p-[13px]`, `bg-[#123]`) that is not a token. | replication `arbitrary-value` |
-| `no-inline-style` | A `style` prop. | replication `inline-style` |
-| `raw-color` | A literal colour or colour keyword. | `check:craft` |
-| `physical-properties` | `left`/`right` properties and utilities where a logical one exists. | `check:craft` |
-| `focus-visible` | A focus style on `:focus` instead of `:focus-visible`. | `check:craft` |
-| `focus-ring-outline` | A focus ring drawn with `box-shadow` or `ring-*`. | `check:craft` |
-| `mode-branch` | Code that branches on light or dark mode. | `check:craft` |
-| `unknown-token` | An `--a63-*` name the token manifest does not have. | `check:craft` |
-| `token-role` | A text token used as a fill, or a fill token as text. | `check:craft` |
-| `internal-token` | An internal token read or written outside the design system; the message names the nearest public one. | `check:craft` |
-| `no-deprecated-value` | A contract axis value that is a deprecated alias (`size="default"` → `size="md"`). Autofixes. | contracts `deprecatedAliases` |
-| `single-primary` | More than one `variant="primary"` Button in a file. | vibe `multiple-primary` |
-| `ghost-needs-tone` | A `variant="ghost"` Button with no `tone`. | vibe `ghost-without-tone` |
+| Rule                    | Reports                                                                                                                                                  | Same as                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `no-raw-control`        | An interactive HTML element (`<button>`, `<a>`, `<input>`, …) where the system has a component. An element passed as a component's `render` prop passes. | replication `raw-control`        |
+| `no-component-override` | A `className` on an Atom63 component that repaints, resizes or reshapes what its recipe owns.                                                            | replication `component-override` |
+| `no-reach-in-selector`  | A Tailwind arbitrary variant (`[&_svg]:`, `data-[…]:`) that styles a component's insides from outside.                                                   | replication `arbitrary-selector` |
+| `no-raw-value`          | An arbitrary value (`p-[13px]`, `bg-[#123]`) that is not a token.                                                                                        | replication `arbitrary-value`    |
+| `no-inline-style`       | A `style` prop.                                                                                                                                          | replication `inline-style`       |
+| `raw-color`             | A literal colour or colour keyword.                                                                                                                      | `check:craft`                    |
+| `physical-properties`   | `left`/`right` properties and utilities where a logical one exists.                                                                                      | `check:craft`                    |
+| `focus-visible`         | A focus style on `:focus` instead of `:focus-visible`.                                                                                                   | `check:craft`                    |
+| `focus-ring-outline`    | A focus ring drawn with `box-shadow` or `ring-*`.                                                                                                        | `check:craft`                    |
+| `mode-branch`           | Code that branches on light or dark mode.                                                                                                                | `check:craft`                    |
+| `unknown-token`         | An `--a63-*` name the token manifest does not have.                                                                                                      | `check:craft`                    |
+| `token-role`            | A text token used as a fill, or a fill token as text.                                                                                                    | `check:craft`                    |
+| `internal-token`        | An internal token read or written outside the design system; the message names the nearest public one.                                                   | `check:craft`                    |
+| `no-deprecated-value`   | A contract axis value that is a deprecated alias (`size="default"` → `size="md"`). Autofixes.                                                            | contracts `deprecatedAliases`    |
+| `single-primary`        | More than one `variant="primary"` Button in a file.                                                                                                      | vibe `multiple-primary`          |
+| `ghost-needs-tone`      | A `variant="ghost"` Button with no `tone`.                                                                                                               | vibe `ghost-without-tone`        |
 
 ## Baseline
 
