@@ -16,5 +16,6 @@
 @import './primitives/widget-surface.css' layer(components);
 @import './primitives/widget-card.css' layer(components);
 @import './primitives/widget-avatar.css' layer(components);
+@import './primitives/widget-text.css' layer(components);
 @import './state/widget-state-feedback.css' layer(components);
 @import './runtime/widget-runtime.css' layer(components);

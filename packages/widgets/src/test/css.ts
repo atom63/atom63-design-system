@@ -15,6 +15,7 @@ export const STYLESHEETS = [
   'primitives/widget-surface',
   'primitives/widget-card',
   'primitives/widget-avatar',
+  'primitives/widget-text',
   'state/widget-state-feedback',
   'runtime/widget-runtime',
 ] as const

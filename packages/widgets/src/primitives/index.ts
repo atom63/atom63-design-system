@@ -23,6 +23,8 @@ export {
   WidgetShell,
 } from './widget-card'
 
+export { WidgetText, type WidgetTextProps, type WidgetTextTone } from './widget-text'
+
 export {
   WidgetSurface,
   WidgetSurfaceSizeProvider,

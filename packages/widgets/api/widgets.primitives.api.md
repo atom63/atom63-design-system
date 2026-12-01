@@ -8,6 +8,7 @@ import { CSSProperties } from 'react';
 import { HTMLAttributes } from 'react';
 import * as React_2 from 'react';
 import React__default from 'react';
+import { ReactElement } from 'react';
 import { ReactNode } from 'react';
 
 // Warning: (ae-forgotten-export) The symbol "WidgetSize" needs to be exported by the entry point index.d.ts
@@ -124,6 +125,24 @@ export function WidgetSurfaceSizeProvider(input: {
     children: ReactNode;
     size: WidgetSize;
 }): React_2.JSX.Element;
+
+// @public
+export function WidgetText(input: WidgetTextProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'style'> {
+    render?: ReactElement<{
+        className?: string;
+        style?: CSSProperties;
+    }>;
+    size?: WidgetSize;
+    tone?: WidgetTextTone;
+    // Warning: (ae-forgotten-export) The symbol "WidgetTypeRampRole" needs to be exported by the entry point index.d.ts
+    variant: WidgetTypeRampRole;
+}
+
+// @public (undocumented)
+export type WidgetTextTone = 'default' | 'muted';
 
 // (No @packageDocumentation comment for this package)
 
