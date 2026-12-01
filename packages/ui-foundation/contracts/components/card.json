@@ -7,6 +7,7 @@
     "paddings": ["none", "sm", "md", "lg"],
     "contentPaddings": ["none", "xs", "sm", "md", "lg"],
     "lineClamps": [1, 2, 3],
+    "labelTones": ["neutral", "muted"],
     "slots": [
       "card",
       "card-header",
@@ -32,6 +33,7 @@
   },
   "contract": {
     "defaultVariant": "default",
+    "defaultLabelTone": "neutral",
     "variants": {
       "$ref": "#/lists/variants"
     },
@@ -43,6 +45,9 @@
     },
     "lineClamps": {
       "$ref": "#/lists/lineClamps"
+    },
+    "labelTones": {
+      "$ref": "#/lists/labelTones"
     },
     "slots": {
       "$ref": "#/lists/slots"

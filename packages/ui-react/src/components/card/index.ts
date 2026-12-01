@@ -24,6 +24,7 @@ export type {
   CardDescriptionProps,
   CardFooterProps,
   CardHeaderProps,
+  CardLabelProps,
   CardMediaOverlayProps,
   CardMediaProps,
   CardProps,

@@ -38,6 +38,7 @@ import { ButtonSize } from '@atom63/ui-foundation';
 import { ButtonTone } from '@atom63/ui-foundation';
 import { ButtonVariant } from '@atom63/ui-foundation';
 import { CardContentPadding } from '@atom63/ui-foundation';
+import { CardLabelTone } from '@atom63/ui-foundation';
 import { CardLineClamp } from '@atom63/ui-foundation';
 import { CardPadding } from '@atom63/ui-foundation';
 import { CardVariant } from '@atom63/ui-foundation';
@@ -653,7 +654,12 @@ export type CardHeaderProps = useRender.ComponentProps<'div'> & {
 };
 
 // @public (undocumented)
-export function CardLabel(input: useRender.ComponentProps<'span'>): React$1.ReactElement;
+export function CardLabel(input: CardLabelProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type CardLabelProps = useRender.ComponentProps<'span'> & {
+    tone?: CardLabelTone;
+};
 
 // @public
 export const cardLinkClassName = "a63-CardLink";

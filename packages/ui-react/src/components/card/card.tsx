@@ -2,6 +2,7 @@
 
 import type {
   CardContentPadding,
+  CardLabelTone,
   CardLineClamp,
   CardPadding,
   CardVariant,
@@ -76,12 +77,22 @@ export function CardHeader({
   return useRender({ defaultTagName: 'div', props: mergeProps<'div'>(defaultProps, props), render })
 }
 
+export type CardLabelProps = useRender.ComponentProps<'span'> & {
+  /** `muted` rests the label in the secondary text color, for a kicker or meta line. @default 'neutral' */
+  tone?: CardLabelTone
+}
+
 export function CardLabel({
   className,
   render,
+  tone = cardContract.defaultLabelTone,
   ...props
-}: useRender.ComponentProps<'span'>): React.ReactElement {
-  const defaultProps = { className: cn('a63-Card-label', className), 'data-slot': 'card-label' }
+}: CardLabelProps): React.ReactElement {
+  const defaultProps = {
+    className: cn('a63-Card-label', className),
+    'data-slot': 'card-label',
+    'data-tone': tone,
+  }
   return useRender({
     defaultTagName: 'span',
     props: mergeProps<'span'>(defaultProps, props),

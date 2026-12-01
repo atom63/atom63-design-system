@@ -1166,7 +1166,11 @@ export interface CardContract {
     // (undocumented)
     contentPaddings: readonly CardContentPadding[];
     // (undocumented)
+    defaultLabelTone: CardLabelTone;
+    // (undocumented)
     defaultVariant: CardVariant;
+    // (undocumented)
+    labelTones: readonly CardLabelTone[];
     // (undocumented)
     lineClamps: readonly CardLineClamp[];
     // (undocumented)
@@ -1184,14 +1188,22 @@ export interface CardContract {
 // @public (undocumented)
 export const cardContract: {
     defaultVariant: "default";
+    defaultLabelTone: "neutral";
     variants: readonly ["default", "filled", "elevated", "ghost", "interactive", "overlay"];
     paddings: readonly ["none", "sm", "md", "lg"];
     contentPaddings: readonly ["none", "xs", "sm", "md", "lg"];
     lineClamps: readonly [1, 2, 3];
+    labelTones: readonly ["neutral", "muted"];
     slots: readonly ["card", "card-header", "card-label", "card-media", "card-media-overlay", "card-media-overlay-image", "card-media-overlay-scrim", "card-media-overlay-top-end", "card-media-overlay-top-right", "card-media-overlay-bottom", "card-media-overlay-icon-button", "card-content", "card-title", "card-description", "card-tags", "card-footer", "card-action", "card-cursor-label"];
     states: readonly ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"];
     visualArchetypes: readonly ["surface"];
 };
+
+// @public (undocumented)
+export type CardLabelTone = (typeof cardLabelTones)[number];
+
+// @public (undocumented)
+export const cardLabelTones: readonly ["neutral", "muted"];
 
 // @public (undocumented)
 export type CardLineClamp = (typeof cardLineClamps)[number];

@@ -45,7 +45,7 @@ export function WritingIndexPage() {
                   >
                     <Card variant="interactive">
                       <CardContent>
-                        <CardLabel className="text-muted-foreground">
+                        <CardLabel tone="muted">
                           {formatDate(post.date)}
                         </CardLabel>
                         <CardTitle>{post.title}</CardTitle>

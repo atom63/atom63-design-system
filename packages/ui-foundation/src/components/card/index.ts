@@ -2,6 +2,7 @@
 export {
   cardContentPaddings,
   cardContract,
+  cardLabelTones,
   cardLineClamps,
   cardPaddings,
   cardSlots,
@@ -12,6 +13,7 @@ export {
 export type {
   CardContentPadding,
   CardContract,
+  CardLabelTone,
   CardLineClamp,
   CardPadding,
   CardSlot,
