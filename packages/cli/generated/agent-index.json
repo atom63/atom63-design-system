@@ -15558,7 +15558,7 @@
   {
    "area": "docs",
    "label": "Extend Atom63",
-   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in five groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --radius-multiplier: 1.25;\n}\n```\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. React, SwiftUI, Figma, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in one renderer only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
+   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in six groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n### Category palette\n\nFor content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --radius-multiplier: 1.25;\n}\n```\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. React, SwiftUI, Figma, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in one renderer only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
    "route": "/docs/extending",
    "slug": "theme-extending"
   },
@@ -18734,8 +18734,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The amber category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18752,8 +18755,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet amber fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18770,8 +18776,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the amber subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18796,8 +18805,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The blue category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18814,8 +18826,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet blue fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18832,8 +18847,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the blue subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18858,8 +18876,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The cyan category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18876,8 +18897,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet cyan fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18894,8 +18918,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the cyan subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18920,8 +18947,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The emerald category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18938,8 +18968,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet emerald fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18956,8 +18989,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the emerald subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -18982,8 +19018,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The fuchsia category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19000,8 +19039,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet fuchsia fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19018,8 +19060,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the fuchsia subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19044,8 +19089,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The gray category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19062,8 +19110,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet gray fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19080,8 +19131,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the gray subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19106,8 +19160,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The green category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19124,8 +19181,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet green fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19142,8 +19202,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the green subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19168,8 +19231,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The indigo category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19186,8 +19252,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet indigo fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19204,8 +19273,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the indigo subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19230,8 +19302,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The lime category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19248,8 +19323,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet lime fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19266,8 +19344,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the lime subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19292,8 +19373,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The neutral category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19310,8 +19394,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet neutral fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19328,8 +19415,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the neutral subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19354,8 +19444,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The orange category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19372,8 +19465,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet orange fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19390,8 +19486,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the orange subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19416,8 +19515,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The pink category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19434,8 +19536,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet pink fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19452,8 +19557,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the pink subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19478,8 +19586,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The purple category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19496,8 +19607,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet purple fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19514,8 +19628,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the purple subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19540,8 +19657,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The red category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19558,8 +19678,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet red fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19576,8 +19699,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the red subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19602,8 +19728,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The rose category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19620,8 +19749,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet rose fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19638,8 +19770,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the rose subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19664,8 +19799,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The sky category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19682,8 +19820,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet sky fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19700,8 +19841,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the sky subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19726,8 +19870,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The slate category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19744,8 +19891,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet slate fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19762,8 +19912,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the slate subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19788,8 +19941,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The stone category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19806,8 +19962,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet stone fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19824,8 +19983,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the stone subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19850,8 +20012,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The teal category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19868,8 +20033,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet teal fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19886,8 +20054,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the teal subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19912,8 +20083,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The violet category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19930,8 +20104,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet violet fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19948,8 +20125,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the violet subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19974,8 +20154,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The yellow category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -19992,8 +20175,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet yellow fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -20010,8 +20196,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the yellow subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -20036,8 +20225,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "The zinc category hue, for marks, fills and illustration pieces that carry their own colour.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -20054,8 +20246,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "A quiet zinc fill behind category content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -20072,8 +20267,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "category",
+   "description": "Text and icons on the zinc subtle fill; holds AA contrast on it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {

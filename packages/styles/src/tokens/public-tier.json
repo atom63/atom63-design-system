@@ -1,5 +1,5 @@
 {
-  "$description": "The public token tier: the tokens a product or a coding agent may read and override to make Atom63 its own. scripts/generate-token-manifest.mjs stamps these tier=public and lifecycle=stable in the manifest and every other token tier=internal; check:craft warns when code outside the design system's own recipes reads or writes an internal token, or writes a read-only one. Keep this list at 64 tokens or fewer. See docs/design-system/token-optimization-plan.md (T1) and the docs page 'Extend Atom63'.",
+  "$description": "The public token tier: the tokens a product or a coding agent may read and override to make Atom63 its own. scripts/generate-token-manifest.mjs stamps these tier=public and lifecycle=stable in the manifest and every other token tier=internal; check:craft warns when code outside the design system's own recipes reads or writes an internal token, or writes a read-only one. Keep the tokens a product may override at 64 or fewer; read-only groups (environment, category) do not count, since a product reads them and never changes them. See docs/design-system/token-optimization-plan.md (T1) and the docs page 'Extend Atom63'.",
   "groups": [
     {
       "id": "roles",
@@ -265,6 +265,277 @@
         },
         "--a63-on-media-veil-strong": {
           "description": "A stronger shade laid over media."
+        }
+      }
+    },
+    {
+      "id": "category",
+      "label": "Category palette",
+      "description": "For content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. The hues follow the theme and the mode. Read them; do not override them, and mix two of them with color-mix() for another shade.",
+      "tokens": {
+        "--a63-category-amber": {
+          "description": "The amber category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-amber-subtle": {
+          "description": "A quiet amber fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-amber-subtle-foreground": {
+          "description": "Text and icons on the amber subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-blue": {
+          "description": "The blue category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-blue-subtle": {
+          "description": "A quiet blue fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-blue-subtle-foreground": {
+          "description": "Text and icons on the blue subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-cyan": {
+          "description": "The cyan category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-cyan-subtle": {
+          "description": "A quiet cyan fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-cyan-subtle-foreground": {
+          "description": "Text and icons on the cyan subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-emerald": {
+          "description": "The emerald category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-emerald-subtle": {
+          "description": "A quiet emerald fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-emerald-subtle-foreground": {
+          "description": "Text and icons on the emerald subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-fuchsia": {
+          "description": "The fuchsia category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-fuchsia-subtle": {
+          "description": "A quiet fuchsia fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-fuchsia-subtle-foreground": {
+          "description": "Text and icons on the fuchsia subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-gray": {
+          "description": "The gray category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-gray-subtle": {
+          "description": "A quiet gray fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-gray-subtle-foreground": {
+          "description": "Text and icons on the gray subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-green": {
+          "description": "The green category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-green-subtle": {
+          "description": "A quiet green fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-green-subtle-foreground": {
+          "description": "Text and icons on the green subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-indigo": {
+          "description": "The indigo category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-indigo-subtle": {
+          "description": "A quiet indigo fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-indigo-subtle-foreground": {
+          "description": "Text and icons on the indigo subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-lime": {
+          "description": "The lime category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-lime-subtle": {
+          "description": "A quiet lime fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-lime-subtle-foreground": {
+          "description": "Text and icons on the lime subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-neutral": {
+          "description": "The neutral category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-neutral-subtle": {
+          "description": "A quiet neutral fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-neutral-subtle-foreground": {
+          "description": "Text and icons on the neutral subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-orange": {
+          "description": "The orange category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-orange-subtle": {
+          "description": "A quiet orange fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-orange-subtle-foreground": {
+          "description": "Text and icons on the orange subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-pink": {
+          "description": "The pink category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-pink-subtle": {
+          "description": "A quiet pink fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-pink-subtle-foreground": {
+          "description": "Text and icons on the pink subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-purple": {
+          "description": "The purple category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-purple-subtle": {
+          "description": "A quiet purple fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-purple-subtle-foreground": {
+          "description": "Text and icons on the purple subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-red": {
+          "description": "The red category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-red-subtle": {
+          "description": "A quiet red fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-red-subtle-foreground": {
+          "description": "Text and icons on the red subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-rose": {
+          "description": "The rose category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-rose-subtle": {
+          "description": "A quiet rose fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-rose-subtle-foreground": {
+          "description": "Text and icons on the rose subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-sky": {
+          "description": "The sky category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-sky-subtle": {
+          "description": "A quiet sky fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-sky-subtle-foreground": {
+          "description": "Text and icons on the sky subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-slate": {
+          "description": "The slate category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-slate-subtle": {
+          "description": "A quiet slate fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-slate-subtle-foreground": {
+          "description": "Text and icons on the slate subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-stone": {
+          "description": "The stone category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-stone-subtle": {
+          "description": "A quiet stone fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-stone-subtle-foreground": {
+          "description": "Text and icons on the stone subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-teal": {
+          "description": "The teal category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-teal-subtle": {
+          "description": "A quiet teal fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-teal-subtle-foreground": {
+          "description": "Text and icons on the teal subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-violet": {
+          "description": "The violet category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-violet-subtle": {
+          "description": "A quiet violet fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-violet-subtle-foreground": {
+          "description": "Text and icons on the violet subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-yellow": {
+          "description": "The yellow category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-yellow-subtle": {
+          "description": "A quiet yellow fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-yellow-subtle-foreground": {
+          "description": "Text and icons on the yellow subtle fill; holds AA contrast on it.",
+          "readOnly": true
+        },
+        "--a63-category-zinc": {
+          "description": "The zinc category hue, for marks, fills and illustration pieces that carry their own colour.",
+          "readOnly": true
+        },
+        "--a63-category-zinc-subtle": {
+          "description": "A quiet zinc fill behind category content.",
+          "readOnly": true
+        },
+        "--a63-category-zinc-subtle-foreground": {
+          "description": "Text and icons on the zinc subtle fill; holds AA contrast on it.",
+          "readOnly": true
         }
       }
     }

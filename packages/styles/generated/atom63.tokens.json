@@ -65,7 +65,7 @@
     "declarations": 2339,
     "uniqueCssVariables": 1223,
     "figmaMappedDeclarations": 2272,
-    "publicCssVariables": 62
+    "publicCssVariables": 128
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -151,6 +151,336 @@
     "--a63-brand-950": {
       "group": "brand",
       "description": "Brand ramp step 950.",
+      "readOnly": true
+    },
+    "--a63-category-amber": {
+      "group": "category",
+      "description": "The amber category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-amber-subtle": {
+      "group": "category",
+      "description": "A quiet amber fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-amber-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the amber subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-blue": {
+      "group": "category",
+      "description": "The blue category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-blue-subtle": {
+      "group": "category",
+      "description": "A quiet blue fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-blue-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the blue subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-cyan": {
+      "group": "category",
+      "description": "The cyan category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-cyan-subtle": {
+      "group": "category",
+      "description": "A quiet cyan fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-cyan-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the cyan subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-emerald": {
+      "group": "category",
+      "description": "The emerald category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-emerald-subtle": {
+      "group": "category",
+      "description": "A quiet emerald fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-emerald-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the emerald subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-fuchsia": {
+      "group": "category",
+      "description": "The fuchsia category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-fuchsia-subtle": {
+      "group": "category",
+      "description": "A quiet fuchsia fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-fuchsia-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the fuchsia subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-gray": {
+      "group": "category",
+      "description": "The gray category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-gray-subtle": {
+      "group": "category",
+      "description": "A quiet gray fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-gray-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the gray subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-green": {
+      "group": "category",
+      "description": "The green category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-green-subtle": {
+      "group": "category",
+      "description": "A quiet green fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-green-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the green subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-indigo": {
+      "group": "category",
+      "description": "The indigo category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-indigo-subtle": {
+      "group": "category",
+      "description": "A quiet indigo fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-indigo-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the indigo subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-lime": {
+      "group": "category",
+      "description": "The lime category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-lime-subtle": {
+      "group": "category",
+      "description": "A quiet lime fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-lime-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the lime subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-neutral": {
+      "group": "category",
+      "description": "The neutral category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-neutral-subtle": {
+      "group": "category",
+      "description": "A quiet neutral fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-neutral-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the neutral subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-orange": {
+      "group": "category",
+      "description": "The orange category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-orange-subtle": {
+      "group": "category",
+      "description": "A quiet orange fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-orange-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the orange subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-pink": {
+      "group": "category",
+      "description": "The pink category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-pink-subtle": {
+      "group": "category",
+      "description": "A quiet pink fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-pink-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the pink subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-purple": {
+      "group": "category",
+      "description": "The purple category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-purple-subtle": {
+      "group": "category",
+      "description": "A quiet purple fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-purple-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the purple subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-red": {
+      "group": "category",
+      "description": "The red category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-red-subtle": {
+      "group": "category",
+      "description": "A quiet red fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-red-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the red subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-rose": {
+      "group": "category",
+      "description": "The rose category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-rose-subtle": {
+      "group": "category",
+      "description": "A quiet rose fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-rose-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the rose subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-sky": {
+      "group": "category",
+      "description": "The sky category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-sky-subtle": {
+      "group": "category",
+      "description": "A quiet sky fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-sky-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the sky subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-slate": {
+      "group": "category",
+      "description": "The slate category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-slate-subtle": {
+      "group": "category",
+      "description": "A quiet slate fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-slate-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the slate subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-stone": {
+      "group": "category",
+      "description": "The stone category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-stone-subtle": {
+      "group": "category",
+      "description": "A quiet stone fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-stone-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the stone subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-teal": {
+      "group": "category",
+      "description": "The teal category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-teal-subtle": {
+      "group": "category",
+      "description": "A quiet teal fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-teal-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the teal subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-violet": {
+      "group": "category",
+      "description": "The violet category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-violet-subtle": {
+      "group": "category",
+      "description": "A quiet violet fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-violet-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the violet subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-yellow": {
+      "group": "category",
+      "description": "The yellow category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-yellow-subtle": {
+      "group": "category",
+      "description": "A quiet yellow fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-yellow-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the yellow subtle fill; holds AA contrast on it.",
+      "readOnly": true
+    },
+    "--a63-category-zinc": {
+      "group": "category",
+      "description": "The zinc category hue, for marks, fills and illustration pieces that carry their own colour.",
+      "readOnly": true
+    },
+    "--a63-category-zinc-subtle": {
+      "group": "category",
+      "description": "A quiet zinc fill behind category content.",
+      "readOnly": true
+    },
+    "--a63-category-zinc-subtle-foreground": {
+      "group": "category",
+      "description": "Text and icons on the zinc subtle fill; holds AA contrast on it.",
       "readOnly": true
     },
     "--a63-chart-1": {
@@ -5181,8 +5511,8 @@
         "collection": "Semantic",
         "path": "category/amber"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-warning-500"],
       "scope": ":root"
     },
@@ -5197,8 +5527,8 @@
         "collection": "Semantic",
         "path": "category/amber/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-amber"],
       "scope": ":root"
     },
@@ -5214,8 +5544,8 @@
         "path": "category/amber/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-warning-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5231,8 +5561,8 @@
         "path": "category/amber/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-warning-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5247,8 +5577,8 @@
         "collection": "Semantic",
         "path": "category/amber/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-warning-400", "--color-warning-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5263,8 +5593,8 @@
         "collection": "Semantic",
         "path": "category/blue"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-blue-500"],
       "scope": ":root"
     },
@@ -5279,8 +5609,8 @@
         "collection": "Semantic",
         "path": "category/blue/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-blue"],
       "scope": ":root"
     },
@@ -5296,8 +5626,8 @@
         "path": "category/blue/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-blue-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5313,8 +5643,8 @@
         "path": "category/blue/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-blue-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5329,8 +5659,8 @@
         "collection": "Semantic",
         "path": "category/blue/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-blue-400", "--color-blue-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5345,8 +5675,8 @@
         "collection": "Semantic",
         "path": "category/cyan"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-cyan-500"],
       "scope": ":root"
     },
@@ -5361,8 +5691,8 @@
         "collection": "Semantic",
         "path": "category/cyan/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-cyan"],
       "scope": ":root"
     },
@@ -5378,8 +5708,8 @@
         "path": "category/cyan/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-cyan-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5395,8 +5725,8 @@
         "path": "category/cyan/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-cyan-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5411,8 +5741,8 @@
         "collection": "Semantic",
         "path": "category/cyan/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-cyan-400", "--color-cyan-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5427,8 +5757,8 @@
         "collection": "Semantic",
         "path": "category/emerald"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-emerald-500"],
       "scope": ":root"
     },
@@ -5443,8 +5773,8 @@
         "collection": "Semantic",
         "path": "category/emerald/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-emerald"],
       "scope": ":root"
     },
@@ -5460,8 +5790,8 @@
         "path": "category/emerald/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-emerald-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5477,8 +5807,8 @@
         "path": "category/emerald/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-emerald-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5493,8 +5823,8 @@
         "collection": "Semantic",
         "path": "category/emerald/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-emerald-400", "--color-emerald-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5509,8 +5839,8 @@
         "collection": "Semantic",
         "path": "category/fuchsia"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-fuchsia-500"],
       "scope": ":root"
     },
@@ -5525,8 +5855,8 @@
         "collection": "Semantic",
         "path": "category/fuchsia/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-fuchsia"],
       "scope": ":root"
     },
@@ -5542,8 +5872,8 @@
         "path": "category/fuchsia/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-fuchsia-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5559,8 +5889,8 @@
         "path": "category/fuchsia/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-fuchsia-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5575,8 +5905,8 @@
         "collection": "Semantic",
         "path": "category/fuchsia/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-fuchsia-400", "--color-fuchsia-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5591,8 +5921,8 @@
         "collection": "Semantic",
         "path": "category/gray"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-gray-500"],
       "scope": ":root"
     },
@@ -5607,8 +5937,8 @@
         "collection": "Semantic",
         "path": "category/gray/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-gray"],
       "scope": ":root"
     },
@@ -5624,8 +5954,8 @@
         "path": "category/gray/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-gray-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5641,8 +5971,8 @@
         "path": "category/gray/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-gray-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5657,8 +5987,8 @@
         "collection": "Semantic",
         "path": "category/gray/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-gray-400", "--color-gray-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5673,8 +6003,8 @@
         "collection": "Semantic",
         "path": "category/green"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-green-500"],
       "scope": ":root"
     },
@@ -5689,8 +6019,8 @@
         "collection": "Semantic",
         "path": "category/green/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-green"],
       "scope": ":root"
     },
@@ -5706,8 +6036,8 @@
         "path": "category/green/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-green-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5723,8 +6053,8 @@
         "path": "category/green/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-green-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5739,8 +6069,8 @@
         "collection": "Semantic",
         "path": "category/green/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-green-400", "--color-green-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5755,8 +6085,8 @@
         "collection": "Semantic",
         "path": "category/indigo"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-indigo-500"],
       "scope": ":root"
     },
@@ -5771,8 +6101,8 @@
         "collection": "Semantic",
         "path": "category/indigo/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-indigo"],
       "scope": ":root"
     },
@@ -5788,8 +6118,8 @@
         "path": "category/indigo/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-indigo-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5805,8 +6135,8 @@
         "path": "category/indigo/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-indigo-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5821,8 +6151,8 @@
         "collection": "Semantic",
         "path": "category/indigo/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-indigo-400", "--color-indigo-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5837,8 +6167,8 @@
         "collection": "Semantic",
         "path": "category/lime"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-lime-500"],
       "scope": ":root"
     },
@@ -5853,8 +6183,8 @@
         "collection": "Semantic",
         "path": "category/lime/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-lime"],
       "scope": ":root"
     },
@@ -5870,8 +6200,8 @@
         "path": "category/lime/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-lime-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5887,8 +6217,8 @@
         "path": "category/lime/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-lime-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5903,8 +6233,8 @@
         "collection": "Semantic",
         "path": "category/lime/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-lime-400", "--color-lime-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -5919,8 +6249,8 @@
         "collection": "Semantic",
         "path": "category/neutral"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-neutral-500"],
       "scope": ":root"
     },
@@ -5935,8 +6265,8 @@
         "collection": "Semantic",
         "path": "category/neutral/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-neutral"],
       "scope": ":root"
     },
@@ -5952,8 +6282,8 @@
         "path": "category/neutral/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-neutral-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -5969,8 +6299,8 @@
         "path": "category/neutral/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-neutral-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -5985,8 +6315,8 @@
         "collection": "Semantic",
         "path": "category/neutral/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-neutral-400", "--color-neutral-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6001,8 +6331,8 @@
         "collection": "Semantic",
         "path": "category/orange"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-orange-500"],
       "scope": ":root"
     },
@@ -6017,8 +6347,8 @@
         "collection": "Semantic",
         "path": "category/orange/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-orange"],
       "scope": ":root"
     },
@@ -6034,8 +6364,8 @@
         "path": "category/orange/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-orange-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6051,8 +6381,8 @@
         "path": "category/orange/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-orange-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6067,8 +6397,8 @@
         "collection": "Semantic",
         "path": "category/orange/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-orange-400", "--color-orange-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6083,8 +6413,8 @@
         "collection": "Semantic",
         "path": "category/pink"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-pink-500"],
       "scope": ":root"
     },
@@ -6099,8 +6429,8 @@
         "collection": "Semantic",
         "path": "category/pink/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-pink"],
       "scope": ":root"
     },
@@ -6116,8 +6446,8 @@
         "path": "category/pink/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-pink-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6133,8 +6463,8 @@
         "path": "category/pink/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-pink-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6149,8 +6479,8 @@
         "collection": "Semantic",
         "path": "category/pink/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-pink-400", "--color-pink-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6165,8 +6495,8 @@
         "collection": "Semantic",
         "path": "category/purple"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-purple-500"],
       "scope": ":root"
     },
@@ -6181,8 +6511,8 @@
         "collection": "Semantic",
         "path": "category/purple/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-purple"],
       "scope": ":root"
     },
@@ -6198,8 +6528,8 @@
         "path": "category/purple/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-purple-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6215,8 +6545,8 @@
         "path": "category/purple/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-purple-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6231,8 +6561,8 @@
         "collection": "Semantic",
         "path": "category/purple/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-purple-400", "--color-purple-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6247,8 +6577,8 @@
         "collection": "Semantic",
         "path": "category/red"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-red-500"],
       "scope": ":root"
     },
@@ -6263,8 +6593,8 @@
         "collection": "Semantic",
         "path": "category/red/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-red"],
       "scope": ":root"
     },
@@ -6280,8 +6610,8 @@
         "path": "category/red/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-red-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6297,8 +6627,8 @@
         "path": "category/red/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-red-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6313,8 +6643,8 @@
         "collection": "Semantic",
         "path": "category/red/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-red-400", "--color-red-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6329,8 +6659,8 @@
         "collection": "Semantic",
         "path": "category/rose"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-rose-500"],
       "scope": ":root"
     },
@@ -6345,8 +6675,8 @@
         "collection": "Semantic",
         "path": "category/rose/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-rose"],
       "scope": ":root"
     },
@@ -6362,8 +6692,8 @@
         "path": "category/rose/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-rose-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6379,8 +6709,8 @@
         "path": "category/rose/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-rose-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6395,8 +6725,8 @@
         "collection": "Semantic",
         "path": "category/rose/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-rose-400", "--color-rose-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6411,8 +6741,8 @@
         "collection": "Semantic",
         "path": "category/sky"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-sky-500"],
       "scope": ":root"
     },
@@ -6427,8 +6757,8 @@
         "collection": "Semantic",
         "path": "category/sky/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-sky"],
       "scope": ":root"
     },
@@ -6444,8 +6774,8 @@
         "path": "category/sky/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-sky-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6461,8 +6791,8 @@
         "path": "category/sky/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-sky-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6477,8 +6807,8 @@
         "collection": "Semantic",
         "path": "category/sky/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-sky-400", "--color-sky-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6493,8 +6823,8 @@
         "collection": "Semantic",
         "path": "category/slate"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-slate-500"],
       "scope": ":root"
     },
@@ -6509,8 +6839,8 @@
         "collection": "Semantic",
         "path": "category/slate/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-slate"],
       "scope": ":root"
     },
@@ -6526,8 +6856,8 @@
         "path": "category/slate/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-slate-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6543,8 +6873,8 @@
         "path": "category/slate/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-slate-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6559,8 +6889,8 @@
         "collection": "Semantic",
         "path": "category/slate/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-slate-400", "--color-slate-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6575,8 +6905,8 @@
         "collection": "Semantic",
         "path": "category/stone"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-stone-500"],
       "scope": ":root"
     },
@@ -6591,8 +6921,8 @@
         "collection": "Semantic",
         "path": "category/stone/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-stone"],
       "scope": ":root"
     },
@@ -6608,8 +6938,8 @@
         "path": "category/stone/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-stone-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6625,8 +6955,8 @@
         "path": "category/stone/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-stone-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6641,8 +6971,8 @@
         "collection": "Semantic",
         "path": "category/stone/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-stone-400", "--color-stone-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6657,8 +6987,8 @@
         "collection": "Semantic",
         "path": "category/teal"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-teal-500"],
       "scope": ":root"
     },
@@ -6673,8 +7003,8 @@
         "collection": "Semantic",
         "path": "category/teal/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-teal"],
       "scope": ":root"
     },
@@ -6690,8 +7020,8 @@
         "path": "category/teal/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-teal-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6707,8 +7037,8 @@
         "path": "category/teal/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-teal-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6723,8 +7053,8 @@
         "collection": "Semantic",
         "path": "category/teal/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-teal-400", "--color-teal-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6739,8 +7069,8 @@
         "collection": "Semantic",
         "path": "category/violet"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-violet-500"],
       "scope": ":root"
     },
@@ -6755,8 +7085,8 @@
         "collection": "Semantic",
         "path": "category/violet/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-violet"],
       "scope": ":root"
     },
@@ -6772,8 +7102,8 @@
         "path": "category/violet/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-violet-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6789,8 +7119,8 @@
         "path": "category/violet/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-violet-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6805,8 +7135,8 @@
         "collection": "Semantic",
         "path": "category/violet/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-violet-400", "--color-violet-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6821,8 +7151,8 @@
         "collection": "Semantic",
         "path": "category/yellow"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-yellow-500"],
       "scope": ":root"
     },
@@ -6837,8 +7167,8 @@
         "collection": "Semantic",
         "path": "category/yellow/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-yellow"],
       "scope": ":root"
     },
@@ -6854,8 +7184,8 @@
         "path": "category/yellow/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-yellow-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6871,8 +7201,8 @@
         "path": "category/yellow/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-yellow-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6887,8 +7217,8 @@
         "collection": "Semantic",
         "path": "category/yellow/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-yellow-400", "--color-yellow-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
@@ -6903,8 +7233,8 @@
         "collection": "Semantic",
         "path": "category/zinc"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-zinc-500"],
       "scope": ":root"
     },
@@ -6919,8 +7249,8 @@
         "collection": "Semantic",
         "path": "category/zinc/subtle"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-category-zinc"],
       "scope": ":root"
     },
@@ -6936,8 +7266,8 @@
         "path": "category/zinc/subtle/foreground",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-zinc-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
@@ -6953,8 +7283,8 @@
         "path": "category/zinc/subtle/foreground",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-zinc-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
@@ -6969,8 +7299,8 @@
         "collection": "Semantic",
         "path": "category/zinc/subtle/foreground"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-zinc-400", "--color-zinc-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },

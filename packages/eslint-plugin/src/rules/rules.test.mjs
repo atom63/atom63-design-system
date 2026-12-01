@@ -1,0 +1,212 @@
+import { describe, it } from 'node:test'
+
+import { RuleTester } from 'eslint'
+import tseslint from 'typescript-eslint'
+
+import plugin from '../index.mjs'
+
+RuleTester.describe = describe
+RuleTester.it = it
+
+const tester = new RuleTester({
+  languageOptions: {
+    parser: tseslint.parser,
+    parserOptions: { ecmaFeatures: { jsx: true } },
+  },
+})
+const run = (name, tests) => tester.run(name, plugin.rules[name], tests)
+const ui = "import { Button, Card, Dialog, DialogPopup, Tabs } from '@atom63/ui-react'\n"
+
+run('no-raw-control', {
+  valid: [
+    { code: `${ui}export const A = () => <Button>Save</Button>` },
+    { code: "export const A = () => <Button render={<a href='/docs' />}>Docs</Button>" },
+    { code: 'export const A = () => <form><div /></form>' },
+  ],
+  invalid: [
+    {
+      code: "export const A = () => (\n  <div>\n    <button type='submit'>Save</button>\n  </div>\n)",
+      errors: [
+        {
+          messageId: 'finding',
+          line: 3,
+          data: { element: '<button>', replacement: 'Button', tag: 'button' },
+        },
+      ],
+    },
+    {
+      code: "export const A = () => <input value='' />",
+      errors: [{ messageId: 'finding', line: 1 }],
+    },
+  ],
+})
+
+run('no-component-override', {
+  valid: [
+    { code: `${ui}export const A = () => <Card className="mt-4 flex gap-2" />` },
+    { code: 'export const A = () => <div className="rounded-lg bg-surface-raised" />' },
+  ],
+  invalid: [
+    {
+      code: `${ui}export const A = () => <Card className="mt-4 rounded-full" />`,
+      errors: [
+        {
+          messageId: 'finding',
+          line: 2,
+          data: { component: 'Card', utility: 'rounded-full', slug: 'card' },
+        },
+      ],
+    },
+  ],
+})
+
+run('no-reach-in-selector', {
+  valid: [{ code: 'export const A = () => <div className="hover:underline" />' }],
+  invalid: [
+    {
+      code: 'export const A = () => <div className="[&_svg]:size-4" />',
+      errors: [{ messageId: 'finding', data: { token: '[&_svg]:size-4' } }],
+    },
+  ],
+})
+
+run('no-raw-value', {
+  valid: [{ code: 'export const A = () => <div className="p-3 w-[var(--a63-space-4)]" />' }],
+  invalid: [
+    {
+      code: 'export const A = () => <div className="p-[12px]" />',
+      errors: [{ messageId: 'finding', data: { token: 'p-[12px]' } }],
+    },
+  ],
+})
+
+run('no-inline-style', {
+  valid: [{ code: 'export const A = () => <div className="p-3" />' }],
+  invalid: [
+    {
+      code: 'export const A = () => <div style={{ padding: 12 }} />',
+      errors: [{ messageId: 'finding' }],
+    },
+  ],
+})
+
+run('raw-color', {
+  valid: [{ code: "export const c = 'text-fg-primary'" }],
+  invalid: [{ code: "export const c = 'text-gray-900'", errors: [{ messageId: 'finding' }] }],
+})
+
+run('physical-properties', {
+  valid: [{ code: "export const c = 'ps-4 text-start'" }],
+  invalid: [{ code: "export const c = 'pl-4'", errors: [{ messageId: 'finding' }] }],
+})
+
+run('focus-visible', {
+  valid: [{ code: "export const c = 'focus-visible:outline-2'" }],
+  invalid: [{ code: "export const c = 'focus:outline-2'", errors: [{ messageId: 'finding' }] }],
+})
+
+run('mode-branch', {
+  valid: [{ code: "export const theme = { dark: 'x' }" }],
+  invalid: [
+    { code: "export const c = 'dark:bg-surface-page'", errors: [{ messageId: 'finding' }] },
+  ],
+})
+
+run('unknown-token', {
+  valid: [{ code: "export const c = 'bg-(--a63-surface-page)'" }],
+  invalid: [
+    {
+      code: "export const c = 'bg-(--a63-surface-pagee)'",
+      errors: [{ messageId: 'finding', data: { match: '--a63-surface-pagee' } }],
+    },
+  ],
+})
+
+run('internal-token', {
+  valid: [{ code: "export const c = 'bg-(--a63-surface-page)'" }],
+  invalid: [
+    {
+      code: "export const c = 'border-(--a63-action-control-border-width)'",
+      errors: [{ messageId: 'finding' }],
+    },
+  ],
+})
+
+run('no-deprecated-value', {
+  valid: [
+    { code: `${ui}export const A = () => <DialogPopup size="md" />` },
+    { code: 'export const A = () => <DialogPopup size="default" />' },
+  ],
+  invalid: [
+    {
+      code: `${ui}export const A = () => <DialogPopup size="default" />`,
+      output: `${ui}export const A = () => <DialogPopup size="md" />`,
+      errors: [
+        {
+          messageId: 'finding',
+          data: { prop: 'size', value: 'default', replacement: 'md', component: 'DialogPopup' },
+        },
+      ],
+    },
+    {
+      code: `${ui}export const A = () => <Tabs size={'default'} />`,
+      output: `${ui}export const A = () => <Tabs size={'md'} />`,
+      errors: [{ messageId: 'finding' }],
+    },
+  ],
+})
+
+run('single-primary', {
+  valid: [
+    {
+      code: `${ui}export const A = () => <><Button variant="primary" /><Button variant="outline" /></>`,
+    },
+  ],
+  invalid: [
+    {
+      code: `${ui}export const A = () => <>\n<Button variant="primary" />\n<Button variant="primary" />\n</>`,
+      errors: [{ messageId: 'finding', line: 4 }],
+    },
+  ],
+})
+
+run('ghost-needs-tone', {
+  valid: [{ code: `${ui}export const A = () => <Button variant="ghost" tone="muted" />` }],
+  invalid: [
+    {
+      code: `${ui}export const A = () => <Button variant="ghost" />`,
+      errors: [{ messageId: 'finding' }],
+    },
+  ],
+})
+
+describe('baseline', () => {
+  tester.run('baseline', plugin.rules['raw-color'], {
+    valid: [
+      {
+        code: "export const c = 'text-gray-900'",
+        filename: 'src/legacy.tsx',
+        options: [{ baseline: { 'src/legacy.tsx': 1 } }],
+      },
+    ],
+    invalid: [
+      {
+        code: "export const c = 'text-gray-900 bg-red-500'",
+        filename: 'src/legacy.tsx',
+        options: [{ baseline: { 'src/legacy.tsx': 1 } }],
+        errors: [{ messageId: 'finding' }, { messageId: 'finding' }],
+      },
+      {
+        code: "export const c = 'text-fg-primary'",
+        filename: 'src/legacy.tsx',
+        options: [{ baseline: { 'src/legacy.tsx': 2 } }],
+        errors: [
+          {
+            messageId: 'underBaseline',
+            data: { file: 'src/legacy.tsx', count: '0', allowed: '2' },
+          },
+        ],
+      },
+    ],
+  })
+})
