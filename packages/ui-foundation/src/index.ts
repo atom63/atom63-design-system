@@ -1154,6 +1154,7 @@ export {
 } from './components/sidebar-nav-tree'
 export {
   skeletonContract,
+  skeletonShapes,
   skeletonSlots,
   skeletonStates,
   skeletonVisualArchetypes,
@@ -1190,6 +1191,7 @@ export type {
 } from './components/slider'
 export type {
   SkeletonContract,
+  SkeletonShape,
   SkeletonSlot,
   SkeletonState,
   SkeletonVisualArchetype,

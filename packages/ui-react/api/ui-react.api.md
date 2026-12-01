@@ -155,6 +155,7 @@ import { SidebarNavTreeTone } from '@atom63/ui-foundation';
 import { SidebarSide } from '@atom63/ui-foundation';
 import { SidebarState } from '@atom63/ui-foundation';
 import { SidebarVariant } from '@atom63/ui-foundation';
+import { SkeletonShape } from '@atom63/ui-foundation';
 import { Slider as Slider_2 } from '@base-ui/react/slider';
 import { SliderTone } from '@atom63/ui-foundation';
 import { SpotAspect } from '@atom63/ui-foundation';
@@ -2798,7 +2799,12 @@ export type SidebarTriggerProps = React$1.ComponentProps<typeof Button> & {
 };
 
 // @public (undocumented)
-export function Skeleton(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
+export function Skeleton(input: SkeletonProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type SkeletonProps = React$1.ComponentProps<'div'> & {
+    shape?: SkeletonShape;
+};
 
 // @public (undocumented)
 export function Slider(input: SliderProps): React$1.ReactElement;

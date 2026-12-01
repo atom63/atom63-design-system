@@ -15,6 +15,20 @@ describe('Skeleton', () => {
     expect(el).toHaveClass('h-4', 'w-20')
   })
 
+  it('draws a block by default and takes the text and circle shapes', () => {
+    const { container } = render(
+      <>
+        <Skeleton />
+        <Skeleton shape="text" />
+        <Skeleton shape="circle" />
+      </>
+    )
+    const shapes = [...container.querySelectorAll('[data-slot="skeleton"]')].map(el =>
+      el.getAttribute('data-shape')
+    )
+    expect(shapes).toEqual(['block', 'text', 'circle'])
+  })
+
   it('uses the shared shimmer recipe and reduced-motion fallback', () => {
     const contract = getCrossRendererContract('skeleton')
 

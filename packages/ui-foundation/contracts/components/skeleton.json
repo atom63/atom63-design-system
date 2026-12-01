@@ -3,11 +3,16 @@
   "component": "skeleton",
   "maturity": "stable",
   "lists": {
+    "shapes": ["block", "text", "circle"],
     "states": ["loading", "reduced-motion"],
     "slots": ["skeleton"],
     "visualArchetypes": []
   },
   "contract": {
+    "defaultShape": "block",
+    "shapes": {
+      "$ref": "#/lists/shapes"
+    },
     "slots": {
       "$ref": "#/lists/slots"
     },

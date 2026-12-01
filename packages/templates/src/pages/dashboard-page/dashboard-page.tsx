@@ -132,7 +132,7 @@ function LoadingBlock({ label, rows }: { label: string; rows: number }) {
   return (
     <div aria-busy="true" aria-label={label} className="flex flex-col gap-3" role="status">
       {Array.from({ length: rows }, (_, index) => (
-        <Skeleton className="h-10 w-full rounded-md" key={index} />
+        <Skeleton className="h-10 w-full" key={index} />
       ))}
     </div>
   )

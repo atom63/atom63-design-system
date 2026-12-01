@@ -27,8 +27,9 @@ function SkeletonRows({ rows }: { rows: readonly { key: string; width: string }[
     <div className="space-y-2.5">
       {rows.map(row => (
         <Skeleton
-          className={['h-4 rounded-sm', row.width].filter(Boolean).join(' ')}
+          className={['h-4', row.width].filter(Boolean).join(' ')}
           key={row.key}
+          shape="text"
         />
       ))}
     </div>
@@ -58,19 +59,19 @@ export function MdxPageSkeleton({
       >
         <div className="min-w-0">
           <header className="space-y-4 pb-8">
-            <Skeleton className="h-3 w-40 rounded-sm" />
-            <Skeleton className="h-10 w-11/12 max-w-xl rounded-sm md:h-12" />
-            <Skeleton className="h-5 w-10/12 max-w-2xl rounded-sm" />
+            <Skeleton className="h-3 w-40" shape="text" />
+            <Skeleton className="h-10 w-11/12 max-w-xl md:h-12" shape="text" />
+            <Skeleton className="h-5 w-10/12 max-w-2xl" shape="text" />
             <div className="flex items-center gap-2">
-              <Skeleton className="h-6 w-24 rounded-sm" />
-              {isLesson ? <Skeleton className="h-6 w-16 rounded-sm" /> : null}
+              <Skeleton className="h-6 w-24" shape="text" />
+              {isLesson ? <Skeleton className="h-6 w-16" shape="text" /> : null}
             </div>
           </header>
 
           {showInlineToc ? (
             <div className="mb-8 space-y-2">
-              <Skeleton className="h-4 w-32 rounded-sm" />
-              <Skeleton className="h-3 w-44 rounded-sm" />
+              <Skeleton className="h-4 w-32" shape="text" />
+              <Skeleton className="h-3 w-44" shape="text" />
             </div>
           ) : null}
 
@@ -81,7 +82,7 @@ export function MdxPageSkeleton({
             </section>
 
             <section className="space-y-4">
-              <Skeleton className="h-7 w-56 rounded-sm" />
+              <Skeleton className="h-7 w-56" shape="text" />
               <SkeletonRows rows={paragraphRows} />
             </section>
           </div>
@@ -90,7 +91,7 @@ export function MdxPageSkeleton({
         {showRail ? (
           <aside aria-hidden className="hidden pt-2 2xl:block">
             <div className="sticky top-6 space-y-3">
-              <Skeleton className="h-3 w-20 rounded-sm" />
+              <Skeleton className="h-3 w-20" shape="text" />
               <SkeletonRows rows={railRows} />
             </div>
           </aside>
