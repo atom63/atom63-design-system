@@ -1,4 +1,4 @@
-import { Card, Spinner, Switch } from '@atom63/ui-react'
+import { Card, Label, Spinner, Switch } from '@atom63/ui-react'
 import { SectionHeader } from '@atom63/ui-react/layout'
 import { type ReactNode, useId } from 'react'
 
@@ -77,11 +77,11 @@ export function SettingsRow({ children, description, label, labelFor = true }: S
   const descriptionId = useId()
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4">
-      <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
+      <div className="flex min-w-0 grow basis-64 flex-col gap-1">
         {labelFor ? (
-          <label className="text-foreground text-sm font-medium" htmlFor={controlId} id={labelId}>
+          <Label htmlFor={controlId} id={labelId}>
             {label}
-          </label>
+          </Label>
         ) : (
           <span className="text-foreground text-sm font-medium" id={labelId}>
             {label}
@@ -138,9 +138,9 @@ export function SettingsSwitchRow({
   return (
     <div className="flex items-start justify-between gap-4 p-4">
       <div className="flex min-w-0 flex-col gap-1">
-        <label className="text-foreground text-sm font-medium" htmlFor={switchId} id={labelId}>
+        <Label htmlFor={switchId} id={labelId}>
           {label}
-        </label>
+        </Label>
         {detail ? (
           <span
             className={

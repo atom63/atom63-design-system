@@ -5,6 +5,7 @@ import {
   AlertTitle,
   Button,
   Checkbox,
+  DestinationLink,
   Field,
   FieldError,
   FieldGroup,
@@ -38,9 +39,6 @@ export interface SignInPageProps {
 
 const demoSignIn = (_email: string, password: string) =>
   new Promise<boolean>(resolve => setTimeout(() => resolve(password !== 'wrong'), 600))
-
-const linkClass =
-  'font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground'
 
 export function SignInPage({ onSignIn = demoSignIn }: SignInPageProps) {
   const emailId = useId()
@@ -81,9 +79,9 @@ export function SignInPage({ onSignIn = demoSignIn }: SignInPageProps) {
           footer={
             <p>
               No account yet?{' '}
-              <a className={linkClass} href="#sign-up">
+              <DestinationLink href="#sign-up" kind="internal" variant="inline">
                 Create one
-              </a>
+              </DestinationLink>
             </p>
           }
           title="Tally"
@@ -117,12 +115,11 @@ export function SignInPage({ onSignIn = demoSignIn }: SignInPageProps) {
               <Field>
                 <div className="flex items-baseline justify-between gap-4">
                   <FieldLabel htmlFor={passwordId}>Password</FieldLabel>
-                  <a
-                    className={[linkClass, 'text-sm'].filter(Boolean).join(' ')}
-                    href="#reset-password"
-                  >
-                    Forgot password?
-                  </a>
+                  <span className="text-sm">
+                    <DestinationLink href="#reset-password" kind="internal" variant="inline">
+                      Forgot password?
+                    </DestinationLink>
+                  </span>
                 </div>
                 <Input
                   autoComplete="current-password"
