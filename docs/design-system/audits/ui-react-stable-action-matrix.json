@@ -77,11 +77,11 @@
   },
   "summary": {
     "sourceFamilies": 85,
-    "sourceExports": 677,
+    "sourceExports": 678,
     "sourceTierCounts": {
       "monitor-high-risk": 79,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 373,
+      "beta-supported-core": 374,
       "beta-supported-composition-conditional": 194
     },
     "sourceActionCounts": {
@@ -188,11 +188,11 @@
       "source": "./components/card",
       "family": "components/card",
       "kind": "component-family",
-      "totalExports": 31,
+      "totalExports": 32,
       "valueExports": 20,
-      "typeExports": 11,
+      "typeExports": 12,
       "tierCounts": {
-        "beta-supported-core": 26,
+        "beta-supported-core": 27,
         "monitor-high-risk": 4,
         "preview-experimental-candidate": 1
       },
