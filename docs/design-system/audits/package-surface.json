@@ -750,7 +750,7 @@
       "directory": "packages/eslint-plugin",
       "manifestPath": "packages/eslint-plugin/package.json",
       "name": "@atom63/eslint-plugin",
-      "version": "0.1.0-beta.0",
+      "version": "0.1.0-beta.1",
       "private": false,
       "exports": {
         ".": "./src/index.mjs",

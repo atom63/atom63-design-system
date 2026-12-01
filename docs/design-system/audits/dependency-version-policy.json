@@ -130,7 +130,7 @@
     },
     {
       "name": "@atom63/eslint-plugin",
-      "version": "0.1.0-beta.0",
+      "version": "0.1.0-beta.1",
       "dir": "packages/eslint-plugin",
       "peerDependencies": { "eslint": ">=9", "typescript": ">=5" },
       "dependencies": {}
