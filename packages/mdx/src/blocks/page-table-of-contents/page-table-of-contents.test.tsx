@@ -70,4 +70,39 @@ describe('PageTableOfContents', () => {
       expect(onActiveLabelChange).toHaveBeenLastCalledWith('Overview')
     })
   })
+
+  it('marks the last heading once the reader reaches the bottom', async () => {
+    const onActiveLabelChange = vi.fn()
+    render(
+      <>
+        <main data-mdx-scroll-root>
+          <article data-mdx-content>
+            <h2>Overview</h2>
+            <h2>Details</h2>
+            <h2>Recap</h2>
+          </article>
+        </main>
+        <PageTableOfContents onActiveLabelChange={onActiveLabelChange} variant="embedded" />
+      </>
+    )
+
+    await screen.findByRole('link', { name: 'Recap' })
+    const root = document.querySelector<HTMLElement>('[data-mdx-scroll-root]')
+    if (!root) throw new Error('missing scroll root')
+
+    // jsdom has no layout: every heading sits at top 0, so only the first one
+    // would ever cross the active line. Give the root a scrollable height and
+    // scroll it to the end.
+    Object.defineProperty(root, 'scrollHeight', { configurable: true, value: 2000 })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, value: 800 })
+    for (const [index, heading] of Array.from(root.querySelectorAll('h2')).entries()) {
+      heading.getBoundingClientRect = () => ({ top: 400 + index * 400 }) as DOMRect
+    }
+    root.scrollTop = 1200
+    fireEvent.scroll(root)
+
+    await waitFor(() => {
+      expect(onActiveLabelChange).toHaveBeenLastCalledWith('Recap')
+    })
+  })
 })

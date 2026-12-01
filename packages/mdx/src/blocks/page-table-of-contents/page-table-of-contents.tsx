@@ -298,6 +298,13 @@ export function PageTableOfContents({
         nextActiveId = heading.id
       }
 
+      // The last sections of a page can be too short to scroll up to the active
+      // line. Once the reader reaches the bottom, the last heading is the one
+      // they are reading.
+      if (totalScroll > 0 && contentRoot.scrollTop >= totalScroll - 1) {
+        nextActiveId = nextItems.at(-1)?.id ?? nextActiveId
+      }
+
       if (activeIdRef.current !== nextActiveId) {
         activeIdRef.current = nextActiveId
         setActiveId(nextActiveId)
