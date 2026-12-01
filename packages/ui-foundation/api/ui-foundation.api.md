@@ -2546,6 +2546,8 @@ export const destinationKinds: readonly ["internal", "external"];
 
 // @public (undocumented)
 export interface DestinationLinkContract {
+    // (undocumented)
+    defaultTone: DestinationLinkTone;
     // Warning: (ae-forgotten-export) The symbol "DestinationLinkVariant" needs to be exported by the entry point index.d.ts
     //
     // (undocumented)
@@ -2557,6 +2559,8 @@ export interface DestinationLinkContract {
     // (undocumented)
     states: readonly DestinationLinkState[];
     // (undocumented)
+    tones: readonly DestinationLinkTone[];
+    // (undocumented)
     variants: readonly DestinationLinkVariant[];
     // (undocumented)
     visualArchetypes: readonly DestinationLinkVisualArchetype[];
@@ -2565,7 +2569,9 @@ export interface DestinationLinkContract {
 // @public (undocumented)
 export const destinationLinkContract: {
     defaultVariant: "plain";
+    defaultTone: "neutral";
     variants: readonly ["plain", "inline"];
+    tones: readonly ["neutral", "muted"];
     kinds: readonly ["internal", "external"];
     slots: readonly ["destination-link", "destination-indicator"];
     states: readonly ["rest", "focus-visible"];
@@ -2583,6 +2589,12 @@ export type DestinationLinkState = (typeof destinationLinkStates)[number];
 
 // @public (undocumented)
 export const destinationLinkStates: readonly ["rest", "focus-visible"];
+
+// @public (undocumented)
+export type DestinationLinkTone = (typeof destinationLinkTones)[number];
+
+// @public (undocumented)
+export const destinationLinkTones: readonly ["neutral", "muted"];
 
 // @public (undocumented)
 export type DestinationLinkVisualArchetype = (typeof destinationLinkVisualArchetypes)[number];

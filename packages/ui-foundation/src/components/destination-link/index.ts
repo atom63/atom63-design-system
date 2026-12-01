@@ -4,6 +4,7 @@ export {
   destinationLinkContract,
   destinationLinkSlots,
   destinationLinkStates,
+  destinationLinkTones,
   destinationLinkVariants,
   destinationLinkVisualArchetypes,
 } from './destination-link-contract'
@@ -12,6 +13,7 @@ export type {
   DestinationLinkContract,
   DestinationLinkSlot,
   DestinationLinkState,
+  DestinationLinkTone,
   DestinationLinkVariant,
   DestinationLinkVisualArchetype,
 } from './destination-link-contract'

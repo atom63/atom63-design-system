@@ -1,6 +1,10 @@
 'use client'
 
-import { type DestinationKind, destinationLinkContract } from '@atom63/ui-foundation'
+import {
+  type DestinationKind,
+  type DestinationLinkTone,
+  destinationLinkContract,
+} from '@atom63/ui-foundation'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { ExternalLink, Eye } from 'lucide-react'
@@ -16,6 +20,12 @@ export type DestinationLinkProps = Omit<useRender.ComponentProps<'a'>, 'rel' | '
    * surface that carries its own cue. `inline` underlines a text link in prose.
    */
   variant?: (typeof destinationLinkContract.variants)[number]
+  /**
+   * `muted` rests the link in the secondary text color and brings it to full
+   * contrast on hover, for footer and meta links beside muted text.
+   * @default 'neutral'
+   */
+  tone?: DestinationLinkTone
 }
 
 /**
@@ -27,6 +37,7 @@ export function DestinationLink({
   children,
   kind,
   render,
+  tone = destinationLinkContract.defaultTone,
   variant,
   ...props
 }: DestinationLinkProps): React.ReactElement {
@@ -55,6 +66,7 @@ export function DestinationLink({
       {
         'data-destination-kind': kind,
         'data-slot': destinationLinkContract.slots[0],
+        'data-tone': tone,
       } as React.ComponentProps<'a'>
     ),
     render: external ? undefined : render,

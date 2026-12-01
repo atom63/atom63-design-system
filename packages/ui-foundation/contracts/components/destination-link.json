@@ -9,14 +9,19 @@
       "typeName": "DestinationKind"
     },
     "variants": ["plain", "inline"],
+    "tones": ["neutral", "muted"],
     "states": ["rest", "focus-visible"],
     "slots": ["destination-link", "destination-indicator"],
     "visualArchetypes": ["action"]
   },
   "contract": {
     "defaultVariant": "plain",
+    "defaultTone": "neutral",
     "variants": {
       "$ref": "#/lists/variants"
+    },
+    "tones": {
+      "$ref": "#/lists/tones"
     },
     "kinds": {
       "$ref": "#/lists/kinds"

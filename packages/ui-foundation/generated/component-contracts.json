@@ -1534,6 +1534,7 @@
       "maturity": "stable",
       "axes": [
         { "name": "variants", "values": ["plain", "inline"], "default": "plain" },
+        { "name": "tones", "values": ["neutral", "muted"], "default": "neutral" },
         { "name": "kinds", "values": ["internal", "external"] }
       ],
       "slots": ["destination-link", "destination-indicator"],

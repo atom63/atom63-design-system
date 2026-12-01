@@ -1,4 +1,4 @@
-import { Badge, Button, Separator } from '@atom63/ui-react'
+import { Badge, Button, DestinationLink, Separator } from '@atom63/ui-react'
 import { Container, Page, Section, SectionHeader } from '@atom63/ui-react/layout'
 import { Printer } from 'lucide-react'
 
@@ -22,15 +22,20 @@ export function ResumePage() {
           </div>
           <ul className="text-muted-foreground mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <li>
-              <a className="hover:text-foreground underline" href={`mailto:${email}`}>
+              <DestinationLink
+                href={`mailto:${email}`}
+                kind="internal"
+                tone="muted"
+                variant="inline"
+              >
                 {email}
-              </a>
+              </DestinationLink>
             </li>
             {links.map(link => (
               <li key={link.href}>
-                <a className="hover:text-foreground underline" href={link.href}>
+                <DestinationLink href={link.href} kind="external" tone="muted" variant="inline">
                   {link.label}
-                </a>
+                </DestinationLink>
               </li>
             ))}
           </ul>
