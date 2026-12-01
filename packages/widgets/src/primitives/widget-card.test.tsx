@@ -188,7 +188,18 @@ describe('WidgetCardTitle descender relief', () => {
     )
 
     const text = container.querySelector<HTMLElement>('[data-slot="widget-card-title-text"]')
-    expect(text?.style.paddingBottom).toBe('0.24em')
-    expect(text?.style.marginBottom).toBe('-0.24em')
+    expect(text).toHaveClass('a63-WidgetCardTitle-text')
+    expect(declarations('.a63-WidgetCardTitle-text')).toMatchObject({
+      'padding-block': '0.24em',
+      'margin-block': '-0.24em',
+    })
+  })
+
+  // Flex centring used the full line box, whose ascent outweighs its descent,
+  // so uppercase labels sat above the icon's centre.
+  it('trims the label to its cap height so the icon centres on the capitals', () => {
+    expect(declarations('.a63-WidgetCardTitle-text')).toMatchObject({
+      'text-box': 'trim-both cap alphabetic',
+    })
   })
 })

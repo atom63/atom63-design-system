@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react'
 import {
   WIDGET_BODY_INSET,
   widgetChromeIconStyle,
-  widgetClampRelief,
   widgetInsetStyle,
   widgetTypeStyle,
   wu,
@@ -223,7 +222,7 @@ export function WidgetCardTitle({ children, icon, className }: WidgetCardTitlePr
       <div
         className="a63-WidgetCardTitle-text"
         data-slot="widget-card-title-text"
-        style={wuMerge(widgetTypeStyle('chrome'), widgetClampRelief())}
+        style={widgetTypeStyle('chrome')}
       >
         {children}
       </div>
