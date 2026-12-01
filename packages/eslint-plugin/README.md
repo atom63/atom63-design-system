@@ -58,6 +58,7 @@ Each config is an array: the craft rules apply to `js/jsx/mjs/ts/tsx/mts` files,
 | `no-deprecated-value`   | A contract axis value that is a deprecated alias (`size="default"` → `size="md"`). Autofixes.                                                            | contracts `deprecatedAliases`    |
 | `single-primary`        | More than one `variant="primary"` Button in a file.                                                                                                      | vibe `multiple-primary`          |
 | `ghost-needs-tone`      | A `variant="ghost"` Button with no `tone`.                                                                                                               | vibe `ghost-without-tone`        |
+| `icon-button-label`     | An icon-only control (`<Button size="icon…">`, any `…IconButton`) with no `aria-label`, `aria-labelledby`, `title` or text inside.                       | axe `button-name`                |
 
 ## Baseline
 
