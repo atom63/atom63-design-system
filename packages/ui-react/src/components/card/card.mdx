@@ -11,7 +11,7 @@ A static, in-flow container — the **surface** archetype. The anatomy is ported
 ## Anatomy
 
 - `Card` → `<div class="a63-Card" data-slot="card" data-variant data-padding>` — the surface shell.
-- `CardHeader` · `CardLabel` — the top layout row + leading label.
+- `CardHeader` · `CardLabel` — the top layout row + leading label. `CardLabel tone="muted"` rests the label in the secondary text color, for a kicker or meta line.
 - `CardMedia` — an aspect-ratio media frame; its radius stays **concentric** with the card corner via `calc(card-radius − card-pad)`. Drop an `<img>`/`<video>` inside.
 - `CardMediaOverlay` (+ `Image` / `Scrim` / `TopEnd` / `Bottom`) — full-bleed media with a gradient scrim and absolutely-positioned slots. `TopEnd` pins to the top inline-end corner (top left under `dir="rtl"`); `TopRight` is its deprecated old name.
 - `CardMediaOverlayIconButton` — a real round icon `Button` (`variant="overlay"`, `size="icon-sm"`) for an action over the media, with Button's focus ring and 44px touch target. Give it an `aria-label`, and keep it out of a card that is itself a link.

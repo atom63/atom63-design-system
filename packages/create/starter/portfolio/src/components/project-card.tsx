@@ -20,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <img alt="" className="size-full object-cover" loading="lazy" src={project.cover} />
         </CardMedia>
         <CardContent>
-          <CardLabel className="text-muted-foreground">
+          <CardLabel tone="muted">
             {project.date.slice(0, 4)} · {project.role}
           </CardLabel>
           <CardTitle>{project.title}</CardTitle>

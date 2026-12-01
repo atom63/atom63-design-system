@@ -88,7 +88,7 @@ export function HomePage() {
               <li key={post.slug}>
                 <Card>
                   <CardHeader>
-                    <CardLabel className="text-muted-foreground">{formatDate(post.date)}</CardLabel>
+                    <CardLabel tone="muted">{formatDate(post.date)}</CardLabel>
                   </CardHeader>
                   <CardContent>
                     <CardTitle>

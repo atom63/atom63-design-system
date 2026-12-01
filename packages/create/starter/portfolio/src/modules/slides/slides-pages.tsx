@@ -29,7 +29,7 @@ export function SlidesIndexPage() {
                 <Link className={cardLinkClassName} params={{ slug: deck.slug }} to="/slides/$slug">
                   <Card className="h-full" variant="interactive">
                     <CardContent>
-                      <CardLabel className="text-muted-foreground">
+                      <CardLabel tone="muted">
                         {formatDate(deck.date)} · {deck.venue}
                       </CardLabel>
                       <CardTitle>{deck.title}</CardTitle>

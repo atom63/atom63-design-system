@@ -14,6 +14,7 @@ export const cardVariants = [
 export const cardPaddings = ['none', 'sm', 'md', 'lg'] as const
 export const cardContentPaddings = ['none', 'xs', 'sm', 'md', 'lg'] as const
 export const cardLineClamps = [1, 2, 3] as const
+export const cardLabelTones = ['neutral', 'muted'] as const
 export const cardSlots = [
   'card',
   'card-header',
@@ -48,16 +49,19 @@ export type CardVariant = (typeof cardVariants)[number]
 export type CardPadding = (typeof cardPaddings)[number]
 export type CardContentPadding = (typeof cardContentPaddings)[number]
 export type CardLineClamp = (typeof cardLineClamps)[number]
+export type CardLabelTone = (typeof cardLabelTones)[number]
 export type CardSlot = (typeof cardSlots)[number]
 export type CardState = (typeof cardStates)[number]
 export type CardVisualArchetype = (typeof cardVisualArchetypes)[number]
 
 export interface CardContract {
   defaultVariant: CardVariant
+  defaultLabelTone: CardLabelTone
   variants: readonly CardVariant[]
   paddings: readonly CardPadding[]
   contentPaddings: readonly CardContentPadding[]
   lineClamps: readonly CardLineClamp[]
+  labelTones: readonly CardLabelTone[]
   slots: readonly CardSlot[]
   states: readonly CardState[]
   visualArchetypes: readonly CardVisualArchetype[]
@@ -65,10 +69,12 @@ export interface CardContract {
 
 export const cardContract = {
   defaultVariant: 'default',
+  defaultLabelTone: 'neutral',
   variants: cardVariants,
   paddings: cardPaddings,
   contentPaddings: cardContentPaddings,
   lineClamps: cardLineClamps,
+  labelTones: cardLabelTones,
   slots: cardSlots,
   states: cardStates,
   visualArchetypes: cardVisualArchetypes,

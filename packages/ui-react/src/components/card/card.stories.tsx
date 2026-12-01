@@ -243,7 +243,7 @@ export const Compositions: Story = {
           title/desc/tags, footer sits flush (pt-0) with meta + its own action. */}
       <Card style={{ width: 300 }}>
         <CardHeader padding="md">
-          <CardLabel style={{ color: 'var(--a63-text-secondary)' }}>Case study</CardLabel>
+          <CardLabel tone="muted">Case study</CardLabel>
           <CardAction>
             <Badge variant="outline">2024</Badge>
           </CardAction>

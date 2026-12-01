@@ -6,6 +6,7 @@ import {
   CardContent,
   CardDescription,
   CardFooter,
+  CardLabel,
   CardMedia,
   CardMediaOverlay,
   CardMediaOverlayIconButton,
@@ -15,6 +16,21 @@ import {
   CardTitle,
 } from './card'
 import { useCardCursor } from './use-card-cursor'
+
+describe('CardLabel', () => {
+  it('rests in the neutral tone by default and takes tone="muted"', () => {
+    const { container } = render(
+      <>
+        <CardLabel>Neutral</CardLabel>
+        <CardLabel tone="muted">Muted</CardLabel>
+      </>
+    )
+    const [neutral, muted] = container.querySelectorAll('[data-slot="card-label"]')
+    expect(neutral).toHaveAttribute('data-tone', 'neutral')
+    expect(muted).toHaveAttribute('data-tone', 'muted')
+    expect(muted).toHaveClass('a63-Card-label')
+  })
+})
 
 describe('Card', () => {
   it('renders a surface with variant + padding defaults', () => {
