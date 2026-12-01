@@ -70,7 +70,7 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(value)
       setCopied(true)
-      toast.success(successMessage ?? `${label} copied to clipboard`)
+      toast.success(successMessage ?? 'Copied to clipboard')
       clearTimeout(resetTimer.current)
       resetTimer.current = setTimeout(() => setCopied(false), 2000)
     } catch {

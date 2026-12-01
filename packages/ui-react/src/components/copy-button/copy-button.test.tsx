@@ -68,6 +68,16 @@ describe('CopyButton', () => {
     expect(container.querySelectorAll('[data-slot="copy-button-item"]')).toHaveLength(2)
   })
 
+  it('toasts a plain confirmation by default, not one built from the label', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+    })
+    const { getByRole } = render(<CopyButton label="Copy code" value="hello" />)
+    fireEvent.click(getByRole('button'))
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Copied to clipboard'))
+  })
+
   it('accepts custom copied feedback text', async () => {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
