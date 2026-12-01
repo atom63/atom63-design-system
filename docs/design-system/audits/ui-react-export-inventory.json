@@ -48,7 +48,7 @@
   },
   "counts": {
     "rootValueExports": 450,
-    "rootTypeExports": 227,
+    "rootTypeExports": 228,
     "packageExportKeys": 89,
     "cssExportKeys": 81
   },
@@ -1263,6 +1263,10 @@
         },
         {
           "name": "CardHeaderProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "CardLabelProps",
           "proposedTier": "beta-supported-core"
         },
         {
