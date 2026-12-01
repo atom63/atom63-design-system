@@ -34,6 +34,15 @@
     ],
     "visualArchetypes": ["overlay", "surface", "trigger", "action"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "AlertDialogTitle",
+        "within": "AlertDialogPopup",
+        "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
+      }
+    ]
+  },
   "contract": {
     "accessibility": {
       "pattern": "alertdialog"

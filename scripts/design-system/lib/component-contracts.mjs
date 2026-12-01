@@ -256,6 +256,7 @@ export function resolvedComponent(sources, source) {
     tokenSlots: named('tokenSlots'),
     visualArchetypes: named('visualArchetypes'),
     ...(contract.accessibility ? { accessibility: contract.accessibility } : {}),
+    ...(source.doc.composition ? { composition: source.doc.composition } : {}),
     ...(source.doc.intent ? { intent: source.doc.intent } : {}),
     ...(source.doc.crossRenderer ? { crossRenderer: source.doc.crossRenderer } : {}),
   }

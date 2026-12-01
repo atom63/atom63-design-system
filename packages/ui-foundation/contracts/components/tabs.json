@@ -16,6 +16,20 @@
     "slots": ["tabs", "tabs-list", "tabs-tab", "tab-indicator", "tabs-content"],
     "visualArchetypes": ["segment", "surface"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "TabsList",
+        "within": "Tabs",
+        "reason": "TabsList is the tablist the tabs live in; without it there is nothing to switch panels with."
+      },
+      {
+        "part": "TabsTab",
+        "within": "TabsList",
+        "reason": "A TabsList with no TabsTab is an empty tablist."
+      }
+    ]
+  },
   "contract": {
     "accessibility": {
       "pattern": "tabs",

@@ -24,6 +24,20 @@
         "pattern": "accordion",
         "options": { "collapse": "collapsible", "expand": "single" }
       },
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "AccordionTrigger",
+            "within": "AccordionItem",
+            "reason": "AccordionTrigger is the heading button that opens the item; without it the item cannot be opened."
+          },
+          {
+            "part": "AccordionContent",
+            "within": "AccordionItem",
+            "reason": "AccordionContent is the panel the trigger opens; without it the trigger controls nothing."
+          }
+        ]
+      },
       "intent": {
         "description": "What an accordion is, independent of any platform: the glyph its trigger shows. iOS has no icon axis: DisclosureGroup draws the platform's disclosure chevron.",
         "axes": { "icon": ["chevron", "plus-minus"] },
@@ -105,6 +119,15 @@
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
       "accessibility": { "pattern": "alertdialog" },
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "AlertDialogTitle",
+            "within": "AlertDialogPopup",
+            "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
+          }
+        ]
+      },
       "intent": {
         "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome. iOS has none of these axes: the system alert(_:isPresented:actions:message:) draws one style, and a destructive action is a Button with role .destructive.",
         "axes": {
@@ -1596,6 +1619,15 @@
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
       "accessibility": { "pattern": "dialog-modal" },
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "DialogTitle",
+            "within": "DialogPopup",
+            "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
+          }
+        ]
+      },
       "intent": {
         "description": "What a dialog is, independent of any platform: its width step, where it sits on a narrow screen and its footer chrome. iOS has none of these axes: the sheet's height comes from presentationDetents(_:) and its placement and footer from the platform.",
         "axes": {
@@ -1680,7 +1712,16 @@
       ],
       "states": ["closed", "open", "dragging", "snapped"],
       "tokenSlots": [],
-      "visualArchetypes": ["overlay", "surface", "trigger", "action"]
+      "visualArchetypes": ["overlay", "surface", "trigger", "action"],
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "DrawerTitle",
+            "within": "DrawerContent",
+            "reason": "DrawerTitle names the drawer: without it a screen reader announces a dialog with no name, and the drawer logs an error."
+          }
+        ]
+      }
     },
     "dropdown-menu": {
       "source": "packages/ui-foundation/contracts/components/dropdown-menu.json",
@@ -1723,6 +1764,15 @@
       "tokenSlots": [],
       "visualArchetypes": ["menu", "overlay", "trigger", "action", "choice"],
       "accessibility": { "pattern": "menu-button", "options": { "wrap": "wrap" } },
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "DropdownMenuContent",
+            "within": "DropdownMenu",
+            "reason": "DropdownMenuContent holds the items; a DropdownMenu without one opens nothing."
+          }
+        ]
+      },
       "intent": {
         "description": "What a menu item is, independent of any platform: whether its action is destructive. iOS has no Atom63UI enum for it: Menu takes a Button with the SwiftUI role .destructive.",
         "axes": { "itemTone": ["neutral", "destructive"] },
@@ -3034,6 +3084,20 @@
           }
         ]
       },
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "SelectTrigger",
+            "within": "Select",
+            "reason": "SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used."
+          },
+          {
+            "part": "SelectPopup",
+            "within": "Select",
+            "reason": "SelectPopup holds the options; a Select without one opens nothing."
+          }
+        ]
+      },
       "intent": {
         "description": "What a select is, independent of any platform: its trigger size. iOS has no size axis: Picker draws at the platform size.",
         "axes": { "size": ["sm", "md", "lg"] },
@@ -3123,7 +3187,16 @@
       ],
       "states": ["closed", "open", "starting", "ending", "focus-visible"],
       "tokenSlots": [],
-      "visualArchetypes": ["overlay", "surface", "trigger", "action"]
+      "visualArchetypes": ["overlay", "surface", "trigger", "action"],
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "SheetTitle",
+            "within": "SheetPopup",
+            "reason": "SheetTitle names the sheet: without it a screen reader announces a dialog with no name."
+          }
+        ]
+      }
     },
     "sidebar-nav-tree": {
       "source": "packages/ui-foundation/contracts/components/sidebar-nav-tree.json",
@@ -3545,6 +3618,20 @@
       "tokenSlots": [],
       "visualArchetypes": ["segment", "surface"],
       "accessibility": { "pattern": "tabs", "options": { "activation": "manual" } },
+      "composition": {
+        "requiredParts": [
+          {
+            "part": "TabsList",
+            "within": "Tabs",
+            "reason": "TabsList is the tablist the tabs live in; without it there is nothing to switch panels with."
+          },
+          {
+            "part": "TabsTab",
+            "within": "TabsList",
+            "reason": "A TabsList with no TabsTab is an empty tablist."
+          }
+        ]
+      },
       "intent": {
         "description": "What a tab list is, independent of any platform: its style, size and direction. iOS has no Atom63UI enum for any of them: the style picks the renderer (swiftUIRendererByVariant: Picker(.segmented) or AtomTabRow), both draw at one size, and both run horizontally.",
         "axes": {

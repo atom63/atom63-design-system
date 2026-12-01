@@ -28,6 +28,15 @@
     ],
     "visualArchetypes": ["overlay", "surface", "trigger", "action"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "DialogTitle",
+        "within": "DialogPopup",
+        "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
+      }
+    ]
+  },
   "contract": {
     "accessibility": {
       "pattern": "dialog-modal"

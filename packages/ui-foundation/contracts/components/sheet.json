@@ -24,6 +24,15 @@
     ],
     "visualArchetypes": ["overlay", "surface", "trigger", "action"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "SheetTitle",
+        "within": "SheetPopup",
+        "reason": "SheetTitle names the sheet: without it a screen reader announces a dialog with no name."
+      }
+    ]
+  },
   "contract": {
     "defaultFooterVariant": "default",
     "defaultSide": "inline-end",

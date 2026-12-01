@@ -20,6 +20,20 @@
     ],
     "visualArchetypes": ["surface", "trigger"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "AccordionTrigger",
+        "within": "AccordionItem",
+        "reason": "AccordionTrigger is the heading button that opens the item; without it the item cannot be opened."
+      },
+      {
+        "part": "AccordionContent",
+        "within": "AccordionItem",
+        "reason": "AccordionContent is the panel the trigger opens; without it the trigger controls nothing."
+      }
+    ]
+  },
   "contract": {
     "accessibility": {
       "pattern": "accordion",

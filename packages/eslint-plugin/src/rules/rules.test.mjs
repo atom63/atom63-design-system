@@ -228,6 +228,38 @@ run('icon-button-label', {
   ],
 })
 
+run('complete-composition', {
+  valid: [
+    {
+      code: `${ui}export const A = () => <DialogPopup><DialogTitle>Rename</DialogTitle></DialogPopup>`.replace(
+        'DialogPopup, Tabs',
+        'DialogPopup, DialogTitle, Tabs'
+      ),
+    },
+    { code: `${ui}export const A = ({ children }) => <DialogPopup>{children}</DialogPopup>` },
+    { code: `${ui}export const A = () => <DialogPopup><MyHeader /></DialogPopup>` },
+    { code: `${ui}export const A = (p) => <DialogPopup {...p} />` },
+    { code: `export const A = () => <DialogPopup><p>Hi</p></DialogPopup>` },
+    {
+      code: `import { TabsList, TabsTrigger } from '@atom63/ui-react'\nexport const A = ({ tabs }) => <TabsList>{tabs.map(t => <TabsTrigger key={t} value={t}>{t}</TabsTrigger>)}</TabsList>`,
+    },
+  ],
+  invalid: [
+    {
+      code: `${ui}export const A = () => <DialogPopup>\n<p>Hi</p>\n</DialogPopup>`,
+      errors: [{ messageId: 'finding', line: 2 }],
+    },
+    {
+      code: `import { DialogContent as Content } from '@atom63/ui-react/dialog'\nexport const A = () => <Content><p>Hi</p></Content>`,
+      errors: [{ messageId: 'finding', line: 2 }],
+    },
+    {
+      code: `import { AccordionItem } from '@atom63/ui-react'\nexport const A = () => <AccordionItem value="a" />`,
+      errors: [{ messageId: 'finding' }, { messageId: 'finding' }],
+    },
+  ],
+})
+
 describe('baseline', () => {
   tester.run('baseline', plugin.rules['raw-color'], {
     valid: [

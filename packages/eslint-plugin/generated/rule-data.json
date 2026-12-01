@@ -5356,5 +5356,111 @@
         "default": "md"
       }
     }
-  }
+  },
+  "requiredParts": [
+    {
+      "part": [
+        "AccordionTrigger"
+      ],
+      "within": [
+        "AccordionItem"
+      ],
+      "reason": "AccordionTrigger is the heading button that opens the item; without it the item cannot be opened."
+    },
+    {
+      "part": [
+        "AccordionContent"
+      ],
+      "within": [
+        "AccordionItem"
+      ],
+      "reason": "AccordionContent is the panel the trigger opens; without it the trigger controls nothing."
+    },
+    {
+      "part": [
+        "AlertDialogTitle"
+      ],
+      "within": [
+        "AlertDialogPopup",
+        "AlertDialogContent"
+      ],
+      "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
+    },
+    {
+      "part": [
+        "DialogTitle"
+      ],
+      "within": [
+        "DialogPopup",
+        "DialogContent"
+      ],
+      "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
+    },
+    {
+      "part": [
+        "DrawerTitle"
+      ],
+      "within": [
+        "DrawerContent"
+      ],
+      "reason": "DrawerTitle names the drawer: without it a screen reader announces a dialog with no name, and the drawer logs an error."
+    },
+    {
+      "part": [
+        "DropdownMenuContent"
+      ],
+      "within": [
+        "DropdownMenu"
+      ],
+      "reason": "DropdownMenuContent holds the items; a DropdownMenu without one opens nothing."
+    },
+    {
+      "part": [
+        "SelectTrigger"
+      ],
+      "within": [
+        "Select"
+      ],
+      "reason": "SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used."
+    },
+    {
+      "part": [
+        "SelectPopup",
+        "SelectContent"
+      ],
+      "within": [
+        "Select"
+      ],
+      "reason": "SelectPopup holds the options; a Select without one opens nothing."
+    },
+    {
+      "part": [
+        "SheetTitle"
+      ],
+      "within": [
+        "SheetPopup",
+        "SheetContent"
+      ],
+      "reason": "SheetTitle names the sheet: without it a screen reader announces a dialog with no name."
+    },
+    {
+      "part": [
+        "TabsList"
+      ],
+      "within": [
+        "Tabs"
+      ],
+      "reason": "TabsList is the tablist the tabs live in; without it there is nothing to switch panels with."
+    },
+    {
+      "part": [
+        "TabsTab",
+        "TabsTrigger"
+      ],
+      "within": [
+        "TabsList"
+      ],
+      "reason": "A TabsList with no TabsTab is an empty tablist."
+    }
+  ]
 }

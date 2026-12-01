@@ -5210,6 +5210,7 @@
      "swiftUIRenderer": "AtomButton"
     },
     "exportName": "buttonContract",
+    "requiredParts": [],
     "slots": [
      "button",
      "button-label",
@@ -5352,6 +5353,7 @@
      }
     ],
     "exportName": "buttonGroupContract",
+    "requiredParts": [],
     "slots": [
      "button-group",
      "button-group-text",
@@ -5498,6 +5500,7 @@
      }
     ],
     "exportName": "copyButtonContract",
+    "requiredParts": [],
     "slots": [
      "button",
      "button-label",
@@ -5619,6 +5622,7 @@
      "swiftUIRenderer": "NavigationLink / Link"
     },
     "exportName": "destinationLinkContract",
+    "requiredParts": [],
     "slots": [
      "destination-link",
      "destination-indicator"
@@ -5718,6 +5722,7 @@
      }
     ],
     "exportName": "autocompleteContract",
+    "requiredParts": [],
     "slots": [
      "autocomplete-input-group",
      "autocomplete-start-addon",
@@ -5884,6 +5889,7 @@
      "swiftUIRenderer": "DatePicker"
     },
     "exportName": "calendarContract",
+    "requiredParts": [],
     "slots": [
      "calendar",
      "calendar-months",
@@ -5992,6 +5998,7 @@
      }
     ],
     "exportName": "chatComposerContract",
+    "requiredParts": [],
     "slots": [
      "chat-composer",
      "chat-composer-field",
@@ -6096,6 +6103,7 @@
      }
     ],
     "exportName": "checkboxContract",
+    "requiredParts": [],
     "slots": [
      "checkbox",
      "checkbox-indicator"
@@ -6221,6 +6229,7 @@
      "swiftUIRenderer": "AtomFormField"
     },
     "exportName": "fieldContract",
+    "requiredParts": [],
     "slots": [
      "field-set",
      "field-legend",
@@ -6331,6 +6340,7 @@
     ],
     "axes": [],
     "exportName": "formContract",
+    "requiredParts": [],
     "slots": [
      "form-item",
      "form-label",
@@ -6465,6 +6475,7 @@
      "swiftUIRenderer": "AtomTextField"
     },
     "exportName": "inputContract",
+    "requiredParts": [],
     "slots": [
      "input-control",
      "input"
@@ -6577,6 +6588,7 @@
     ],
     "axes": [],
     "exportName": "inputOTPContract",
+    "requiredParts": [],
     "slots": [
      "input-otp",
      "input-otp-group",
@@ -6657,6 +6669,7 @@
     ],
     "axes": [],
     "exportName": "labelContract",
+    "requiredParts": [],
     "slots": [
      "label"
     ],
@@ -6732,6 +6745,7 @@
     ],
     "axes": [],
     "exportName": "panelSettingButtonContract",
+    "requiredParts": [],
     "slots": [
      "panel-setting-button",
      "panel-setting-button-label"
@@ -6854,6 +6868,7 @@
      "swiftUIRenderer": "Picker(.inline) in a Form / AtomSelectionRow group"
     },
     "exportName": "radioContract",
+    "requiredParts": [],
     "slots": [
      "radio-group",
      "radio",
@@ -6946,6 +6961,7 @@
      }
     ],
     "exportName": "ratingContract",
+    "requiredParts": [],
     "slots": [
      "rating",
      "rating-item",
@@ -7065,6 +7081,7 @@
      "swiftUIRenderer": "searchable(text:prompt:)"
     },
     "exportName": "searchFieldContract",
+    "requiredParts": [],
     "slots": [
      "search-field",
      "search-field-icon",
@@ -7197,6 +7214,7 @@
      "swiftUIRenderer": "Picker(.segmented)"
     },
     "exportName": "segmentedControlContract",
+    "requiredParts": [],
     "slots": [
      "segmented-control",
      "segmented-control-track",
@@ -7350,6 +7368,18 @@
      "swiftUIRenderer": "Picker"
     },
     "exportName": "selectContract",
+    "requiredParts": [
+     {
+      "part": "SelectTrigger",
+      "within": "Select",
+      "reason": "SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used."
+     },
+     {
+      "part": "SelectPopup",
+      "within": "Select",
+      "reason": "SelectPopup holds the options; a Select without one opens nothing."
+     }
+    ],
     "slots": [
      "select-trigger",
      "select-value",
@@ -7422,7 +7452,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Select",
-   "markdown": "# Select\n\nSelect constrains a field to values from a keyboard-navigable popup collection.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use Autocomplete when typing should filter values; label Select like any other field.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { Select, SelectTrigger, SelectValue, SelectPopup, SelectItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Select`, `SelectContent`, `SelectGroup`, `SelectGroupLabel`, `SelectItem`, `SelectPopup`, `SelectSeparator`, `SelectTrigger`, `SelectValue`, `selectTriggerDefaultClassName`\n\n**Types:** `SelectPopupProps`, `SelectTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/select.json` (`selectContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Slots:** `select-trigger`, `select-value`, `select-icon`, `select-positioner`, `select-popup`, `select-surface`, `select-list`, `select-scroll-up-arrow`, `select-scroll-down-arrow`, `select-item`, `select-item-indicator`, `select-item-text`, `select-group`, `select-group-label`, `select-separator`\n\n**States:** `closed`, `open`, `placeholder`, `focus-visible`, `disabled`, `highlighted-item`, `selected-item`, `disabled-item`, `invalid`\n\n**Token slots:** `field.background`, `field.border`, `field.radius`, `field.shadow`, `field.focusRing`, `field.focusBorder`, `field.height`, `field.paddingInline`, `field.fontSize`, `field.iconSize`, `field.gap`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.; Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Menus and option lists — Dense action or selection rows inside a floating or embedded list.\n\n**Accessibility pattern:** [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/)\n\n- Known gap (`combobox-active-descendant`): Base UI Select moves DOM focus onto the options instead of keeping it on the combobox with aria-activedescendant, and has no option to change it. The APG Combobox pattern requires DOM focus to stay on the combobox (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), so this is a gap, not a variant. Screen readers still announce the focused option.\n\n### Web and iOS\n\nChoose one value from a finite set while keeping the current selection visible. Rendered by `Picker` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `selected-item`, `disabled-item`\n\n**Shared outcomes:**\n\n- Current selection remains visible\n- Activation reveals available options\n- Choosing an option updates the value once\n- Disabled controls and options prevent selection\n\n**Accessibility outcomes:**\n\n- Exposes label\n- Exposes selected value\n- Preserves single selection semantics\n\n**Platform adaptations:**\n\n- React: Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback.\n- SwiftUI: Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control.\n\n## Related components\n\n- [Autocomplete](/components/autocomplete)\n- [Radio](/components/radio)\n- [Dropdown Menu](/components/dropdown-menu)\n",
+   "markdown": "# Select\n\nSelect constrains a field to values from a keyboard-navigable popup collection.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use Autocomplete when typing should filter values; label Select like any other field.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { Select, SelectTrigger, SelectValue, SelectPopup, SelectItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Select`, `SelectContent`, `SelectGroup`, `SelectGroupLabel`, `SelectItem`, `SelectPopup`, `SelectSeparator`, `SelectTrigger`, `SelectValue`, `selectTriggerDefaultClassName`\n\n**Types:** `SelectPopupProps`, `SelectTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/select.json` (`selectContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Required parts:**\n\n- `SelectTrigger` inside `Select`: SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used.\n- `SelectPopup` inside `Select`: SelectPopup holds the options; a Select without one opens nothing.\n\n**Slots:** `select-trigger`, `select-value`, `select-icon`, `select-positioner`, `select-popup`, `select-surface`, `select-list`, `select-scroll-up-arrow`, `select-scroll-down-arrow`, `select-item`, `select-item-indicator`, `select-item-text`, `select-group`, `select-group-label`, `select-separator`\n\n**States:** `closed`, `open`, `placeholder`, `focus-visible`, `disabled`, `highlighted-item`, `selected-item`, `disabled-item`, `invalid`\n\n**Token slots:** `field.background`, `field.border`, `field.radius`, `field.shadow`, `field.focusRing`, `field.focusBorder`, `field.height`, `field.paddingInline`, `field.fontSize`, `field.iconSize`, `field.gap`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.; Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Menus and option lists — Dense action or selection rows inside a floating or embedded list.\n\n**Accessibility pattern:** [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/)\n\n- Known gap (`combobox-active-descendant`): Base UI Select moves DOM focus onto the options instead of keeping it on the combobox with aria-activedescendant, and has no option to change it. The APG Combobox pattern requires DOM focus to stay on the combobox (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), so this is a gap, not a variant. Screen readers still announce the focused option.\n\n### Web and iOS\n\nChoose one value from a finite set while keeping the current selection visible. Rendered by `Picker` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `selected-item`, `disabled-item`\n\n**Shared outcomes:**\n\n- Current selection remains visible\n- Activation reveals available options\n- Choosing an option updates the value once\n- Disabled controls and options prevent selection\n\n**Accessibility outcomes:**\n\n- Exposes label\n- Exposes selected value\n- Preserves single selection semantics\n\n**Platform adaptations:**\n\n- React: Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback.\n- SwiftUI: Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control.\n\n## Related components\n\n- [Autocomplete](/components/autocomplete)\n- [Radio](/components/radio)\n- [Dropdown Menu](/components/dropdown-menu)\n",
    "related": [
     "autocomplete",
     "radio",
@@ -7527,6 +7557,7 @@
      "swiftUIRenderer": "Slider"
     },
     "exportName": "sliderContract",
+    "requiredParts": [],
     "slots": [
      "slider",
      "slider-value",
@@ -7651,6 +7682,7 @@
      "swiftUIRenderer": "AtomToggle"
     },
     "exportName": "switchContract",
+    "requiredParts": [],
     "slots": [
      "switch",
      "switch-thumb"
@@ -7787,6 +7819,7 @@
      "swiftUIRenderer": "AtomTextEditor"
     },
     "exportName": "textareaContract",
+    "requiredParts": [],
     "slots": [
      "textarea-control",
      "textarea"
@@ -7926,6 +7959,7 @@
      "swiftUIRenderer": "AtomChip"
     },
     "exportName": "toggleContract",
+    "requiredParts": [],
     "slots": [
      "toggle",
      "toggle-content"
@@ -8103,6 +8137,7 @@
      "swiftUIRenderer": "Picker(.segmented) / AtomGhostToggleGroup"
     },
     "exportName": "toggleGroupContract",
+    "requiredParts": [],
     "slots": [
      "toggle-group",
      "toggle-group-item",
@@ -8210,6 +8245,7 @@
      }
     ],
     "exportName": "breadcrumbContract",
+    "requiredParts": [],
     "slots": [
      "breadcrumb",
      "breadcrumb-list",
@@ -8314,6 +8350,7 @@
     ],
     "axes": [],
     "exportName": "commandContract",
+    "requiredParts": [],
     "slots": [
      "command",
      "command-dialog-trigger",
@@ -8434,6 +8471,7 @@
     ],
     "axes": [],
     "exportName": "contextMenuContract",
+    "requiredParts": [],
     "slots": [
      "context-menu",
      "context-menu-trigger",
@@ -8615,6 +8653,13 @@
      "swiftUIRenderer": "Menu"
     },
     "exportName": "dropdownMenuContract",
+    "requiredParts": [
+     {
+      "part": "DropdownMenuContent",
+      "within": "DropdownMenu",
+      "reason": "DropdownMenuContent holds the items; a DropdownMenu without one opens nothing."
+     }
+    ],
     "slots": [
      "dropdown-menu",
      "dropdown-menu-trigger",
@@ -8685,7 +8730,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Dropdown Menu",
-   "markdown": "# Dropdown Menu\n\nDropdown Menu presents a button-triggered set of compact actions and choices.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Write action labels as commands and use checkbox or radio items only for persistent choices.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `DropdownMenu`, `DropdownMenuCheckboxItem`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuPortal`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger`, `DropdownMenuTrigger`\n\n**Types:** `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubContentProps`, `DropdownMenuSubTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/dropdown-menu.json` (`dropdownMenuContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `itemVariants` | `default`, `destructive` | `default` |\n\n**Slots:** `dropdown-menu`, `dropdown-menu-trigger`, `dropdown-menu-group`, `dropdown-menu-portal`, `dropdown-menu-positioner`, `dropdown-menu-content`, `dropdown-menu-item`, `dropdown-menu-checkbox-item`, `dropdown-menu-radio-group`, `dropdown-menu-radio-item`, `dropdown-menu-item-indicator`, `dropdown-menu-label`, `dropdown-menu-separator`, `dropdown-menu-shortcut`, `dropdown-menu-sub`, `dropdown-menu-sub-trigger`, `dropdown-menu-sub-positioner`, `dropdown-menu-sub-content`\n\n**States:** `closed`, `open`, `highlighted`, `disabled`, `checked`, `unchecked`, `submenu-open`, `destructive`\n\n**Visual archetype:** Menus and option lists — Dense action or selection rows inside a floating or embedded list.; Overlay surfaces — Floating material above the page or current surface.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.; Choice controls — Form controls that expose checked, selected, or indeterminate value state.\n\n**Accessibility pattern:** [Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) (wrap: wrap)\n\n### Web and iOS\n\nPresent a compact set of contextual actions or choices without navigating away from the current task. Rendered by `Menu` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `checked`, `destructive`\n\n**Shared outcomes:**\n\n- Enabled action executes once and dismisses the menu\n- Disabled action does not execute\n- Checked choice exposes its current state\n- Destructive action retains destructive intent\n\n**Accessibility outcomes:**\n\n- Trigger exposes menu availability\n- Items expose label role and disabled state\n- Checked items expose selected or checked state\n\n**Platform adaptations:**\n\n- React: Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling.\n- SwiftUI: Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior.\n\n## Related components\n\n- [Context Menu](/components/context-menu)\n- [Menubar](/components/menubar)\n- [Button](/components/button)\n",
+   "markdown": "# Dropdown Menu\n\nDropdown Menu presents a button-triggered set of compact actions and choices.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Write action labels as commands and use checkbox or radio items only for persistent choices.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `DropdownMenu`, `DropdownMenuCheckboxItem`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuPortal`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger`, `DropdownMenuTrigger`\n\n**Types:** `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubContentProps`, `DropdownMenuSubTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/dropdown-menu.json` (`dropdownMenuContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `itemVariants` | `default`, `destructive` | `default` |\n\n**Required parts:**\n\n- `DropdownMenuContent` inside `DropdownMenu`: DropdownMenuContent holds the items; a DropdownMenu without one opens nothing.\n\n**Slots:** `dropdown-menu`, `dropdown-menu-trigger`, `dropdown-menu-group`, `dropdown-menu-portal`, `dropdown-menu-positioner`, `dropdown-menu-content`, `dropdown-menu-item`, `dropdown-menu-checkbox-item`, `dropdown-menu-radio-group`, `dropdown-menu-radio-item`, `dropdown-menu-item-indicator`, `dropdown-menu-label`, `dropdown-menu-separator`, `dropdown-menu-shortcut`, `dropdown-menu-sub`, `dropdown-menu-sub-trigger`, `dropdown-menu-sub-positioner`, `dropdown-menu-sub-content`\n\n**States:** `closed`, `open`, `highlighted`, `disabled`, `checked`, `unchecked`, `submenu-open`, `destructive`\n\n**Visual archetype:** Menus and option lists — Dense action or selection rows inside a floating or embedded list.; Overlay surfaces — Floating material above the page or current surface.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.; Choice controls — Form controls that expose checked, selected, or indeterminate value state.\n\n**Accessibility pattern:** [Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) (wrap: wrap)\n\n### Web and iOS\n\nPresent a compact set of contextual actions or choices without navigating away from the current task. Rendered by `Menu` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `checked`, `destructive`\n\n**Shared outcomes:**\n\n- Enabled action executes once and dismisses the menu\n- Disabled action does not execute\n- Checked choice exposes its current state\n- Destructive action retains destructive intent\n\n**Accessibility outcomes:**\n\n- Trigger exposes menu availability\n- Items expose label role and disabled state\n- Checked items expose selected or checked state\n\n**Platform adaptations:**\n\n- React: Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling.\n- SwiftUI: Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior.\n\n## Related components\n\n- [Context Menu](/components/context-menu)\n- [Menubar](/components/menubar)\n- [Button](/components/button)\n",
    "related": [
     "context-menu",
     "menubar",
@@ -8744,6 +8789,7 @@
     ],
     "axes": [],
     "exportName": "menubarContract",
+    "requiredParts": [],
     "slots": [
      "menubar",
      "menubar-menu",
@@ -8858,6 +8904,7 @@
     ],
     "axes": [],
     "exportName": "navigationMenuContract",
+    "requiredParts": [],
     "slots": [
      "navigation-menu",
      "navigation-menu-list",
@@ -8971,6 +9018,7 @@
      }
     ],
     "exportName": "paginationContract",
+    "requiredParts": [],
     "slots": [
      "pagination",
      "pagination-content",
@@ -9136,6 +9184,7 @@
      }
     ],
     "exportName": "sidebarContract",
+    "requiredParts": [],
     "slots": [
      "sidebar-wrapper",
      "sidebar",
@@ -9282,6 +9331,7 @@
      }
     ],
     "exportName": "sidebarNavTreeContract",
+    "requiredParts": [],
     "slots": [
      "sidebar-group",
      "sidebar-group-label",
@@ -9416,6 +9466,7 @@
      "swiftUIRenderer": "TabView"
     },
     "exportName": "tabBarContract",
+    "requiredParts": [],
     "slots": [
      "tab-bar",
      "tab-bar-list",
@@ -9574,6 +9625,18 @@
      }
     },
     "exportName": "tabsContract",
+    "requiredParts": [
+     {
+      "part": "TabsList",
+      "within": "Tabs",
+      "reason": "TabsList is the tablist the tabs live in; without it there is nothing to switch panels with."
+     },
+     {
+      "part": "TabsTab",
+      "within": "TabsList",
+      "reason": "A TabsList with no TabsTab is an empty tablist."
+     }
+    ],
     "slots": [
      "tabs",
      "tabs-list",
@@ -9617,7 +9680,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Tabs",
-   "markdown": "# Tabs\n\nTabs coordinate one active panel, its tab list, keyboard behavior, and indicator.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use tabs for peer panels in one task; use navigation links when the destination has its own URL.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { Tabs, TabsList, TabsTab, TabsPanel } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Tabs`, `TabsContent`, `TabsList`, `TabsPanel`, `TabsTab`, `TabsTrigger`\n\n**Types:** `TabsListProps`, `TabsPanelProps`, `TabsTabProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tabs.json` (`tabsContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `variants` | `default`, `underline`, `attached` | `default` |\n| `sizes` | `xs`, `sm`, `md`, `lg` | `md` |\n| `orientations` | `horizontal`, `vertical` | — |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Slots:** `tabs`, `tabs-list`, `tabs-tab`, `tab-indicator`, `tabs-content`\n\n**States:** `rest`, `hover`, `selected`, `focus-visible`, `disabled`\n\n**Visual archetype:** Segmented selection — One-of-many peer selections presented as a shared track or grouped row.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n**Accessibility pattern:** [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) (activation: manual)\n\n### Web and iOS\n\nSwitch between peer destinations or content views while keeping one selection active. Rendered by `Picker(.segmented) / AtomTabRow` in SwiftUI, with `platform-adaptive` parity.\n\n**SwiftUI renderer per variant:**\n\n- `default`: `Picker(.segmented)`\n- `underline`: `AtomTabRow`\n- `attached`: `AtomTabRow`\n\n**Required states:** `rest`, `selected`\n\n**Shared outcomes:**\n\n- One tab is selected at a time\n- Selection reveals the associated content\n- Selected tab remains visually distinguishable\n\n**Accessibility outcomes:**\n\n- Exposes tab labels\n- Exposes selected state\n- Associates selection with visible content\n\n**Platform adaptations:**\n\n- React: Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator.\n- SwiftUI: The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.\n- SwiftUI: The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.\n- SwiftUI: The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.\n- SwiftUI: TabView stays the renderer for app-level sections such as a tab bar or sidebar.\n- SwiftUI: In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root.\n\n## Related components\n\n- [Segmented Control](/components/segmented-control)\n- [Collapsible](/components/collapsible)\n- [Navigation Menu](/components/navigation-menu)\n",
+   "markdown": "# Tabs\n\nTabs coordinate one active panel, its tab list, keyboard behavior, and indicator.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use tabs for peer panels in one task; use navigation links when the destination has its own URL.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { Tabs, TabsList, TabsTab, TabsPanel } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Tabs`, `TabsContent`, `TabsList`, `TabsPanel`, `TabsTab`, `TabsTrigger`\n\n**Types:** `TabsListProps`, `TabsPanelProps`, `TabsTabProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tabs.json` (`tabsContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `variants` | `default`, `underline`, `attached` | `default` |\n| `sizes` | `xs`, `sm`, `md`, `lg` | `md` |\n| `orientations` | `horizontal`, `vertical` | — |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Required parts:**\n\n- `TabsList` inside `Tabs`: TabsList is the tablist the tabs live in; without it there is nothing to switch panels with.\n- `TabsTab` inside `TabsList`: A TabsList with no TabsTab is an empty tablist.\n\n**Slots:** `tabs`, `tabs-list`, `tabs-tab`, `tab-indicator`, `tabs-content`\n\n**States:** `rest`, `hover`, `selected`, `focus-visible`, `disabled`\n\n**Visual archetype:** Segmented selection — One-of-many peer selections presented as a shared track or grouped row.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n**Accessibility pattern:** [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) (activation: manual)\n\n### Web and iOS\n\nSwitch between peer destinations or content views while keeping one selection active. Rendered by `Picker(.segmented) / AtomTabRow` in SwiftUI, with `platform-adaptive` parity.\n\n**SwiftUI renderer per variant:**\n\n- `default`: `Picker(.segmented)`\n- `underline`: `AtomTabRow`\n- `attached`: `AtomTabRow`\n\n**Required states:** `rest`, `selected`\n\n**Shared outcomes:**\n\n- One tab is selected at a time\n- Selection reveals the associated content\n- Selected tab remains visually distinguishable\n\n**Accessibility outcomes:**\n\n- Exposes tab labels\n- Exposes selected state\n- Associates selection with visible content\n\n**Platform adaptations:**\n\n- React: Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator.\n- SwiftUI: The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.\n- SwiftUI: The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.\n- SwiftUI: The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.\n- SwiftUI: TabView stays the renderer for app-level sections such as a tab bar or sidebar.\n- SwiftUI: In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root.\n\n## Related components\n\n- [Segmented Control](/components/segmented-control)\n- [Collapsible](/components/collapsible)\n- [Navigation Menu](/components/navigation-menu)\n",
    "related": [
     "segmented-control",
     "collapsible",
@@ -9745,6 +9808,13 @@
      "swiftUIRenderer": "alert(_:isPresented:actions:message:)"
     },
     "exportName": "alertDialogContract",
+    "requiredParts": [
+     {
+      "part": "AlertDialogTitle",
+      "within": "AlertDialogPopup",
+      "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
+     }
+    ],
     "slots": [
      "alert-dialog-portal",
      "alert-dialog-trigger",
@@ -9801,7 +9871,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Alert Dialog",
-   "markdown": "# Alert Dialog\n\nAlert Dialog interrupts a flow to confirm a consequential decision.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Reserve it for decisions that need explicit acknowledgement, not routine information.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogAction } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `AlertDialog`, `AlertDialogAction`, `AlertDialogBackdrop`, `AlertDialogCancel`, `AlertDialogClose`, `AlertDialogContent`, `AlertDialogCreateHandle`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogMedia`, `AlertDialogOverlay`, `AlertDialogPopup`, `AlertDialogPortal`, `AlertDialogPrimitive`, `AlertDialogTitle`, `AlertDialogTrigger`, `AlertDialogViewport`\n\n**Types:** None.\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/alert-dialog.json` (`alertDialogContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `footerVariants` | `default`, `bare` | `default` |\n| `sizes` | `md`, `sm` | `md` |\n| `variants` | `default`, `error`, `info`, `success`, `warning` | `default` |\n\n**Deprecated aliases:** `default` → `md` (sizes), `destructive` → `error` (variants)\n\n**Slots:** `alert-dialog-portal`, `alert-dialog-trigger`, `alert-dialog-backdrop`, `alert-dialog-viewport`, `alert-dialog-popup`, `alert-dialog-header`, `alert-dialog-footer`, `alert-dialog-media`, `alert-dialog-title`, `alert-dialog-description`, `alert-dialog-close`, `alert-dialog-action`, `alert-dialog-cancel`\n\n**States:** `closed`, `open`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n**Accessibility pattern:** [Alert and Message Dialogs](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)\n\n### Web and iOS\n\nRequire an explicit decision before committing or abandoning a consequential action. Rendered by `alert(_:isPresented:actions:message:)` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`\n\n**Shared outcomes:**\n\n- Consequential action requires explicit confirmation\n- Cancel dismisses without performing the action\n- Confirmation performs the action once and dismisses\n\n**Accessibility outcomes:**\n\n- Exposes alert dialog title\n- Exposes consequence description\n- Identifies cancel and confirm actions\n\n**Platform adaptations:**\n\n- React: Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls.\n- SwiftUI: Uses a native alert or confirmationDialog with platform button roles, ordering, and compact presentation.\n\n## Related components\n\n- [Dialog](/components/dialog)\n- [Sheet](/components/sheet)\n- [Drawer](/components/drawer)\n",
+   "markdown": "# Alert Dialog\n\nAlert Dialog interrupts a flow to confirm a consequential decision.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Reserve it for decisions that need explicit acknowledgement, not routine information.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogAction } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `AlertDialog`, `AlertDialogAction`, `AlertDialogBackdrop`, `AlertDialogCancel`, `AlertDialogClose`, `AlertDialogContent`, `AlertDialogCreateHandle`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogMedia`, `AlertDialogOverlay`, `AlertDialogPopup`, `AlertDialogPortal`, `AlertDialogPrimitive`, `AlertDialogTitle`, `AlertDialogTrigger`, `AlertDialogViewport`\n\n**Types:** None.\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/alert-dialog.json` (`alertDialogContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `footerVariants` | `default`, `bare` | `default` |\n| `sizes` | `md`, `sm` | `md` |\n| `variants` | `default`, `error`, `info`, `success`, `warning` | `default` |\n\n**Deprecated aliases:** `default` → `md` (sizes), `destructive` → `error` (variants)\n\n**Required parts:**\n\n- `AlertDialogTitle` inside `AlertDialogPopup`: AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name.\n\n**Slots:** `alert-dialog-portal`, `alert-dialog-trigger`, `alert-dialog-backdrop`, `alert-dialog-viewport`, `alert-dialog-popup`, `alert-dialog-header`, `alert-dialog-footer`, `alert-dialog-media`, `alert-dialog-title`, `alert-dialog-description`, `alert-dialog-close`, `alert-dialog-action`, `alert-dialog-cancel`\n\n**States:** `closed`, `open`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n**Accessibility pattern:** [Alert and Message Dialogs](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)\n\n### Web and iOS\n\nRequire an explicit decision before committing or abandoning a consequential action. Rendered by `alert(_:isPresented:actions:message:)` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`\n\n**Shared outcomes:**\n\n- Consequential action requires explicit confirmation\n- Cancel dismisses without performing the action\n- Confirmation performs the action once and dismisses\n\n**Accessibility outcomes:**\n\n- Exposes alert dialog title\n- Exposes consequence description\n- Identifies cancel and confirm actions\n\n**Platform adaptations:**\n\n- React: Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls.\n- SwiftUI: Uses a native alert or confirmationDialog with platform button roles, ordering, and compact presentation.\n\n## Related components\n\n- [Dialog](/components/dialog)\n- [Sheet](/components/sheet)\n- [Drawer](/components/drawer)\n",
    "related": [
     "dialog",
     "sheet",
@@ -9921,6 +9991,13 @@
      "swiftUIRenderer": "sheet(isPresented:) / presentationDetents(_:)"
     },
     "exportName": "dialogContract",
+    "requiredParts": [
+     {
+      "part": "DialogTitle",
+      "within": "DialogPopup",
+      "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
+     }
+    ],
     "slots": [
      "dialog-portal",
      "dialog-trigger",
@@ -9981,7 +10058,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Dialog",
-   "markdown": "# Dialog\n\nDialog provides modal task structure, focus management, and responsive placement.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Give every dialog a title and a deliberate close path; use Alert Dialog for confirmation. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { Dialog, DialogTrigger, DialogContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Dialog`, `DialogBackdrop`, `DialogClose`, `DialogContent`, `DialogCreateHandle`, `DialogDescription`, `DialogFooter`, `DialogHeader`, `DialogOverlay`, `DialogPanel`, `DialogPopup`, `DialogPortal`, `DialogPrimitive`, `DialogTitle`, `DialogTrigger`, `DialogViewport`\n\n**Types:** `DialogFooterVariant`, `DialogMobilePlacement`, `DialogSize`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/dialog.json` (`dialogContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `footerVariants` | `default`, `bare` | `default` |\n| `mobilePlacements` | `bottom`, `center` | `bottom` |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Slots:** `dialog-portal`, `dialog-trigger`, `dialog-backdrop`, `dialog-viewport`, `dialog-popup`, `dialog-close`, `dialog-close-button`, `dialog-header`, `dialog-title`, `dialog-description`, `dialog-panel`, `dialog-footer`\n\n**States:** `closed`, `open`, `starting`, `ending`, `focus-visible`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n**Accessibility pattern:** [Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)\n\n### Web and iOS\n\nTemporarily move the user into a focused modal task without losing the originating context. Rendered by `sheet(isPresented:) / presentationDetents(_:)` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `focus-visible`\n\n**Shared outcomes:**\n\n- Opening presents a modal context\n- Background interaction is blocked while open\n- Dismissal returns to the originating context\n\n**Accessibility outcomes:**\n\n- Exposes modal title\n- Keeps assistive focus in the modal context\n- Restores access to the originating control\n\n**Platform adaptations:**\n\n- React: Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration.\n- SwiftUI: Uses the native sheet presentation, adaptive detents, swipe dismissal, and a NavigationStack for modal task hierarchy.\n\n## Related components\n\n- [Alert Dialog](/components/alert-dialog)\n- [Sheet](/components/sheet)\n- [Drawer](/components/drawer)\n",
+   "markdown": "# Dialog\n\nDialog provides modal task structure, focus management, and responsive placement.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Give every dialog a title and a deliberate close path; use Alert Dialog for confirmation. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { Dialog, DialogTrigger, DialogContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Dialog`, `DialogBackdrop`, `DialogClose`, `DialogContent`, `DialogCreateHandle`, `DialogDescription`, `DialogFooter`, `DialogHeader`, `DialogOverlay`, `DialogPanel`, `DialogPopup`, `DialogPortal`, `DialogPrimitive`, `DialogTitle`, `DialogTrigger`, `DialogViewport`\n\n**Types:** `DialogFooterVariant`, `DialogMobilePlacement`, `DialogSize`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/dialog.json` (`dialogContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `footerVariants` | `default`, `bare` | `default` |\n| `mobilePlacements` | `bottom`, `center` | `bottom` |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Required parts:**\n\n- `DialogTitle` inside `DialogPopup`: DialogTitle names the dialog: without it a screen reader announces a dialog with no name.\n\n**Slots:** `dialog-portal`, `dialog-trigger`, `dialog-backdrop`, `dialog-viewport`, `dialog-popup`, `dialog-close`, `dialog-close-button`, `dialog-header`, `dialog-title`, `dialog-description`, `dialog-panel`, `dialog-footer`\n\n**States:** `closed`, `open`, `starting`, `ending`, `focus-visible`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n**Accessibility pattern:** [Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)\n\n### Web and iOS\n\nTemporarily move the user into a focused modal task without losing the originating context. Rendered by `sheet(isPresented:) / presentationDetents(_:)` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `focus-visible`\n\n**Shared outcomes:**\n\n- Opening presents a modal context\n- Background interaction is blocked while open\n- Dismissal returns to the originating context\n\n**Accessibility outcomes:**\n\n- Exposes modal title\n- Keeps assistive focus in the modal context\n- Restores access to the originating control\n\n**Platform adaptations:**\n\n- React: Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration.\n- SwiftUI: Uses the native sheet presentation, adaptive detents, swipe dismissal, and a NavigationStack for modal task hierarchy.\n\n## Related components\n\n- [Alert Dialog](/components/alert-dialog)\n- [Sheet](/components/sheet)\n- [Drawer](/components/drawer)\n",
    "related": [
     "alert-dialog",
     "sheet",
@@ -10062,6 +10139,13 @@
      }
     ],
     "exportName": "drawerContract",
+    "requiredParts": [
+     {
+      "part": "DrawerTitle",
+      "within": "DrawerContent",
+      "reason": "DrawerTitle names the drawer: without it a screen reader announces a dialog with no name, and the drawer logs an error."
+     }
+    ],
     "slots": [
      "drawer",
      "drawer-trigger",
@@ -10119,7 +10203,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Drawer",
-   "markdown": "# Drawer\n\nDrawer presents modal content from a viewport edge with drag-aware behavior.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for a temporary edge surface, not as a replacement for persistent page navigation.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { Drawer, DrawerTrigger, DrawerContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Drawer`, `DrawerBody`, `DrawerClose`, `DrawerContent`, `DrawerDescription`, `DrawerFooter`, `DrawerHandle`, `DrawerHeader`, `DrawerOverlay`, `DrawerPortal`, `DrawerTitle`, `DrawerTrigger`\n\n**Types:** `DrawerAsChildProps`, `DrawerCloseProps`, `DrawerContentProps`, `DrawerRootProps`, `DrawerTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/drawer.json` (`drawerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `directions` | `top`, `bottom`, `left`, `right` | `bottom` |\n| `footerVariants` | `default`, `bare` | `default` |\n\n**Slots:** `drawer`, `drawer-trigger`, `drawer-portal`, `drawer-overlay`, `drawer-content`, `drawer-handle`, `drawer-header`, `drawer-title`, `drawer-description`, `drawer-body`, `drawer-footer`, `drawer-close`\n\n**States:** `closed`, `open`, `dragging`, `snapped`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Sheet](/components/sheet)\n- [Dialog](/components/dialog)\n",
+   "markdown": "# Drawer\n\nDrawer presents modal content from a viewport edge with drag-aware behavior.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for a temporary edge surface, not as a replacement for persistent page navigation.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { Drawer, DrawerTrigger, DrawerContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Drawer`, `DrawerBody`, `DrawerClose`, `DrawerContent`, `DrawerDescription`, `DrawerFooter`, `DrawerHandle`, `DrawerHeader`, `DrawerOverlay`, `DrawerPortal`, `DrawerTitle`, `DrawerTrigger`\n\n**Types:** `DrawerAsChildProps`, `DrawerCloseProps`, `DrawerContentProps`, `DrawerRootProps`, `DrawerTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/drawer.json` (`drawerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `directions` | `top`, `bottom`, `left`, `right` | `bottom` |\n| `footerVariants` | `default`, `bare` | `default` |\n\n**Required parts:**\n\n- `DrawerTitle` inside `DrawerContent`: DrawerTitle names the drawer: without it a screen reader announces a dialog with no name, and the drawer logs an error.\n\n**Slots:** `drawer`, `drawer-trigger`, `drawer-portal`, `drawer-overlay`, `drawer-content`, `drawer-handle`, `drawer-header`, `drawer-title`, `drawer-description`, `drawer-body`, `drawer-footer`, `drawer-close`\n\n**States:** `closed`, `open`, `dragging`, `snapped`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Sheet](/components/sheet)\n- [Dialog](/components/dialog)\n",
    "related": [
     "sheet",
     "dialog"
@@ -10172,6 +10256,7 @@
     ],
     "axes": [],
     "exportName": "hoverCardContract",
+    "requiredParts": [],
     "slots": [
      "hover-card",
      "hover-card-trigger",
@@ -10263,6 +10348,7 @@
     ],
     "axes": [],
     "exportName": "popoverContract",
+    "requiredParts": [],
     "slots": [
      "popover",
      "popover-trigger",
@@ -10359,6 +10445,7 @@
      }
     ],
     "exportName": "portalContainerContract",
+    "requiredParts": [],
     "slots": [],
     "source": "packages/ui-foundation/contracts/components/portal-container.json",
     "states": [
@@ -10437,6 +10524,7 @@
     ],
     "axes": [],
     "exportName": "previewCardContract",
+    "requiredParts": [],
     "slots": [
      "preview-card",
      "preview-card-trigger",
@@ -10557,6 +10645,13 @@
      }
     ],
     "exportName": "sheetContract",
+    "requiredParts": [
+     {
+      "part": "SheetTitle",
+      "within": "SheetPopup",
+      "reason": "SheetTitle names the sheet: without it a screen reader announces a dialog with no name."
+     }
+    ],
     "slots": [
      "sheet",
      "sheet-portal",
@@ -10620,7 +10715,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Sheet",
-   "markdown": "# Sheet\n\nSheet presents modal content from a chosen viewport side using dialog focus behavior.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for a side-oriented modal task; use Drawer when drag interaction is part of the experience. side=\"inline-start\" and side=\"inline-end\" follow the text direction (a navigation sheet opens from the reading start in right-to-left pages too); left and right stay physical screen edges. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { Sheet, SheetTrigger, SheetContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Sheet`, `SheetBackdrop`, `SheetClose`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetOverlay`, `SheetPanel`, `SheetPopup`, `SheetPortal`, `SheetPrimitive`, `SheetTitle`, `SheetTrigger`, `SheetViewport`\n\n**Types:** `SheetFooterProps`, `SheetPanelProps`, `SheetPopupProps`, `SheetSide`, `SheetVariant`, `SheetViewportProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/sheet.json` (`sheetContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `footerVariants` | `default`, `bare` | `default` |\n| `sides` | `right`, `left`, `top`, `bottom`, `inline-start`, `inline-end` | `inline-end` |\n| `variants` | `default`, `inset` | `default` |\n\n**Slots:** `sheet`, `sheet-portal`, `sheet-trigger`, `sheet-backdrop`, `sheet-viewport`, `sheet-popup`, `sheet-close`, `sheet-close-button`, `sheet-header`, `sheet-title`, `sheet-description`, `sheet-panel`, `sheet-footer`\n\n**States:** `closed`, `open`, `starting`, `ending`, `focus-visible`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Dialog](/components/dialog)\n- [Drawer](/components/drawer)\n- [Alert Dialog](/components/alert-dialog)\n",
+   "markdown": "# Sheet\n\nSheet presents modal content from a chosen viewport side using dialog focus behavior.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for a side-oriented modal task; use Drawer when drag interaction is part of the experience. side=\"inline-start\" and side=\"inline-end\" follow the text direction (a navigation sheet opens from the reading start in right-to-left pages too); left and right stay physical screen edges. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Usage\n\n```tsx\nimport { Sheet, SheetTrigger, SheetContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Sheet`, `SheetBackdrop`, `SheetClose`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetOverlay`, `SheetPanel`, `SheetPopup`, `SheetPortal`, `SheetPrimitive`, `SheetTitle`, `SheetTrigger`, `SheetViewport`\n\n**Types:** `SheetFooterProps`, `SheetPanelProps`, `SheetPopupProps`, `SheetSide`, `SheetVariant`, `SheetViewportProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/sheet.json` (`sheetContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `footerVariants` | `default`, `bare` | `default` |\n| `sides` | `right`, `left`, `top`, `bottom`, `inline-start`, `inline-end` | `inline-end` |\n| `variants` | `default`, `inset` | `default` |\n\n**Required parts:**\n\n- `SheetTitle` inside `SheetPopup`: SheetTitle names the sheet: without it a screen reader announces a dialog with no name.\n\n**Slots:** `sheet`, `sheet-portal`, `sheet-trigger`, `sheet-backdrop`, `sheet-viewport`, `sheet-popup`, `sheet-close`, `sheet-close-button`, `sheet-header`, `sheet-title`, `sheet-description`, `sheet-panel`, `sheet-footer`\n\n**States:** `closed`, `open`, `starting`, `ending`, `focus-visible`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Dialog](/components/dialog)\n- [Drawer](/components/drawer)\n- [Alert Dialog](/components/alert-dialog)\n",
    "related": [
     "dialog",
     "drawer",
@@ -10688,6 +10783,7 @@
      }
     ],
     "exportName": "tooltipContract",
+    "requiredParts": [],
     "slots": [
      "tooltip-trigger",
      "tooltip-positioner",
@@ -10839,6 +10935,18 @@
      "swiftUIRenderer": "DisclosureGroup"
     },
     "exportName": "accordionContract",
+    "requiredParts": [
+     {
+      "part": "AccordionTrigger",
+      "within": "AccordionItem",
+      "reason": "AccordionTrigger is the heading button that opens the item; without it the item cannot be opened."
+     },
+     {
+      "part": "AccordionContent",
+      "within": "AccordionItem",
+      "reason": "AccordionContent is the panel the trigger opens; without it the trigger controls nothing."
+     }
+    ],
     "slots": [
      "accordion",
      "accordion-item",
@@ -10882,7 +10990,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Accordion",
-   "markdown": "# Accordion\n\nAccordion coordinates a set of disclosure sections with shared keyboard behavior.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it when several related sections may be collapsed; use Collapsible for one disclosure.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`\n\n**Types:** `AccordionProps`, `AccordionTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/accordion.json` (`accordionContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `iconVariants` | `chevron`, `plus-minus` | `chevron` |\n\n**Deprecated aliases:** `focusVisible` → `focus-visible` (states)\n\n**Slots:** `accordion`, `accordion-item`, `accordion-trigger`, `accordion-indicator`, `accordion-content`, `accordion-content-inner`\n\n**States:** `closed`, `open`, `focus-visible`, `disabled`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.\n\n**Accessibility pattern:** [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) (collapse: collapsible, expand: single)\n\n### Web and iOS\n\nReveal or hide supporting content in place while preserving the surrounding context. Rendered by `DisclosureGroup` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`\n\n**Shared outcomes:**\n\n- Activation toggles associated content visibility\n- Expanded state matches content visibility\n- Disabled trigger prevents disclosure change\n\n**Accessibility outcomes:**\n\n- Trigger exposes expanded state\n- Trigger is associated with disclosed content\n- Disabled trigger exposes disabled state\n\n**Platform adaptations:**\n\n- React: Uses button and region disclosure semantics with optional single or multiple open sections.\n- SwiftUI: Uses DisclosureGroup with native indicator geometry, animation, and list integration.\n\n## Related components\n\n- [Collapsible](/components/collapsible)\n- [Tabs](/components/tabs)\n",
+   "markdown": "# Accordion\n\nAccordion coordinates a set of disclosure sections with shared keyboard behavior.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it when several related sections may be collapsed; use Collapsible for one disclosure.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`\n\n**Types:** `AccordionProps`, `AccordionTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/accordion.json` (`accordionContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `iconVariants` | `chevron`, `plus-minus` | `chevron` |\n\n**Deprecated aliases:** `focusVisible` → `focus-visible` (states)\n\n**Required parts:**\n\n- `AccordionTrigger` inside `AccordionItem`: AccordionTrigger is the heading button that opens the item; without it the item cannot be opened.\n- `AccordionContent` inside `AccordionItem`: AccordionContent is the panel the trigger opens; without it the trigger controls nothing.\n\n**Slots:** `accordion`, `accordion-item`, `accordion-trigger`, `accordion-indicator`, `accordion-content`, `accordion-content-inner`\n\n**States:** `closed`, `open`, `focus-visible`, `disabled`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.\n\n**Accessibility pattern:** [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) (collapse: collapsible, expand: single)\n\n### Web and iOS\n\nReveal or hide supporting content in place while preserving the surrounding context. Rendered by `DisclosureGroup` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`\n\n**Shared outcomes:**\n\n- Activation toggles associated content visibility\n- Expanded state matches content visibility\n- Disabled trigger prevents disclosure change\n\n**Accessibility outcomes:**\n\n- Trigger exposes expanded state\n- Trigger is associated with disclosed content\n- Disabled trigger exposes disabled state\n\n**Platform adaptations:**\n\n- React: Uses button and region disclosure semantics with optional single or multiple open sections.\n- SwiftUI: Uses DisclosureGroup with native indicator geometry, animation, and list integration.\n\n## Related components\n\n- [Collapsible](/components/collapsible)\n- [Tabs](/components/tabs)\n",
    "related": [
     "collapsible",
     "tabs"
@@ -10962,6 +11070,7 @@
      "swiftUIRenderer": "AtomNotice"
     },
     "exportName": "alertContract",
+    "requiredParts": [],
     "slots": [
      "alert",
      "alert-icon",
@@ -11059,6 +11168,7 @@
      }
     ],
     "exportName": "amountContract",
+    "requiredParts": [],
     "slots": [
      "amount",
      "amount-fraction"
@@ -11166,6 +11276,7 @@
      }
     ],
     "exportName": "appViewContract",
+    "requiredParts": [],
     "slots": [
      "app-view",
      "app-view-top-bar",
@@ -11282,6 +11393,7 @@
      }
     ],
     "exportName": "artPlateContract",
+    "requiredParts": [],
     "slots": [
      "art-plate",
      "art-plate-image",
@@ -11440,6 +11552,7 @@
      "swiftUIRenderer": "AtomAvatar"
     },
     "exportName": "avatarContract",
+    "requiredParts": [],
     "slots": [
      "avatar",
      "avatar-image",
@@ -11630,6 +11743,7 @@
      "swiftUIRenderer": "AtomBadge"
     },
     "exportName": "badgeContract",
+    "requiredParts": [],
     "slots": [
      "badge",
      "badge-dot"
@@ -11778,6 +11892,7 @@
      "swiftUIRenderer": "AtomCard"
     },
     "exportName": "cardContract",
+    "requiredParts": [],
     "slots": [
      "card",
      "card-header",
@@ -11971,6 +12086,7 @@
      "swiftUIRenderer": "TabView(.page) / AtomPageDots"
     },
     "exportName": "carouselContract",
+    "requiredParts": [],
     "slots": [
      "carousel",
      "carousel-content",
@@ -12114,6 +12230,7 @@
      }
     ],
     "exportName": "chartContract",
+    "requiredParts": [],
     "slots": [
      "chart",
      "chart-legend",
@@ -12214,6 +12331,7 @@
      }
     ],
     "exportName": "chatMessageContract",
+    "requiredParts": [],
     "slots": [
      "chat-message-list",
      "chat-message",
@@ -12304,6 +12422,7 @@
      }
     ],
     "exportName": "chatStepsContract",
+    "requiredParts": [],
     "slots": [
      "chat-steps",
      "chat-steps-trigger",
@@ -12379,6 +12498,7 @@
     ],
     "axes": [],
     "exportName": "collapsibleContract",
+    "requiredParts": [],
     "slots": [
      "collapsible",
      "collapsible-trigger",
@@ -12472,6 +12592,7 @@
      }
     ],
     "exportName": "connectedPanelContract",
+    "requiredParts": [],
     "slots": [
      "connected-panel",
      "connected-panel-anchor",
@@ -12611,6 +12732,7 @@
      "swiftUIRenderer": "AtomContentStateView"
     },
     "exportName": "emptyContract",
+    "requiredParts": [],
     "slots": [
      "empty",
      "empty-header",
@@ -12731,6 +12853,7 @@
      }
     ],
     "exportName": "feedbackStateContract",
+    "requiredParts": [],
     "slots": [
      "feedback-state",
      "feedback-state-header",
@@ -12854,6 +12977,7 @@
      }
     ],
     "exportName": "frameContract",
+    "requiredParts": [],
     "slots": [
      "frame",
      "frame-panel",
@@ -13060,6 +13184,7 @@
      "swiftUIRenderer": "AtomListSection"
     },
     "exportName": "itemContract",
+    "requiredParts": [],
     "slots": [
      "item-group",
      "item-group-label",
@@ -13202,6 +13327,7 @@
      }
     ],
     "exportName": "layeredSceneContract",
+    "requiredParts": [],
     "slots": [
      "layered-scene",
      "layered-scene-content",
@@ -13335,6 +13461,7 @@
      "swiftUIRenderer": "AtomMessage"
     },
     "exportName": "messageContract",
+    "requiredParts": [],
     "slots": [
      "message-list",
      "message",
@@ -13433,6 +13560,7 @@
      }
     ],
     "exportName": "scrollAreaContract",
+    "requiredParts": [],
     "slots": [
      "scroll-area",
      "scroll-area-viewport",
@@ -13536,6 +13664,7 @@
      }
     ],
     "exportName": "scrollableListContract",
+    "requiredParts": [],
     "slots": [
      "scrollable-list",
      "scrollable-list-frame",
@@ -13636,6 +13765,7 @@
      }
     ],
     "exportName": "separatorContract",
+    "requiredParts": [],
     "slots": [
      "separator"
     ],
@@ -13754,6 +13884,7 @@
      }
     ],
     "exportName": "spotContract",
+    "requiredParts": [],
     "slots": [
      "spot",
      "spot-shape",
@@ -13840,6 +13971,7 @@
      }
     ],
     "exportName": "statContract",
+    "requiredParts": [],
     "slots": [
      "stat",
      "stat-label",
@@ -13960,6 +14092,7 @@
      }
     ],
     "exportName": "tableContract",
+    "requiredParts": [],
     "slots": [
      "table-container",
      "table",
@@ -14076,6 +14209,7 @@
      }
     ],
     "exportName": "animatedCheckContract",
+    "requiredParts": [],
     "slots": [
      "animated-check",
      "animated-check-path"
@@ -14144,6 +14278,7 @@
     ],
     "axes": [],
     "exportName": "chatTypingIndicatorContract",
+    "requiredParts": [],
     "slots": [
      "chat-typing-indicator",
      "chat-typing-indicator-dot"
@@ -14218,6 +14353,7 @@
      }
     ],
     "exportName": "kbdContract",
+    "requiredParts": [],
     "slots": [
      "kbd",
      "kbd-group"
@@ -14333,6 +14469,7 @@
      "swiftUIRenderer": "AtomLoadMoreView"
     },
     "exportName": "loadMoreTriggerContract",
+    "requiredParts": [],
     "slots": [
      "load-more-trigger",
      "load-more-trigger-message",
@@ -14431,6 +14568,7 @@
      }
     ],
     "exportName": "marqueeContract",
+    "requiredParts": [],
     "slots": [
      "marquee",
      "marquee-track"
@@ -14541,6 +14679,7 @@
      "swiftUIRenderer": "AtomProgressView"
     },
     "exportName": "progressContract",
+    "requiredParts": [],
     "slots": [
      "progress",
      "progress-label",
@@ -14633,6 +14772,7 @@
      }
     ],
     "exportName": "progressiveBlurContract",
+    "requiredParts": [],
     "slots": [
      "progressive-blur"
     ],
@@ -14709,6 +14849,7 @@
      }
     ],
     "exportName": "resizableContract",
+    "requiredParts": [],
     "slots": [
      "resizable-panel-group",
      "resizable-panel",
@@ -14813,6 +14954,7 @@
      "swiftUIRenderer": "AtomSkeletonRow / atomSkeleton(_:)"
     },
     "exportName": "skeletonContract",
+    "requiredParts": [],
     "slots": [
      "skeleton"
     ],
@@ -14873,6 +15015,7 @@
     "archetypes": [],
     "axes": [],
     "exportName": "spinnerContract",
+    "requiredParts": [],
     "slots": [
      "spinner"
     ],
@@ -14939,6 +15082,7 @@
      }
     ],
     "exportName": "textTickerContract",
+    "requiredParts": [],
     "slots": [
      "text-ticker",
      "text-ticker-content",
@@ -15065,6 +15209,7 @@
      "swiftUIRenderer": "AtomToast / atomToast(_:)"
     },
     "exportName": "toasterContract",
+    "requiredParts": [],
     "slots": [
      "toaster",
      "toast",
@@ -15194,7 +15339,7 @@
   {
    "area": "components",
    "label": "Dropdown menu",
-   "markdown": "# Dropdown Menu\n\nDropdown Menu presents a trigger-bound list of immediate commands or persistent menu choices. Use Select for a form value, links for navigation, and Dialog or Popover when the content requires reading or complex interaction.\n\n```tsx\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuTrigger,\n} from '@atom63/ui-react'\n\n<DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\">Document <ChevronDown /></Button>} />\n  <DropdownMenuContent>\n    <DropdownMenuLabel>Document</DropdownMenuLabel>\n    <DropdownMenuItem>Rename<DropdownMenuShortcut>⌘R</DropdownMenuShortcut></DropdownMenuItem>\n    <DropdownMenuItem>Duplicate<DropdownMenuShortcut>⌘D</DropdownMenuShortcut></DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem variant=\"destructive\">Delete</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>\n```\n\nOpen the menu and arrow through it: the highlight, the separator, and the destructive row are the three states every theme has to keep distinguishable.\n\n## When to use\n\nUse Dropdown Menu for a compact set of commands or choices revealed from a trigger. Use Select when choosing a form value, and use links when each destination should remain navigable by URL.\n\nA standalone `DropdownMenuLabel` is visual only. Use `DropdownMenuGroup` label wiring when the label must name a menu group. `DropdownMenuShortcut` displays supplementary text; it does not register a key handler.\n\n## Contract shape\n\nDropdown Menu, Context Menu, Select popup, and related menu rows consume the `overlay` and `menu` contracts together.\n\n| Layer | Examples |\n|-------|----------|\n| Popup surface | `--a63-overlay-*`, `--a63-menu-popup-*`. |\n| Row geometry | `--a63-menu-item-padding-*`, `--a63-menu-item-gap`, `--a63-menu-item-radius`. |\n| Row state | `--a63-menu-highlight-*`, `--a63-menu-disabled-opacity`. |\n| Semantics | `--a63-text-*`, `--a63-action-primary`, `--a63-action-danger`. |\n\n## Key tokens\n\n| Token | Purpose |\n|-------|---------|\n| `--a63-menu-popup-background` | Popup fill, defaulting to `--a63-surface-overlay`. |\n| `--a63-menu-popup-gloss` | Menu-specific gloss layer, quieter than large overlays. |\n| `--a63-menu-popup-padding` | Interior row inset. |\n| `--a63-menu-highlight-background` | Focused or hovered row plate. |\n| `--a63-menu-highlight-primary-background` | Selected/current row fill. |\n| `--a63-menu-destructive-foreground` | Danger row text/icon color. |\n| `--a63-menu-selected-indicator` | Check/radio/current-value mark. |\n| `--a63-menu-separator` | Separator rule color. |\n\n## Design decisions\n\n### Menu rows are stateful, not decorative\n\nA menu row highlight is feedback: \"this is the item you are about to choose.\" Themes can make the highlight glossy, phosphor, or flat, but it should remain a fast-scanning state indicator.\n\n### Popup treatment comes from overlay\n\nMenus float above the page, so the popup reads the overlay contract for border, shadow, backdrop, texture, and radius. Menu-specific tokens only adjust what overlay does not know: dense row padding, row highlights, indicators, and shortcuts.\n\n### Destructive rows stay semantic\n\nDestructive menu items use danger semantics. A theme may change the row material, but it should not make danger indistinguishable from ordinary focus.\n\n## Usage\n\n```tsx\nimport { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `DropdownMenu`, `DropdownMenuCheckboxItem`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuPortal`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger`, `DropdownMenuTrigger`\n\n**Types:** `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubContentProps`, `DropdownMenuSubTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/dropdown-menu.json` (`dropdownMenuContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `itemVariants` | `default`, `destructive` | `default` |\n\n**Slots:** `dropdown-menu`, `dropdown-menu-trigger`, `dropdown-menu-group`, `dropdown-menu-portal`, `dropdown-menu-positioner`, `dropdown-menu-content`, `dropdown-menu-item`, `dropdown-menu-checkbox-item`, `dropdown-menu-radio-group`, `dropdown-menu-radio-item`, `dropdown-menu-item-indicator`, `dropdown-menu-label`, `dropdown-menu-separator`, `dropdown-menu-shortcut`, `dropdown-menu-sub`, `dropdown-menu-sub-trigger`, `dropdown-menu-sub-positioner`, `dropdown-menu-sub-content`\n\n**States:** `closed`, `open`, `highlighted`, `disabled`, `checked`, `unchecked`, `submenu-open`, `destructive`\n\n**Visual archetype:** Menus and option lists — Dense action or selection rows inside a floating or embedded list.; Overlay surfaces — Floating material above the page or current surface.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.; Choice controls — Form controls that expose checked, selected, or indeterminate value state.\n\n**Accessibility pattern:** [Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) (wrap: wrap)\n\n### Web and iOS\n\nPresent a compact set of contextual actions or choices without navigating away from the current task. Rendered by `Menu` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `checked`, `destructive`\n\n**Shared outcomes:**\n\n- Enabled action executes once and dismisses the menu\n- Disabled action does not execute\n- Checked choice exposes its current state\n- Destructive action retains destructive intent\n\n**Accessibility outcomes:**\n\n- Trigger exposes menu availability\n- Items expose label role and disabled state\n- Checked items expose selected or checked state\n\n**Platform adaptations:**\n\n- React: Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling.\n- SwiftUI: Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior.\n\n## Related components\n\n- [Context Menu](/components/context-menu)\n- [Menubar](/components/menubar)\n- [Button](/components/button)",
+   "markdown": "# Dropdown Menu\n\nDropdown Menu presents a trigger-bound list of immediate commands or persistent menu choices. Use Select for a form value, links for navigation, and Dialog or Popover when the content requires reading or complex interaction.\n\n```tsx\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuTrigger,\n} from '@atom63/ui-react'\n\n<DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\">Document <ChevronDown /></Button>} />\n  <DropdownMenuContent>\n    <DropdownMenuLabel>Document</DropdownMenuLabel>\n    <DropdownMenuItem>Rename<DropdownMenuShortcut>⌘R</DropdownMenuShortcut></DropdownMenuItem>\n    <DropdownMenuItem>Duplicate<DropdownMenuShortcut>⌘D</DropdownMenuShortcut></DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem variant=\"destructive\">Delete</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>\n```\n\nOpen the menu and arrow through it: the highlight, the separator, and the destructive row are the three states every theme has to keep distinguishable.\n\n## When to use\n\nUse Dropdown Menu for a compact set of commands or choices revealed from a trigger. Use Select when choosing a form value, and use links when each destination should remain navigable by URL.\n\nA standalone `DropdownMenuLabel` is visual only. Use `DropdownMenuGroup` label wiring when the label must name a menu group. `DropdownMenuShortcut` displays supplementary text; it does not register a key handler.\n\n## Contract shape\n\nDropdown Menu, Context Menu, Select popup, and related menu rows consume the `overlay` and `menu` contracts together.\n\n| Layer | Examples |\n|-------|----------|\n| Popup surface | `--a63-overlay-*`, `--a63-menu-popup-*`. |\n| Row geometry | `--a63-menu-item-padding-*`, `--a63-menu-item-gap`, `--a63-menu-item-radius`. |\n| Row state | `--a63-menu-highlight-*`, `--a63-menu-disabled-opacity`. |\n| Semantics | `--a63-text-*`, `--a63-action-primary`, `--a63-action-danger`. |\n\n## Key tokens\n\n| Token | Purpose |\n|-------|---------|\n| `--a63-menu-popup-background` | Popup fill, defaulting to `--a63-surface-overlay`. |\n| `--a63-menu-popup-gloss` | Menu-specific gloss layer, quieter than large overlays. |\n| `--a63-menu-popup-padding` | Interior row inset. |\n| `--a63-menu-highlight-background` | Focused or hovered row plate. |\n| `--a63-menu-highlight-primary-background` | Selected/current row fill. |\n| `--a63-menu-destructive-foreground` | Danger row text/icon color. |\n| `--a63-menu-selected-indicator` | Check/radio/current-value mark. |\n| `--a63-menu-separator` | Separator rule color. |\n\n## Design decisions\n\n### Menu rows are stateful, not decorative\n\nA menu row highlight is feedback: \"this is the item you are about to choose.\" Themes can make the highlight glossy, phosphor, or flat, but it should remain a fast-scanning state indicator.\n\n### Popup treatment comes from overlay\n\nMenus float above the page, so the popup reads the overlay contract for border, shadow, backdrop, texture, and radius. Menu-specific tokens only adjust what overlay does not know: dense row padding, row highlights, indicators, and shortcuts.\n\n### Destructive rows stay semantic\n\nDestructive menu items use danger semantics. A theme may change the row material, but it should not make danger indistinguishable from ordinary focus.\n\n## Usage\n\n```tsx\nimport { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `DropdownMenu`, `DropdownMenuCheckboxItem`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuPortal`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubContent`, `DropdownMenuSubTrigger`, `DropdownMenuTrigger`\n\n**Types:** `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubContentProps`, `DropdownMenuSubTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/dropdown-menu.json` (`dropdownMenuContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `itemVariants` | `default`, `destructive` | `default` |\n\n**Required parts:**\n\n- `DropdownMenuContent` inside `DropdownMenu`: DropdownMenuContent holds the items; a DropdownMenu without one opens nothing.\n\n**Slots:** `dropdown-menu`, `dropdown-menu-trigger`, `dropdown-menu-group`, `dropdown-menu-portal`, `dropdown-menu-positioner`, `dropdown-menu-content`, `dropdown-menu-item`, `dropdown-menu-checkbox-item`, `dropdown-menu-radio-group`, `dropdown-menu-radio-item`, `dropdown-menu-item-indicator`, `dropdown-menu-label`, `dropdown-menu-separator`, `dropdown-menu-shortcut`, `dropdown-menu-sub`, `dropdown-menu-sub-trigger`, `dropdown-menu-sub-positioner`, `dropdown-menu-sub-content`\n\n**States:** `closed`, `open`, `highlighted`, `disabled`, `checked`, `unchecked`, `submenu-open`, `destructive`\n\n**Visual archetype:** Menus and option lists — Dense action or selection rows inside a floating or embedded list.; Overlay surfaces — Floating material above the page or current surface.; Triggers — Controls whose primary job is to open another surface.; Action controls — Momentary controls that perform an action now.; Choice controls — Form controls that expose checked, selected, or indeterminate value state.\n\n**Accessibility pattern:** [Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) (wrap: wrap)\n\n### Web and iOS\n\nPresent a compact set of contextual actions or choices without navigating away from the current task. Rendered by `Menu` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `checked`, `destructive`\n\n**Shared outcomes:**\n\n- Enabled action executes once and dismisses the menu\n- Disabled action does not execute\n- Checked choice exposes its current state\n- Destructive action retains destructive intent\n\n**Accessibility outcomes:**\n\n- Trigger exposes menu availability\n- Items expose label role and disabled state\n- Checked items expose selected or checked state\n\n**Platform adaptations:**\n\n- React: Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling.\n- SwiftUI: Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior.\n\n## Related components\n\n- [Context Menu](/components/context-menu)\n- [Menubar](/components/menubar)\n- [Button](/components/button)",
    "route": "/components/dropdown-menu",
    "slug": "component-dropdown-menu"
   },
@@ -15236,14 +15381,14 @@
   {
    "area": "components",
    "label": "Select",
-   "markdown": "# Select\n\nSelect picks one value from a fixed list. It is Base UI Select drawn with the field chrome: a trigger that matches Input, and a popup that uses the menu recipe.\n\n```tsx\nimport {\n  Field,\n  FieldLabel,\n  Select,\n  SelectGroup,\n  SelectGroupLabel,\n  SelectItem,\n  SelectPopup,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from '@atom63/ui-react'\n\nconst plans = [\n  { value: 'free', label: 'Free' },\n  { value: 'team', label: 'Team' },\n  { value: 'business', label: 'Business' },\n  { value: 'enterprise', label: 'Enterprise' },\n]\n\n<Field>\n  <FieldLabel htmlFor=\"plan\">Plan</FieldLabel>\n  <Select items={plans} defaultValue=\"team\">\n    <SelectTrigger id=\"plan\">\n      <SelectValue placeholder=\"Choose a plan\" />\n    </SelectTrigger>\n    <SelectPopup>\n      <SelectGroup>\n        <SelectGroupLabel>Self-serve</SelectGroupLabel>\n        <SelectItem value=\"free\">Free</SelectItem>\n        <SelectItem value=\"team\">Team</SelectItem>\n      </SelectGroup>\n      <SelectSeparator />\n      <SelectGroup>\n        <SelectGroupLabel>Sales-led</SelectGroupLabel>\n        <SelectItem value=\"business\">Business</SelectItem>\n        <SelectItem disabled value=\"enterprise\">Enterprise</SelectItem>\n      </SelectGroup>\n    </SelectPopup>\n  </Select>\n</Field>\n```\n\n## When to use\n\nUse Select when the value must come from a short, fixed list. Use RadioGroup when every option should stay visible, Autocomplete or Combobox when typing should filter a long list, and DropdownMenu for actions rather than a value.\n\n## Pass `items` to Select\n\n`SelectValue` shows the label of the selected value only when the root has `items`, an array of `{ value, label }` (or a value-to-label record). Without it, the trigger can show the raw value (`team`) instead of its label. Keep the `SelectItem` children and the `items` labels the same.\n\n## Invalid and disabled\n\n- `invalid` on `SelectTrigger`, or `aria-invalid`, draws the danger edge. Inside a Field, a rendered `FieldError` sets `aria-invalid` on the trigger for you; inside a Form, `FormControl` does.\n- `disabled` on `Select` disables the whole control; `disabled` on a `SelectItem` dims that option and skips it.\n\n```tsx\n<Field>\n  <FieldLabel htmlFor=\"region\">Region</FieldLabel>\n  <Select items={regions}>\n    <SelectTrigger id=\"region\">\n      <SelectValue placeholder=\"Choose a region\" />\n    </SelectTrigger>\n    <SelectPopup>…</SelectPopup>\n  </Select>\n  <FieldError>Choose a region.</FieldError>\n</Field>\n```\n\nWith React Hook Form, wrap the trigger, not the root, in `FormControl`, and pass `field.value` and `field.onChange` to `Select` as `value` and `onValueChange`.\n\n## Keyboard\n\nSelect follows the APG select-only combobox. Enter, Space and the arrow keys open the list; Home and End open it at the first or last option; Up, Down, Home and End move through it; Enter, Space, Tab and Alt + Up Arrow select the focused option and close the list; Escape closes it without changing the value.\n\nOne known gap remains: Base UI moves DOM focus onto the options instead of keeping it on the trigger with `aria-activedescendant`. Screen readers still announce the focused option. Home, End, Tab and Alt + Up Arrow are patched in `SelectTrigger` and `SelectPopup`, because Base UI 1.6 does not handle them.\n\n## Long options and touch\n\nOption text wraps, so long or translated options read in full; the trigger shows the selected label on one line. On a coarse pointer, options grow to the 44px row height and the 32px trigger takes a 44px tap.\n\n## Usage\n\n```tsx\nimport { Select, SelectTrigger, SelectValue, SelectPopup, SelectItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Select`, `SelectContent`, `SelectGroup`, `SelectGroupLabel`, `SelectItem`, `SelectPopup`, `SelectSeparator`, `SelectTrigger`, `SelectValue`, `selectTriggerDefaultClassName`\n\n**Types:** `SelectPopupProps`, `SelectTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/select.json` (`selectContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Slots:** `select-trigger`, `select-value`, `select-icon`, `select-positioner`, `select-popup`, `select-surface`, `select-list`, `select-scroll-up-arrow`, `select-scroll-down-arrow`, `select-item`, `select-item-indicator`, `select-item-text`, `select-group`, `select-group-label`, `select-separator`\n\n**States:** `closed`, `open`, `placeholder`, `focus-visible`, `disabled`, `highlighted-item`, `selected-item`, `disabled-item`, `invalid`\n\n**Token slots:** `field.background`, `field.border`, `field.radius`, `field.shadow`, `field.focusRing`, `field.focusBorder`, `field.height`, `field.paddingInline`, `field.fontSize`, `field.iconSize`, `field.gap`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.; Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Menus and option lists — Dense action or selection rows inside a floating or embedded list.\n\n**Accessibility pattern:** [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/)\n\n- Known gap (`combobox-active-descendant`): Base UI Select moves DOM focus onto the options instead of keeping it on the combobox with aria-activedescendant, and has no option to change it. The APG Combobox pattern requires DOM focus to stay on the combobox (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), so this is a gap, not a variant. Screen readers still announce the focused option.\n\n### Web and iOS\n\nChoose one value from a finite set while keeping the current selection visible. Rendered by `Picker` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `selected-item`, `disabled-item`\n\n**Shared outcomes:**\n\n- Current selection remains visible\n- Activation reveals available options\n- Choosing an option updates the value once\n- Disabled controls and options prevent selection\n\n**Accessibility outcomes:**\n\n- Exposes label\n- Exposes selected value\n- Preserves single selection semantics\n\n**Platform adaptations:**\n\n- React: Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback.\n- SwiftUI: Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control.\n\n## Related components\n\n- [Autocomplete](/components/autocomplete)\n- [Radio](/components/radio)\n- [Dropdown Menu](/components/dropdown-menu)",
+   "markdown": "# Select\n\nSelect picks one value from a fixed list. It is Base UI Select drawn with the field chrome: a trigger that matches Input, and a popup that uses the menu recipe.\n\n```tsx\nimport {\n  Field,\n  FieldLabel,\n  Select,\n  SelectGroup,\n  SelectGroupLabel,\n  SelectItem,\n  SelectPopup,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from '@atom63/ui-react'\n\nconst plans = [\n  { value: 'free', label: 'Free' },\n  { value: 'team', label: 'Team' },\n  { value: 'business', label: 'Business' },\n  { value: 'enterprise', label: 'Enterprise' },\n]\n\n<Field>\n  <FieldLabel htmlFor=\"plan\">Plan</FieldLabel>\n  <Select items={plans} defaultValue=\"team\">\n    <SelectTrigger id=\"plan\">\n      <SelectValue placeholder=\"Choose a plan\" />\n    </SelectTrigger>\n    <SelectPopup>\n      <SelectGroup>\n        <SelectGroupLabel>Self-serve</SelectGroupLabel>\n        <SelectItem value=\"free\">Free</SelectItem>\n        <SelectItem value=\"team\">Team</SelectItem>\n      </SelectGroup>\n      <SelectSeparator />\n      <SelectGroup>\n        <SelectGroupLabel>Sales-led</SelectGroupLabel>\n        <SelectItem value=\"business\">Business</SelectItem>\n        <SelectItem disabled value=\"enterprise\">Enterprise</SelectItem>\n      </SelectGroup>\n    </SelectPopup>\n  </Select>\n</Field>\n```\n\n## When to use\n\nUse Select when the value must come from a short, fixed list. Use RadioGroup when every option should stay visible, Autocomplete or Combobox when typing should filter a long list, and DropdownMenu for actions rather than a value.\n\n## Pass `items` to Select\n\n`SelectValue` shows the label of the selected value only when the root has `items`, an array of `{ value, label }` (or a value-to-label record). Without it, the trigger can show the raw value (`team`) instead of its label. Keep the `SelectItem` children and the `items` labels the same.\n\n## Invalid and disabled\n\n- `invalid` on `SelectTrigger`, or `aria-invalid`, draws the danger edge. Inside a Field, a rendered `FieldError` sets `aria-invalid` on the trigger for you; inside a Form, `FormControl` does.\n- `disabled` on `Select` disables the whole control; `disabled` on a `SelectItem` dims that option and skips it.\n\n```tsx\n<Field>\n  <FieldLabel htmlFor=\"region\">Region</FieldLabel>\n  <Select items={regions}>\n    <SelectTrigger id=\"region\">\n      <SelectValue placeholder=\"Choose a region\" />\n    </SelectTrigger>\n    <SelectPopup>…</SelectPopup>\n  </Select>\n  <FieldError>Choose a region.</FieldError>\n</Field>\n```\n\nWith React Hook Form, wrap the trigger, not the root, in `FormControl`, and pass `field.value` and `field.onChange` to `Select` as `value` and `onValueChange`.\n\n## Keyboard\n\nSelect follows the APG select-only combobox. Enter, Space and the arrow keys open the list; Home and End open it at the first or last option; Up, Down, Home and End move through it; Enter, Space, Tab and Alt + Up Arrow select the focused option and close the list; Escape closes it without changing the value.\n\nOne known gap remains: Base UI moves DOM focus onto the options instead of keeping it on the trigger with `aria-activedescendant`. Screen readers still announce the focused option. Home, End, Tab and Alt + Up Arrow are patched in `SelectTrigger` and `SelectPopup`, because Base UI 1.6 does not handle them.\n\n## Long options and touch\n\nOption text wraps, so long or translated options read in full; the trigger shows the selected label on one line. On a coarse pointer, options grow to the 44px row height and the 32px trigger takes a 44px tap.\n\n## Usage\n\n```tsx\nimport { Select, SelectTrigger, SelectValue, SelectPopup, SelectItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Select`, `SelectContent`, `SelectGroup`, `SelectGroupLabel`, `SelectItem`, `SelectPopup`, `SelectSeparator`, `SelectTrigger`, `SelectValue`, `selectTriggerDefaultClassName`\n\n**Types:** `SelectPopupProps`, `SelectTriggerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/select.json` (`selectContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Required parts:**\n\n- `SelectTrigger` inside `Select`: SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used.\n- `SelectPopup` inside `Select`: SelectPopup holds the options; a Select without one opens nothing.\n\n**Slots:** `select-trigger`, `select-value`, `select-icon`, `select-positioner`, `select-popup`, `select-surface`, `select-list`, `select-scroll-up-arrow`, `select-scroll-down-arrow`, `select-item`, `select-item-indicator`, `select-item-text`, `select-group`, `select-group-label`, `select-separator`\n\n**States:** `closed`, `open`, `placeholder`, `focus-visible`, `disabled`, `highlighted-item`, `selected-item`, `disabled-item`, `invalid`\n\n**Token slots:** `field.background`, `field.border`, `field.radius`, `field.shadow`, `field.focusRing`, `field.focusBorder`, `field.height`, `field.paddingInline`, `field.fontSize`, `field.iconSize`, `field.gap`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.; Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Menus and option lists — Dense action or selection rows inside a floating or embedded list.\n\n**Accessibility pattern:** [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/)\n\n- Known gap (`combobox-active-descendant`): Base UI Select moves DOM focus onto the options instead of keeping it on the combobox with aria-activedescendant, and has no option to change it. The APG Combobox pattern requires DOM focus to stay on the combobox (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), so this is a gap, not a variant. Screen readers still announce the focused option.\n\n### Web and iOS\n\nChoose one value from a finite set while keeping the current selection visible. Rendered by `Picker` in SwiftUI, with `platform-adaptive` parity.\n\n**Required states:** `closed`, `open`, `disabled`, `selected-item`, `disabled-item`\n\n**Shared outcomes:**\n\n- Current selection remains visible\n- Activation reveals available options\n- Choosing an option updates the value once\n- Disabled controls and options prevent selection\n\n**Accessibility outcomes:**\n\n- Exposes label\n- Exposes selected value\n- Preserves single selection semantics\n\n**Platform adaptations:**\n\n- React: Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback.\n- SwiftUI: Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control.\n\n## Related components\n\n- [Autocomplete](/components/autocomplete)\n- [Radio](/components/radio)\n- [Dropdown Menu](/components/dropdown-menu)",
    "route": "/components/select",
    "slug": "component-select"
   },
   {
    "area": "components",
    "label": "Tabs",
-   "markdown": "# Tabs\n\nTabs organize related panels without leaving the current task. The component owns orientation, keyboard behavior, indicator placement, and panel relationships; the theme owns the material values behind those states.\n\n## When to use\n\nUse Tabs for peer panels inside one task or surface. Use navigation links when each destination has its own URL, should appear in browser history, or needs to remain directly addressable.\n\nGive each `TabsList` an accessible name with `aria-label` or `aria-labelledby`; otherwise assistive technology announces an unnamed tab list. Base UI supplies keyboard movement and tab-panel relationships, but it cannot infer the group's purpose.\n\n## Variants\n\n| Variant | Intent |\n|---------|--------|\n| `default` | Contained switcher with a moving active plate. |\n| `underline` | Navigation-like tabs where active state is an edge marker. |\n| `attached` | Tabs and panel form one connected surface. |\n\n```tsx\nimport { Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'\n\n<Tabs defaultValue=\"tokens\">\n  <TabsList aria-label=\"Implementation layer\" variant=\"default\">\n    <TabsTab value=\"tokens\">Tokens</TabsTab>\n    <TabsTab value=\"recipe\">Recipe</TabsTab>\n    <TabsTab value=\"usage\">Usage</TabsTab>\n  </TabsList>\n  <TabsPanel value=\"tokens\">Semantic roles resolve here.</TabsPanel>\n  <TabsPanel value=\"recipe\">The component recipe consumes them.</TabsPanel>\n  <TabsPanel value=\"usage\">Product code sees only the API.</TabsPanel>\n</Tabs>\n```\n\n## Contract shape\n\nTabs combine several archetypes instead of inventing a theme namespace.\n\n| Part | Contract |\n|------|----------|\n| Default tab track | `--a63-surface-muted` plus `--a63-track-shadow`. |\n| Active plate | `--a63-surface-overlay`, `--a63-action-primary`, and `--a63-control-shadow`. |\n| Attached panel | `--a63-surface-*` and the surface contract. |\n| Text and focus | `--a63-text-*`, `--a63-control-focus-ring-*`. |\n\n## Design decisions\n\n### Attached tabs are one object\n\nAttached tabs are not a tab row sitting above a card. The selected tab and the panel need to visually merge, while inactive tabs remain lower-emphasis. The recipe handles that connection through panel surface tokens and active overlap.\n\n### Underline is intentionally restrained\n\nUnderline tabs are for content navigation. A full plate would compete with the page; an edge marker gives enough orientation without turning the control into a toolbar.\n\n### Orientation is component behavior\n\nHorizontal and vertical tabs use the same semantic contract. A theme should not patch orientation with bespoke spacing fixes; the recipe's size and indicator variables should keep the active marker aligned.\n\n## Review cues\n\nWhen reviewing Tabs, check that the active state is obvious in light and dark mode, the panel connection does not double its border, disabled tabs stay readable, and the active indicator remains aligned across density and radius axes.\n\n## Usage\n\n```tsx\nimport { Tabs, TabsList, TabsTab, TabsPanel } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Tabs`, `TabsContent`, `TabsList`, `TabsPanel`, `TabsTab`, `TabsTrigger`\n\n**Types:** `TabsListProps`, `TabsPanelProps`, `TabsTabProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tabs.json` (`tabsContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `variants` | `default`, `underline`, `attached` | `default` |\n| `sizes` | `xs`, `sm`, `md`, `lg` | `md` |\n| `orientations` | `horizontal`, `vertical` | — |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Slots:** `tabs`, `tabs-list`, `tabs-tab`, `tab-indicator`, `tabs-content`\n\n**States:** `rest`, `hover`, `selected`, `focus-visible`, `disabled`\n\n**Visual archetype:** Segmented selection — One-of-many peer selections presented as a shared track or grouped row.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n**Accessibility pattern:** [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) (activation: manual)\n\n### Web and iOS\n\nSwitch between peer destinations or content views while keeping one selection active. Rendered by `Picker(.segmented) / AtomTabRow` in SwiftUI, with `platform-adaptive` parity.\n\n**SwiftUI renderer per variant:**\n\n- `default`: `Picker(.segmented)`\n- `underline`: `AtomTabRow`\n- `attached`: `AtomTabRow`\n\n**Required states:** `rest`, `selected`\n\n**Shared outcomes:**\n\n- One tab is selected at a time\n- Selection reveals the associated content\n- Selected tab remains visually distinguishable\n\n**Accessibility outcomes:**\n\n- Exposes tab labels\n- Exposes selected state\n- Associates selection with visible content\n\n**Platform adaptations:**\n\n- React: Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator.\n- SwiftUI: The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.\n- SwiftUI: The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.\n- SwiftUI: The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.\n- SwiftUI: TabView stays the renderer for app-level sections such as a tab bar or sidebar.\n- SwiftUI: In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root.\n\n## Related components\n\n- [Segmented Control](/components/segmented-control)\n- [Collapsible](/components/collapsible)\n- [Navigation Menu](/components/navigation-menu)",
+   "markdown": "# Tabs\n\nTabs organize related panels without leaving the current task. The component owns orientation, keyboard behavior, indicator placement, and panel relationships; the theme owns the material values behind those states.\n\n## When to use\n\nUse Tabs for peer panels inside one task or surface. Use navigation links when each destination has its own URL, should appear in browser history, or needs to remain directly addressable.\n\nGive each `TabsList` an accessible name with `aria-label` or `aria-labelledby`; otherwise assistive technology announces an unnamed tab list. Base UI supplies keyboard movement and tab-panel relationships, but it cannot infer the group's purpose.\n\n## Variants\n\n| Variant | Intent |\n|---------|--------|\n| `default` | Contained switcher with a moving active plate. |\n| `underline` | Navigation-like tabs where active state is an edge marker. |\n| `attached` | Tabs and panel form one connected surface. |\n\n```tsx\nimport { Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'\n\n<Tabs defaultValue=\"tokens\">\n  <TabsList aria-label=\"Implementation layer\" variant=\"default\">\n    <TabsTab value=\"tokens\">Tokens</TabsTab>\n    <TabsTab value=\"recipe\">Recipe</TabsTab>\n    <TabsTab value=\"usage\">Usage</TabsTab>\n  </TabsList>\n  <TabsPanel value=\"tokens\">Semantic roles resolve here.</TabsPanel>\n  <TabsPanel value=\"recipe\">The component recipe consumes them.</TabsPanel>\n  <TabsPanel value=\"usage\">Product code sees only the API.</TabsPanel>\n</Tabs>\n```\n\n## Contract shape\n\nTabs combine several archetypes instead of inventing a theme namespace.\n\n| Part | Contract |\n|------|----------|\n| Default tab track | `--a63-surface-muted` plus `--a63-track-shadow`. |\n| Active plate | `--a63-surface-overlay`, `--a63-action-primary`, and `--a63-control-shadow`. |\n| Attached panel | `--a63-surface-*` and the surface contract. |\n| Text and focus | `--a63-text-*`, `--a63-control-focus-ring-*`. |\n\n## Design decisions\n\n### Attached tabs are one object\n\nAttached tabs are not a tab row sitting above a card. The selected tab and the panel need to visually merge, while inactive tabs remain lower-emphasis. The recipe handles that connection through panel surface tokens and active overlap.\n\n### Underline is intentionally restrained\n\nUnderline tabs are for content navigation. A full plate would compete with the page; an edge marker gives enough orientation without turning the control into a toolbar.\n\n### Orientation is component behavior\n\nHorizontal and vertical tabs use the same semantic contract. A theme should not patch orientation with bespoke spacing fixes; the recipe's size and indicator variables should keep the active marker aligned.\n\n## Review cues\n\nWhen reviewing Tabs, check that the active state is obvious in light and dark mode, the panel connection does not double its border, disabled tabs stay readable, and the active indicator remains aligned across density and radius axes.\n\n## Usage\n\n```tsx\nimport { Tabs, TabsList, TabsTab, TabsPanel } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Tabs`, `TabsContent`, `TabsList`, `TabsPanel`, `TabsTab`, `TabsTrigger`\n\n**Types:** `TabsListProps`, `TabsPanelProps`, `TabsTabProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tabs.json` (`tabsContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `variants` | `default`, `underline`, `attached` | `default` |\n| `sizes` | `xs`, `sm`, `md`, `lg` | `md` |\n| `orientations` | `horizontal`, `vertical` | — |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Required parts:**\n\n- `TabsList` inside `Tabs`: TabsList is the tablist the tabs live in; without it there is nothing to switch panels with.\n- `TabsTab` inside `TabsList`: A TabsList with no TabsTab is an empty tablist.\n\n**Slots:** `tabs`, `tabs-list`, `tabs-tab`, `tab-indicator`, `tabs-content`\n\n**States:** `rest`, `hover`, `selected`, `focus-visible`, `disabled`\n\n**Visual archetype:** Segmented selection — One-of-many peer selections presented as a shared track or grouped row.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n**Accessibility pattern:** [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) (activation: manual)\n\n### Web and iOS\n\nSwitch between peer destinations or content views while keeping one selection active. Rendered by `Picker(.segmented) / AtomTabRow` in SwiftUI, with `platform-adaptive` parity.\n\n**SwiftUI renderer per variant:**\n\n- `default`: `Picker(.segmented)`\n- `underline`: `AtomTabRow`\n- `attached`: `AtomTabRow`\n\n**Required states:** `rest`, `selected`\n\n**Shared outcomes:**\n\n- One tab is selected at a time\n- Selection reveals the associated content\n- Selected tab remains visually distinguishable\n\n**Accessibility outcomes:**\n\n- Exposes tab labels\n- Exposes selected state\n- Associates selection with visible content\n\n**Platform adaptations:**\n\n- React: Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator.\n- SwiftUI: The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.\n- SwiftUI: The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.\n- SwiftUI: The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.\n- SwiftUI: TabView stays the renderer for app-level sections such as a tab bar or sidebar.\n- SwiftUI: In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root.\n\n## Related components\n\n- [Segmented Control](/components/segmented-control)\n- [Collapsible](/components/collapsible)\n- [Navigation Menu](/components/navigation-menu)",
    "route": "/components/tabs",
    "slug": "component-tabs"
   },
