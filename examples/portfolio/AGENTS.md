@@ -6,7 +6,8 @@ tokens from `@atom63/styles`, long-form content from `@atom63/mdx`, the assistan
 
 ## Project
 
-- `pnpm dev` runs the site; `pnpm typecheck` and `pnpm build` must pass before a change is done.
+- `pnpm dev` runs the site; `pnpm typecheck`, `pnpm lint` and `pnpm build` must pass before a change is done. `pnpm lint`
+  runs the Atom63 rules; fix what a warning names rather than silencing it.
 - `src/portfolio.config.ts` is the one config file: the person, the creative axes (brand, surface,
   radius, font), the hero plate and the optional modules. Read it first.
 - Routes live in `src/router.tsx`. Every page is a child of `siteRoute`, which renders

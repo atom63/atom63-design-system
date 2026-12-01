@@ -15,6 +15,7 @@ pnpm dev
 | `pnpm dev` | Start the dev server |
 | `pnpm build` | Typecheck and build to `dist/` |
 | `pnpm typecheck` | Typecheck only |
+| `pnpm lint` | Check the code against the Atom63 rules (`eslint.config.js`) |
 | `pnpm preview` | Serve the built app |
 
 ## Where things are

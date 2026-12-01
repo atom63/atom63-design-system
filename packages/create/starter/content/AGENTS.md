@@ -3,7 +3,8 @@ from `@atom63/styles`, and long-form content from `@atom63/mdx`.
 
 ## Project
 
-- `pnpm dev` runs the site; `pnpm typecheck` and `pnpm build` must pass before a change is done.
+- `pnpm dev` runs the site; `pnpm typecheck`, `pnpm lint` and `pnpm build` must pass before a change is done. `pnpm lint`
+  runs the Atom63 rules; fix what a warning names rather than silencing it.
 - Routes live in `src/router.tsx`, pages in `src/pages`, and shared pieces in `src/components`.
   A site page is a child of `siteRoute`, which draws the header and footer; a full-window page,
   such as an AppView, is a child of `rootRoute` and draws no site chrome.
