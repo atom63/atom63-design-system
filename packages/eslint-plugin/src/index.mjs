@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs'
 
 import * as craft from './rules/craft.mjs'
+import { completeComposition } from './rules/composition.mjs'
 import * as escapes from './rules/escapes.mjs'
 import * as labels from './rules/labels.mjs'
 import noDeprecatedValue from './rules/no-deprecated-value.mjs'
@@ -35,6 +36,7 @@ const rules = {
   'internal-token': craft.internalToken,
   'no-deprecated-value': noDeprecatedValue,
   'icon-button-label': labels.iconButtonLabel,
+  'complete-composition': completeComposition,
   'single-primary': warnings.singlePrimary,
   'ghost-needs-tone': warnings.ghostNeedsTone,
 }
@@ -59,6 +61,7 @@ const jsxRules = [
   'no-inline-style',
   'no-deprecated-value',
   'icon-button-label',
+  'complete-composition',
 ]
 const warningRules = ['single-primary', 'ghost-needs-tone']
 

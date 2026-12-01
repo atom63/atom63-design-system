@@ -22,6 +22,15 @@
     ],
     "visualArchetypes": ["overlay", "surface", "trigger", "action"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "DrawerTitle",
+        "within": "DrawerContent",
+        "reason": "DrawerTitle names the drawer: without it a screen reader announces a dialog with no name, and the drawer logs an error."
+      }
+    ]
+  },
   "contract": {
     "defaultDirection": "bottom",
     "defaultFooterVariant": "default",

@@ -37,6 +37,15 @@
     ],
     "visualArchetypes": ["menu", "overlay", "trigger", "action", "choice"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "DropdownMenuContent",
+        "within": "DropdownMenu",
+        "reason": "DropdownMenuContent holds the items; a DropdownMenu without one opens nothing."
+      }
+    ]
+  },
   "contract": {
     "accessibility": {
       "pattern": "menu-button",

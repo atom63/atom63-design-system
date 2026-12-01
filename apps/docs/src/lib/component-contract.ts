@@ -27,12 +27,16 @@ export type AccessibilityPatternDoc = {
   source: string
 }
 
+/** A part that must appear inside another (`DialogTitle` inside `DialogPopup`). */
+export type RequiredPart = { part: string; reason: string; within: string }
+
 export type ComponentContractDoc = {
   accessibility?: AccessibilityPatternDoc
   archetypes: { description: string; id: string; label: string }[]
   axes: ContractAxis[]
   crossRenderer?: CrossRendererDoc
   exportName: string
+  requiredParts: RequiredPart[]
   slots: string[]
   source: string
   /** Earlier names of states, each mapped to the state that replaced it. */
@@ -56,6 +60,7 @@ export type CrossRendererDoc = {
 type ResolvedContract = {
   accessibility?: A11yPatternBinding
   axes: ContractAxis[]
+  composition?: { requiredParts?: RequiredPart[] }
   crossRenderer?: CrossRendererDoc
   exportName: string
   maturity: ComponentStatus
@@ -125,6 +130,7 @@ export function getComponentContractDoc(slug: string): ComponentContractDoc | nu
     axes: contract.axes,
     ...(crossRenderer ? { crossRenderer } : {}),
     exportName: contract.exportName,
+    requiredParts: contract.composition?.requiredParts ?? [],
     slots: contract.slots,
     source: contract.source,
     ...(contract.stateAliases ? { stateAliases: contract.stateAliases } : {}),
@@ -176,6 +182,16 @@ export function componentContractMarkdown(slug: string): string {
   )
   if (aliases.length > 0) {
     lines.push(`**Deprecated aliases:** ${aliases.join(', ')}`, '')
+  }
+  if (doc.requiredParts.length > 0) {
+    lines.push(
+      '**Required parts:**',
+      '',
+      ...doc.requiredParts.map(
+        required => `- \`${required.part}\` inside \`${required.within}\`: ${required.reason}`
+      ),
+      ''
+    )
   }
   if (doc.slots.length > 0) lines.push(`**Slots:** ${codeList(doc.slots)}`, '')
   if (doc.states.length > 0) lines.push(`**States:** ${codeList(doc.states)}`, '')

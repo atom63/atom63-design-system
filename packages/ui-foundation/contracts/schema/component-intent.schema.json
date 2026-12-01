@@ -62,6 +62,38 @@
         "additionalProperties": false
       }
     },
+    "composition": {
+      "description": "How the component's parts compose. `requiredParts` lists the parts that must appear inside another for the component to work or to be accessible; `@atom63/eslint-plugin`'s `complete-composition` rule reports a composition that leaves one out.",
+      "type": "object",
+      "properties": {
+        "requiredParts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["part", "within", "reason"],
+            "properties": {
+              "part": {
+                "description": "The export that must appear, by its @atom63/ui-react name (DialogTitle).",
+                "type": "string",
+                "pattern": "^[A-Z][A-Za-z0-9]*$"
+              },
+              "within": {
+                "description": "The export it must appear inside (DialogPopup). Aliases exported for either name (DialogContent) count as the same part.",
+                "type": "string",
+                "pattern": "^[A-Z][A-Za-z0-9]*$"
+              },
+              "reason": {
+                "description": "What breaks without it, as one sentence.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "intent": {
       "$ref": "#/$defs/intent"
     },

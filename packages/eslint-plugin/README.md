@@ -59,6 +59,7 @@ Each config is an array: the craft rules apply to `js/jsx/mjs/ts/tsx/mts` files,
 | `single-primary`        | More than one `variant="primary"` Button in a file.                                                                                                      | vibe `multiple-primary`          |
 | `ghost-needs-tone`      | A `variant="ghost"` Button with no `tone`.                                                                                                               | vibe `ghost-without-tone`        |
 | `icon-button-label`     | An icon-only control (`<Button size="icon…">`, any `…IconButton`) with no `aria-label`, `aria-labelledby`, `title` or text inside.                       | axe `button-name`                |
+| `complete-composition` | A composition missing a part its contract requires (`DialogPopup` with no `DialogTitle`, `Tabs` with no `TabsList`). Subtrees that may hold the part (`{children}`, your own components) pass. | contracts `requiredParts`        |
 
 ## Baseline
 

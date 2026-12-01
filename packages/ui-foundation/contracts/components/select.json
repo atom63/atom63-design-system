@@ -47,6 +47,20 @@
     ],
     "visualArchetypes": ["field", "trigger", "overlay", "menu"]
   },
+  "composition": {
+    "requiredParts": [
+      {
+        "part": "SelectTrigger",
+        "within": "Select",
+        "reason": "SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used."
+      },
+      {
+        "part": "SelectPopup",
+        "within": "Select",
+        "reason": "SelectPopup holds the options; a Select without one opens nothing."
+      }
+    ]
+  },
   "contract": {
     "accessibility": {
       "pattern": "combobox-select-only",

@@ -1,7 +1,9 @@
 /**
  * Writes generated/rule-data.json from the design system's sources: the token
  * manifest and the tokens styles' CSS declares, the public tier, the Tailwind
- * color roles, and each component contract's deprecated prop values.
+ * color roles, each component contract's deprecated prop values, and the parts
+ * each contract requires inside another, with the aliases ui-react exports
+ * for either name.
  *
  * Usage: node scripts/generate-data.mjs [--check]
  */
@@ -61,6 +63,46 @@ for (const name of readdirSync(contractsDir)
   }
 }
 
+/* `export { DialogPopup as DialogContent }` and `export const SelectContent = SelectPopup`
+   in ui-react: each name with its aliases. */
+const uiReact = path.join(repo, 'packages/ui-react/src/components')
+const exported = new Set()
+const aliasesOf = new Map()
+for (const file of walk(uiReact).filter(f => /\.tsx?$/.test(f) && !/\.(stories|test)\./.test(f))) {
+  const text = readFileSync(file, 'utf8')
+  for (const match of text.matchAll(/^export (?:function|const) ([A-Z]\w*)/gm))
+    exported.add(match[1])
+  for (const match of text.matchAll(/^export const ([A-Z]\w*) = ([A-Z]\w*)$/gm))
+    aliasesOf.set(match[2], [...(aliasesOf.get(match[2]) ?? []), match[1]])
+  for (const block of text.matchAll(/^export \{([^}]*)\}/gm)) {
+    for (const match of block[1].matchAll(/\b([A-Z]\w*) as ([A-Z]\w*)/g)) {
+      exported.add(match[2])
+      aliasesOf.set(match[1], [...(aliasesOf.get(match[1]) ?? []), match[2]])
+    }
+  }
+}
+const withAliases = name => {
+  if (!exported.has(name)) {
+    throw new Error(
+      `A contract's requiredParts names ${name}, which @atom63/ui-react does not export.`
+    )
+  }
+  return [name, ...(aliasesOf.get(name) ?? []).sort()]
+}
+const requiredParts = []
+for (const name of readdirSync(contractsDir)
+  .filter(f => f.endsWith('.json'))
+  .sort()) {
+  const contract = JSON.parse(readFileSync(path.join(contractsDir, name), 'utf8'))
+  for (const required of contract.composition?.requiredParts ?? []) {
+    requiredParts.push({
+      part: withAliases(required.part),
+      within: withAliases(required.within),
+      reason: required.reason,
+    })
+  }
+}
+
 const data = {
   generatedBy: 'packages/eslint-plugin/scripts/generate-data.mjs',
   knownTokens: [...known].sort(),
@@ -68,6 +110,7 @@ const data = {
   tiers,
   nearestPublic,
   deprecatedValues,
+  requiredParts,
 }
 const text = `${JSON.stringify(data, null, 2)}\n`
 
