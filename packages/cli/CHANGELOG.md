@@ -1,5 +1,15 @@
 # @atom63/cli
 
+## 0.1.0-beta.12
+
+### Patch Changes
+
+- [#461](https://github.com/atom63/atom63-design-system/pull/461) [`eeb1352`](https://github.com/atom63/atom63-design-system/commit/eeb1352ba5977704259d43a80e8a96b3ecc268a3) Thanks [@atom63](https://github.com/atom63)! - The agent index includes the new docs pages: framework install guides for Vite, Next.js and SwiftUI, the CLI and MCP reference, Dark mode, Accessibility and the Foundations overview, so `atom63 search` and `atom63 docs` find them.
+
+- [#450](https://github.com/atom63/atom63-design-system/pull/450) [`70f7e8b`](https://github.com/atom63/atom63-design-system/commit/70f7e8bf7959dd779160f7ab492895dfa5ddcc46) Thanks [@atom63](https://github.com/atom63)! - The theming pages moved under Docs (`/docs/theming`, `/docs/personalization`), so the agent index links there. Their brief `/themes/…` addresses redirect permanently.
+
+- [#467](https://github.com/atom63/atom63-design-system/pull/467) [`c955ffc`](https://github.com/atom63/atom63-design-system/commit/c955ffcd9fd312407dcaaa3ae7db26e9248c56cf) Thanks [@atom63](https://github.com/atom63)! - Template descriptions in the agent index mark component, prop and package names as `inline code`, so `atom63 template` and the docs gallery show them as code.
+
 ## 0.1.0-beta.11
 
 ### Patch Changes

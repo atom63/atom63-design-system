@@ -1,5 +1,24 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.27
+
+### Minor Changes
+
+- [#449](https://github.com/atom63/atom63-design-system/pull/449) [`0266b00`](https://github.com/atom63/atom63-design-system/commit/0266b00f8ed33a664bd3878e75dbc1636ca91855) Thanks [@atom63](https://github.com/atom63)! - AppView takes `barDividers="hidden"` to drop the hairlines that split a flush view's top bar and docked bar from the main region, for a screen whose bars sit on the page, such as onboarding. The default, `visible`, is unchanged.
+
+- [#460](https://github.com/atom63/atom63-design-system/pull/460) [`9526de0`](https://github.com/atom63/atom63-design-system/commit/9526de044e32d214d41e24d197928ee0e8c88b12) Thanks [@atom63](https://github.com/atom63)! - AppearancePanel shows themes as preview cards, each with a small primary button drawn by that theme, and its type scale cards show only their preview, with the current choice read out beside the section title. The theme and type scale names no longer truncate ("Termi…", "Comfor…") at the panel's width. `AppearanceSection` takes an optional `value` readout, and `VisualChoiceControl` takes `hideLabels`.
+
+- [#453](https://github.com/atom63/atom63-design-system/pull/453) [`433b358`](https://github.com/atom63/atom63-design-system/commit/433b35828713977224cc244aa8a0201338b663bc) Thanks [@atom63](https://github.com/atom63)! - TabBar destinations take a `badge`: a number or short string draws a count in the primary fill at the icon's top-end corner (capped at `99+`), `true` draws a dot, and `0` draws nothing. The badge is read after the label ("Board, 8"); `badgeLabel` sets the words. The tab-bar contract adds the `tab-bar-badge` slot and a cross-renderer contract that maps the bar to SwiftUI's `TabView` with `.badge(_:)`.
+
+### Patch Changes
+
+- [#468](https://github.com/atom63/atom63-design-system/pull/468) [`0d8ca47`](https://github.com/atom63/atom63-design-system/commit/0d8ca472d7f21352e30f9f939907d5467bde90b4) Thanks [@atom63](https://github.com/atom63)! - - The React and React DOM peer range is now `^19.2.0`. The components already needed React 19.2 (a dependency imports `Activity`), so an app on React 19.1, such as Next.js 15, failed to build with no warning at install.
+  - `@atom63/styles` sets `color-scheme` with the mode, on the page and on nested light and dark scopes, so date pickers, native select options and autofill turn dark with the tokens.
+  - The `@atom63/create` starter stamps the mode and theme on `<html>` and sets the stored mode before the first paint, so dialogs, menus and toasts follow dark mode and the page no longer flashes light.
+- Updated dependencies [[`0266b00`](https://github.com/atom63/atom63-design-system/commit/0266b00f8ed33a664bd3878e75dbc1636ca91855), [`0d8ca47`](https://github.com/atom63/atom63-design-system/commit/0d8ca472d7f21352e30f9f939907d5467bde90b4), [`433b358`](https://github.com/atom63/atom63-design-system/commit/433b35828713977224cc244aa8a0201338b663bc)]:
+  - @atom63/ui-foundation@0.2.0-beta.17
+  - @atom63/styles@0.1.0-beta.18
+
 ## 0.2.0-beta.26
 
 ### Minor Changes

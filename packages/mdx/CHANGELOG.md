@@ -1,5 +1,20 @@
 # @atom63/mdx
 
+## 0.4.0-beta.18
+
+### Patch Changes
+
+- [#452](https://github.com/atom63/atom63-design-system/pull/452) [`49710eb`](https://github.com/atom63/atom63-design-system/commit/49710ebc61e46f489f3f159ad3a80088d7fc8eed) Thanks [@atom63](https://github.com/atom63)! - CodeBlock draws one boundary: the frame's tray keeps its edge, and the code panel inside it no longer adds a second ring, fill and shadow.
+
+- [#452](https://github.com/atom63/atom63-design-system/pull/452) [`49710eb`](https://github.com/atom63/atom63-design-system/commit/49710ebc61e46f489f3f159ad3a80088d7fc8eed) Thanks [@atom63](https://github.com/atom63)! - Tables in MDX prose show their scroll shadows only while the table is wider than its column. Chromium drew both edge shadows on a table that fit.
+
+- [#468](https://github.com/atom63/atom63-design-system/pull/468) [`0d8ca47`](https://github.com/atom63/atom63-design-system/commit/0d8ca472d7f21352e30f9f939907d5467bde90b4) Thanks [@atom63](https://github.com/atom63)! - - The React and React DOM peer range is now `^19.2.0`. The components already needed React 19.2 (a dependency imports `Activity`), so an app on React 19.1, such as Next.js 15, failed to build with no warning at install.
+  - `@atom63/styles` sets `color-scheme` with the mode, on the page and on nested light and dark scopes, so date pickers, native select options and autofill turn dark with the tokens.
+  - The `@atom63/create` starter stamps the mode and theme on `<html>` and sets the stored mode before the first paint, so dialogs, menus and toasts follow dark mode and the page no longer flashes light.
+- Updated dependencies [[`0266b00`](https://github.com/atom63/atom63-design-system/commit/0266b00f8ed33a664bd3878e75dbc1636ca91855), [`9526de0`](https://github.com/atom63/atom63-design-system/commit/9526de044e32d214d41e24d197928ee0e8c88b12), [`0d8ca47`](https://github.com/atom63/atom63-design-system/commit/0d8ca472d7f21352e30f9f939907d5467bde90b4), [`433b358`](https://github.com/atom63/atom63-design-system/commit/433b35828713977224cc244aa8a0201338b663bc)]:
+  - @atom63/ui-react@0.2.0-beta.27
+  - @atom63/styles@0.1.0-beta.18
+
 ## 0.4.0-beta.17
 
 ### Patch Changes
