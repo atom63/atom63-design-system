@@ -48,7 +48,7 @@
   },
   "counts": {
     "rootValueExports": 450,
-    "rootTypeExports": 228,
+    "rootTypeExports": 229,
     "packageExportKeys": 89,
     "cssExportKeys": 81
   },
@@ -3462,7 +3462,12 @@
           "proposedTier": "beta-supported-core"
         }
       ],
-      "types": []
+      "types": [
+        {
+          "name": "SkeletonProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
     },
     {
       "source": "./components/slider",

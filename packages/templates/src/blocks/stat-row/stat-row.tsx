@@ -53,9 +53,9 @@ export function StatRow({
         {Array.from({ length: stats.length || 4 }, (_, index) => (
           <Card key={index} padding="none">
             <CardContent className="flex flex-col gap-3" padding="md">
-              <Skeleton className="h-4 w-20 max-w-full rounded-sm" />
-              <Skeleton className="h-7 w-28 max-w-full rounded-sm" />
-              <Skeleton className="h-4 w-24 max-w-full rounded-sm" />
+              <Skeleton className="h-4 w-20 max-w-full" shape="text" />
+              <Skeleton className="h-7 w-28 max-w-full" shape="text" />
+              <Skeleton className="h-4 w-24 max-w-full" shape="text" />
             </CardContent>
           </Card>
         ))}

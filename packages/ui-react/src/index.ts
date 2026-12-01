@@ -627,7 +627,7 @@ export type {
   SidebarNavSubLinkItemProps,
   SidebarNavSubListProps,
 } from './components/sidebar-nav-tree'
-export { Skeleton } from './components/skeleton'
+export { Skeleton, type SkeletonProps } from './components/skeleton'
 export { Slider, SliderValue, type SliderProps, type SliderRootProps } from './components/slider'
 export { Spinner } from './components/spinner'
 export { Spot } from './components/spot'

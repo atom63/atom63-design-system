@@ -11,6 +11,15 @@
   background-color: var(--a63-skeleton-base);
 }
 
+/* A line of text takes the smaller radius; an avatar or icon is round. */
+.a63-Skeleton[data-shape='text'] {
+  border-radius: var(--radius-sm);
+}
+
+.a63-Skeleton[data-shape='circle'] {
+  border-radius: var(--radius-pill);
+}
+
 .a63-Skeleton::after {
   content: '';
   position: absolute;

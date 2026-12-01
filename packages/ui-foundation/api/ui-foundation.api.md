@@ -5330,6 +5330,10 @@ export const sidebarVisualArchetypes: readonly ["surface", "action", "field", "t
 // @public (undocumented)
 export interface SkeletonContract {
     // (undocumented)
+    defaultShape: SkeletonShape;
+    // (undocumented)
+    shapes: readonly SkeletonShape[];
+    // (undocumented)
     slots: readonly SkeletonSlot[];
     // (undocumented)
     states: readonly SkeletonState[];
@@ -5339,10 +5343,18 @@ export interface SkeletonContract {
 
 // @public (undocumented)
 export const skeletonContract: {
+    defaultShape: "block";
+    shapes: readonly ["block", "text", "circle"];
     slots: readonly ["skeleton"];
     states: readonly ["loading", "reduced-motion"];
     visualArchetypes: readonly [];
 };
+
+// @public (undocumented)
+export type SkeletonShape = (typeof skeletonShapes)[number];
+
+// @public (undocumented)
+export const skeletonShapes: readonly ["block", "text", "circle"];
 
 // @public (undocumented)
 export type SkeletonSlot = (typeof skeletonSlots)[number];

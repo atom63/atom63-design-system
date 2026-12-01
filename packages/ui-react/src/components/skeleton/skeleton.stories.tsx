@@ -28,6 +28,21 @@ export const CardPlaceholder: Story = {
   ),
 }
 
+/* The three shapes: a block for media and rows, a text line with the smaller
+   radius, and a circle for an avatar. */
+export const Shapes: Story = {
+  render: () => (
+    <div style={{ alignItems: 'center', display: 'flex', gap: 16, width: 360 }}>
+      <Skeleton shape="circle" style={{ height: 40, width: 40 }} />
+      <div style={{ display: 'grid', flex: 1, gap: 8 }}>
+        <Skeleton shape="text" style={{ height: 14, width: '70%' }} />
+        <Skeleton shape="text" style={{ height: 12, width: '45%' }} />
+      </div>
+      <Skeleton style={{ height: 40, width: 64 }} />
+    </div>
+  ),
+}
+
 /* The muted pulse resolves against each DS theme × mode surface. */
 export const Themes: Story = {
   render: () => (

@@ -3272,7 +3272,7 @@
       "source": "packages/ui-foundation/contracts/components/skeleton.json",
       "exportName": "skeletonContract",
       "maturity": "stable",
-      "axes": [],
+      "axes": [{ "name": "shapes", "values": ["block", "text", "circle"], "default": "block" }],
       "slots": ["skeleton"],
       "states": ["loading", "reduced-motion"],
       "tokenSlots": [],
