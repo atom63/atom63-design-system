@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.19
+
+### Minor Changes
+
+- [#469](https://github.com/atom63/atom63-design-system/pull/469) [`7571d28`](https://github.com/atom63/atom63-design-system/commit/7571d28b7ea42ef582ce20f82ed1b40054803305) Thanks [@atom63](https://github.com/atom63)! - The category palette (`--a63-category-{hue}`, `-subtle` and `-subtle-foreground`) joins the public tier as a read-only group. Rule 9 tells products to draw content that carries its own colours with it, but the manifest marked it internal, so `check:craft` flagged every use as `internal-token`. `atom63 token` now reports these tokens as public and stable. The cap of 64 now counts only the tokens a product may override; read-only groups (environment, category) do not count.
+
 ## 0.1.0-beta.18
 
 ### Patch Changes

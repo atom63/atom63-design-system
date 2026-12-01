@@ -1,5 +1,13 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.28
+
+### Patch Changes
+
+- [#472](https://github.com/atom63/atom63-design-system/pull/472) [`4b25925`](https://github.com/atom63/atom63-design-system/commit/4b2592591bd372262d5ded467ff825b83a8e89ce) Thanks [@atom63](https://github.com/atom63)! - `CopyButton` now toasts "Copied to clipboard" when no `successMessage` is passed. It used to build the message from `label`, which read as "Copy code copied to clipboard" for a button labelled "Copy code".
+- Updated dependencies [[`7571d28`](https://github.com/atom63/atom63-design-system/commit/7571d28b7ea42ef582ce20f82ed1b40054803305)]:
+  - @atom63/styles@0.1.0-beta.19
+
 ## 0.2.0-beta.27
 
 ### Minor Changes
