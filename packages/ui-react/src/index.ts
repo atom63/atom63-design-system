@@ -595,6 +595,7 @@ export {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuRow,
   SidebarMenuSkeleton,
   SidebarMenuSub,
   SidebarMenuSubButton,
@@ -608,6 +609,7 @@ export {
 export type {
   SidebarContextProps,
   SidebarMenuButtonProps,
+  SidebarMenuRowProps,
   SidebarMenuSubButtonProps,
   SidebarProps,
   SidebarProviderProps,

@@ -2660,6 +2660,14 @@ export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> & React$
 // @public (undocumented)
 export function SidebarMenuItem(input: React$1.ComponentProps<'li'>): React$1.ReactElement;
 
+// @public
+export function SidebarMenuRow(input: SidebarMenuRowProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type SidebarMenuRowProps = React$1.ComponentProps<'div'> & {
+    size?: SidebarMenuButtonSize;
+};
+
 // @public (undocumented)
 export function SidebarMenuSkeleton(input: React$1.ComponentProps<'div'> & {
     showIcon?: boolean;
