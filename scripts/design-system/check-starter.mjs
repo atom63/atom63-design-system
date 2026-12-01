@@ -1,6 +1,6 @@
 /**
  * Proves the project starter works: for every kind, generate an app, install
- * it against freshly packed design system tarballs, typecheck and build it,
+ * it against freshly packed design system tarballs, typecheck, lint and build it,
  * hold its source to the craft rules, and open every route of an app kind
  * (lib/route-check.mjs), again with every optional module on for a kind
  * that has them. With --shadcn it also adds a shadcn
@@ -35,6 +35,7 @@ const packages = {
   '@atom63/mdx': 'packages/mdx',
   '@atom63/agent': 'packages/agent',
   '@atom63/widgets': 'packages/widgets',
+  '@atom63/eslint-plugin': 'packages/eslint-plugin',
 }
 /* Routes each kind's route check opens; keep them in step with its router. */
 const kindRoutes = {
@@ -141,13 +142,16 @@ try {
       Object.keys(packages).map(name => [name, tarballFor(name)])
     )
     for (const name of Object.keys(packages)) {
-      if (manifest.dependencies[name]) manifest.dependencies[name] = overrides[name]
+      for (const field of ['dependencies', 'devDependencies']) {
+        if (manifest[field][name]) manifest[field][name] = overrides[name]
+      }
     }
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`)
     writeFileSync(path.join(app, 'pnpm-workspace.yaml'), pnpmOverridesYaml(overrides))
 
     run('pnpm', ['install', '--no-frozen-lockfile'], app)
     run('pnpm', ['typecheck'], app)
+    run('pnpm', ['lint'], app)
     run('pnpm', ['build'], app)
 
     const violations = []
