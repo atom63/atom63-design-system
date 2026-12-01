@@ -38,6 +38,7 @@ Before `publish=true` can work without an npm token, configure npm trusted publi
 | `@atom63/inform` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/agent` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/widgets` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
+| `@atom63/eslint-plugin` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 
 On each trusted publisher, also select **Allow npm dist-tag**. It is off by default, and without it the publish step cannot move `latest` (it fails after the packages are published).
 

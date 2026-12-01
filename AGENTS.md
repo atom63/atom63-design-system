@@ -43,7 +43,7 @@ version for coding agents.
 - **Score UI with the craft rubric** (`scripts/design-system/lib/craft-rubric.mjs`, docs page "Craft rubric").
 - **Changesets:** a change to a published package (`@atom63/styles`, `@atom63/ui-foundation`,
   `@atom63/ui-react`, `@atom63/mdx`, `@atom63/inform`, `@atom63/agent`, `@atom63/widgets`,
-  `@atom63/cli`, `@atom63/create`; the list is `scripts/design-system/published-packages.mjs`) needs
+  `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`; the list is `scripts/design-system/published-packages.mjs`) needs
   `pnpm changeset`; tooling-only changes need `pnpm changeset --empty`.
 - **Releases need YZ's approval.** Merging the "Version Packages" pull request publishes to npm
   (beta tag). Do not merge it, run `pnpm release`, or dispatch the publish workflow without YZ's

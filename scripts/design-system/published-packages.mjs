@@ -15,4 +15,5 @@ export const publishedPackageDirs = [
   'packages/widgets',
   'packages/cli',
   'packages/create',
+  'packages/eslint-plugin',
 ]
