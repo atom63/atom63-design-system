@@ -192,6 +192,42 @@ run('ghost-needs-tone', {
   ],
 })
 
+run('icon-button-label', {
+  valid: [
+    {
+      code: `${ui}export const A = () => <Button size="icon-sm" aria-label="Close"><X /></Button>`,
+    },
+    {
+      code: `${ui}export const A = () => <Button size="icon"><X /><span className="sr-only">Close</span></Button>`,
+    },
+    { code: `${ui}export const A = (p) => <Button size="icon" {...p}><X /></Button>` },
+    { code: `${ui}export const A = ({ label }) => <Button size="icon">{label}</Button>` },
+    { code: `${ui}export const A = () => <Button size="sm"><X /></Button>` },
+    {
+      code: `${ui}export const A = () => <Button size="icon-sm" render={<a aria-label="GitHub" href="/" />}><X /></Button>`,
+    },
+    { code: `export const A = () => <Button size="icon"><X /></Button>` },
+  ],
+  invalid: [
+    {
+      code: `${ui}export const A = () => <Button size="icon-sm"><X /></Button>`,
+      errors: [{ messageId: 'finding', line: 2 }],
+    },
+    {
+      code: `${ui}export const A = () => <Button size="icon-sm" render={<a href="/" />}><X /></Button>`,
+      errors: [{ messageId: 'finding', line: 2 }],
+    },
+    {
+      code: `import { Button as B } from '@atom63/ui-react'\nexport const A = () => <B size="icon" />`,
+      errors: [{ messageId: 'finding', line: 2 }],
+    },
+    {
+      code: `import { CardMediaOverlayIconButton } from '@atom63/ui-react/card'\nexport const A = () => <CardMediaOverlayIconButton><X /></CardMediaOverlayIconButton>`,
+      errors: [{ messageId: 'finding', line: 2 }],
+    },
+  ],
+})
+
 describe('baseline', () => {
   tester.run('baseline', plugin.rules['raw-color'], {
     valid: [
