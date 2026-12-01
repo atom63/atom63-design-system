@@ -1,5 +1,11 @@
 # @atom63/mdx
 
+## 0.4.0-beta.20
+
+### Patch Changes
+
+- [#479](https://github.com/atom63/atom63-design-system/pull/479) [`e4e7193`](https://github.com/atom63/atom63-design-system/commit/e4e7193cc1baf96073999335f002a40436a2fa42) Thanks [@atom63](https://github.com/atom63)! - `PageTableOfContents` now marks the last heading once the reader scrolls to the bottom of the page. Short closing sections could never reach the active line, so the highlight used to stop on an earlier heading.
+
 ## 0.4.0-beta.19
 
 ### Patch Changes

@@ -61,7 +61,7 @@
     },
     {
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.19",
+      "version": "0.4.0-beta.20",
       "dir": "packages/mdx",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
