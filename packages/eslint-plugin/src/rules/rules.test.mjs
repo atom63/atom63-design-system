@@ -45,6 +45,9 @@ run('no-component-override', {
   valid: [
     { code: `${ui}export const A = () => <Card className="mt-4 flex gap-2" />` },
     { code: 'export const A = () => <div className="rounded-lg bg-surface-raised" />' },
+    {
+      code: 'import { Atom63Theme } from \'@atom63/ui-react\'\nexport const A = () => <Atom63Theme className="bg-background text-foreground" />',
+    },
   ],
   invalid: [
     {
@@ -71,11 +74,20 @@ run('no-reach-in-selector', {
 })
 
 run('no-raw-value', {
-  valid: [{ code: 'export const A = () => <div className="p-3 w-[var(--a63-space-4)]" />' }],
+  valid: [
+    { code: 'export const A = () => <div className="p-3 w-[var(--a63-space-4)]" />' },
+    {
+      code: 'export const A = () => <div className="grid-cols-[auto_minmax(0,1fr)] aspect-[4/3]" />',
+    },
+  ],
   invalid: [
     {
       code: 'export const A = () => <div className="p-[12px]" />',
       errors: [{ messageId: 'finding', data: { token: 'p-[12px]' } }],
+    },
+    {
+      code: 'export const A = () => <div className="grid-cols-[12rem_1fr]" />',
+      errors: [{ messageId: 'finding', data: { token: 'grid-cols-[12rem_1fr]' } }],
     },
   ],
 })

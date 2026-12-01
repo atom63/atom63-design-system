@@ -8,7 +8,7 @@ import { escapesOf } from '../lib/scans.mjs'
 
 /** The component to reach for instead of each element. */
 const replacements = {
-  a: 'Link (or a Button with render={<a />})',
+  a: 'DestinationLink (or a Button with render={<a />})',
   button: 'Button',
   details: 'Collapsible or Accordion',
   dialog: 'Dialog',

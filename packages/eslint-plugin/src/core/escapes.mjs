@@ -7,11 +7,13 @@
  *   that is not the `render` element of a design-system component.
  * - `inline-style`: a `style` prop.
  * - `arbitrary-value`: a Tailwind arbitrary value (`w-[37px]`) that reads no
- *   token, safe-area inset or spacing step.
+ *   token, safe-area inset or spacing step. Grid tracks and aspect ratios
+ *   with no length or colour in them are structure, not values, and pass.
  * - `arbitrary-selector`: a Tailwind arbitrary variant (`[&>svg]:size-6`),
  *   which reaches into markup the screen does not own.
  * - `component-override`: a color, type, border, radius or shadow utility in
- *   the `className` of a design-system component, which repaints it.
+ *   the `className` of a design-system component, which repaints it. Theme
+ *   scope roots (`Atom63Theme`, `UIProvider`) draw no recipe and pass.
  * - `off-system-import`: an import from anything other than the published
  *   design-system entry points, React and the icon set.
  */
@@ -37,6 +39,22 @@ const allowedImport =
 
 /* A token read, a safe-area inset, a spacing step or a theme function: still the system's values. */
 const tokenValue = /var\(--|env\(|--spacing\(|theme\(/
+
+/*
+ * Arbitrary values that state a layout structure, not a measurement: grid
+ * tracks (`grid-cols-[auto_minmax(0,1fr)]`) and aspect ratios
+ * (`aspect-[4/3]`). There is no token for them. They pass while they hold no
+ * length or colour; a fixed length (`grid-cols-[12rem_1fr]`) still counts.
+ */
+const structuralUtility = /^(?:grid-cols|grid-rows|aspect|col-span|row-span|col|row)-\[/
+const lengthOrColor =
+  /#|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color|color-mix)\(|\d(?:px|r?em|%|vw|vh|vi|vb|[sdl]v[hw]|vmin|vmax|ch|ex|cap|lh|rlh|cq[whib]|cqmin|cqmax|pt|pc|cm|mm|q|in)(?![a-z])/i
+
+/*
+ * Components that scope the theme rather than draw a recipe: their className
+ * paints the page they wrap (`<Atom63Theme className="bg-background …">`).
+ */
+const scopeRoots = new Set(['Atom63Theme', 'UIProvider'])
 
 /* Utilities that repaint a component rather than place it. */
 const paintUtility =
@@ -128,10 +146,19 @@ export function findSyntaxEscapes(source, fileName = 'file.tsx') {
               escapes.push({ rule: 'arbitrary-selector', line: at(attribute), match: token })
             }
             const arbitrary = /\[([^\]]+)\]/.exec(utility)
-            if (arbitrary && !tokenValue.test(arbitrary[1])) {
+            if (
+              arbitrary &&
+              !tokenValue.test(arbitrary[1]) &&
+              !(structuralUtility.test(utility) && !lengthOrColor.test(arbitrary[1]))
+            ) {
               escapes.push({ rule: 'arbitrary-value', line: at(attribute), match: token })
             }
-            if (systemNames.has(tag.split('.')[0]) && paintUtility.test(utility)) {
+            const component = tag.split('.')[0]
+            if (
+              systemNames.has(component) &&
+              !scopeRoots.has(component) &&
+              paintUtility.test(utility)
+            ) {
               escapes.push({
                 rule: 'component-override',
                 line: at(attribute),
