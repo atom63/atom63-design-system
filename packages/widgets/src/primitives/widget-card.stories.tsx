@@ -13,6 +13,7 @@ import {
   WidgetCardTextGroup,
   WidgetCardTitle,
   WidgetShell,
+  WidgetText,
 } from '@atom63/widgets/primitives'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Activity, MapPin } from 'lucide-react'
@@ -28,9 +29,11 @@ function ActivityCard({ size }: { size: WidgetSize }) {
         </WidgetCardHeaderLeft>
       </WidgetCardHeader>
       <WidgetCardContent style={{ flex: 1, justifyContent: 'flex-end' }}>
-        <span style={widgetTypeStyle('display', size)}>42</span>
+        <WidgetText variant="display">42</WidgetText>
         <WidgetCardRow>
-          <span style={{ ...MUTED, ...widgetTypeStyle('label', size) }}>commits this week</span>
+          <WidgetText tone="muted" variant="label">
+            commits this week
+          </WidgetText>
         </WidgetCardRow>
       </WidgetCardContent>
     </WidgetCard>
