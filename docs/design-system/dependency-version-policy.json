@@ -15,7 +15,8 @@
     "@atom63/agent",
     "@atom63/widgets",
     "@atom63/cli",
-    "@atom63/create"
+    "@atom63/create",
+    "@atom63/eslint-plugin"
   ],
   "workspaceDependencyPolicy": {
     "publishedPackagesMustUseExactPublishedVersionsBeforeStable": true,
@@ -106,7 +107,8 @@
     },
     "@atom63/create": {
       "@atom63/cli": "workspace-beta-internal; exact-published-before-stable"
-    }
+    },
+    "@atom63/eslint-plugin": {}
   },
   "stableSemverPolicy": {
     "breakingChanges": [

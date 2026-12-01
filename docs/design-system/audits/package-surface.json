@@ -10,16 +10,17 @@
     "packages/widgets/package.json",
     "packages/cli/package.json",
     "packages/create/package.json",
+    "packages/eslint-plugin/package.json",
     "docs/design-system/package-export-tiers.json"
   ],
   "summary": {
-    "packageCount": 9,
-    "publishableCount": 9,
+    "packageCount": 10,
+    "publishableCount": 10,
     "privateCount": 0,
-    "packagesWithExports": 8,
-    "packagesWithFilesWhitelist": 9,
-    "packagesWithPeerDependencies": 5,
-    "packagesWithPublishAccess": 9
+    "packagesWithExports": 9,
+    "packagesWithFilesWhitelist": 10,
+    "packagesWithPeerDependencies": 6,
+    "packagesWithPublishAccess": 10
   },
   "packages": [
     {
@@ -738,6 +739,33 @@
       "peerDependencies": {},
       "qualityScripts": {
         "test": "node --test \"src/**/*.test.mjs\""
+      },
+      "publishConfig": {
+        "access": "public"
+      },
+      "publishAccess": "public",
+      "exportTiers": null
+    },
+    {
+      "directory": "packages/eslint-plugin",
+      "manifestPath": "packages/eslint-plugin/package.json",
+      "name": "@atom63/eslint-plugin",
+      "version": "0.1.0-beta.0",
+      "private": false,
+      "exports": {
+        ".": "./src/index.mjs",
+        "./core/craft": "./src/core/craft.mjs",
+        "./core/escapes": "./src/core/escapes.mjs"
+      },
+      "exportKeys": [".", "./core/craft", "./core/escapes"],
+      "files": ["src", "generated", "bin", "!src/**/*.test.mjs"],
+      "sideEffects": null,
+      "peerDependencies": {
+        "eslint": ">=9",
+        "typescript": ">=5"
+      },
+      "qualityScripts": {
+        "test": "node --test \"src/**/*.test.mjs\" \"test/*.test.mjs\""
       },
       "publishConfig": {
         "access": "public"
