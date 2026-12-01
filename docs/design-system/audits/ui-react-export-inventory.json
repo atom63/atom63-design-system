@@ -47,8 +47,8 @@
     ]
   },
   "counts": {
-    "rootValueExports": 450,
-    "rootTypeExports": 228,
+    "rootValueExports": 451,
+    "rootTypeExports": 230,
     "packageExportKeys": 89,
     "cssExportKeys": 81
   },
@@ -3344,6 +3344,10 @@
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
+          "name": "SidebarMenuRow",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
           "name": "SidebarMenuSkeleton",
           "proposedTier": "beta-supported-composition-conditional"
         },
@@ -3387,6 +3391,10 @@
         },
         {
           "name": "SidebarMenuButtonProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "SidebarMenuRowProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
@@ -3462,7 +3470,12 @@
           "proposedTier": "beta-supported-core"
         }
       ],
-      "types": []
+      "types": [
+        {
+          "name": "SkeletonProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
     },
     {
       "source": "./components/slider",
