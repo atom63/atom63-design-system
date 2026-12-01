@@ -16,7 +16,17 @@ import atom63 from '@atom63/eslint-plugin'
 export default [...atom63.configs.recommended]
 ```
 
-Oxlint loads it as a JS plugin: `"jsPlugins": ["@atom63/eslint-plugin"]`.
+Oxlint loads it as a JS plugin. There the rules are named `@atom63/<rule>`, and Oxlint takes no
+shareable config from a plugin, so list the rules you want:
+
+```json
+{
+  "jsPlugins": ["@atom63/eslint-plugin"],
+  "rules": { "@atom63/no-raw-control": "warn", "@atom63/no-deprecated-value": "error" }
+}
+```
+
+`test/oxlint.test.mjs` runs both linters over the same fixture and expects the same findings.
 
 ## Configs
 
