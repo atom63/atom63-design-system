@@ -38,8 +38,8 @@ export function AuthCard({ children, description, footer, title }: AuthCardProps
         {children}
       </CardContent>
       {footer ? (
-        <CardFooter className="text-muted-foreground text-sm" padding="lg">
-          {footer}
+        <CardFooter padding="lg">
+          <div className="text-muted-foreground text-sm">{footer}</div>
         </CardFooter>
       ) : null}
     </Card>

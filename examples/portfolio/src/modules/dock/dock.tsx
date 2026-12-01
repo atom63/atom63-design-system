@@ -115,7 +115,7 @@ export function Dock() {
   return (
     <nav
       aria-label="Dock"
-      className="bg-popover fixed inset-x-0 bottom-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-1 overflow-x-auto rounded-2xl p-1.5 shadow-lg print:hidden"
+      className="bg-popover fixed inset-x-0 bottom-4 z-40 mx-auto flex w-fit max-w-[calc(100%-var(--spacing)*8)] items-center gap-1 overflow-x-auto rounded-2xl p-1.5 shadow-lg print:hidden"
     >
       {dockLinks.map(link => (
         <Button
