@@ -106,8 +106,17 @@
 
 .a63-WidgetCardTitle-text {
   min-inline-size: 0;
+  /* Trim the line box to the cap height so the row centres the icon on the
+     capitals, not on the font's ascent and descent, which sat the caps high.
+     The padding keeps room for accents and descenders inside the clip, and
+     the matching negative margin hands it back to layout, so the box the row
+     aligns stays the trimmed one. Without text-box support the box is the
+     full line, as before. */
+  padding-block: 0.24em;
+  margin-block: -0.24em;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-box: trim-both cap alphabetic;
   white-space: nowrap;
 }
 
