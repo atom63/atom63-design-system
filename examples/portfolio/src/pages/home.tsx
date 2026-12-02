@@ -29,9 +29,9 @@ export function HomePage() {
             className="aspect-[4/3] w-full rounded-3xl object-cover md:aspect-[21/9]"
             src={portfolio.hero.plate}
           />
-          <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-end">
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-end">
             <SectionHeader description={intro} level={1} title={headline} variant="display" />
-            <div className="grid gap-4">
+            <div className="grid grid-cols-1 gap-4">
               <p className="text-muted-foreground text-sm">
                 {role}
                 <br />
@@ -61,7 +61,7 @@ export function HomePage() {
               <ArrowRight aria-hidden />
             </Button>
           </div>
-          <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             {featuredProjects.map(project => (
               <li key={project.slug}>
                 <ProjectCard project={project} />
@@ -79,7 +79,7 @@ export function HomePage() {
         ) : null}
 
         <Section>
-          <div className="grid gap-12 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
             <div>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <SectionHeader level={2} title="Writing" variant="secondary" />
@@ -88,11 +88,11 @@ export function HomePage() {
                   <ArrowRight aria-hidden />
                 </Button>
               </div>
-              <ul className="mt-6 grid gap-6">
+              <ul className="mt-6 grid grid-cols-1 gap-6">
                 {posts.slice(0, 3).map(post => (
                   <li key={post.slug}>
                     <Link
-                      className="group grid gap-1 rounded-md"
+                      className="group grid grid-cols-1 gap-1 rounded-md"
                       params={{ slug: post.slug }}
                       to="/writing/$slug"
                     >
@@ -116,7 +116,7 @@ export function HomePage() {
                   <ArrowRight aria-hidden />
                 </Button>
               </div>
-              <ol className="mt-6 grid gap-5">
+              <ol className="mt-6 grid grid-cols-1 gap-5">
                 {resume.experience.map(item => (
                   <li
                     className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4"

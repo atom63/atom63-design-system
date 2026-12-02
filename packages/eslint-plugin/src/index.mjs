@@ -34,6 +34,7 @@ const rules = {
   'unknown-token': craft.unknownToken,
   'token-role': craft.tokenRole,
   'internal-token': craft.internalToken,
+  'grid-columns': craft.gridColumns,
   'no-deprecated-value': noDeprecatedValue,
   'icon-button-label': labels.iconButtonLabel,
   'complete-composition': completeComposition,
@@ -51,6 +52,7 @@ const sourceRules = [
   'unknown-token',
   'token-role',
   'internal-token',
+  'grid-columns',
 ]
 /** Rules that read JSX. */
 const jsxRules = [

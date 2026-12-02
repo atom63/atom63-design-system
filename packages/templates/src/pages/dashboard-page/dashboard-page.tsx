@@ -183,7 +183,7 @@ export function DashboardContent({
             loading={state === 'loading'}
             stats={state === 'empty' ? emptyStats : statsProp}
           />
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <section className="flex flex-col gap-4">
               <SectionHeader level={2} title="Recent invoices" variant="muted" />
               {state === 'loading' ? (

@@ -10,9 +10,15 @@ describe('StatGrid', () => {
         <div>second</div>
       </StatGrid>
     )
-    const grid = container.querySelector('.mdx-block')
-    expect(grid).not.toBeNull()
-    expect(grid).toHaveClass('not-mdx', 'grid', 'grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-3')
+    const block = container.querySelector('.mdx-block')
+    expect(block).toHaveClass('not-mdx', '@container')
+    // Columns follow the block's own width (a container query), not the viewport.
+    expect(block?.firstElementChild).toHaveClass(
+      'grid',
+      'grid-cols-1',
+      '@md:grid-cols-2',
+      '@2xl:grid-cols-3'
+    )
     expect(screen.getByText('first')).toBeInTheDocument()
     expect(screen.getByText('second')).toBeInTheDocument()
   })

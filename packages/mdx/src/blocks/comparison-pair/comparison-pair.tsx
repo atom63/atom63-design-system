@@ -43,7 +43,7 @@ function ComparisonSlot({
         <div
           className={clsx(
             'flex items-center gap-1.5 px-4 pt-3',
-            side === 'after' && 'md:justify-end'
+            side === 'after' && '@xl:justify-end'
           )}
           data-side={side}
         >
@@ -51,7 +51,7 @@ function ComparisonSlot({
           <span className={clsx('text-xs font-medium', BADGE_STYLES[side])}>{label}</span>
         </div>
       ) : null}
-      <div className="flex aspect-square flex-1 items-center justify-center px-6 py-8 md:aspect-auto">
+      <div className="flex aspect-square flex-1 items-center justify-center px-6 py-8 @xl:aspect-auto">
         {children}
       </div>
     </section>
@@ -114,20 +114,20 @@ function ComparisonPair({
         frameClassName="mdx-comparison-frame"
         spacing="media"
       >
-        <MdxFramePanel className="mdx-comparison-panel overflow-hidden p-0">
-          <div className="flex flex-col md:aspect-video md:flex-row">
+        <MdxFramePanel className="mdx-comparison-panel @container overflow-hidden p-0">
+          <div className="flex flex-col @xl:aspect-video @xl:flex-row">
             {React.Children.toArray(children).flatMap((child, i, arr) =>
               i < arr.length - 1
                 ? [
                     child,
                     <React.Fragment key={`sep-${String(i)}`}>
                       <Separator
-                        className="md:hidden"
+                        className="@xl:hidden"
                         orientation="horizontal"
                         variant="gradient"
                       />
                       <Separator
-                        className="hidden md:block"
+                        className="hidden @xl:block"
                         orientation="vertical"
                         variant="gradient"
                       />

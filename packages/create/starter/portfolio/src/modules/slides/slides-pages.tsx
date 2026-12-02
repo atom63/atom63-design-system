@@ -23,7 +23,7 @@ export function SlidesIndexPage() {
       <Container maxWidth="default">
         <Section removeTopSpacing>
           <SectionHeader description="Talks and the decks behind them." level={1} title="Slides" />
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             {decks.map(deck => (
               <li key={deck.slug}>
                 <Link className={cardLinkClassName} params={{ slug: deck.slug }} to="/slides/$slug">
@@ -84,7 +84,7 @@ export function SlideDeckPage() {
               <h2 className="font-heading text-foreground text-2xl font-semibold text-balance md:text-5xl">
                 {slide.title}
               </h2>
-              <ul className="text-muted-foreground grid gap-2 text-base md:text-2xl">
+              <ul className="text-muted-foreground grid grid-cols-1 gap-2 text-base md:text-2xl">
                 {slide.points.map(point => (
                   <li key={point}>{point}</li>
                 ))}

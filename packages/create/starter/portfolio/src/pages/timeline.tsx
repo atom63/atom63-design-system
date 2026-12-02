@@ -42,7 +42,7 @@ export function TimelinePage() {
               value={filter}
             />
           </div>
-          <div className="mt-10 grid gap-12">
+          <div className="mt-10 grid grid-cols-1 gap-12">
             {years.map(year => (
               <section aria-labelledby={`year-${year}`} key={year}>
                 <h2
@@ -68,7 +68,7 @@ export function TimelinePage() {
                           )
                         }
                       >
-                        <span className="grid gap-2">
+                        <span className="grid grid-cols-1 gap-2">
                           <span>{entry.description}</span>
                           <span>
                             <Badge size="sm" variant="outline">

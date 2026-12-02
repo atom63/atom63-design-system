@@ -67,7 +67,7 @@ function MobileMenu({ nav }: { nav: NavItem[] }) {
         </SheetHeader>
         <SheetPanel>
           <nav aria-label="Main">
-            <ul className="grid gap-1">
+            <ul className="grid grid-cols-1 gap-1">
               {[{ label: 'Home', to: '/' }, ...nav].map(item => (
                 <li key={item.to}>
                   <Link

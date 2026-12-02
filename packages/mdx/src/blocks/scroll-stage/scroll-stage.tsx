@@ -139,9 +139,9 @@ function PinnedStage({ steps, className }: { steps: ResolvedStep[]; className?: 
   const activeStep = steps[activeIndex] ?? steps[0]
 
   return (
-    <div className={clsx('not-mdx mdx-block', mdxStyles.spacing.block, className)}>
-      {/* Below lg: stacked media inline above prose. */}
-      <div className="flex flex-col gap-10 lg:hidden">
+    <div className={clsx('not-mdx mdx-block @container', mdxStyles.spacing.block, className)}>
+      {/* Narrower than 48rem: stacked media inline above prose. */}
+      <div className="flex flex-col gap-10 @3xl:hidden">
         {steps.map(step => (
           <div className={step.className} key={step.key}>
             <MdxFramePanel className={mediaWrapperClassName}>{step.media}</MdxFramePanel>
@@ -150,8 +150,8 @@ function PinnedStage({ steps, className }: { steps: ResolvedStep[]; className?: 
         ))}
       </div>
 
-      {/* lg+: two-column pinned layout. */}
-      <div className="hidden gap-10 lg:grid lg:grid-cols-2">
+      {/* 48rem and wider: two-column pinned layout. */}
+      <div className="hidden gap-10 @3xl:grid @3xl:grid-cols-2">
         <div className="flex flex-col">
           {steps.map((step, index) => (
             <div
@@ -166,7 +166,7 @@ function PinnedStage({ steps, className }: { steps: ResolvedStep[]; className?: 
             </div>
           ))}
         </div>
-        <div className="hidden lg:block">
+        <div className="hidden @3xl:block">
           <div className="sticky top-24 flex h-[70vh] items-center">
             <MdxFramePanel className={clsx('relative w-full', mediaWrapperClassName)}>
               <AnimatePresence initial={false} mode="sync">

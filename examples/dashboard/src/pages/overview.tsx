@@ -162,7 +162,7 @@ export function OverviewPage() {
     body = (
       <>
         <LoadingStats />
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <LoadingBlock label="Loading the revenue chart" rows={4} />
           <LoadingBlock label="Loading the movement chart" rows={4} />
         </div>
@@ -172,7 +172,7 @@ export function OverviewPage() {
     body = (
       <>
         <StatRow comparison={`vs. ${first.label}`} stats={stats} />
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <ChartCard description="Monthly recurring revenue at the end of each month." title="MRR">
             <Chart
               categories={range.map(month => month.label)}
@@ -202,7 +202,7 @@ export function OverviewPage() {
             />
           </ChartCard>
         </div>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <section className="flex flex-col gap-4">
             <SectionHeader level={2} title="Top accounts" variant="muted" />
             <DataTableSection

@@ -5,7 +5,7 @@
  */
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties;
-@layer theme {
+@layer theme.prebuilt {
   :root, :host {
     --spacing: 0.25rem;
     --breakpoint-sm: 40rem;
@@ -380,7 +380,7 @@
     --radius-pill: var(--radius-pill);
   }
 }
-@layer utilities {
+@layer utilities.prebuilt {
   .\@container {
     container-type: inline-size;
   }

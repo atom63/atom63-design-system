@@ -74,7 +74,7 @@ export function WidgetBoard() {
   const latest = posts[0]
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <SectionHeader level={2} title="Right now" variant="secondary" />
       <WidgetGrid columns={columns} gap={12}>
         <Tile icon={<Clock aria-hidden />} size="small" title="Local time">

@@ -31,7 +31,7 @@ export function BlogIndexPage() {
               </EmptyHeader>
             </Empty>
           ) : (
-            <ul className="grid gap-4">
+            <ul className="grid grid-cols-1 gap-4">
               {posts.map(post => (
                 <li key={post.slug}>
                   <Card>

@@ -30,11 +30,11 @@ This keeps each child portable and makes wrapping behavior visible where it is c
 
 | Pattern | Composition | Use for |
 |---------|-------------|---------|
-| Stack | `flex flex-col` or `grid` + `gap` | Forms, settings groups, card bodies |
+| Stack | `flex flex-col` or `grid grid-cols-1` + `gap` | Forms, settings groups, card bodies |
 | Inline | `inline-flex` + `items-center` + `gap` | Icon-label pairs and fixed rows |
 | Cluster | `flex flex-wrap` + `gap` | Tags, filters, responsive action sets |
 | Split | `flex` + `justify-between` + `gap` | Title/action or label/value rows |
-| Grid | `grid` + responsive columns + `gap` | Cards, galleries, comparison layouts |
+| Grid | `grid grid-cols-1` + container-query columns + `gap` | Cards, galleries, comparison layouts |
 
 ```tsx
 <div className="flex flex-wrap items-center gap-2">
@@ -45,14 +45,26 @@ This keeps each child portable and makes wrapping behavior visible where it is c
 ```
 
 ```tsx
-<div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-  {projects.map(project => (
-    <ProjectCard key={project.id} project={project} />
-  ))}
+<div className="@container">
+  <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3">
+    {projects.map(project => (
+      <ProjectCard key={project.id} project={project} />
+    ))}
+  </div>
 </div>
 ```
 
-Both shapes are present in current product code: action and filter sets wrap as clusters, while portfolio collections change column count at a breakpoint. The responsive decision belongs to the collection, not to `Container` or `Section`.
+Both shapes are present in current product code: action and filter sets wrap as clusters, while collections change column count with the width they have. The responsive decision belongs to the collection, not to `Container` or `Section`.
+
+## Fit the width you are given
+
+A component does not know where it will sit. The same block fills a landing page, sits in a reading column beside a sidebar, or lands in a dialog. At a 768px viewport with a sidebar open, the reading column can be 410px wide: a `md:grid-cols-2` there splits anyway and squeezes each half until its lines overlap.
+
+- **Switch layout on the container.** Put `@container` on the component and use `@md:`, `@xl:` and the other container variants for its columns, direction, visibility and aspect. Keep viewport variants (`sm:`, `md:`, `lg:`) for page shells, which own the viewport, and for what follows the device rather than the layout, such as touch target sizes. The `@atom63/mdx` blocks work this way, and a test in that package fails a block that switches layout on the viewport.
+- **Give every grid a column template at the base.** `grid` alone makes one implicit `auto` column, which grows to its widest content. A large image or a long URL then widens the grid and the page. WebKit, the engine of every iPhone browser, does this even for an image with `max-width: 100%`, and Chromium's device emulation does not show it. `grid-cols-1` is `minmax(0, 1fr)`: the column stays the width of its container and the content wraps or scales inside it. The `grid-columns` lint rule (`@atom63/eslint-plugin`, `check:craft`) flags a base `grid` without one.
+- **Scroll wide content in its own container.** Code, tables and timelines that cannot wrap get `overflow-x: auto` on their own wrapper, so the page itself never scrolls sideways.
+
+The Storybook craft test renders every story at phone width and fails one that makes the page scroll sideways (`horizontal-overflow`). An app can run the same check on its pages: load each route in WebKit at 390px and 768px and compare `document.documentElement.scrollWidth` with `clientWidth`.
 
 ## Let components keep their contracts
 
@@ -87,3 +99,5 @@ These are starting points from the shared spacing scale, not a second token syst
 3. If spacing is between composed children, let their parent own `gap`.
 4. If wrapping changes reading or keyboard order, keep DOM order meaningful.
 5. Promote a named primitive only after the same relationship and behavior recur across consumers.
+6. If a component changes its layout with width, query its container, not the viewport.
+7. If an element is a grid, give it a column template at the base (`grid-cols-1` or wider).

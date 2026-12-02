@@ -2,7 +2,9 @@
  * Compiles the Tailwind utility classes that @atom63/ui-react components use
  * (layout, media, toaster, appearance controls) into src/styles/utilities.css,
  * which styles.css imports. Consumers without Tailwind then get every class the
- * components render; consumers with Tailwind get harmless duplicates.
+ * components render. Consumers with Tailwind get duplicates that sit in the
+ * `utilities.prebuilt` sub-layer (see utilities.input.css), so their own
+ * utilities and variants always win.
  *
  * `--check` fails when the checked-in file no longer matches the components.
  */
