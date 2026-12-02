@@ -48,7 +48,7 @@
   },
   "counts": {
     "rootValueExports": 451,
-    "rootTypeExports": 230,
+    "rootTypeExports": 231,
     "packageExportKeys": 89,
     "cssExportKeys": 81
   },
@@ -2939,6 +2939,10 @@
       "types": [
         {
           "name": "ProgressProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "ProgressValueProps",
           "proposedTier": "beta-supported-core"
         }
       ]

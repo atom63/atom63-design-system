@@ -77,11 +77,11 @@
   },
   "summary": {
     "sourceFamilies": 85,
-    "sourceExports": 681,
+    "sourceExports": 682,
     "sourceTierCounts": {
       "monitor-high-risk": 79,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 375,
+      "beta-supported-core": 376,
       "beta-supported-composition-conditional": 196
     },
     "sourceActionCounts": {
@@ -839,11 +839,11 @@
       "source": "./components/progress",
       "family": "components/progress",
       "kind": "component-family",
-      "totalExports": 7,
+      "totalExports": 8,
       "valueExports": 6,
-      "typeExports": 1,
+      "typeExports": 2,
       "tierCounts": {
-        "beta-supported-core": 6,
+        "beta-supported-core": 7,
         "preview-experimental-candidate": 1
       },
       "dominantTier": "beta-supported-core",

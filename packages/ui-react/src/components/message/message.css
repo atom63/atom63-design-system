@@ -4,9 +4,10 @@
  * trailing side in the accent (--a63-message-outgoing-* defaults to
  * --a63-action-primary, so a theme or a product can set them). A run of
  * consecutive messages from one sender joins at its shared corners, which use
- * the small radius; single and last messages draw the tail as a sharp bottom
- * corner on the sender's side. Corners are logical, so a thread mirrors in
- * right-to-left scripts.
+ * the small radius; single and last messages square their bottom corner on the
+ * sender's side and draw a curved tail out of it, in the bubble's own fill, so
+ * each run ends on the sender's side. Corners are logical and the tail flips
+ * with the direction, so a thread mirrors in right-to-left scripts.
  */
 
 .a63-MessageList {
@@ -29,7 +30,7 @@
 .a63-Message {
   --message-radius: var(--radius-2xl);
   --message-joined-radius: var(--radius-sm);
-  --message-tail-radius: var(--radius-xs);
+  --message-tail-size: var(--a63-space-1_5);
 
   display: flex;
   align-items: flex-end;
@@ -57,8 +58,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  position: relative;
   max-inline-size: min(78%, 32rem);
-  overflow: hidden;
   border-radius: var(--message-radius);
   overflow-wrap: anywhere;
 }
@@ -94,20 +95,68 @@
   border-end-end-radius: var(--message-joined-radius);
 }
 
-/* The tail: a sharp bottom corner on the sender's side. */
+/* The tail: the bottom corner on the sender's side goes square and a curved
+   point grows out of it, in the bubble's fill. The mask carves a quarter
+   ellipse out of the outer top, so the point meets the bubble's side. */
 .a63-Message[data-direction='incoming']:is([data-position='single'], [data-position='last'])
   .a63-Message-bubble {
-  border-end-start-radius: var(--message-tail-radius);
+  border-end-start-radius: 0;
 }
 
 .a63-Message[data-direction='outgoing']:is([data-position='single'], [data-position='last'])
   .a63-Message-bubble {
-  border-end-end-radius: var(--message-tail-radius);
+  border-end-end-radius: 0;
+}
+
+.a63-Message:is([data-position='single'], [data-position='last']) .a63-Message-bubble::after {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: var(--message-tail-size);
+  block-size: calc(var(--message-tail-size) * 2.5);
+  background: inherit;
+  content: '';
+  mask-image: radial-gradient(
+    ellipse 100% 100% at var(--message-tail-origin) 0,
+    transparent 98%,
+    currentcolor 100%
+  );
+  pointer-events: none;
+}
+
+.a63-Message[data-direction='incoming'] .a63-Message-bubble::after {
+  --message-tail-origin: 0;
+
+  inset-inline-end: 100%;
+}
+
+.a63-Message[data-direction='outgoing'] .a63-Message-bubble::after {
+  --message-tail-origin: 100%;
+
+  inset-inline-start: 100%;
+}
+
+:where([dir='rtl']) .a63-Message[data-direction='incoming'] .a63-Message-bubble::after {
+  --message-tail-origin: 100%;
+}
+
+:where([dir='rtl']) .a63-Message[data-direction='outgoing'] .a63-Message-bubble::after {
+  --message-tail-origin: 0;
 }
 
 /* A message with media takes a set width, so a photo without intrinsic size still shows. */
 .a63-Message[data-media] .a63-Message-bubble {
   inline-size: min(78%, 18rem);
+}
+
+.a63-Message-media {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.a63-Message-media:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 
 .a63-Message-media > * {

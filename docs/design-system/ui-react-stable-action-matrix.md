@@ -8,7 +8,7 @@
 
 ## Summary
 
-- Root export symbols: **681** across **85** source families.
+- Root export symbols: **682** across **85** source families.
 - Package export-map subpaths: **89**.
 - P0 root/source families: **30**.
 - P1 root/source families: **12**.
@@ -28,7 +28,7 @@
 ### Root export tier counts
 
 - `beta-supported-composition-conditional`: 196
-- `beta-supported-core`: 375
+- `beta-supported-core`: 376
 - `monitor-high-risk`: 79
 - `preview-experimental-candidate`: 31
 
@@ -58,7 +58,7 @@
 | `components/dialog`               | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      19 | `beta-supported-core`: 17<br>`preview-experimental-candidate`: 2                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/input`                | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      17 | `beta-supported-core`: 16<br>`preview-experimental-candidate`: 1                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/navigation-menu`      | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      12 | `beta-supported-composition-conditional`: 11<br>`preview-experimental-candidate`: 1        | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
-| `components/progress`             | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       7 | `beta-supported-core`: 6<br>`preview-experimental-candidate`: 1                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
+| `components/progress`             | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       8 | `beta-supported-core`: 7<br>`preview-experimental-candidate`: 1                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/scrollable-list`      | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       3 | `beta-supported-core`: 2<br>`preview-experimental-candidate`: 1                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/select`               | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      12 | `beta-supported-core`: 11<br>`preview-experimental-candidate`: 1                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/separator`            | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       3 | `beta-supported-core`: 2<br>`preview-experimental-candidate`: 1                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |

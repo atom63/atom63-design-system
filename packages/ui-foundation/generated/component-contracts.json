@@ -1062,7 +1062,8 @@
         { "name": "paddings", "values": ["none", "sm", "md", "lg"] },
         { "name": "contentPaddings", "values": ["none", "xs", "sm", "md", "lg"] },
         { "name": "lineClamps", "values": ["1", "2", "3"] },
-        { "name": "labelTones", "values": ["neutral", "muted"], "default": "neutral" }
+        { "name": "labelTones", "values": ["neutral", "muted"], "default": "neutral" },
+        { "name": "titleSizes", "values": ["md", "lg"], "default": "md" }
       ],
       "slots": [
         "card",
@@ -2701,7 +2702,10 @@
       "source": "packages/ui-foundation/contracts/components/progress.json",
       "exportName": "progressContract",
       "maturity": "stable",
-      "axes": [{ "name": "tones", "values": ["accent", "neutral"], "default": "accent" }],
+      "axes": [
+        { "name": "tones", "values": ["accent", "neutral"], "default": "accent" },
+        { "name": "valueTones", "values": ["neutral", "muted"], "default": "neutral" }
+      ],
       "slots": [
         "progress",
         "progress-label",

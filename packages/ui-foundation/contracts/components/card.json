@@ -8,6 +8,7 @@
     "contentPaddings": ["none", "xs", "sm", "md", "lg"],
     "lineClamps": [1, 2, 3],
     "labelTones": ["neutral", "muted"],
+    "titleSizes": ["md", "lg"],
     "slots": [
       "card",
       "card-header",
@@ -34,6 +35,7 @@
   "contract": {
     "defaultVariant": "default",
     "defaultLabelTone": "neutral",
+    "defaultTitleSize": "md",
     "variants": {
       "$ref": "#/lists/variants"
     },
@@ -48,6 +50,9 @@
     },
     "labelTones": {
       "$ref": "#/lists/labelTones"
+    },
+    "titleSizes": {
+      "$ref": "#/lists/titleSizes"
     },
     "slots": {
       "$ref": "#/lists/slots"

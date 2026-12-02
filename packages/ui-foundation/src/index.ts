@@ -313,6 +313,7 @@ export {
   cardPaddings,
   cardSlots,
   cardStates,
+  cardTitleSizes,
   cardVariants,
   cardVisualArchetypes,
 } from './components/card/card-contract'
@@ -324,6 +325,7 @@ export type {
   CardPadding,
   CardSlot,
   CardState,
+  CardTitleSize,
   CardVariant,
   CardVisualArchetype,
 } from './components/card/card-contract'
@@ -943,6 +945,7 @@ export {
   progressSlots,
   progressStates,
   progressTones,
+  progressValueTones,
   progressVisualArchetypes,
 } from './components/progress/progress-contract'
 export type {
@@ -950,6 +953,7 @@ export type {
   ProgressSlot,
   ProgressState,
   ProgressTone,
+  ProgressValueTone,
   ProgressVisualArchetype,
 } from './components/progress/progress-contract'
 export {

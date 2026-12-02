@@ -62,9 +62,7 @@ export function GettingStartedChecklist({
           value={done}
         >
           <div className="flex justify-end">
-            <ProgressValue className="text-muted-foreground text-xs">
-              {(_, value) => summary(value)}
-            </ProgressValue>
+            <ProgressValue tone="muted">{(_, value) => summary(value)}</ProgressValue>
           </div>
           <ProgressTrack>
             <ProgressIndicator />
