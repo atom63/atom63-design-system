@@ -256,6 +256,10 @@ jobs:
         run: |
           pnpm --filter @atom63/widgets typecheck
           pnpm --filter @atom63/widgets test
+      - name: Typecheck and test demo-recorder
+        run: |
+          pnpm --filter @atom63/demo-recorder typecheck
+          pnpm --filter @atom63/demo-recorder test
       - name: Typecheck templates
         run: pnpm --filter @atom63/templates typecheck
       - name: Typecheck the replication benchmark
