@@ -6,12 +6,12 @@ import tseslint from 'typescript-eslint'
  * controls, tokens over literal values, no repainting a component from outside.
  * Each message names what to use instead.
  *
- * The Atom63 rules start as warnings (`migrate`). Once a file is clean, switch
- * to `atom63.configs.recommended`; for a codebase with findings, write a
- * baseline first: `eslint -f json . | atom63-lint-baseline > atom63-baseline.json`.
+ * The starter is clean, so the rules are errors (`recommended`). To bring in
+ * code that has findings, use `atom63.configs.migrate` (warnings) or write a
+ * baseline: `eslint -f json . | atom63-lint-baseline > atom63-baseline.json`.
  */
 export default [
   { ignores: ['dist'] },
   { files: ['**/*.{ts,tsx}'], languageOptions: { parser: tseslint.parser } },
-  ...atom63.configs.migrate,
+  ...atom63.configs.recommended,
 ]
