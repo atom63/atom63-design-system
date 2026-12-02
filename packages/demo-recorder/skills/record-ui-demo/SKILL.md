@@ -1,0 +1,35 @@
+---
+name: record-ui-demo
+description: Record or update a scripted UI demo video (fake cursor, camera push-ins, MP4) of this project's web UI with @atom63/demo-recorder. Use when asked for a demo, 录屏, screen recording or showcase video, or after a recorded feature's UI changes.
+---
+
+# Record a UI demo video
+
+The recorder is the `@atom63/demo-recorder` package. Read its SOP first:
+`node_modules/@atom63/demo-recorder/SOP.md` (rules, Director API, troubleshooting). This project's scenes are
+in the file `demo.config.ts` imports (usually `demo/scenes.ts`).
+
+## Steps
+
+1. **Pick the scene.** `npx demo-recorder --list`. If the feature has no scene, add one: cause then effect,
+   one idea per beat, 12–20 s, one video per feature, no compilation. Every camera move is the one standard
+   move: `focus(target, zoom)`, `frame(parts)` or `wide()`, never with a duration or curve. End on motion
+   you can see at phone size (drag the structural setting end to end, then play).
+2. **Preview.** `npx demo-recorder --preview <scene>` (set `CHROMIUM_PATH=/opt/pw-browsers/chromium` in the
+   Claude Code cloud container). Then `npx demo-recorder sheet demos/preview/<scene>.mp4` and look at the sheet,
+   plus one full frame mid-drag. Check: control and cursor in shot, the picture visibly changes, no frozen wait,
+   each camera move goes straight and settles, the end moves, 12–20 s.
+3. **Final.** `npx demo-recorder <scene>` (no args for all; run a full set in the background).
+   Spec style only when asked for an annotated / captioned / "what each setting does" cut: add
+   `styles.spec` to the scene (SOP section 4) and record with `--style spec`.
+4. **Deliver.** `--publish <dir>` copies MP4s and covers out. Send each video on its own. Videos are
+   gitignored; commit only scene and config changes. Keep the motion check (`verifyMotion`) green.
+
+## Don'ts
+
+- Don't use Playwright `recordVideo`: it is soft. The recorder uses the CDP screencast.
+- Don't give a camera move, the cursor or any concurrent motion its own duration or curve: they read the
+  motion token passed as `motion` in `demo.config.ts`. Change the token, not a call site.
+- Don't zoom the page with CSS for a push-in; use `focus()` (rendered by ffmpeg, so hit-testing stays right).
+- Don't pad with `waitForTimeout` inside `run`: use `hold()`, the only pause kept in the video.
+- Don't edit the recorder inside a project. Improve it in the Atom63 design system repo (`packages/demo-recorder`) and bump the dependency.
