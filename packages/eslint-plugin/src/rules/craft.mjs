@@ -74,3 +74,10 @@ export const internalToken = defineRule({
     }
   }),
 })
+
+export const gridColumns = defineRule({
+  description: 'Give a grid its column tracks, so its content cannot widen it.',
+  message:
+    '`{{match}}` has no base column template, so its one implicit column sizes to its content and a wide image or long word widens the page (WebKit on iPhone does this even with `max-width: 100%`). Add `grid-cols-1` (`minmax(0, 1fr)`) or another `grid-cols-*` at the base.',
+  find: fromCraft('grid-columns'),
+})

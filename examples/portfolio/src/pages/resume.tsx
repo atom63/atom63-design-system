@@ -46,9 +46,9 @@ export function ResumePage() {
 
         <Section>
           <SectionHeader level={2} title="Experience" variant="secondary" />
-          <ol className="mt-6 grid gap-8">
+          <ol className="mt-6 grid grid-cols-1 gap-8">
             {resume.experience.map(item => (
-              <li className="grid gap-2" key={`${item.company}-${item.start}`}>
+              <li className="grid grid-cols-1 gap-2" key={`${item.company}-${item.start}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <h3 className="text-foreground text-base font-semibold">
                     {item.title}, {item.company}
@@ -57,7 +57,7 @@ export function ResumePage() {
                     {formatMonth(item.start)} – {formatMonth(item.end)}
                   </span>
                 </div>
-                <ul className="text-muted-foreground grid list-disc gap-1 ps-5 text-sm leading-6">
+                <ul className="text-muted-foreground grid list-disc grid-cols-1 gap-1 ps-5 text-sm leading-6">
                   {item.highlights.map(highlight => (
                     <li key={highlight}>{highlight}</li>
                   ))}
@@ -70,12 +70,12 @@ export function ResumePage() {
         <Separator />
 
         <Section>
-          <div className="grid gap-10 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
             <div>
               <SectionHeader level={2} title="Education" variant="secondary" />
-              <ul className="mt-6 grid gap-4">
+              <ul className="mt-6 grid grid-cols-1 gap-4">
                 {resume.education.map(item => (
-                  <li className="grid gap-1" key={item.school}>
+                  <li className="grid grid-cols-1 gap-1" key={item.school}>
                     <span className="text-foreground font-medium">{item.degree}</span>
                     <span className="text-muted-foreground text-sm">
                       {item.school}, {item.start}–{item.end}

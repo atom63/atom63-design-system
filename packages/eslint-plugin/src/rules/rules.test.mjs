@@ -126,6 +126,13 @@ run('physical-properties', {
   invalid: [{ code: "export const c = 'pl-4'", errors: [{ messageId: 'finding' }] }],
 })
 
+run('grid-columns', {
+  valid: [{ code: "export const c = 'grid grid-cols-1 gap-4 md:grid-cols-2'" }],
+  invalid: [
+    { code: "export const c = 'grid gap-4 md:grid-cols-2'", errors: [{ messageId: 'finding' }] },
+  ],
+})
+
 run('focus-visible', {
   valid: [{ code: "export const c = 'focus-visible:outline-2'" }],
   invalid: [{ code: "export const c = 'focus:outline-2'", errors: [{ messageId: 'finding' }] }],

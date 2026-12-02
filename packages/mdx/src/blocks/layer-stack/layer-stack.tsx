@@ -46,7 +46,7 @@ export function LayerStack({ className, description, labels, layers, title }: La
       />
       {layers.map((layer, index) => (
         <MdxFramePanel
-          className="mdx-layer-row grid min-w-0 gap-4 px-4 py-4 transition-colors @md:px-5 @xl:grid-cols-[10rem_1fr] @xl:gap-5"
+          className="mdx-layer-row grid min-w-0 grid-cols-1 gap-4 px-4 py-4 transition-colors @md:px-5 @xl:grid-cols-[10rem_1fr] @xl:gap-5"
           key={index}
         >
           <div className="flex min-w-0 items-start gap-3">
@@ -62,7 +62,7 @@ export function LayerStack({ className, description, labels, layers, title }: La
               </h3>
             </div>
           </div>
-          <div className="grid min-w-0 gap-4 text-sm leading-relaxed @md:grid-cols-3">
+          <div className="grid min-w-0 grid-cols-1 gap-4 text-sm leading-relaxed @md:grid-cols-3">
             {layer.metaphor ? (
               <div className="min-w-0">
                 <p className="mdx-layer-term text-xs font-medium">{resolvedLabels.metaphor}</p>

@@ -1,4 +1,13 @@
 {
+  "grid-columns | apps/figma-plugin/src/app/app.module.css | display: grid": 8,
+  "grid-columns | packages/ui-react/src/components/art-plate/art-plate.css | display: grid": 2,
+  "grid-columns | packages/ui-react/src/components/autocomplete/autocomplete.css | display: grid": 2,
+  "grid-columns | packages/ui-react/src/components/chart/chart.css | display: grid": 2,
+  "grid-columns | packages/ui-react/src/components/copy-button/copy-button.css | display: grid": 1,
+  "grid-columns | packages/ui-react/src/components/layered-scene/layered-scene.css | display: grid": 1,
+  "grid-columns | packages/ui-react/src/components/spot/spot.css | display: grid": 2,
+  "grid-columns | packages/ui-react/src/components/switch/switch.css | display: grid": 2,
+  "grid-columns | packages/widgets/src/runtime/widget-runtime.css | display: grid": 1,
   "mode-branch | packages/mdx/src/blocks/code-block/code-block.tsx | dark:[&_.shiki_span]:text-[var(--shiki-dark)]": 2,
   "mode-branch | packages/mdx/src/blocks/code-block/code-block.tsx | dark:[&_.shiki]:text-[var(--shiki-dark)]": 2,
   "mode-branch | packages/ui-react/src/components/kbd/kbd.css | :is(.dark, [data-a63-mode='dark']) [data-slot='tooltip-popup'] .a63-Kbd": 1,

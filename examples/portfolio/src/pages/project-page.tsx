@@ -11,7 +11,7 @@ import { NotFoundPage } from './not-found'
 
 function Fact({ children, label }: { children: React.ReactNode; label: string }) {
   return (
-    <div className="grid content-start gap-1">
+    <div className="grid grid-cols-1 content-start gap-1">
       <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">{label}</dt>
       <dd className="text-foreground text-sm">{children}</dd>
     </div>
@@ -87,7 +87,7 @@ export function ProjectPage() {
         {others.length > 0 ? (
           <Section>
             <SectionHeader level={2} title="More projects" variant="secondary" />
-            <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {others.map(other => (
                 <li key={other.slug}>
                   <ProjectCard project={other} />

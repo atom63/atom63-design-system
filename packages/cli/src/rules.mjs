@@ -75,6 +75,12 @@ export const rules = [
     check: 'physical-properties',
   },
   {
+    id: 'fluid-layout',
+    rule: 'Lay out a component by the width it is given, not by the viewport: switch its columns, direction or visibility with container queries (`@container` on the component, `@md:` and `@xl:` inside), and keep `sm:` / `md:` / `lg:` for page shells. Give every grid a column template at the base (`grid-cols-1` is `minmax(0, 1fr)`), so its content cannot widen it.',
+    why: 'A component sits in a column beside a sidebar or a rail as often as across the page; at a 768px viewport that column can be 410px wide, and a viewport breakpoint splits it anyway and squeezes its text. A grid with no template sizes its implicit column to its content, so a large image or a long word widens the page; WebKit, which every iPhone browser uses, does this even for an image with `max-width: 100%`. The Storybook craft test renders every story at phone width and fails one that scrolls the page sideways.',
+    check: 'grid-columns',
+  },
+  {
     id: 'focus-visible',
     rule: 'Draw focus rings on `:focus-visible` (`focus-visible:` in Tailwind), never on `:focus`.',
     why: 'A pointer press should not leave a keyboard focus ring behind.',

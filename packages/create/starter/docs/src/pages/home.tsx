@@ -15,7 +15,7 @@ export function HomePage() {
         {groups.map(group => (
           <Section key={group.name}>
             <SectionHeader level={2} title={group.name} variant="secondary" />
-            <ul className="grid gap-4 md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {group.docs.map(doc => (
                 <li key={doc.slug}>
                   <Card>

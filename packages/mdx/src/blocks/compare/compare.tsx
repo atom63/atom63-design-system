@@ -52,7 +52,7 @@ function Compare({ children, className, description, title }: CompareProps) {
   const resolvedDescription = slotDescription ?? description
 
   return (
-    <FramedBlock className={className} frameClassName="mdx-compare-frame">
+    <FramedBlock className={clsx('@container', className)} frameClassName="mdx-compare-frame">
       <FramedBlockHeader
         className="mdx-compare-header"
         description={resolvedDescription}
@@ -60,7 +60,7 @@ function Compare({ children, className, description, title }: CompareProps) {
         title={resolvedTitle}
         titleClassName="mdx-compare-title text-base leading-tight text-wrap"
       />
-      <div className="grid min-w-0 gap-2 md:grid-cols-2">{items}</div>
+      <div className="grid min-w-0 grid-cols-1 gap-2 @xl:grid-cols-2">{items}</div>
     </FramedBlock>
   )
 }

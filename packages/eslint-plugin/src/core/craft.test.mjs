@@ -174,6 +174,39 @@ const b = 'bg-[var(--a63-surface-page)] text-[color-mix(in_oklab,var(--x),transp
   })
 })
 
+describe('grid-columns', () => {
+  it('flags a base grid with no base column template', () => {
+    const source = `<div className="grid gap-4" />
+<div className="grid gap-4 md:grid-cols-2" />
+<div className="grid grid-cols-1 gap-4 md:grid-cols-2" />
+<div className="inline-grid grid-cols-[auto_1fr] gap-2" />
+<div className="md:grid md:grid-cols-2 flex" />
+<div className="grid grid-flow-col gap-2" />
+<Gallery layout="grid" />
+const label = 'Layout grid'
+const c = cn('grid min-w-0 gap-2', wide && 'grid-cols-2')`
+    assert.deepEqual(rules(scanSource(source)), [
+      '1 grid-columns grid',
+      '2 grid-columns grid',
+      '9 grid-columns grid',
+    ])
+  })
+
+  it('flags display: grid in a CSS block that names no columns', () => {
+    const css = `
+      .a { display: grid; gap: 1rem; }
+      .b { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .c { display: inline-grid; grid-template: auto / 1fr 1fr }
+      .d { display: flex; }
+      @media (width >= 40rem) { .e { display: grid } }
+      .f { display: grid; grid: auto-flow / minmax(0, 1fr); }`
+    assert.deepEqual(rules(scanCss(css)), [
+      '2 grid-columns display: grid',
+      '6 grid-columns display: grid',
+    ])
+  })
+})
+
 describe('scanSource focus rings', () => {
   it('flags ring utilities under a focus variant, but not plain rings or outlines', () => {
     const source = `const a = 'focus-visible:ring-2 focus-visible:ring-[var(--a63-focus-ring)] group-focus-within:ring-inset'

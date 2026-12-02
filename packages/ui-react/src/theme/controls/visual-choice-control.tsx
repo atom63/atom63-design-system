@@ -58,6 +58,7 @@ export function VisualChoiceControl<T extends string>({
 }: VisualChoiceControlProps<T>): React.ReactElement {
   return (
     <fieldset
+      // craft-allow: grid-columns — the column template comes from COLUMN_CLASS.
       className={cn('grid min-w-0 gap-2 border-0 p-0', COLUMN_CLASS[columns], className)}
       data-slot="visual-choice-control"
       disabled={disabled}

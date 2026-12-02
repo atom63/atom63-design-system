@@ -35,7 +35,7 @@ export function WritingIndexPage() {
               </EmptyHeader>
             </Empty>
           ) : (
-            <ul className="mt-8 grid gap-4">
+            <ul className="mt-8 grid grid-cols-1 gap-4">
               {posts.map(post => (
                 <li key={post.slug}>
                   <Link
