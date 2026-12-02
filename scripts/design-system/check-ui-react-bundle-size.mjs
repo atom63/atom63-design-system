@@ -168,7 +168,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // The AppearancePanel theme preview cards and type scale readout (#460), on top
 // of AppView `barDividers` and the TabBar badge, take it to 113.1, so it moves
 // to 114.
-const gzipBudgetBytes = 114 * 1024
+// 114 kB held 113.1 kB. NumberField, PropertyRow and MediaTile (three new
+// components with their recipes) and AppView `resizable` (the resize handles
+// and their width hook) take it to 116.2, so it moves to 117.
+const gzipBudgetBytes = 117 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
