@@ -17,6 +17,7 @@ export function DesignSystemAppearanceMenu() {
 
   return (
     <AppearanceMenu
+      autoBrand={false}
       controller={controller}
       description="Adjust the docs surface, accent, type, and density."
       sections={DS_SECTIONS}

@@ -18,6 +18,7 @@ export function AppearanceMenu(input: AppearanceMenuProps): React_2.JSX.Element;
 
 // @public (undocumented)
 export interface AppearanceMenuProps {
+    autoBrand?: boolean;
     // (undocumented)
     className?: string;
     // (undocumented)
@@ -73,6 +74,7 @@ export function AppearancePanel(input: AppearancePanelProps): React_2.ReactEleme
 
 // @public (undocumented)
 export interface AppearancePanelProps {
+    autoBrand?: boolean;
     // (undocumented)
     className?: string;
     // (undocumented)

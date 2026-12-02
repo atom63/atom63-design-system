@@ -24,6 +24,11 @@ const DEFAULT_SHORTCUT_LABEL = 'Cmd+,'
 const FLYOUT_CLOSED_TRANSFORM = 'translate3d(0, calc(100% + 0.75rem), 0)'
 
 export interface AppearanceMenuProps {
+  /**
+   * Offer the `Auto` primary, which takes its color from the host's wallpaper.
+   * Turn it off on a page with no wallpaper, where Auto would only repeat the default blue.
+   */
+  autoBrand?: boolean
   className?: string
   closeLabel?: string
   controller: PersonalizationController
@@ -77,6 +82,7 @@ function getMenuMotionStyle(open: boolean, reduceMotion: boolean): CSSProperties
  * instead.
  */
 export function AppearanceMenu({
+  autoBrand,
   className,
   closeLabel = 'Close preferences',
   controller,
@@ -241,7 +247,11 @@ export function AppearanceMenu({
                   style={{ height: 'min(60svh, 32rem)' }}
                 >
                   <div className="p-4">
-                    <AppearancePanel controller={controller} sections={sections} />
+                    <AppearancePanel
+                      autoBrand={autoBrand}
+                      controller={controller}
+                      sections={sections}
+                    />
                   </div>
                 </ScrollArea>
               </FramePanel>

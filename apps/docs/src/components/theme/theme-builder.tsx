@@ -132,7 +132,7 @@ export function ThemeBuilder() {
               Reset
             </Button>
           </div>
-          <AppearancePanel controller={controller} sections={SECTIONS} />
+          <AppearancePanel autoBrand={false} controller={controller} sections={SECTIONS} />
         </section>
         <Atom63Theme
           {...previewAttributes}

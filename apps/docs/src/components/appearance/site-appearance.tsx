@@ -41,7 +41,12 @@ function readStoredAppearance(): SiteAppearance {
     if (!stored) {
       return DEFAULT_SITE_APPEARANCE
     }
-    return { ...DEFAULT_SITE_APPEARANCE, ...JSON.parse(stored) } as SiteAppearance
+    const appearance = { ...DEFAULT_SITE_APPEARANCE, ...JSON.parse(stored) } as SiteAppearance
+    // The docs site has no wallpaper, so it does not offer the Auto primary; an
+    // Auto saved by an older visit falls back to the default brand.
+    return appearance.brand === 'auto'
+      ? { ...appearance, brand: DEFAULT_SITE_APPEARANCE.brand }
+      : appearance
   } catch {
     return DEFAULT_SITE_APPEARANCE
   }

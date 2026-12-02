@@ -57,6 +57,15 @@ describe('AppearancePanel', () => {
     expect(setTheme).toHaveBeenCalledWith('aqua')
   })
 
+  it('offers the Auto primary unless autoBrand is off', () => {
+    const { rerender } = render(<AppearancePanel controller={makeController()} />)
+    const primary = () => screen.getByRole('radiogroup', { name: 'Primary' })
+    expect(within(primary()).getByRole('radio', { name: 'Auto' })).toBeInTheDocument()
+    rerender(<AppearancePanel autoBrand={false} controller={makeController()} />)
+    expect(within(primary()).queryByRole('radio', { name: 'Auto' })).not.toBeInTheDocument()
+    expect(within(primary()).getAllByRole('radio')).toHaveLength(6)
+  })
+
   it('honors the sections allowlist', () => {
     render(<AppearancePanel controller={makeController()} sections={['mode', 'theme']} />)
     expect(screen.getAllByText('Mode').length).toBeGreaterThan(0)

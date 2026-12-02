@@ -20,6 +20,7 @@ import {
   THEME_OPTIONS,
   TYPE_SCALE_OPTIONS,
 } from '../core/options'
+import { isAutoPrimary } from '../core/auto-primary'
 import { RangeTokenControl } from '../controls/range-token-control'
 import { SegmentedTokenControl } from '../controls/segmented-token-control'
 import { SwatchTokenControl } from '../controls/swatch-token-control'
@@ -60,6 +61,12 @@ const surfaceSwatch = (id: SurfaceId): string => `var(--color-${id}-light-11)`
 export interface AppearancePanelProps {
   controller: PersonalizationController
   sections?: readonly AppearanceSectionId[]
+  /**
+   * Offer the `Auto` primary, which takes its color from the host's wallpaper.
+   * Turn it off where the host has no wallpaper (an ordinary web page): there
+   * Auto can only fall back to the default blue, a second copy of the first brand.
+   */
+  autoBrand?: boolean
   className?: string
 }
 
@@ -79,9 +86,13 @@ export interface AppearancePanelProps {
 export function AppearancePanel({
   controller,
   sections = DEFAULT_SECTIONS,
+  autoBrand = true,
   className,
 }: AppearancePanelProps): React.ReactElement {
   const { state } = controller
+  const brandOptions = autoBrand
+    ? BRAND_OPTIONS
+    : BRAND_OPTIONS.filter(option => !isAutoPrimary(option.id))
   const has = (id: AppearanceSectionId) => sections.includes(id)
   return (
     <div className={cn('min-w-0', className)} data-slot="appearance-panel">
@@ -121,7 +132,7 @@ export function AppearancePanel({
             <SwatchTokenControl
               label="Primary"
               onChange={controller.setBrand}
-              options={BRAND_OPTIONS}
+              options={brandOptions}
               swatch={brandSwatch}
               value={state.brand}
             />
