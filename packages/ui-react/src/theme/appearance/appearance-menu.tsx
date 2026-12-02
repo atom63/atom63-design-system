@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { Button } from '../../components/button'
 import { Frame, FrameFooter, FramePanel } from '../../components/frame'
@@ -204,7 +205,7 @@ export function AppearanceMenu({
             style={getMenuMotionStyle(visible, reduceMotion)}
           >
             <Frame
-              className={cn('bg-muted/78 shadow-xl backdrop-blur-2xl', panelClassName ?? '')}
+              className={cn('bg-muted shadow-xl', panelClassName ?? '')}
               style={{ maxHeight: 'min(86svh, 42rem)' }}
             >
               <FramePanel className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background/84 p-0 backdrop-blur-xl">
@@ -222,21 +223,11 @@ export function AppearanceMenu({
                     className="-me-1 -mt-1 shrink-0"
                     onClick={() => setOpen(false)}
                     size="icon-sm"
+                    tone="muted"
                     type="button"
                     variant="ghost"
                   >
-                    <svg
-                      aria-hidden
-                      fill="none"
-                      height="16"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                      width="16"
-                    >
-                      <path d="M18 6 6 18M6 6l12 12" />
-                    </svg>
+                    <X aria-hidden />
                   </Button>
                 </header>
 

@@ -509,6 +509,9 @@
       max-width: 96rem;
     }
   }
+  .m-0 {
+    margin: 0px;
+  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -662,9 +665,6 @@
   .h-48 {
     height: calc(var(--spacing) * 48);
   }
-  .h-\[4\.25rem\] {
-    height: 4.25rem;
-  }
   .h-auto {
     height: auto;
   }
@@ -682,9 +682,6 @@
   }
   .min-h-0 {
     min-height: 0px;
-  }
-  .min-h-\[5\.5rem\] {
-    min-height: 5.5rem;
   }
   .min-h-full {
     min-height: 100%;
@@ -839,6 +836,9 @@
   .cursor-default {
     cursor: default;
   }
+  .cursor-pointer {
+    cursor: pointer;
+  }
   .touch-none {
     touch-action: none;
   }
@@ -853,6 +853,9 @@
   }
   .\[scrollbar-width\:none\] {
     scrollbar-width: none;
+  }
+  .appearance-none {
+    appearance: none;
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -917,9 +920,6 @@
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
-  .gap-5 {
-    gap: calc(var(--spacing) * 5);
-  }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
@@ -939,6 +939,11 @@
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
   }
   :where(.space-y-3 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -1012,9 +1017,17 @@
     border-inline-start-style: var(--tw-border-style);
     border-inline-start-width: 1px;
   }
+  .border-e-2 {
+    border-inline-end-style: var(--tw-border-style);
+    border-inline-end-width: 2px;
+  }
   .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
+  }
+  .border-t-2 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 2px;
   }
   .border-b {
     border-bottom-style: var(--tw-border-style);
@@ -1054,6 +1067,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--a63-border-subtle) 80%, transparent);
     }
+  }
+  .border-current {
+    border-color: currentcolor;
   }
   .bg-\[var\(--a63-lightbox-on-media-border\)\] {
     background-color: var(--a63-lightbox-on-media-border);
@@ -1106,12 +1122,6 @@
   .bg-muted {
     background-color: var(--a63-surface-muted);
   }
-  .bg-muted\/78 {
-    background-color: var(--a63-surface-muted);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--a63-surface-muted) 78%, transparent);
-    }
-  }
   .bg-transparent {
     background-color: transparent;
   }
@@ -1142,12 +1152,6 @@
   .bg-no-repeat {
     background-repeat: no-repeat;
   }
-  .stroke-\[color-mix\(in_oklch\,var\(--a63-action-primary\)_80\%\,transparent\)\] {
-    stroke: var(--a63-action-primary);
-    @supports (color: color-mix(in lab, red, red)) {
-      stroke: color-mix(in oklch,var(--a63-action-primary) 80%,transparent);
-    }
-  }
   .stroke-\[var\(--a63-border-subtle\)\] {
     stroke: var(--a63-border-subtle);
   }
@@ -1159,6 +1163,9 @@
   }
   .p-0 {
     padding: 0px;
+  }
+  .p-1 {
+    padding: var(--spacing);
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
@@ -1195,6 +1202,9 @@
   }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
@@ -1373,9 +1383,6 @@
   .text-\[var\(--a63-on-media-foreground\)\] {
     color: var(--a63-on-media-foreground);
   }
-  .text-\[var\(--a63-text-accent\)\] {
-    color: var(--a63-text-accent);
-  }
   .text-\[var\(--a63-text-primary\)\] {
     color: var(--a63-text-primary);
   }
@@ -1439,15 +1446,18 @@
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .ring-\[var\(--a63-border-subtle\)\] {
+    --tw-ring-color: var(--a63-border-subtle);
+  }
   .ring-\[var\(--a63-lightbox-on-media-fg\)\] {
     --tw-ring-color: var(--a63-lightbox-on-media-fg);
-  }
-  .ring-border {
-    --tw-ring-color: var(--a63-border-subtle);
   }
   .outline {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
+  }
+  .outline-offset-2 {
+    outline-offset: 2px;
   }
   .blur {
     --tw-blur: blur(8px);
@@ -1497,6 +1507,11 @@
   }
   .transition-\[opacity\,scale\] {
     transition-property: opacity,scale;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-\[outline-color\,transform\] {
+    transition-property: outline-color,transform;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
@@ -1575,6 +1590,38 @@
     :is(:where(.group):hover .group-hover\:scale-\[1\.04\]) {
       scale: 1.04;
     }
+  }
+  :is(:where(.peer):checked ~ .peer-checked\:outline-2) {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  :is(:where(.peer):checked ~ .peer-checked\:outline-\[var\(--a63-action-neutral\)\]) {
+    outline-color: var(--a63-action-neutral);
+  }
+  :is(:where(.peer):checked ~ .peer-checked\:outline-solid) {
+    --tw-outline-style: solid;
+    outline-style: solid;
+  }
+  @media (hover: hover) {
+    :is(:where(.peer):hover ~ .peer-hover\:scale-105) {
+      --tw-scale-x: 105%;
+      --tw-scale-y: 105%;
+      --tw-scale-z: 105%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  :is(:where(.peer):focus-visible ~ .peer-focus-visible\:outline-2) {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  :is(:where(.peer):focus-visible ~ .peer-focus-visible\:outline-\(--a63-focus-ring\)) {
+    outline-color: var(--a63-focus-ring);
+  }
+  :is(:where(.peer):focus-visible ~ .peer-focus-visible\:outline-solid) {
+    --tw-outline-style: solid;
+    outline-style: solid;
+  }
+  @media (hover: hover) {
     .hover\:-translate-y-px:hover {
       --tw-translate-y: -1px;
       translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -1647,30 +1694,28 @@
   .data-starting-style\:opacity-0[data-starting-style] {
     opacity: 0%;
   }
-  .data-\[labels\=hidden\]\:min-h-16[data-labels="hidden"] {
-    min-height: calc(var(--spacing) * 16);
-  }
-  .data-\[state\=checked\]\:border-\[var\(--a63-action-primary\)\][data-state="checked"] {
-    border-color: var(--a63-action-primary);
-  }
-  .data-\[state\=checked\]\:bg-\[color-mix\(in_oklch\,var\(--a63-action-primary\)_8\%\,transparent\)\][data-state="checked"] {
-    background-color: var(--a63-action-primary);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklch,var(--a63-action-primary) 8%,transparent);
-    }
+  .data-\[state\=checked\]\:border-\[var\(--a63-action-neutral\)\][data-state="checked"] {
+    border-color: var(--a63-action-neutral);
   }
   .data-\[state\=checked\]\:text-\[var\(--a63-text-primary\)\][data-state="checked"] {
     color: var(--a63-text-primary);
   }
-  .data-\[state\=checked\]\:shadow-\[0_0_0_1px_var\(--a63-action-primary\)\][data-state="checked"] {
-    --tw-shadow: 0 0 0 1px var(--tw-shadow-color, var(--a63-action-primary));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  @media (hover: hover) {
+    .data-\[state\=checked\]\:hover\:border-\[var\(--a63-action-neutral\)\][data-state="checked"]:hover {
+      border-color: var(--a63-action-neutral);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .motion-reduce\:transition-none {
       transition-property: none;
     }
     @media (hover: hover) {
+      :is(:where(.peer):hover ~ .motion-reduce\:peer-hover\:scale-100) {
+        --tw-scale-x: 100%;
+        --tw-scale-y: 100%;
+        --tw-scale-z: 100%;
+        scale: var(--tw-scale-x) var(--tw-scale-y);
+      }
       .motion-reduce\:hover\:translate-y-0:hover {
         --tw-translate-y: 0px;
         translate: var(--tw-translate-x) var(--tw-translate-y);

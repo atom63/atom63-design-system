@@ -116,22 +116,22 @@ export const BRAND_OPTIONS: readonly [{
     readonly name: "Auto";
 }, {
     readonly id: "b1";
-    readonly name: "b1";
+    readonly name: "Blue";
 }, {
     readonly id: "b2";
-    readonly name: "b2";
+    readonly name: "Orange";
 }, {
     readonly id: "b3";
-    readonly name: "b3";
+    readonly name: "Green";
 }, {
     readonly id: "b4";
-    readonly name: "b4";
+    readonly name: "Pink";
 }, {
     readonly id: "b5";
-    readonly name: "b5";
+    readonly name: "Violet";
 }, {
     readonly id: "b6";
-    readonly name: "b6";
+    readonly name: "Red";
 }];
 
 // @public (undocumented)
@@ -369,22 +369,22 @@ export interface SegmentedTokenControlProps<T extends string> {
 // @public (undocumented)
 export const SURFACE_OPTIONS: readonly [{
     readonly id: "n1";
-    readonly name: "n1";
+    readonly name: "Gray";
 }, {
     readonly id: "n2";
-    readonly name: "n2";
+    readonly name: "Mauve";
 }, {
     readonly id: "n3";
-    readonly name: "n3";
+    readonly name: "Slate";
 }, {
     readonly id: "n4";
-    readonly name: "n4";
+    readonly name: "Sage";
 }, {
     readonly id: "n5";
-    readonly name: "n5";
+    readonly name: "Olive";
 }, {
     readonly id: "n6";
-    readonly name: "n6";
+    readonly name: "Sand";
 }];
 
 // @public (undocumented)
