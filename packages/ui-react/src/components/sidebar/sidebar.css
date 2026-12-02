@@ -62,6 +62,11 @@
 .a63-Sidebar--static[data-variant='inset'] {
   margin-block: var(--a63-space-2);
 }
+/* variant=plain: no fill and no divider, so the column reads as part of the
+   page it sits on, as a docs site's navigation does. */
+.a63-Sidebar--static[data-variant='plain'] {
+  background-color: transparent;
+}
 
 /*
  * Mobile drawer body (rendered inside Sheet).
@@ -205,8 +210,10 @@
 .a63-Sidebar-root[data-side='right'][data-collapsible='offcanvas'] .a63-Sidebar-container {
   inset-inline-end: calc((var(--sidebar-width) + var(--sidebar-safe-inset)) * -1);
 }
-/* variant=sidebar collapses to the icon width + a divider on the inner edge. */
-.a63-Sidebar-root[data-variant='sidebar'][data-collapsible='icon'] .a63-Sidebar-container {
+/* variant=sidebar collapses to the icon width + a divider on the inner edge;
+   plain collapses to the same width with no divider. */
+.a63-Sidebar-root:is([data-variant='sidebar'], [data-variant='plain'])[data-collapsible='icon']
+  .a63-Sidebar-container {
   width: calc(var(--sidebar-width-icon) + var(--sidebar-safe-inset));
 }
 .a63-Sidebar-root[data-variant='sidebar'][data-side='left'] .a63-Sidebar-container {
@@ -240,6 +247,9 @@
   width: 100%;
   flex-direction: column;
   background-color: var(--sidebar-bg);
+}
+.a63-Sidebar-root[data-variant='plain'] .a63-Sidebar-inner {
+  background-color: transparent;
 }
 .a63-Sidebar-root[data-variant='floating'] .a63-Sidebar-inner {
   border: var(--a63-surface-border-width) var(--a63-surface-border-style) var(--sidebar-border);

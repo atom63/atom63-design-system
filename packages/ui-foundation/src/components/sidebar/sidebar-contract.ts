@@ -12,7 +12,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // opt-in primary wash with accent text.
 
 export const sidebarSides = ['left', 'right'] as const
-export const sidebarVariants = ['sidebar', 'floating', 'inset'] as const
+export const sidebarVariants = ['sidebar', 'floating', 'inset', 'plain'] as const
 export const sidebarCollapsibles = ['offcanvas', 'icon', 'none'] as const
 export const sidebarMenuButtonVariants = ['default', 'outline'] as const
 export const sidebarMenuButtonSizes = ['default', 'sm', 'lg'] as const

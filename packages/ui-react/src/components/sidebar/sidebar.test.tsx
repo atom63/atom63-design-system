@@ -138,6 +138,21 @@ describe('Sidebar', () => {
     expect(sidebar).toHaveAttribute('data-variant', 'sidebar')
   })
 
+  it('forwards variant="plain", a column with no fill or divider', () => {
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar collapsible="none" variant="plain">
+          <SidebarContent>content</SidebarContent>
+        </Sidebar>
+      </SidebarProvider>
+    )
+
+    expect(container.querySelector('[data-slot="sidebar"]')).toHaveAttribute(
+      'data-variant',
+      'plain'
+    )
+  })
+
   it('throws when useSidebar is used outside a provider', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(() =>
