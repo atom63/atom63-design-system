@@ -43,9 +43,7 @@ function ChoiceRow({
         {options.map(option => (
           <div className="flex items-center gap-2" key={option.value}>
             <Radio id={`${optionId}-${option.value}`} value={option.value} />
-            <Label className="text-sm" htmlFor={`${optionId}-${option.value}`}>
-              {option.label}
-            </Label>
+            <Label htmlFor={`${optionId}-${option.value}`}>{option.label}</Label>
           </div>
         ))}
       </RadioGroup>
