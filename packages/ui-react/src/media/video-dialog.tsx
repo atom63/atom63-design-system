@@ -161,7 +161,7 @@ export const VideoDialog = ({
           data-media-overlay="video"
         />
         <Dialog.Viewport
-          className="fixed inset-0 z-(--z-layer-overlay) grid place-items-center p-4"
+          className="fixed inset-0 z-(--z-layer-overlay) grid grid-cols-1 place-items-center p-4"
           data-media-overlay="video"
         >
           <Dialog.Popup

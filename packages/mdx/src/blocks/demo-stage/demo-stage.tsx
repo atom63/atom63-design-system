@@ -19,7 +19,7 @@ export const DemoStage = forwardRef<HTMLElement, DemoStageProps>(function DemoSt
 
   return (
     <MdxFrame
-      className={clsx('demo-stage', className)}
+      className={clsx('demo-stage @container', className)}
       frameClassName="mdx-demo-stage-frame"
       ref={ref}
       spacing="media"
@@ -33,7 +33,7 @@ export const DemoStage = forwardRef<HTMLElement, DemoStageProps>(function DemoSt
       ) : null}
       <MdxFramePanel
         className={clsx(
-          'mdx-demo-stage not-prose flex aspect-[4/3] items-center justify-center overflow-hidden px-4 md:aspect-video md:px-10',
+          'mdx-demo-stage not-prose flex aspect-[4/3] items-center justify-center overflow-hidden px-4 @xl:aspect-video @xl:px-10',
           panelClassName
         )}
       >

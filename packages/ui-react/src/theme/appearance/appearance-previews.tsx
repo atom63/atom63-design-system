@@ -197,7 +197,7 @@ export function TypeScalePreview({ scale }: { scale: TypeScale }) {
       data-slot="appearance-type-scale-preview"
     >
       <span className={cn('leading-none font-semibold', previewClassName)}>Aa</span>
-      <span className="grid gap-0.5">
+      <span className="grid grid-cols-1 gap-0.5">
         <span className="block h-0.5 w-5 rounded-full bg-current opacity-50" />
         <span className="block h-0.5 w-3 rounded-full bg-current opacity-30" />
       </span>

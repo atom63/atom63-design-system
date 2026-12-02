@@ -104,7 +104,7 @@ export function AppearancePanel({
   )
   return (
     <div className={cn('min-w-0', className)} data-slot="appearance-panel">
-      <div className="grid min-w-0 gap-4">
+      <div className="grid min-w-0 grid-cols-1 gap-4">
         {has('mode') && (
           <AppearanceSection title="Mode">
             <VisualChoiceControl

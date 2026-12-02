@@ -14,14 +14,10 @@ export type StatGridProps = {
 function StatGrid({ children, className }: StatGridProps) {
   return (
     <div
-      className={clsx(
-        'not-mdx mdx-block grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3',
-        mdxStyles.spacing.block,
-        className
-      )}
+      className={clsx('not-mdx mdx-block @container', mdxStyles.spacing.block, className)}
       data-mdx-width="wide"
     >
-      {children}
+      <div className="grid grid-cols-1 gap-4 @md:grid-cols-2 @2xl:grid-cols-3">{children}</div>
     </div>
   )
 }

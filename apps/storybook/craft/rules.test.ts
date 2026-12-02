@@ -2,11 +2,12 @@
 // pointer and keyboard input. Each rule has a probe that breaks it and must be
 // caught, and a fixture that follows it and must pass.
 import { afterEach, describe, expect, it } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 
 import {
   checkDisabledHover,
   checkFocusVisible,
+  checkHorizontalOverflow,
   checkTargetSize,
   type CraftDriver,
   describeElement,
@@ -21,6 +22,7 @@ const driver: CraftDriver = {
   resetPointer: () => userEvent.hover(pointerRest(document), POINTER),
   tab: () => userEvent.tab(),
   click: element => userEvent.click(element, POINTER),
+  resize: (width, height) => page.viewport(width, height),
 }
 
 function mount(html: string, css = '') {
@@ -257,5 +259,32 @@ describe('runCraftChecks', () => {
       'input[type=checkbox] "Agree"',
       'button (unnamed)',
     ])
+  })
+})
+
+describe('horizontal-overflow', () => {
+  it('catches a grid with no column template around a wide image', () => {
+    mount(
+      '<div class="probe"><img alt="Wide shot" width="2560" height="10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>',
+      '.probe { display: grid; } .probe img { max-width: none; }'
+    )
+    const violations = checkHorizontalOverflow(document)
+    expect(violations).toEqual([
+      // The grid box itself is as wide as the page; its implicit track and the image are not.
+      expect.objectContaining({ rule: 'horizontal-overflow', element: 'img "Wide shot"' }),
+    ])
+  })
+
+  it('catches a fixed-width row, reported at its outermost box', () => {
+    mount('<div style="width: 900px"><p style="width: 900px">Wide row</p></div>')
+    expect(checkHorizontalOverflow(document).map(v => v.element)).toEqual(['div "Wide row"'])
+  })
+
+  it('passes content held to its column or scrolled inside its own container', () => {
+    mount(
+      '<div style="display: grid; grid-template-columns: minmax(0, 1fr)"><img alt="" style="max-width: 100%" width="2560" height="10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>' +
+        '<div style="overflow-x: auto"><pre style="width: 1200px">long code</pre></div>'
+    )
+    expect(checkHorizontalOverflow(document)).toEqual([])
   })
 })

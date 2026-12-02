@@ -6,13 +6,20 @@
  * - `target-size`: a pointer target is at least 24 × 24 CSS px (WCAG 2.5.8).
  * - `focus-visible`: an element reached with Tab shows a focus indicator, and a
  *   pointer press on a button does not.
+ * - `horizontal-overflow`: resized to a phone-width viewport, the story does
+ *   not make the page scroll sideways.
  *
  * The rules take the pointer and keyboard as a `CraftDriver`, so the unit tests
  * and the story hook drive them through the same real input (Vitest browser
  * `userEvent`).
  */
 
-export const CRAFT_RULES = ['disabled-hover', 'target-size', 'focus-visible'] as const
+export const CRAFT_RULES = [
+  'disabled-hover',
+  'target-size',
+  'focus-visible',
+  'horizontal-overflow',
+] as const
 export type CraftRule = (typeof CRAFT_RULES)[number]
 
 export interface CraftViolation {
@@ -29,6 +36,8 @@ export interface CraftDriver {
   resetPointer(): Promise<void>
   tab(): Promise<void>
   click(element: Element): Promise<void>
+  /** Resizes the viewport and waits for the story to lay out again. */
+  resize(width: number, height: number): Promise<void>
 }
 
 /**
@@ -59,6 +68,9 @@ export const LIMITS = {
   tabStops: 16,
   targets: 400,
 } as const
+
+/** The viewport `horizontal-overflow` checks at: an iPhone 13 to 16, in CSS px. */
+export const PHONE_VIEWPORT = { width: 390, height: 844 } as const
 
 /** The minimum target size of WCAG 2.5.8, in CSS px. */
 export const MIN_TARGET = 24
@@ -582,6 +594,59 @@ export async function checkFocusVisible(
 }
 
 // ---------------------------------------------------------------------------
+// horizontal-overflow
+
+/** Whether an ancestor below `<body>` clips or scrolls its inline overflow. */
+function clippedByAncestor(element: Element): boolean {
+  for (let node = element.parentElement; node && node !== node.ownerDocument.body;) {
+    const style = getComputedStyle(node)
+    if (style.overflowX !== 'visible' || style.position === 'fixed') return true
+    node = node.parentElement
+  }
+  return false
+}
+
+/**
+ * The page must not scroll sideways at phone width (`PHONE_VIEWPORT`; the
+ * caller resizes the viewport first). Content wider than its column, such
+ * as a grid with no column template around a large image, or a fixed-width
+ * row, widens the page and lets the reader drag the layout sideways. Reports
+ * the outermost element that reaches past the viewport, where the fix belongs;
+ * content inside a scroll container (a code block, a wide table in its own
+ * scroller) is fine.
+ */
+export function checkHorizontalOverflow(document: Document): CraftViolation[] {
+  const html = document.documentElement
+  const width = html.clientWidth
+  if (html.scrollWidth <= width + 1) return []
+  const violations: CraftViolation[] = []
+  const reported: Element[] = []
+  for (const element of document.body.querySelectorAll('*')) {
+    if (reported.some(outer => outer.contains(element))) continue
+    if (element.closest('[data-craft-pointer-rest]')) continue
+    const rect = element.getBoundingClientRect()
+    if (rect.width <= 1 || rect.height <= 1) continue
+    if (rect.right <= width + 1 && rect.left >= -1) continue
+    if (getComputedStyle(element).position === 'fixed' || clippedByAncestor(element)) continue
+    reported.push(element)
+    violations.push({
+      rule: 'horizontal-overflow',
+      element: describeElement(element),
+      detail: `spans ${Math.round(rect.left)}–${Math.round(rect.right)}px in a ${width}px viewport`,
+    })
+  }
+  // The page scrolls but no single box explains it (a pseudo-element, say).
+  if (violations.length === 0) {
+    violations.push({
+      rule: 'horizontal-overflow',
+      element: 'html',
+      detail: `scrolls to ${html.scrollWidth}px in a ${width}px viewport`,
+    })
+  }
+  return violations
+}
+
+// ---------------------------------------------------------------------------
 
 /** Runs every rule the story has not opted out of, in a fixed order. */
 export async function runCraftChecks(
@@ -598,5 +663,12 @@ export async function runCraftChecks(
   }
   if (enabled('target-size')) violations.push(...checkTargetSize(document.body))
   if (enabled('focus-visible')) violations.push(...(await checkFocusVisible(document, driver)))
+  if (enabled('horizontal-overflow')) {
+    const view = document.defaultView ?? window
+    const { innerWidth, innerHeight } = view
+    await driver.resize(PHONE_VIEWPORT.width, PHONE_VIEWPORT.height)
+    violations.push(...checkHorizontalOverflow(document))
+    await driver.resize(innerWidth, innerHeight)
+  }
   return violations
 }

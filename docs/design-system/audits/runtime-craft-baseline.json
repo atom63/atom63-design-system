@@ -1,1 +1,263 @@
-{}
+{
+  "ui-react-amount--fractions": {
+    "horizontal-overflow": {
+      "div \"$13.25$13.251.234,56 €1.234,56 €‏١٣٫٢٥ …\"": 2
+    }
+  },
+  "ui-react-atom63theme--scoped-dark-region": {
+    "horizontal-overflow": {
+      "div \"A light page.Now playing: a dark player…\"": 1
+    }
+  },
+  "ui-react-buttongroup--with-input": {
+    "horizontal-overflow": {
+      "div \"lgCutCopyPaste\"": 1,
+      "div \"mdCutCopyPaste\"": 1,
+      "div \"smCutCopyPaste\"": 1
+    }
+  },
+  "ui-react-carousel--dot-shapes": {
+    "horizontal-overflow": {
+      "div[role=region] \"One · dotTwo · dotThree · dotFour · dot…\"": 1,
+      "div[role=region] \"One · pillTwo · pillThree · pillFour · …\"": 1
+    }
+  },
+  "ui-react-carousel--dot-tones": {
+    "horizontal-overflow": {
+      "div[role=region] \"One · accentTwo · accentThree · accentF…\"": 1,
+      "div[role=region] \"One · neutralTwo · neutralThree · neutr…\"": 1,
+      "div[role=region] \"One · on-mediaTwo · on-mediaThree · on-…\"": 1
+    }
+  },
+  "ui-react-carousel--endpoints": {
+    "horizontal-overflow": {
+      "div \"OneTwoThreeFourFivePrevious slideNext s…\"": 1
+    }
+  },
+  "ui-react-marquee--paused": {
+    "horizontal-overflow": {
+      "div \"DesignEngineeringMotionSystemsTypeColor…\"": 1
+    }
+  },
+  "ui-react-marquee--reverse": {
+    "horizontal-overflow": {
+      "div \"DesignEngineeringMotionSystemsTypeColor…\"": 1
+    }
+  },
+  "ui-react-marquee--right-to-left": {
+    "horizontal-overflow": {
+      "div \"تصميمهندسةحركةأنظمةخطلونتصميمهندسةحركةأ…\"": 1
+    }
+  },
+  "ui-react-popover--focus-visible": {
+    "horizontal-overflow": {
+      "div \"at restOpen\"": 1,
+      "div \"focusedOpen\"": 1
+    }
+  },
+  "ui-react-popover--themes": {
+    "horizontal-overflow": {
+      "div \"aqua / darkOpenShare linkAnyone with th…\"": 1,
+      "div \"aqua / lightOpenShare linkAnyone with t…\"": 1,
+      "div \"modern / darkOpen\"": 1,
+      "div \"modern / lightOpen\"": 1,
+      "div \"retro / darkOpenShare linkAnyone with t…\"": 1,
+      "div \"retro / lightOpenShare linkAnyone with …\"": 1,
+      "div \"terminal / darkOpen\"": 1,
+      "div \"terminal / lightOpenShare linkAnyone wi…\"": 1
+    }
+  },
+  "ui-react-resizable--nested": {
+    "horizontal-overflow": {
+      "div \"NavMainConsole\"": 1
+    }
+  },
+  "ui-react-resizable--vertical": {
+    "horizontal-overflow": {
+      "div \"TopBottom\"": 1
+    }
+  },
+  "ui-react-resizable--with-handle": {
+    "horizontal-overflow": {
+      "div \"SidebarContent\"": 1
+    }
+  },
+  "ui-react-segmentedcontrol--backplate": {
+    "horizontal-overflow": {
+      "div[role=radiogroup] \"View\"": 1
+    }
+  },
+  "ui-react-segmentedcontrol--forced-colors": {
+    "horizontal-overflow": {
+      "div[role=radiogroup] \"View\"": 1
+    }
+  },
+  "ui-react-segmentedcontrol--sizes": {
+    "horizontal-overflow": {
+      "div[role=radiogroup] \"View\"": 1
+    }
+  },
+  "ui-react-segmentedcontrol--themes": {
+    "horizontal-overflow": {
+      "div[role=radiogroup] \"View\"": 2
+    }
+  },
+  "ui-react-select--invalid": {
+    "horizontal-overflow": {
+      "div \"All types\"": 1
+    }
+  },
+  "ui-react-select--sizes": {
+    "horizontal-overflow": {
+      "div \"All types\"": 1
+    }
+  },
+  "ui-react-select--states": {
+    "horizontal-overflow": {
+      "div \"Choose a type\"": 1
+    }
+  },
+  "ui-react-sidebar--variants": {
+    "horizontal-overflow": {
+      "div \"floatingPlatformDashboardProjectsActive…\"": 1,
+      "div \"insetPlatformDashboardProjectsActiveSet…\"": 1,
+      "div \"plainPlatformDashboardProjectsActiveSet…\"": 1
+    }
+  },
+  "ui-react-spot--compositions": {
+    "horizontal-overflow": {
+      "div (unnamed)": 1
+    }
+  },
+  "ui-react-spot--themes": {
+    "horizontal-overflow": {
+      "div (unnamed)": 4
+    }
+  },
+  "ui-react-spot--wide": {
+    "horizontal-overflow": {
+      "div (unnamed)": 1
+    }
+  },
+  "ui-react-table--cell-emphasis": {
+    "horizontal-overflow": {
+      "div \"CustomerInvoiceAmountCredit CardINV001$…\"": 1
+    }
+  },
+  "ui-react-table--dense-row-actions": {
+    "horizontal-overflow": {
+      "div \"InvoiceStatusAmountActionsINV001Paid$25…\"": 1
+    }
+  },
+  "ui-react-table--forced-colors": {
+    "horizontal-overflow": {
+      "div \"InvoiceStatusAmountINV001Paid$250.00INV…\"": 1
+    }
+  },
+  "ui-react-table--framed": {
+    "horizontal-overflow": {
+      "div \"InvoiceStatusAmountINV001Paid$250.00INV…\"": 1
+    }
+  },
+  "ui-react-table--long-content": {
+    "horizontal-overflow": {
+      "div \"InvoiceDescription of the work billed o…\"": 1
+    }
+  },
+  "ui-react-table--plain": {
+    "horizontal-overflow": {
+      "div \"InvoiceStatusAmountINV001Paid$250.00INV…\"": 1
+    }
+  },
+  "ui-react-table--playground": {
+    "horizontal-overflow": {
+      "div \"A list of recent invoices.InvoiceStatus…\"": 1
+    }
+  },
+  "ui-react-table--right-to-left": {
+    "horizontal-overflow": {
+      "div \"الفاتورةالعميلالطريقةالتاريخالمبلغ المس…\"": 1
+    }
+  },
+  "ui-react-table--selectable-rows": {
+    "horizontal-overflow": {
+      "div \"InvoiceStatusAmountINV001Paid$250.00INV…\"": 1
+    }
+  },
+  "ui-react-table--sizes": {
+    "horizontal-overflow": {
+      "div \"size=mdInvoiceStatusAmountINV001Paid$25…\"": 1
+    }
+  },
+  "ui-react-table--sort-focus-visible": {
+    "horizontal-overflow": {
+      "div \"InvoiceStatusAmountINV001Paid$250.00INV…\"": 1
+    }
+  },
+  "ui-react-table--sortable-columns": {
+    "horizontal-overflow": {
+      "div \"InvoiceStatusAmountINV001Paid$250.00INV…\"": 1
+    }
+  },
+  "ui-react-table--sticky-columns": {
+    "horizontal-overflow": {
+      "div \"InvoiceCustomerMethodCreatedRefundedDis…\"": 1
+    }
+  },
+  "ui-react-table--tones": {
+    "horizontal-overflow": {
+      "div \"tone=\\\"neutral\\\"InvoiceStatusAmountINV001…\"": 1
+    }
+  },
+  "ui-react-tabs--themes": {
+    "horizontal-overflow": {
+      "div \"FirstSecond\"": 8
+    }
+  },
+  "ui-react-toaster--scoped-dark-region": {
+    "horizontal-overflow": {
+      "div \"Light appDark regionSuccess:Dark region…\"": 1
+    }
+  },
+  "ui-react-toaster--themes": {
+    "horizontal-overflow": {
+      "div \"aqua / darkLoading:Publishing tokens…Er…\"": 1,
+      "div \"aqua / lightLoading:Publishing tokens…E…\"": 1,
+      "div \"modern / darkLoading:Publishing tokens……\"": 1,
+      "div \"modern / lightLoading:Publishing tokens…\"": 1,
+      "div \"retro / darkLoading:Publishing tokens…E…\"": 1,
+      "div \"retro / lightLoading:Publishing tokens……\"": 1,
+      "div \"terminal / darkLoading:Publishing token…\"": 1,
+      "div \"terminal / lightLoading:Publishing toke…\"": 1
+    }
+  },
+  "ui-react-togglegroup--sizes": {
+    "horizontal-overflow": {
+      "div[role=group] \"LeftCenterRight\"": 1
+    }
+  },
+  "ui-react-togglegroup--themes": {
+    "horizontal-overflow": {
+      "div[role=group] \"LeftCenterRight\"": 8
+    }
+  },
+  "widgets-states--dark": {
+    "horizontal-overflow": {
+      "div \"Loading weatherLoading weatherLoading w…\"": 1,
+      "div \"No weather data yetNo weather data yetN…\"": 1,
+      "div \"Unable to load weatherTry againUnable t…\"": 1
+    }
+  },
+  "widgets-states--footprints": {
+    "horizontal-overflow": {
+      "div \"Loading weatherLoading weatherLoading w…\"": 1,
+      "div \"No weather data yetNo weather data yetN…\"": 1,
+      "div \"Unable to load weatherTry againUnable t…\"": 1
+    }
+  },
+  "widgets-units-and-scale--scale": {
+    "horizontal-overflow": {
+      "figure \"small1×1widget units258px cell · 137.2%\"": 1
+    }
+  }
+}

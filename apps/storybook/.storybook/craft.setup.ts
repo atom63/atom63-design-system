@@ -3,7 +3,7 @@
 // are compared with docs/design-system/audits/runtime-craft-baseline.json; see
 // apps/storybook/README.md.
 import { afterEach, expect } from 'vitest'
-import { commands, userEvent } from 'vitest/browser'
+import { commands, page, userEvent } from 'vitest/browser'
 
 import { compareToBaseline, countViolations } from '../craft/baseline'
 import {
@@ -36,6 +36,12 @@ const driver: CraftDriver = {
   resetPointer: () => userEvent.hover(pointerRest(document), POINTER).then(nextFrame),
   tab: () => userEvent.tab().then(nextFrame),
   click: element => userEvent.click(element, POINTER).then(nextFrame),
+  // A resize can start a ResizeObserver or container-query re-render; let it settle.
+  resize: (width, height) =>
+    page
+      .viewport(width, height)
+      .then(nextFrame)
+      .then(() => settle()),
 }
 
 /**

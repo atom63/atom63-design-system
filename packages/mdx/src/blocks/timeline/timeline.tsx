@@ -28,11 +28,11 @@ function TimelineItem({ date, title, children, className }: TimelineItemProps) {
   return (
     <li
       className={clsx(
-        'group relative grid grid-cols-[auto_1.25rem_1fr] gap-x-3 sm:grid-cols-[6rem_1.25rem_1fr] sm:gap-x-4',
+        'group relative grid grid-cols-[auto_1.25rem_1fr] gap-x-3 @md:grid-cols-[6rem_1.25rem_1fr] @md:gap-x-4',
         className
       )}
     >
-      <div className="mdx-timeline-date pt-0.5 font-mono text-xs tracking-wider uppercase tabular-nums sm:text-sm">
+      <div className="mdx-timeline-date pt-0.5 font-mono text-xs tracking-wider uppercase tabular-nums @md:text-sm">
         {date}
       </div>
       <div className="flex flex-col items-center">

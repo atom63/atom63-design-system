@@ -28,7 +28,7 @@ uniqueness rules for theme and environment matrices, which repeat a component's 
 Every other rule, including color contrast, applies to every story. Label every form control you add to a story.
 
 **Runtime craft checks.** The `craft` project renders every story in Chromium again and, after it
-renders, checks three craft rules that only a rendered component shows. The rules live in
+renders, checks four craft rules that only a rendered component shows. The rules live in
 `craft/rules.ts`; the `craft-rules` project tests them on hand-written fixtures, including a
 disabled button with a hover style and a 16 px icon button that must fail.
 
@@ -47,6 +47,12 @@ disabled button with a hover style and a 16 px icon button that must fail.
   ancestors (a field or group ringed on `:focus-within`), or a `::before` or `::after`
   pseudo-element. Then it clicks the first plain button it tabbed to (one that does not toggle,
   open a popup or submit) and checks that the click draws no ring on the button itself.
+- `horizontal-overflow`: the check resizes the viewport to phone width (390 × 844 CSS px) and the
+  story must not make the page scroll sideways; then it restores the viewport. It reports the outermost element
+  that reaches past the viewport; content inside its own scroll container (a code block, a table
+  in a scroller) passes. A fixed-width row, or a grid with no column template around a large
+  image, fails it. WebKit widens such a grid even when Chromium does not, so the `grid-columns`
+  lint rule catches that case in source.
 
 The project runs apart from `storybook` so the render and axe tests keep their own timing: the
 check freezes CSS motion and pins remote images as the visual project does, waits for fonts,

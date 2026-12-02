@@ -34,7 +34,7 @@ export interface SettingsSectionProps {
  */
 export function SettingsSection({ children, description, title }: SettingsSectionProps) {
   return (
-    <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
+    <section className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
       <SectionHeader description={description} level={2} title={title} variant="muted" />
       <Card padding="none">
         <div className="divide-border flex flex-col divide-y">{children}</div>

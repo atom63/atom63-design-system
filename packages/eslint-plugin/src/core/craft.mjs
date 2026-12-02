@@ -62,6 +62,19 @@
  *   (styles' src/tokens/public-tier.json) is the stable surface. Names the
  *   manifest does not list (a file's own hooks) pass. Runs only when the
  *   scanner is given the tiers (`tiers`).
+ * - `grid-columns`: a grid states its column tracks. Flags a class string
+ *   whose base (unprefixed) display is `grid` or `inline-grid` with no base
+ *   `grid-cols-*`, and a CSS rule that sets `display: grid` with no
+ *   `grid-template-columns`, `grid-template` or `grid` in the same block.
+ *   Without a template the one implicit column is `auto`, which sizes to its
+ *   content: a wide image or an unbroken string widens the grid and then the
+ *   page. WebKit (every iPhone browser) does this even for an image with
+ *   `max-width: 100%`, which Chromium's device emulation does not reproduce.
+ *   `grid-cols-1` is `minmax(0, 1fr)` and holds the column to its container.
+ *   A string with `grid-flow-col` (columns are meant to be implicit) passes;
+ *   a `md:grid-cols-*` does not cover the base, which is the phone layout. A
+ *   string of one word (`layout="grid"`) or with a capital letter
+ *   (`'Layout grid'`) is a value or prose, not a class list.
  *
  * Some physical directions are the point: a sheet docked to the left edge, or
  * an optical nudge on a glyph that never mirrors. CSS rules scoped to
@@ -118,6 +131,13 @@ const TOKEN_DECLARATION = /(?<![\w-])(--a63-[\w-]+)['"]?\s*:|(?<=['"`])(--a63-[\
 // Every read of an `--a63-*` name, fallback or not, and every write of one.
 const ANY_TOKEN_READ = /var\(\s*(--a63-[\w-]+)|(?<=[\w-])\((--a63-[\w-]+)\)/g
 const TOKEN_WRITE = /(?<![\w-])(--a63-[\w-]+)['"]?\s*:(?!:)/g
+
+const GRID_COLUMNS_PROPERTY = /^(?:grid-template-columns|grid-template|grid)$/
+const GRID_DISPLAY_UTILITY = /^(?:inline-)?grid$/
+const GRID_COLUMNS_UTILITY =
+  /^(?:grid-cols-|grid-flow-col|\[grid-template-columns:|\[grid-template:|\[grid:)/
+const CLASS_NAME = /^[!@\-[a-z0-9][^A-Z]*$/
+const CLASS_STRING = /(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g
 
 const DATA_SIDE = /\[data-side=['"]?(?:left|right)\b/
 const ALLOW = /craft-allow:\s*([a-z-]+)/g
@@ -290,6 +310,14 @@ export function scanCss(css, { knownTokens, tiers } = {}) {
   const src = blank(css, CSS_COMMENT)
   const found = [...unknownTokens(src, knownTokens), ...internalTokens(src, tiers)]
   const selectors = []
+  // Per open block: the line of a `display: grid` and whether it names columns.
+  const grids = []
+  const closeGrid = () => {
+    const block = grids.pop()
+    if (block?.display && !block.columns) {
+      found.push({ rule: 'grid-columns', match: `display: ${block.display}`, line: block.line })
+    }
+  }
   // A declaration is `name: value` ending at `;` or `}`; a selector ends at `{`.
   const statement = /([^{};]*)([{};])/g
   let m
@@ -297,9 +325,15 @@ export function scanCss(css, { knownTokens, tiers } = {}) {
     const body = m[1]
     const offset = m.index + body.length - body.trimStart().length
     const text = body.trim()
-    if (m[2] === '{') selectors.push(text)
+    if (m[2] === '{') {
+      selectors.push(text)
+      grids.push({})
+    }
     if (!text) {
-      if (m[2] === '}') selectors.pop()
+      if (m[2] === '}') {
+        selectors.pop()
+        closeGrid()
+      }
       continue
     }
     const line = lineAt(src, offset)
@@ -318,6 +352,12 @@ export function scanCss(css, { knownTokens, tiers } = {}) {
     if (colon === -1 || text.startsWith('@')) continue
     const property = text.slice(0, colon).trim()
     const value = text.slice(colon + 1).trim()
+    const grid = grids.at(-1)
+    if (grid && property === 'display' && /^(?:inline-)?grid\b/.test(value)) {
+      grid.display = value.replace(/\s*!important$/, '')
+      grid.line = line
+    }
+    if (grid && GRID_COLUMNS_PROPERTY.test(property)) grid.columns = true
     const sided = selectors.some(selector => DATA_SIDE.test(selector))
     if (CSS_PHYSICAL_PROPERTY.test(property) && !sided) {
       found.push({ rule: 'physical-properties', match: property, line })
@@ -403,7 +443,29 @@ export function scanSource(source, { knownTokens, roles = {}, tiers } = {}) {
       found.push({ rule: 'focus-ring-outline', match: raw, line: line() })
     }
   }
+  found.push(...gridColumns(src))
   return allowances(source)(found)
+}
+
+/**
+ * `grid-columns` violations in comment-blanked source: a string whose base
+ * display is grid and that sets no base column template.
+ * @param {string} src
+ */
+function gridColumns(src) {
+  const found = []
+  for (const match of src.matchAll(CLASS_STRING)) {
+    const classes = match[2].split(/\s+/).filter(Boolean)
+    // A lone word is a value (`layout="grid"`), and a capitalised word marks
+    // prose (`'Layout grid'`); neither is a class list.
+    if (classes.length < 2 || !classes.every(name => CLASS_NAME.test(name))) continue
+    const base = classes.filter(name => !name.includes(':')).map(name => name.replace(/^!|!$/g, ''))
+    const display = base.find(name => GRID_DISPLAY_UTILITY.test(name))
+    if (!display) continue
+    if (base.some(name => GRID_COLUMNS_UTILITY.test(name))) continue
+    found.push({ rule: 'grid-columns', match: display, line: lineAt(src, match.index) })
+  }
+  return found
 }
 
 /**
