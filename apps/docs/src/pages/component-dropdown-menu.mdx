@@ -10,11 +10,13 @@ import {
   DropdownMenuTrigger,
 } from '@atom63/ui-react'
 import { ChevronDown } from 'lucide-react'
+import { TokenInspector } from '../components/token-inspector'
 
 # Dropdown Menu
 
 Dropdown Menu presents a trigger-bound list of immediate commands or persistent menu choices. Use Select for a form value, links for navigation, and Dialog or Popover when the content requires reading or complex interaction.
 
+<TokenInspector slug="dropdown-menu">
 <DocExample
   title="Menu anatomy"
   code={`import {
@@ -62,6 +64,7 @@ Dropdown Menu presents a trigger-bound list of immediate commands or persistent 
     </DropdownMenuContent>
   </DropdownMenu>
 </DocExample>
+</TokenInspector>
 
 Open the menu and arrow through it: the highlight, the separator, and the destructive row are the three states every theme has to keep distinguishable.
 

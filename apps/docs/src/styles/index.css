@@ -898,3 +898,60 @@ article :is(h1, h2, h3) {
     animation: none;
   }
 }
+
+/* Token inspector on component pages: the outline follows the inspected part, and the result panel opens and closes in both directions. */
+.token-inspector-outline {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  opacity: 0;
+  outline: 1.5px solid var(--a63-focus-ring);
+  outline-offset: 2px;
+  background-color: color-mix(in oklch, var(--a63-focus-ring) 8%, transparent);
+  transition:
+    opacity 150ms var(--ease-fast, ease-out),
+    inset-block-start 120ms var(--ease-standard, ease-out),
+    inset-inline-start 120ms var(--ease-standard, ease-out),
+    inline-size 120ms var(--ease-standard, ease-out),
+    block-size 120ms var(--ease-standard, ease-out);
+  z-index: 1;
+}
+
+.token-inspector-outline[data-visible] {
+  opacity: 1;
+}
+
+.token-inspector-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 250ms var(--ease-standard, ease-out),
+    opacity 150ms var(--ease-fast, ease-out);
+}
+
+.token-inspector-panel[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.token-inspector-panel:not([data-open]) {
+  visibility: hidden;
+  transition-property: grid-template-rows, opacity, visibility;
+  transition-duration: 250ms, 150ms, 0s;
+  transition-delay: 0s, 0s, 250ms;
+}
+
+.token-inspector-swatch {
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--a63-text-primary) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-inspector-outline,
+  .token-inspector-panel {
+    transition: none;
+  }
+}
+
+.token-inspector .doc-example {
+  margin-block: 0;
+}

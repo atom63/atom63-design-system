@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@atom63/ui-react'
+import { TokenInspector } from '../components/token-inspector'
 
 export const plans = [
   { value: 'free', label: 'Free' },
@@ -24,6 +25,7 @@ export const plans = [
 
 Select picks one value from a fixed list. It is Base UI Select drawn with the field chrome: a trigger that matches Input, and a popup that uses the menu recipe.
 
+<TokenInspector slug="select">
 <DocExample
   align="left"
   title="Labelled select with items and groups"
@@ -95,6 +97,7 @@ const plans = [
     </Field>
   </div>
 </DocExample>
+</TokenInspector>
 
 ## When to use
 

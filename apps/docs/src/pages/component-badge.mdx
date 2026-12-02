@@ -1,11 +1,13 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Badge } from '@atom63/ui-react'
 import { ComponentGuidanceSection, ComponentUsage } from '../components/component-guidance'
+import { TokenInspector } from '../components/token-inspector'
 
 # Badge
 
 Badge is a small labelled chip for status or classification beside the content it describes: a state, a count, a tag. It is the marker archetype, so its shape and bevel follow the theme, and each variant only recolours the fill.
 
+<TokenInspector slug="badge">
 <DocExample
   title="Status, category and emphasis"
   code={`import { Badge } from '@atom63/ui-react'
@@ -26,6 +28,7 @@ Badge is a small labelled chip for status or classification beside the content i
     <Badge>Draft</Badge>
   </div>
 </DocExample>
+</TokenInspector>
 
 ## When to use
 

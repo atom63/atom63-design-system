@@ -50,9 +50,12 @@ type FigmaSync = {
 
 const VIRTUAL_ID = 'virtual:atom63-component-platforms'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
+const TOKENS_VIRTUAL_ID = 'virtual:atom63-component-tokens'
+const TOKENS_RESOLVED_ID = `\0${TOKENS_VIRTUAL_ID}`
 
 const CONTRACTS = 'packages/ui-foundation/generated/component-contracts.json'
 const FIGMA_SYNC = 'packages/styles/generated/atom63.figma-sync.json'
+const TOKEN_MANIFEST = 'packages/styles/generated/atom63.tokens.json'
 const CATALOG_REGISTRY = 'examples/ios-demo/Atom63Demo/CatalogRegistry.swift'
 const COMPONENTS_DIR = 'packages/ui-react/src/components'
 
@@ -158,20 +161,116 @@ export async function readComponentPlatforms(workspaceRoot: string): Promise<Com
   return Object.fromEntries(platforms.sort(([a], [b]) => a.localeCompare(b)))
 }
 
+/**
+ * The computed-style property family a token can be matched against when a
+ * reader inspects a rendered part: colours against background, text and
+ * border colours, radii against the corner radius, and so on.
+ */
+export type InspectKind =
+  | 'color'
+  | 'font-family'
+  | 'font-size'
+  | 'font-weight'
+  | 'line-height'
+  | 'radius'
+  | 'shadow'
+  | 'size'
+
+export type ComponentTokens = {
+  /** Per component, the `--a63-*` tokens its recipe reads, in first-use order. */
+  components: Record<string, string[]>
+  /** The public tokens, matched when a part is painted by utilities rather than its recipe. */
+  public: string[]
+  kinds: Record<string, InspectKind>
+}
+
+type TokenManifest = {
+  entries: { cssVar: string; type: string }[]
+  publicTier: Record<string, unknown>
+}
+
+export function inspectKind(token: string, type: string): InspectKind | null {
+  switch (type) {
+    case 'color':
+      return 'color'
+    case 'radius':
+      return 'radius'
+    case 'shadow':
+      return 'shadow'
+    case 'dimension':
+      return 'size'
+    case 'typography':
+      for (const kind of ['font-size', 'font-weight', 'font-family', 'line-height'] as const) {
+        if (token.includes(kind)) {
+          return kind
+        }
+      }
+      return null
+    default:
+      return null
+  }
+}
+
+export async function readComponentTokens(workspaceRoot: string): Promise<ComponentTokens> {
+  const [manifestSource, entries] = await Promise.all([
+    fs.readFile(path.join(workspaceRoot, TOKEN_MANIFEST), 'utf8'),
+    fs.readdir(path.join(workspaceRoot, COMPONENTS_DIR), { withFileTypes: true }),
+  ])
+  const manifest = JSON.parse(manifestSource) as TokenManifest
+  const types = new Map<string, string>()
+  for (const entry of manifest.entries) {
+    if (!types.has(entry.cssVar)) {
+      types.set(entry.cssVar, entry.type)
+    }
+  }
+
+  const kinds: Record<string, InspectKind> = {}
+  const keep = (token: string) => {
+    const kind = inspectKind(token, types.get(token) ?? '')
+    if (kind) {
+      kinds[token] = kind
+    }
+    return kind !== null
+  }
+
+  const slugs = entries
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
+    .sort()
+  const components: Record<string, string[]> = {}
+  for (const slug of slugs) {
+    const tokens = recipeTokens(await readRecipe(workspaceRoot, slug)).filter(keep)
+    if (tokens.length > 0) {
+      components[slug] = tokens
+    }
+  }
+
+  return {
+    components,
+    kinds,
+    public: Object.keys(manifest.publicTier).filter(
+      token => token.startsWith('--a63-') && keep(token)
+    ),
+  }
+}
+
 function isSource(workspaceRoot: string, file: string): boolean {
   const relative = path.relative(workspaceRoot, file).split(path.sep).join('/')
   return (
     relative === CONTRACTS ||
     relative === FIGMA_SYNC ||
     relative === CATALOG_REGISTRY ||
+    relative === TOKEN_MANIFEST ||
     (relative.startsWith(`${COMPONENTS_DIR}/`) && relative.endsWith('.css'))
   )
 }
 
 function invalidate(server: ViteDevServer) {
-  const module = server.moduleGraph.getModuleById(RESOLVED_ID)
-  if (module) {
-    server.moduleGraph.invalidateModule(module)
+  for (const id of [RESOLVED_ID, TOKENS_RESOLVED_ID]) {
+    const module = server.moduleGraph.getModuleById(id)
+    if (module) {
+      server.moduleGraph.invalidateModule(module)
+    }
   }
   server.ws.send({ type: 'full-reload' })
 }
@@ -181,14 +280,19 @@ export function componentPlatformsPlugin(workspaceRoot: string): Plugin {
     name: 'design-system-component-platforms',
 
     resolveId(id) {
-      return id === VIRTUAL_ID ? RESOLVED_ID : null
+      if (id === VIRTUAL_ID) return RESOLVED_ID
+      if (id === TOKENS_VIRTUAL_ID) return TOKENS_RESOLVED_ID
+      return null
     },
 
     async load(id) {
-      if (id !== RESOLVED_ID) {
-        return null
+      if (id === RESOLVED_ID) {
+        return `export default ${JSON.stringify(await readComponentPlatforms(workspaceRoot))}\n`
       }
-      return `export default ${JSON.stringify(await readComponentPlatforms(workspaceRoot))}\n`
+      if (id === TOKENS_RESOLVED_ID) {
+        return `export default ${JSON.stringify(await readComponentTokens(workspaceRoot))}\n`
+      }
+      return null
     },
 
     configureServer(server) {
