@@ -14,8 +14,8 @@ export function DocsSidebar() {
   const pathname = useRouterState({ select: state => state.location.pathname })
   return (
     <SidebarProvider className="min-h-0 w-auto">
-      {/* Transparent, so the column reads as part of the page rather than a panel. */}
-      <Sidebar className="bg-transparent" collapsible="none">
+      {/* Plain, so the column reads as part of the page rather than a panel. */}
+      <Sidebar collapsible="none" variant="plain">
         <SidebarContent>
           {groups.map(group => (
             <SidebarNavGroup key={group.name} label={group.name}>

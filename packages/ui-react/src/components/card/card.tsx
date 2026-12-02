@@ -5,6 +5,7 @@ import type {
   CardLabelTone,
   CardLineClamp,
   CardPadding,
+  CardTitleSize,
   CardVariant,
 } from '@atom63/ui-foundation'
 import { cardContract } from '@atom63/ui-foundation'
@@ -245,17 +246,23 @@ export function CardContent({
   return useRender({ defaultTagName: 'div', props: mergeProps<'div'>(defaultProps, props), render })
 }
 
-export type CardTitleProps = useRender.ComponentProps<'span'> & { lineClamp?: CardLineClamp }
+export type CardTitleProps = useRender.ComponentProps<'span'> & {
+  lineClamp?: CardLineClamp
+  /** `lg` sets the title in the heading face one step up, for a card that is the page's subject, such as a sign-in card. @default 'md' */
+  size?: CardTitleSize
+}
 
 export function CardTitle({
   className,
   render,
   lineClamp = 2,
+  size = cardContract.defaultTitleSize,
   ...props
 }: CardTitleProps): React.ReactElement {
   const defaultProps = {
     className: cn('a63-Card-title', className),
     'data-slot': 'card-title',
+    'data-size': size,
     ...(lineClamp ? { 'data-line-clamp': String(lineClamp) } : {}),
   }
   return useRender({

@@ -5,6 +5,7 @@
   "lists": {
     "states": ["indeterminate", "progressing", "complete"],
     "tones": ["accent", "neutral"],
+    "valueTones": ["neutral", "muted"],
     "slots": [
       "progress",
       "progress-label",
@@ -19,6 +20,7 @@
       "$ref": "#/lists/slots"
     },
     "defaultTone": "accent",
+    "defaultValueTone": "neutral",
     "states": {
       "$ref": "#/lists/states"
     },
@@ -27,6 +29,9 @@
     },
     "tones": {
       "$ref": "#/lists/tones"
+    },
+    "valueTones": {
+      "$ref": "#/lists/valueTones"
     }
   },
   "intent": {

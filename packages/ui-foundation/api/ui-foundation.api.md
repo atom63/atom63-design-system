@@ -1168,6 +1168,8 @@ export interface CardContract {
     // (undocumented)
     defaultLabelTone: CardLabelTone;
     // (undocumented)
+    defaultTitleSize: CardTitleSize;
+    // (undocumented)
     defaultVariant: CardVariant;
     // (undocumented)
     labelTones: readonly CardLabelTone[];
@@ -1180,6 +1182,8 @@ export interface CardContract {
     // (undocumented)
     states: readonly CardState[];
     // (undocumented)
+    titleSizes: readonly CardTitleSize[];
+    // (undocumented)
     variants: readonly CardVariant[];
     // (undocumented)
     visualArchetypes: readonly CardVisualArchetype[];
@@ -1189,11 +1193,13 @@ export interface CardContract {
 export const cardContract: {
     defaultVariant: "default";
     defaultLabelTone: "neutral";
+    defaultTitleSize: "md";
     variants: readonly ["default", "filled", "elevated", "ghost", "interactive", "overlay"];
     paddings: readonly ["none", "sm", "md", "lg"];
     contentPaddings: readonly ["none", "xs", "sm", "md", "lg"];
     lineClamps: readonly [1, 2, 3];
     labelTones: readonly ["neutral", "muted"];
+    titleSizes: readonly ["md", "lg"];
     slots: readonly ["card", "card-header", "card-label", "card-media", "card-media-overlay", "card-media-overlay-image", "card-media-overlay-scrim", "card-media-overlay-top-end", "card-media-overlay-top-right", "card-media-overlay-bottom", "card-media-overlay-icon-button", "card-content", "card-title", "card-description", "card-tags", "card-footer", "card-action", "card-cursor-label"];
     states: readonly ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"];
     visualArchetypes: readonly ["surface"];
@@ -1228,6 +1234,12 @@ export type CardState = (typeof cardStates)[number];
 
 // @public (undocumented)
 export const cardStates: readonly ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"];
+
+// @public (undocumented)
+export type CardTitleSize = (typeof cardTitleSizes)[number];
+
+// @public (undocumented)
+export const cardTitleSizes: readonly ["md", "lg"];
 
 // @public (undocumented)
 export type CardVariant = (typeof cardVariants)[number];
@@ -4417,11 +4429,15 @@ export interface ProgressContract {
     // (undocumented)
     defaultTone: ProgressTone;
     // (undocumented)
+    defaultValueTone: ProgressValueTone;
+    // (undocumented)
     slots: readonly ProgressSlot[];
     // (undocumented)
     states: readonly ProgressState[];
     // (undocumented)
     tones: readonly ProgressTone[];
+    // (undocumented)
+    valueTones: readonly ProgressValueTone[];
     // (undocumented)
     visualArchetypes: readonly ProgressVisualArchetype[];
 }
@@ -4430,9 +4446,11 @@ export interface ProgressContract {
 export const progressContract: {
     slots: readonly ["progress", "progress-label", "progress-track", "progress-indicator", "progress-value"];
     defaultTone: "accent";
+    defaultValueTone: "neutral";
     states: readonly ["indeterminate", "progressing", "complete"];
     visualArchetypes: readonly ["range"];
     tones: readonly ["accent", "neutral"];
+    valueTones: readonly ["neutral", "muted"];
 };
 
 // @public (undocumented)
@@ -4499,6 +4517,12 @@ export type ProgressTone = (typeof progressTones)[number];
 
 // @public (undocumented)
 export const progressTones: readonly ["accent", "neutral"];
+
+// @public (undocumented)
+export type ProgressValueTone = (typeof progressValueTones)[number];
+
+// @public (undocumented)
+export const progressValueTones: readonly ["neutral", "muted"];
 
 // @public (undocumented)
 export type ProgressVisualArchetype = (typeof progressVisualArchetypes)[number];
@@ -5207,7 +5231,7 @@ export const sidebarContract: {
     defaultMenuButtonTone: "neutral";
     defaultMenuSubButtonSize: "md";
     sides: readonly ["left", "right"];
-    variants: readonly ["sidebar", "floating", "inset"];
+    variants: readonly ["sidebar", "floating", "inset", "plain"];
     collapsibles: readonly ["offcanvas", "icon", "none"];
     menuButtonVariants: readonly ["default", "outline"];
     menuButtonSizes: readonly ["default", "sm", "lg"];
@@ -5319,7 +5343,7 @@ export const sidebarStates: readonly ["expanded", "collapsed"];
 export type SidebarVariant = (typeof sidebarVariants)[number];
 
 // @public (undocumented)
-export const sidebarVariants: readonly ["sidebar", "floating", "inset"];
+export const sidebarVariants: readonly ["sidebar", "floating", "inset", "plain"];
 
 // @public (undocumented)
 export type SidebarVisualArchetype = (typeof sidebarVisualArchetypes)[number];

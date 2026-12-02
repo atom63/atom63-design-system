@@ -225,6 +225,7 @@ function SidebarProvider({
 export type SidebarProps = React.ComponentProps<'div'> & {
   /** The edge it sits on, logically: 'left' is the inline start (the right under dir="rtl"). */
   side?: SidebarSide
+  /** `plain` drops the fill and the divider, so the column reads as part of the page, as a docs navigation does. @default 'sidebar' */
   variant?: SidebarVariant
   collapsible?: SidebarCollapsible
   dir?: React.ComponentProps<typeof SheetContent>['dir']

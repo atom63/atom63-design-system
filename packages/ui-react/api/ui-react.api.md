@@ -41,6 +41,7 @@ import { CardContentPadding } from '@atom63/ui-foundation';
 import { CardLabelTone } from '@atom63/ui-foundation';
 import { CardLineClamp } from '@atom63/ui-foundation';
 import { CardPadding } from '@atom63/ui-foundation';
+import { CardTitleSize } from '@atom63/ui-foundation';
 import { CardVariant } from '@atom63/ui-foundation';
 import { CarouselDotShape } from '@atom63/ui-foundation';
 import { CarouselDotTone } from '@atom63/ui-foundation';
@@ -122,6 +123,7 @@ import { PreviewCard as PreviewCard_2 } from '@base-ui/react/preview-card';
 import { ProgressiveBlurPosition } from '@atom63/ui-foundation';
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import { ProgressTone } from '@atom63/ui-foundation';
+import { ProgressValueTone } from '@atom63/ui-foundation';
 import { Radio as Radio_2 } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroup_2 } from '@base-ui/react/radio-group';
 import { RadioIndicator } from '@atom63/ui-foundation';
@@ -722,6 +724,7 @@ export function CardTitle(input: CardTitleProps): React$1.ReactElement;
 // @public (undocumented)
 export type CardTitleProps = useRender.ComponentProps<'span'> & {
     lineClamp?: CardLineClamp;
+    size?: CardTitleSize;
 };
 
 // @public
@@ -2262,7 +2265,12 @@ export type ProgressProps = ProgressPrimitive.Root.Props & {
 export function ProgressTrack(input: ProgressPrimitive.Track.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function ProgressValue(input: ProgressPrimitive.Value.Props): React$1.ReactElement;
+export function ProgressValue(input: ProgressValueProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ProgressValueProps = ProgressPrimitive.Value.Props & {
+    tone?: ProgressValueTone;
+};
 
 // @public (undocumented)
 function Radio(input: RadioProps): React$1.ReactElement;

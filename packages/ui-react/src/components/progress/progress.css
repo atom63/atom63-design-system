@@ -62,6 +62,9 @@
   font-variant-numeric: tabular-nums;
   color: var(--a63-text-primary);
 }
+.a63-Progress-value[data-tone='muted'] {
+  color: var(--a63-text-secondary);
+}
 
 @keyframes a63-progress-indeterminate {
   from {

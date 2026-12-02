@@ -67,3 +67,18 @@
   font-size: var(--a63-control-font-size-xs);
   text-align: center;
 }
+
+/*
+ * An empty composer's send button keeps the neutral solid fill and its icon,
+ * faded by --a63-action-disabled-opacity's 0.56 (a literal, as in the Button
+ * recipe), as most chat apps draw it: it reads
+ * as the send button waiting for text, where the generic disabled grey read as
+ * a dead control. A disabled composer keeps the generic disabled look.
+ */
+.a63-ChatComposer:not([data-disabled]) .a63-ChatComposer-submit:disabled {
+  --button-background: var(--a63-action-neutral);
+  --button-border-color: transparent;
+  --button-foreground: var(--a63-action-neutral-foreground);
+
+  opacity: 0.56;
+}
