@@ -3,6 +3,7 @@ import {
   EasingCurveVisualization,
   MotionReference,
 } from '../components/foundation/motion-reference'
+import { TwoWayTransitionDemo } from '../components/foundation/two-way-transition-demo'
 
 # Motion
 
@@ -73,7 +74,9 @@ When one view hands over to another inside the same container, such as a command
 - **Overlap the exit and the entry.** Keep the leaving view mounted as a layer while the arriving one comes in, so the container is never empty. An empty frame between two views reads as a load.
 - **Reduced motion swaps instantly.** End each phase on a timer rather than `animationend`, so nothing waits for an animation that never plays.
 
-Review a transition from recorded frames of both directions, not from the forward trip alone.
+<TwoWayTransitionDemo />
+
+Review a transition from recorded frames of both directions, not from the forward trip alone. Turn on slow motion above and play it there and back to see each element.
 
 ## Reduced motion
 

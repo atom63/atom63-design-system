@@ -865,3 +865,36 @@ article :is(h1, h2, h3) {
     rgb(0 0 0 / var(--ds-preview-scanline-opacity)) var(--ds-preview-scanline-size)
   );
 }
+
+/* Motion page: the two-way transition demo. Exits fade together on `fast`;
+   entries rise in on `normal`, staggered top to bottom. The demo sets the
+   durations so slow motion can scale them. */
+@keyframes two-way-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes two-way-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+
+[data-two-way-exit] {
+  animation: two-way-exit var(--two-way-exit, 150ms) var(--ease-fast, ease-out) both;
+  pointer-events: none;
+}
+
+[data-two-way-animate] .two-way-enter {
+  animation: two-way-enter var(--two-way-enter, 250ms) var(--ease-standard, ease-out) both;
+  animation-delay: calc(var(--two-way-index, 0) * var(--two-way-stagger, 40ms));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-two-way-exit],
+  [data-two-way-animate] .two-way-enter {
+    animation: none;
+  }
+}
