@@ -5,9 +5,9 @@
   "summary": {
     "collections": 14,
     "variables": 1170,
-    "aliasValues": 816,
+    "aliasValues": 844,
     "skipped": 532,
-    "computed": 66
+    "computed": 78
   },
   "collections": [
     {
@@ -23,6 +23,41 @@
         "terminal-dark"
       ],
       "variables": [
+        {
+          "name": "action/control/radius",
+          "token": "--a63-action-control-radius",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "alias": "--a63-control-radius"
+            },
+            "modern-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "aqua-light": {
+              "alias": "--a63-control-radius"
+            },
+            "aqua-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "retro-light": {
+              "alias": "--a63-control-radius"
+            },
+            "retro-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "terminal-light": {
+              "alias": "--a63-control-radius"
+            },
+            "terminal-dark": {
+              "alias": "--a63-control-radius"
+            }
+          },
+          "codeSyntax": "var(--a63-action-control-radius)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
         {
           "name": "action/neutral",
           "token": "--a63-action-neutral",
@@ -851,6 +886,461 @@
           },
           "codeSyntax": "var(--a63-overlay-shadow)",
           "scopes": []
+        },
+        {
+          "name": "radius",
+          "token": "--radius",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 8
+            },
+            "modern-dark": {
+              "value": 8
+            },
+            "aqua-light": {
+              "value": 8
+            },
+            "aqua-dark": {
+              "value": 8
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/2xl",
+          "token": "--radius-2xl",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 18
+            },
+            "modern-dark": {
+              "value": 18
+            },
+            "aqua-light": {
+              "value": 18
+            },
+            "aqua-dark": {
+              "value": 18
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-2xl)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/2xs",
+          "token": "--radius-2xs",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 2
+            },
+            "modern-dark": {
+              "value": 2
+            },
+            "aqua-light": {
+              "value": 2
+            },
+            "aqua-dark": {
+              "value": 2
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-2xs)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/3xl",
+          "token": "--radius-3xl",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 22
+            },
+            "modern-dark": {
+              "value": 22
+            },
+            "aqua-light": {
+              "value": 22
+            },
+            "aqua-dark": {
+              "value": 22
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-3xl)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/4xl",
+          "token": "--radius-4xl",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 26
+            },
+            "modern-dark": {
+              "value": 26
+            },
+            "aqua-light": {
+              "value": 26
+            },
+            "aqua-dark": {
+              "value": 26
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-4xl)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/control",
+          "token": "--a63-radius-control",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "alias": "--radius-lg"
+            },
+            "modern-dark": {
+              "alias": "--radius-lg"
+            },
+            "aqua-light": {
+              "alias": "--radius-lg"
+            },
+            "aqua-dark": {
+              "alias": "--radius-lg"
+            },
+            "retro-light": {
+              "alias": "--radius-lg"
+            },
+            "retro-dark": {
+              "alias": "--radius-lg"
+            },
+            "terminal-light": {
+              "alias": "--radius-lg"
+            },
+            "terminal-dark": {
+              "alias": "--radius-lg"
+            }
+          },
+          "codeSyntax": "var(--a63-radius-control)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/full",
+          "token": "--radius-full",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 28
+            },
+            "modern-dark": {
+              "value": 28
+            },
+            "aqua-light": {
+              "value": 28
+            },
+            "aqua-dark": {
+              "value": 28
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-full)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/lg",
+          "token": "--radius-lg",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 10
+            },
+            "modern-dark": {
+              "value": 10
+            },
+            "aqua-light": {
+              "value": 10
+            },
+            "aqua-dark": {
+              "value": 10
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-lg)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/md",
+          "token": "--radius-md",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 8
+            },
+            "modern-dark": {
+              "value": 8
+            },
+            "aqua-light": {
+              "value": 8
+            },
+            "aqua-dark": {
+              "value": 8
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-md)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/pill",
+          "token": "--radius-pill",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 9999
+            },
+            "modern-dark": {
+              "value": 9999
+            },
+            "aqua-light": {
+              "value": 9999
+            },
+            "aqua-dark": {
+              "value": 9999
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-pill)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/sm",
+          "token": "--radius-sm",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 6
+            },
+            "modern-dark": {
+              "value": 6
+            },
+            "aqua-light": {
+              "value": 6
+            },
+            "aqua-dark": {
+              "value": 6
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-sm)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/xl",
+          "token": "--radius-xl",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 14
+            },
+            "modern-dark": {
+              "value": 14
+            },
+            "aqua-light": {
+              "value": 14
+            },
+            "aqua-dark": {
+              "value": 14
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-xl)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
+          "name": "radius/xs",
+          "token": "--radius-xs",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 4
+            },
+            "modern-dark": {
+              "value": 4
+            },
+            "aqua-light": {
+              "value": 4
+            },
+            "aqua-dark": {
+              "value": 4
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--radius-xs)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
         },
         {
           "name": "segment/background",
@@ -1737,6 +2227,41 @@
           ]
         },
         {
+          "name": "toggle/radius",
+          "token": "--a63-toggle-radius",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "alias": "--a63-control-radius"
+            },
+            "modern-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "aqua-light": {
+              "alias": "--a63-control-radius"
+            },
+            "aqua-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "retro-light": {
+              "alias": "--a63-control-radius"
+            },
+            "retro-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "terminal-light": {
+              "alias": "--a63-control-radius"
+            },
+            "terminal-dark": {
+              "alias": "--a63-control-radius"
+            }
+          },
+          "codeSyntax": "var(--a63-toggle-radius)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
           "name": "track/shadow",
           "token": "--a63-track-shadow",
           "type": "STRING",
@@ -1768,6 +2293,41 @@
           },
           "codeSyntax": "var(--a63-track-shadow)",
           "scopes": []
+        },
+        {
+          "name": "trigger/radius",
+          "token": "--a63-trigger-radius",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "alias": "--a63-control-radius"
+            },
+            "modern-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "aqua-light": {
+              "alias": "--a63-control-radius"
+            },
+            "aqua-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "retro-light": {
+              "alias": "--a63-control-radius"
+            },
+            "retro-dark": {
+              "alias": "--a63-control-radius"
+            },
+            "terminal-light": {
+              "alias": "--a63-control-radius"
+            },
+            "terminal-dark": {
+              "alias": "--a63-control-radius"
+            }
+          },
+          "codeSyntax": "var(--a63-trigger-radius)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
         },
         {
           "name": "weather/background/color",
@@ -2227,6 +2787,41 @@
           ]
         },
         {
+          "name": "widget/radius",
+          "token": "--a63-widget-radius",
+          "type": "FLOAT",
+          "values": {
+            "modern-light": {
+              "value": 14
+            },
+            "modern-dark": {
+              "value": 14
+            },
+            "aqua-light": {
+              "value": 14
+            },
+            "aqua-dark": {
+              "value": 14
+            },
+            "retro-light": {
+              "value": 0
+            },
+            "retro-dark": {
+              "value": 0
+            },
+            "terminal-light": {
+              "value": 0
+            },
+            "terminal-dark": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--a63-widget-radius)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        {
           "name": "widget/rim/width",
           "token": "--a63-widget-rim-width",
           "type": "FLOAT",
@@ -2342,20 +2937,6 @@
           "codeSyntax": "var(--a63-action-control-gap)",
           "scopes": [
             "GAP"
-          ]
-        },
-        {
-          "name": "action/control/radius",
-          "token": "--a63-action-control-radius",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "alias": "--a63-control-radius"
-            }
-          },
-          "codeSyntax": "var(--a63-action-control-radius)",
-          "scopes": [
-            "CORNER_RADIUS"
           ]
         },
         {
@@ -2961,20 +3542,6 @@
           ]
         },
         {
-          "name": "toggle/radius",
-          "token": "--a63-toggle-radius",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "alias": "--a63-control-radius"
-            }
-          },
-          "codeSyntax": "var(--a63-toggle-radius)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
           "name": "toggle/shadow",
           "token": "--a63-toggle-shadow",
           "type": "STRING",
@@ -3087,20 +3654,6 @@
           },
           "codeSyntax": "var(--a63-trigger-open-shadow)",
           "scopes": []
-        },
-        {
-          "name": "trigger/radius",
-          "token": "--a63-trigger-radius",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "alias": "--a63-control-radius"
-            }
-          },
-          "codeSyntax": "var(--a63-trigger-radius)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
         },
         {
           "name": "trigger/shadow",
@@ -4213,20 +4766,6 @@
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
-          ]
-        },
-        {
-          "name": "radius/control",
-          "token": "--a63-radius-control",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "alias": "--radius-lg"
-            }
-          },
-          "codeSyntax": "var(--a63-radius-control)",
-          "scopes": [
-            "CORNER_RADIUS"
           ]
         },
         {
@@ -14494,18 +15033,6 @@
           "scopes": []
         },
         {
-          "name": "radius/pill",
-          "token": "--radius-pill",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 9999
-            }
-          },
-          "codeSyntax": "var(--radius-pill)",
-          "scopes": []
-        },
-        {
           "name": "rounded/2xl",
           "token": "--rounded-2xl",
           "type": "FLOAT",
@@ -20359,190 +20886,6 @@
           ]
         },
         {
-          "name": "radius",
-          "token": "--radius",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 8
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 4
-            },
-            "round": {
-              "value": 12
-            }
-          },
-          "codeSyntax": "var(--radius)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/2xl",
-          "token": "--radius-2xl",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 18
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 9
-            },
-            "round": {
-              "value": 27
-            }
-          },
-          "codeSyntax": "var(--radius-2xl)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/2xs",
-          "token": "--radius-2xs",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 2
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 1
-            },
-            "round": {
-              "value": 3
-            }
-          },
-          "codeSyntax": "var(--radius-2xs)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/3xl",
-          "token": "--radius-3xl",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 22
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 11
-            },
-            "round": {
-              "value": 33
-            }
-          },
-          "codeSyntax": "var(--radius-3xl)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/4xl",
-          "token": "--radius-4xl",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 26
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 13
-            },
-            "round": {
-              "value": 39
-            }
-          },
-          "codeSyntax": "var(--radius-4xl)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/full",
-          "token": "--radius-full",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 28
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 14
-            },
-            "round": {
-              "value": 42
-            }
-          },
-          "codeSyntax": "var(--radius-full)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/lg",
-          "token": "--radius-lg",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 10
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 5
-            },
-            "round": {
-              "value": 15
-            }
-          },
-          "codeSyntax": "var(--radius-lg)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/md",
-          "token": "--radius-md",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 8
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 4
-            },
-            "round": {
-              "value": 12
-            }
-          },
-          "codeSyntax": "var(--radius-md)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
           "name": "radius/multiplier",
           "token": "--radius-multiplier",
           "type": "FLOAT",
@@ -20561,98 +20904,6 @@
             }
           },
           "codeSyntax": "var(--radius-multiplier)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/sm",
-          "token": "--radius-sm",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 6
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 3
-            },
-            "round": {
-              "value": 9
-            }
-          },
-          "codeSyntax": "var(--radius-sm)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/xl",
-          "token": "--radius-xl",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 14
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 7
-            },
-            "round": {
-              "value": 21
-            }
-          },
-          "codeSyntax": "var(--radius-xl)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "radius/xs",
-          "token": "--radius-xs",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 4
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 2
-            },
-            "round": {
-              "value": 6
-            }
-          },
-          "codeSyntax": "var(--radius-xs)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
-        },
-        {
-          "name": "widget/radius",
-          "token": "--a63-widget-radius",
-          "type": "FLOAT",
-          "values": {
-            "default": {
-              "value": 14
-            },
-            "none": {
-              "value": 0
-            },
-            "subtle": {
-              "value": 7
-            },
-            "round": {
-              "value": 21
-            }
-          },
-          "codeSyntax": "var(--a63-widget-radius)",
           "scopes": [
             "CORNER_RADIUS"
           ]
@@ -24069,6 +24320,15 @@
       "expression": "none"
     },
     {
+      "token": "--a63-widget-radius",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "var(--a63-overlay-radius, var(--radius-xl))"
+    },
+    {
       "token": "--a63-widget-rim-border-color",
       "collection": "Contract",
       "variesOn": [
@@ -24084,6 +24344,105 @@
         "theme"
       ],
       "expression": "none"
+    },
+    {
+      "token": "--radius",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-2xl",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-2xs",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-3xl",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-4xl",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-full",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--radius-xl) * 2)"
+    },
+    {
+      "token": "--radius-lg",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-md",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-sm",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-xl",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))"
+    },
+    {
+      "token": "--radius-xs",
+      "collection": "Theme",
+      "variesOn": [
+        "radius",
+        "theme"
+      ],
+      "expression": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))"
     },
     {
       "token": "--typography-2xl-font-size",

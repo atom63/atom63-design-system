@@ -8,7 +8,7 @@ import { cn } from '../../lib/cn'
  * controls, with shadcn tokens translated to the DS `--a63-*` layer.
  */
 const VISUAL_CHOICE_BUTTON_CLASS =
-  'group relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[calc(var(--radius-lg)+2px)] border border-[var(--a63-border-subtle)] bg-[var(--a63-surface-panel)] px-2 py-2 text-center text-[var(--a63-text-secondary)] transition-[background-color,border-color,box-shadow,color,transform] duration-150 ease-out motion-reduce:transition-none hover:-translate-y-px hover:border-[var(--a63-border-control)] hover:text-[var(--a63-text-primary)] hover:shadow-sm motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--a63-focus-ring) active:translate-y-0 active:scale-[0.99] motion-reduce:active:scale-100 data-[state=checked]:border-[var(--a63-action-neutral)] data-[state=checked]:text-[var(--a63-text-primary)] data-[state=checked]:hover:border-[var(--a63-action-neutral)]'
+  'group relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[calc(var(--radius-lg)+2px)] border border-[var(--a63-border-subtle)] bg-[var(--a63-surface-panel)] px-2 py-2 text-center text-[var(--a63-text-secondary)] transition-[background-color,border-color,box-shadow,color,transform] duration-150 ease-out motion-reduce:transition-none enabled:hover:-translate-y-px enabled:hover:border-[var(--a63-border-control)] enabled:hover:text-[var(--a63-text-primary)] enabled:hover:shadow-sm motion-reduce:hover:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--a63-focus-ring) active:translate-y-0 active:scale-[0.99] motion-reduce:active:scale-100 data-[state=checked]:border-[var(--a63-action-neutral)] data-[state=checked]:text-[var(--a63-text-primary)] data-[state=checked]:hover:border-[var(--a63-action-neutral)]'
 
 const COLUMN_CLASS = {
   3: 'grid-cols-[repeat(auto-fit,minmax(min(4.5rem,100%),1fr))]',
@@ -24,6 +24,8 @@ export interface VisualChoiceOption<T extends string> {
 export interface VisualChoiceControlProps<T extends string> {
   className?: string
   columns?: 3 | 4
+  /** Turn every card off, for an axis the current theme decides (Radius under Retro). */
+  disabled?: boolean
   /**
    * Hide each card's name under its preview, for previews that read on their own (a type
    * size). The name stays the card's accessible name; show the current one elsewhere, such as
@@ -47,6 +49,7 @@ export interface VisualChoiceControlProps<T extends string> {
 export function VisualChoiceControl<T extends string>({
   className,
   columns = 4,
+  disabled = false,
   hideLabels = false,
   label,
   onChange,
@@ -57,6 +60,7 @@ export function VisualChoiceControl<T extends string>({
     <fieldset
       className={cn('grid min-w-0 gap-2 border-0 p-0', COLUMN_CLASS[columns], className)}
       data-slot="visual-choice-control"
+      disabled={disabled}
     >
       <legend className="sr-only">{label}</legend>
       {options.map(option => {

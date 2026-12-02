@@ -21,6 +21,26 @@
 
 @layer a63.themes {
   [data-a63-theme='aqua'] {
+    --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+    --radius-2xs: calc(var(--corner-radius) * 0.2 * var(--radius-multiplier));
+    --radius-xs: calc(var(--corner-radius) * 0.4 * var(--radius-multiplier));
+    --radius-sm: calc(var(--corner-radius) * 0.6 * var(--radius-multiplier));
+    --radius-md: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+    --radius-lg: calc(var(--corner-radius) * var(--radius-multiplier));
+    --radius-xl: calc(var(--corner-radius) * 1.4 * var(--radius-multiplier));
+    --radius-2xl: calc(var(--corner-radius) * 1.8 * var(--radius-multiplier));
+    --radius-3xl: calc(var(--corner-radius) * 2.2 * var(--radius-multiplier));
+    --radius-4xl: calc(var(--corner-radius) * 2.6 * var(--radius-multiplier));
+    --radius-full: calc(var(--radius-xl) * 2);
+    --a63-radius-control: var(--radius-lg);
+    --a63-action-control-radius: var(--a63-control-radius);
+    --a63-control-radius: var(--a63-radius-control);
+    --a63-toggle-radius: var(--a63-control-radius);
+    --a63-trigger-radius: var(--a63-control-radius);
+    --a63-widget-radius: var(--a63-overlay-radius, var(--radius-xl));
+  }
+
+  [data-a63-theme='aqua'] {
     /* Theme-private helpers reused across contract knobs. */
     --aqua-overlay-drop:
       0 12px 32px -8px color-mix(in oklch, black 30%, transparent),
@@ -109,6 +129,8 @@
     --a63-weather-muted-foreground: color-mix(in oklch, white 76%, transparent);
     --a63-weather-divider-color: color-mix(in oklch, white 24%, transparent);
     --a63-weather-text-shadow: 0 1px 2px color-mix(in oklch, black 42%, transparent);
+    /* Restated so an Aqua scope nested in a square theme gets its pills back. */
+    --radius-pill: 9999px;
   }
 
   [data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light']) {

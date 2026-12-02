@@ -16678,6 +16678,14 @@
      "value": "var(--a63-control-radius)"
     },
     {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
      "scope": "[data-a63-radius]",
      "value": "var(--a63-control-radius)"
     }
@@ -22087,11 +22095,19 @@
     },
     {
      "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-radius-control)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']",
      "value": "var(--radius-md)"
     },
     {
      "scope": "[data-a63-theme='aqua'] [data-a63-radius]",
      "value": "var(--radius-md)"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "var(--a63-radius-control)"
     },
     {
      "scope": "[data-a63-theme='retro']",
@@ -23593,15 +23609,23 @@
   {
    "cssVar": "--a63-radius-control",
    "figma": {
-    "collection": "Semantic",
+    "collection": "Theme",
     "path": "radius/control"
    },
-   "layer": "semantic",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--radius-lg)"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "var(--radius-lg)"
+    },
     {
      "scope": ":root",
      "value": "var(--radius-lg)"
@@ -26273,6 +26297,14 @@
      "value": "var(--a63-control-radius)"
     },
     {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
      "scope": "[data-a63-radius]",
      "value": "var(--a63-control-radius)"
     }
@@ -26506,6 +26538,14 @@
    "values": [
     {
      "scope": ":root",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
      "value": "var(--a63-control-radius)"
     },
     {
@@ -28333,6 +28373,14 @@
    "values": [
     {
      "scope": ":root",
+     "value": "var(--a63-overlay-radius, var(--radius-xl))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-overlay-radius, var(--radius-xl))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
      "value": "var(--a63-overlay-radius, var(--radius-xl))"
     },
     {
@@ -38981,15 +39029,39 @@
   {
    "cssVar": "--radius",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
@@ -39003,15 +39075,39 @@
   {
    "cssVar": "--radius-2xl",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/2xl"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))"
@@ -39025,15 +39121,39 @@
   {
    "cssVar": "--radius-2xs",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/2xs"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))"
@@ -39047,15 +39167,39 @@
   {
    "cssVar": "--radius-3xl",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/3xl"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))"
@@ -39069,15 +39213,39 @@
   {
    "cssVar": "--radius-4xl",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/4xl"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))"
@@ -39091,15 +39259,39 @@
   {
    "cssVar": "--radius-full",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/full"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--radius-xl) * 2)"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--radius-xl) * 2)"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--radius-xl) * 2)"
@@ -39113,15 +39305,39 @@
   {
    "cssVar": "--radius-lg",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/lg"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * var(--radius-multiplier))"
@@ -39135,15 +39351,39 @@
   {
    "cssVar": "--radius-md",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/md"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))"
@@ -39193,15 +39433,31 @@
   {
    "cssVar": "--radius-pill",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/pill"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "9999px"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "9999px"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "9999px"
@@ -39211,15 +39467,39 @@
   {
    "cssVar": "--radius-sm",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/sm"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))"
@@ -39233,15 +39513,39 @@
   {
    "cssVar": "--radius-xl",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/xl"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))"
@@ -39255,15 +39559,39 @@
   {
    "cssVar": "--radius-xs",
    "figma": {
-    "collection": "Foundation",
+    "collection": "Theme",
     "path": "radius/xs"
    },
-   "layer": "foundation",
+   "layer": "theme",
    "swift": null,
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='modern']",
+     "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]",
+     "value": "0px"
+    },
     {
      "scope": ":root",
      "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))"

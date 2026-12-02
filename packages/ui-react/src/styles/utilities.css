@@ -1622,28 +1622,14 @@
     outline-style: solid;
   }
   @media (hover: hover) {
-    .hover\:-translate-y-px:hover {
-      --tw-translate-y: -1px;
-      translate: var(--tw-translate-x) var(--tw-translate-y);
-    }
-    .hover\:border-\[var\(--a63-border-control\)\]:hover {
-      border-color: var(--a63-border-control);
-    }
     .hover\:bg-\[var\(--a63-lightbox-on-media-surface-hover\)\]:hover {
       background-color: var(--a63-lightbox-on-media-surface-hover);
     }
     .hover\:bg-\[var\(--a63-surface-control-hover\)\]:hover {
       background-color: var(--a63-surface-control-hover);
     }
-    .hover\:text-\[var\(--a63-text-primary\)\]:hover {
-      color: var(--a63-text-primary);
-    }
     .hover\:opacity-80:hover {
       opacity: 80%;
-    }
-    .hover\:shadow-sm:hover {
-      --tw-shadow: var(--effect-shadow-sm);
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
   }
   .focus-visible\:outline-2:focus-visible {
@@ -1670,11 +1656,33 @@
   .active\:scale-\[0\.99\]:active {
     scale: 0.99;
   }
+  @media (hover: hover) {
+    .enabled\:hover\:-translate-y-px:enabled:hover {
+      --tw-translate-y: -1px;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+    .enabled\:hover\:border-\[var\(--a63-border-control\)\]:enabled:hover {
+      border-color: var(--a63-border-control);
+    }
+    .enabled\:hover\:text-\[var\(--a63-text-primary\)\]:enabled:hover {
+      color: var(--a63-text-primary);
+    }
+    .enabled\:hover\:shadow-sm:enabled:hover {
+      --tw-shadow: var(--effect-shadow-sm);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
   .disabled\:pointer-events-none:disabled {
     pointer-events: none;
   }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
   .disabled\:opacity-30:disabled {
     opacity: 30%;
+  }
+  .disabled\:opacity-50:disabled {
+    opacity: 50%;
   }
   .data-ending-style\:scale-95[data-ending-style] {
     --tw-scale-x: 95%;

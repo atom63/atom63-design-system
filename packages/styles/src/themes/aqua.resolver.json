@@ -2,6 +2,15 @@
   "version": "2025.10",
   "description": "Aqua theme — glossy translucent gel.\n\nLean value-overrides — themes override VALUES, never anatomy. Captures the\naqua gel with a handful of levers: rounder controls, a glossy top-half sheen\n(--a63-control-gloss, the shared capability) + specular rim + soft colored drop\nshadow, a wide focus halo, and a faint blue surface tint. The blue tint is\ninherent to aqua (fixed b1), independent of the brand accent.\n\nGel material is theme-private under this selector. Shared blur ladder stops\n(--blur-lg) come from foundation; the 20px gel blur is skin-only.\n\nBrand-tinted halo removed: weather keeps the shared aqua drop so the tile\n   sits on the same elevation as every other widget.",
   "sets": {
+    "00-data-a63-theme-aqua-radius-ramp": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='aqua']",
+          "rederive": "{corner.radius}"
+        }
+      }
+    },
     "01-data-a63-theme-aqua": {
       "sources": [
         {
@@ -1033,6 +1042,16 @@
                 }
               }
             }
+          },
+          "radius": {
+            "pill": {
+              "$type": "dimension",
+              "$value": {
+                "value": 9999,
+                "unit": "px"
+              },
+              "$description": "Restated so an Aqua scope nested in a square theme gets its pills back."
+            }
           }
         }
       ],
@@ -1300,6 +1319,9 @@
     }
   },
   "resolutionOrder": [
+    {
+      "$ref": "#/sets/00-data-a63-theme-aqua-radius-ramp"
+    },
     {
       "$ref": "#/sets/01-data-a63-theme-aqua"
     },

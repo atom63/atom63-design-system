@@ -62,9 +62,9 @@
   ],
   "summary": {
     "sourceFiles": 57,
-    "declarations": 2339,
+    "declarations": 2421,
     "uniqueCssVariables": 1223,
-    "figmaMappedDeclarations": 2272,
+    "figmaMappedDeclarations": 2354,
     "publicCssVariables": 128
   },
   "publicTier": {
@@ -809,6 +809,40 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-action-control-radius",
+      "cssVar": "--a63-action-control-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "action/control/radius",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-action-control-radius",
+      "cssVar": "--a63-action-control-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "action/control/radius",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='modern']"
     },
     {
       "name": "a63-action-control-radius",
@@ -10075,6 +10109,23 @@
       "name": "a63-control-radius",
       "cssVar": "--a63-control-radius",
       "type": "radius",
+      "value": "var(--a63-radius-control)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "control/radius",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-radius-control"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-control-radius",
+      "cssVar": "--a63-control-radius",
+      "type": "radius",
       "value": "var(--radius-md)",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "layer": "theme",
@@ -10104,6 +10155,23 @@
       "tier": "internal",
       "aliases": ["--radius-md"],
       "scope": "[data-a63-theme='aqua'] [data-a63-radius]"
+    },
+    {
+      "name": "a63-control-radius",
+      "cssVar": "--a63-control-radius",
+      "type": "radius",
+      "value": "var(--a63-radius-control)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "control/radius",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-radius-control"],
+      "scope": "[data-a63-theme='modern']"
     },
     {
       "name": "a63-control-radius",
@@ -12297,6 +12365,40 @@
       "tier": "internal",
       "aliases": ["--a63-surface-texture-image"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-radius-control",
+      "cssVar": "--a63-radius-control",
+      "type": "radius",
+      "value": "var(--radius-lg)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/control",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-lg"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-radius-control",
+      "cssVar": "--a63-radius-control",
+      "type": "radius",
+      "value": "var(--radius-lg)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/control",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-lg"],
+      "scope": "[data-a63-theme='modern']"
     },
     {
       "name": "a63-radius-control",
@@ -17284,6 +17386,40 @@
       "cssVar": "--a63-toggle-radius",
       "type": "radius",
       "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "toggle/radius",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-toggle-radius",
+      "cssVar": "--a63-toggle-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "toggle/radius",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-toggle-radius",
+      "cssVar": "--a63-toggle-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
       "sourceFile": "packages/styles/src/tokens/radius.css",
       "layer": "semantic",
       "figma": {
@@ -17546,6 +17682,40 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-trigger-radius",
+      "cssVar": "--a63-trigger-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "trigger/radius",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-trigger-radius",
+      "cssVar": "--a63-trigger-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "trigger/radius",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='modern']"
     },
     {
       "name": "a63-trigger-radius",
@@ -20070,6 +20240,40 @@
       "tier": "internal",
       "aliases": ["--a63-overlay-radius", "--radius-xl"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-widget-radius",
+      "cssVar": "--a63-widget-radius",
+      "type": "radius",
+      "value": "var(--a63-overlay-radius, var(--radius-xl))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "widget/radius",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-overlay-radius", "--radius-xl"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-widget-radius",
+      "cssVar": "--a63-widget-radius",
+      "type": "radius",
+      "value": "var(--a63-overlay-radius, var(--radius-xl))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "widget/radius",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-overlay-radius", "--radius-xl"],
+      "scope": "[data-a63-theme='modern']"
     },
     {
       "name": "a63-widget-radius",
@@ -29094,6 +29298,104 @@
       "cssVar": "--radius",
       "type": "radius",
       "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29126,6 +29428,104 @@
       "cssVar": "--radius-2xl",
       "type": "radius",
       "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xl",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xl",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29158,6 +29558,104 @@
       "cssVar": "--radius-2xs",
       "type": "radius",
       "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xs",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xs",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xs",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xs",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xs",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/2xs",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29190,6 +29688,104 @@
       "cssVar": "--radius-3xl",
       "type": "radius",
       "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/3xl",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/3xl",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/3xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/3xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/3xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/3xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29222,6 +29818,104 @@
       "cssVar": "--radius-4xl",
       "type": "radius",
       "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/4xl",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/4xl",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/4xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/4xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/4xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/4xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29254,6 +29948,104 @@
       "cssVar": "--radius-full",
       "type": "radius",
       "value": "calc(var(--radius-xl) * 2)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/full",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-xl"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "calc(var(--radius-xl) * 2)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/full",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-xl"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/full",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/full",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/full",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/full",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "calc(var(--radius-xl) * 2)",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29286,6 +30078,104 @@
       "cssVar": "--radius-lg",
       "type": "radius",
       "value": "calc(var(--corner-radius) * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/lg",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/lg",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/lg",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/lg",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/lg",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/lg",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29312,6 +30202,104 @@
       "tier": "internal",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/md",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/md",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/md",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/md",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/md",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/md",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
     },
     {
       "name": "radius-md",
@@ -29429,6 +30417,70 @@
       "cssVar": "--radius-pill",
       "type": "radius",
       "value": "9999px",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/pill",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-pill",
+      "cssVar": "--radius-pill",
+      "type": "radius",
+      "value": "9999px",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/pill",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-pill",
+      "cssVar": "--radius-pill",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/pill",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-pill",
+      "cssVar": "--radius-pill",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/pill",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-pill",
+      "cssVar": "--radius-pill",
+      "type": "radius",
+      "value": "9999px",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29444,6 +30496,104 @@
       "cssVar": "--radius-sm",
       "type": "radius",
       "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/sm",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/sm",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/sm",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/sm",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/sm",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/sm",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29476,6 +30626,104 @@
       "cssVar": "--radius-xl",
       "type": "radius",
       "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xl",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xl",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xl",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xl",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))",
       "sourceFile": "packages/styles/src/tokens/foundation/radius.css",
       "layer": "foundation",
       "figma": {
@@ -29502,6 +30750,104 @@
       "tier": "internal",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xs",
+        "mode": "theme: aqua"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xs",
+        "mode": "theme: modern"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xs",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xs",
+        "mode": "theme: retro"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xs",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "figma": {
+        "collection": "Theme",
+        "path": "radius/xs",
+        "mode": "theme: terminal"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]"
     },
     {
       "name": "radius-xs",
