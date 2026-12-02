@@ -35,6 +35,18 @@
     1
   );
   --a63-color-rail-dir: 1;
+  /* Set inline by the components; these defaults keep a host without them from reading nothing. */
+  --a63-color-rail-count: 2;
+  --a63-color-rail-index: 0;
+  --a63-color-rail-at: 0;
+  --a63-color-rail-hover: 0;
+  --a63-color-rail-travel: 0;
+  --a63-color-rail-selected: var(--a63-text-secondary);
+  --a63-color-rail-thread: none;
+  --a63-color-rail-thread-rtl: none;
+  --a63-color-range-at: 0;
+  --a63-color-range-from: var(--a63-text-secondary);
+  --a63-color-range-to: var(--a63-text-secondary);
 }
 
 .a63-color-rail-track:dir(rtl),
