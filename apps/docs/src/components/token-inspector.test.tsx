@@ -5,12 +5,15 @@ import { TokenInspector } from './token-inspector'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
-async function settle() {
-  for (let attempt = 0; attempt < 5; attempt += 1) {
+/** Waits, under load too, until the panel shows what the test expects. */
+async function waitFor(check: () => boolean, label: string) {
+  for (let attempt = 0; attempt < 250; attempt += 1) {
+    if (check()) return
     await act(async () => {
       await new Promise(resolve => window.setTimeout(resolve, 20))
     })
   }
+  throw new Error(`Timed out waiting for ${label}`)
 }
 
 describe('TokenInspector', () => {
@@ -41,16 +44,17 @@ describe('TokenInspector', () => {
     await act(async () => {
       toggle?.click()
     })
-    await settle()
     expect(panel?.hasAttribute('data-open')).toBe(true)
-    expect(panel?.textContent).toMatch(/Hover, tap or focus a part/)
+    await waitFor(() => /Hover, tap or focus a part/.test(panel?.textContent ?? ''), 'the tokens')
 
     await act(async () => {
       container.querySelector<HTMLButtonElement>('[data-slot="button"]')?.focus()
     })
-    await settle()
+    await waitFor(
+      () => !/Hover, tap or focus a part/.test(panel?.textContent ?? ''),
+      'the inspection'
+    )
     expect(panel?.textContent).toContain('button')
-    expect(panel?.textContent).not.toMatch(/Hover, tap or focus a part/)
 
     await act(async () => {
       root.unmount()

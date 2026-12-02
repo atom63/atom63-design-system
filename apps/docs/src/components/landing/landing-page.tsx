@@ -11,6 +11,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, Bot, Layers, SwatchBook } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 import { pathForDoc, pathForSlug } from '../../lib/doc-routing'
+import { AgentTranscript } from './agent-transcript'
 import { ShowcaseCards } from './showcase-cards'
 import { ThemeCode } from './theme-code'
 
@@ -25,6 +26,7 @@ export function LandingPage() {
     <div className="landing mx-auto flex w-full max-w-6xl flex-col gap-24 px-4 pt-16 pb-24 md:px-8 md:pt-24">
       <Hero />
       <Showcase />
+      <AgentTranscript />
       <Pillars />
       <ClosingCallToAction />
     </div>
