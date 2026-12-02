@@ -37,11 +37,11 @@ export {
   TYPE_SCALE_OPTIONS,
 } from './core/options'
 export {
-  ColorRailControl,
+  ColorSliderControl,
   ColorRangeControl,
-  type ColorRailControlProps,
+  type ColorSliderControlProps,
   type ColorRangeControlProps,
-} from './controls/color-rail-control'
+} from './controls/color-slider-control'
 export { RangeTokenControl, type RangeTokenControlProps } from './controls/range-token-control'
 export {
   SegmentedTokenControl,

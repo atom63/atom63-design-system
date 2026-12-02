@@ -21,7 +21,7 @@ import {
   TYPE_SCALE_OPTIONS,
 } from '../core/options'
 import { isAutoPrimary } from '../core/auto-primary'
-import { ColorRailControl, ColorRangeControl } from '../controls/color-rail-control'
+import { ColorSliderControl, ColorRangeControl } from '../controls/color-slider-control'
 import { SegmentedTokenControl } from '../controls/segmented-token-control'
 import type { BrandId, PersonalizationController, SurfaceId } from '../core/types'
 import { VisualChoiceControl } from '../controls/visual-choice-control'
@@ -153,7 +153,7 @@ export function AppearancePanel({
             title="Primary"
             value={brandOptions.find(o => o.id === state.brand)?.name}
           >
-            <ColorRailControl
+            <ColorSliderControl
               label="Primary"
               onChange={controller.setBrand}
               options={brandOptions}
@@ -167,7 +167,7 @@ export function AppearancePanel({
             title="Surface"
             value={SURFACE_OPTIONS.find(o => o.id === state.surface)?.name}
           >
-            <ColorRailControl
+            <ColorSliderControl
               ends={['Cool', 'Warm']}
               label="Surface"
               onChange={controller.setSurface}

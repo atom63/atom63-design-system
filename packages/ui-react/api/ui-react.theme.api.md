@@ -144,24 +144,6 @@ export function clearAutoColorRamp(root: HTMLElement): void;
 export type ColorMode = 'light' | 'dark' | 'system';
 
 // @public (undocumented)
-export function ColorRailControl<T extends string>(input: ColorRailControlProps<T>): React_2.ReactElement;
-
-// @public (undocumented)
-export interface ColorRailControlProps<T extends string> {
-    // (undocumented)
-    className?: string;
-    ends?: readonly [string, string];
-    label?: string;
-    // (undocumented)
-    onChange: (value: T) => void;
-    // (undocumented)
-    options: readonly PersonalizationOption<T>[];
-    swatch: (id: T) => string;
-    // (undocumented)
-    value: T;
-}
-
-// @public (undocumented)
 export function ColorRangeControl(input: ColorRangeControlProps): React_2.ReactElement;
 
 // @public (undocumented)
@@ -180,6 +162,24 @@ export interface ColorRangeControlProps {
     // (undocumented)
     value: number;
     valueText?: string;
+}
+
+// @public (undocumented)
+export function ColorSliderControl<T extends string>(input: ColorSliderControlProps<T>): React_2.ReactElement;
+
+// @public (undocumented)
+export interface ColorSliderControlProps<T extends string> {
+    // (undocumented)
+    className?: string;
+    ends?: readonly [string, string];
+    label?: string;
+    // (undocumented)
+    onChange: (value: T) => void;
+    // (undocumented)
+    options: readonly PersonalizationOption<T>[];
+    swatch: (id: T) => string;
+    // (undocumented)
+    value: T;
 }
 
 // @public (undocumented)

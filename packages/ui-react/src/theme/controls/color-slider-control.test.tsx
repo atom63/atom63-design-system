@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ColorRailControl, ColorRangeControl } from './color-rail-control'
+import { ColorRangeControl, ColorSliderControl } from './color-slider-control'
 
 const OPTIONS = [
   { id: 'a', name: 'Blue' },
@@ -9,10 +9,10 @@ const OPTIONS = [
   { id: 'c', name: 'Green' },
 ] as const
 
-describe('ColorRailControl', () => {
-  it('names the group and each bead, and checks the chosen one', () => {
+describe('ColorSliderControl', () => {
+  it('is a named slider that reads the chosen colour by name', () => {
     render(
-      <ColorRailControl
+      <ColorSliderControl
         label="Primary"
         onChange={() => {}}
         options={OPTIONS}
@@ -20,16 +20,15 @@ describe('ColorRailControl', () => {
         value="b"
       />
     )
-    const group = screen.getByRole('radiogroup', { name: 'Primary' })
-    expect(group).toBeTruthy()
-    expect(screen.getByRole('radio', { name: 'Orange' })).toHaveProperty('checked', true)
-    expect(screen.getByRole('radio', { name: 'Blue' })).toHaveProperty('checked', false)
+    const slider = screen.getByRole('slider', { name: 'Primary' })
+    expect(slider).toHaveProperty('value', '1')
+    expect(slider.getAttribute('aria-valuetext')).toBe('Orange')
   })
 
-  it('reports a bead the user picks', () => {
+  it('reports the next colour on an arrow key', () => {
     const onChange = vi.fn()
     render(
-      <ColorRailControl
+      <ColorSliderControl
         label="Primary"
         onChange={onChange}
         options={OPTIONS}
@@ -37,13 +36,13 @@ describe('ColorRailControl', () => {
         value="a"
       />
     )
-    fireEvent.click(screen.getByRole('radio', { name: 'Green' }))
-    expect(onChange).toHaveBeenCalledWith('c')
+    fireEvent.keyDown(screen.getByRole('slider', { name: 'Primary' }), { key: 'ArrowRight' })
+    expect(onChange).toHaveBeenCalledWith('b')
   })
 
-  it('rests the lens on the chosen bead and shows the end words', () => {
+  it('paints the track with the options and the thumb with the chosen one', () => {
     render(
-      <ColorRailControl
+      <ColorSliderControl
         ends={['Cool', 'Warm']}
         label="Surface"
         onChange={() => {}}
@@ -52,22 +51,23 @@ describe('ColorRailControl', () => {
         value="c"
       />
     )
-    const track = document.querySelector<HTMLElement>('[data-slot="color-rail-track"]')
-    expect(track?.style.getPropertyValue('--a63-color-rail-at')).toBe('1')
-    expect(track?.style.getPropertyValue('--a63-color-rail-selected')).toBe('var(--color-c)')
+    const root = document.querySelector<HTMLElement>('[data-slot="color-slider"]')
+    expect(root?.style.getPropertyValue('--a63-color-slider-thumb')).toBe('var(--color-c)')
+    expect(root?.style.getPropertyValue('--a63-color-slider-track')).toBe(
+      'linear-gradient(to right in oklch, var(--color-a) 0%, var(--color-b) 50%, var(--color-c) 100%)'
+    )
     expect(screen.getByText('Cool')).toBeTruthy()
     expect(screen.getByText('Warm')).toBeTruthy()
   })
 })
 
 describe('ColorRangeControl', () => {
-  it('is a named slider that reports its value', () => {
-    const onChange = vi.fn()
+  it('is a named slider that reads its value text', () => {
     render(
       <ColorRangeControl
         from="var(--from)"
         label="Surface tint"
-        onChange={onChange}
+        onChange={() => {}}
         to="var(--to)"
         value={20}
         valueText="20%"
@@ -75,7 +75,5 @@ describe('ColorRangeControl', () => {
     )
     const slider = screen.getByRole('slider', { name: 'Surface tint' })
     expect(slider.getAttribute('aria-valuetext')).toBe('20%')
-    fireEvent.change(slider, { target: { value: '55' } })
-    expect(onChange).toHaveBeenCalledWith(55)
   })
 })

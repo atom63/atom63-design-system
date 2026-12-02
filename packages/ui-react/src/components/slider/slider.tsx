@@ -41,6 +41,11 @@ export interface SliderProps extends Omit<
   /** Accessible label for each thumb, especially useful for ranged sliders. */
   getThumbAriaLabel?: (index: number) => string
   /**
+   * What a screen reader reads for a thumb's value, when the number alone does not say it
+   * (a colour name, a percentage).
+   */
+  getThumbAriaValueText?: (value: number, index: number) => string
+  /**
    * The filled part's colour. `accent` (the default) is the brand primary;
    * `neutral` is the primary text colour, for players and tool bars where the
    * accent is spent elsewhere.
@@ -64,6 +69,7 @@ export function Slider({
   value,
   defaultValue,
   getThumbAriaLabel,
+  getThumbAriaValueText,
   onValueChange,
   onValuesChange,
   min = 0,
@@ -114,6 +120,11 @@ export function Slider({
                   : ariaLabel
                     ? () => (values.length > 1 ? `${ariaLabel} ${index + 1}` : ariaLabel)
                     : undefined
+              }
+              getAriaValueText={
+                getThumbAriaValueText
+                  ? (_formatted, thumbValue) => getThumbAriaValueText(thumbValue, index)
+                  : undefined
               }
               key={String(index)}
             />

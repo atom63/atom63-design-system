@@ -1,0 +1,71 @@
+/*
+ * ColorSliderControl and ColorRangeControl: the Primary, Surface and Surface tint sliders of
+ * the appearance panel. They are the system Slider with a colour track: the track is painted
+ * with the colours it chooses between, the fill is dropped, and the thumb is filled with the
+ * chosen colour inside a ring of the overlay surface. Retro and Terminal draw the thumb
+ * square, with the theme's control corners on the track.
+ */
+
+.a63-ColorSlider {
+  /* Set inline by the components; these defaults keep a host without them from reading nothing. */
+  --a63-color-slider-track: var(--a63-surface-muted);
+  --a63-color-slider-track-rtl: var(--a63-color-slider-track);
+  --a63-color-slider-thumb: var(--a63-surface-overlay);
+
+  min-inline-size: 0;
+}
+
+.a63-ColorSlider .a63-Slider {
+  --slider-rail: 0.625rem;
+  --slider-thumb: 1.25rem;
+}
+
+.a63-ColorSlider .a63-Slider-track {
+  background: var(--a63-color-slider-track);
+}
+
+.a63-ColorSlider:dir(rtl) .a63-Slider-track {
+  background: var(--a63-color-slider-track-rtl);
+}
+
+.a63-ColorSlider .a63-Slider-indicator {
+  display: none;
+}
+
+.a63-ColorSlider .a63-Slider-thumb {
+  border: 3px solid var(--a63-surface-overlay);
+  background-color: var(--a63-color-slider-thumb);
+  transition:
+    scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Words under the two ends of the track. */
+.a63-ColorSlider-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: calc(var(--a63-space-1) * -1);
+  font-size: var(--a63-control-font-size-xs);
+  color: var(--a63-text-secondary);
+}
+
+/* Retro: the theme's control corners on the track and a square thumb. */
+[data-a63-theme='retro'] .a63-ColorSlider .a63-Slider-track {
+  border-radius: var(--a63-control-radius);
+}
+
+[data-a63-theme='retro'] .a63-ColorSlider .a63-Slider-thumb {
+  border-radius: 0;
+}
+
+/* Terminal: square everything. */
+[data-a63-theme='terminal'] .a63-ColorSlider .a63-Slider-track,
+[data-a63-theme='terminal'] .a63-ColorSlider .a63-Slider-thumb {
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-ColorSlider .a63-Slider-thumb {
+    transition: none;
+  }
+}
