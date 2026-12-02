@@ -171,7 +171,6 @@ export function ColorSliderControl<T extends string>(input: ColorSliderControlPr
 export interface ColorSliderControlProps<T extends string> {
     // (undocumented)
     className?: string;
-    ends?: readonly [string, string];
     label?: string;
     // (undocumented)
     onChange: (value: T) => void;

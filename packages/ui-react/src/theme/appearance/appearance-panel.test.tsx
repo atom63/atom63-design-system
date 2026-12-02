@@ -79,10 +79,8 @@ describe('AppearancePanel', () => {
         sections={['brand', 'surface', 'os', 'iconTheme']}
       />
     )
-    for (const name of ['Primary', 'Surface']) {
-      expect(screen.getByRole('slider', { name })).toBeTruthy()
-    }
-    for (const name of ['System', 'Icons']) {
+    expect(screen.getByRole('slider', { name: 'Primary' })).toBeTruthy()
+    for (const name of ['Surface', 'System', 'Icons']) {
       expect(screen.getByRole('radiogroup', { name })).toBeTruthy()
     }
   })

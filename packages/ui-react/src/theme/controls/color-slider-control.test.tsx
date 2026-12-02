@@ -43,7 +43,6 @@ describe('ColorSliderControl', () => {
   it('paints the track with the options and the thumb with the chosen one', () => {
     render(
       <ColorSliderControl
-        ends={['Cool', 'Warm']}
         label="Surface"
         onChange={() => {}}
         options={OPTIONS}
@@ -56,8 +55,6 @@ describe('ColorSliderControl', () => {
     expect(root?.style.getPropertyValue('--a63-color-slider-track')).toBe(
       'linear-gradient(to right in oklch, var(--color-a) 0%, var(--color-b) 50%, var(--color-c) 100%)'
     )
-    expect(screen.getByText('Cool')).toBeTruthy()
-    expect(screen.getByText('Warm')).toBeTruthy()
   })
 })
 

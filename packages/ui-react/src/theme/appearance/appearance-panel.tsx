@@ -23,6 +23,7 @@ import {
 import { isAutoPrimary } from '../core/auto-primary'
 import { ColorSliderControl, ColorRangeControl } from '../controls/color-slider-control'
 import { SegmentedTokenControl } from '../controls/segmented-token-control'
+import { SwatchTokenControl } from '../controls/swatch-token-control'
 import type { BrandId, PersonalizationController, SurfaceId } from '../core/types'
 import { VisualChoiceControl } from '../controls/visual-choice-control'
 import { cn } from '../../lib/cn'
@@ -57,10 +58,13 @@ const brandSwatch = (id: BrandId): string =>
 
 const surfaceSwatch = (id: SurfaceId): string => `var(--color-${id}-light-11)`
 
-/* The surface rail runs cool to warm: Mauve and Slate, then Gray, then Sage, Olive and Sand. */
-const SURFACES_COOL_TO_WARM: readonly SurfaceId[] = ['n2', 'n3', 'n1', 'n4', 'n5', 'n6']
-const SURFACE_RAIL = [...SURFACE_OPTIONS].sort(
-  (a, b) => SURFACES_COOL_TO_WARM.indexOf(a.id) - SURFACES_COOL_TO_WARM.indexOf(b.id)
+/* A surface dot shows the scale's solid step, where the neutrals carry the most of their hue. */
+const surfaceDot = (id: SurfaceId): string => `var(--color-${id}-light-9)`
+
+/* The surface dots run cool to warm: Mauve and Slate, then Gray, then Sage, Olive and Sand. */
+const COOL_TO_WARM: readonly SurfaceId[] = ['n2', 'n3', 'n1', 'n4', 'n5', 'n6']
+const SURFACE_COOL_TO_WARM = [...SURFACE_OPTIONS].sort(
+  (a, b) => COOL_TO_WARM.indexOf(a.id) - COOL_TO_WARM.indexOf(b.id)
 )
 
 export interface AppearancePanelProps {
@@ -167,12 +171,11 @@ export function AppearancePanel({
             title="Surface"
             value={SURFACE_OPTIONS.find(o => o.id === state.surface)?.name}
           >
-            <ColorSliderControl
-              ends={['Cool', 'Warm']}
+            <SwatchTokenControl
               label="Surface"
               onChange={controller.setSurface}
-              options={SURFACE_RAIL}
-              swatch={surfaceSwatch}
+              options={SURFACE_COOL_TO_WARM}
+              swatch={surfaceDot}
               value={state.surface}
             />
           </AppearanceSection>

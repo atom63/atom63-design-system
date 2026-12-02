@@ -1,5 +1,5 @@
 /*
- * ColorSliderControl and ColorRangeControl: the Primary, Surface and Surface tint sliders of
+ * ColorSliderControl and ColorRangeControl: the Primary and Surface tint sliders of
  * the appearance panel. They are the system Slider with a colour track: the track is painted
  * with the colours it chooses between, the fill is dropped, and the thumb is filled with the
  * chosen colour inside a ring of the overlay surface. Retro and Terminal draw the thumb
@@ -38,15 +38,6 @@
   transition:
     scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
-}
-
-/* Words under the two ends of the track. */
-.a63-ColorSlider-ends {
-  display: flex;
-  justify-content: space-between;
-  margin-block-start: calc(var(--a63-space-1) * -1);
-  font-size: var(--a63-control-font-size-xs);
-  color: var(--a63-text-secondary);
 }
 
 /* Retro: the theme's control corners on the track and a square thumb. */

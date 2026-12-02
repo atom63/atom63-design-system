@@ -7,8 +7,6 @@ import type { PersonalizationOption } from '../core/types'
 
 export interface ColorSliderControlProps<T extends string> {
   className?: string
-  /** Words under the two ends of the slider, for a scale that runs from one quality to another (`['Cool', 'Warm']`). */
-  ends?: readonly [string, string]
   /** The slider's accessible name, for example the section title it sits under. */
   label?: string
   onChange: (value: T) => void
@@ -28,7 +26,6 @@ const isGradient = (paint: string) => paint.includes('gradient(')
  */
 export function ColorSliderControl<T extends string>({
   className,
-  ends,
   label,
   onChange,
   options,
@@ -71,12 +68,6 @@ export function ColorSliderControl<T extends string>({
         tone="neutral"
         value={selected}
       />
-      {ends ? (
-        <div aria-hidden="true" className="a63-ColorSlider-ends" data-slot="color-slider-ends">
-          <span>{ends[0]}</span>
-          <span>{ends[1]}</span>
-        </div>
-      ) : null}
     </div>
   )
 }
