@@ -525,7 +525,7 @@ export const appViewContract: {
     chromes: readonly ["inset", "flush"];
     topBarSpans: readonly ["window", "main"];
     barDividers: readonly ["visible", "hidden"];
-    slots: readonly ["app-view", "app-view-top-bar", "app-view-body", "app-view-rail", "app-view-panel", "app-view-content", "app-view-main", "app-view-overlay", "app-view-aside", "app-view-bottom-bar", "app-view-tab-bar"];
+    slots: readonly ["app-view", "app-view-top-bar", "app-view-body", "app-view-rail", "app-view-panel", "app-view-content", "app-view-main", "app-view-overlay", "app-view-aside", "app-view-resize-handle", "app-view-bottom-bar", "app-view-tab-bar"];
     visualArchetypes: readonly ["surface"];
 };
 
@@ -539,7 +539,7 @@ export const appViewLayouts: readonly ["window", "phone"];
 export type AppViewSlot = (typeof appViewSlots)[number];
 
 // @public (undocumented)
-export const appViewSlots: readonly ["app-view", "app-view-top-bar", "app-view-body", "app-view-rail", "app-view-panel", "app-view-content", "app-view-main", "app-view-overlay", "app-view-aside", "app-view-bottom-bar", "app-view-tab-bar"];
+export const appViewSlots: readonly ["app-view", "app-view-top-bar", "app-view-body", "app-view-rail", "app-view-panel", "app-view-content", "app-view-main", "app-view-overlay", "app-view-aside", "app-view-resize-handle", "app-view-bottom-bar", "app-view-tab-bar"];
 
 // @public (undocumented)
 export type AppViewTopBarSpan = (typeof appViewTopBarSpans)[number];
@@ -3739,6 +3739,53 @@ export const marqueeStates: readonly ["running", "paused", "hover-paused", "redu
 export const marqueeVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MediaTileContract {
+    // (undocumented)
+    defaultSize: MediaTileSize;
+    // (undocumented)
+    sizes: readonly MediaTileSize[];
+    // (undocumented)
+    slots: readonly MediaTileSlot[];
+    // (undocumented)
+    states: readonly MediaTileState[];
+    // (undocumented)
+    visualArchetypes: readonly MediaTileVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mediaTileContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
+    slots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
+    states: readonly ["rest", "pressed", "disabled"];
+    visualArchetypes: readonly ["toggle"];
+};
+
+// @public (undocumented)
+export type MediaTileSize = (typeof mediaTileSizes)[number];
+
+// @public (undocumented)
+export const mediaTileSizes: readonly ["sm", "md"];
+
+// @public (undocumented)
+export type MediaTileSlot = (typeof mediaTileSlots)[number];
+
+// @public (undocumented)
+export const mediaTileSlots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
+
+// @public (undocumented)
+export type MediaTileState = (typeof mediaTileStates)[number];
+
+// @public (undocumented)
+export const mediaTileStates: readonly ["rest", "pressed", "disabled"];
+
+// @public (undocumented)
+export type MediaTileVisualArchetype = (typeof mediaTileVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mediaTileVisualArchetypes: readonly ["toggle"];
+
+// @public (undocumented)
 export interface MenubarContract {
     // (undocumented)
     slots: readonly MenubarSlot[];
@@ -3951,6 +3998,53 @@ export type NavigationMenuVisualArchetype = (typeof navigationMenuVisualArchetyp
 
 // @public (undocumented)
 export const navigationMenuVisualArchetypes: readonly ["trigger", "overlay", "surface"];
+
+// @public (undocumented)
+export interface NumberFieldContract {
+    // (undocumented)
+    defaultSize: NumberFieldSize;
+    // (undocumented)
+    sizes: readonly NumberFieldSize[];
+    // (undocumented)
+    slots: readonly NumberFieldSlot[];
+    // (undocumented)
+    states: readonly NumberFieldState[];
+    // (undocumented)
+    visualArchetypes: readonly NumberFieldVisualArchetype[];
+}
+
+// @public (undocumented)
+export const numberFieldContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
+    slots: readonly ["number-field"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["field"];
+};
+
+// @public (undocumented)
+export type NumberFieldSize = (typeof numberFieldSizes)[number];
+
+// @public (undocumented)
+export const numberFieldSizes: readonly ["sm", "md"];
+
+// @public (undocumented)
+export type NumberFieldSlot = (typeof numberFieldSlots)[number];
+
+// @public (undocumented)
+export const numberFieldSlots: readonly ["number-field"];
+
+// @public (undocumented)
+export type NumberFieldState = (typeof numberFieldStates)[number];
+
+// @public (undocumented)
+export const numberFieldStates: readonly ["rest"];
+
+// @public (undocumented)
+export type NumberFieldVisualArchetype = (typeof numberFieldVisualArchetypes)[number];
+
+// @public (undocumented)
+export const numberFieldVisualArchetypes: readonly ["field"];
 
 // @public (undocumented)
 export type OsSystem = (typeof osSystems)[number];
@@ -4529,6 +4623,65 @@ export type ProgressVisualArchetype = (typeof progressVisualArchetypes)[number];
 
 // @public (undocumented)
 export const progressVisualArchetypes: readonly ["range"];
+
+// @public (undocumented)
+export interface PropertyRowContract {
+    // (undocumented)
+    defaultOrientation: PropertyRowOrientation;
+    // (undocumented)
+    defaultSize: PropertyRowSize;
+    // (undocumented)
+    orientations: readonly PropertyRowOrientation[];
+    // (undocumented)
+    sizes: readonly PropertyRowSize[];
+    // (undocumented)
+    slots: readonly PropertyRowSlot[];
+    // (undocumented)
+    states: readonly PropertyRowState[];
+    // (undocumented)
+    visualArchetypes: readonly PropertyRowVisualArchetype[];
+}
+
+// @public (undocumented)
+export const propertyRowContract: {
+    defaultOrientation: "vertical";
+    defaultSize: "md";
+    orientations: readonly ["vertical", "horizontal"];
+    sizes: readonly ["sm", "md"];
+    slots: readonly ["property-row", "property-row-header", "property-row-label", "property-row-value", "property-row-actions", "property-row-control"];
+    states: readonly ["rest", "disabled"];
+    visualArchetypes: readonly ["field"];
+};
+
+// @public (undocumented)
+export type PropertyRowOrientation = (typeof propertyRowOrientations)[number];
+
+// @public (undocumented)
+export const propertyRowOrientations: readonly ["vertical", "horizontal"];
+
+// @public (undocumented)
+export type PropertyRowSize = (typeof propertyRowSizes)[number];
+
+// @public (undocumented)
+export const propertyRowSizes: readonly ["sm", "md"];
+
+// @public (undocumented)
+export type PropertyRowSlot = (typeof propertyRowSlots)[number];
+
+// @public (undocumented)
+export const propertyRowSlots: readonly ["property-row", "property-row-header", "property-row-label", "property-row-value", "property-row-actions", "property-row-control"];
+
+// @public (undocumented)
+export type PropertyRowState = (typeof propertyRowStates)[number];
+
+// @public (undocumented)
+export const propertyRowStates: readonly ["rest", "disabled"];
+
+// @public (undocumented)
+export type PropertyRowVisualArchetype = (typeof propertyRowVisualArchetypes)[number];
+
+// @public (undocumented)
+export const propertyRowVisualArchetypes: readonly ["field"];
 
 // @public (undocumented)
 export const radii: readonly ["none", "subtle", "default", "round"];
@@ -6428,7 +6581,7 @@ export const visualArchetypes: {
         readonly id: "toggle";
         readonly label: "Toggle controls";
         readonly description: "Persistent on/off or pressed controls.";
-        readonly components: readonly ["Toggle", "ToggleGroup"];
+        readonly components: readonly ["Toggle", "ToggleGroup", "MediaTile"];
         readonly contracts: readonly ["control", "toggle", "segment"];
     };
     readonly choice: {
@@ -6442,7 +6595,7 @@ export const visualArchetypes: {
         readonly id: "field";
         readonly label: "Field controls";
         readonly description: "Editable or field-like data-entry surfaces.";
-        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer"];
+        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow"];
         readonly contracts: readonly ["control", "field", "trigger"];
     };
     readonly range: {

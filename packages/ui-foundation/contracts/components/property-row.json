@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "property-row",
+  "maturity": "preview",
+  "lists": {
+    "orientations": ["vertical", "horizontal"],
+    "sizes": ["sm", "md"],
+    "slots": [
+      "property-row",
+      "property-row-header",
+      "property-row-label",
+      "property-row-value",
+      "property-row-actions",
+      "property-row-control"
+    ],
+    "states": ["rest", "disabled"],
+    "visualArchetypes": ["field"]
+  },
+  "contract": {
+    "defaultOrientation": "vertical",
+    "defaultSize": "md",
+    "orientations": {
+      "$ref": "#/lists/orientations"
+    },
+    "sizes": {
+      "$ref": "#/lists/sizes"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

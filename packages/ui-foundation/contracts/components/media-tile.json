@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "media-tile",
+  "maturity": "preview",
+  "lists": {
+    "sizes": ["sm", "md"],
+    "slots": [
+      "media-tile",
+      "media-tile-button",
+      "media-tile-media",
+      "media-tile-caption",
+      "media-tile-label",
+      "media-tile-description",
+      "media-tile-actions"
+    ],
+    "states": ["rest", "pressed", "disabled"],
+    "visualArchetypes": ["toggle"]
+  },
+  "contract": {
+    "defaultSize": "md",
+    "sizes": {
+      "$ref": "#/lists/sizes"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

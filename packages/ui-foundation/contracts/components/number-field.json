@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "number-field",
+  "maturity": "preview",
+  "lists": {
+    "sizes": ["sm", "md"],
+    "slots": ["number-field"],
+    "states": ["rest"],
+    "visualArchetypes": ["field"]
+  },
+  "contract": {
+    "defaultSize": "md",
+    "sizes": {
+      "$ref": "#/lists/sizes"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

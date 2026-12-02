@@ -151,6 +151,64 @@
   }
 }
 
+/* resizable: the edge between a column and the main region. It takes no room
+   (its negative margins give back the column gap it would add) and shows a
+   line on hover, while dragged and on keyboard focus. Shown where its column is. */
+.a63-AppView-resize-handle {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex: none;
+  inline-size: 0;
+  margin-inline: calc(var(--a63-app-view-column-gap, 0px) / -2);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.a63-AppView-resize-handle::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--a63-space-1));
+  inline-size: calc(2 * var(--a63-space-1));
+}
+
+.a63-AppView-resize-handle::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -1px;
+  inline-size: 2px;
+  background-color: transparent;
+  transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-AppView-resize-handle:hover::after,
+.a63-AppView-resize-handle:active::after {
+  background-color: var(--a63-border-input);
+}
+
+.a63-AppView-resize-handle:focus-visible {
+  outline: none;
+}
+
+.a63-AppView-resize-handle:focus-visible::before {
+  outline: var(--a63-control-focus-ring-width, 2px) solid var(--a63-focus-ring);
+  outline-offset: calc(-1 * var(--a63-control-focus-ring-width, 2px));
+}
+
+@media (min-width: 48rem) {
+  .a63-AppView[data-layout='window'] .a63-AppView-resize-handle[data-side='panel'] {
+    display: block;
+  }
+}
+
+@media (min-width: 64rem) {
+  .a63-AppView[data-layout='window'] .a63-AppView-resize-handle[data-side='aside'] {
+    display: block;
+  }
+}
+
 /* Window, inset: a padded window with the panel and main on rounded cards. */
 .a63-AppView[data-chrome='inset'] {
   gap: var(--a63-space-2);

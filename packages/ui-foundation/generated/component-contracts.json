@@ -292,7 +292,7 @@
       "source": "packages/ui-foundation/contracts/components/app-view.json",
       "exportName": "appViewContract",
       "maturity": "preview",
-      "description": "The full-window frame of a product view: the bar across the top, a side panel, the main region (the only part that scrolls), content floating over it, a bar docked at the bottom and bottom navigation. layout=\"window\" draws a desktop window, layout=\"phone\" a phone app screen. The side panel is 18rem wide; panelWidth (or --a63-app-view-panel-width) changes it. A window can add a rail before the panel (an icon column, 4rem, from md up) and an aside after the main region (a thread or details pane, 22rem, from lg up); topBarSpan=\"main\" starts the top bar after the rail and panel, which then run full height. A flush view splits its top bar and docked bar from the main region with a hairline; barDividers=\"hidden\" drops both, for a screen such as onboarding whose bars sit on the page. Each safe-area inset has one owner: the top bar takes the top inset (with no top bar, the first block of the main region pads itself); the tab bar takes the bottom inset, else the docked bar, else the main region; the root takes the inline insets. On iOS the frame is native structure (NavigationStack, toolbar, safeAreaInset with AtomActionBar and AtomTabRow), not a component; the top-bar slot is the native navigation bar for a plain back-and-title screen, and AtomAppBar (placed with .atomAppBar) for a bar the native one cannot draw: icon buttons floating over media, a search field across the bar, or a compact bar.",
+      "description": "The full-window frame of a product view: the bar across the top, a side panel, the main region (the only part that scrolls), content floating over it, a bar docked at the bottom and bottom navigation. layout=\"window\" draws a desktop window, layout=\"phone\" a phone app screen. The side panel is 18rem wide; panelWidth (or --a63-app-view-panel-width) changes it, and resizable lets people drag or arrow-key the panel's and the aside's edges, within bounds, optionally remembered under resizeStorageKey. A window can add a rail before the panel (an icon column, 4rem, from md up) and an aside after the main region (a thread or details pane, 22rem, from lg up); topBarSpan=\"main\" starts the top bar after the rail and panel, which then run full height. A flush view splits its top bar and docked bar from the main region with a hairline; barDividers=\"hidden\" drops both, for a screen such as onboarding whose bars sit on the page. Each safe-area inset has one owner: the top bar takes the top inset (with no top bar, the first block of the main region pads itself); the tab bar takes the bottom inset, else the docked bar, else the main region; the root takes the inline insets. On iOS the frame is native structure (NavigationStack, toolbar, safeAreaInset with AtomActionBar and AtomTabRow), not a component; the top-bar slot is the native navigation bar for a plain back-and-title screen, and AtomAppBar (placed with .atomAppBar) for a bar the native one cannot draw: icon buttons floating over media, a search field across the bar, or a compact bar.",
       "axes": [
         { "name": "layouts", "values": ["window", "phone"], "default": "window" },
         { "name": "chromes", "values": ["inset", "flush"], "default": "inset" },
@@ -310,6 +310,7 @@
         "app-view-main",
         "app-view-overlay",
         "app-view-aside",
+        "app-view-resize-handle",
         "app-view-bottom-bar",
         "app-view-tab-bar"
       ],
@@ -2416,6 +2417,24 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "media-tile": {
+      "source": "packages/ui-foundation/contracts/components/media-tile.json",
+      "exportName": "mediaTileContract",
+      "maturity": "preview",
+      "axes": [{ "name": "sizes", "values": ["sm", "md"], "default": "md" }],
+      "slots": [
+        "media-tile",
+        "media-tile-button",
+        "media-tile-media",
+        "media-tile-caption",
+        "media-tile-label",
+        "media-tile-description",
+        "media-tile-actions"
+      ],
+      "states": ["rest", "pressed", "disabled"],
+      "tokenSlots": [],
+      "visualArchetypes": ["toggle"]
+    },
     "menu": {
       "source": "packages/ui-foundation/contracts/components/menu.json",
       "exportName": "menuContract",
@@ -2619,6 +2638,16 @@
       "tokenSlots": [],
       "visualArchetypes": ["trigger", "overlay", "surface"]
     },
+    "number-field": {
+      "source": "packages/ui-foundation/contracts/components/number-field.json",
+      "exportName": "numberFieldContract",
+      "maturity": "preview",
+      "axes": [{ "name": "sizes", "values": ["sm", "md"], "default": "md" }],
+      "slots": ["number-field"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["field"]
+    },
     "pagination": {
       "source": "packages/ui-foundation/contracts/components/pagination.json",
       "exportName": "paginationContract",
@@ -2776,6 +2805,26 @@
       "states": ["rest"],
       "tokenSlots": [],
       "visualArchetypes": []
+    },
+    "property-row": {
+      "source": "packages/ui-foundation/contracts/components/property-row.json",
+      "exportName": "propertyRowContract",
+      "maturity": "preview",
+      "axes": [
+        { "name": "orientations", "values": ["vertical", "horizontal"], "default": "vertical" },
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" }
+      ],
+      "slots": [
+        "property-row",
+        "property-row-header",
+        "property-row-label",
+        "property-row-value",
+        "property-row-actions",
+        "property-row-control"
+      ],
+      "states": ["rest", "disabled"],
+      "tokenSlots": [],
+      "visualArchetypes": ["field"]
     },
     "radio": {
       "source": "packages/ui-foundation/contracts/components/radio.json",

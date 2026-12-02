@@ -1,3 +1,5 @@
+'use client'
+
 import {
   type AppViewBarDivider,
   type AppViewChrome,
@@ -5,9 +7,17 @@ import {
   type AppViewTopBarSpan,
   appViewContract,
 } from '@atom63/ui-foundation'
-import type * as React from 'react'
+import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import {
+  type AppViewResizeBounds,
+  AppViewResizeHandle,
+  type AppViewResizeSide,
+  useAppViewWidths,
+} from './app-view-resize'
+
+export type { AppViewResizeSide }
 
 export type AppViewProps = Omit<React.ComponentProps<'div'>, 'children'> & {
   /** The main region; it is the only part that scrolls. */
@@ -82,6 +92,26 @@ export type AppViewProps = Omit<React.ComponentProps<'div'>, 'children'> & {
   bottomBarLabel?: string
   /** Bottom navigation, such as the tab-bar block. It takes the bottom safe-area inset. */
   tabBar?: React.ReactNode
+  /**
+   * Let people resize the side panel and the aside by dragging their edge, or
+   * by focusing the edge and pressing the arrow keys (Shift for larger steps,
+   * Home and End for the bounds). A double click returns the default width.
+   * Windows only, where the column is shown.
+   */
+  resizable?: boolean
+  /** Bounds of a resizable side panel, in CSS pixels. Defaults to 192 to 512. */
+  panelMinWidth?: number
+  panelMaxWidth?: number
+  /** Bounds of a resizable aside, in CSS pixels. Defaults to 256 to 640. */
+  asideMinWidth?: number
+  asideMaxWidth?: number
+  /** Remember dragged widths in localStorage under this key. */
+  resizeStorageKey?: string
+  /** Called with a column's new width in CSS pixels after each change. */
+  onResize?: (side: AppViewResizeSide, width: number) => void
+  /** Accessible names of the resize edges. Default "Resize sidebar" and "Resize details". */
+  panelResizeLabel?: string
+  asideResizeLabel?: string
 }
 
 /*
@@ -96,6 +126,9 @@ export type AppViewProps = Omit<React.ComponentProps<'div'>, 'children'> & {
 export function AppView({
   aside,
   asideLabel = 'Details',
+  asideMaxWidth = 640,
+  asideMinWidth = 256,
+  asideResizeLabel = 'Resize details',
   asideWidth,
   barDividers = appViewContract.defaultBarDividers,
   bottomBar,
@@ -106,11 +139,17 @@ export function AppView({
   layout = appViewContract.defaultLayout,
   overlay,
   panel,
+  onResize,
   panelLabel = 'Sidebar',
+  panelMaxWidth = 512,
+  panelMinWidth = 192,
+  panelResizeLabel = 'Resize sidebar',
   panelWidth,
   rail,
   railLabel = 'Navigation',
   railWidth,
+  resizable = false,
+  resizeStorageKey,
   style,
   tabBar,
   topBar,
@@ -120,10 +159,29 @@ export function AppView({
   const bottomInset = tabBar ? 'tab-bar' : bottomBar ? 'bottom-bar' : 'main'
   const isWindow = layout === 'window'
   const spansMain = isWindow && topBarSpan === 'main'
+  const bounds = React.useMemo<Record<AppViewResizeSide, AppViewResizeBounds>>(
+    () => ({
+      panel: { min: panelMinWidth, max: panelMaxWidth },
+      aside: { min: asideMinWidth, max: asideMaxWidth },
+    }),
+    [asideMaxWidth, asideMinWidth, panelMaxWidth, panelMinWidth]
+  )
+  const { widths: dragged, setWidth } = useAppViewWidths(
+    resizable ? resizeStorageKey : undefined,
+    bounds,
+    onResize
+  )
+  const panelRef = React.useRef<HTMLElement | null>(null)
+  const asideRef = React.useRef<HTMLElement | null>(null)
+  const ids = React.useId()
+  const panelId = `${ids}-panel`
+  const asideId = `${ids}-aside`
+  const panelSize = resizable && dragged.panel !== undefined ? `${dragged.panel}px` : panelWidth
+  const asideSize = resizable && dragged.aside !== undefined ? `${dragged.aside}px` : asideWidth
   const widths = {
-    ...(panelWidth ? { '--a63-app-view-panel-width': panelWidth } : {}),
+    ...(panelSize ? { '--a63-app-view-panel-width': panelSize } : {}),
     ...(railWidth ? { '--a63-app-view-rail-width': railWidth } : {}),
-    ...(asideWidth ? { '--a63-app-view-aside-width': asideWidth } : {}),
+    ...(asideSize ? { '--a63-app-view-aside-width': asideSize } : {}),
   }
   const header = topBar ? <header data-slot="app-view-top-bar">{topBar}</header> : null
   const content = (
@@ -133,9 +191,26 @@ export function AppView({
         {children}
       </main>
       {overlay ? <div data-slot="app-view-overlay">{overlay}</div> : null}
+      {aside && isWindow && resizable ? (
+        <AppViewResizeHandle
+          bounds={bounds.aside}
+          columnRef={asideRef}
+          controls={asideId}
+          label={asideResizeLabel}
+          onWidthChange={width => setWidth('aside', width)}
+          side="aside"
+          width={dragged.aside}
+        />
+      ) : null}
       {aside && isWindow ? (
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it.
-        <aside aria-label={asideLabel} data-slot="app-view-aside" tabIndex={0}>
+        <aside
+          aria-label={asideLabel}
+          data-slot="app-view-aside"
+          id={asideId}
+          ref={asideRef}
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it.
+          tabIndex={0}
+        >
           {aside}
         </aside>
       ) : null}
@@ -150,6 +225,7 @@ export function AppView({
       data-bottom-inset={bottomInset}
       data-chrome={layout === 'phone' ? 'flush' : chrome}
       data-layout={layout}
+      data-resizable={resizable && isWindow ? '' : undefined}
       data-slot="app-view"
       data-top-bar-span={isWindow ? topBarSpan : undefined}
       style={Object.keys(widths).length ? { ...widths, ...style } : style}
@@ -164,10 +240,27 @@ export function AppView({
           </aside>
         ) : null}
         {panel && isWindow ? (
-          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it.
-          <aside aria-label={panelLabel} data-slot="app-view-panel" tabIndex={0}>
+          <aside
+            aria-label={panelLabel}
+            data-slot="app-view-panel"
+            id={panelId}
+            ref={panelRef}
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it.
+            tabIndex={0}
+          >
             {panel}
           </aside>
+        ) : null}
+        {panel && isWindow && resizable ? (
+          <AppViewResizeHandle
+            bounds={bounds.panel}
+            columnRef={panelRef}
+            controls={panelId}
+            label={panelResizeLabel}
+            onWidthChange={width => setWidth('panel', width)}
+            side="panel"
+            width={dragged.panel}
+          />
         ) : null}
         {spansMain ? (
           <div data-slot="app-view-content">

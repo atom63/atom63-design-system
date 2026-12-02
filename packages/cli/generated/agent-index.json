@@ -3819,6 +3819,11 @@
      "marqueeSlots",
      "marqueeStates",
      "marqueeVisualArchetypes",
+     "mediaTileContract",
+     "mediaTileSizes",
+     "mediaTileSlots",
+     "mediaTileStates",
+     "mediaTileVisualArchetypes",
      "menuButtonPattern",
      "menuContract",
      "menuItemVariants",
@@ -3843,6 +3848,11 @@
      "navigationMenuStateAliases",
      "navigationMenuStates",
      "navigationMenuVisualArchetypes",
+     "numberFieldContract",
+     "numberFieldSizes",
+     "numberFieldSlots",
+     "numberFieldStates",
+     "numberFieldVisualArchetypes",
      "osSystems",
      "paginationContract",
      "paginationLinkSizes",
@@ -3877,6 +3887,12 @@
      "progressiveBlurSlots",
      "progressiveBlurStates",
      "progressiveBlurVisualArchetypes",
+     "propertyRowContract",
+     "propertyRowOrientations",
+     "propertyRowSizes",
+     "propertyRowSlots",
+     "propertyRowStates",
+     "propertyRowVisualArchetypes",
      "radii",
      "radioContract",
      "radioIndicators",
@@ -4345,6 +4361,7 @@
      "LayeredSceneStage",
      "LoadMoreTrigger",
      "Marquee",
+     "MediaTile",
      "Menubar",
      "MenubarCheckboxItem",
      "MenubarContent",
@@ -4373,6 +4390,7 @@
      "NavigationMenuPositioner",
      "NavigationMenuTrigger",
      "NavigationMenuViewport",
+     "NumberField",
      "Pagination",
      "PaginationContent",
      "PaginationEllipsis",
@@ -4401,6 +4419,7 @@
      "ProgressTrack",
      "ProgressValue",
      "ProgressiveBlur",
+     "PropertyRow",
      "Radio",
      "RadioGroup",
      "RadioGroupItem",
@@ -6752,6 +6771,168 @@
       "description": "Persistent on/off or pressed controls.",
       "id": "toggle",
       "label": "Toggle controls"
+     }
+    ],
+    "axes": [
+     {
+      "name": "sizes",
+      "values": [
+       "sm",
+       "md"
+      ],
+      "default": "md"
+     }
+    ],
+    "exportName": "mediaTileContract",
+    "requiredParts": [],
+    "slots": [
+     "media-tile",
+     "media-tile-button",
+     "media-tile-media",
+     "media-tile-caption",
+     "media-tile-label",
+     "media-tile-description",
+     "media-tile-actions"
+    ],
+    "source": "packages/ui-foundation/contracts/components/media-tile.json",
+    "states": [
+     "rest",
+     "pressed",
+     "disabled"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "MediaTileProps"
+    ],
+    "values": [
+     "MediaTile"
+    ]
+   },
+   "group": {
+    "id": "forms-and-selection",
+    "title": "Forms and selection"
+   },
+   "guidance": [
+    "Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.",
+    "Pair controls with persistent labels and explain errors beside the affected field.",
+    "Validate focus visibility, disabled state, invalid state, and touch input together."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Media Tile",
+   "markdown": "# Media Tile\n\nMedia Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { MediaTile } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `MediaTile`\n\n**Types:** `MediaTileProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/media-tile.json` (`mediaTileContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md` | `md` |\n\n**Slots:** `media-tile`, `media-tile-button`, `media-tile-media`, `media-tile-caption`, `media-tile-label`, `media-tile-description`, `media-tile-actions`\n\n**States:** `rest`, `pressed`, `disabled`\n\n**Visual archetype:** Toggle controls — Persistent on/off or pressed controls.\n\n## Related components\n\n- [Toggle](/components/toggle)\n- [Card](/components/card)\n- [Panel Setting Button](/components/panel-setting-button)\n",
+   "related": [
+    "toggle",
+    "card",
+    "panel-setting-button"
+   ],
+   "route": "/components/media-tile",
+   "slug": "media-tile",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/media-tile/media-tile.stories.tsx",
+    "names": [
+     "Playground",
+     "Presets",
+     "ContactSheet",
+     "Sizes",
+     "States",
+     "Themes"
+    ],
+    "source": "import { mediaTileSizes, themes } from '@atom63/ui-foundation'\nimport { Button, MediaTile, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Eye } from 'lucide-react'\nimport { useState } from 'react'\n\n/* Story pictures are drawn from the category palette, as content with its own colours is. */\nfunction Swatch({ hue }: { hue: string }) {\n  return (\n    <svg aria-hidden viewBox=\"0 0 40 40\">\n      <rect fill={`var(--a63-category-${hue}-subtle)`} height=\"40\" width=\"40\" />\n      <circle cx=\"20\" cy=\"20\" fill={`var(--a63-category-${hue})`} r=\"11\" />\n    </svg>\n  )\n}\n\nconst presets = [\n  { id: 'forest', label: 'Forest', hue: 'green' },\n  { id: 'light', label: 'Light', hue: 'amber' },\n  { id: 'rain', label: 'Rain', hue: 'blue' },\n  { id: 'and', label: 'And', hue: 'red' },\n]\n\nconst meta = {\n  title: 'UI React/MediaTile',\n  component: MediaTile,\n  argTypes: {\n    size: { control: 'inline-radio', options: mediaTileSizes },\n  },\n  args: { label: 'Forest', media: <Swatch hue=\"green\" />, size: 'md' },\n} satisfies Meta<typeof MediaTile>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {\n  render: args => (\n    <div style={{ inlineSize: '10rem' }}>\n      <MediaTile {...args} />\n    </div>\n  ),\n}\n\n/** Presets: one chosen at a time. */\nexport const Presets: Story = {\n  render: () => {\n    const [chosen, setChosen] = useState('forest')\n    return (\n      <div\n        style={{\n          display: 'grid',\n          gap: 8,\n          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',\n          inlineSize: '22rem',\n        }}\n      >\n        {presets.map(preset => (\n          <MediaTile\n            key={preset.id}\n            label={preset.label}\n            media={<Swatch hue={preset.hue} />}\n            onPressedChange={() => setChosen(preset.id)}\n            pressed={chosen === preset.id}\n            size=\"sm\"\n          />\n        ))}\n      </div>\n    )\n  },\n}\n\n/** A contact sheet: portrait pictures, a second line and an action beside the caption. */\nexport const ContactSheet: Story = {\n  render: () => {\n    const [saved, setSaved] = useState<string[]>(['28177'])\n    return (\n      <div\n        style={{\n          display: 'grid',\n          gap: 8,\n          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',\n          inlineSize: '24rem',\n        }}\n      >\n        {['28176', '28177', '28178'].map((seed, index) => (\n          <MediaTile\n            actions={\n              <Button aria-label={`View ${seed}`} size=\"icon-xs\" tone=\"muted\" variant=\"ghost\">\n                <Eye aria-hidden />\n              </Button>\n            }\n            aspectRatio=\"3 / 4\"\n            description={saved.includes(seed) ? 'Saved' : 'Not saved'}\n            key={seed}\n            label={seed}\n            media={<Swatch hue={presets[index].hue} />}\n            onPressedChange={pressed =>\n              setSaved(current =>\n                pressed ? [...current, seed] : current.filter(item => item !== seed)\n              )\n            }\n            pressed={saved.includes(seed)}\n          />\n        ))}\n      </div>\n    )\n  },\n}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12, alignItems: 'end' }}>\n      {mediaTileSizes.map(size => (\n        <div key={size} style={{ inlineSize: size === 'sm' ? '6rem' : '9rem' }}>\n          <MediaTile label={`Forest ${size}`} media={<Swatch hue=\"green\" />} size={size} />\n        </div>\n      ))}\n    </div>\n  ),\n}\n\nexport const States: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(3, 8rem)' }}>\n      <MediaTile label=\"Rest\" media={<Swatch hue=\"green\" />} />\n      <MediaTile defaultPressed label=\"Pressed\" media={<Swatch hue=\"amber\" />} />\n      <MediaTile disabled label=\"Disabled\" media={<Swatch hue=\"blue\" />} />\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-page)',\n                display: 'flex',\n                gap: 8,\n                padding: '0.75rem',\n              }}\n            >\n              <div style={{ inlineSize: '8rem' }}>\n                <MediaTile label={`${theme} / ${mode}`} media={<Swatch hue=\"green\" />} />\n              </div>\n              <div style={{ inlineSize: '8rem' }}>\n                <MediaTile defaultPressed label=\"Pressed\" media={<Swatch hue=\"amber\" />} />\n              </div>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.",
+   "usage": "Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.",
+   "usageExports": [
+    "MediaTile"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Editable or field-like data-entry surfaces.",
+      "id": "field",
+      "label": "Field controls"
+     }
+    ],
+    "axes": [
+     {
+      "name": "sizes",
+      "values": [
+       "sm",
+       "md"
+      ],
+      "default": "md"
+     }
+    ],
+    "exportName": "numberFieldContract",
+    "requiredParts": [],
+    "slots": [
+     "number-field"
+    ],
+    "source": "packages/ui-foundation/contracts/components/number-field.json",
+    "states": [
+     "rest"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "NumberFieldProps"
+    ],
+    "values": [
+     "NumberField"
+    ]
+   },
+   "group": {
+    "id": "forms-and-selection",
+    "title": "Forms and selection"
+   },
+   "guidance": [
+    "Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.",
+    "Pair controls with persistent labels and explain errors beside the affected field.",
+    "Validate focus visibility, disabled state, invalid state, and touch input together."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Number Field",
+   "markdown": "# Number Field\n\nNumber Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { NumberField } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `NumberField`\n\n**Types:** `NumberFieldProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/number-field.json` (`numberFieldContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md` | `md` |\n\n**Slots:** `number-field`\n\n**States:** `rest`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.\n\n## Related components\n\n- [Input](/components/input)\n- [Slider](/components/slider)\n- [Field](/components/field)\n",
+   "related": [
+    "input",
+    "slider",
+    "field"
+   ],
+   "route": "/components/number-field",
+   "slug": "number-field",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/number-field/number-field.stories.tsx",
+    "names": [
+     "Playground",
+     "WithLabel",
+     "Sizes",
+     "WithoutSteppers",
+     "States",
+     "Themes"
+    ],
+    "source": "import { numberFieldSizes, themes } from '@atom63/ui-foundation'\nimport { Field, FieldLabel, NumberField, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst meta = {\n  title: 'UI React/NumberField',\n  component: NumberField,\n  argTypes: {\n    size: { control: 'inline-radio', options: numberFieldSizes },\n  },\n  args: { 'aria-label': 'Seed', defaultValue: 28176, min: 0, size: 'md' },\n} satisfies Meta<typeof NumberField>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {\n  render: args => (\n    <div style={{ inlineSize: '12rem' }}>\n      <NumberField {...args} />\n    </div>\n  ),\n}\n\n/** With a visible label, as a form field. */\nexport const WithLabel: Story = {\n  render: () => (\n    <div style={{ inlineSize: '12rem' }}>\n      <Field>\n        <FieldLabel htmlFor=\"number-field-count\">Count</FieldLabel>\n        <NumberField defaultValue={6} id=\"number-field-count\" max={48} min={1} />\n      </Field>\n    </div>\n  ),\n}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>\n      {numberFieldSizes.map(size => (\n        <div key={size} style={{ inlineSize: '10rem' }}>\n          <NumberField aria-label={`Value, ${size}`} defaultValue={12} size={size} />\n        </div>\n      ))}\n    </div>\n  ),\n}\n\n/** Without step buttons, for a dense row; arrow keys and the wheel still step. */\nexport const WithoutSteppers: Story = {\n  render: () => (\n    <div style={{ inlineSize: '6rem' }}>\n      <NumberField\n        aria-label=\"Scale\"\n        defaultValue={0.95}\n        showSteppers={false}\n        size=\"sm\"\n        step={0.05}\n      />\n    </div>\n  ),\n}\n\nexport const States: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12, inlineSize: '12rem' }}>\n      <NumberField aria-label=\"Disabled\" defaultValue={4} disabled />\n      <NumberField aria-label=\"Invalid\" defaultValue={400} invalid max={100} />\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-page)',\n                padding: '0.75rem',\n                inlineSize: '14rem',\n              }}\n            >\n              <NumberField aria-label={`${theme} / ${mode}`} defaultValue={28176} />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "Number Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.",
+   "usage": "Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.",
+   "usageExports": [
+    "NumberField"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Persistent on/off or pressed controls.",
+      "id": "toggle",
+      "label": "Toggle controls"
      },
      {
       "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
@@ -6819,6 +7000,95 @@
    "usage": "Use active state for a persistent choice and pass decorative icons with aria-hidden.",
    "usageExports": [
     "PanelSettingButton"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Editable or field-like data-entry surfaces.",
+      "id": "field",
+      "label": "Field controls"
+     }
+    ],
+    "axes": [
+     {
+      "name": "orientations",
+      "values": [
+       "vertical",
+       "horizontal"
+      ],
+      "default": "vertical"
+     },
+     {
+      "name": "sizes",
+      "values": [
+       "sm",
+       "md"
+      ],
+      "default": "md"
+     }
+    ],
+    "exportName": "propertyRowContract",
+    "requiredParts": [],
+    "slots": [
+     "property-row",
+     "property-row-header",
+     "property-row-label",
+     "property-row-value",
+     "property-row-actions",
+     "property-row-control"
+    ],
+    "source": "packages/ui-foundation/contracts/components/property-row.json",
+    "states": [
+     "rest",
+     "disabled"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "PropertyRowProps"
+    ],
+    "values": [
+     "PropertyRow"
+    ]
+   },
+   "group": {
+    "id": "forms-and-selection",
+    "title": "Forms and selection"
+   },
+   "guidance": [
+    "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
+    "Pair controls with persistent labels and explain errors beside the affected field.",
+    "Validate focus visibility, disabled state, invalid state, and touch input together."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Property Row",
+   "markdown": "# Property Row\n\nProperty Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { PropertyRow } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `PropertyRow`\n\n**Types:** `PropertyRowProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/property-row.json` (`propertyRowContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `orientations` | `vertical`, `horizontal` | `vertical` |\n| `sizes` | `sm`, `md` | `md` |\n\n**Slots:** `property-row`, `property-row-header`, `property-row-label`, `property-row-value`, `property-row-actions`, `property-row-control`\n\n**States:** `rest`, `disabled`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.\n\n## Related components\n\n- [Field](/components/field)\n- [Slider](/components/slider)\n- [Number Field](/components/number-field)\n",
+   "related": [
+    "field",
+    "slider",
+    "number-field"
+   ],
+   "route": "/components/property-row",
+   "slug": "property-row",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/property-row/property-row.stories.tsx",
+    "names": [
+     "Playground",
+     "Inspector",
+     "Sizes",
+     "Themes"
+    ],
+    "source": "import { propertyRowOrientations, propertyRowSizes, themes } from '@atom63/ui-foundation'\nimport {\n  Button,\n  NumberField,\n  PropertyRow,\n  Select,\n  SelectItem,\n  SelectPopup,\n  SelectTrigger,\n  SelectValue,\n  Slider,\n  Switch,\n  UIProvider,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Diamond, RotateCcw, SlidersHorizontal } from 'lucide-react'\n\nconst meta = {\n  title: 'UI React/PropertyRow',\n  component: PropertyRow,\n  argTypes: {\n    orientation: { control: 'inline-radio', options: propertyRowOrientations },\n    size: { control: 'inline-radio', options: propertyRowSizes },\n  },\n  args: { label: 'Detail', orientation: 'vertical', size: 'md' },\n} satisfies Meta<typeof PropertyRow>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nfunction KeyframeButton() {\n  return (\n    <Button aria-label=\"Add keyframe\" size=\"icon-xs\" tone=\"muted\" variant=\"ghost\">\n      <Diamond aria-hidden />\n    </Button>\n  )\n}\n\nexport const Playground: Story = {\n  render: args => (\n    <div style={{ inlineSize: '18rem' }}>\n      <PropertyRow {...args} actions={<KeyframeButton />} icon={<SlidersHorizontal />} value=\"44\">\n        <Slider aria-label=\"Detail\" defaultValue={44} max={64} min={8} />\n      </PropertyRow>\n    </div>\n  ),\n}\n\n/** An inspector: rows of different controls share their edges. */\nexport const Inspector: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 16, inlineSize: '18rem' }}>\n      <PropertyRow\n        actions={<KeyframeButton />}\n        icon={<SlidersHorizontal />}\n        label=\"Scale\"\n        value=\"0.95\"\n      >\n        <Slider aria-label=\"Scale\" defaultValue={0.95} max={1.4} min={0.4} step={0.05} />\n      </PropertyRow>\n      <PropertyRow actions={<KeyframeButton />} label=\"Mode\" labelFor=\"property-row-mode\">\n        <Select\n          defaultValue=\"coverage\"\n          items={[\n            { value: 'coverage', label: 'Coverage' },\n            { value: 'outline', label: 'Outline' },\n          ]}\n        >\n          <SelectTrigger id=\"property-row-mode\" size=\"sm\">\n            <SelectValue />\n          </SelectTrigger>\n          <SelectPopup>\n            <SelectItem value=\"coverage\">Coverage</SelectItem>\n            <SelectItem value=\"outline\">Outline</SelectItem>\n          </SelectPopup>\n        </Select>\n      </PropertyRow>\n      <PropertyRow label=\"Seed\" labelFor=\"property-row-seed\" orientation=\"horizontal\">\n        <NumberField defaultValue={28176} id=\"property-row-seed\" min={0} size=\"sm\" />\n      </PropertyRow>\n      <PropertyRow label=\"Grid overlay\" labelFor=\"property-row-grid\" orientation=\"horizontal\">\n        <Switch id=\"property-row-grid\" />\n      </PropertyRow>\n      <PropertyRow\n        actions={\n          <Button aria-label=\"Reset threshold\" size=\"icon-xs\" tone=\"muted\" variant=\"ghost\">\n            <RotateCcw aria-hidden />\n          </Button>\n        }\n        disabled\n        label=\"Threshold\"\n        value=\"0.50\"\n      >\n        <Slider aria-label=\"Threshold\" defaultValue={0.5} disabled max={1} min={0} step={0.01} />\n      </PropertyRow>\n    </div>\n  ),\n}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 16, inlineSize: '18rem' }}>\n      {propertyRowSizes.map(size => (\n        <PropertyRow key={size} label={`Density (${size})`} size={size} value=\"0.40\">\n          <Slider aria-label={`Density (${size})`} defaultValue={0.4} max={1} min={0} step={0.01} />\n        </PropertyRow>\n      ))}\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-page)',\n                padding: '0.75rem',\n                inlineSize: '18rem',\n              }}\n            >\n              <PropertyRow actions={<KeyframeButton />} label={`${theme} / ${mode}`} value=\"44\">\n                <Slider aria-label={`${theme} / ${mode}`} defaultValue={44} max={64} min={8} />\n              </PropertyRow>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "Property Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.",
+   "usage": "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
+   "usageExports": [
+    "PropertyRow"
    ]
   },
   {
@@ -11308,6 +11578,7 @@
      "app-view-main",
      "app-view-overlay",
      "app-view-aside",
+     "app-view-resize-handle",
      "app-view-bottom-bar",
      "app-view-tab-bar"
     ],
@@ -11334,7 +11605,7 @@
    ],
    "importPath": "@atom63/ui-react/layout",
    "label": "App View",
-   "markdown": "# App View\n\nA full-window app frame: a top bar, an icon rail, a side panel, the scrolling main region, a details aside and docked bars, for a window or a phone screen.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Wrap a product view that has no site header or footer; pass layout=\"phone\" for a phone app screen. A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region. For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height).\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { AppView } from '@atom63/ui-react/layout'\n```\n\n## API surface\n\n**Values:** `AppView`\n\n**Types:** `AppViewProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/app-view.json` (`appViewContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `layouts` | `window`, `phone` | `window` |\n| `chromes` | `inset`, `flush` | `inset` |\n| `topBarSpans` | `window`, `main` | `window` |\n| `barDividers` | `visible`, `hidden` | — |\n| `barDividerss` | `visible`, `hidden` | `visible` |\n\n**Slots:** `app-view`, `app-view-top-bar`, `app-view-body`, `app-view-rail`, `app-view-panel`, `app-view-content`, `app-view-main`, `app-view-overlay`, `app-view-aside`, `app-view-bottom-bar`, `app-view-tab-bar`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Sidebar](/components/sidebar)\n- [Tabs](/components/tabs)\n",
+   "markdown": "# App View\n\nA full-window app frame: a top bar, an icon rail, a side panel, the scrolling main region, a details aside and docked bars, for a window or a phone screen.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Wrap a product view that has no site header or footer; pass layout=\"phone\" for a phone app screen. A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region. For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height).\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { AppView } from '@atom63/ui-react/layout'\n```\n\n## API surface\n\n**Values:** `AppView`\n\n**Types:** `AppViewProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/app-view.json` (`appViewContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `layouts` | `window`, `phone` | `window` |\n| `chromes` | `inset`, `flush` | `inset` |\n| `topBarSpans` | `window`, `main` | `window` |\n| `barDividers` | `visible`, `hidden` | — |\n| `barDividerss` | `visible`, `hidden` | `visible` |\n\n**Slots:** `app-view`, `app-view-top-bar`, `app-view-body`, `app-view-rail`, `app-view-panel`, `app-view-content`, `app-view-main`, `app-view-overlay`, `app-view-aside`, `app-view-resize-handle`, `app-view-bottom-bar`, `app-view-tab-bar`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Sidebar](/components/sidebar)\n- [Tabs](/components/tabs)\n",
    "related": [
     "sidebar",
     "tabs"
@@ -11353,10 +11624,11 @@
      "PhoneWithOverlay",
      "WithRail",
      "WithAside",
+     "Resizable",
      "TopBarOverMain",
      "RailPanelAndAside"
     ],
-    "source": "import { Button, Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@atom63/ui-react'\nimport { AppView } from '@atom63/ui-react/layout'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport {\n  ArrowDown,\n  Bell,\n  Hash,\n  House,\n  Inbox,\n  Library,\n  Play,\n  Search,\n  Settings,\n  SkipForward,\n} from 'lucide-react'\n\nconst meta = {\n  title: 'UI React/AppView',\n  component: AppView,\n  parameters: { layout: 'fullscreen' },\n} satisfies Meta<typeof AppView>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst tracks = Array.from({ length: 24 }, (_, index) => ({\n  length: `${2 + (index % 3)}:${String(10 + ((index * 7) % 50)).padStart(2, '0')}`,\n  title: `Track ${index + 1}`,\n}))\n\nfunction TrackList() {\n  return (\n    <ItemGroup>\n      {tracks.map(track => (\n        <Item key={track.title} size=\"sm\">\n          <ItemContent>\n            <ItemTitle>{track.title}</ItemTitle>\n            <ItemDescription>{track.length}</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n\nfunction TopBar() {\n  return (\n    <>\n      <Button aria-label=\"Home\" size=\"icon\" tone=\"muted\" variant=\"ghost\">\n        <House aria-hidden />\n      </Button>\n      <span className=\"font-semibold\">Library</span>\n      <Button\n        aria-label=\"Notifications\"\n        className=\"ms-auto\"\n        size=\"icon\"\n        tone=\"muted\"\n        variant=\"ghost\"\n      >\n        <Bell aria-hidden />\n      </Button>\n    </>\n  )\n}\n\nfunction Player() {\n  return (\n    <>\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-medium\">First light</p>\n        <p className=\"truncate text-xs text-muted-foreground\">Mara Vale</p>\n      </div>\n      <Button aria-label=\"Play\" size=\"icon\" variant=\"primary\">\n        <Play aria-hidden />\n      </Button>\n      <Button aria-label=\"Next track\" size=\"icon\" tone=\"muted\" variant=\"ghost\">\n        <SkipForward aria-hidden />\n      </Button>\n    </>\n  )\n}\n\nfunction TabBar() {\n  const tabs = [\n    { icon: <House aria-hidden />, label: 'Home' },\n    { icon: <Search aria-hidden />, label: 'Search' },\n    { icon: <Library aria-hidden />, label: 'Library' },\n  ]\n  return (\n    <nav aria-label=\"Main\" className=\"border-t border-border\">\n      <ul className=\"flex\">\n        {tabs.map(tab => (\n          <li className=\"flex-1\" key={tab.label}>\n            <a\n              aria-current={tab.label === 'Library' ? 'page' : undefined}\n              className=\"flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring\"\n              href={`#${tab.label.toLowerCase()}`}\n            >\n              {tab.icon}\n              {tab.label}\n            </a>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  )\n}\n\nconst panel = (\n  <ItemGroup>\n    {['Morning rotation', 'Quiet hours', 'Late drive'].map(title => (\n      <Item key={title} size=\"xs\">\n        <ItemContent>\n          <ItemTitle>{title}</ItemTitle>\n        </ItemContent>\n      </Item>\n    ))}\n  </ItemGroup>\n)\n\n/*\n * The frame's two promises, checked with emulated safe-area insets: the main\n * region scrolls and the frame around it does not, and each inset lands on\n * exactly one owner.\n */\nfunction checkFrame(\n  canvasElement: HTMLElement,\n  expected: { bottom: 'tab-bar' | 'bottom-bar' | 'main'; top: 'top-bar' | null }\n) {\n  const root = canvasElement.querySelector<HTMLElement>('[data-slot=\"app-view\"]')\n  if (!root) throw new Error('Expected the AppView root')\n  const part = (slot: string) => root.querySelector<HTMLElement>(`[data-slot=\"app-view-${slot}\"]`)\n  const insets = { bottom: '31px', inline: '13px', top: '29px' }\n  root.style.setProperty('--a63-safe-area-top', insets.top)\n  root.style.setProperty('--a63-safe-area-bottom', insets.bottom)\n  root.style.setProperty('--a63-safe-area-left', insets.inline)\n  root.style.setProperty('--a63-safe-area-right', insets.inline)\n  try {\n    const main = part('main')\n    if (!main || main.scrollHeight <= main.clientHeight) {\n      throw new Error('Expected the main region to overflow and scroll')\n    }\n    const scrollers = [root, ...root.querySelectorAll<HTMLElement>('*')].filter(element =>\n      ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)\n    )\n    const allowed = new Set([main, part('rail'), part('panel'), part('aside')])\n    if (scrollers.some(element => !allowed.has(element)) || !scrollers.includes(main)) {\n      throw new Error(`Expected only the main region (and the rail, panel and aside) to scroll`)\n    }\n    if (root.scrollHeight > root.clientHeight) throw new Error('Expected the frame not to scroll')\n\n    const edges = ['top-bar', 'main', 'bottom-bar', 'tab-bar'] as const\n    const owners = (property: 'paddingTop' | 'paddingBottom', value: string) =>\n      edges.filter(slot => {\n        const element = part(slot)\n        return element ? getComputedStyle(element)[property] === value : false\n      })\n    const top = owners('paddingTop', insets.top)\n    if (top.join() !== (expected.top ?? '')) {\n      throw new Error(`Expected the top inset on ${expected.top ?? 'nothing'}, got ${top.join()}`)\n    }\n    const bottom = owners('paddingBottom', insets.bottom)\n    if (bottom.join() !== expected.bottom) {\n      throw new Error(`Expected the bottom inset on ${expected.bottom}, got ${bottom.join()}`)\n    }\n    const style = getComputedStyle(root)\n    if (style.paddingInlineStart !== insets.inline || style.paddingInlineEnd !== insets.inline) {\n      throw new Error('Expected the root to take the inline insets')\n    }\n  } finally {\n    for (const edge of ['top', 'bottom', 'left', 'right']) {\n      root.style.removeProperty(`--a63-safe-area-${edge}`)\n    }\n  }\n}\n\nfunction Rail() {\n  const items = [\n    { icon: <House aria-hidden />, label: 'Home' },\n    { icon: <Inbox aria-hidden />, label: 'Inbox' },\n    { icon: <Hash aria-hidden />, label: 'Channels' },\n    { icon: <Settings aria-hidden />, label: 'Settings' },\n  ]\n  return (\n    <nav aria-label=\"Workspace\" className=\"flex flex-col items-center gap-1\">\n      {items.map(item => (\n        <Button aria-label={item.label} key={item.label} size=\"icon\" tone=\"muted\" variant=\"ghost\">\n          {item.icon}\n        </Button>\n      ))}\n    </nav>\n  )\n}\n\nconst thread = (\n  <ItemGroup>\n    {['Reply from Ada', 'Reply from Lin', 'Reply from Sam'].map(title => (\n      <Item key={title} size=\"sm\">\n        <ItemContent>\n          <ItemTitle>{title}</ItemTitle>\n          <ItemDescription>Sounds good, shipping it today.</ItemDescription>\n        </ItemContent>\n      </Item>\n    ))}\n  </ItemGroup>\n)\n\n/* A desktop window: a top bar, a side panel and the main region on rounded cards, and a docked player. */\nexport const Playground: Story = {\n  args: {\n    bottomBar: <Player />,\n    children: <TrackList />,\n    panel,\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* chrome=\"flush\": the columns run to the window edges, split by borders. */\nexport const Flush: Story = {\n  args: { ...Playground.args, chrome: 'flush' },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* A phone screen with a top bar and the tab bar: the tab bar takes the bottom inset. */\nexport const PhoneWithTabBar: Story = {\n  args: {\n    children: <TrackList />,\n    layout: 'phone',\n    tabBar: <TabBar />,\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'tab-bar', top: 'top-bar' }),\n}\n\n/*\n * A phone screen with no top bar and a docked bar: the content reaches the top\n * edge (its first block pads itself), and the docked bar takes the bottom inset.\n */\nexport const PhoneWithDockedBar: Story = {\n  args: {\n    bottomBar: <Player />,\n    children: <TrackList />,\n    layout: 'phone',\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: null }),\n}\n\n/*\n * barDividers=\"hidden\": the top bar and the docked bar sit on the page with no\n * hairline, for a screen such as onboarding.\n */\nexport const PhoneWithoutBarDividers: Story = {\n  args: {\n    barDividers: 'hidden',\n    bottomBar: <Player />,\n    children: <TrackList />,\n    layout: 'phone',\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/*\n * A phone screen with a docked bar, the tab bar and an overlay: the overlay\n * floats over the end of the main region, above the docked bar, and does not scroll.\n */\nexport const PhoneWithOverlay: Story = {\n  args: {\n    bottomBar: <Player />,\n    children: <TrackList />,\n    layout: 'phone',\n    overlay: (\n      <Button aria-label=\"Scroll to the bottom\" shape=\"round\" size=\"icon\" variant=\"raised\">\n        <ArrowDown aria-hidden />\n      </Button>\n    ),\n    tabBar: <TabBar />,\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'tab-bar', top: 'top-bar' }),\n}\n\n/* rail: an icon column before the side panel, from md up. */\nexport const WithRail: Story = {\n  args: { ...Playground.args, rail: <Rail /> },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* aside: a details pane after the main region, from lg up. */\nexport const WithAside: Story = {\n  args: { ...Playground.args, aside: thread, asideLabel: 'Thread' },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* topBarSpan=\"main\": the top bar starts after the panel, which runs the full height. */\nexport const TopBarOverMain: Story = {\n  args: { ...Playground.args, chrome: 'flush', topBarSpan: 'main' },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* All of it, as in a team chat: a workspace rail, channels, the conversation and a thread. */\nexport const RailPanelAndAside: Story = {\n  args: {\n    aside: thread,\n    asideLabel: 'Thread',\n    chrome: 'flush',\n    children: <TrackList />,\n    panel,\n    panelLabel: 'Channels',\n    rail: <Rail />,\n    topBar: <TopBar />,\n    topBarSpan: 'main',\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'main', top: 'top-bar' }),\n}\n"
+    "source": "import { Button, Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@atom63/ui-react'\nimport { AppView } from '@atom63/ui-react/layout'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport {\n  ArrowDown,\n  Bell,\n  Hash,\n  House,\n  Inbox,\n  Library,\n  Play,\n  Search,\n  Settings,\n  SkipForward,\n} from 'lucide-react'\n\nconst meta = {\n  title: 'UI React/AppView',\n  component: AppView,\n  parameters: { layout: 'fullscreen' },\n} satisfies Meta<typeof AppView>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst tracks = Array.from({ length: 24 }, (_, index) => ({\n  length: `${2 + (index % 3)}:${String(10 + ((index * 7) % 50)).padStart(2, '0')}`,\n  title: `Track ${index + 1}`,\n}))\n\nfunction TrackList() {\n  return (\n    <ItemGroup>\n      {tracks.map(track => (\n        <Item key={track.title} size=\"sm\">\n          <ItemContent>\n            <ItemTitle>{track.title}</ItemTitle>\n            <ItemDescription>{track.length}</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n\nfunction TopBar() {\n  return (\n    <>\n      <Button aria-label=\"Home\" size=\"icon\" tone=\"muted\" variant=\"ghost\">\n        <House aria-hidden />\n      </Button>\n      <span className=\"font-semibold\">Library</span>\n      <Button\n        aria-label=\"Notifications\"\n        className=\"ms-auto\"\n        size=\"icon\"\n        tone=\"muted\"\n        variant=\"ghost\"\n      >\n        <Bell aria-hidden />\n      </Button>\n    </>\n  )\n}\n\nfunction Player() {\n  return (\n    <>\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-medium\">First light</p>\n        <p className=\"truncate text-xs text-muted-foreground\">Mara Vale</p>\n      </div>\n      <Button aria-label=\"Play\" size=\"icon\" variant=\"primary\">\n        <Play aria-hidden />\n      </Button>\n      <Button aria-label=\"Next track\" size=\"icon\" tone=\"muted\" variant=\"ghost\">\n        <SkipForward aria-hidden />\n      </Button>\n    </>\n  )\n}\n\nfunction TabBar() {\n  const tabs = [\n    { icon: <House aria-hidden />, label: 'Home' },\n    { icon: <Search aria-hidden />, label: 'Search' },\n    { icon: <Library aria-hidden />, label: 'Library' },\n  ]\n  return (\n    <nav aria-label=\"Main\" className=\"border-t border-border\">\n      <ul className=\"flex\">\n        {tabs.map(tab => (\n          <li className=\"flex-1\" key={tab.label}>\n            <a\n              aria-current={tab.label === 'Library' ? 'page' : undefined}\n              className=\"flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring\"\n              href={`#${tab.label.toLowerCase()}`}\n            >\n              {tab.icon}\n              {tab.label}\n            </a>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  )\n}\n\nconst panel = (\n  <ItemGroup>\n    {['Morning rotation', 'Quiet hours', 'Late drive'].map(title => (\n      <Item key={title} size=\"xs\">\n        <ItemContent>\n          <ItemTitle>{title}</ItemTitle>\n        </ItemContent>\n      </Item>\n    ))}\n  </ItemGroup>\n)\n\n/*\n * The frame's two promises, checked with emulated safe-area insets: the main\n * region scrolls and the frame around it does not, and each inset lands on\n * exactly one owner.\n */\nfunction checkFrame(\n  canvasElement: HTMLElement,\n  expected: { bottom: 'tab-bar' | 'bottom-bar' | 'main'; top: 'top-bar' | null }\n) {\n  const root = canvasElement.querySelector<HTMLElement>('[data-slot=\"app-view\"]')\n  if (!root) throw new Error('Expected the AppView root')\n  const part = (slot: string) => root.querySelector<HTMLElement>(`[data-slot=\"app-view-${slot}\"]`)\n  const insets = { bottom: '31px', inline: '13px', top: '29px' }\n  root.style.setProperty('--a63-safe-area-top', insets.top)\n  root.style.setProperty('--a63-safe-area-bottom', insets.bottom)\n  root.style.setProperty('--a63-safe-area-left', insets.inline)\n  root.style.setProperty('--a63-safe-area-right', insets.inline)\n  try {\n    const main = part('main')\n    if (!main || main.scrollHeight <= main.clientHeight) {\n      throw new Error('Expected the main region to overflow and scroll')\n    }\n    const scrollers = [root, ...root.querySelectorAll<HTMLElement>('*')].filter(element =>\n      ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)\n    )\n    const allowed = new Set([main, part('rail'), part('panel'), part('aside')])\n    if (scrollers.some(element => !allowed.has(element)) || !scrollers.includes(main)) {\n      throw new Error(`Expected only the main region (and the rail, panel and aside) to scroll`)\n    }\n    if (root.scrollHeight > root.clientHeight) throw new Error('Expected the frame not to scroll')\n\n    const edges = ['top-bar', 'main', 'bottom-bar', 'tab-bar'] as const\n    const owners = (property: 'paddingTop' | 'paddingBottom', value: string) =>\n      edges.filter(slot => {\n        const element = part(slot)\n        return element ? getComputedStyle(element)[property] === value : false\n      })\n    const top = owners('paddingTop', insets.top)\n    if (top.join() !== (expected.top ?? '')) {\n      throw new Error(`Expected the top inset on ${expected.top ?? 'nothing'}, got ${top.join()}`)\n    }\n    const bottom = owners('paddingBottom', insets.bottom)\n    if (bottom.join() !== expected.bottom) {\n      throw new Error(`Expected the bottom inset on ${expected.bottom}, got ${bottom.join()}`)\n    }\n    const style = getComputedStyle(root)\n    if (style.paddingInlineStart !== insets.inline || style.paddingInlineEnd !== insets.inline) {\n      throw new Error('Expected the root to take the inline insets')\n    }\n  } finally {\n    for (const edge of ['top', 'bottom', 'left', 'right']) {\n      root.style.removeProperty(`--a63-safe-area-${edge}`)\n    }\n  }\n}\n\nfunction Rail() {\n  const items = [\n    { icon: <House aria-hidden />, label: 'Home' },\n    { icon: <Inbox aria-hidden />, label: 'Inbox' },\n    { icon: <Hash aria-hidden />, label: 'Channels' },\n    { icon: <Settings aria-hidden />, label: 'Settings' },\n  ]\n  return (\n    <nav aria-label=\"Workspace\" className=\"flex flex-col items-center gap-1\">\n      {items.map(item => (\n        <Button aria-label={item.label} key={item.label} size=\"icon\" tone=\"muted\" variant=\"ghost\">\n          {item.icon}\n        </Button>\n      ))}\n    </nav>\n  )\n}\n\nconst thread = (\n  <ItemGroup>\n    {['Reply from Ada', 'Reply from Lin', 'Reply from Sam'].map(title => (\n      <Item key={title} size=\"sm\">\n        <ItemContent>\n          <ItemTitle>{title}</ItemTitle>\n          <ItemDescription>Sounds good, shipping it today.</ItemDescription>\n        </ItemContent>\n      </Item>\n    ))}\n  </ItemGroup>\n)\n\n/* A desktop window: a top bar, a side panel and the main region on rounded cards, and a docked player. */\nexport const Playground: Story = {\n  args: {\n    bottomBar: <Player />,\n    children: <TrackList />,\n    panel,\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* chrome=\"flush\": the columns run to the window edges, split by borders. */\nexport const Flush: Story = {\n  args: { ...Playground.args, chrome: 'flush' },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* A phone screen with a top bar and the tab bar: the tab bar takes the bottom inset. */\nexport const PhoneWithTabBar: Story = {\n  args: {\n    children: <TrackList />,\n    layout: 'phone',\n    tabBar: <TabBar />,\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'tab-bar', top: 'top-bar' }),\n}\n\n/*\n * A phone screen with no top bar and a docked bar: the content reaches the top\n * edge (its first block pads itself), and the docked bar takes the bottom inset.\n */\nexport const PhoneWithDockedBar: Story = {\n  args: {\n    bottomBar: <Player />,\n    children: <TrackList />,\n    layout: 'phone',\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: null }),\n}\n\n/*\n * barDividers=\"hidden\": the top bar and the docked bar sit on the page with no\n * hairline, for a screen such as onboarding.\n */\nexport const PhoneWithoutBarDividers: Story = {\n  args: {\n    barDividers: 'hidden',\n    bottomBar: <Player />,\n    children: <TrackList />,\n    layout: 'phone',\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/*\n * A phone screen with a docked bar, the tab bar and an overlay: the overlay\n * floats over the end of the main region, above the docked bar, and does not scroll.\n */\nexport const PhoneWithOverlay: Story = {\n  args: {\n    bottomBar: <Player />,\n    children: <TrackList />,\n    layout: 'phone',\n    overlay: (\n      <Button aria-label=\"Scroll to the bottom\" shape=\"round\" size=\"icon\" variant=\"raised\">\n        <ArrowDown aria-hidden />\n      </Button>\n    ),\n    tabBar: <TabBar />,\n    topBar: <TopBar />,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'tab-bar', top: 'top-bar' }),\n}\n\n/* rail: an icon column before the side panel, from md up. */\nexport const WithRail: Story = {\n  args: { ...Playground.args, rail: <Rail /> },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* aside: a details pane after the main region, from lg up. */\nexport const WithAside: Story = {\n  args: { ...Playground.args, aside: thread, asideLabel: 'Thread' },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* resizable: drag the edge of the panel or the aside, or focus it and use the arrow keys. */\nexport const Resizable: Story = {\n  args: {\n    ...Playground.args,\n    aside: thread,\n    asideLabel: 'Thread',\n    chrome: 'flush',\n    resizable: true,\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* topBarSpan=\"main\": the top bar starts after the panel, which runs the full height. */\nexport const TopBarOverMain: Story = {\n  args: { ...Playground.args, chrome: 'flush', topBarSpan: 'main' },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),\n}\n\n/* All of it, as in a team chat: a workspace rail, channels, the conversation and a thread. */\nexport const RailPanelAndAside: Story = {\n  args: {\n    aside: thread,\n    asideLabel: 'Thread',\n    chrome: 'flush',\n    children: <TrackList />,\n    panel,\n    panelLabel: 'Channels',\n    rail: <Rail />,\n    topBar: <TopBar />,\n    topBarSpan: 'main',\n  },\n  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'main', top: 'top-bar' }),\n}\n"
    },
    "summary": "A full-window app frame: a top bar, an icon rail, a side panel, the scrolling main region, a details aside and docked bars, for a window or a phone screen.",
    "usage": "Wrap a product view that has no site header or footer; pass layout=\"phone\" for a phone app screen. A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region. For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height).",

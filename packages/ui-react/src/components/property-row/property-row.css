@@ -1,0 +1,107 @@
+/*
+ * PropertyRow recipe — the FIELD archetype in an inspector. Reads the control
+ * ramp's sm / md font sizes and the space scale; no border or fill of its own,
+ * since the panel owns the edge. The value is tabular so a column of rows
+ * keeps its figures aligned. Logical directions only.
+ */
+
+.a63-PropertyRow {
+  --property-row-gap: var(--a63-space-2);
+  --property-row-font-size: var(--a63-control-font-size-md);
+
+  display: grid;
+  gap: var(--property-row-gap);
+  min-width: 0;
+  color: var(--a63-text-primary);
+  font-size: var(--property-row-font-size);
+}
+
+.a63-PropertyRow[data-size='sm'] {
+  --property-row-gap: var(--a63-space-1_5);
+  --property-row-font-size: var(--a63-control-font-size-sm);
+}
+
+.a63-PropertyRow-header {
+  display: flex;
+  align-items: center;
+  gap: var(--a63-space-2);
+  min-width: 0;
+  min-height: calc(var(--a63-control-height-xs) * var(--a63-density-scale, 1));
+}
+
+.a63-PropertyRow-label {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--a63-space-1_5);
+  min-width: 0;
+  color: var(--a63-text-primary);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.a63-PropertyRow-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-PropertyRow-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--a63-text-secondary);
+}
+
+.a63-PropertyRow-icon > svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.a63-PropertyRow-value {
+  flex: none;
+  color: var(--a63-text-secondary);
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.a63-PropertyRow-actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--a63-space-0_5);
+  margin-inline-end: calc(-1 * var(--a63-space-1));
+}
+
+.a63-PropertyRow-control {
+  display: flex;
+  align-items: center;
+  gap: var(--a63-space-2);
+  min-width: 0;
+}
+
+.a63-PropertyRow-control > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Horizontal: label, then the control, then value and actions, on one line. */
+.a63-PropertyRow[data-orientation='horizontal'] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+}
+
+.a63-PropertyRow[data-orientation='horizontal'] .a63-PropertyRow-control {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.a63-PropertyRow[data-orientation='horizontal'] .a63-PropertyRow-header {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.a63-PropertyRow[data-disabled] .a63-PropertyRow-label,
+.a63-PropertyRow[data-disabled] .a63-PropertyRow-value {
+  color: var(--a63-text-tertiary);
+}

@@ -43,7 +43,7 @@ export const visualArchetypes = {
     id: 'toggle',
     label: 'Toggle controls',
     description: 'Persistent on/off or pressed controls.',
-    components: ['Toggle', 'ToggleGroup'],
+    components: ['Toggle', 'ToggleGroup', 'MediaTile'],
     contracts: ['control', 'toggle', 'segment'],
   },
   choice: {
@@ -65,6 +65,8 @@ export const visualArchetypes = {
       'AutocompleteInput',
       'Form',
       'ChatComposer',
+      'NumberField',
+      'PropertyRow',
     ],
     contracts: ['control', 'field', 'trigger'],
   },

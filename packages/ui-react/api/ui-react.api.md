@@ -108,6 +108,7 @@ import { LoadMoreTriggerState } from '@atom63/ui-foundation';
 import { LoadMoreTriggerStateAlias } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
+import { MediaTileSize } from '@atom63/ui-foundation';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar as Menubar_2 } from '@base-ui/react/menubar';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
@@ -115,6 +116,8 @@ import { MessageDirection } from '@atom63/ui-foundation';
 import { MessagePosition } from '@atom63/ui-foundation';
 import { Mode } from '@atom63/ui-foundation';
 import { NavigationMenu as NavigationMenu_2 } from '@base-ui/react/navigation-menu';
+import { NumberField as NumberField_2 } from '@base-ui/react/number-field';
+import { NumberFieldSize } from '@atom63/ui-foundation';
 import { OTPInput } from 'input-otp';
 import { PaginationLinkSize } from '@atom63/ui-foundation';
 import { PointerInput } from '@atom63/ui-foundation';
@@ -124,6 +127,8 @@ import { ProgressiveBlurPosition } from '@atom63/ui-foundation';
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import { ProgressTone } from '@atom63/ui-foundation';
 import { ProgressValueTone } from '@atom63/ui-foundation';
+import { PropertyRowOrientation } from '@atom63/ui-foundation';
+import { PropertyRowSize } from '@atom63/ui-foundation';
 import { Radio as Radio_2 } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroup_2 } from '@base-ui/react/radio-group';
 import { RadioIndicator } from '@atom63/ui-foundation';
@@ -1959,6 +1964,23 @@ export type MarqueeProps = ComponentPropsWithoutRef<'div'> & {
 };
 
 // @public (undocumented)
+export function MediaTile(input: MediaTileProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'onChange'> & {
+    media: React$1.ReactNode;
+    label: React$1.ReactNode;
+    description?: React$1.ReactNode;
+    actions?: React$1.ReactNode;
+    pressed?: boolean;
+    defaultPressed?: boolean;
+    onPressedChange?: (pressed: boolean) => void;
+    aspectRatio?: number | string;
+    size?: MediaTileSize;
+    disabled?: boolean;
+};
+
+// @public (undocumented)
 export function Menubar(input: Menubar_2.Props): React$1.ReactElement;
 
 // @public (undocumented)
@@ -2090,6 +2112,24 @@ export function navigationMenuTriggerStyle(): string;
 
 // @public (undocumented)
 export function NavigationMenuViewport(input: NavigationMenu_2.Viewport.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function NumberField(input: NumberFieldProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type NumberFieldProps = Omit<NumberField_2.Root.Props, 'className' | 'render'> & {
+    className?: string;
+    inputClassName?: string;
+    size?: NumberFieldSize;
+    invalid?: boolean;
+    decrementLabel?: string;
+    incrementLabel?: string;
+    decrementIcon?: React$1.ReactNode;
+    incrementIcon?: React$1.ReactNode;
+    showSteppers?: boolean;
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+};
 
 // @public (undocumented)
 export function Pagination(input: PaginationProps): React$1.ReactElement;
@@ -2270,6 +2310,22 @@ export function ProgressValue(input: ProgressValueProps): React$1.ReactElement;
 // @public (undocumented)
 export type ProgressValueProps = ProgressPrimitive.Value.Props & {
     tone?: ProgressValueTone;
+};
+
+// @public (undocumented)
+export function PropertyRow(input: PropertyRowProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type PropertyRowProps = Omit<React$1.ComponentProps<'div'>, 'children'> & {
+    label: React$1.ReactNode;
+    labelFor?: string;
+    icon?: React$1.ReactNode;
+    value?: React$1.ReactNode;
+    actions?: React$1.ReactNode;
+    children?: React$1.ReactNode;
+    orientation?: PropertyRowOrientation;
+    size?: PropertyRowSize;
+    disabled?: boolean;
 };
 
 // @public (undocumented)
