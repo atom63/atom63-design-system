@@ -171,7 +171,9 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // 114 kB held 113.1 kB. NumberField, PropertyRow and MediaTile (three new
 // components with their recipes) and AppView `resizable` (the resize handles
 // and their width hook) take it to 116.2, so it moves to 117.
-const gzipBudgetBytes = 117 * 1024
+// The appearance panel's colour rail (ColorRailControl and ColorRangeControl,
+// with drag-to-snap) takes it to 117.8, so it moves to 119.
+const gzipBudgetBytes = 119 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

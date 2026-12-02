@@ -349,7 +349,7 @@
   padding-block-start: 5px;
   font-size: 10.5px;
   letter-spacing: 0.02em;
-  color: color-mix(in oklch, var(--a63-text-secondary) 75%, transparent);
+  color: var(--a63-text-secondary);
 }
 
 .a63-color-rail-ends span {
