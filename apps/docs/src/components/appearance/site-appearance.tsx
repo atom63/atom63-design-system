@@ -1,0 +1,123 @@
+import {
+  type PersonalizationController,
+  type PersonalizationState,
+  applyPersonalization,
+} from '@atom63/ui-react/theme'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
+import { useTheme } from '../../theme'
+
+const STORAGE_KEY = 'ds-appearance'
+
+/** Non-mode personalization axes owned here (mode lives in the theme context). */
+export type SiteAppearance = Omit<PersonalizationState, 'mode'>
+
+export const DEFAULT_SITE_APPEARANCE: SiteAppearance = {
+  theme: 'modern',
+  brand: 'b1',
+  surface: 'n1',
+  surfaceTint: 0,
+  typeScale: 'normal',
+  radius: 'default',
+  font: 'sans',
+  os: 'macos',
+  iconTheme: 'color',
+  wallpaper: null,
+}
+
+function readStoredAppearance(): SiteAppearance {
+  if (typeof window === 'undefined') {
+    return DEFAULT_SITE_APPEARANCE
+  }
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    if (!stored) {
+      return DEFAULT_SITE_APPEARANCE
+    }
+    return { ...DEFAULT_SITE_APPEARANCE, ...JSON.parse(stored) } as SiteAppearance
+  } catch {
+    return DEFAULT_SITE_APPEARANCE
+  }
+}
+
+type SiteAppearanceValue = {
+  controller: PersonalizationController
+  /** True once the stored appearance has been read, after hydration. */
+  hydrated: boolean
+}
+
+const SiteAppearanceContext = createContext<SiteAppearanceValue | null>(null)
+
+/**
+ * The docs site's own appearance: one state that the header's Appearance menu
+ * and the landing page's theme code both read and change, stamped on <html>.
+ */
+export function SiteAppearanceProvider({ children }: { children: ReactNode }) {
+  const { setTheme, theme: mode } = useTheme()
+  const [appearance, setAppearance] = useState(readStoredAppearance)
+  const [hydrated, setHydrated] = useState(false)
+
+  const state = useMemo<PersonalizationState>(() => ({ ...appearance, mode }), [appearance, mode])
+
+  useEffect(() => {
+    setHydrated(true)
+  }, [])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appearance))
+    } catch {
+      // Ignore persistence failures.
+    }
+    applyPersonalization(state)
+  }, [appearance, state])
+
+  const patch = useCallback((next: Partial<SiteAppearance>) => {
+    setAppearance(current => ({ ...current, ...next }))
+  }, [])
+
+  const controller = useMemo<PersonalizationController>(
+    () => ({
+      state,
+      setMode: nextMode => setTheme(nextMode),
+      setTheme: nextTheme => patch({ theme: nextTheme }),
+      setBrand: brand => patch({ brand }),
+      setSurface: surface => patch({ surface }),
+      setSurfaceTint: surfaceTint => patch({ surfaceTint }),
+      setTypeScale: typeScale => patch({ typeScale }),
+      setRadius: radius => patch({ radius }),
+      setFont: font => patch({ font }),
+      setOs: os => patch({ os }),
+      setIconTheme: iconTheme => patch({ iconTheme }),
+      setWallpaper: wallpaper => patch({ wallpaper }),
+      update: partial => {
+        const { mode: nextMode, ...rest } = partial
+        if (nextMode !== undefined) {
+          setTheme(nextMode)
+        }
+        patch(rest)
+      },
+      reset: () => setAppearance(DEFAULT_SITE_APPEARANCE),
+    }),
+    [patch, setTheme, state]
+  )
+
+  const value = useMemo(() => ({ controller, hydrated }), [controller, hydrated])
+
+  return <SiteAppearanceContext.Provider value={value}>{children}</SiteAppearanceContext.Provider>
+}
+
+export function useSiteAppearance(): SiteAppearanceValue {
+  const value = useContext(SiteAppearanceContext)
+  if (!value) {
+    throw new Error('useSiteAppearance must be used inside SiteAppearanceProvider')
+  }
+  return value
+}
