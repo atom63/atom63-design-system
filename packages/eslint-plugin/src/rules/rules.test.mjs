@@ -69,11 +69,20 @@ run('no-component-override', {
 })
 
 run('no-reach-in-selector', {
-  valid: [{ code: 'export const A = () => <div className="hover:underline" />' }],
+  valid: [
+    { code: 'export const A = () => <div className="hover:underline" />' },
+    {
+      code: 'export const A = () => <li className="data-[selected]:bg-[var(--a63-selected-background)] aria-[current=page]:font-medium group-data-[open]:block" />',
+    },
+  ],
   invalid: [
     {
       code: 'export const A = () => <div className="[&_svg]:size-4" />',
       errors: [{ messageId: 'finding', data: { token: '[&_svg]:size-4' } }],
+    },
+    {
+      code: 'export const A = () => <div className="md:has-[svg]:p-2" />',
+      errors: [{ messageId: 'finding', data: { token: 'md:has-[svg]:p-2' } }],
     },
   ],
 })

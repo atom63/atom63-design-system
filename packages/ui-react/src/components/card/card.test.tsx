@@ -17,6 +17,20 @@ import {
 } from './card'
 import { useCardCursor } from './use-card-cursor'
 
+describe('CardTitle', () => {
+  it('is md by default and takes size="lg"', () => {
+    const { container } = render(
+      <>
+        <CardTitle>Default</CardTitle>
+        <CardTitle size="lg">Large</CardTitle>
+      </>
+    )
+    const [md, lg] = container.querySelectorAll('[data-slot="card-title"]')
+    expect(md).toHaveAttribute('data-size', 'md')
+    expect(lg).toHaveAttribute('data-size', 'lg')
+  })
+})
+
 describe('CardLabel', () => {
   it('rests in the neutral tone by default and takes tone="muted"', () => {
     const { container } = render(
