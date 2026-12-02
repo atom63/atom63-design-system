@@ -1,0 +1,21 @@
+declare module 'virtual:atom63-component-platforms' {
+  export type FigmaVariableRef = {
+    collection: string
+    name: string
+    token: string
+  }
+
+  export type ComponentSwiftUI = {
+    parity: string
+    renderer: string
+    usage?: string
+  }
+
+  export type ComponentPlatform = {
+    figma: { unsynced: string[]; variables: FigmaVariableRef[] }
+    swiftUI?: ComponentSwiftUI
+  }
+
+  const platforms: Record<string, ComponentPlatform>
+  export default platforms
+}

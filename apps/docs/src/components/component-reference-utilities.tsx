@@ -5,6 +5,7 @@ import uiReactCalendarSource from '../../../../packages/ui-react/src/calendar/in
 import uiReactChartSource from '../../../../packages/ui-react/src/chart/index.ts?raw'
 import uiReactLayoutSource from '../../../../packages/ui-react/src/layout/index.ts?raw'
 import uiReactRootSource from '../../../../packages/ui-react/src/index.ts?raw'
+import { ComponentPlatformTabs } from './component-platform-tabs'
 import { componentDocPath, componentLabel } from '../lib/component-catalog'
 import {
   componentExportSurface,
@@ -22,8 +23,6 @@ export function ComponentReferenceUtilities({ componentSlug }: { componentSlug: 
   }
 
   const H2 = mdxComponents.h2
-  const Pre = mdxComponents.pre
-  const Code = mdxComponents.code
   const Ul = mdxComponents.ul
   const Li = mdxComponents.li
   const exports = componentExportSurface(componentSlug, uiReactIndexSource)
@@ -32,9 +31,11 @@ export function ComponentReferenceUtilities({ componentSlug }: { componentSlug: 
   return (
     <>
       <H2 id="usage">Usage</H2>
-      <Pre>
-        <Code className="language-tsx">{importStatement}</Code>
-      </Pre>
+      <ComponentPlatformTabs
+        importStatement={importStatement}
+        label={doc.label}
+        slug={componentSlug}
+      />
 
       <ApiSurfaceDisclosure exports={exports} />
 
