@@ -77,12 +77,12 @@
   },
   "summary": {
     "sourceFamilies": 85,
-    "sourceExports": 679,
+    "sourceExports": 681,
     "sourceTierCounts": {
       "monitor-high-risk": 79,
       "preview-experimental-candidate": 31,
       "beta-supported-core": 375,
-      "beta-supported-composition-conditional": 194
+      "beta-supported-composition-conditional": 196
     },
     "sourceActionCounts": {
       "assign-owner-and-evidence": 15,
@@ -1425,11 +1425,11 @@
       "source": "./components/sidebar",
       "family": "components/sidebar",
       "kind": "component-family",
-      "totalExports": 30,
-      "valueExports": 24,
-      "typeExports": 6,
+      "totalExports": 32,
+      "valueExports": 25,
+      "typeExports": 7,
       "tierCounts": {
-        "beta-supported-composition-conditional": 30
+        "beta-supported-composition-conditional": 32
       },
       "dominantTier": "beta-supported-composition-conditional",
       "blockingTier": "beta-supported-composition-conditional",
