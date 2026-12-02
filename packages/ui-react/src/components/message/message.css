@@ -40,8 +40,15 @@
   line-height: var(--typography-base-line-height);
 }
 
+/* Outgoing bubbles, and incoming ones with no avatar column, leave the tail's
+   width free on the sender's side, so the tail stays inside the thread's column. */
 .a63-Message[data-direction='outgoing'] {
   flex-direction: row-reverse;
+  padding-inline-end: var(--message-tail-size);
+}
+
+.a63-Message[data-direction='incoming']:not(:has(> .a63-Message-avatar)) {
+  padding-inline-start: var(--message-tail-size);
 }
 
 .a63-Message-avatar {
@@ -59,7 +66,7 @@
   flex-direction: column;
   min-width: 0;
   position: relative;
-  max-inline-size: min(78%, 32rem);
+  max-inline-size: min(85%, 32rem);
   border-radius: var(--message-radius);
   overflow-wrap: anywhere;
 }
