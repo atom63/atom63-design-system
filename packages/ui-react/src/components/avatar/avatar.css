@@ -88,6 +88,22 @@
      size grows on phones while the frame does not). */
   font-size: calc(var(--avatar-size) * 0.4);
 }
+
+/* Centre the capitals, not the line box: initials have no descenders, so a
+   centred line box leaves them sitting high by the descender's depth. Where
+   text-box trimming is supported, text initials lay out as one trimmed line
+   (exactly a cap height tall) with equal space above and below. An icon
+   fallback keeps the flex centring. */
+@supports (text-box: trim-both cap alphabetic) {
+  .a63-Avatar-fallback:not(:has(> svg)) {
+    display: block;
+    box-sizing: border-box;
+    padding-block-start: calc((var(--avatar-size) - 1cap) / 2);
+    line-height: 1;
+    text-align: center;
+    text-box: trim-both cap alphabetic;
+  }
+}
 .a63-Avatar[data-size='xs'] .a63-Avatar-fallback {
   font-size: calc(var(--a63-control-font-size-xs) - 2px);
 }

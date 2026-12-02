@@ -52,7 +52,7 @@ export function PhoneChat() {
     <AppView
       barDividers="hidden"
       bottomBar={
-        <div className="px-3 pt-2 pb-[env(safe-area-inset-bottom)]">
+        <div className="pb-[env(safe-area-inset-bottom)]">
           <ChatComposer
             attach={
               <Button aria-label="Add attachment" size="icon-sm" tone="muted" variant="ghost">
@@ -69,20 +69,22 @@ export function PhoneChat() {
       layout="phone"
       topBar={
         <>
-          <Button aria-label="Back" size="icon" tone="muted" variant="ghost">
+          <Button aria-label="Back" className="-ms-2" size="icon" tone="muted" variant="ghost">
             <ChevronLeft aria-hidden />
           </Button>
-          <Avatar size="sm">
-            <AvatarFallback>JK</AvatarFallback>
-            <AvatarBadge label="Online" />
-          </Avatar>
-          <div className="flex min-w-0 flex-col">
-            <h1 className="text-body truncate font-semibold">Jonas Keller</h1>
-            <span className="text-muted-foreground text-footnote">Online</span>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Avatar>
+              <AvatarFallback>JK</AvatarFallback>
+              <AvatarBadge label="Online" />
+            </Avatar>
+            <div className="flex min-w-0 flex-col">
+              <h1 className="text-body truncate font-semibold">Jonas Keller</h1>
+              <span className="text-muted-foreground text-footnote">Online</span>
+            </div>
           </div>
           <Button
             aria-label="Voice call"
-            className="ms-auto"
+            className="ms-auto -me-2"
             size="icon"
             tone="muted"
             variant="ghost"
@@ -92,7 +94,7 @@ export function PhoneChat() {
         </>
       }
     >
-      <div className="px-3 py-4">
+      <div className="px-4 py-4">
         <MessageList aria-label="Messages with Jonas Keller">
           <MessageEvent>Today</MessageEvent>
           {thread.map(({ text, ...entry }, index) => (

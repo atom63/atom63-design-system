@@ -1,5 +1,6 @@
 import {
   FeedbackState,
+  ItemGroup,
   Skeleton,
   Table,
   TableBody,
@@ -11,7 +12,7 @@ import {
   type TableSortDirection,
 } from '@atom63/ui-react'
 import { SearchX } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 
 import { EmptyState } from '../empty-state/empty-state'
 
@@ -76,7 +77,11 @@ export interface DataTableSectionProps<Row> {
   getRowKey: (row: Row) => string
   /** Heading level of the empty state's title: one below the heading above the section. */
   headingLevel?: 2 | 3 | 4
-  /** Product-specific phone composition; the table remains column-driven. */
+  /**
+   * Product-specific phone composition; the table remains column-driven. Return an `Item`: the
+   * phone rows sit in an inset `ItemGroup`, which squares and divides them. Mark the selected row
+   * with `data-selected` and `aria-current`.
+   */
   renderPhoneRow?: (row: Row) => ReactNode
   rowActions?: (row: Row) => ReactNode
   rows: readonly Row[]
@@ -224,24 +229,24 @@ export function DataTableSection<Row>({
               </TableBody>
             </Table>
           </div>
-          <ul
-            aria-label={label}
-            className="divide-border border-border flex flex-col divide-y overflow-hidden rounded-lg border sm:hidden"
-          >
-            {rows.map(row => (
-              <li
-                className={
-                  renderPhoneRow
-                    ? undefined
-                    : 'flex items-start gap-3 p-4 data-[selected]:bg-[var(--a63-selected-background)] data-[selected]:text-[var(--a63-selected-foreground)]'
-                }
-                aria-current={getRowKey(row) === selectedRowKey ? 'true' : undefined}
-                data-selected={getRowKey(row) === selectedRowKey ? '' : undefined}
-                key={getRowKey(row)}
-              >
-                {renderPhoneRow ? (
-                  renderPhoneRow(row)
-                ) : (
+          {renderPhoneRow ? (
+            <ItemGroup aria-label={label} className="sm:hidden" variant="inset">
+              {rows.map(row => (
+                <Fragment key={getRowKey(row)}>{renderPhoneRow(row)}</Fragment>
+              ))}
+            </ItemGroup>
+          ) : (
+            <ul
+              aria-label={label}
+              className="divide-border border-border flex flex-col divide-y overflow-hidden rounded-lg border sm:hidden"
+            >
+              {rows.map(row => (
+                <li
+                  className="flex items-start gap-3 p-4 data-[selected]:bg-[var(--a63-selected-background)] data-[selected]:text-[var(--a63-selected-foreground)]"
+                  aria-current={getRowKey(row) === selectedRowKey ? 'true' : undefined}
+                  data-selected={getRowKey(row) === selectedRowKey ? '' : undefined}
+                  key={getRowKey(row)}
+                >
                   <>
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
                       {titleColumn ? (
@@ -268,10 +273,10 @@ export function DataTableSection<Row>({
                     </div>
                     {rowActions ? rowActions(row) : null}
                   </>
-                )}
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          )}
           {pagination}
         </>
       )}
