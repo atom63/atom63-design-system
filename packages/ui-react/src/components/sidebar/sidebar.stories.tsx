@@ -385,6 +385,60 @@ function StaticDemo({
   )
 }
 
+/*
+ * A docs layout: the page scrolls inside its own scroller under a header, and
+ * the sidebar sticks to the top of it instead of the viewport. The sticky
+ * container stays in the flow, so it shares the root's grid cell with the
+ * full-height gap; stacked below the gap it would add its own height of empty
+ * scroll at the end of the page.
+ */
+export const StickyInScroller: Story = {
+  render: () => (
+    <div data-testid="scroller" style={{ height: 400, overflowY: 'auto' }}>
+      <SidebarProvider style={{ minHeight: 0 }}>
+        <Sidebar style={{ position: 'sticky', top: 0, height: 400 }}>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Docs</SidebarGroupLabel>
+              <SidebarMenu>
+                {railItems.map(({ icon: Icon, label }, index) => (
+                  <SidebarMenuItem key={label}>
+                    <SidebarMenuButton isActive={index === 0}>
+                      <Icon aria-hidden />
+                      <span>{label}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <div data-testid="page" style={{ height: 1200, padding: 24 }}>
+            A page taller than its scroller.
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
+  ),
+  play: ({ canvasElement }) => {
+    const scroller = canvasElement.querySelector<HTMLElement>('[data-testid="scroller"]')
+    const root = canvasElement.querySelector<HTMLElement>('[data-slot="sidebar"]')
+    if (!scroller || !root) throw new Error('Expected the scroller and the sidebar')
+    // Below md the desktop sidebar is not drawn (the phone sheet takes over).
+    if (getComputedStyle(root).display === 'none') return
+    const container = root.querySelector<HTMLElement>('[data-slot="sidebar-container"]')
+    if (container?.getBoundingClientRect().top !== scroller.getBoundingClientRect().top) {
+      throw new Error('Expected the sticky sidebar at the top of the scroller')
+    }
+    if (scroller.scrollHeight > 1201) {
+      throw new Error(
+        `Expected the scroller to end with the page (1200px), but it scrolls ${scroller.scrollHeight}px`
+      )
+    }
+  },
+}
+
 export const DocsPreview: Story = {
   render: () => <StaticDemo />,
 }

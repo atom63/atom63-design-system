@@ -123,10 +123,27 @@
   display: none;
   color: var(--sidebar-fg);
 }
+/*
+ * The gap and the container share one grid cell. The container is fixed by
+ * default and leaves the flow, but a layout that pins it with position: sticky
+ * inside its own scroller (a docs site under a header) keeps it in the flow.
+ * Stacked in a block, that sticky container would start below a full-height
+ * gap and add a viewport of empty scroll at the end of every page; sharing the
+ * cell, it starts at the top and sticks within the column.
+ */
 @media (min-width: 768px) {
   .a63-Sidebar-root {
-    display: block;
+    display: grid;
+    grid-template-areas: 'sidebar';
+    grid-template-columns: auto;
   }
+}
+.a63-Sidebar-gap,
+.a63-Sidebar-container {
+  grid-area: sidebar;
+}
+.a63-Sidebar-container {
+  align-self: start;
 }
 
 /*
@@ -153,11 +170,12 @@
 /* variant=sidebar: the gap paints the sidebar's fill and inner divider, so the
    column runs the full height of a page taller than the viewport (the fixed
    container covers only the viewport; a full-page capture, a print or an
-   overscroll shows what lies below it). Under data-side='right' the gap's
-   rotation puts the divider on the inner edge. */
+   overscroll shows what lies below it). The gap stretches to the root's
+   height as a grid item; it takes no percentage height, which would push an
+   in-flow container below it. Under data-side='right' the gap's rotation puts
+   the divider on the inner edge. */
 .a63-Sidebar-root[data-variant='sidebar'] .a63-Sidebar-gap {
   box-sizing: border-box;
-  height: 100%;
   border-inline-end: 1px solid var(--sidebar-border);
   background-color: var(--sidebar-bg);
 }
