@@ -223,10 +223,7 @@ export function RadiusPreview({ radius }: { radius: RadiusScale }) {
       className="flex h-8 w-full items-center justify-center text-[var(--a63-text-primary)]"
       data-slot="appearance-radius-preview"
     >
-      <span
-        className="block size-5 border-e-2 border-t-2 border-current"
-        style={style}
-      />
+      <span className="block size-5 border-e-2 border-t-2 border-current" style={style} />
     </span>
   )
 }
