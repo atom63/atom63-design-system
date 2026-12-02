@@ -24,11 +24,9 @@ import { isAutoPrimary } from '../core/auto-primary'
 import { RangeTokenControl } from '../controls/range-token-control'
 import { SegmentedTokenControl } from '../controls/segmented-token-control'
 import { SwatchTokenControl } from '../controls/swatch-token-control'
-import type { BrandId, PersonalizationController, SurfaceId, ThemeId } from '../core/types'
+import type { BrandId, PersonalizationController, SurfaceId } from '../core/types'
 import { VisualChoiceControl } from '../controls/visual-choice-control'
 import { cn } from '../../lib/cn'
-
-const SQUARE_THEMES: readonly ThemeId[] = ['retro', 'terminal']
 
 export type AppearanceSectionId =
   | 'mode'
@@ -104,12 +102,6 @@ export function AppearancePanel({
       value={state.surfaceTint}
     />
   )
-  /* Retro and Terminal draw every corner square whatever the Radius axis says, so the
-     Radius cards show None and stay off under them; the saved choice returns with any
-     other theme. */
-  const squareTheme = SQUARE_THEMES.includes(state.theme)
-    ? THEME_OPTIONS.find(o => o.id === state.theme)?.name
-    : undefined
   return (
     <div className={cn('min-w-0', className)} data-slot="appearance-panel">
       <div className="grid min-w-0 grid-cols-1 gap-4">
@@ -195,15 +187,10 @@ export function AppearancePanel({
         {has('radius') && (
           <AppearanceSection
             title="Radius"
-            value={
-              squareTheme
-                ? `Square in ${squareTheme}`
-                : RADIUS_OPTIONS.find(o => o.id === state.radius)?.name
-            }
+            value={RADIUS_OPTIONS.find(o => o.id === state.radius)?.name}
           >
             <VisualChoiceControl
               columns={4}
-              disabled={squareTheme !== undefined}
               hideLabels
               label="Radius"
               onChange={controller.setRadius}
@@ -212,7 +199,7 @@ export function AppearancePanel({
                 name: o.name,
                 renderVisual: () => <RadiusPreview radius={o.id} />,
               }))}
-              value={squareTheme ? 'none' : state.radius}
+              value={state.radius}
             />
           </AppearanceSection>
         )}

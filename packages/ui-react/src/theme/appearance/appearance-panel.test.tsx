@@ -98,17 +98,4 @@ describe('AppearancePanel', () => {
     expect(value?.textContent).toBe('Normal')
     expect(screen.getByRole('button', { name: 'Comfortable' })).toBeTruthy()
   })
-
-  it('turns the radius cards off under a square theme', () => {
-    const { rerender } = render(
-      <AppearancePanel controller={makeController()} sections={['radius']} />
-    )
-    expect(screen.getByRole('button', { name: 'Round' }).matches(':disabled')).toBe(false)
-    const retro = makeController({ state: { ...STATE, theme: 'retro', radius: 'round' } })
-    rerender(<AppearancePanel controller={retro} sections={['radius']} />)
-    const value = document.querySelector('[data-slot="appearance-section-value"]')
-    expect(value?.textContent).toBe('Square in Retro')
-    expect(screen.getByRole('button', { name: 'Round' }).matches(':disabled')).toBe(true)
-    expect(screen.getByRole('button', { name: 'None' }).getAttribute('aria-pressed')).toBe('true')
-  })
 })

@@ -471,7 +471,6 @@ export interface VisualChoiceControlProps<T extends string> {
     className?: string;
     // (undocumented)
     columns?: 3 | 4;
-    disabled?: boolean;
     hideLabels?: boolean;
     label: string;
     // (undocumented)

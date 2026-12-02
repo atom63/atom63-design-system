@@ -2,15 +2,6 @@
   "version": "2025.10",
   "description": "Modern theme — the default.\n\nOtherwise the identity theme (base --a63-* values ship in tokens/semantics.css),\nmodern adds one restrained tactile touch to filled controls: a hairline white\ntop highlight + a faint drop tinted by the button's own fill (via the recipe's\nshadow-tint); on press the highlight flips to a subtle dark inset.\n\nMaterial stacks are theme-private under this selector (not foundation).",
   "sets": {
-    "00-data-a63-theme-modern-radius-ramp": {
-      "sources": [],
-      "$extensions": {
-        "io.atom63.css": {
-          "selector": "[data-a63-theme='modern']",
-          "rederive": "{corner.radius}"
-        }
-      }
-    },
     "01-data-a63-theme-modern": {
       "sources": [
         {
@@ -308,16 +299,6 @@
                 }
               }
             }
-          },
-          "radius": {
-            "pill": {
-              "$type": "dimension",
-              "$value": {
-                "value": 9999,
-                "unit": "px"
-              },
-              "$description": "Restated so a Modern scope nested in a square theme gets its pills back."
-            }
           }
         }
       ],
@@ -354,9 +335,6 @@
     }
   },
   "resolutionOrder": [
-    {
-      "$ref": "#/sets/00-data-a63-theme-modern-radius-ramp"
-    },
     {
       "$ref": "#/sets/01-data-a63-theme-modern"
     },

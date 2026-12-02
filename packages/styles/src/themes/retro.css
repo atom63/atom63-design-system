@@ -6,7 +6,7 @@
  * offset shadows.
  *
  * Value-overrides only. Bevel stacks are theme-private under this selector.
- * Square corners (the theme zeroes the radius ramp) and chunky borders complete the physical look.
+ * Boxier radius and chunky borders complete the physical look.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @import './retro.native.css' layer(a63.themes);
@@ -107,36 +107,10 @@
         color-mix(in oklab, var(--a63-action-primary) 58%, var(--a63-surface-panel)),
         color-mix(in oklab, var(--a63-action-primary) 68%, var(--a63-text-primary))
       );
-    /* Square corners: Retro takes no radius. The whole --radius-* ramp is zero under this theme, whatever the Radius personalization axis says. */
-    --radius: 0px;
-    --radius-2xs: 0px;
-    --radius-xs: 0px;
-    --radius-sm: 0px;
-    --radius-md: 0px;
-    --radius-lg: 0px;
-    --radius-xl: 0px;
-    --radius-2xl: 0px;
-    --radius-3xl: 0px;
-    --radius-4xl: 0px;
-    --radius-full: 0px;
-    /* Pills square too: Retro has no round controls. */
-    --radius-pill: 0px;
   }
 
   [data-a63-theme='retro'] [data-a63-radius] {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-sm);
-    /* Again on a nested radius scope, which would otherwise recompute the ramp from the radius axis. */
-    --radius: 0px;
-    --radius-2xs: 0px;
-    --radius-xs: 0px;
-    --radius-sm: 0px;
-    --radius-md: 0px;
-    --radius-lg: 0px;
-    --radius-xl: 0px;
-    --radius-2xl: 0px;
-    --radius-3xl: 0px;
-    --radius-4xl: 0px;
-    --radius-full: 0px;
   }
 }

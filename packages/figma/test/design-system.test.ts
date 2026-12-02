@@ -382,15 +382,12 @@ describe('status', () => {
     const fake = createFakeNodes()
     await build(fake.figma, models)
     const [first, ...rest] = sync.collections
-    const [head, ...tail] = first.variables
-    // Flip the first variable to a type it is not, whichever type that is.
-    const flipped = head.type === 'FLOAT' ? 'COLOR' : 'FLOAT'
     const conflicting: SyncModel = {
       ...sync,
       collections: [
         {
           ...first,
-          variables: [{ ...head, type: flipped }, ...tail],
+          variables: [{ ...first.variables[0], type: 'FLOAT' }, ...first.variables.slice(1)],
         },
         ...rest,
       ],
