@@ -1,5 +1,17 @@
 # @atom63/mdx
 
+## 0.4.0-beta.21
+
+### Patch Changes
+
+- [#512](https://github.com/atom63/atom63-design-system/pull/512) [`f90c1c1`](https://github.com/atom63/atom63-design-system/commit/f90c1c1d9f8d0a7d976171164a1220428ee9d366) Thanks [@atom63](https://github.com/atom63)! - Code blocks highlight Swift. `lang="swift"` now gets syntax colours instead of plain text.
+
+- [#521](https://github.com/atom63/atom63-design-system/pull/521) [`b62d29d`](https://github.com/atom63/atom63-design-system/commit/b62d29da724330fdea95f35c8852ef3368ae9d27) Thanks [@atom63](https://github.com/atom63)! - SidebarNavTree rows keep their own `--a63-control-font-size-sm` instead of the Sidebar size ramp's xs font, so a phone scope sets them at body size (17px) to match their 44px touch rows; desktop stays 12px. LayerStack lays out by its own width (container queries) instead of the viewport, so it no longer breaks one word per line in a reading column beside a sidebar.
+
+- [#492](https://github.com/atom63/atom63-design-system/pull/492) [`7234127`](https://github.com/atom63/atom63-design-system/commit/72341273ed3b3b9d0e7f85f4ccad7333f2ccea53) Thanks [@atom63](https://github.com/atom63)! - `Skeleton` takes `shape`: `block` (default, unchanged), `text` for a line of text with the smaller `--radius-sm`, and `circle` for an avatar or icon. The contract lists the shapes (`skeletonShapes`). The stat-row and dashboard templates and `MdxPageSkeleton` use it instead of `rounded-*` overrides, and render the same.
+- Updated dependencies [[`ae65cc8`](https://github.com/atom63/atom63-design-system/commit/ae65cc82daa7da85a71cff915dcacc947d0b92ea), [`6ae5d3c`](https://github.com/atom63/atom63-design-system/commit/6ae5d3cff5a39f328c428c538383d147f9712c7a), [`c67d8f7`](https://github.com/atom63/atom63-design-system/commit/c67d8f7690ebfb2360f073a002a7062bf25fb178), [`66f461a`](https://github.com/atom63/atom63-design-system/commit/66f461a580dc18227a625ad4c1c9986970b6315d), [`f990653`](https://github.com/atom63/atom63-design-system/commit/f99065319fd3734a60e8f66203811a8da9afd903), [`82f22f9`](https://github.com/atom63/atom63-design-system/commit/82f22f9df5f48cfc73d03e9e6736eb085807c970), [`6ae5d3c`](https://github.com/atom63/atom63-design-system/commit/6ae5d3cff5a39f328c428c538383d147f9712c7a), [`b62d29d`](https://github.com/atom63/atom63-design-system/commit/b62d29da724330fdea95f35c8852ef3368ae9d27), [`e33421e`](https://github.com/atom63/atom63-design-system/commit/e33421e458c34df2bde6893c4be09edaf6044d1d), [`27991d4`](https://github.com/atom63/atom63-design-system/commit/27991d4c26d18aa7b0836b2a4671bff2ddf75baf), [`3ab609d`](https://github.com/atom63/atom63-design-system/commit/3ab609de825c20e6b15444877f1be6e94ac2592b), [`ef726b8`](https://github.com/atom63/atom63-design-system/commit/ef726b8c97ccd8d38e5a0d16cd861551b0daaab7), [`5e390dc`](https://github.com/atom63/atom63-design-system/commit/5e390dc4d9aa8136bacf9faeca92db42290284d9), [`7234127`](https://github.com/atom63/atom63-design-system/commit/72341273ed3b3b9d0e7f85f4ccad7333f2ccea53)]:
+  - @atom63/ui-react@0.2.0-beta.29
+
 ## 0.4.0-beta.20
 
 ### Patch Changes

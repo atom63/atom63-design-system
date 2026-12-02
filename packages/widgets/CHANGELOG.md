@@ -1,5 +1,17 @@
 # @atom63/widgets
 
+## 0.1.0-beta.17
+
+### Patch Changes
+
+- [#508](https://github.com/atom63/atom63-design-system/pull/508) [`382bf3a`](https://github.com/atom63/atom63-design-system/commit/382bf3aa260f9b76e14afddab2b6e594a4d3ff74) Thanks [@atom63](https://github.com/atom63)! - `WidgetHostContentTransition` no longer forces a layout of the page when it mounts or swaps content. It keeps the outgoing layer's width with a `ResizeObserver` instead of reading `offsetWidth` in a layout effect, which made every widget that mounted mid-scroll pay for a full-page layout inside its commit. The exit animation is unchanged; without `ResizeObserver` it measures as before.
+
+- [#488](https://github.com/atom63/atom63-design-system/pull/488) [`da377db`](https://github.com/atom63/atom63-design-system/commit/da377db86e785cf960842e6585401c9eaabedb53) Thanks [@atom63](https://github.com/atom63)! - Add `WidgetText` to `@atom63/widgets/primitives`: text on the widget type ramp (`variant="display"`, `"label"`, …) that sizes itself in widget units from the enclosing card, takes `tone="muted"` for the secondary text color, and renders another element through `render` (a router link). Use it instead of spreading `widgetTypeStyle()` into a `style` prop. The portfolio starter's widget board now uses it, with no inline styles left.
+
+- [#490](https://github.com/atom63/atom63-design-system/pull/490) [`78e9279`](https://github.com/atom63/atom63-design-system/commit/78e92790ab3196e441793a3b16d1e91eff5655c4) Thanks [@atom63](https://github.com/atom63)! - Centre the `WidgetCardTitle` icon on the label's capitals. The label's line box is trimmed to its cap height with `text-box`, so uppercase chrome labels no longer sit about 1.75px above the icon's centre; browsers without `text-box` keep the previous layout.
+- Updated dependencies [[`ae65cc8`](https://github.com/atom63/atom63-design-system/commit/ae65cc82daa7da85a71cff915dcacc947d0b92ea), [`6ae5d3c`](https://github.com/atom63/atom63-design-system/commit/6ae5d3cff5a39f328c428c538383d147f9712c7a), [`c67d8f7`](https://github.com/atom63/atom63-design-system/commit/c67d8f7690ebfb2360f073a002a7062bf25fb178), [`66f461a`](https://github.com/atom63/atom63-design-system/commit/66f461a580dc18227a625ad4c1c9986970b6315d), [`f990653`](https://github.com/atom63/atom63-design-system/commit/f99065319fd3734a60e8f66203811a8da9afd903), [`82f22f9`](https://github.com/atom63/atom63-design-system/commit/82f22f9df5f48cfc73d03e9e6736eb085807c970), [`6ae5d3c`](https://github.com/atom63/atom63-design-system/commit/6ae5d3cff5a39f328c428c538383d147f9712c7a), [`b62d29d`](https://github.com/atom63/atom63-design-system/commit/b62d29da724330fdea95f35c8852ef3368ae9d27), [`e33421e`](https://github.com/atom63/atom63-design-system/commit/e33421e458c34df2bde6893c4be09edaf6044d1d), [`27991d4`](https://github.com/atom63/atom63-design-system/commit/27991d4c26d18aa7b0836b2a4671bff2ddf75baf), [`3ab609d`](https://github.com/atom63/atom63-design-system/commit/3ab609de825c20e6b15444877f1be6e94ac2592b), [`ef726b8`](https://github.com/atom63/atom63-design-system/commit/ef726b8c97ccd8d38e5a0d16cd861551b0daaab7), [`5e390dc`](https://github.com/atom63/atom63-design-system/commit/5e390dc4d9aa8136bacf9faeca92db42290284d9), [`7234127`](https://github.com/atom63/atom63-design-system/commit/72341273ed3b3b9d0e7f85f4ccad7333f2ccea53)]:
+  - @atom63/ui-react@0.2.0-beta.29
+
 ## 0.1.0-beta.16
 
 ### Patch Changes
