@@ -8,7 +8,7 @@ const brandSwatch = (id: string) =>
   id === 'auto' ? 'linear-gradient(135deg, red, blue)' : `var(--color-${id}-500)`
 
 describe('SwatchTokenControl', () => {
-  it('renders a swatch segment per option and calls onChange with the id', () => {
+  it('renders a radio per swatch, named by the option, and calls onChange with the id', () => {
     const onChange = vi.fn()
     render(
       <SwatchTokenControl
@@ -18,8 +18,9 @@ describe('SwatchTokenControl', () => {
         value="b1"
       />
     )
-    // aria-label is the option name (b2), even though the visible content is a swatch
-    fireEvent.click(screen.getByRole('radio', { name: 'b2' }))
+    // The accessible name is the option name (Orange), though the visible content is a swatch
+    expect(screen.getByRole('radio', { name: 'Blue' })).toBeChecked()
+    fireEvent.click(screen.getByRole('radio', { name: 'Orange' }))
     expect(onChange).toHaveBeenCalledWith('b2')
   })
 })

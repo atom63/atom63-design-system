@@ -66,14 +66,10 @@ function ModeWindowContent({
   )
 }
 
-function ModeWindowOutline({ selected }: { selected: boolean }) {
+function ModeWindowOutline() {
   return (
     <rect
-      className={
-        selected
-          ? 'stroke-[color-mix(in_oklch,var(--a63-action-primary)_80%,transparent)]'
-          : 'stroke-[var(--a63-border-subtle)]'
-      }
+      className="stroke-[var(--a63-border-subtle)]"
       fill="none"
       height={MODE_WINDOW.height}
       rx={MODE_WINDOW.rx}
@@ -85,7 +81,7 @@ function ModeWindowOutline({ selected }: { selected: boolean }) {
   )
 }
 
-export function ModePreview({ mode, selected }: { mode: ColorMode; selected: boolean }) {
+export function ModePreview({ mode }: { mode: ColorMode }) {
   const id = useId().replaceAll(':', '')
   const windowClipId = `${id}-window`
   const leftClipId = `${id}-left`
@@ -95,7 +91,7 @@ export function ModePreview({ mode, selected }: { mode: ColorMode; selected: boo
   return (
     <svg
       aria-hidden="true"
-      className="h-[4.25rem] w-full shrink-0 px-2 drop-shadow-sm"
+      className="h-11 w-full shrink-0 drop-shadow-sm"
       data-slot="appearance-mode-preview"
       fill="none"
       viewBox="0 0 112 80"
@@ -158,7 +154,7 @@ export function ModePreview({ mode, selected }: { mode: ColorMode; selected: boo
           />
         )}
       </g>
-      <ModeWindowOutline selected={selected} />
+      <ModeWindowOutline />
     </svg>
   )
 }
@@ -171,16 +167,13 @@ const FONT_FAMILY_VAR: Record<FontFamily, string> = {
   pixel: 'var(--font-family-pixel)',
 }
 
-export function FontPreview({ font, selected }: { font: FontFamily; selected: boolean }) {
+export function FontPreview({ font }: { font: FontFamily }) {
   const style = { fontFamily: FONT_FAMILY_VAR[font] } satisfies CSSProperties
 
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        'flex h-12 w-full items-center justify-center text-2xl leading-none transition-colors',
-        selected ? 'text-[var(--a63-text-accent)]' : 'text-[var(--a63-text-primary)]'
-      )}
+      className="flex h-12 w-full items-center justify-center text-2xl leading-none text-[var(--a63-text-primary)] transition-colors"
       data-slot="appearance-font-preview"
       style={style}
     >
@@ -189,7 +182,7 @@ export function FontPreview({ font, selected }: { font: FontFamily; selected: bo
   )
 }
 
-export function TypeScalePreview({ scale, selected }: { scale: TypeScale; selected: boolean }) {
+export function TypeScalePreview({ scale }: { scale: TypeScale }) {
   const previewClassName = {
     compact: 'text-sm',
     comfortable: 'text-lg',
@@ -200,10 +193,7 @@ export function TypeScalePreview({ scale, selected }: { scale: TypeScale; select
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        'flex h-12 w-full items-center justify-center gap-1',
-        selected ? 'text-[var(--a63-text-accent)]' : 'text-[var(--a63-text-primary)]'
-      )}
+      className="flex h-12 w-full items-center justify-center gap-1 text-[var(--a63-text-primary)]"
       data-slot="appearance-type-scale-preview"
     >
       <span className={cn('leading-none font-semibold', previewClassName)}>Aa</span>
@@ -215,7 +205,7 @@ export function TypeScalePreview({ scale, selected }: { scale: TypeScale; select
   )
 }
 
-export function RadiusPreview({ radius, selected }: { radius: RadiusScale; selected: boolean }) {
+export function RadiusPreview({ radius }: { radius: RadiusScale }) {
   // Preview radii are scaled for a wide tile so Default stays rectangular
   // and Round reads as a capsule. Literal token radii collapse on small boxes.
   const previewRadius = {
@@ -231,10 +221,7 @@ export function RadiusPreview({ radius, selected }: { radius: RadiusScale; selec
 
   return (
     <span
-      className={cn(
-        'flex h-12 w-full items-center justify-center',
-        selected ? 'text-[var(--a63-text-accent)]' : 'text-[var(--a63-text-primary)]'
-      )}
+      className="flex h-12 w-full items-center justify-center text-[var(--a63-text-primary)]"
       data-slot="appearance-radius-preview"
     >
       <span className="block h-4 w-12" style={style} />

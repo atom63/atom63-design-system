@@ -10,7 +10,7 @@ export interface AppearanceSectionProps {
 /* A labelled personalization section: a title over its control. */
 export function AppearanceSection({ children, title, value }: AppearanceSectionProps) {
   return (
-    <section className="min-w-0 space-y-2" data-slot="appearance-section">
+    <section className="min-w-0 space-y-2.5" data-slot="appearance-section">
       <div className="flex items-center justify-between gap-3">
         <span className="block text-sm font-medium text-[var(--a63-text-primary)]">{title}</span>
         {value === undefined ? null : (

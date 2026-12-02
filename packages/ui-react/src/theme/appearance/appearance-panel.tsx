@@ -94,9 +94,17 @@ export function AppearancePanel({
     ? BRAND_OPTIONS
     : BRAND_OPTIONS.filter(option => !isAutoPrimary(option.id))
   const has = (id: AppearanceSectionId) => sections.includes(id)
+  // The tint mixes the brand into the surface, so it sits under the surface swatches.
+  const surfaceTint = (
+    <RangeTokenControl
+      label="Surface tint"
+      onChange={controller.setSurfaceTint}
+      value={state.surfaceTint}
+    />
+  )
   return (
     <div className={cn('min-w-0', className)} data-slot="appearance-panel">
-      <div className="grid min-w-0 gap-5">
+      <div className="grid min-w-0 gap-4">
         {has('mode') && (
           <AppearanceSection title="Mode">
             <VisualChoiceControl
@@ -106,7 +114,7 @@ export function AppearancePanel({
               options={MODE_OPTIONS.map(o => ({
                 id: o.id,
                 name: o.name,
-                renderVisual: s => <ModePreview mode={o.id} selected={s} />,
+                renderVisual: () => <ModePreview mode={o.id} />,
               }))}
               value={state.mode}
             />
@@ -128,7 +136,10 @@ export function AppearancePanel({
           </AppearanceSection>
         )}
         {has('brand') && (
-          <AppearanceSection title="Primary">
+          <AppearanceSection
+            title="Primary"
+            value={brandOptions.find(o => o.id === state.brand)?.name}
+          >
             <SwatchTokenControl
               label="Primary"
               onChange={controller.setBrand}
@@ -139,7 +150,10 @@ export function AppearancePanel({
           </AppearanceSection>
         )}
         {has('surface') && (
-          <AppearanceSection title="Surface">
+          <AppearanceSection
+            title="Surface"
+            value={SURFACE_OPTIONS.find(o => o.id === state.surface)?.name}
+          >
             <SwatchTokenControl
               label="Surface"
               onChange={controller.setSurface}
@@ -147,15 +161,10 @@ export function AppearancePanel({
               swatch={surfaceSwatch}
               value={state.surface}
             />
+            {has('surfaceTint') && surfaceTint}
           </AppearanceSection>
         )}
-        {has('surfaceTint') && (
-          <RangeTokenControl
-            label="Surface tint"
-            onChange={controller.setSurfaceTint}
-            value={state.surfaceTint}
-          />
-        )}
+        {has('surfaceTint') && !has('surface') && surfaceTint}
         {has('typeScale') && (
           <AppearanceSection
             title="Type scale"
@@ -169,7 +178,7 @@ export function AppearancePanel({
               options={TYPE_SCALE_OPTIONS.map(o => ({
                 id: o.id,
                 name: o.name,
-                renderVisual: s => <TypeScalePreview scale={o.id} selected={s} />,
+                renderVisual: () => <TypeScalePreview scale={o.id} />,
               }))}
               value={state.typeScale}
             />
@@ -184,7 +193,7 @@ export function AppearancePanel({
               options={RADIUS_OPTIONS.map(o => ({
                 id: o.id,
                 name: o.name,
-                renderVisual: s => <RadiusPreview radius={o.id} selected={s} />,
+                renderVisual: () => <RadiusPreview radius={o.id} />,
               }))}
               value={state.radius}
             />
@@ -199,7 +208,7 @@ export function AppearancePanel({
               options={FONT_OPTIONS.map(o => ({
                 id: o.id,
                 name: o.name,
-                renderVisual: s => <FontPreview font={o.id} selected={s} />,
+                renderVisual: () => <FontPreview font={o.id} />,
               }))}
               value={state.font}
             />
