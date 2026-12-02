@@ -12,8 +12,11 @@
  * - `arbitrary-value`: a Tailwind arbitrary value (`w-[37px]`) that reads no
  *   token, safe-area inset or spacing step. Grid tracks and aspect ratios
  *   with no length or colour in them are structure, not values, and pass.
- * - `arbitrary-selector`: a Tailwind arbitrary variant (`[&>svg]:size-6`),
- *   which reaches into markup the screen does not own.
+ * - `arbitrary-selector`: a Tailwind arbitrary variant (`[&>svg]:size-6`,
+ *   `has-[svg]:p-2`), which reaches into markup the screen does not own. A
+ *   state variant with a bracketed value (`data-[selected]:`,
+ *   `aria-[current=page]:`, `group-data-[open]:`) reads the element's own
+ *   attributes or an ancestor's state, and passes.
  * - `component-override`: a color, type, border, radius or shadow utility in
  *   the `className` of a design-system component, which repaints it. Theme
  *   scope roots (`Atom63Theme`, `UIProvider`) draw no recipe and pass.
@@ -62,6 +65,25 @@ const scopeRoots = new Set(['Atom63Theme', 'UIProvider'])
 /* Utilities that repaint a component rather than place it. */
 const paintUtility =
   /^(?:text-(?!(?:start|end|center|left|right|justify|wrap|nowrap|balance|pretty|ellipsis|clip)$)|bg-|border|rounded|shadow|font-|leading-|tracking-|ring|outline|opacity-|fill-|stroke-)/
+
+/* A variant that selects other markup: `[&_svg]`, `[.dark_&]`, `has-[svg]`. */
+const reachInVariant = /^(?:\[|(?:group-|peer-)?has-\[)/
+
+/** The variants of a class token (`md:data-[open]:` → `md`, `data-[open]`), split outside brackets. */
+function variantSegments(variants) {
+  const segments = []
+  let depth = 0
+  let current = ''
+  for (const char of variants) {
+    if (char === '[') depth += 1
+    if (char === ']') depth -= 1
+    if (char === ':' && depth === 0) {
+      segments.push(current)
+      current = ''
+    } else current += char
+  }
+  return segments
+}
 
 /** Class tokens in a className string, with their variants. */
 function classTokens(value) {
@@ -164,7 +186,7 @@ export function findSyntaxEscapes(source, fileName = 'file.tsx') {
           for (const token of classTokens(value)) {
             const utility = token.slice(token.lastIndexOf(':') + 1).replace(/^!|!$/g, '')
             const variants = token.slice(0, token.lastIndexOf(':') + 1)
-            if (/\[[^\]]*\]:?/.test(variants)) {
+            if (variantSegments(variants).some(segment => reachInVariant.test(segment))) {
               escapes.push({ rule: 'arbitrary-selector', line: at(attribute), match: token })
             }
             const arbitrary = /\[([^\]]+)\]/.exec(utility)
