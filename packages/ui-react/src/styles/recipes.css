@@ -85,6 +85,7 @@
 @import '../components/property-row/property-row.css' layer(components);
 @import '../components/media-tile/media-tile.css' layer(components);
 @import '../media/image.css' layer(components);
+@import '../theme/controls/color-rail-control.css' layer(components);
 /* Document-level ::view-transition pseudos — deliberately unlayered so they are
    not outranked by an app's own transition rules. */
 @import '../media/media-lightbox/media-lightbox.css';

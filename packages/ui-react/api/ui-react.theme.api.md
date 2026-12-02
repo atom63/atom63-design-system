@@ -144,6 +144,45 @@ export function clearAutoColorRamp(root: HTMLElement): void;
 export type ColorMode = 'light' | 'dark' | 'system';
 
 // @public (undocumented)
+export function ColorRailControl<T extends string>(input: ColorRailControlProps<T>): React_2.ReactElement;
+
+// @public (undocumented)
+export interface ColorRailControlProps<T extends string> {
+    // (undocumented)
+    className?: string;
+    ends?: readonly [string, string];
+    label?: string;
+    // (undocumented)
+    onChange: (value: T) => void;
+    // (undocumented)
+    options: readonly PersonalizationOption<T>[];
+    swatch: (id: T) => string;
+    // (undocumented)
+    value: T;
+}
+
+// @public (undocumented)
+export function ColorRangeControl(input: ColorRangeControlProps): React_2.ReactElement;
+
+// @public (undocumented)
+export interface ColorRangeControlProps {
+    // (undocumented)
+    className?: string;
+    from: string;
+    label: string;
+    // (undocumented)
+    max?: number;
+    // (undocumented)
+    min?: number;
+    // (undocumented)
+    onChange: (value: number) => void;
+    to: string;
+    // (undocumented)
+    value: number;
+    valueText?: string;
+}
+
+// @public (undocumented)
 export function createPersonalizationController(input: CreatePersonalizationControllerOptions): {
     PersonalizationProvider: (input: {
         children: ReactNode;

@@ -36,6 +36,12 @@ export {
   THEME_OPTIONS,
   TYPE_SCALE_OPTIONS,
 } from './core/options'
+export {
+  ColorRailControl,
+  ColorRangeControl,
+  type ColorRailControlProps,
+  type ColorRangeControlProps,
+} from './controls/color-rail-control'
 export { RangeTokenControl, type RangeTokenControlProps } from './controls/range-token-control'
 export {
   SegmentedTokenControl,
