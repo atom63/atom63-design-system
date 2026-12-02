@@ -1,6 +1,4 @@
-import { themes, type Theme } from '@atom63/ui-foundation'
 import {
-  Atom63Theme,
   Badge,
   Button,
   Card,
@@ -8,29 +6,15 @@ import {
   CardHeader,
   CardTitle,
   CopyButton,
-  SegmentedControl,
 } from '@atom63/ui-react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Bot, Layers, SwatchBook } from 'lucide-react'
-import { useId, useState, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { pathForDoc, pathForSlug } from '../../lib/doc-routing'
-import { useTheme } from '../../theme'
 import { ShowcaseCards } from './showcase-cards'
+import { ThemeCode } from './theme-code'
 
 const installCommand = 'pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form'
-
-const themeLabels: Record<Theme, string> = {
-  aqua: 'Aqua',
-  modern: 'Modern',
-  retro: 'Retro',
-  terminal: 'Terminal',
-}
-
-const themeItems = themes.map(theme => ({ label: themeLabels[theme], value: theme }))
-
-function isTheme(value: string): value is Theme {
-  return (themes as readonly string[]).includes(value)
-}
 
 /**
  * The site's front page: what Atom63 is, a live composition of its
@@ -49,45 +33,45 @@ export function LandingPage() {
 
 function Hero() {
   return (
-    <header className="flex flex-col items-center gap-6 text-center">
-      <Badge variant="outline">Public beta</Badge>
-      <h1 className="max-w-4xl text-display-large text-balance text-foreground md:text-display-hero">
-        The design system for AI products
-      </h1>
-      <p className="max-w-2xl text-lg text-balance text-muted-foreground">
-        Tokens, components and patterns for chat, agents and everything around them, in React,
-        SwiftUI and Figma. Built for people, and for the coding agents that write UI with them.
-      </p>
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button
-          nativeButton={false}
-          render={<Link to={pathForSlug('start-installation')} />}
-          size="lg"
-        >
-          Get started
-          <ArrowRight aria-hidden />
-        </Button>
-        <Button
-          nativeButton={false}
-          render={<Link to={pathForDoc('components')} />}
-          size="lg"
-          variant="outline"
-        >
-          Browse components
-        </Button>
+    <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12">
+      <div className="flex min-w-0 flex-col items-center gap-6 text-center lg:items-start lg:text-start">
+        <Badge variant="outline">Public beta</Badge>
+        <h1 className="max-w-4xl text-display-large text-balance text-foreground md:text-display-hero">
+          The design system for AI products
+        </h1>
+        <p className="max-w-2xl text-lg text-balance text-muted-foreground">
+          Tokens, components and patterns for chat, agents and everything around them, in React,
+          SwiftUI and Figma. Built for people, and for the coding agents that write UI with them.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <Button
+            nativeButton={false}
+            render={<Link to={pathForSlug('start-installation')} />}
+            size="lg"
+          >
+            Get started
+            <ArrowRight aria-hidden />
+          </Button>
+          <Button
+            nativeButton={false}
+            render={<Link to={pathForDoc('components')} />}
+            size="lg"
+            variant="outline"
+          >
+            Browse components
+          </Button>
+        </div>
+        <div className="flex max-w-full items-center gap-2 rounded-lg bg-muted py-1 ps-4 pe-1 font-mono text-sm text-muted-foreground">
+          <code className="truncate">{installCommand}</code>
+          <CopyButton aria-label="Copy the install command" value={installCommand} />
+        </div>
       </div>
-      <div className="flex max-w-full items-center gap-2 rounded-lg bg-muted py-1 ps-4 pe-1 font-mono text-sm text-muted-foreground">
-        <code className="truncate">{installCommand}</code>
-        <CopyButton aria-label="Copy the install command" value={installCommand} />
-      </div>
+      <ThemeCode />
     </header>
   )
 }
 
 function Showcase() {
-  // The nested theme boundary takes the site's resolved mode, so only the theme changes.
-  const { isDark } = useTheme()
-  const [theme, setTheme] = useState<Theme>('modern')
   const titleId = useId()
 
   return (
@@ -97,25 +81,13 @@ function Showcase() {
           One system, four themes
         </h2>
         <p className="max-w-xl text-balance text-muted-foreground">
-          These are the real components. Switch the theme: every color, radius and material follows,
-          and nothing in the components changes.
+          These are the real components, on the same attributes as the code above. Change the theme
+          there: every color, radius and material follows, and nothing in the components changes.
         </p>
       </div>
-      <SegmentedControl
-        aria-label="Theme"
-        items={themeItems}
-        onValueChange={value => {
-          if (isTheme(value)) setTheme(value)
-        }}
-        value={theme}
-      />
-      <Atom63Theme
-        className="landing-showcase w-full rounded-2xl bg-muted p-3 md:p-6"
-        mode={isDark ? 'dark' : 'light'}
-        theme={theme}
-      >
+      <div className="landing-showcase w-full rounded-2xl bg-muted p-3 md:p-6">
         <ShowcaseCards />
-      </Atom63Theme>
+      </div>
       <Button
         nativeButton={false}
         render={<Link to={pathForDoc('themes', 'theme-builder')} />}
