@@ -5231,7 +5231,7 @@ export const sidebarContract: {
     defaultMenuButtonTone: "neutral";
     defaultMenuSubButtonSize: "md";
     sides: readonly ["left", "right"];
-    variants: readonly ["sidebar", "floating", "inset"];
+    variants: readonly ["sidebar", "floating", "inset", "plain"];
     collapsibles: readonly ["offcanvas", "icon", "none"];
     menuButtonVariants: readonly ["default", "outline"];
     menuButtonSizes: readonly ["default", "sm", "lg"];
@@ -5343,7 +5343,7 @@ export const sidebarStates: readonly ["expanded", "collapsed"];
 export type SidebarVariant = (typeof sidebarVariants)[number];
 
 // @public (undocumented)
-export const sidebarVariants: readonly ["sidebar", "floating", "inset"];
+export const sidebarVariants: readonly ["sidebar", "floating", "inset", "plain"];
 
 // @public (undocumented)
 export type SidebarVisualArchetype = (typeof sidebarVisualArchetypes)[number];
