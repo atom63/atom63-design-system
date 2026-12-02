@@ -1,8 +1,9 @@
 /**
  * Opens every route of a built app with `vite preview`, at a desktop and a
  * phone width in light and dark mode, and reports axe violations, console
- * errors, a page without exactly one `h1`, and a page wider than the viewport.
- * check:starter runs it on the app kind.
+ * errors, a page without exactly one `h1`, a page wider than the viewport, and
+ * a scroller that scrolls on past the end of its content (see
+ * `measureDeadScroll`). check:starter runs it on the app kind.
  *
  * Needs Playwright's Chromium, and `vite` resolvable from `appDir`.
  *
@@ -51,6 +52,62 @@ async function preview(appDir) {
   }
   stopCommand(child)
   throw new Error('vite preview did not start')
+}
+
+/** Empty scroll past the end of the content that a page may have, in px. */
+const DEAD_SCROLL_TOLERANCE = 24
+
+/**
+ * Runs in the page. For the document and every element that scrolls
+ * vertically, compares how far it scrolls with where its content ends, and
+ * returns the scrollers that scroll more than `tolerance` px past it.
+ *
+ * A sticky or fixed element is drawn where it sticks, but a sticky one still
+ * takes its place in the flow: laid out below a full-height sibling, it adds
+ * its own height of empty scroll at the end of the page while its box stays
+ * on screen. So content is measured from the boxes of the elements that
+ * scroll with it, leaving sticky and fixed ones (and what they hold) out,
+ * which is what makes that empty space show up here.
+ */
+function measureDeadScroll(tolerance) {
+  const describe = element => {
+    if (element === document.scrollingElement) return 'the document'
+    const name = element.tagName.toLowerCase()
+    const classes = [...element.classList].slice(0, 3).join('.')
+    return classes ? `${name}.${classes}` : name
+  }
+  const scrollers = [
+    document.scrollingElement,
+    ...[...document.querySelectorAll('body *')].filter(element => {
+      const { overflowY } = getComputedStyle(element)
+      return overflowY === 'auto' || overflowY === 'scroll'
+    }),
+  ].filter(element => element && element.scrollHeight > element.clientHeight + 1)
+
+  const found = []
+  for (const scroller of scrollers) {
+    const isDocument = scroller === document.scrollingElement
+    const origin = isDocument
+      ? -window.scrollY
+      : scroller.getBoundingClientRect().top + scroller.clientTop - scroller.scrollTop
+    let contentEnd = 0
+    const walk = parent => {
+      for (const child of parent.children) {
+        const style = getComputedStyle(child)
+        if (style.display === 'none' || style.position === 'sticky' || style.position === 'fixed') {
+          continue
+        }
+        const box = child.getBoundingClientRect()
+        if (box.width > 0 || box.height > 0) contentEnd = Math.max(contentEnd, box.bottom - origin)
+        // A clipped child's own content does not reach this scroller.
+        if (style.overflowY === 'visible') walk(child)
+      }
+    }
+    walk(isDocument ? document.body : scroller)
+    const dead = Math.round(scroller.scrollHeight - Math.max(contentEnd, scroller.clientHeight))
+    if (dead > tolerance) found.push({ scroller: describe(scroller), dead })
+  }
+  return found
 }
 
 const ALL_COMBINATIONS = ['desktop', 'phone'].flatMap(viewport =>
@@ -121,6 +178,14 @@ export async function checkRoutes({
         )
         if (headings !== 1) problems.push(`${label}: renders ${headings} h1 elements, expected 1`)
         if (overflow > 0) problems.push(`${label}: is ${overflow}px wider than the viewport`)
+        for (const { scroller, dead } of await page.evaluate(
+          measureDeadScroll,
+          DEAD_SCROLL_TOLERANCE
+        )) {
+          problems.push(
+            `${label}: ${scroller} scrolls ${dead}px past the end of its content; an in-flow sticky element is probably laid out below it`
+          )
+        }
         if (minMainWidth) {
           const required = Math.round(minMainWidth(viewport.width))
           if (mainWidth < required) {

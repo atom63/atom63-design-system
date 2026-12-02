@@ -6,7 +6,8 @@
  * count and axe: Storybook renders and audits each of them.
  *
  * Desktop in light mode and phone in dark mode cover both widths and both
- * modes in half the time of every combination. The pages people land on are
+ * modes in half the time of every combination. A scroller that scrolls on past
+ * the end of its content (empty space at the bottom of the page) fails too. The pages people land on are
  * also opened at 2300px, and every page fails when its <main> has collapsed
  * into a narrow column (a glued class name once did that to the landing page).
  *
