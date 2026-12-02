@@ -88,6 +88,15 @@
   text-overflow: ellipsis;
 }
 
+/* Sidebar's size ramp sets an sm row in the xs font and names two parts, so it
+ * outranked the font size above. Name both parts and the size so the row keeps
+ * --a63-control-font-size-sm: the same 12px on desktop, the body size (17px) in
+ * a phone scope, where the rows are 44px touch targets. */
+.a63-Sidebar-menu-button.a63-SidebarNavTree-item[data-size],
+.a63-Sidebar-menu-sub-button.a63-SidebarNavTree-item[data-size] {
+  font-size: var(--a63-control-font-size-sm);
+}
+
 /* The rendered row is sm-sized, but a coarse pointer still needs a full target.
  * Both sidebar part classes are named so this outranks their own height rules. */
 @media (pointer: coarse) {
