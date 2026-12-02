@@ -10,6 +10,7 @@ import remarkGfm from 'remark-gfm'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import { defaultClientConditions, defaultServerConditions, defineConfig, type Plugin } from 'vite'
 import { changelogDataPlugin } from './vite-plugins/changelog-data'
+import { componentPlatformsPlugin } from './vite-plugins/component-platforms'
 import { llmsTxtPlugin } from './vite-plugins/llms-txt'
 import { pageMetaPlugin } from './vite-plugins/page-meta'
 import { mdxBlockPropsPlugin } from './vite-plugins/mdx-block-props'
@@ -88,6 +89,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     changelogDataPlugin(workspaceRoot),
+    componentPlatformsPlugin(workspaceRoot),
     llmsTxtPlugin(docsRoot),
     pageMetaPlugin(docsRoot),
     mdxBlockPropsPlugin(),
