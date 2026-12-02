@@ -2,9 +2,15 @@
  * Input for scripts/generate-utilities-css.mjs. Compiles the Tailwind utility
  * classes @atom63/ui-react components use, against the Atom63 Tailwind theme,
  * so consumers without Tailwind get them from styles.css.
+ *
+ * Both land in a `prebuilt` sub-layer. A consumer that also runs Tailwind emits
+ * its own utilities straight into `utilities`, which outranks any sub-layer, so
+ * its `grid-cols-1 @xl:grid-cols-2` keeps working: without the sub-layer this
+ * file's `.grid-cols-1`, loaded after the consumer's build, beat the
+ * consumer's `@xl:` variant and stacked every responsive grid.
  */
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tailwindcss/theme.css' layer(theme.prebuilt);
+@import 'tailwindcss/utilities.css' layer(utilities.prebuilt) source(none);
 @import '@atom63/styles/tailwind';
 
 @source '../src';
