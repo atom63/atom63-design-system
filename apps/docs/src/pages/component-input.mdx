@@ -1,11 +1,13 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput, Label } from '@atom63/ui-react'
 import { Search } from 'lucide-react'
+import { TokenInspector } from '../components/token-inspector'
 
 # Input
 
 Input is the field archetype in React form: a readable editing surface with consistent border, focus, invalid, disabled, icon, and placeholder treatment.
 
+<TokenInspector slug="input">
 <DocExample
   align="left"
   title="Field states"
@@ -31,6 +33,7 @@ Input is the field archetype in React form: a readable editing surface with cons
     <Input aria-label="Disabled field" disabled placeholder="Disabled" />
   </div>
 </DocExample>
+</TokenInspector>
 
 ## When to use
 

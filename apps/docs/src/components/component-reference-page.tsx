@@ -19,6 +19,7 @@ import { ComponentContractSection } from './component-contract-section'
 import { ComponentGuidanceSection } from './component-guidance'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
 import { clsx } from 'clsx'
+import { TokenInspector } from './token-inspector'
 
 type StoryArgs = Record<string, unknown>
 
@@ -211,7 +212,7 @@ function GeneratedComponentExample({
   storySource: string
 }) {
   return (
-    <DocExample className="my-6" code={storySource.trim()} codeLabel="Code" wide>
+    <DocExample className="my-0" code={storySource.trim()} codeLabel="Code" wide>
       <div
         className="relative isolate w-full min-w-0 [transform:translateZ(0)] overflow-auto [contain:layout_paint]"
         data-preview-profile={previewProfile}
@@ -248,7 +249,7 @@ export function ComponentPreview({
           fallback={
             <div
               aria-label="Loading representative preview"
-              className="my-6 flex min-h-44 w-full items-center justify-center rounded-xl border border-border/80 bg-card/40"
+              className="flex min-h-44 w-full items-center justify-center rounded-xl border border-border/80 bg-card/40"
               role="status"
             >
               <span className="h-8 w-32 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
@@ -293,7 +294,9 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
       <P>{doc.summary}</P>
 
       <H2 id="preview">Preview</H2>
-      <ComponentPreview previewProfile={doc.item.previewProfile} slug={componentSlug} />
+      <TokenInspector slug={componentSlug}>
+        <ComponentPreview previewProfile={doc.item.previewProfile} slug={componentSlug} />
+      </TokenInspector>
 
       <H2 id="guidance">Guidance</H2>
       <Ul>

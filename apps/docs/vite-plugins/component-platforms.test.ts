@@ -1,7 +1,13 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { parseCatalogUsage, readComponentPlatforms, recipeTokens } from './component-platforms'
+import {
+  inspectKind,
+  parseCatalogUsage,
+  readComponentPlatforms,
+  readComponentTokens,
+  recipeTokens,
+} from './component-platforms'
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -54,5 +60,22 @@ describe('component platforms', () => {
       .filter(([, platform]) => platform.swiftUI && !platform.swiftUI.usage)
       .map(([slug]) => slug)
     expect(missing).toEqual([])
+  })
+
+  it('classifies tokens by the computed property they can be matched against', () => {
+    expect(inspectKind('--a63-text-primary', 'color')).toBe('color')
+    expect(inspectKind('--a63-control-height-md', 'dimension')).toBe('size')
+    expect(inspectKind('--a63-control-font-size-md', 'typography')).toBe('font-size')
+    expect(inspectKind('--a63-control-font-weight', 'typography')).toBe('font-weight')
+    expect(inspectKind('--a63-control-feedback-ease', 'motion')).toBeNull()
+  })
+
+  it('lists the typed recipe tokens and the public tokens for the inspector', async () => {
+    const tokens = await readComponentTokens(workspaceRoot)
+    expect(tokens.components.button).toContain('--a63-action-neutral')
+    expect(tokens.public).toContain('--a63-text-primary')
+    for (const token of [...tokens.public, ...Object.values(tokens.components).flat()]) {
+      expect(tokens.kinds[token]).toBeDefined()
+    }
   })
 })

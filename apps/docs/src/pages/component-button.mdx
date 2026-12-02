@@ -10,11 +10,13 @@ import {
   Trash2,
 } from 'lucide-react'
 import { ComponentGuidanceSection, ComponentUsage } from '../components/component-guidance'
+import { TokenInspector } from '../components/token-inspector'
 
 # Button
 
 Button is the reference action primitive for the current system: typed variants from `@atom63/ui-foundation`, Base UI-compatible rendering in `@atom63/ui-react`, and material values from the `control` and `action` contracts.
 
+<TokenInspector slug="button">
 <DocExample
   title="Emphasis ladder"
   code={`import { Button } from '@atom63/ui-react'
@@ -33,6 +35,7 @@ Button is the reference action primitive for the current system: typed variants 
     <Button variant="destructive">Delete</Button>
   </div>
 </DocExample>
+</TokenInspector>
 
 ## When to use
 

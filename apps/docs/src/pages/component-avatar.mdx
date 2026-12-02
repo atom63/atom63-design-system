@@ -8,11 +8,13 @@ import {
   AvatarImage,
 } from '@atom63/ui-react'
 import { ComponentGuidanceSection, ComponentUsage } from '../components/component-guidance'
+import { TokenInspector } from '../components/token-inspector'
 
 # Avatar
 
 Avatar shows a person or an entity: an image with a fallback, an optional status badge, a story ring, and a stacked group with an overflow count. It is built on Base UI's avatar, so the fallback shows while the image loads and when it fails.
 
+<TokenInspector slug="avatar">
 <DocExample
   title="Image, fallback, status and group"
   code={`import {
@@ -52,6 +54,7 @@ Avatar shows a person or an entity: an image with a fallback, an optional status
     </AvatarGroup>
   </div>
 </DocExample>
+</TokenInspector>
 
 ## When to use
 

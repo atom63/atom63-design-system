@@ -1,11 +1,13 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '@atom63/ui-react'
 import { AlignCenter, AlignLeft, AlignRight, ChevronDown } from 'lucide-react'
+import { TokenInspector } from '../components/token-inspector'
 
 # Button Group
 
 Button Group turns adjacent controls into one welded segment. It is not a row with smaller gaps; it is a composition contract for shared edges, seams, radius, and selected state.
 
+<TokenInspector slug="button-group">
 <DocExample
   title="Welded runs"
   code={`import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '@atom63/ui-react'
@@ -55,6 +57,7 @@ Button Group turns adjacent controls into one welded segment. It is not a row wi
     </ButtonGroup>
   </div>
 </DocExample>
+</TokenInspector>
 
 ## When to use
 

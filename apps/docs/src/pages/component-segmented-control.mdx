@@ -1,10 +1,12 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { SegmentedControlDemo } from '../components/theme/theme-demos'
+import { TokenInspector } from '../components/token-inspector'
 
 # Segmented Control
 
 Segmented Control is a compact choice surface with one active value. It shares the segment archetype with Toggle Group and Button Group, but keeps its own moving indicator behavior.
 
+<TokenInspector slug="segmented-control">
 <DocExample
   title="Neutral and accent tone"
   code={`import { SegmentedControl } from '@atom63/ui-react'
@@ -32,6 +34,7 @@ import { useState } from 'react'
     <SegmentedControlDemo tone="accent" />
   </div>
 </DocExample>
+</TokenInspector>
 
 Click between segments to watch the backplate travel. `tone="accent"` is the second row.
 

@@ -1,5 +1,6 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'
+import { TokenInspector } from '../components/token-inspector'
 
 # Tabs
 
@@ -19,6 +20,7 @@ Give each `TabsList` an accessible name with `aria-label` or `aria-labelledby`; 
 | `underline` | Navigation-like tabs where active state is an edge marker. |
 | `attached` | Tabs and panel form one connected surface. |
 
+<TokenInspector slug="tabs">
 <DocExample
   align="left"
   title="Three variants, one contract"
@@ -84,6 +86,7 @@ Give each `TabsList` an accessible name with `aria-label` or `aria-labelledby`; 
     </Tabs>
   </div>
 </DocExample>
+</TokenInspector>
 
 ## Contract shape
 
