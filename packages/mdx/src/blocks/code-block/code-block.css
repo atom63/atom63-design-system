@@ -37,6 +37,11 @@
   .mdx-code-block-lang {
     color: var(--a63-text-secondary);
   }
+
+  /* A file name names what the reader is looking at, so it reads a step above the language. */
+  .mdx-code-block-title {
+    color: var(--a63-text-primary);
+  }
 }
 
 /* One boundary per block: the frame's tray draws the edge, so the code panel

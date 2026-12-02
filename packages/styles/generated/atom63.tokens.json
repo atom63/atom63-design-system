@@ -16711,7 +16711,7 @@
       "name": "a63-text-secondary",
       "cssVar": "--a63-text-secondary",
       "type": "color",
-      "value": "color-mix( in oklab, var(--surface-light-11) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3) )",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-11) 80%, var(--surface-light-12)) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3) )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -16721,14 +16721,19 @@
       },
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-brand-800", "--a63-surface-tint", "--surface-light-11"],
+      "aliases": [
+        "--a63-brand-800",
+        "--a63-surface-tint",
+        "--surface-light-11",
+        "--surface-light-12"
+      ],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-text-secondary",
       "cssVar": "--a63-text-secondary",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix( in oklab, var(--surface-light-11) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3) ) ) var( --a63-if-dark, color-mix( in oklab, var(--surface-dark-11) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3) ) )",
+      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-11) 80%, var(--surface-light-12)) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3) ) ) var( --a63-if-dark, color-mix( in oklab, var(--surface-dark-11) calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3) ) )",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "figma": {
@@ -16744,7 +16749,8 @@
         "--a63-if-light",
         "--a63-surface-tint",
         "--surface-dark-11",
-        "--surface-light-11"
+        "--surface-light-11",
+        "--surface-light-12"
       ],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },

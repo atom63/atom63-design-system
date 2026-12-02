@@ -14,7 +14,7 @@ modern b1 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 modern b1 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 modern b1 n1 light textPrimary 0.12549 0.12549 0.12549 1
 modern b1 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-modern b1 n1 light textSecondary 0.392157 0.392157 0.392157 1
+modern b1 n1 light textSecondary 0.335232 0.335232 0.335232 1
 modern b1 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 modern b1 n1 light textDanger 0.733333 0.113725 0.133333 1
 modern b1 n1 dark textDanger 1 0.556863 0.513726 1
@@ -86,7 +86,7 @@ modern b2 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 modern b2 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 modern b2 n1 light textPrimary 0.12549 0.12549 0.12549 1
 modern b2 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-modern b2 n1 light textSecondary 0.392157 0.392157 0.392157 1
+modern b2 n1 light textSecondary 0.335232 0.335232 0.335232 1
 modern b2 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 modern b2 n1 light textDanger 0.733333 0.113725 0.133333 1
 modern b2 n1 dark textDanger 1 0.556863 0.513726 1
@@ -158,7 +158,7 @@ modern b3 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 modern b3 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 modern b3 n1 light textPrimary 0.12549 0.12549 0.12549 1
 modern b3 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-modern b3 n1 light textSecondary 0.392157 0.392157 0.392157 1
+modern b3 n1 light textSecondary 0.335232 0.335232 0.335232 1
 modern b3 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 modern b3 n1 light textDanger 0.733333 0.113725 0.133333 1
 modern b3 n1 dark textDanger 1 0.556863 0.513726 1
@@ -230,7 +230,7 @@ modern b4 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 modern b4 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 modern b4 n1 light textPrimary 0.12549 0.12549 0.12549 1
 modern b4 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-modern b4 n1 light textSecondary 0.392157 0.392157 0.392157 1
+modern b4 n1 light textSecondary 0.335232 0.335232 0.335232 1
 modern b4 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 modern b4 n1 light textDanger 0.733333 0.113725 0.133333 1
 modern b4 n1 dark textDanger 1 0.556863 0.513726 1
@@ -302,7 +302,7 @@ modern b5 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 modern b5 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 modern b5 n1 light textPrimary 0.12549 0.12549 0.12549 1
 modern b5 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-modern b5 n1 light textSecondary 0.392157 0.392157 0.392157 1
+modern b5 n1 light textSecondary 0.335232 0.335232 0.335232 1
 modern b5 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 modern b5 n1 light textDanger 0.733333 0.113725 0.133333 1
 modern b5 n1 dark textDanger 1 0.556863 0.513726 1
@@ -374,7 +374,7 @@ modern b6 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 modern b6 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 modern b6 n1 light textPrimary 0.12549 0.12549 0.12549 1
 modern b6 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-modern b6 n1 light textSecondary 0.392157 0.392157 0.392157 1
+modern b6 n1 light textSecondary 0.335232 0.335232 0.335232 1
 modern b6 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 modern b6 n1 light textDanger 0.733333 0.113725 0.133333 1
 modern b6 n1 dark textDanger 1 0.556863 0.513726 1
@@ -446,7 +446,7 @@ aqua b1 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 aqua b1 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 aqua b1 n1 light textPrimary 0.12549 0.12549 0.12549 1
 aqua b1 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-aqua b1 n1 light textSecondary 0.392157 0.392157 0.392157 1
+aqua b1 n1 light textSecondary 0.335232 0.335232 0.335232 1
 aqua b1 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 aqua b1 n1 light textDanger 0.733333 0.113725 0.133333 1
 aqua b1 n1 dark textDanger 1 0.556863 0.513726 1
@@ -518,7 +518,7 @@ aqua b2 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 aqua b2 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 aqua b2 n1 light textPrimary 0.12549 0.12549 0.12549 1
 aqua b2 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-aqua b2 n1 light textSecondary 0.392157 0.392157 0.392157 1
+aqua b2 n1 light textSecondary 0.335232 0.335232 0.335232 1
 aqua b2 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 aqua b2 n1 light textDanger 0.733333 0.113725 0.133333 1
 aqua b2 n1 dark textDanger 1 0.556863 0.513726 1
@@ -590,7 +590,7 @@ aqua b3 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 aqua b3 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 aqua b3 n1 light textPrimary 0.12549 0.12549 0.12549 1
 aqua b3 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-aqua b3 n1 light textSecondary 0.392157 0.392157 0.392157 1
+aqua b3 n1 light textSecondary 0.335232 0.335232 0.335232 1
 aqua b3 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 aqua b3 n1 light textDanger 0.733333 0.113725 0.133333 1
 aqua b3 n1 dark textDanger 1 0.556863 0.513726 1
@@ -662,7 +662,7 @@ aqua b4 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 aqua b4 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 aqua b4 n1 light textPrimary 0.12549 0.12549 0.12549 1
 aqua b4 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-aqua b4 n1 light textSecondary 0.392157 0.392157 0.392157 1
+aqua b4 n1 light textSecondary 0.335232 0.335232 0.335232 1
 aqua b4 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 aqua b4 n1 light textDanger 0.733333 0.113725 0.133333 1
 aqua b4 n1 dark textDanger 1 0.556863 0.513726 1
@@ -734,7 +734,7 @@ aqua b5 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 aqua b5 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 aqua b5 n1 light textPrimary 0.12549 0.12549 0.12549 1
 aqua b5 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-aqua b5 n1 light textSecondary 0.392157 0.392157 0.392157 1
+aqua b5 n1 light textSecondary 0.335232 0.335232 0.335232 1
 aqua b5 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 aqua b5 n1 light textDanger 0.733333 0.113725 0.133333 1
 aqua b5 n1 dark textDanger 1 0.556863 0.513726 1
@@ -806,7 +806,7 @@ aqua b6 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 aqua b6 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 aqua b6 n1 light textPrimary 0.12549 0.12549 0.12549 1
 aqua b6 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-aqua b6 n1 light textSecondary 0.392157 0.392157 0.392157 1
+aqua b6 n1 light textSecondary 0.335232 0.335232 0.335232 1
 aqua b6 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 aqua b6 n1 light textDanger 0.733333 0.113725 0.133333 1
 aqua b6 n1 dark textDanger 1 0.556863 0.513726 1
@@ -878,7 +878,7 @@ retro b1 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 retro b1 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 retro b1 n1 light textPrimary 0.12549 0.12549 0.12549 1
 retro b1 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-retro b1 n1 light textSecondary 0.392157 0.392157 0.392157 1
+retro b1 n1 light textSecondary 0.335232 0.335232 0.335232 1
 retro b1 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 retro b1 n1 light textDanger 0.733333 0.113725 0.133333 1
 retro b1 n1 dark textDanger 1 0.556863 0.513726 1
@@ -950,7 +950,7 @@ retro b2 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 retro b2 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 retro b2 n1 light textPrimary 0.12549 0.12549 0.12549 1
 retro b2 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-retro b2 n1 light textSecondary 0.392157 0.392157 0.392157 1
+retro b2 n1 light textSecondary 0.335232 0.335232 0.335232 1
 retro b2 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 retro b2 n1 light textDanger 0.733333 0.113725 0.133333 1
 retro b2 n1 dark textDanger 1 0.556863 0.513726 1
@@ -1022,7 +1022,7 @@ retro b3 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 retro b3 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 retro b3 n1 light textPrimary 0.12549 0.12549 0.12549 1
 retro b3 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-retro b3 n1 light textSecondary 0.392157 0.392157 0.392157 1
+retro b3 n1 light textSecondary 0.335232 0.335232 0.335232 1
 retro b3 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 retro b3 n1 light textDanger 0.733333 0.113725 0.133333 1
 retro b3 n1 dark textDanger 1 0.556863 0.513726 1
@@ -1094,7 +1094,7 @@ retro b4 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 retro b4 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 retro b4 n1 light textPrimary 0.12549 0.12549 0.12549 1
 retro b4 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-retro b4 n1 light textSecondary 0.392157 0.392157 0.392157 1
+retro b4 n1 light textSecondary 0.335232 0.335232 0.335232 1
 retro b4 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 retro b4 n1 light textDanger 0.733333 0.113725 0.133333 1
 retro b4 n1 dark textDanger 1 0.556863 0.513726 1
@@ -1166,7 +1166,7 @@ retro b5 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 retro b5 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 retro b5 n1 light textPrimary 0.12549 0.12549 0.12549 1
 retro b5 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-retro b5 n1 light textSecondary 0.392157 0.392157 0.392157 1
+retro b5 n1 light textSecondary 0.335232 0.335232 0.335232 1
 retro b5 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 retro b5 n1 light textDanger 0.733333 0.113725 0.133333 1
 retro b5 n1 dark textDanger 1 0.556863 0.513726 1
@@ -1238,7 +1238,7 @@ retro b6 n1 light surfaceControl 0.988235 0.988235 0.988235 1
 retro b6 n1 dark surfaceControl 0.066667 0.066667 0.066667 1
 retro b6 n1 light textPrimary 0.12549 0.12549 0.12549 1
 retro b6 n1 dark textPrimary 0.933333 0.933333 0.933333 1
-retro b6 n1 light textSecondary 0.392157 0.392157 0.392157 1
+retro b6 n1 light textSecondary 0.335232 0.335232 0.335232 1
 retro b6 n1 dark textSecondary 0.705882 0.705882 0.705882 1
 retro b6 n1 light textDanger 0.733333 0.113725 0.133333 1
 retro b6 n1 dark textDanger 1 0.556863 0.513726 1
@@ -1742,7 +1742,7 @@ modern b1 n2 light surfaceControl 0.992157 0.988235 0.992157 1
 modern b1 n2 dark surfaceControl 0.070588 0.066667 0.07451 1
 modern b1 n2 light textPrimary 0.129412 0.121569 0.14902 1
 modern b1 n2 dark textPrimary 0.933333 0.933333 0.941176 1
-modern b1 n2 light textSecondary 0.396078 0.388235 0.427451 1
+modern b1 n2 light textSecondary 0.339197 0.331279 0.368216 1
 modern b1 n2 dark textSecondary 0.709804 0.698039 0.737255 1
 modern b1 n2 light textDanger 0.733333 0.113725 0.133333 1
 modern b1 n2 dark textDanger 1 0.556863 0.513726 1
@@ -1814,7 +1814,7 @@ modern b1 n3 light surfaceControl 0.988235 0.988235 0.992157 1
 modern b1 n3 dark surfaceControl 0.066667 0.066667 0.07451 1
 modern b1 n3 light textPrimary 0.109804 0.12549 0.141176 1
 modern b1 n3 dark textPrimary 0.929412 0.933333 0.941176 1
-modern b1 n3 light textSecondary 0.37647 0.392157 0.423529 1
+modern b1 n3 light textSecondary 0.319392 0.335241 0.363322 1
 modern b1 n3 dark textSecondary 0.690197 0.705882 0.729412 1
 modern b1 n3 light textDanger 0.733333 0.113725 0.133333 1
 modern b1 n3 dark textDanger 1 0.556863 0.513726 1
@@ -1886,7 +1886,7 @@ modern b1 n4 light surfaceControl 0.984314 0.992157 0.988235 1
 modern b1 n4 dark surfaceControl 0.062745 0.070588 0.066667 1
 modern b1 n4 light textPrimary 0.101961 0.129412 0.117647 1
 modern b1 n4 dark textPrimary 0.92549 0.933333 0.929412 1
-modern b1 n4 light textSecondary 0.372549 0.396078 0.388235 1
+modern b1 n4 light textSecondary 0.314594 0.339228 0.330351 1
 modern b1 n4 dark textSecondary 0.678432 0.709804 0.698039 1
 modern b1 n4 light textDanger 0.733333 0.113725 0.133333 1
 modern b1 n4 dark textDanger 1 0.556863 0.513726 1
@@ -1958,7 +1958,7 @@ modern b1 n5 light surfaceControl 0.988235 0.992157 0.988235 1
 modern b1 n5 dark surfaceControl 0.066667 0.070588 0.062745 1
 modern b1 n5 light textPrimary 0.113725 0.129412 0.109804 1
 modern b1 n5 dark textPrimary 0.92549 0.933333 0.92549 1
-modern b1 n5 light textSecondary 0.37647 0.396078 0.372549 1
+modern b1 n5 light textSecondary 0.320289 0.339212 0.316324 1
 modern b1 n5 dark textSecondary 0.686274 0.709804 0.678431 1
 modern b1 n5 light textDanger 0.733333 0.113725 0.133333 1
 modern b1 n5 dark textDanger 1 0.556863 0.513726 1
@@ -2030,7 +2030,7 @@ modern b1 n6 light surfaceControl 0.992157 0.992157 0.988235 1
 modern b1 n6 dark surfaceControl 0.066667 0.066667 0.062745 1
 modern b1 n6 light textPrimary 0.129412 0.12549 0.109804 1
 modern b1 n6 dark textPrimary 0.933333 0.933333 0.92549 1
-modern b1 n6 light textSecondary 0.388235 0.388235 0.368627 1
+modern b1 n6 light textSecondary 0.333095 0.332186 0.313275 1
 modern b1 n6 dark textSecondary 0.709804 0.701961 0.678432 1
 modern b1 n6 light textDanger 0.733333 0.113725 0.133333 1
 modern b1 n6 dark textDanger 1 0.556863 0.513726 1
@@ -2102,7 +2102,7 @@ aqua b1 n2 light surfaceControl 0.992157 0.988235 0.992157 1
 aqua b1 n2 dark surfaceControl 0.070588 0.066667 0.07451 1
 aqua b1 n2 light textPrimary 0.129412 0.121569 0.14902 1
 aqua b1 n2 dark textPrimary 0.933333 0.933333 0.941176 1
-aqua b1 n2 light textSecondary 0.396078 0.388235 0.427451 1
+aqua b1 n2 light textSecondary 0.339197 0.331279 0.368216 1
 aqua b1 n2 dark textSecondary 0.709804 0.698039 0.737255 1
 aqua b1 n2 light textDanger 0.733333 0.113725 0.133333 1
 aqua b1 n2 dark textDanger 1 0.556863 0.513726 1
@@ -2174,7 +2174,7 @@ aqua b1 n3 light surfaceControl 0.988235 0.988235 0.992157 1
 aqua b1 n3 dark surfaceControl 0.066667 0.066667 0.07451 1
 aqua b1 n3 light textPrimary 0.109804 0.12549 0.141176 1
 aqua b1 n3 dark textPrimary 0.929412 0.933333 0.941176 1
-aqua b1 n3 light textSecondary 0.37647 0.392157 0.423529 1
+aqua b1 n3 light textSecondary 0.319392 0.335241 0.363322 1
 aqua b1 n3 dark textSecondary 0.690197 0.705882 0.729412 1
 aqua b1 n3 light textDanger 0.733333 0.113725 0.133333 1
 aqua b1 n3 dark textDanger 1 0.556863 0.513726 1
@@ -2246,7 +2246,7 @@ aqua b1 n4 light surfaceControl 0.984314 0.992157 0.988235 1
 aqua b1 n4 dark surfaceControl 0.062745 0.070588 0.066667 1
 aqua b1 n4 light textPrimary 0.101961 0.129412 0.117647 1
 aqua b1 n4 dark textPrimary 0.92549 0.933333 0.929412 1
-aqua b1 n4 light textSecondary 0.372549 0.396078 0.388235 1
+aqua b1 n4 light textSecondary 0.314594 0.339228 0.330351 1
 aqua b1 n4 dark textSecondary 0.678432 0.709804 0.698039 1
 aqua b1 n4 light textDanger 0.733333 0.113725 0.133333 1
 aqua b1 n4 dark textDanger 1 0.556863 0.513726 1
@@ -2318,7 +2318,7 @@ aqua b1 n5 light surfaceControl 0.988235 0.992157 0.988235 1
 aqua b1 n5 dark surfaceControl 0.066667 0.070588 0.062745 1
 aqua b1 n5 light textPrimary 0.113725 0.129412 0.109804 1
 aqua b1 n5 dark textPrimary 0.92549 0.933333 0.92549 1
-aqua b1 n5 light textSecondary 0.37647 0.396078 0.372549 1
+aqua b1 n5 light textSecondary 0.320289 0.339212 0.316324 1
 aqua b1 n5 dark textSecondary 0.686274 0.709804 0.678431 1
 aqua b1 n5 light textDanger 0.733333 0.113725 0.133333 1
 aqua b1 n5 dark textDanger 1 0.556863 0.513726 1
@@ -2390,7 +2390,7 @@ aqua b1 n6 light surfaceControl 0.992157 0.992157 0.988235 1
 aqua b1 n6 dark surfaceControl 0.066667 0.066667 0.062745 1
 aqua b1 n6 light textPrimary 0.129412 0.12549 0.109804 1
 aqua b1 n6 dark textPrimary 0.933333 0.933333 0.92549 1
-aqua b1 n6 light textSecondary 0.388235 0.388235 0.368627 1
+aqua b1 n6 light textSecondary 0.333095 0.332186 0.313275 1
 aqua b1 n6 dark textSecondary 0.709804 0.701961 0.678432 1
 aqua b1 n6 light textDanger 0.733333 0.113725 0.133333 1
 aqua b1 n6 dark textDanger 1 0.556863 0.513726 1
@@ -2462,7 +2462,7 @@ retro b1 n2 light surfaceControl 0.992157 0.988235 0.992157 1
 retro b1 n2 dark surfaceControl 0.070588 0.066667 0.07451 1
 retro b1 n2 light textPrimary 0.129412 0.121569 0.14902 1
 retro b1 n2 dark textPrimary 0.933333 0.933333 0.941176 1
-retro b1 n2 light textSecondary 0.396078 0.388235 0.427451 1
+retro b1 n2 light textSecondary 0.339197 0.331279 0.368216 1
 retro b1 n2 dark textSecondary 0.709804 0.698039 0.737255 1
 retro b1 n2 light textDanger 0.733333 0.113725 0.133333 1
 retro b1 n2 dark textDanger 1 0.556863 0.513726 1
@@ -2534,7 +2534,7 @@ retro b1 n3 light surfaceControl 0.988235 0.988235 0.992157 1
 retro b1 n3 dark surfaceControl 0.066667 0.066667 0.07451 1
 retro b1 n3 light textPrimary 0.109804 0.12549 0.141176 1
 retro b1 n3 dark textPrimary 0.929412 0.933333 0.941176 1
-retro b1 n3 light textSecondary 0.37647 0.392157 0.423529 1
+retro b1 n3 light textSecondary 0.319392 0.335241 0.363322 1
 retro b1 n3 dark textSecondary 0.690197 0.705882 0.729412 1
 retro b1 n3 light textDanger 0.733333 0.113725 0.133333 1
 retro b1 n3 dark textDanger 1 0.556863 0.513726 1
@@ -2606,7 +2606,7 @@ retro b1 n4 light surfaceControl 0.984314 0.992157 0.988235 1
 retro b1 n4 dark surfaceControl 0.062745 0.070588 0.066667 1
 retro b1 n4 light textPrimary 0.101961 0.129412 0.117647 1
 retro b1 n4 dark textPrimary 0.92549 0.933333 0.929412 1
-retro b1 n4 light textSecondary 0.372549 0.396078 0.388235 1
+retro b1 n4 light textSecondary 0.314594 0.339228 0.330351 1
 retro b1 n4 dark textSecondary 0.678432 0.709804 0.698039 1
 retro b1 n4 light textDanger 0.733333 0.113725 0.133333 1
 retro b1 n4 dark textDanger 1 0.556863 0.513726 1
@@ -2678,7 +2678,7 @@ retro b1 n5 light surfaceControl 0.988235 0.992157 0.988235 1
 retro b1 n5 dark surfaceControl 0.066667 0.070588 0.062745 1
 retro b1 n5 light textPrimary 0.113725 0.129412 0.109804 1
 retro b1 n5 dark textPrimary 0.92549 0.933333 0.92549 1
-retro b1 n5 light textSecondary 0.37647 0.396078 0.372549 1
+retro b1 n5 light textSecondary 0.320289 0.339212 0.316324 1
 retro b1 n5 dark textSecondary 0.686274 0.709804 0.678431 1
 retro b1 n5 light textDanger 0.733333 0.113725 0.133333 1
 retro b1 n5 dark textDanger 1 0.556863 0.513726 1
@@ -2750,7 +2750,7 @@ retro b1 n6 light surfaceControl 0.992157 0.992157 0.988235 1
 retro b1 n6 dark surfaceControl 0.066667 0.066667 0.062745 1
 retro b1 n6 light textPrimary 0.129412 0.12549 0.109804 1
 retro b1 n6 dark textPrimary 0.933333 0.933333 0.92549 1
-retro b1 n6 light textSecondary 0.388235 0.388235 0.368627 1
+retro b1 n6 light textSecondary 0.333095 0.332186 0.313275 1
 retro b1 n6 dark textSecondary 0.709804 0.701961 0.678432 1
 retro b1 n6 light textDanger 0.733333 0.113725 0.133333 1
 retro b1 n6 dark textDanger 1 0.556863 0.513726 1
