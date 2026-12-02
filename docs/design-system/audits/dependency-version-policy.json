@@ -30,14 +30,14 @@
     },
     {
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.17",
+      "version": "0.2.0-beta.18",
       "dir": "packages/ui-foundation",
       "peerDependencies": {},
       "dependencies": {}
     },
     {
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.28",
+      "version": "0.2.0-beta.29",
       "dir": "packages/ui-react",
       "peerDependencies": {
         "react": "^19.2.0",
@@ -61,7 +61,7 @@
     },
     {
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.20",
+      "version": "0.4.0-beta.21",
       "dir": "packages/mdx",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
@@ -102,7 +102,7 @@
     },
     {
       "name": "@atom63/widgets",
-      "version": "0.1.0-beta.16",
+      "version": "0.1.0-beta.17",
       "dir": "packages/widgets",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^",
@@ -113,7 +113,7 @@
     },
     {
       "name": "@atom63/cli",
-      "version": "0.1.0-beta.13",
+      "version": "0.1.0-beta.14",
       "dir": "packages/cli",
       "peerDependencies": {},
       "dependencies": {
@@ -123,14 +123,14 @@
     },
     {
       "name": "@atom63/create",
-      "version": "0.1.0-beta.4",
+      "version": "0.1.0-beta.5",
       "dir": "packages/create",
       "peerDependencies": {},
       "dependencies": { "@atom63/cli": "workspace:*" }
     },
     {
       "name": "@atom63/eslint-plugin",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "dir": "packages/eslint-plugin",
       "peerDependencies": { "eslint": ">=9", "typescript": ">=5" },
       "dependencies": {}

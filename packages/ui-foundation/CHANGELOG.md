@@ -1,5 +1,27 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.18
+
+### Minor Changes
+
+- [#495](https://github.com/atom63/atom63-design-system/pull/495) [`66f461a`](https://github.com/atom63/atom63-design-system/commit/66f461a580dc18227a625ad4c1c9986970b6315d) Thanks [@atom63](https://github.com/atom63)! - `CardTitle` takes `size="lg"`, which sets the title in the heading face one type step up, for a card that is the page's subject, such as a sign-in card. The default `md` is unchanged. The contract lists it as `titleSizes`, and the auth-card block uses it in place of restyling the title with `className`.
+
+- [#503](https://github.com/atom63/atom63-design-system/pull/503) [`e33421e`](https://github.com/atom63/atom63-design-system/commit/e33421e458c34df2bde6893c4be09edaf6044d1d) Thanks [@atom63](https://github.com/atom63)! - `ProgressValue` takes `tone="muted"`, which rests the value in the secondary text color, for a quiet count beside the bar. The default `neutral` is unchanged. The contract lists it as `valueTones`, and the getting-started-checklist block uses it in place of restyling the value with `className`.
+
+- [#505](https://github.com/atom63/atom63-design-system/pull/505) [`ef726b8`](https://github.com/atom63/atom63-design-system/commit/ef726b8c97ccd8d38e5a0d16cd861551b0daaab7) Thanks [@atom63](https://github.com/atom63)! - `Sidebar` takes `variant="plain"`: no fill and no divider, so the column reads as part of the page it sits on, as a docs site's navigation does. In the icon rail it collapses to the same width as the default variant. The docs starter uses it in place of `className="bg-transparent"`.
+
+### Patch Changes
+
+- [#489](https://github.com/atom63/atom63-design-system/pull/489) [`c67d8f7`](https://github.com/atom63/atom63-design-system/commit/c67d8f7690ebfb2360f073a002a7062bf25fb178) Thanks [@atom63](https://github.com/atom63)! - `CardLabel` takes `tone="muted"`, which rests the label in the secondary text color for a kicker or meta line; the default `neutral` is unchanged. The card contract lists the tones (`cardLabelTones`). The site and portfolio starters use it instead of repainting the label with `text-muted-foreground`.
+
+- [#487](https://github.com/atom63/atom63-design-system/pull/487) [`64dee3e`](https://github.com/atom63/atom63-design-system/commit/64dee3e67dc2e80430ffcbc4ae69935d7a506dcd) Thanks [@atom63](https://github.com/atom63)! - Contracts can declare `composition.requiredParts`: a part that must appear inside another, with the reason. Dialog, AlertDialog, Sheet, Drawer (title in the popup), Select (trigger and popup), Tabs (list and tabs), Accordion (trigger and content in an item) and DropdownMenu (content) declare theirs. `atom63 component` and the docs contract section list them, and the new `complete-composition` lint rule reports a composition that leaves one out.
+
+- [#491](https://github.com/atom63/atom63-design-system/pull/491) [`82f22f9`](https://github.com/atom63/atom63-design-system/commit/82f22f9df5f48cfc73d03e9e6736eb085807c970) Thanks [@atom63](https://github.com/atom63)! - `DestinationLink` takes `tone="muted"`: it rests in the secondary text color and comes to full contrast on hover, like a muted ghost Button, for footer and meta links beside muted text. The default `neutral` is unchanged. The contract lists the tones (`destinationLinkTones`). The portfolio starter's footer and resume links use it instead of raw anchors; the resume links now open in a new tab, as external destinations do.
+
+- [#493](https://github.com/atom63/atom63-design-system/pull/493) [`3ab609d`](https://github.com/atom63/atom63-design-system/commit/3ab609de825c20e6b15444877f1be6e94ac2592b) Thanks [@atom63](https://github.com/atom63)! - Add `SidebarMenuRow`: a static row in a sidebar menu, laid out like `SidebarMenuButton` (with its `size`) but not interactive, for a signed-in user or a status line with no action. In the icon rail it collapses as the button does: only its icon or avatar shows and its text stays readable to assistive technology. The app-shell template's user row without a menu uses it instead of `in-data-[collapsible=icon]:` overrides, and now has the same height as the menu version.
+
+- [#492](https://github.com/atom63/atom63-design-system/pull/492) [`7234127`](https://github.com/atom63/atom63-design-system/commit/72341273ed3b3b9d0e7f85f4ccad7333f2ccea53) Thanks [@atom63](https://github.com/atom63)! - `Skeleton` takes `shape`: `block` (default, unchanged), `text` for a line of text with the smaller `--radius-sm`, and `circle` for an avatar or icon. The contract lists the shapes (`skeletonShapes`). The stat-row and dashboard templates and `MdxPageSkeleton` use it instead of `rounded-*` overrides, and render the same.
+
 ## 0.2.0-beta.17
 
 ### Minor Changes
