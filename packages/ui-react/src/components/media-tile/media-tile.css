@@ -1,0 +1,116 @@
+/*
+ * MediaTile recipe — the TOGGLE archetype with a picture. A muted fill and no
+ * border (one boundary per element); hover lifts the fill one step; the
+ * pressed tile gets a single neutral edge drawn as an inset outline, so it
+ * survives forced colours and never changes the tile's size. Focus is an
+ * outline on :focus-visible. The picture keeps the aspect ratio the caller
+ * gives (--media-tile-aspect) and covers it.
+ */
+
+.a63-MediaTile {
+  --media-tile-padding: var(--a63-space-2);
+  --media-tile-radius: var(--radius-md);
+  --media-tile-font-size: var(--a63-control-font-size-sm);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  min-width: 0;
+  border-radius: var(--media-tile-radius);
+  background-color: var(--a63-surface-muted);
+  color: var(--a63-text-primary);
+  font-size: var(--media-tile-font-size);
+  transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-MediaTile[data-size='sm'] {
+  --media-tile-padding: var(--a63-space-1_5);
+  --media-tile-radius: var(--radius-sm);
+  --media-tile-font-size: var(--a63-control-font-size-xs);
+}
+
+.a63-MediaTile:hover:not([data-disabled]) {
+  background-color: var(--a63-surface-control-hover);
+}
+
+.a63-MediaTile:has(> .a63-MediaTile-button[data-pressed]) {
+  outline: var(--a63-control-border-width) solid var(--a63-text-secondary);
+  outline-offset: calc(-1 * var(--a63-control-border-width));
+}
+
+.a63-MediaTile-button {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  gap: var(--media-tile-padding);
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  padding: var(--media-tile-padding);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.a63-MediaTile-button:focus-visible {
+  outline: var(--a63-control-focus-ring-width) solid var(--a63-focus-ring);
+  outline-offset: 2px;
+}
+
+.a63-MediaTile-button[data-disabled] {
+  cursor: not-allowed;
+  opacity: var(--a63-action-disabled-opacity);
+}
+
+.a63-MediaTile-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--media-tile-aspect, 1);
+  border-radius: calc(var(--media-tile-radius) - var(--media-tile-padding) / 2);
+}
+
+.a63-MediaTile-media > :is(img, canvas, svg, video) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.a63-MediaTile-caption {
+  display: grid;
+  min-width: 0;
+  /* Leave room for the actions, which sit over the caption's end. */
+  padding-inline-end: var(--media-tile-actions-width, 0);
+}
+
+.a63-MediaTile:has(> .a63-MediaTile-actions) {
+  --media-tile-actions-width: calc(var(--a63-control-height-xs) * 2 + var(--a63-space-1));
+}
+
+.a63-MediaTile-label {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-MediaTile-description {
+  overflow: hidden;
+  color: var(--a63-text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-MediaTile-actions {
+  display: inline-flex;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  gap: var(--a63-space-0_5);
+  padding: var(--media-tile-padding);
+}

@@ -457,6 +457,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Use it only for non-essential repeated content and preserve the reduced-motion behavior. It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control.',
     usageExports: ['Marquee'],
   },
+  'media-tile': {
+    relatedSlugs: ['toggle', 'card', 'panel-setting-button'],
+    summary:
+      "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.",
+    usage:
+      'Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.',
+    usageExports: ['MediaTile'],
+  },
   menubar: {
     relatedSlugs: ['dropdown-menu', 'navigation-menu'],
     summary: 'Menubar coordinates persistent desktop-style menus and their keyboard relationships.',
@@ -484,6 +492,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'NavigationMenuTrigger',
       'NavigationMenuContent',
     ],
+  },
+  'number-field': {
+    relatedSlugs: ['input', 'slider', 'field'],
+    summary:
+      'Number Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.',
+    usage:
+      'Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.',
+    usageExports: ['NumberField'],
   },
   pagination: {
     relatedSlugs: ['breadcrumb', 'button'],
@@ -536,6 +552,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage:
       'Pair it with a scrim — blur removes detail but does not darken — and clip the parent with clip-path rather than overflow hidden.',
     usageExports: ['ProgressiveBlur'],
+  },
+  'property-row': {
+    relatedSlugs: ['field', 'slider', 'number-field'],
+    summary:
+      'Property Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.',
+    usage:
+      "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
+    usageExports: ['PropertyRow'],
   },
   radio: {
     relatedSlugs: ['checkbox', 'segmented-control', 'select'],
@@ -857,7 +881,10 @@ export const componentCatalogGroups = [
       'input',
       'input-otp',
       'label',
+      'media-tile',
+      'number-field',
       'panel-setting-button',
+      'property-row',
       'radio',
       'rating',
       'search-field',

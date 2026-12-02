@@ -40,6 +40,15 @@ export type AppViewProps = Omit<React_2.ComponentProps<'div'>, 'children'> & {
     bottomBar?: React_2.ReactNode;
     bottomBarLabel?: string;
     tabBar?: React_2.ReactNode;
+    resizable?: boolean;
+    panelMinWidth?: number;
+    panelMaxWidth?: number;
+    asideMinWidth?: number;
+    asideMaxWidth?: number;
+    resizeStorageKey?: string;
+    onResize?: (side: AppViewResizeSide, width: number) => void;
+    panelResizeLabel?: string;
+    asideResizeLabel?: string;
 };
 
 // @public (undocumented)
@@ -256,6 +265,10 @@ export interface SectionProps extends Omit<ComponentPropsWithRef<'section'>, 'ch
 
 // @public (undocumented)
 export function useGridChrome(): GridChromeContextValue | null;
+
+// Warnings were encountered during analysis:
+//
+// dist/layout/index.d.ts:324:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

@@ -1,6 +1,6 @@
 import { appViewContract } from '@atom63/ui-foundation'
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 
 import { AppView } from './app-view'
 
@@ -162,5 +162,56 @@ describe('AppView', () => {
     const root = slot(container, '') as HTMLElement
     expect(root.style.getPropertyValue('--a63-app-view-rail-width')).toBe('3.5rem')
     expect(root.style.getPropertyValue('--a63-app-view-aside-width')).toBe('20rem')
+  })
+
+  it('has no resize edges unless it is resizable', () => {
+    render(
+      <AppView aside="Details" panel="Nav">
+        Content
+      </AppView>
+    )
+    expect(screen.queryByRole('separator')).toBeNull()
+  })
+
+  it('resizes the panel and the aside from the keyboard, within bounds, and remembers the widths', () => {
+    window.localStorage.removeItem('app-view-test')
+    const onResize = vi.fn()
+    const { container } = render(
+      <AppView
+        aside="Details"
+        asideWidth="20rem"
+        onResize={onResize}
+        panel="Nav"
+        panelMaxWidth={300}
+        panelMinWidth={200}
+        panelWidth="15rem"
+        resizable
+        resizeStorageKey="app-view-test"
+      >
+        Content
+      </AppView>
+    )
+    const root = slot(container, '') as HTMLElement
+    const panelEdge = screen.getByRole('separator', { name: 'Resize sidebar' })
+    const asideEdge = screen.getByRole('separator', { name: 'Resize details' })
+    expect(panelEdge).toHaveAttribute('aria-controls', slot(container, 'panel')?.id)
+
+    fireEvent.keyDown(panelEdge, { key: 'End' })
+    expect(root.style.getPropertyValue('--a63-app-view-panel-width')).toBe('300px')
+    expect(onResize).toHaveBeenLastCalledWith('panel', 300)
+    fireEvent.keyDown(panelEdge, { key: 'ArrowRight' })
+    expect(root.style.getPropertyValue('--a63-app-view-panel-width')).toBe('300px')
+    fireEvent.keyDown(panelEdge, { key: 'ArrowLeft', shiftKey: true })
+    expect(root.style.getPropertyValue('--a63-app-view-panel-width')).toBe('236px')
+
+    fireEvent.keyDown(asideEdge, { key: 'Home' })
+    expect(root.style.getPropertyValue('--a63-app-view-aside-width')).toBe('256px')
+    expect(JSON.parse(window.localStorage.getItem('app-view-test') ?? '{}')).toEqual({
+      panel: 236,
+      aside: 256,
+    })
+
+    fireEvent.doubleClick(panelEdge)
+    expect(root.style.getPropertyValue('--a63-app-view-panel-width')).toBe('15rem')
   })
 })

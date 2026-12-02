@@ -294,6 +294,18 @@ export const WithAside: Story = {
   play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),
 }
 
+/* resizable: drag the edge of the panel or the aside, or focus it and use the arrow keys. */
+export const Resizable: Story = {
+  args: {
+    ...Playground.args,
+    aside: thread,
+    asideLabel: 'Thread',
+    chrome: 'flush',
+    resizable: true,
+  },
+  play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'bottom-bar', top: 'top-bar' }),
+}
+
 /* topBarSpan="main": the top bar starts after the panel, which runs the full height. */
 export const TopBarOverMain: Story = {
   args: { ...Playground.args, chrome: 'flush', topBarSpan: 'main' },

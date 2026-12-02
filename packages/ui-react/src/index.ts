@@ -436,6 +436,8 @@ export { getReactRendererConformance, reactRendererConformance } from './conform
 export type { ReactRendererConformanceEvidence, ReactVerifiedContractId } from './conformance'
 export { Marquee } from './components/marquee'
 export type { MarqueeProps } from './components/marquee'
+export { MediaTile } from './components/media-tile'
+export type { MediaTileProps } from './components/media-tile'
 export {
   Menubar,
   MenubarCheckboxItem,
@@ -473,6 +475,8 @@ export type {
   NavigationMenuPositionerProps,
   NavigationMenuProps,
 } from './components/navigation-menu'
+export { NumberField } from './components/number-field'
+export type { NumberFieldProps } from './components/number-field'
 export {
   Pagination,
   PaginationContent,
@@ -520,6 +524,8 @@ export {
 export type { ProgressProps, ProgressValueProps } from './components/progress'
 export { ProgressiveBlur } from './components/progressive-blur'
 export type { ProgressiveBlurPosition, ProgressiveBlurProps } from './components/progressive-blur'
+export { PropertyRow } from './components/property-row'
+export type { PropertyRowProps } from './components/property-row'
 export { Radio, RadioGroup, RadioGroupItem } from './components/radio'
 export type { RadioGroupProps, RadioProps } from './components/radio'
 export { Rating } from './components/rating'
