@@ -122,7 +122,7 @@ export const Sizes: Story = {
 
 export const States: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(3, 8rem)' }}>
+    <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(3, minmax(0, 8rem))' }}>
       <MediaTile label="Rest" media={<Swatch hue="green" />} />
       <MediaTile defaultPressed label="Pressed" media={<Swatch hue="amber" />} />
       <MediaTile disabled label="Disabled" media={<Swatch hue="blue" />} />
