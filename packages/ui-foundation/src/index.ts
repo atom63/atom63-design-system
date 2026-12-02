@@ -820,6 +820,20 @@ export type {
   MarqueeState,
 } from './components/marquee/marquee-contract'
 export {
+  mediaTileContract,
+  mediaTileSizes,
+  mediaTileSlots,
+  mediaTileStates,
+  mediaTileVisualArchetypes,
+} from './components/media-tile/media-tile-contract'
+export type {
+  MediaTileContract,
+  MediaTileSize,
+  MediaTileSlot,
+  MediaTileState,
+  MediaTileVisualArchetype,
+} from './components/media-tile/media-tile-contract'
+export {
   menuContract,
   menuItemVariants,
   menuSlots,
@@ -879,6 +893,20 @@ export type {
   NavigationMenuStateAlias,
   NavigationMenuVisualArchetype,
 } from './components/navigation-menu/navigation-menu-contract'
+export {
+  numberFieldContract,
+  numberFieldSizes,
+  numberFieldSlots,
+  numberFieldStates,
+  numberFieldVisualArchetypes,
+} from './components/number-field/number-field-contract'
+export type {
+  NumberFieldContract,
+  NumberFieldSize,
+  NumberFieldSlot,
+  NumberFieldState,
+  NumberFieldVisualArchetype,
+} from './components/number-field/number-field-contract'
 export {
   paginationContract,
   paginationLinkSizes,
@@ -969,6 +997,22 @@ export type {
   ProgressiveBlurSlot,
   ProgressiveBlurState,
 } from './components/progressive-blur/progressive-blur-contract'
+export {
+  propertyRowContract,
+  propertyRowOrientations,
+  propertyRowSizes,
+  propertyRowSlots,
+  propertyRowStates,
+  propertyRowVisualArchetypes,
+} from './components/property-row/property-row-contract'
+export type {
+  PropertyRowContract,
+  PropertyRowOrientation,
+  PropertyRowSize,
+  PropertyRowSlot,
+  PropertyRowState,
+  PropertyRowVisualArchetype,
+} from './components/property-row/property-row-contract'
 export {
   radioContract,
   radioIndicators,

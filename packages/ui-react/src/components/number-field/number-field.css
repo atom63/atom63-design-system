@@ -1,0 +1,28 @@
+/*
+ * NumberField recipe — the FIELD archetype. The chrome (border, recessed
+ * shadow, focus ring, the sm / md height ramp) is InputGroup's, so a number
+ * field lines up with every other field in a form. This recipe adds only the
+ * number: tabular figures, centred between the step buttons, and no native
+ * spin buttons. Tokens only, logical directions, focus on :focus-visible.
+ */
+
+.a63-NumberField {
+  display: block;
+  min-width: 0;
+}
+
+.a63-NumberField-input {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* With no step buttons the value reads from the start edge, as in any field. */
+.a63-NumberField:not(:has([data-slot='input-group-addon'])) .a63-NumberField-input {
+  text-align: start;
+}
+
+.a63-NumberField-input::-webkit-inner-spin-button,
+.a63-NumberField-input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
