@@ -2,6 +2,8 @@
 
 import { type CSSProperties, useId } from 'react'
 import { Button } from '../../components/button'
+import { Progress, ProgressIndicator, ProgressTrack } from '../../components/progress'
+import { Switch } from '../../components/switch'
 import { cn } from '../../lib/cn'
 import type { ColorMode, FontFamily, RadiusScale, ThemeId, TypeScale } from '../core/types'
 
@@ -244,5 +246,41 @@ export function ThemePreview({ theme }: { theme: ThemeId }) {
         Aa
       </Button>
     </span>
+  )
+}
+
+/* The live preview at the top of the panel: a small piece of real UI drawn with the page's
+   current tokens, so every change to mode, theme, primary, surface, type scale, radius or font
+   shows here at once. It is a picture, not a form: inert keeps its controls out of the tab
+   order and the accessibility tree. */
+export function AppearanceLivePreview() {
+  return (
+    <div
+      aria-hidden="true"
+      className="rounded-lg bg-[var(--a63-surface-page)] p-3 font-(family-name:--a63-font-app) text-[var(--a63-text-primary)]"
+      data-slot="appearance-live-preview"
+      inert
+    >
+      <p className="text-sm font-semibold">Quarterly report</p>
+      <p className="mt-0.5 text-xs text-[var(--a63-text-secondary)]">
+        Changes show here as you make them.
+      </p>
+      <div className="mt-3 flex items-center gap-3 rounded-md bg-[var(--a63-surface-panel)] p-2">
+        <Progress aria-label="Progress" className="min-w-0 flex-1" value={62}>
+          <ProgressTrack>
+            <ProgressIndicator />
+          </ProgressTrack>
+        </Progress>
+        <Switch checked size="sm" />
+      </div>
+      <div className="mt-3 flex gap-2">
+        <Button render={<span />} size="sm" tabIndex={-1} variant="primary">
+          Publish
+        </Button>
+        <Button render={<span />} size="sm" tabIndex={-1} variant="outline">
+          Cancel
+        </Button>
+      </div>
+    </div>
   )
 }

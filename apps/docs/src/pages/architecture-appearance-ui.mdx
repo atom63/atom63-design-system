@@ -71,6 +71,8 @@ Wallpaper is consumer-defined state used by the controller's auto-brand extracti
 
 The `Auto` primary takes its color from that wallpaper. A host with no wallpaper, such as an ordinary web page, passes `autoBrand={false}` to `AppearanceMenu` or `AppearancePanel`: there Auto could only fall back to the default blue, a copy of the first brand.
 
+The panel opens with a live preview: a heading, a progress bar, a switch and two buttons drawn with the page's current tokens, so each change shows at once. Pass `preview={false}` where the host shows the result beside the panel, as the theme builder does, or where the controller themes a scoped element rather than the page.
+
 ## Product integration
 
 Use `AppearanceMenu` for a standalone web surface. Use `AppearancePanel` only when the product already supplies the container.

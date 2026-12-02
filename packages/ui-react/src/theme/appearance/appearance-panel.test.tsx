@@ -66,6 +66,16 @@ describe('AppearancePanel', () => {
     expect(within(primary()).getAllByRole('radio')).toHaveLength(6)
   })
 
+  it('shows an inert live preview unless preview is off', () => {
+    const { container, rerender } = render(<AppearancePanel controller={makeController()} />)
+    const preview = () => container.querySelector('[data-slot="appearance-live-preview"]')
+    expect(preview()).toHaveAttribute('inert')
+    expect(preview()).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.queryByRole('switch')).toBeNull()
+    rerender(<AppearancePanel controller={makeController()} preview={false} />)
+    expect(preview()).toBeNull()
+  })
+
   it('honors the sections allowlist', () => {
     render(<AppearancePanel controller={makeController()} sections={['mode', 'theme']} />)
     expect(screen.getAllByText('Mode').length).toBeGreaterThan(0)
