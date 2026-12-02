@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
 import { FramedBlock, FramedBlockHeader, MdxFramePanel } from '../../foundations/frame/framed-block'
 
@@ -31,8 +32,12 @@ export type LayerStackProps = {
 
 export function LayerStack({ className, description, labels, layers, title }: LayerStackProps) {
   const resolvedLabels = { ...defaultLayerStackLabels, ...labels }
+  /*
+   * Rows answer the block's own width, not the viewport's: in a reading column
+   * beside a sidebar the block can be ~400px wide on a 768px screen.
+   */
   return (
-    <FramedBlock className={className}>
+    <FramedBlock className={clsx('@container', className)}>
       <FramedBlockHeader
         description={description}
         descriptionClassName="mt-2 max-w-prose leading-relaxed text-pretty"
@@ -41,7 +46,7 @@ export function LayerStack({ className, description, labels, layers, title }: La
       />
       {layers.map((layer, index) => (
         <MdxFramePanel
-          className="mdx-layer-row grid min-w-0 gap-4 px-4 py-4 transition-colors sm:px-5 md:grid-cols-[10rem_1fr] md:gap-5"
+          className="mdx-layer-row grid min-w-0 gap-4 px-4 py-4 transition-colors @md:px-5 @xl:grid-cols-[10rem_1fr] @xl:gap-5"
           key={index}
         >
           <div className="flex min-w-0 items-start gap-3">
@@ -57,7 +62,7 @@ export function LayerStack({ className, description, labels, layers, title }: La
               </h3>
             </div>
           </div>
-          <div className="grid min-w-0 gap-4 text-sm leading-relaxed sm:grid-cols-3">
+          <div className="grid min-w-0 gap-4 text-sm leading-relaxed @md:grid-cols-3">
             {layer.metaphor ? (
               <div className="min-w-0">
                 <p className="mdx-layer-term text-xs font-medium">{resolvedLabels.metaphor}</p>
