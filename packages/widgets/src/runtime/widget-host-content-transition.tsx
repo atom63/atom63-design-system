@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { type ReactNode, useLayoutEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useLayoutEffect, useRef } from 'react'
 import { cn } from '../utils'
 import {
   getWidgetHostCrossfadeMotion,
@@ -31,8 +31,25 @@ export function WidgetHostContentTransition({
   const slotRef = useRef<HTMLDivElement>(null)
   const frozenExitWidthRef = useRef<number | null>(null)
 
-  // contentKey is an intentional re-measure trigger — it freezes the outgoing slot width right before the content swaps, even though the effect body doesn't read it.
+  // The outgoing layer keeps the slot's width while it fades, so its content
+  // does not reflow into the incoming size. The observer keeps that width
+  // current without reading layout: reading `offsetWidth` in a layout effect
+  // forced a layout of the whole page each time a widget mounted.
+  useEffect(() => {
+    const slot = slotRef.current
+    if (!slot || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(([entry]) => {
+      const borderBox = entry?.borderBoxSize?.[0]
+      frozenExitWidthRef.current = borderBox ? Math.round(borderBox.inlineSize) : slot.offsetWidth
+    })
+    observer.observe(slot)
+    return () => observer.disconnect()
+  }, [])
+
+  // Without an observer, measure after each swap as before. contentKey is the
+  // re-measure trigger even though the effect body does not read it.
   useLayoutEffect(() => {
+    if (typeof ResizeObserver !== 'undefined') return
     frozenExitWidthRef.current = slotRef.current?.offsetWidth ?? null
   }, [contentKey])
 
