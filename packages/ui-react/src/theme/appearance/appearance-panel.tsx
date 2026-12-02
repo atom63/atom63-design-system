@@ -2,7 +2,6 @@
 
 import type * as React from 'react'
 import {
-  AppearanceLivePreview,
   FontPreview,
   ModePreview,
   RadiusPreview,
@@ -68,12 +67,6 @@ export interface AppearancePanelProps {
    * Auto can only fall back to the default blue, a second copy of the first brand.
    */
   autoBrand?: boolean
-  /**
-   * Show a live preview at the top: a small piece of UI drawn with the page's current tokens,
-   * so each change shows at once. Turn it off where the host shows the result beside the
-   * panel, or where the controller themes a scoped element rather than the page.
-   */
-  preview?: boolean
   className?: string
 }
 
@@ -94,7 +87,6 @@ export function AppearancePanel({
   controller,
   sections = DEFAULT_SECTIONS,
   autoBrand = true,
-  preview = true,
   className,
 }: AppearancePanelProps): React.ReactElement {
   const { state } = controller
@@ -113,7 +105,6 @@ export function AppearancePanel({
   return (
     <div className={cn('min-w-0', className)} data-slot="appearance-panel">
       <div className="grid min-w-0 gap-4">
-        {preview && <AppearanceLivePreview />}
         {has('mode') && (
           <AppearanceSection title="Mode">
             <VisualChoiceControl

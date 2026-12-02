@@ -79,7 +79,6 @@ export interface AppearancePanelProps {
     className?: string;
     // (undocumented)
     controller: PersonalizationController;
-    preview?: boolean;
     // (undocumented)
     sections?: readonly AppearanceSectionId[];
 }
