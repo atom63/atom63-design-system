@@ -224,7 +224,7 @@ export function ListContent({
           loading={loading}
           renderPhoneRow={invoice => (
             <Item
-              className="rounded-none"
+              aria-current={openId === invoice.id ? 'true' : undefined}
               data-selected={openId === invoice.id ? '' : undefined}
               size="sm"
             >
