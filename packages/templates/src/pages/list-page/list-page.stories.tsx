@@ -65,9 +65,9 @@ function OperationStatus({
 
 /* Below 1024px the amount still shows: as a column at 768px and in each phone row. */
 const checkAmountShown = (canvasElement: HTMLElement) => {
-  const amount = [...canvasElement.querySelectorAll<HTMLElement>('th, [data-slot="item"] span')].find(
-    element => element.checkVisibility() && /^(Amount|\$3,200\.00)$/.test(element.textContent)
-  )
+  const amount = [
+    ...canvasElement.querySelectorAll<HTMLElement>('th, [data-slot="item"] span'),
+  ].find(element => element.checkVisibility() && /^(Amount|\$3,200\.00)$/.test(element.textContent))
   if (!amount) throw new Error(`Expected the invoice amount at ${window.innerWidth}px`)
 }
 
