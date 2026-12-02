@@ -6,4 +6,4 @@ export {
   ProgressTrack,
   ProgressValue,
 } from './progress'
-export type { ProgressProps } from './progress'
+export type { ProgressProps, ProgressValueProps } from './progress'

@@ -4,6 +4,7 @@ export {
   progressSlots,
   progressStates,
   progressTones,
+  progressValueTones,
   progressVisualArchetypes,
 } from './progress-contract'
 export type {
@@ -11,5 +12,6 @@ export type {
   ProgressSlot,
   ProgressState,
   ProgressTone,
+  ProgressValueTone,
   ProgressVisualArchetype,
 } from './progress-contract'

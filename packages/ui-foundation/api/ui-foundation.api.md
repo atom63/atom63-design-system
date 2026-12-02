@@ -4429,11 +4429,15 @@ export interface ProgressContract {
     // (undocumented)
     defaultTone: ProgressTone;
     // (undocumented)
+    defaultValueTone: ProgressValueTone;
+    // (undocumented)
     slots: readonly ProgressSlot[];
     // (undocumented)
     states: readonly ProgressState[];
     // (undocumented)
     tones: readonly ProgressTone[];
+    // (undocumented)
+    valueTones: readonly ProgressValueTone[];
     // (undocumented)
     visualArchetypes: readonly ProgressVisualArchetype[];
 }
@@ -4442,9 +4446,11 @@ export interface ProgressContract {
 export const progressContract: {
     slots: readonly ["progress", "progress-label", "progress-track", "progress-indicator", "progress-value"];
     defaultTone: "accent";
+    defaultValueTone: "neutral";
     states: readonly ["indeterminate", "progressing", "complete"];
     visualArchetypes: readonly ["range"];
     tones: readonly ["accent", "neutral"];
+    valueTones: readonly ["neutral", "muted"];
 };
 
 // @public (undocumented)
@@ -4511,6 +4517,12 @@ export type ProgressTone = (typeof progressTones)[number];
 
 // @public (undocumented)
 export const progressTones: readonly ["accent", "neutral"];
+
+// @public (undocumented)
+export type ProgressValueTone = (typeof progressValueTones)[number];
+
+// @public (undocumented)
+export const progressValueTones: readonly ["neutral", "muted"];
 
 // @public (undocumented)
 export type ProgressVisualArchetype = (typeof progressVisualArchetypes)[number];

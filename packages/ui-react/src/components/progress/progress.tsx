@@ -1,6 +1,6 @@
 'use client'
 
-import { type ProgressTone, progressContract } from '@atom63/ui-foundation'
+import { type ProgressTone, type ProgressValueTone, progressContract } from '@atom63/ui-foundation'
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
 import type * as React from 'react'
 
@@ -80,14 +80,21 @@ export function ProgressIndicator({
   )
 }
 
+export type ProgressValueProps = ProgressPrimitive.Value.Props & {
+  /** `muted` rests the value in the secondary text color, for a quiet count beside the bar. @default 'neutral' */
+  tone?: ProgressValueTone
+}
+
 export function ProgressValue({
   className,
+  tone = progressContract.defaultValueTone,
   ...props
-}: ProgressPrimitive.Value.Props): React.ReactElement {
+}: ProgressValueProps): React.ReactElement {
   return (
     <ProgressPrimitive.Value
       className={cn('a63-Progress-value', className)}
       data-slot="progress-value"
+      data-tone={tone}
       {...props}
     />
   )

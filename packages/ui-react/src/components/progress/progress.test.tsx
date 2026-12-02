@@ -29,6 +29,18 @@ describe('Progress', () => {
     expect(neutral).toHaveAttribute('data-tone', 'neutral')
   })
 
+  it('rests the value in the neutral tone and takes tone="muted"', () => {
+    const { container } = render(
+      <Progress value={40}>
+        <ProgressValue />
+        <ProgressValue tone="muted" />
+      </Progress>
+    )
+    const [neutral, muted] = container.querySelectorAll('[data-slot="progress-value"]')
+    expect(neutral).toHaveAttribute('data-tone', 'neutral')
+    expect(muted).toHaveAttribute('data-tone', 'muted')
+  })
+
   it('renders a default track + indicator when given no children', () => {
     const { container } = render(<Progress value={50} />)
     expect(container.querySelector('.a63-Progress-track')).not.toBeNull()
