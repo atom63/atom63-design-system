@@ -5,6 +5,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const progressStates = ['indeterminate', 'progressing', 'complete'] as const
 export const progressTones = ['accent', 'neutral'] as const
+export const progressValueTones = ['neutral', 'muted'] as const
 export const progressSlots = [
   'progress',
   'progress-label',
@@ -16,21 +17,26 @@ export const progressVisualArchetypes = ['range'] as const satisfies readonly Vi
 
 export type ProgressState = (typeof progressStates)[number]
 export type ProgressTone = (typeof progressTones)[number]
+export type ProgressValueTone = (typeof progressValueTones)[number]
 export type ProgressSlot = (typeof progressSlots)[number]
 export type ProgressVisualArchetype = (typeof progressVisualArchetypes)[number]
 
 export interface ProgressContract {
   slots: readonly ProgressSlot[]
   defaultTone: ProgressTone
+  defaultValueTone: ProgressValueTone
   states: readonly ProgressState[]
   visualArchetypes: readonly ProgressVisualArchetype[]
   tones: readonly ProgressTone[]
+  valueTones: readonly ProgressValueTone[]
 }
 
 export const progressContract = {
   slots: progressSlots,
   defaultTone: 'accent',
+  defaultValueTone: 'neutral',
   states: progressStates,
   visualArchetypes: progressVisualArchetypes,
   tones: progressTones,
+  valueTones: progressValueTones,
 } satisfies ProgressContract

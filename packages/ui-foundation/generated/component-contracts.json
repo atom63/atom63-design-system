@@ -2701,7 +2701,10 @@
       "source": "packages/ui-foundation/contracts/components/progress.json",
       "exportName": "progressContract",
       "maturity": "stable",
-      "axes": [{ "name": "tones", "values": ["accent", "neutral"], "default": "accent" }],
+      "axes": [
+        { "name": "tones", "values": ["accent", "neutral"], "default": "accent" },
+        { "name": "valueTones", "values": ["neutral", "muted"], "default": "neutral" }
+      ],
       "slots": [
         "progress",
         "progress-label",

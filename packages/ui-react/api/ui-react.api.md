@@ -122,6 +122,7 @@ import { PreviewCard as PreviewCard_2 } from '@base-ui/react/preview-card';
 import { ProgressiveBlurPosition } from '@atom63/ui-foundation';
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import { ProgressTone } from '@atom63/ui-foundation';
+import { ProgressValueTone } from '@atom63/ui-foundation';
 import { Radio as Radio_2 } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroup_2 } from '@base-ui/react/radio-group';
 import { RadioIndicator } from '@atom63/ui-foundation';
@@ -2262,7 +2263,12 @@ export type ProgressProps = ProgressPrimitive.Root.Props & {
 export function ProgressTrack(input: ProgressPrimitive.Track.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function ProgressValue(input: ProgressPrimitive.Value.Props): React$1.ReactElement;
+export function ProgressValue(input: ProgressValueProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ProgressValueProps = ProgressPrimitive.Value.Props & {
+    tone?: ProgressValueTone;
+};
 
 // @public (undocumented)
 function Radio(input: RadioProps): React$1.ReactElement;

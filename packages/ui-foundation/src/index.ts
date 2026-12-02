@@ -943,6 +943,7 @@ export {
   progressSlots,
   progressStates,
   progressTones,
+  progressValueTones,
   progressVisualArchetypes,
 } from './components/progress/progress-contract'
 export type {
@@ -950,6 +951,7 @@ export type {
   ProgressSlot,
   ProgressState,
   ProgressTone,
+  ProgressValueTone,
   ProgressVisualArchetype,
 } from './components/progress/progress-contract'
 export {
