@@ -5225,7 +5225,7 @@ export const sidebarContract: {
     menuButtonSizes: readonly ["default", "sm", "lg"];
     menuSubButtonSizes: readonly ["sm", "md"];
     states: readonly ["expanded", "collapsed"];
-    slots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
+    slots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-row", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
     visualArchetypes: readonly ["surface", "action", "field", "trigger"];
     menuButtonTones: readonly ["neutral", "accent"];
 };
@@ -5319,7 +5319,7 @@ export const sidebarSides: readonly ["left", "right"];
 export type SidebarSlot = (typeof sidebarSlots)[number];
 
 // @public (undocumented)
-export const sidebarSlots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
+export const sidebarSlots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-row", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
 
 // @public (undocumented)
 export type SidebarState = (typeof sidebarStates)[number];

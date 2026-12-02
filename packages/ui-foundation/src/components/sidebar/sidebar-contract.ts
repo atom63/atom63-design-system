@@ -40,6 +40,7 @@ export const sidebarSlots = [
   'sidebar-menu',
   'sidebar-menu-item',
   'sidebar-menu-button',
+  'sidebar-menu-row',
   'sidebar-menu-action',
   'sidebar-menu-badge',
   'sidebar-menu-skeleton',

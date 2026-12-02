@@ -42,7 +42,7 @@ Each config is an array: the craft rules apply to `js/jsx/mjs/ts/tsx/mts` files,
 
 | Rule                    | Reports                                                                                                                                                  | Same as                          |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `no-raw-control`        | An interactive HTML element (`<button>`, `<a>`, `<input>`, …) where the system has a component. An element passed as a component's `render` prop passes. | replication `raw-control`        |
+| `no-raw-control`        | An interactive HTML element (`<button>`, `<a>`, `<input>`, …) where the system has a component. An element passed as a component's `render` prop passes, and so does one that only spreads the props it is given (`<a {...props} />`). | replication `raw-control`        |
 | `no-component-override` | A `className` on an Atom63 component that repaints, resizes or reshapes what its recipe owns. `Atom63Theme` and `UIProvider` draw no recipe and pass. | replication `component-override` |
 | `no-reach-in-selector`  | A Tailwind arbitrary variant (`[&_svg]:`, `data-[…]:`) that styles a component's insides from outside.                                                   | replication `arbitrary-selector` |
 | `no-raw-value`          | An arbitrary value (`p-[13px]`, `bg-[#123]`) that is not a token. Grid tracks and aspect ratios with no length or colour (`grid-cols-[auto_1fr]`) pass. | replication `arbitrary-value`    |

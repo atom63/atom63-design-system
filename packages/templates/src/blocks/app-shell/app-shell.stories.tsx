@@ -126,6 +126,26 @@ export const IconCollapsed: Story = {
   },
 }
 
+/* A user row with no menu collapses the same way: the avatar stays, the name is hidden visually. */
+export const IconCollapsedNoMenu: Story = {
+  args: WithUserNoMenu.args,
+  play: async ({ canvasElement }) => {
+    const toggle = canvasElement.querySelector('[data-sidebar="trigger"]')
+    if (!(toggle instanceof HTMLElement)) throw new Error('No sidebar toggle')
+    toggle.click()
+    await wait(300)
+    const row = canvasElement.querySelector('[aria-label="Account"] [data-slot="sidebar-menu-row"]')
+    const avatar = row?.querySelector('[data-slot="avatar"]')
+    if (!row || !avatar) throw new Error('No avatar in the user row')
+    if (avatar.getBoundingClientRect().width < 24)
+      throw new Error('The avatar is hidden in the icon rail')
+    const name = [...row.querySelectorAll('span')].find(el => el.textContent === 'Ada Park')
+    if (!name || name.getBoundingClientRect().width > 1) {
+      throw new Error('The name should be hidden visually in the icon rail')
+    }
+  },
+}
+
 /* The top bar owns the top inset; the page wrapper the bottom one; both clear the inline insets. */
 export const Phone: Story = {
   args,

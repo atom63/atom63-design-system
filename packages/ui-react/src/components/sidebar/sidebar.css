@@ -475,7 +475,8 @@
 /* Rows floor at --a63-row-min-size: 44px on a touchscreen (a touch tablet, the
    phone sheet), equal to --a63-control-min-size on a fine pointer. The icon
    rail keeps its square button. */
-.a63-Sidebar-menu-button {
+.a63-Sidebar-menu-button,
+.a63-Sidebar-menu-row {
   display: flex;
   width: 100%;
   align-items: center;
@@ -524,11 +525,13 @@
   );
   color: var(--a63-selected-accent-foreground);
 }
-.a63-Sidebar-menu-button > span:last-child {
+.a63-Sidebar-menu-button > span:last-child,
+.a63-Sidebar-menu-row > span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.a63-Sidebar-menu-button > svg {
+.a63-Sidebar-menu-button > svg,
+.a63-Sidebar-menu-row > svg {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
@@ -538,21 +541,24 @@
   padding-inline-end: calc(var(--a63-control-min-target) + var(--a63-space-1));
 }
 /* size ramp */
-.a63-Sidebar-menu-button[data-size='default'] {
+.a63-Sidebar-menu-button[data-size='default'],
+.a63-Sidebar-menu-row[data-size='default'] {
   height: max(
     calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   font-size: var(--a63-control-font-size-sm);
 }
-.a63-Sidebar-menu-button[data-size='sm'] {
+.a63-Sidebar-menu-button[data-size='sm'],
+.a63-Sidebar-menu-row[data-size='sm'] {
   height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   font-size: var(--a63-control-font-size-xs);
 }
-.a63-Sidebar-menu-button[data-size='lg'] {
+.a63-Sidebar-menu-button[data-size='lg'],
+.a63-Sidebar-menu-row[data-size='lg'] {
   height: max(
     calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
     var(--a63-row-min-size, var(--a63-control-min-size-lg, var(--a63-control-min-size)))
@@ -570,9 +576,10 @@
   box-shadow: 0 0 0 1px var(--sidebar-accent);
 }
 /* collapsed icon rail: square the button + hide labels visually (they stay
-   the button's accessible name). An avatar stays: in a `size="lg"` button
+   the button's accessible name). A static SidebarMenuRow collapses the same way. An avatar stays: in a `size="lg"` button
    (a user row) it is what the rail shows. */
-.a63-Sidebar-root[data-collapsible='icon'] .a63-Sidebar-menu-button {
+.a63-Sidebar-root[data-collapsible='icon'] .a63-Sidebar-menu-button,
+.a63-Sidebar-root[data-collapsible='icon'] .a63-Sidebar-menu-row {
   margin-inline: auto;
   width: max(
     calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
@@ -586,11 +593,12 @@
   gap: 0;
   padding: var(--a63-space-2);
 }
-.a63-Sidebar-root[data-collapsible='icon'] .a63-Sidebar-menu-button[data-size='lg'] {
+.a63-Sidebar-root[data-collapsible='icon'] .a63-Sidebar-menu-button[data-size='lg'],
+.a63-Sidebar-root[data-collapsible='icon'] .a63-Sidebar-menu-row[data-size='lg'] {
   padding: 0;
 }
 .a63-Sidebar-root[data-collapsible='icon']
-  .a63-Sidebar-menu-button
+  :is(.a63-Sidebar-menu-button, .a63-Sidebar-menu-row)
   > span:not(.a63-Sidebar-sr-only, .a63-Avatar) {
   position: absolute;
   width: 1px;

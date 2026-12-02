@@ -12,6 +12,7 @@ import {
   SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuRow,
   SidebarMenuSubButton,
   SidebarProvider,
   SidebarTrigger,
@@ -47,6 +48,28 @@ describe('Sidebar', () => {
     expect(button).toHaveTextContent('Home')
     expect(button).toHaveAttribute('data-size', 'default')
     expect(button).toHaveAttribute('data-active', 'false')
+  })
+
+  it('renders a static menu row that is not a control', () => {
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar collapsible="icon">
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuRow size="lg">
+                <span>Ada Lovelace</span>
+              </SidebarMenuRow>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </Sidebar>
+      </SidebarProvider>
+    )
+    const row = container.querySelector('[data-slot="sidebar-menu-row"]')
+    expect(row?.tagName).toBe('DIV')
+    expect(row).toHaveClass('a63-Sidebar-menu-row')
+    expect(row).toHaveAttribute('data-size', 'lg')
+    expect(row).not.toHaveAttribute('role')
+    expect(row).not.toHaveAttribute('tabindex')
   })
 
   it('reflects the active + size + variant data attributes on a menu button', () => {
