@@ -387,7 +387,7 @@
   border-radius: var(--radius-pill);
 }
 
-.a63-InputGroup-addon [data-trigger-slot='input-group-button']:hover {
+.a63-InputGroup-addon [data-trigger-slot='input-group-button']:where(:not(:disabled, [data-disabled])):hover {
   --button-foreground: var(--a63-text-primary);
 }
 
