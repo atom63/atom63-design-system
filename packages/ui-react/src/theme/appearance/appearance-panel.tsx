@@ -58,8 +58,13 @@ const brandSwatch = (id: BrandId): string =>
 
 const surfaceSwatch = (id: SurfaceId): string => `var(--color-${id}-light-11)`
 
-/* A surface dot shows the scale's solid step, where the neutrals carry the most of their hue. */
-const surfaceDot = (id: SurfaceId): string => `var(--color-${id}-light-9)`
+/*
+ * A surface dot is split in two: the page as that neutral would tint it (some of its solid
+ * step in the current page surface, so it follows the mode) and the solid step itself, where
+ * the neutrals carry the most of their hue.
+ */
+const surfaceDot = (id: SurfaceId): string =>
+  `linear-gradient(135deg, color-mix(in oklch, var(--color-${id}-light-9) 28%, var(--a63-surface-page)) 50%, var(--color-${id}-light-9) 50%)`
 
 /* The surface dots run cool to warm: Mauve and Slate, then Gray, then Sage, Olive and Sand. */
 const COOL_TO_WARM: readonly SurfaceId[] = ['n2', 'n3', 'n1', 'n4', 'n5', 'n6']
