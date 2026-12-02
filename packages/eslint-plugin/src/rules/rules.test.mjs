@@ -22,8 +22,13 @@ run('no-raw-control', {
     { code: `${ui}export const A = () => <Button>Save</Button>` },
     { code: "export const A = () => <Button render={<a href='/docs' />}>Docs</Button>" },
     { code: 'export const A = () => <form><div /></form>' },
+    { code: 'export const A = ({ children, ...props }) => <a {...props}>{children}</a>' },
   ],
   invalid: [
+    {
+      code: "export const A = (props) => <a {...props} className='underline' />",
+      errors: [{ messageId: 'finding', line: 1 }],
+    },
     {
       code: "export const A = () => (\n  <div>\n    <button type='submit'>Save</button>\n  </div>\n)",
       errors: [
