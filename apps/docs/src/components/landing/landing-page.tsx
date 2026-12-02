@@ -37,7 +37,7 @@ function Hero() {
       <div className="flex min-w-0 flex-col items-center gap-6 text-center lg:items-start lg:text-start">
         <Badge variant="outline">Public beta</Badge>
         <h1 className="max-w-4xl text-display-large text-balance text-foreground md:text-display-hero">
-          The design system for AI products
+          The design system your agents can read
         </h1>
         <p className="max-w-2xl text-lg text-balance text-muted-foreground">
           Tokens, components and patterns for chat, agents and everything around them, in React,
