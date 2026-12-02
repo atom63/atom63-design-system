@@ -69,6 +69,8 @@ The applied state is exact:
 
 Wallpaper is consumer-defined state used by the controller's auto-brand extraction. It is not stamped as an attribute.
 
+The `Auto` primary takes its color from that wallpaper. A host with no wallpaper, such as an ordinary web page, passes `autoBrand={false}` to `AppearanceMenu` or `AppearancePanel`: there Auto could only fall back to the default blue, a copy of the first brand.
+
 ## Product integration
 
 Use `AppearanceMenu` for a standalone web surface. Use `AppearancePanel` only when the product already supplies the container.
@@ -88,7 +90,8 @@ const sections: AppearanceSectionId[] = [
 
 function Appearance() {
   const controller = usePersonalization()
-  return <AppearanceMenu controller={controller} sections={sections} />
+  // No wallpaper on this page, so leave out the Auto primary.
+  return <AppearanceMenu autoBrand={false} controller={controller} sections={sections} />
 }
 ```
 
