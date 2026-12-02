@@ -19,6 +19,7 @@ const thread: Entry[] = [
   { position: 'last', text: 'The courier said before noon.', time: '9:02' },
   {
     direction: 'outgoing',
+    position: 'first',
     text: 'Just got them. The oak looks warmer than in the photos.',
     time: '9:10',
   },
@@ -49,6 +50,7 @@ export function PhoneChat() {
   )
   return (
     <AppView
+      barDividers="hidden"
       bottomBar={
         <div className="px-3 pt-2 pb-[env(safe-area-inset-bottom)]">
           <ChatComposer

@@ -286,6 +286,13 @@
   line-height: 1.2;
 }
 
+/* A page-level title, such as a sign-in card's heading: the heading face, one step up. */
+.a63-Card-title[data-size='lg'] {
+  font-family: var(--a63-font-heading, var(--a63-font-app));
+  font-size: var(--typography-2xl-font-size);
+  line-height: var(--typography-2xl-line-height);
+}
+
 .a63-Card-description {
   color: var(--a63-text-secondary);
   font-size: var(--typography-sm-font-size);

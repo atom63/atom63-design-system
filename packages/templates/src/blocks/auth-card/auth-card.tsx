@@ -27,9 +27,9 @@ export function AuthCard({ children, description, footer, title }: AuthCardProps
       <CardContent className="flex flex-col gap-6" padding="lg">
         <div className="flex flex-col gap-1">
           <CardTitle
-            className="font-heading text-2xl"
             lineClamp={undefined}
             render={({ children, ...props }) => <h1 {...props}>{children}</h1>}
+            size="lg"
           >
             {title}
           </CardTitle>
