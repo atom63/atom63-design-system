@@ -158,8 +158,8 @@ function SwiftUIPanel({ label, platform }: { label: string; platform?: Component
       <CodeBlock code={code} lang="swift" />
       <Note>
         Rendered by <Mono>{swiftUI.renderer}</Mono> in <Mono>Atom63UI</Mono>, with{' '}
-        <Mono>{swiftUI.parity}</Mono> parity: {PARITY_LABELS[swiftUI.parity] ?? swiftUI.parity}.
-        See Web and iOS below for what differs.
+        <Mono>{swiftUI.parity}</Mono> parity: {PARITY_LABELS[swiftUI.parity] ?? swiftUI.parity}. See
+        Web and iOS below for what differs.
       </Note>
     </>
   )
