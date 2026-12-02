@@ -313,6 +313,7 @@ export {
   cardPaddings,
   cardSlots,
   cardStates,
+  cardTitleSizes,
   cardVariants,
   cardVisualArchetypes,
 } from './components/card/card-contract'
@@ -324,6 +325,7 @@ export type {
   CardPadding,
   CardSlot,
   CardState,
+  CardTitleSize,
   CardVariant,
   CardVisualArchetype,
 } from './components/card/card-contract'
