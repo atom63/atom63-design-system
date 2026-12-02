@@ -41,6 +41,7 @@ import { CardContentPadding } from '@atom63/ui-foundation';
 import { CardLabelTone } from '@atom63/ui-foundation';
 import { CardLineClamp } from '@atom63/ui-foundation';
 import { CardPadding } from '@atom63/ui-foundation';
+import { CardTitleSize } from '@atom63/ui-foundation';
 import { CardVariant } from '@atom63/ui-foundation';
 import { CarouselDotShape } from '@atom63/ui-foundation';
 import { CarouselDotTone } from '@atom63/ui-foundation';
@@ -722,6 +723,7 @@ export function CardTitle(input: CardTitleProps): React$1.ReactElement;
 // @public (undocumented)
 export type CardTitleProps = useRender.ComponentProps<'span'> & {
     lineClamp?: CardLineClamp;
+    size?: CardTitleSize;
 };
 
 // @public
