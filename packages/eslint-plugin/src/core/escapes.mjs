@@ -4,7 +4,10 @@
  * the plugin's rules report them. Pure functions over file contents.
  *
  * - `raw-control`: an interactive HTML element (`button`, `a`, `input`, …)
- *   that is not the `render` element of a design-system component.
+ *   that is not the `render` element of a design-system component. An
+ *   element that only spreads the props it is given (`<a {...props} />`, the
+ *   default for a `renderLink` slot) passes: the component it is rendered
+ *   into supplies its classes and semantics.
  * - `inline-style`: a `style` prop.
  * - `arbitrary-value`: a Tailwind arbitrary value (`w-[37px]`) that reads no
  *   token, safe-area inset or spacing step. Grid tracks and aspect ratios
@@ -107,6 +110,20 @@ export function findSyntaxEscapes(source, fileName = 'file.tsx') {
     )
   }
 
+  // <a {...props}>{children}</a>: a pass-through render target, with no
+  // attributes of its own beyond `key` and `ref`.
+  const isPassThrough = node => {
+    const attributes = node.attributes.properties
+    return (
+      attributes.some(attribute => ts.isJsxSpreadAttribute(attribute)) &&
+      attributes.every(
+        attribute =>
+          ts.isJsxSpreadAttribute(attribute) ||
+          ['key', 'ref'].includes(attribute.name.getText(file))
+      )
+    )
+  }
+
   const classValues = attribute => {
     const init = attribute.initializer
     if (!init) return []
@@ -129,7 +146,12 @@ export function findSyntaxEscapes(source, fileName = 'file.tsx') {
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText(file)
       const element = ts.isJsxOpeningElement(node) ? node.parent : node
-      if (interactiveHtml.has(tag) && tag !== 'form' && !isRenderProp(element)) {
+      if (
+        interactiveHtml.has(tag) &&
+        tag !== 'form' &&
+        !isRenderProp(element) &&
+        !isPassThrough(node)
+      ) {
         escapes.push({ rule: 'raw-control', line: at(node), match: `<${tag}>` })
       }
       for (const attribute of node.attributes.properties) {
