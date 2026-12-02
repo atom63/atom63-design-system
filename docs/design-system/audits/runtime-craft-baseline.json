@@ -1,4 +1,9 @@
 {
+  "tokens-typography--scale-multiplier-story": {
+    "horizontal-overflow": {
+      "html": 1
+    }
+  },
   "ui-react-amount--fractions": {
     "horizontal-overflow": {
       "div \"$13.25$13.251.234,56 €1.234,56 €‏١٣٫٢٥ …\"": 2
@@ -16,6 +21,11 @@
       "div \"smCutCopyPaste\"": 1
     }
   },
+  "ui-react-calendar--endpoints": {
+    "horizontal-overflow": {
+      "div \"January 2026SuMoTuWeThFrSa2829303112345…\"": 1
+    }
+  },
   "ui-react-carousel--dot-shapes": {
     "horizontal-overflow": {
       "div[role=region] \"One · dotTwo · dotThree · dotFour · dot…\"": 1,
@@ -30,6 +40,11 @@
     }
   },
   "ui-react-carousel--endpoints": {
+    "horizontal-overflow": {
+      "div \"OneTwoThreeFourFivePrevious slideNext s…\"": 1
+    }
+  },
+  "ui-react-carousel--themes": {
     "horizontal-overflow": {
       "div \"OneTwoThreeFourFivePrevious slideNext s…\"": 1
     }

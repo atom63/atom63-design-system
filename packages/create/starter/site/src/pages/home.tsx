@@ -69,7 +69,7 @@ export function HomePage() {
 
         <Section>
           <SectionHeader title="What is included" />
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {features.map(feature => (
               <Card key={feature.title}>
                 <CardContent>
@@ -83,7 +83,7 @@ export function HomePage() {
 
         <Section>
           <SectionHeader title="Latest posts" />
-          <ul className="grid gap-4 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {posts.slice(0, 2).map(post => (
               <li key={post.slug}>
                 <Card>
