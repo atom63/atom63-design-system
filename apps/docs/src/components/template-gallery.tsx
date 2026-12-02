@@ -4,14 +4,22 @@ import {
   Badge,
   Button,
   CopyButton,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
   SegmentedControl,
   Tabs,
   TabsList,
   TabsPanel,
   TabsTab,
 } from '@atom63/ui-react'
-import { ArrowUpRight } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { THEME_OPTIONS } from '@atom63/ui-react/theme'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { useSiteAppearance } from './appearance/site-appearance'
 import { templateSourceLoaders } from '../lib/template-stories'
 import { useTheme } from '../theme'
 import { clsx } from 'clsx'
@@ -68,14 +76,82 @@ function DescriptionText({ text }: { text: string }) {
   )
 }
 
+/** The `<html>` attribute that applies a theme preset, as an app writes it. */
+export function themePresetCode(theme: string): string {
+  return `<html data-a63-theme="${theme}">`
+}
+
+function themeName(theme: string): string {
+  return THEME_OPTIONS.find(option => option.id === theme)?.name ?? theme
+}
+
+function ThemeMenu({
+  label,
+  onChange,
+  value,
+}: {
+  label: string
+  onChange: (theme: string) => void
+  value: string
+}) {
+  const [open, setOpen] = useState(false)
+  return (
+    <DropdownMenu onOpenChange={setOpen} open={open}>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            aria-label={`${label} theme: ${themeName(value)}. Change`}
+            size="sm"
+            tone="muted"
+            type="button"
+            variant="ghost"
+          />
+        }
+      >
+        {themeName(value)}
+        <ChevronDown aria-hidden />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Theme</DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          onValueChange={next => {
+            setOpen(false)
+            onChange(String(next))
+          }}
+          value={value}
+        >
+          {THEME_OPTIONS.map(option => (
+            <DropdownMenuRadioItem key={option.id} value={option.id}>
+              {option.name}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
   const titleId = useId()
   const { isDark } = useTheme()
+  const { controller } = useSiteAppearance()
+  // Each template starts in the site's theme and can switch on its own.
+  const [theme, setTheme] = useState<string | null>(null)
+  const activeTheme = theme ?? controller.state.theme
+  const frame = useRef<HTMLIFrameElement>(null)
   const [tab, setTab] = useState('preview')
   const [viewport, setViewport] = useState<Viewport>('desktop')
   const source = useTemplateSource(entry.id, tab === 'code')
   const installCommand = `npx shadcn@latest add ${REGISTRY}${entry.id}.json`
   const frameHeight = entry.kind === 'page' ? 'h-[40rem]' : 'h-[32rem]'
+  // The frame loads in the theme it was first given; later changes restyle it in place.
+  const [initialTheme] = useState(activeTheme)
+
+  const applyFrameTheme = () => {
+    frame.current?.contentDocument?.documentElement.setAttribute('data-a63-theme', activeTheme)
+  }
+
+  useEffect(applyFrameTheme)
 
   return (
     <section aria-labelledby={titleId} className="flex min-w-0 flex-col gap-3">
@@ -111,6 +187,7 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
                 value={viewport}
               />
             ) : null}
+            <ThemeMenu label={entry.title} onChange={setTheme} value={activeTheme} />
             <Button
               nativeButton={false}
               render={
@@ -140,7 +217,9 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
               // The frame reads the site's mode when it loads, so reload it when the mode changes.
               key={isDark ? 'dark' : 'light'}
               loading="lazy"
-              src={`/preview/${entry.id}`}
+              onLoad={applyFrameTheme}
+              ref={frame}
+              src={`/preview/${entry.id}?theme=${initialTheme}`}
               style={{ width: VIEWPORTS[viewport].width }}
               title={`${entry.title} preview`}
             />
@@ -156,12 +235,21 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
           )}
         </TabsPanel>
       </Tabs>
-      <div className="flex max-w-full items-center gap-2 self-start rounded-lg bg-muted py-1 ps-3 pe-1 font-mono text-xs text-muted-foreground">
-        <code className="truncate">{installCommand}</code>
-        <CopyButton
-          aria-label={`Copy the command that adds ${entry.title}`}
-          value={installCommand}
-        />
+      <div className="flex max-w-full flex-wrap items-center gap-2">
+        <div className="flex max-w-full items-center gap-2 rounded-lg bg-muted py-1 ps-3 pe-1 font-mono text-xs text-muted-foreground">
+          <code className="truncate">{installCommand}</code>
+          <CopyButton
+            aria-label={`Copy the command that adds ${entry.title}`}
+            value={installCommand}
+          />
+        </div>
+        <div className="flex max-w-full items-center gap-2 rounded-lg bg-muted py-1 ps-3 pe-1 font-mono text-xs text-muted-foreground">
+          <code className="truncate">{themePresetCode(activeTheme)}</code>
+          <CopyButton
+            aria-label={`Copy the ${themeName(activeTheme)} theme preset`}
+            value={themePresetCode(activeTheme)}
+          />
+        </div>
       </div>
     </section>
   )
