@@ -629,6 +629,33 @@ function SidebarMenuButton({
   )
 }
 
+export type SidebarMenuRowProps = React.ComponentProps<'div'> & {
+  size?: SidebarMenuButtonSize
+}
+
+/**
+ * A static row in a sidebar menu: laid out like `SidebarMenuButton` (an icon
+ * or avatar, then text) but not interactive, for a signed-in user or a status
+ * line with no action. In the icon rail it collapses as the button does: only
+ * its icon or avatar shows, and its text stays readable to assistive
+ * technology.
+ */
+function SidebarMenuRow({
+  className,
+  size = sidebarContract.defaultMenuButtonSize,
+  ...props
+}: SidebarMenuRowProps): React.ReactElement {
+  return (
+    <div
+      className={cn('a63-Sidebar-menu-row', className)}
+      data-sidebar="menu-row"
+      data-size={size}
+      data-slot="sidebar-menu-row"
+      {...props}
+    />
+  )
+}
+
 function SidebarMenuAction({
   className,
   asChild = false,
@@ -807,6 +834,7 @@ export {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuRow,
   SidebarMenuSkeleton,
   SidebarMenuSub,
   SidebarMenuSubButton,

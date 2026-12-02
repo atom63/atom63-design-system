@@ -15,6 +15,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuRow,
   SidebarProvider,
   SidebarTrigger,
 } from '@atom63/ui-react'
@@ -113,8 +114,9 @@ const initials = (name: string) =>
     .join('')
 
 /*
- * The user row. In the icon rail only the avatar shows; the name and detail
- * stay in the accessibility tree, hidden visually. The avatar is decorative:
+ * The user row: a menu button when it opens a menu, a static row otherwise.
+ * In the icon rail both show only the avatar; the name and detail stay in the
+ * accessibility tree, hidden visually. The avatar is decorative:
  * the name beside it says who it is.
  */
 function UserRow({ user }: { user: AppShellUser }) {
@@ -125,17 +127,21 @@ function UserRow({ user }: { user: AppShellUser }) {
     </Avatar>
   )
   const text = (
-    <span className="flex min-w-0 flex-1 flex-col text-start leading-tight in-data-[collapsible=icon]:sr-only">
+    <span className="flex min-w-0 flex-1 flex-col text-start leading-tight">
       <span className="text-foreground truncate font-medium">{user.name}</span>
       {user.detail && <span className="text-muted-foreground truncate text-xs">{user.detail}</span>}
     </span>
   )
   if (!user.menu) {
     return (
-      <div className="flex items-center gap-2 p-2 text-sm in-data-[collapsible=icon]:justify-center in-data-[collapsible=icon]:p-0">
-        {avatar}
-        {text}
-      </div>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuRow size="lg">
+            {avatar}
+            {text}
+          </SidebarMenuRow>
+        </SidebarMenuItem>
+      </SidebarMenu>
     )
   }
   return (
