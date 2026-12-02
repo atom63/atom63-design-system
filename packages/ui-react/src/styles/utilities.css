@@ -1017,9 +1017,17 @@
     border-inline-start-style: var(--tw-border-style);
     border-inline-start-width: 1px;
   }
+  .border-e-2 {
+    border-inline-end-style: var(--tw-border-style);
+    border-inline-end-width: 2px;
+  }
   .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
+  }
+  .border-t-2 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 2px;
   }
   .border-b {
     border-bottom-style: var(--tw-border-style);
@@ -1059,6 +1067,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--a63-border-subtle) 80%, transparent);
     }
+  }
+  .border-current {
+    border-color: currentcolor;
   }
   .bg-\[var\(--a63-lightbox-on-media-border\)\] {
     background-color: var(--a63-lightbox-on-media-border);

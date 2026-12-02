@@ -205,26 +205,28 @@ export function TypeScalePreview({ scale }: { scale: TypeScale }) {
   )
 }
 
+/* A radius card draws one corner: the top and inline-end edges of a square, rounded by the
+   option's radius, so the four choices read as a step from square to round. */
 export function RadiusPreview({ radius }: { radius: RadiusScale }) {
-  // Preview radii are scaled for a wide tile so Default stays rectangular
-  // and Round reads as a capsule. Literal token radii collapse on small boxes.
-  const previewRadius = {
+  const cornerRadius = {
     none: '0px',
-    subtle: '3px',
-    default: '6px',
+    subtle: '4px',
+    default: '9px',
     round: '9999px',
   }[radius]
   const style = {
-    border: '2px solid currentColor',
-    borderRadius: previewRadius,
+    borderStartEndRadius: cornerRadius,
   } satisfies CSSProperties
 
   return (
     <span
-      className="flex h-12 w-full items-center justify-center text-[var(--a63-text-primary)]"
+      className="flex h-8 w-full items-center justify-center text-[var(--a63-text-primary)]"
       data-slot="appearance-radius-preview"
     >
-      <span className="block h-4 w-12" style={style} />
+      <span
+        className="block size-5 border-e-2 border-t-2 border-current"
+        style={style}
+      />
     </span>
   )
 }

@@ -185,9 +185,13 @@ export function AppearancePanel({
           </AppearanceSection>
         )}
         {has('radius') && (
-          <AppearanceSection title="Radius">
+          <AppearanceSection
+            title="Radius"
+            value={RADIUS_OPTIONS.find(o => o.id === state.radius)?.name}
+          >
             <VisualChoiceControl
               columns={4}
+              hideLabels
               label="Radius"
               onChange={controller.setRadius}
               options={RADIUS_OPTIONS.map(o => ({
