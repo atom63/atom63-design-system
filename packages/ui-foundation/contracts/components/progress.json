@@ -19,7 +19,7 @@
     "slots": {
       "$ref": "#/lists/slots"
     },
-    "defaultTone": "accent",
+    "defaultTone": "neutral",
     "defaultValueTone": "neutral",
     "states": {
       "$ref": "#/lists/states"
@@ -92,7 +92,7 @@
       "react": ["May use a custom CSS indicator that follows web geometry."],
       "swiftUI": [
         "Uses native ProgressView styles and platform progress animation.",
-        "AtomProgressView tone keeps accent as the default and uses primary text for neutral progress."
+        "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."
       ]
     }
   }

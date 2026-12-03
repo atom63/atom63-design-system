@@ -545,7 +545,7 @@ export const crossRendererContracts = [
       ],
       "swiftUI": [
         "Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.",
-        "atomSliderTone(_:) keeps accent as the default and uses primary text for the neutral tint."
+        "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."
       ]
     }
   },
@@ -889,7 +889,7 @@ export const crossRendererContracts = [
       ],
       "swiftUI": [
         "Uses native ProgressView styles and platform progress animation.",
-        "AtomProgressView tone keeps accent as the default and uses primary text for neutral progress."
+        "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."
       ]
     }
   },

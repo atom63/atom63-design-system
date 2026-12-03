@@ -2217,7 +2217,7 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-current-value-and-range", "supports-adjustable-actions"];
     readonly platformAdaptations: {
         readonly react: readonly ["Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."];
-        readonly swiftUI: readonly ["Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.", "atomSliderTone(_:) keeps accent as the default and uses primary text for the neutral tint."];
+        readonly swiftUI: readonly ["Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.", "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."];
     };
 }, {
     readonly id: "dropdown-menu";
@@ -2382,7 +2382,7 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["exposes-label", "announces-progress-value"];
     readonly platformAdaptations: {
         readonly react: readonly ["May use a custom CSS indicator that follows web geometry."];
-        readonly swiftUI: readonly ["Uses native ProgressView styles and platform progress animation.", "AtomProgressView tone keeps accent as the default and uses primary text for neutral progress."];
+        readonly swiftUI: readonly ["Uses native ProgressView styles and platform progress animation.", "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."];
     };
 }, {
     readonly id: "skeleton";
@@ -4539,7 +4539,7 @@ export interface ProgressContract {
 // @public (undocumented)
 export const progressContract: {
     slots: readonly ["progress", "progress-label", "progress-track", "progress-indicator", "progress-value"];
-    defaultTone: "accent";
+    defaultTone: "neutral";
     defaultValueTone: "neutral";
     states: readonly ["indeterminate", "progressing", "complete"];
     visualArchetypes: readonly ["range"];
@@ -5380,14 +5380,14 @@ export const sidebarContract: {
     defaultVariant: "sidebar";
     defaultCollapsible: "offcanvas";
     defaultMenuButtonVariant: "default";
-    defaultMenuButtonSize: "default";
+    defaultMenuButtonSize: "md";
     defaultMenuButtonTone: "neutral";
     defaultMenuSubButtonSize: "md";
     sides: readonly ["left", "right"];
     variants: readonly ["sidebar", "floating", "inset", "plain"];
     collapsibles: readonly ["offcanvas", "icon", "none"];
     menuButtonVariants: readonly ["default", "outline"];
-    menuButtonSizes: readonly ["default", "sm", "lg"];
+    menuButtonSizes: readonly ["sm", "md", "lg"];
     menuSubButtonSizes: readonly ["sm", "md"];
     states: readonly ["expanded", "collapsed"];
     slots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-row", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
@@ -5398,8 +5398,16 @@ export const sidebarContract: {
 // @public (undocumented)
 export type SidebarMenuButtonSize = (typeof sidebarMenuButtonSizes)[number];
 
+// @public @deprecated (undocumented)
+export type SidebarMenuButtonSizeAlias = keyof typeof sidebarMenuButtonSizeAliases;
+
+// @public
+export const sidebarMenuButtonSizeAliases: {
+    readonly default: "md";
+};
+
 // @public (undocumented)
-export const sidebarMenuButtonSizes: readonly ["default", "sm", "lg"];
+export const sidebarMenuButtonSizes: readonly ["sm", "md", "lg"];
 
 // @public (undocumented)
 export type SidebarMenuButtonTone = (typeof sidebarMenuButtonTones)[number];
@@ -5574,7 +5582,7 @@ export interface SliderContract {
 // @public (undocumented)
 export const sliderContract: {
     defaultOrientation: "horizontal";
-    defaultTone: "accent";
+    defaultTone: "neutral";
     orientations: readonly ["horizontal", "vertical"];
     modes: readonly ["single", "range"];
     states: readonly ["rest", "focus-visible", "dragging", "disabled"];
@@ -6243,7 +6251,7 @@ export const toasterContract: {
     variants: readonly ["default", "inverse"];
     slots: readonly ["toaster", "toast", "toast-icon", "toast-message"];
     states: readonly ["visible", "dismissing", "reduced-motion"];
-    tones: readonly ["default", "info", "success", "warning", "error", "loading"];
+    tones: readonly ["neutral", "info", "success", "warning", "error", "loading"];
     visualArchetypes: readonly ["surface"];
 };
 
@@ -6262,8 +6270,16 @@ export const toasterStates: readonly ["visible", "dismissing", "reduced-motion"]
 // @public (undocumented)
 export type ToasterTone = (typeof toasterTones)[number];
 
+// @public @deprecated (undocumented)
+export type ToasterToneAlias = keyof typeof toasterToneAliases;
+
+// @public
+export const toasterToneAliases: {
+    readonly default: "neutral";
+};
+
 // @public (undocumented)
-export const toasterTones: readonly ["default", "info", "success", "warning", "error", "loading"];
+export const toasterTones: readonly ["neutral", "info", "success", "warning", "error", "loading"];
 
 // @public (undocumented)
 export type ToasterVariant = (typeof toasterVariants)[number];

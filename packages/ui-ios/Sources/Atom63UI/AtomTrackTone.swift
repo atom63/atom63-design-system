@@ -31,7 +31,7 @@ private struct AtomSliderToneModifier: ViewModifier {
 
 extension View {
   /// Applies Atom63's accent or neutral value-track tint to a native `Slider`.
-  public func atomSliderTone(_ tone: AtomTrackTone = .accent) -> some View {
+  public func atomSliderTone(_ tone: AtomTrackTone = .neutral) -> some View {
     modifier(AtomSliderToneModifier(tone: tone))
   }
 }

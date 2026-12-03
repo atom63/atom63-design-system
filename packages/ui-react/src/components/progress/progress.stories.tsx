@@ -63,8 +63,8 @@ export const Indeterminate: Story = {
   ),
 }
 
-/* tone sets the indicator: accent (the default) is the brand primary, neutral
-   is the primary text colour on a muted track. */
+/* tone sets the indicator: neutral (the default) is the primary text colour on
+   a muted track, accent is the brand primary. */
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, width: 280 }}>

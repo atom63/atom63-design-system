@@ -2732,7 +2732,7 @@
       "exportName": "progressContract",
       "maturity": "stable",
       "axes": [
-        { "name": "tones", "values": ["accent", "neutral"], "default": "accent" },
+        { "name": "tones", "values": ["accent", "neutral"], "default": "neutral" },
         { "name": "valueTones", "values": ["neutral", "muted"], "default": "neutral" }
       ],
       "slots": [
@@ -2787,7 +2787,7 @@
           "react": ["May use a custom CSS indicator that follows web geometry."],
           "swiftUI": [
             "Uses native ProgressView styles and platform progress animation.",
-            "AtomProgressView tone keeps accent as the default and uses primary text for neutral progress."
+            "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."
           ]
         }
       }
@@ -3289,7 +3289,12 @@
         },
         { "name": "collapsibles", "values": ["offcanvas", "icon", "none"], "default": "offcanvas" },
         { "name": "menuButtonVariants", "values": ["default", "outline"], "default": "default" },
-        { "name": "menuButtonSizes", "values": ["default", "sm", "lg"], "default": "default" },
+        {
+          "name": "menuButtonSizes",
+          "values": ["sm", "md", "lg"],
+          "deprecatedAliases": { "default": "md" },
+          "default": "md"
+        },
         { "name": "menuSubButtonSizes", "values": ["sm", "md"], "default": "md" },
         { "name": "menuButtonTones", "values": ["neutral", "accent"], "default": "neutral" }
       ],
@@ -3372,7 +3377,7 @@
       "axes": [
         { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" },
         { "name": "modes", "values": ["single", "range"] },
-        { "name": "tones", "values": ["accent", "neutral"], "default": "accent" }
+        { "name": "tones", "values": ["accent", "neutral"], "default": "neutral" }
       ],
       "slots": [
         "slider",
@@ -3450,7 +3455,7 @@
           ],
           "swiftUI": [
             "Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.",
-            "atomSliderTone(_:) keeps accent as the default and uses primary text for the neutral tint."
+            "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."
           ]
         }
       }
@@ -3864,10 +3869,14 @@
       "source": "packages/ui-foundation/contracts/components/toaster.json",
       "exportName": "toasterContract",
       "maturity": "stable",
-      "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message, the macOS and iOS look for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for default and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
+      "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message, the macOS and iOS look for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
       "axes": [
         { "name": "variants", "values": ["default", "inverse"], "default": "default" },
-        { "name": "tones", "values": ["default", "info", "success", "warning", "error", "loading"] }
+        {
+          "name": "tones",
+          "values": ["neutral", "info", "success", "warning", "error", "loading"],
+          "deprecatedAliases": { "default": "neutral" }
+        }
       ],
       "slots": ["toaster", "toast", "toast-icon", "toast-message"],
       "states": ["visible", "dismissing", "reduced-motion"],
