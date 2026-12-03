@@ -107,12 +107,14 @@
    product's own tappable element (a tile's check, a row action, a chip, an
    icon link) so it meets the target without growing visually. The element must
    be positioned (`relative` or `absolute`) and must not use its own ::before.
-   Keep about 8px between neighbouring targets so one tap cannot hit two. */
+   Keep about 8px between neighbouring targets so one tap cannot hit two. It is
+   centred from the physical left: with `inset: 50%` the min-width over-constrains
+   the box, and right to left the browser drops `left`, sliding the target off. */
 @utility hit-area {
   &::before {
     content: '';
     position: absolute;
-    inset: 50%;
+    inset: 50% auto auto 50%;
     min-width: var(--a63-control-min-target);
     min-height: var(--a63-control-min-target);
     translate: -50% -50%;

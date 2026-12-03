@@ -31,9 +31,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
-  render: () => (
+  render: args => (
     <div style={{ width: 'min(360px, 100%)' }}>
-      <Item variant="outline">
+      <Item variant="outline" {...args}>
         <ItemMedia variant="icon">
           <Bookmark aria-hidden />
         </ItemMedia>

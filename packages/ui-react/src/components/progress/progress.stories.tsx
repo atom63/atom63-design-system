@@ -20,9 +20,9 @@ export default meta
 type Story = StoryObj
 
 export const Playground: Story = {
-  render: () => (
+  render: args => (
     <div style={{ width: 280 }}>
-      <Progress aria-label="Example progress" value={40} />
+      <Progress aria-label="Example progress" value={40} {...args} />
     </div>
   ),
 }

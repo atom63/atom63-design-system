@@ -25,10 +25,10 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
-  render: () => (
+  render: args => (
     <div style={{ maxWidth: 360, minWidth: 0, width: '100%' }}>
       <FieldGroup>
-        <Field>
+        <Field {...args}>
           <FieldLabel htmlFor="fld-email">Email</FieldLabel>
           <Input id="fld-email" placeholder="you@atom63.io" type="email" />
           <FieldDescription>We only email you about releases.</FieldDescription>

@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { widgetInsetStyle } from '../layout'
+import { insetStyle } from '../layout/widget-inset'
 import { WidgetBlock, WidgetBlockFooter, WidgetCard } from '../primitives'
 import { cn } from '../utils'
 import { WIDGET_FILL_STYLE } from './widget-fill'
@@ -14,9 +14,9 @@ import { WidgetHostContentTransition } from './widget-host-content-transition'
  * misaligned widget, not a missing wrapper, so it is easy to miss.
  *
  * Use one of:
- * - `WidgetCardContent` — footprint-aware `widgetInsetStyle(size, 'body')`
- * - `WidgetBlock` with `style={widgetInsetStyle(size, 'body')}`
- * - chrome-less faces with `style={widgetInsetStyle(size, 'face')}`
+ * - `WidgetCardContent` — footprint-aware `widgetInsetClass(size, 'body')` padding
+ * - `WidgetBlock` with `className={widgetInsetClass(size, 'body')}`
+ * - chrome-less faces with `className={widgetInsetClass(size, 'face')}`
  *
  * Give that slot `flex: 1` when the composition anchors anything to the bottom
  * (`justify-content: space-between`, a pinned footer row). The slot otherwise
@@ -73,7 +73,7 @@ export function WidgetHostedShell({
     >
       {header}
       {footer ? (
-        <WidgetBlock style={widgetInsetStyle(size, header ? 'body' : 'face')}>
+        <WidgetBlock style={insetStyle(size, header ? 'body' : 'face')}>
           {transition}
           <WidgetBlockFooter>{footer}</WidgetBlockFooter>
         </WidgetBlock>

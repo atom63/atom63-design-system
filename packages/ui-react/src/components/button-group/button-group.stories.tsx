@@ -19,8 +19,8 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
-  render: () => (
-    <ButtonGroup>
+  render: args => (
+    <ButtonGroup {...args}>
       <Button variant="secondary">Left</Button>
       <Button variant="secondary">Middle</Button>
       <Button variant="secondary">Right</Button>

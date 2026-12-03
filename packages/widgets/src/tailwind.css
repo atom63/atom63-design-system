@@ -1,0 +1,116 @@
+/*
+ * @atom63/widgets/tailwind.css: widget-unit utilities for Tailwind v4.
+ *
+ * Import it in the stylesheet that imports Tailwind:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@atom63/widgets/tailwind.css';
+ *
+ * Each utility takes a design-px count on the 256 widget canvas and multiplies
+ * it by `--widget-u`, the unit a host publishes on the tile (falling back to
+ * 1px, as `wu()` does). They replace the `wuStyle` helpers, whose `style` prop
+ * fails `atom63/no-inline-style`:
+ *
+ *   wuStyle.gap(6)           gap-wu-6
+ *   wuStyle.px(16)           px-wu-16
+ *   wuStyle.size(14)         size-wu-14
+ *   wuStyle.text(20)         text-wu-20
+ *   wuStyle.textMin(14, 12)  text-wu-14/12  (the modifier is a floor in CSS px)
+ *
+ * Margins and paddings come in logical forms (`ps-`, `pe-`, `ms-`, `me-`); the
+ * physical left and right forms of `wuStyle` (`ml`, `mr`) have none.
+ */
+
+@utility p-wu-* {
+  padding: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility px-wu-* {
+  padding-inline: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility py-wu-* {
+  padding-block: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility ps-wu-* {
+  padding-inline-start: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility pe-wu-* {
+  padding-inline-end: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility pt-wu-* {
+  padding-block-start: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility pb-wu-* {
+  padding-block-end: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility gap-wu-* {
+  gap: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility gap-x-wu-* {
+  column-gap: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility gap-y-wu-* {
+  row-gap: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility m-wu-* {
+  margin: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility mx-wu-* {
+  margin-inline: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility my-wu-* {
+  margin-block: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility ms-wu-* {
+  margin-inline-start: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility me-wu-* {
+  margin-inline-end: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility mt-wu-* {
+  margin-block-start: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility mb-wu-* {
+  margin-block-end: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility size-wu-* {
+  inline-size: calc(--value(number) * var(--widget-u, 1px));
+  block-size: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility w-wu-* {
+  inline-size: calc(--value(number) * var(--widget-u, 1px));
+}
+
+@utility h-wu-* {
+  block-size: calc(--value(number) * var(--widget-u, 1px));
+}
+
+/*
+ * `text-wu-14` is the size alone; `text-wu-14/12` floors it at 12 CSS px. The
+ * second declaration exists only with a modifier, and overrides the first.
+ */
+@utility text-wu-* {
+  font-size: calc(--value(number) * var(--widget-u, 1px));
+  font-size: max(calc(--modifier(number) * 1px), calc(--value(number) * var(--widget-u, 1px)));
+}
+
+@utility rounded-wu-* {
+  border-radius: calc(--value(number) * var(--widget-u, 1px));
+}

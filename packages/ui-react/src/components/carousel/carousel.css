@@ -192,7 +192,7 @@
 .a63-Carousel-dot::before {
   content: '';
   position: absolute;
-  inset: 50%;
+  inset: 50% auto auto 50%;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: var(--radius-pill);

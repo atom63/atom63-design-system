@@ -1,4 +1,10 @@
-import { themes, toggleGroupContract, toggleSizes, toggleTones } from '@atom63/ui-foundation'
+import {
+  themes,
+  toggleGroupContract,
+  type ToggleGroupVariant,
+  toggleSizes,
+  toggleTones,
+} from '@atom63/ui-foundation'
 import { ToggleGroup, ToggleGroupItem, ToggleGroupSeparator, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -10,11 +16,13 @@ function Demo({
   orientation,
   size,
   tone,
+  variant,
 }: {
   multiple?: boolean
   orientation?: 'horizontal' | 'vertical'
   size?: (typeof toggleSizes)[number]
   tone?: (typeof toggleTones)[number]
+  variant?: ToggleGroupVariant
 }) {
   const [value, setValue] = useState<string[]>(['left'])
   return (
@@ -25,6 +33,7 @@ function Demo({
       size={size}
       tone={tone}
       value={value}
+      variant={variant}
     >
       <ToggleGroupItem value="left">Left</ToggleGroupItem>
       <ToggleGroupItem value="center">Center</ToggleGroupItem>
@@ -67,7 +76,9 @@ function PreviewCard({ children, label }: { children: ReactNode; label: string }
 }
 
 export const Playground: Story = {
-  render: ({ multiple, size, tone }) => <Demo multiple={multiple} size={size} tone={tone} />,
+  render: ({ multiple, orientation, size, tone, variant }) => (
+    <Demo multiple={multiple} orientation={orientation} size={size} tone={tone} variant={variant} />
+  ),
 }
 
 export const Multiple: Story = { render: () => <Demo multiple /> }

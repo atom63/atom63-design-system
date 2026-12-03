@@ -10,6 +10,7 @@
 @import '@atom63/ui-react/recipes.css';
 @import '@atom63/inform/styles.css';
 @import '@atom63/widgets/styles.css';
+@import '@atom63/widgets/tailwind.css';
 @import './os-theme-preview.css';
 @plugin '@tailwindcss/typography';
 

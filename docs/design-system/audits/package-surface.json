@@ -82,6 +82,7 @@
         "./tokens/foundation/primitives.tokens.json": "./src/tokens/foundation/primitives.tokens.json",
         "./tokens/foundation/radius": "./src/tokens/foundation/radius.css",
         "./tokens/foundation/typography": "./src/tokens/foundation/typography.css",
+        "./tokens/layer": "./src/tokens/layer.css",
         "./tokens/motion": "./src/tokens/motion.css",
         "./tokens/radius": "./src/tokens/radius.css",
         "./tokens/semantics": "./src/tokens/semantics.css",
@@ -151,6 +152,7 @@
         "./tokens/foundation/primitives.tokens.json",
         "./tokens/foundation/radius",
         "./tokens/foundation/typography",
+        "./tokens/layer",
         "./tokens/motion",
         "./tokens/public-tier.json",
         "./tokens/radius",
@@ -683,9 +685,10 @@
           "types": "./dist/runtime/index.d.ts",
           "import": "./dist/runtime/index.js"
         },
-        "./styles.css": "./src/styles.css"
+        "./styles.css": "./src/styles.css",
+        "./tailwind.css": "./src/tailwind.css"
       },
-      "exportKeys": [".", "./primitives", "./runtime", "./state", "./styles.css"],
+      "exportKeys": [".", "./primitives", "./runtime", "./state", "./styles.css", "./tailwind.css"],
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
@@ -709,7 +712,8 @@
         "./primitives": "beta",
         "./state": "beta",
         "./runtime": "beta",
-        "./styles.css": "beta"
+        "./styles.css": "beta",
+        "./tailwind.css": "beta"
       }
     },
     {

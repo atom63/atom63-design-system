@@ -216,12 +216,39 @@ export function widgetTypeDesignPx(role: WidgetTypeRampRole, size: WidgetSize = 
 }
 
 /**
+ * Class names for a ramp role at a footprint: the type size in widget units
+ * with the role's floor, its weight, leading, tracking and case. The classes
+ * live in `@atom63/widgets/styles.css`, in the `components` layer, so a utility
+ * such as `font-medium` or `leading-none` overrides one property of the role.
+ *
+ * @example
+ * <h3 className={cn(widgetTypeClass('title', size), 'line-clamp-2')}>{title}</h3>
+ * <span className={cn(widgetTypeClass('label'), 'font-semibold')}>{count}</span>
+ */
+export function widgetTypeClass(role: WidgetTypeRampRole, size: WidgetSize = 'medium'): string {
+  return `a63-WidgetType a63-WidgetType-${role} a63-WidgetType-${size}`
+}
+
+/**
  * Inline type styles for a ramp role.
  *
  * Returns `fontSize` (wu + floor), `fontWeight`, and chrome extras when present.
  * Pair with Tailwind only for color / truncation / layout — not for size.
+ *
+ * @deprecated A `style` prop fails `atom63/no-inline-style`. Use
+ * `widgetTypeClass(role, size)`, or `<WidgetText variant={role}>`, and override
+ * a weight or leading with a utility (`font-medium`, `leading-none`).
  */
 export function widgetTypeStyle(
+  role: WidgetTypeRampRole,
+  size: WidgetSize = 'medium',
+  options?: WidgetTypeStyleOptions
+): CSSProperties {
+  return typeStyle(role, size, options)
+}
+
+/** `widgetTypeStyle` without the deprecation, for the package's own components. */
+export function typeStyle(
   role: WidgetTypeRampRole,
   size: WidgetSize = 'medium',
   options?: WidgetTypeStyleOptions
@@ -268,6 +295,21 @@ export function widgetChromeIconStyle(): CSSProperties {
 }
 
 /**
+ * Class names for the descender relief `widgetClampRelief()` describes, so text
+ * that carries `line-clamp-*` or `truncate` keeps whole glyphs without a
+ * `style` prop.
+ *
+ * @example
+ * <span className={cn('line-clamp-4', widgetClampReliefClass())}>{title}</span>
+ * <dt className={cn('truncate', widgetClampReliefClass('emoji'))}>{label}</dt>
+ */
+export function widgetClampReliefClass(content: 'emoji' | 'text' = 'text'): string {
+  return content === 'emoji'
+    ? 'a63-WidgetClampRelief a63-WidgetClampRelief-emoji'
+    : 'a63-WidgetClampRelief'
+}
+
+/**
  * Descender relief for text that also carries `line-clamp-*`.
  *
  * `line-clamp` implies `overflow: hidden`, and the clip box is exactly
@@ -292,6 +334,9 @@ export function widgetChromeIconStyle(): CSSProperties {
  * @example
  * <span className="line-clamp-4" style={widgetClampRelief()}>{title}</span>
  * <dt className="truncate" style={widgetClampRelief('emoji')}>{label}</dt>
+ *
+ * @deprecated A `style` prop fails `atom63/no-inline-style`. Use
+ * `widgetClampReliefClass(content)`.
  */
 export function widgetClampRelief(content: 'emoji' | 'text' = 'text'): CSSProperties {
   const relief = content === 'emoji' ? '0.55em' : '0.24em'

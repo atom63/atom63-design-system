@@ -126,6 +126,28 @@ export default defineConfig({
       },
       {
         extends: true,
+        // `invariants`: every axis value a component contract lists, rendered
+        // through the component's Playground story in both directions and modes
+        // (invariants/contract-axes.test.ts). Loads stories like `a11y`.
+        plugins: [react(), tailwindcss()],
+        resolve: {
+          conditions: ['@atom63/source', ...defaultClientConditions],
+          dedupe: ['react', 'react-dom'],
+        },
+        test: {
+          name: 'invariants',
+          include: ['invariants/**/*.test.ts'],
+          setupFiles: ['./.storybook/a11y.setup.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            instances: [{ browser: 'chromium' }],
+          },
+        },
+      },
+      {
+        extends: true,
         // `a11y`: the APG pattern contracts in @atom63/ui-foundation, played
         // against the stories bound to them (a11y/patterns.test.ts). Stories
         // load as portable stories with the Storybook preview applied, so this

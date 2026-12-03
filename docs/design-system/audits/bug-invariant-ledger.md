@@ -1,0 +1,56 @@
+# Bug-invariant ledger
+
+Every `fix:` commit on `main` (142 as of December 2026), grouped by the invariant it broke, with
+the check that now holds that invariant for the whole system rather than for the one case that was
+fixed. A class with no general check is listed under [Open](#open), so the next fix in it adds one.
+
+When a fix lands, find its class here. If the class has a check, extend the check so it would have
+caught the bug; if it has none, write the check or add the class to Open.
+
+## Classes
+
+| Invariant | Fixes | Held by |
+| --- | --- | --- |
+| Text reaches 4.5:1 and graphics 3:1 on every surface, theme, mode, brand and tint | #16, #22, #47, #92, #145, #182, #314, #332, #378, #436, #506 | `packages/styles/src/tokens/contrast.browser.test.ts` (every pair × theme × mode × brand × tint); `packages/figma/test/ramp.test.ts` (custom brand ramps, 36 hues × 4 saturations); axe in every story; **`invariants/contract-axes.test.ts`: axe on every contract axis value in light and dark** |
+| A nested scope resolves tokens as the root does | #244, #315, #412 | `contrast.browser.test.ts` nested brand-only, surface-only, mode-only and theme-only scopes; `plate-scope.browser.test.ts` |
+| A contract's axis values, states and slots are what the renderer accepts and stamps | #187, #298, #307, #310, #403 | Generated prop types (a type check rejects other literals); `check:contract-consistency` (slots are rendered `data-slot` values); **`contract-axes.test.ts`: every axis value passed to the Playground reaches the DOM** |
+| Layouts mirror right to left | #56, #178, #191, #292, #359 | `check:craft` `physical-properties`; RightToLeft stories; **`contract-axes.test.ts` renders every axis value right to left; `invariants/hit-area.test.ts`** |
+| A small control's pointer target is at least the minimum and centred on it | #299, #349, #352, #355, #358, #405 | Runtime craft `target-size`; **`hit-area.test.ts`: the target reaches equally far on both sides, in both directions** |
+| Nothing widens the page at phone width | #261, #388, #397, #513, #521, #536 | `check:craft` `grid-columns`; runtime craft `horizontal-overflow` on every story; **`contract-axes.test.ts`: every axis value at 390px** |
+| Focus shows on keyboard focus only, as an outline that survives shadows | #83, #84, #85, #145, #370 | `check:craft` `focus-visible` and `focus-ring-outline`; runtime craft `focus-visible` |
+| Roles, names and modal state are right | #83, #291, #304, #329, #331, #340, #405, #413 | axe in every story; APG pattern contracts in `apps/storybook/a11y`; component unit tests |
+| Overlays honour the portal container, theme region and stacking order | #244, #295, #305, #548 | `portal-container.test.tsx`, overlay unit tests; `check:z-layers` |
+| Published packages keep `'use client'`, tree-shake and resolve | #313, #334, #344, #374, #375, 90e3bd8e, 14775071 | `use-client*.test.mjs`; `check:ui-react-size`; `check:utilities`; `check:package-correctness`; `check:ds-pack-smoke` |
+| Releases publish the whole changed set, from the Version commit | #254, #554, fc13536d, e4e040eb, 018bff15 | `release.yml` guards from #554; `pnpm-overrides.test.mjs` |
+| Generated tokens agree across CSS, Figma and Swift | #13, #24, #192, #194, #197, #219, #288, #341 | `check:dtcg`, `check:figma`, `check:roles`, `check:tokens`; `figma-parity` and `swift-parity` browser tests; `check:craft` `raw-color` and `mode-branch` |
+| Docs pages render, pass axe and have their own meta | #426, #429, #430, #438, #466, #467 | `check:docs-routes` in a browser; docs build |
+| Lint rules flag only what they mean to | #209, #263, #484, #494, #500 | `packages/eslint-plugin` rule fixtures; `vibe-measure.test.mjs` |
+| iOS renders match the web contract | #102, #170, #185, #294 | iOS snapshot tests, `swift test`, the public API check |
+| One-off geometry (an icon's optical centre, a bubble's tail) | #118, #284, #327, #448, #490, #504, and the rest of the visual fixes | Visual regression screenshots only |
+
+## Counterexamples the new invariants found
+
+Running the two new invariant suites against `main` on 2026-12-03 found:
+
+- **Hit areas slid off their controls right to left.** Eleven recipes (Button, Checkbox, Radio,
+  Switch, Toggle, Slider thumb, Badge, LoadMoreTrigger, the Dialog close button, toast buttons and
+  Carousel dots) centred a pseudo-element with `inset: 50%` and a `min-width`. The min-width
+  over-constrains the box, and right to left the browser drops `left` instead of `right`: a 26px
+  icon button answered 36px to its left and only its own 13px to its right, and the Carousel dot was
+  drawn 8px off centre. It also made ChatComposer and ScrollableList scroll the page sideways at
+  phone width. Fixed by centring from `inset: 50% auto auto 50%`.
+- **Playground controls that did nothing.** Eighteen Playground stories rendered a fixed example and
+  dropped their args, so a contract axis (Alert variant, Tabs size, Card variant, …) could not be
+  tried from Storybook, and nothing rendered those values at all outside hand-picked stories. Each
+  Playground now passes its axis args to the component.
+
+## Open
+
+Classes with no general check yet:
+
+- Selection stays visible in forced colours (#287, 09a3299b): only the ForcedColors stories'
+  screenshots hold it.
+- Selection does not shift layout (#415, steady selected weight).
+- Hand-overs animate both ways (rule 16): left to review with recorded frames.
+- Axes of parts (Sidebar `menuButtonSize`, Carousel `dotShape`) are not swept: the Playgrounds pass
+  args to the root only.

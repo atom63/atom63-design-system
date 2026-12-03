@@ -238,6 +238,14 @@
     "--a63-if-light",
     "--a63-inset-group-radius",
     "--a63-inset-row-min-size",
+    "--a63-layer-max",
+    "--a63-layer-modal",
+    "--a63-layer-overlay",
+    "--a63-layer-popover",
+    "--a63-layer-raised",
+    "--a63-layer-sticky",
+    "--a63-layer-toast",
+    "--a63-layer-tooltip",
     "--a63-marker-shadow",
     "--a63-media-scrim",
     "--a63-media-stage",
@@ -2190,6 +2198,38 @@
     },
     "--a63-inset-row-min-size": {
       "tier": "internal"
+    },
+    "--a63-layer-max": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-layer-modal": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-layer-overlay": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-layer-popover": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-layer-raised": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-layer-sticky": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-layer-toast": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-layer-tooltip": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-marker-shadow": {
       "tier": "internal"

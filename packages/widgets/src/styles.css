@@ -13,6 +13,7 @@
  * `components` layer, so a consumer's utility classes override them.
  */
 @import './layout/widget-layout.css' layer(components);
+@import './layout/widget-units.css' layer(components);
 @import './primitives/widget-surface.css' layer(components);
 @import './primitives/widget-card.css' layer(components);
 @import './primitives/widget-avatar.css' layer(components);

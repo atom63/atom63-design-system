@@ -1,4 +1,4 @@
-import { scrollAreaContract, themes } from '@atom63/ui-foundation'
+import { scrollAreaContract, type ScrollAreaOrientation, themes } from '@atom63/ui-foundation'
 import { ScrollArea, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -13,12 +13,14 @@ const ROWS = Array.from({ length: 20 }, (_, i) => `Row ${i + 1}`)
 
 function Demo({
   height = 200,
+  orientation,
   scrollFade = true,
   scrollbarGutter,
   showScrollbarOnHover,
   width = 280,
 }: {
   height?: number
+  orientation?: ScrollAreaOrientation
   scrollFade?: boolean
   scrollbarGutter?: boolean
   showScrollbarOnHover?: boolean
@@ -26,6 +28,7 @@ function Demo({
 }) {
   return (
     <ScrollArea
+      orientation={orientation}
       scrollFade={scrollFade}
       scrollbarGutter={scrollbarGutter}
       showScrollbarOnHover={showScrollbarOnHover}
@@ -48,7 +51,7 @@ function Demo({
 }
 
 export const Playground: Story = {
-  render: () => <Demo />,
+  render: ({ orientation }) => <Demo orientation={orientation} />,
 }
 
 export const Horizontal: Story = {
