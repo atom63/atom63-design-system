@@ -380,7 +380,7 @@ jobs:
       - name: Run accessibility tests
         run: pnpm --filter @atom63/storybook test:a11y
 
-      - name: Run contract-axis and hit-area invariants
+      - name: Run the contract-axis, hit-area, selection-shift and forced-colours invariants
         run: pnpm --filter @atom63/storybook test:invariants
 
   # Every story renders in Firefox and WebKit. Render only: axe and visual

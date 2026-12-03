@@ -1,4 +1,12 @@
-import { sidebarContract, sidebarMenuButtonTones, themes } from '@atom63/ui-foundation'
+import {
+  sidebarContract,
+  type SidebarMenuButtonSize,
+  type SidebarMenuButtonTone,
+  sidebarMenuButtonTones,
+  type SidebarMenuButtonVariant,
+  type SidebarMenuSubButtonSize,
+  themes,
+} from '@atom63/ui-foundation'
 import {
   Button,
   PortalContainerProvider,
@@ -27,7 +35,7 @@ import {
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FileText, Inbox, MoreHorizontal, Send, Star } from 'lucide-react'
-import { type ReactNode, useLayoutEffect, useState } from 'react'
+import { type ComponentProps, type ReactNode, useLayoutEffect, useState } from 'react'
 
 const meta = {
   title: 'UI React/Sidebar',
@@ -48,8 +56,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Playground: Story = {
-  render: args => (
+/** The root's props, plus the menu button axes the Playground passes to every menu button. */
+type SidebarPlaygroundArgs = ComponentProps<typeof Sidebar> & {
+  menuButtonSize?: SidebarMenuButtonSize
+  menuButtonTone?: SidebarMenuButtonTone
+  menuButtonVariant?: SidebarMenuButtonVariant
+  menuSubButtonSize?: SidebarMenuSubButtonSize
+}
+
+export const Playground: StoryObj<Meta<SidebarPlaygroundArgs>> = {
+  render: ({ menuButtonSize, menuButtonTone, menuButtonVariant, menuSubButtonSize, ...args }) => (
     <SidebarProvider>
       <Sidebar {...args}>
         <SidebarHeader>
@@ -61,21 +77,40 @@ export const Playground: Story = {
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive>Dashboard</SidebarMenuButton>
+                  <SidebarMenuButton
+                    isActive
+                    size={menuButtonSize}
+                    tone={menuButtonTone}
+                    variant={menuButtonVariant}
+                  >
+                    Dashboard
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton>Projects</SidebarMenuButton>
+                  <SidebarMenuButton
+                    size={menuButtonSize}
+                    tone={menuButtonTone}
+                    variant={menuButtonVariant}
+                  >
+                    Projects
+                  </SidebarMenuButton>
                   <SidebarMenuSub>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton>Active</SidebarMenuSubButton>
+                      <SidebarMenuSubButton size={menuSubButtonSize}>Active</SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton>Archived</SidebarMenuSubButton>
+                      <SidebarMenuSubButton size={menuSubButtonSize}>Archived</SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   </SidebarMenuSub>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton>Settings</SidebarMenuButton>
+                  <SidebarMenuButton
+                    size={menuButtonSize}
+                    tone={menuButtonTone}
+                    variant={menuButtonVariant}
+                  >
+                    Settings
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroupContent>
@@ -85,7 +120,13 @@ export const Playground: Story = {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton>Account</SidebarMenuButton>
+              <SidebarMenuButton
+                size={menuButtonSize}
+                tone={menuButtonTone}
+                variant={menuButtonVariant}
+              >
+                Account
+              </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>

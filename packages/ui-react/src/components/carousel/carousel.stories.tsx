@@ -1,4 +1,9 @@
-import { carouselContract, themes } from '@atom63/ui-foundation'
+import {
+  carouselContract,
+  type CarouselDotShape,
+  type CarouselDotTone,
+  themes,
+} from '@atom63/ui-foundation'
 import {
   Carousel,
   CarouselContent,
@@ -10,6 +15,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { ComponentProps } from 'react'
 import { repeatedLandmarks } from '../story-probes'
 
 /**
@@ -53,8 +59,14 @@ function Slide({ label }: { label: string }) {
   )
 }
 
-export const Playground: Story = {
-  render: args => (
+/** The root's props, plus the dot axes the Playground passes to CarouselDots. */
+type CarouselPlaygroundArgs = ComponentProps<typeof Carousel> & {
+  dotShape?: CarouselDotShape
+  dotTone?: CarouselDotTone
+}
+
+export const Playground: StoryObj<Meta<CarouselPlaygroundArgs>> = {
+  render: ({ dotShape, dotTone, ...args }) => (
     <div style={{ maxWidth: 520 }}>
       <Carousel {...args} opts={{ loop: true }}>
         <CarouselContent>
@@ -66,6 +78,7 @@ export const Playground: Story = {
         </CarouselContent>
         <CarouselPrevious />
         <CarouselNext />
+        <CarouselDots shape={dotShape} tone={dotTone} />
       </Carousel>
     </div>
   ),

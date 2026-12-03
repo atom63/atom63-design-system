@@ -1,4 +1,9 @@
-import { progressContract, progressTones, themes } from '@atom63/ui-foundation'
+import {
+  progressContract,
+  progressTones,
+  type ProgressValueTone,
+  themes,
+} from '@atom63/ui-foundation'
 import {
   Progress,
   ProgressIndicator,
@@ -9,6 +14,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { ComponentProps } from 'react'
 
 const meta = {
   title: 'UI React/Progress',
@@ -19,10 +25,21 @@ export default meta
 // Render-only stories: they build their own props, so no required args apply.
 type Story = StoryObj
 
-export const Playground: Story = {
-  render: args => (
+/** The Progress's props, plus the tone the Playground passes to its value readout. */
+type ProgressPlaygroundArgs = ComponentProps<typeof Progress> & { valueTone?: ProgressValueTone }
+
+export const Playground: StoryObj<Meta<ProgressPlaygroundArgs>> = {
+  render: ({ value = 40, valueTone, ...args }) => (
     <div style={{ width: 280 }}>
-      <Progress aria-label="Example progress" value={40} {...args} />
+      <Progress aria-label="Example progress" {...args} value={value}>
+        <div style={{ alignItems: 'baseline', display: 'flex', justifyContent: 'space-between' }}>
+          <ProgressLabel>Downloading</ProgressLabel>
+          <ProgressValue tone={valueTone} />
+        </div>
+        <ProgressTrack>
+          <ProgressIndicator />
+        </ProgressTrack>
+      </Progress>
     </div>
   ),
 }

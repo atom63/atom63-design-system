@@ -1,4 +1,4 @@
-import { fieldContract, themes } from '@atom63/ui-foundation'
+import { fieldContract, type FieldLegendVariant, themes } from '@atom63/ui-foundation'
 import {
   Field,
   FieldContent,
@@ -24,16 +24,22 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Playground: Story = {
-  render: args => (
+/** The Field's props, plus the legend variant the Playground passes to its FieldLegend. */
+type FieldPlaygroundArgs = ComponentProps<typeof Field> & { legendVariant?: FieldLegendVariant }
+
+export const Playground: StoryObj<Meta<FieldPlaygroundArgs>> = {
+  render: ({ legendVariant, ...args }) => (
     <div style={{ maxWidth: 360, minWidth: 0, width: '100%' }}>
-      <FieldGroup>
-        <Field {...args}>
-          <FieldLabel htmlFor="fld-email">Email</FieldLabel>
-          <Input id="fld-email" placeholder="you@atom63.io" type="email" />
-          <FieldDescription>We only email you about releases.</FieldDescription>
-        </Field>
-      </FieldGroup>
+      <FieldSet>
+        <FieldLegend variant={legendVariant}>Contact</FieldLegend>
+        <FieldGroup>
+          <Field {...args}>
+            <FieldLabel htmlFor="fld-email">Email</FieldLabel>
+            <Input id="fld-email" placeholder="you@atom63.io" type="email" />
+            <FieldDescription>We only email you about releases.</FieldDescription>
+          </Field>
+        </FieldGroup>
+      </FieldSet>
     </div>
   ),
 }

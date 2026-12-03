@@ -246,14 +246,14 @@
   background: var(--a63-surface-muted);
 }
 /* The active tab uses the primary gel treatment and connects to the accent edge
-   of the panel below. */
+   of the panel below. It keeps the label weight: the fill marks it, and a bolder
+   label would widen the tab and push its neighbours on every change. */
 .a63-Tabs-list[data-variant='attached'] .a63-Tabs-tab[data-active] {
   border-color: var(--a63-action-primary);
   background-color: var(--a63-action-primary);
   background-image: var(--a63-control-gloss);
   box-shadow: var(--a63-control-shadow);
   color: var(--a63-action-primary-foreground);
-  font-weight: 600;
 }
 /* The inset ring would vanish into the primary fill; it takes the label colour. */
 .a63-Tabs-list[data-variant='attached'] .a63-Tabs-tab[data-active]:focus-visible {
