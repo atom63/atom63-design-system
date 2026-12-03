@@ -139,7 +139,9 @@ function BottomDock() {
   useEffect(() => {
     const root = document.documentElement
     root.style.setProperty('--a63-overlay-inset-bottom', '5.5rem')
-    return () => root.style.removeProperty('--a63-overlay-inset-bottom')
+    return () => {
+      root.style.removeProperty('--a63-overlay-inset-bottom')
+    }
   }, [])
   return (
     <div

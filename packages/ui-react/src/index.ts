@@ -344,6 +344,8 @@ export type {
   FieldSetProps,
   FieldTitleProps,
 } from './components/field'
+export { FileDropzone } from './components/file-dropzone'
+export type { FileDropzoneProps } from './components/file-dropzone'
 export {
   Form,
   FormControl,

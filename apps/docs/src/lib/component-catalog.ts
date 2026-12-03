@@ -371,6 +371,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Keep the control id and ARIA relationships explicit; layout does not replace semantic wiring.',
     usageExports: ['Field', 'FieldLabel', 'FieldDescription', 'FieldError'],
   },
+  'file-dropzone': {
+    relatedSlugs: ['input', 'field', 'button'],
+    summary:
+      'File Dropzone takes files dropped onto it or chosen from the system picker, with a title, a hint about accepted files and a dragging state.',
+    usage:
+      'Use it where a person adds a photo, a document or several files; it filters drops by accept, reports accepted and rejected files, and keeps the native file input so keyboard and screen readers pick files the usual way. Pass orientation horizontal for a compact row in a form or side panel.',
+    usageExports: ['FileDropzone'],
+  },
   form: {
     relatedSlugs: ['field', 'input', 'button'],
     summary:
@@ -885,6 +893,7 @@ export const componentCatalogGroups = [
       'chat-composer',
       'checkbox',
       'field',
+      'file-dropzone',
       'form',
       'input',
       'input-otp',

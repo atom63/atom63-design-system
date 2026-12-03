@@ -3738,6 +3738,11 @@
      "fieldStateAliases",
      "fieldStates",
      "fieldVisualArchetypes",
+     "fileDropzoneContract",
+     "fileDropzoneOrientations",
+     "fileDropzoneSlots",
+     "fileDropzoneStates",
+     "fileDropzoneVisualArchetypes",
      "fonts",
      "formContract",
      "formSlots",
@@ -4315,6 +4320,7 @@
      "FieldSeparator",
      "FieldSet",
      "FieldTitle",
+     "FileDropzone",
      "Form",
      "FormControl",
      "FormDescription",
@@ -6369,6 +6375,93 @@
     "FieldLabel",
     "FieldDescription",
     "FieldError"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Editable or field-like data-entry surfaces.",
+      "id": "field",
+      "label": "Field controls"
+     }
+    ],
+    "axes": [
+     {
+      "name": "orientations",
+      "values": [
+       "vertical",
+       "horizontal"
+      ],
+      "default": "vertical"
+     }
+    ],
+    "exportName": "fileDropzoneContract",
+    "requiredParts": [],
+    "slots": [
+     "file-dropzone",
+     "file-dropzone-icon",
+     "file-dropzone-label",
+     "file-dropzone-description",
+     "file-dropzone-input"
+    ],
+    "source": "packages/ui-foundation/contracts/components/file-dropzone.json",
+    "states": [
+     "rest",
+     "hover",
+     "focus-visible",
+     "dragging",
+     "busy",
+     "invalid",
+     "disabled"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "FileDropzoneProps"
+    ],
+    "values": [
+     "FileDropzone"
+    ]
+   },
+   "group": {
+    "id": "forms-and-selection",
+    "title": "Forms and selection"
+   },
+   "guidance": [
+    "Use it where a person adds a photo, a document or several files; it filters drops by accept, reports accepted and rejected files, and keeps the native file input so keyboard and screen readers pick files the usual way. Pass orientation horizontal for a compact row in a form or side panel.",
+    "Pair controls with persistent labels and explain errors beside the affected field.",
+    "Validate focus visibility, disabled state, invalid state, and touch input together."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "File Dropzone",
+   "markdown": "# File Dropzone\n\nFile Dropzone takes files dropped onto it or chosen from the system picker, with a title, a hint about accepted files and a dragging state.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it where a person adds a photo, a document or several files; it filters drops by accept, reports accepted and rejected files, and keeps the native file input so keyboard and screen readers pick files the usual way. Pass orientation horizontal for a compact row in a form or side panel.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { FileDropzone } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `FileDropzone`\n\n**Types:** `FileDropzoneProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/file-dropzone.json` (`fileDropzoneContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `orientations` | `vertical`, `horizontal` | `vertical` |\n\n**Slots:** `file-dropzone`, `file-dropzone-icon`, `file-dropzone-label`, `file-dropzone-description`, `file-dropzone-input`\n\n**States:** `rest`, `hover`, `focus-visible`, `dragging`, `busy`, `invalid`, `disabled`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.\n\n## Related components\n\n- [Input](/components/input)\n- [Field](/components/field)\n- [Button](/components/button)\n",
+   "related": [
+    "input",
+    "field",
+    "button"
+   ],
+   "route": "/components/file-dropzone",
+   "slug": "file-dropzone",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/file-dropzone/file-dropzone.stories.tsx",
+    "names": [
+     "Playground",
+     "Orientations",
+     "States",
+     "CustomIcon",
+     "RightToLeft",
+     "Themes"
+    ],
+    "source": "import { fileDropzoneOrientations, themes } from '@atom63/ui-foundation'\nimport { FileDropzone, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { FileText } from 'lucide-react'\nimport { useState } from 'react'\n\nconst meta = {\n  title: 'UI React/FileDropzone',\n  component: FileDropzone,\n  argTypes: {\n    orientation: { control: 'inline-radio', options: fileDropzoneOrientations },\n    multiple: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    busy: { control: 'boolean' },\n    invalid: { control: 'boolean' },\n  },\n  args: {\n    accept: 'image/jpeg,image/png,image/webp',\n    busy: false,\n    description: 'JPEG, PNG or WebP, up to 20 MB',\n    disabled: false,\n    draggingLabel: 'Release to add the photo',\n    invalid: false,\n    label: 'Drop a photo or choose one',\n    multiple: false,\n    orientation: 'vertical',\n  },\n  decorators: [\n    Story => (\n      <div style={{ maxWidth: '100%', width: '28rem' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof FileDropzone>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/** Choose or drop files: the list below shows what the zone reported. */\nexport const Playground: Story = {\n  render: function Render(args) {\n    const [taken, setTaken] = useState<string[]>([])\n    const [rejected, setRejected] = useState<string[]>([])\n    return (\n      <div style={{ display: 'grid', gap: 12 }}>\n        <FileDropzone\n          {...args}\n          onFilesChange={files => setTaken(files.map(file => file.name))}\n          onFilesRejected={files => setRejected(files.map(file => file.name))}\n        />\n        <p style={{ color: 'var(--a63-text-secondary)', fontSize: 13, margin: 0 }}>\n          Taken: {taken.join(', ') || 'none'} · Left out: {rejected.join(', ') || 'none'}\n        </p>\n      </div>\n    )\n  },\n}\n\n/** Vertical for a page or dialog; horizontal for a compact row in a form or side panel. */\nexport const Orientations: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 16 }}>\n      {fileDropzoneOrientations.map(orientation => (\n        <FileDropzone key={orientation} {...args} orientation={orientation} />\n      ))}\n    </div>\n  ),\n}\n\nexport const States: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <FileDropzone {...args} orientation=\"horizontal\" />\n      <FileDropzone {...args} busy label=\"Reading photo…\" orientation=\"horizontal\" />\n      <FileDropzone\n        {...args}\n        description=\"That file is not a photo. Choose a JPEG, PNG or WebP.\"\n        invalid\n        orientation=\"horizontal\"\n      />\n      <FileDropzone {...args} disabled orientation=\"horizontal\" />\n    </div>\n  ),\n}\n\n/** `icon` replaces the upload icon; `null` hides it. */\nexport const CustomIcon: Story = {\n  args: {\n    accept: '.pdf,.md,text/plain',\n    description: 'PDF, Markdown or plain text',\n    draggingLabel: 'Release to attach',\n    icon: <FileText />,\n    label: 'Attach documents',\n    multiple: true,\n  },\n}\n\nexport const RightToLeft: Story = {\n  render: args => (\n    <div dir=\"rtl\" lang=\"ar\" style={{ display: 'grid', gap: 12 }}>\n      <FileDropzone\n        {...args}\n        description=\"JPEG أو PNG\"\n        label=\"أفلت صورة أو اخترها\"\n        orientation=\"horizontal\"\n      />\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div style={{ background: 'var(--a63-surface-page)', padding: '0.75rem' }}>\n              <FileDropzone {...args} description={`${theme} / ${mode}`} orientation=\"horizontal\" />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "File Dropzone takes files dropped onto it or chosen from the system picker, with a title, a hint about accepted files and a dragging state.",
+   "usage": "Use it where a person adds a photo, a document or several files; it filters drops by accept, reports accepted and rejected files, and keeps the native file input so keyboard and screen readers pick files the usual way. Pass orientation horizontal for a compact row in a form or side panel.",
+   "usageExports": [
+    "FileDropzone"
    ]
   },
   {

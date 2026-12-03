@@ -2006,6 +2006,24 @@
         }
       }
     },
+    "file-dropzone": {
+      "source": "packages/ui-foundation/contracts/components/file-dropzone.json",
+      "exportName": "fileDropzoneContract",
+      "maturity": "preview",
+      "axes": [
+        { "name": "orientations", "values": ["vertical", "horizontal"], "default": "vertical" }
+      ],
+      "slots": [
+        "file-dropzone",
+        "file-dropzone-icon",
+        "file-dropzone-label",
+        "file-dropzone-description",
+        "file-dropzone-input"
+      ],
+      "states": ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"],
+      "tokenSlots": [],
+      "visualArchetypes": ["field"]
+    },
     "form": {
       "source": "packages/ui-foundation/contracts/components/form.json",
       "exportName": "formContract",

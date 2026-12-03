@@ -47,10 +47,10 @@
     ]
   },
   "counts": {
-    "rootValueExports": 455,
-    "rootTypeExports": 235,
-    "packageExportKeys": 93,
-    "cssExportKeys": 85
+    "rootValueExports": 456,
+    "rootTypeExports": 236,
+    "packageExportKeys": 94,
+    "cssExportKeys": 86
   },
   "packageExportKeys": [
     ".",
@@ -94,6 +94,7 @@
     "./recipes/empty.css",
     "./recipes/feedback-state.css",
     "./recipes/field.css",
+    "./recipes/file-dropzone.css",
     "./recipes/form.css",
     "./recipes/frame.css",
     "./recipes/hover-card.css",
@@ -182,6 +183,7 @@
     "./recipes/empty.css",
     "./recipes/feedback-state.css",
     "./recipes/field.css",
+    "./recipes/file-dropzone.css",
     "./recipes/form.css",
     "./recipes/frame.css",
     "./recipes/hover-card.css",
@@ -467,6 +469,11 @@
       "subpath": "./recipes/field.css",
       "kind": "css",
       "target": "./src/components/field/field.css"
+    },
+    {
+      "subpath": "./recipes/file-dropzone.css",
+      "kind": "css",
+      "target": "./src/components/file-dropzone/file-dropzone.css"
     },
     {
       "subpath": "./recipes/form.css",
@@ -2205,6 +2212,21 @@
         },
         {
           "name": "FieldTitleProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
+      "source": "./components/file-dropzone",
+      "values": [
+        {
+          "name": "FileDropzone",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "FileDropzoneProps",
           "proposedTier": "beta-supported-core"
         }
       ]

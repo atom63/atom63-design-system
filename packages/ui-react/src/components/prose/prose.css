@@ -175,6 +175,14 @@
   font-size: inherit;
 }
 
+/* A code block or table that overflows is focusable (prose.tsx), so a keyboard
+   can scroll it; it shows a ring when focused from the keyboard. */
+:where(.a63-Prose) :where(pre[data-prose-scroll], table[data-prose-scroll]):focus-visible {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  outline-offset: var(--a63-space-0_5);
+}
+
 /* ── Lists ────────────────────────────────────────────────────────────────── */
 :where(.a63-Prose) :where(ul, ol) {
   padding-inline-start: var(--a63-space-6);

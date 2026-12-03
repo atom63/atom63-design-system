@@ -67,6 +67,7 @@ export const visualArchetypes = {
       'ChatComposer',
       'NumberField',
       'PropertyRow',
+      'FileDropzone',
     ],
     contracts: ['control', 'field', 'trigger'],
   },

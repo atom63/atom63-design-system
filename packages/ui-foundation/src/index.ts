@@ -663,6 +663,20 @@ export {
   frameVisualArchetypes,
   resolveFrameChrome,
 } from './components/frame'
+export {
+  fileDropzoneContract,
+  fileDropzoneOrientations,
+  fileDropzoneSlots,
+  fileDropzoneStates,
+  fileDropzoneVisualArchetypes,
+} from './components/file-dropzone/file-dropzone-contract'
+export type {
+  FileDropzoneContract,
+  FileDropzoneOrientation,
+  FileDropzoneSlot,
+  FileDropzoneState,
+  FileDropzoneVisualArchetype,
+} from './components/file-dropzone/file-dropzone-contract'
 export type {
   FrameBorder,
   FrameContract,

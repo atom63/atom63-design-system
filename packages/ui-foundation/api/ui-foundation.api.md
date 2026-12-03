@@ -2987,6 +2987,53 @@ export type FieldVisualArchetype = (typeof fieldVisualArchetypes)[number];
 export const fieldVisualArchetypes: readonly ["field", "choice"];
 
 // @public (undocumented)
+export interface FileDropzoneContract {
+    // (undocumented)
+    defaultOrientation: FileDropzoneOrientation;
+    // (undocumented)
+    orientations: readonly FileDropzoneOrientation[];
+    // (undocumented)
+    slots: readonly FileDropzoneSlot[];
+    // (undocumented)
+    states: readonly FileDropzoneState[];
+    // (undocumented)
+    visualArchetypes: readonly FileDropzoneVisualArchetype[];
+}
+
+// @public (undocumented)
+export const fileDropzoneContract: {
+    defaultOrientation: "vertical";
+    orientations: readonly ["vertical", "horizontal"];
+    slots: readonly ["file-dropzone", "file-dropzone-icon", "file-dropzone-label", "file-dropzone-description", "file-dropzone-input"];
+    states: readonly ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"];
+    visualArchetypes: readonly ["field"];
+};
+
+// @public (undocumented)
+export type FileDropzoneOrientation = (typeof fileDropzoneOrientations)[number];
+
+// @public (undocumented)
+export const fileDropzoneOrientations: readonly ["vertical", "horizontal"];
+
+// @public (undocumented)
+export type FileDropzoneSlot = (typeof fileDropzoneSlots)[number];
+
+// @public (undocumented)
+export const fileDropzoneSlots: readonly ["file-dropzone", "file-dropzone-icon", "file-dropzone-label", "file-dropzone-description", "file-dropzone-input"];
+
+// @public (undocumented)
+export type FileDropzoneState = (typeof fileDropzoneStates)[number];
+
+// @public (undocumented)
+export const fileDropzoneStates: readonly ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"];
+
+// @public (undocumented)
+export type FileDropzoneVisualArchetype = (typeof fileDropzoneVisualArchetypes)[number];
+
+// @public (undocumented)
+export const fileDropzoneVisualArchetypes: readonly ["field"];
+
+// @public (undocumented)
 export type FontFamily = (typeof fonts)[number];
 
 // @public (undocumented)
@@ -6642,7 +6689,7 @@ export const visualArchetypes: {
         readonly id: "field";
         readonly label: "Field controls";
         readonly description: "Editable or field-like data-entry surfaces.";
-        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow"];
+        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone"];
         readonly contracts: readonly ["control", "field", "trigger"];
     };
     readonly range: {
