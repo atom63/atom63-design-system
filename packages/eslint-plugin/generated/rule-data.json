@@ -4777,43 +4777,55 @@
       "tier": "internal"
     },
     "--radius": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-2xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-2xs": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-3xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-4xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-full": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-lg": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-md": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-multiplier": {
       "tier": "public"
     },
     "--radius-pill": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-sm": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-xs": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--retro-bevel-drop": {
       "tier": "internal"
@@ -5351,17 +5363,6 @@
     "--a63-widget-rim-color": "--a63-border-subtle",
     "--a63-widget-rim-image": "--a63-border-subtle",
     "--a63-widget-shadow": "--a63-action-primary",
-    "--radius": "--radius-multiplier",
-    "--radius-2xl": "--radius-multiplier",
-    "--radius-2xs": "--radius-multiplier",
-    "--radius-3xl": "--radius-multiplier",
-    "--radius-4xl": "--radius-multiplier",
-    "--radius-full": "--radius-multiplier",
-    "--radius-lg": "--radius-multiplier",
-    "--radius-md": "--radius-multiplier",
-    "--radius-sm": "--radius-multiplier",
-    "--radius-xl": "--radius-multiplier",
-    "--radius-xs": "--radius-multiplier",
     "--terminal-overlay-glow": "--a63-action-primary",
     "--typography-10xl-font-size": "--typography-scale",
     "--typography-10xl-line-height": "--typography-scale",
