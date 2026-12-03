@@ -13,7 +13,7 @@
 .a63-Sheet-backdrop {
   position: fixed;
   inset: 0;
-  z-index: var(--z-layer-scrim, 40);
+  z-index: var(--z-layer-scrim, 500);
   background-color: var(--a63-scrim);
   backdrop-filter: blur(2px);
   transition:
@@ -29,7 +29,7 @@
 .a63-Sheet-viewport {
   position: fixed;
   inset: 0;
-  z-index: var(--z-layer-modal, 50);
+  z-index: var(--z-layer-modal, 600);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   block-size: var(--a63-viewport-height, 100vh);

@@ -1,4 +1,4 @@
-import { LoaderCircle, Maximize, Play } from 'lucide-react'
+import { LoaderCircle, Maximize } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
 import { Image } from './image'
@@ -31,35 +31,19 @@ export interface VideoModalProps {
   vimeoThumbnail?: string
 }
 
-const IconButton = ({
-  icon,
-  className,
-  'aria-label': ariaLabel,
-  ...props
-}: {
-  icon: string
-  className?: string
-  'aria-label'?: string
-  [key: string]: unknown
-}) => {
+/** The glyph inside the full-screen trigger. Decorative: the trigger button carries the name. */
+const MaximizeGlyph = () => {
   return (
-    <button
-      aria-label={ariaLabel}
-      className={cn(
-        'rounded-full bg-[var(--a63-on-media-surface-strong)] p-2 transition-transform duration-300 group-hover:scale-110',
-        className
-      )}
-      type="button"
-      {...props}
+    <span
+      aria-hidden="true"
+      className="rounded-full bg-[var(--a63-on-media-surface-strong)] p-2 transition-transform duration-300 group-hover:scale-110"
     >
-      <div className="rounded-full bg-gradient-to-b from-[color-mix(in_oklch,var(--a63-on-media-foreground)_10%,transparent)] to-[color-mix(in_oklch,var(--a63-on-media-foreground)_5%,transparent)] p-3 transition-transform duration-300 group-hover:scale-110">
-        <div className="flex h-8 w-8 items-center justify-center text-[var(--a63-on-media-foreground)]">
-          {/* craft-allow: physical-properties — optical centering for a play glyph that never mirrors */}
-          {icon === 'play' && <Play className="ml-1 h-8 w-8" />}
-          {icon === 'maximize' && <Maximize className="h-8 w-8" />}
-        </div>
-      </div>
-    </button>
+      <span className="block rounded-full bg-gradient-to-b from-[color-mix(in_oklch,var(--a63-on-media-foreground)_10%,transparent)] to-[color-mix(in_oklch,var(--a63-on-media-foreground)_5%,transparent)] p-3 transition-transform duration-300 group-hover:scale-110">
+        <span className="flex h-8 w-8 items-center justify-center text-[var(--a63-on-media-foreground)]">
+          <Maximize className="h-8 w-8" />
+        </span>
+      </span>
+    </span>
   )
 }
 
@@ -266,6 +250,7 @@ export const VideoModal = ({
             className={cn(
               'absolute inset-0 z-10 flex items-center justify-center',
               'bg-[var(--a63-on-media-veil-strong)] transition-opacity duration-300',
+              'focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-on-media-ring focus-visible:outline-solid',
               getButtonOpacity()
             )}
             onKeyDown={handleKeyDown}
@@ -273,7 +258,7 @@ export const VideoModal = ({
             onMouseLeave={handleMouseLeave}
             type="button"
           >
-            <IconButton aria-label={`Open ${title} in full screen`} icon="maximize" />
+            <MaximizeGlyph />
           </button>
         }
         videoSources={videoSources}
