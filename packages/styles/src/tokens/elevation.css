@@ -1,0 +1,26 @@
+/*
+ * Generated from src/tokens/elevation.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
+ *
+ * Elevation contract.
+ *
+ * Four depths a product may read for its own surfaces, lowest first, each an alias of
+ * the shadow the components use at that depth, so it follows the theme:
+ * 1 a resting surface (an outlined card), 2 a raised one with no border (the elevated
+ * Card, the raised Button), 3 a floating one (menus, popovers, dialogs), 4 a floating
+ * surface lifted while it is dragged, which equals 3 unless the theme lifts it. The
+ * --effect-shadow-* primitives and Tailwind's shadow-* scale stay internal.
+ *
+ * The aliases are declared again on [data-a63-theme], so a theme applied to a subtree
+ * resolves them against its own shadows instead of inheriting the ones :root resolved.
+ */
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root,
+  [data-a63-theme] {
+    --a63-elevation-1: var(--a63-surface-shadow);
+    --a63-elevation-2: var(--a63-surface-raised-shadow);
+    --a63-elevation-3: var(--a63-overlay-shadow);
+    --a63-elevation-4: var(--a63-overlay-drag-shadow);
+  }
+}
