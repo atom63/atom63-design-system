@@ -1,3 +1,47 @@
+/* Motion: the public --a63-motion-* durations and curves as transition utilities,
+   so a custom transition matches the components and honours reduced motion
+   (normal, slow and overlay drop to 0ms). Pair a duration with an ease:
+   `transition-opacity duration-normal ease-standard`. */
+@utility duration-instant {
+  --tw-duration: var(--a63-motion-duration-instant);
+  transition-duration: var(--a63-motion-duration-instant);
+}
+
+@utility duration-fast {
+  --tw-duration: var(--a63-motion-duration-fast);
+  transition-duration: var(--a63-motion-duration-fast);
+}
+
+@utility duration-normal {
+  --tw-duration: var(--a63-motion-duration-normal);
+  transition-duration: var(--a63-motion-duration-normal);
+}
+
+@utility duration-slow {
+  --tw-duration: var(--a63-motion-duration-slow);
+  transition-duration: var(--a63-motion-duration-slow);
+}
+
+@utility duration-overlay {
+  --tw-duration: var(--a63-motion-duration-overlay);
+  transition-duration: var(--a63-motion-duration-overlay);
+}
+
+@utility ease-standard {
+  --tw-ease: var(--a63-motion-ease-standard);
+  transition-timing-function: var(--a63-motion-ease-standard);
+}
+
+@utility ease-emphasized {
+  --tw-ease: var(--a63-motion-ease-emphasized);
+  transition-timing-function: var(--a63-motion-ease-emphasized);
+}
+
+@utility ease-overlay {
+  --tw-ease: var(--a63-motion-ease-overlay);
+  transition-timing-function: var(--a63-motion-ease-overlay);
+}
+
 @utility scroll-mask-t-from-* {
   --scroll-mask-fade-from-t: --spacing(--value(integer));
   --scroll-mask-fade-from-t: --value(percentage);

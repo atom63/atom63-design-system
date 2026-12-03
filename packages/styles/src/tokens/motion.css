@@ -10,7 +10,10 @@
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
   :root {
+    --a63-motion-duration-instant: var(--duration-instant);
     --a63-motion-duration-fast: var(--duration-fast);
+    --a63-motion-duration-normal: var(--duration-normal);
+    --a63-motion-duration-slow: var(--duration-slow);
     --a63-motion-duration-overlay: var(--duration-overlay);
     --a63-motion-duration-swipe-dismiss: var(--duration-swipe-dismiss);
     --a63-motion-ease-overlay: var(--ease-overlay);
@@ -24,6 +27,8 @@
   @media (prefers-reduced-motion: reduce) {
     :root {
       --a63-motion-control-feedback-duration: 0ms;
+      --a63-motion-duration-normal: 0ms;
+      --a63-motion-duration-slow: 0ms;
       --a63-motion-duration-overlay: 0ms;
       --a63-motion-duration-swipe-dismiss: 0ms;
       --a63-motion-skeleton-shimmer-duration: 0ms;
