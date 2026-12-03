@@ -2850,6 +2850,16 @@
        "declaration": "static let borderInput: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryRed",
+       "kind": "type.property",
+       "declaration": "static let categoryRed: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySky",
+       "kind": "type.property",
+       "declaration": "static let categorySky: AtomDynamicColor"
+      },
+      {
        "name": "Color.onMediaRing",
        "kind": "type.property",
        "declaration": "static let onMediaRing: AtomDynamicColor"
@@ -2870,6 +2880,16 @@
        "declaration": "static let textPrimary: AtomDynamicColor"
       },
       {
+       "name": "Color.textSuccess",
+       "kind": "type.property",
+       "declaration": "static let textSuccess: AtomDynamicColor"
+      },
+      {
+       "name": "Color.textWarning",
+       "kind": "type.property",
+       "declaration": "static let textWarning: AtomDynamicColor"
+      },
+      {
        "name": "Color.actionDanger",
        "kind": "type.property",
        "declaration": "static let actionDanger: AtomDynamicColor"
@@ -2878,6 +2898,51 @@
        "name": "Color.borderSubtle",
        "kind": "type.property",
        "declaration": "static let borderSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryBlue",
+       "kind": "type.property",
+       "declaration": "static let categoryBlue: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryCyan",
+       "kind": "type.property",
+       "declaration": "static let categoryCyan: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGray",
+       "kind": "type.property",
+       "declaration": "static let categoryGray: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryLime",
+       "kind": "type.property",
+       "declaration": "static let categoryLime: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPink",
+       "kind": "type.property",
+       "declaration": "static let categoryPink: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRose",
+       "kind": "type.property",
+       "declaration": "static let categoryRose: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryTeal",
+       "kind": "type.property",
+       "declaration": "static let categoryTeal: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryZinc",
+       "kind": "type.property",
+       "declaration": "static let categoryZinc: AtomDynamicColor"
+      },
+      {
+       "name": "Color.mediaSurface",
+       "kind": "type.property",
+       "declaration": "static let mediaSurface: AtomDynamicColor"
       },
       {
        "name": "Color.statusDanger",
@@ -2915,6 +2980,26 @@
        "declaration": "static let borderControl: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryAmber",
+       "kind": "type.property",
+       "declaration": "static let categoryAmber: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGreen",
+       "kind": "type.property",
+       "declaration": "static let categoryGreen: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySlate",
+       "kind": "type.property",
+       "declaration": "static let categorySlate: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryStone",
+       "kind": "type.property",
+       "declaration": "static let categoryStone: AtomDynamicColor"
+      },
+      {
        "name": "Color.onMediaBorder",
        "kind": "type.property",
        "declaration": "static let onMediaBorder: AtomDynamicColor"
@@ -2933,6 +3018,31 @@
        "name": "Color.textSecondary",
        "kind": "type.property",
        "declaration": "static let textSecondary: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryIndigo",
+       "kind": "type.property",
+       "declaration": "static let categoryIndigo: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryOrange",
+       "kind": "type.property",
+       "declaration": "static let categoryOrange: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPurple",
+       "kind": "type.property",
+       "declaration": "static let categoryPurple: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryViolet",
+       "kind": "type.property",
+       "declaration": "static let categoryViolet: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryYellow",
+       "kind": "type.property",
+       "declaration": "static let categoryYellow: AtomDynamicColor"
       },
       {
        "name": "Color.onMediaSurface",
@@ -2955,6 +3065,21 @@
        "declaration": "static let surfaceOverlay: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryEmerald",
+       "kind": "type.property",
+       "declaration": "static let categoryEmerald: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryFuchsia",
+       "kind": "type.property",
+       "declaration": "static let categoryFuchsia: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryNeutral",
+       "kind": "type.property",
+       "declaration": "static let categoryNeutral: AtomDynamicColor"
+      },
+      {
        "name": "Color.widgetBackground",
        "kind": "type.property",
        "declaration": "static let widgetBackground: AtomDynamicColor"
@@ -2963,6 +3088,16 @@
        "name": "Color.widgetForeground",
        "kind": "type.property",
        "declaration": "static let widgetForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRedSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryRedSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySkySubtle",
+       "kind": "type.property",
+       "declaration": "static let categorySkySubtle: AtomDynamicColor"
       },
       {
        "name": "Color.onMediaForeground",
@@ -2985,6 +3120,81 @@
        "declaration": "static let skeletonHighlight: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryBlueSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryBlueSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryCyanSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryCyanSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGraySubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryGraySubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryLimeSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryLimeSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPinkSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryPinkSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRoseSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryRoseSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryTealSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryTealSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryZincSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryZincSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.selectedBackground",
+       "kind": "type.property",
+       "declaration": "static let selectedBackground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.selectedForeground",
+       "kind": "type.property",
+       "declaration": "static let selectedForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryAmberSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryAmberSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGreenSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryGreenSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySlateSubtle",
+       "kind": "type.property",
+       "declaration": "static let categorySlateSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryStoneSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryStoneSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.surfaceControlHover",
+       "kind": "type.property",
+       "declaration": "static let surfaceControlHover: AtomDynamicColor"
+      },
+      {
        "name": "Color.actionDisabledBorder",
        "kind": "type.property",
        "declaration": "static let actionDisabledBorder: AtomDynamicColor"
@@ -2995,9 +3205,54 @@
        "declaration": "static let actionPrimaryPressed: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryIndigoSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryIndigoSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryOrangeSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryOrangeSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPurpleSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryPurpleSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryVioletSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryVioletSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryYellowSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryYellowSubtle: AtomDynamicColor"
+      },
+      {
        "name": "Color.onMediaSurfaceStrong",
        "kind": "type.property",
        "declaration": "static let onMediaSurfaceStrong: AtomDynamicColor"
+      },
+      {
+       "name": "Color.statusInfoForeground",
+       "kind": "type.property",
+       "declaration": "static let statusInfoForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryEmeraldSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryEmeraldSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryFuchsiaSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryFuchsiaSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryNeutralSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryNeutralSubtle: AtomDynamicColor"
       },
       {
        "name": "Color.actionDangerForeground",
@@ -3015,6 +3270,16 @@
        "declaration": "static let actionPrimaryForeground: AtomDynamicColor"
       },
       {
+       "name": "Color.statusSuccessForeground",
+       "kind": "type.property",
+       "declaration": "static let statusSuccessForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.statusWarningForeground",
+       "kind": "type.property",
+       "declaration": "static let statusWarningForeground: AtomDynamicColor"
+      },
+      {
        "name": "Color.actionDisabledBackground",
        "kind": "type.property",
        "declaration": "static let actionDisabledBackground: AtomDynamicColor"
@@ -3025,9 +3290,144 @@
        "declaration": "static let actionDisabledForeground: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryRedSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryRedSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySkySubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categorySkySubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryBlueSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryBlueSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryCyanSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryCyanSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGraySubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryGraySubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryLimeSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryLimeSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPinkSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryPinkSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRoseSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryRoseSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryTealSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryTealSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryZincSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryZincSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryAmberSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryAmberSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGreenSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryGreenSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySlateSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categorySlateSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryStoneSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryStoneSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryIndigoSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryIndigoSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryOrangeSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryOrangeSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPurpleSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryPurpleSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryVioletSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryVioletSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryYellowSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryYellowSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryEmeraldSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryEmeraldSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryFuchsiaSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryFuchsiaSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryNeutralSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryNeutralSubtleForeground: AtomDynamicColor"
+      },
+      {
        "name": "Color.scrim",
        "kind": "type.property",
        "declaration": "static let scrim: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart1",
+       "kind": "type.property",
+       "declaration": "static let chart1: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart2",
+       "kind": "type.property",
+       "declaration": "static let chart2: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart3",
+       "kind": "type.property",
+       "declaration": "static let chart3: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart4",
+       "kind": "type.property",
+       "declaration": "static let chart4: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart5",
+       "kind": "type.property",
+       "declaration": "static let chart5: AtomDynamicColor"
       },
       {
        "name": "Color.brand50",
@@ -3040,9 +3440,29 @@
        "declaration": "static let brand100: AtomDynamicColor"
       },
       {
+       "name": "Color.brand200",
+       "kind": "type.property",
+       "declaration": "static let brand200: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand300",
+       "kind": "type.property",
+       "declaration": "static let brand300: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand400",
+       "kind": "type.property",
+       "declaration": "static let brand400: AtomDynamicColor"
+      },
+      {
        "name": "Color.brand500",
        "kind": "type.property",
        "declaration": "static let brand500: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand600",
+       "kind": "type.property",
+       "declaration": "static let brand600: AtomDynamicColor"
       },
       {
        "name": "Color.brand700",
@@ -3053,6 +3473,21 @@
        "name": "Color.brand800",
        "kind": "type.property",
        "declaration": "static let brand800: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand900",
+       "kind": "type.property",
+       "declaration": "static let brand900: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand950",
+       "kind": "type.property",
+       "declaration": "static let brand950: AtomDynamicColor"
+      },
+      {
+       "name": "Color.textInfo",
+       "kind": "type.property",
+       "declaration": "static let textInfo: AtomDynamicColor"
       },
       {
        "name": "Color.focusRing",
@@ -3120,9 +3555,59 @@
        "declaration": "static let emphasizedControlPoints: (Double, Double, Double, Double)"
       },
       {
+       "name": "Motion.Ease",
+       "kind": "enum",
+       "declaration": "enum Ease"
+      },
+      {
+       "name": "Motion.Ease.emphasized",
+       "kind": "type.property",
+       "declaration": "static let emphasized: (Double, Double, Double, Double)"
+      },
+      {
+       "name": "Motion.Ease.overlay",
+       "kind": "type.property",
+       "declaration": "static let overlay: (Double, Double, Double, Double)"
+      },
+      {
+       "name": "Motion.Ease.standard",
+       "kind": "type.property",
+       "declaration": "static let standard: (Double, Double, Double, Double)"
+      },
+      {
        "name": "Motion.fast",
        "kind": "type.property",
        "declaration": "static let fast: Double"
+      },
+      {
+       "name": "Motion.Duration",
+       "kind": "enum",
+       "declaration": "enum Duration"
+      },
+      {
+       "name": "Motion.Duration.fast",
+       "kind": "type.property",
+       "declaration": "static let fast: Double"
+      },
+      {
+       "name": "Motion.Duration.slow",
+       "kind": "type.property",
+       "declaration": "static let slow: Double"
+      },
+      {
+       "name": "Motion.Duration.normal",
+       "kind": "type.property",
+       "declaration": "static let normal: Double"
+      },
+      {
+       "name": "Motion.Duration.instant",
+       "kind": "type.property",
+       "declaration": "static let instant: Double"
+      },
+      {
+       "name": "Motion.Duration.overlay",
+       "kind": "type.property",
+       "declaration": "static let overlay: Double"
       },
       {
        "name": "Motion.standard",
