@@ -4552,6 +4552,13 @@
      "statStates",
      "statTones",
      "statVisualArchetypes",
+     "stepsContract",
+     "stepsSlots",
+     "stepsStates",
+     "stepsStepStates",
+     "stepsTones",
+     "stepsVariants",
+     "stepsVisualArchetypes",
      "surfaces",
      "switchContract",
      "switchPattern",
@@ -5043,6 +5050,7 @@
      "Spinner",
      "Spot",
      "Stat",
+     "Steps",
      "Switch",
      "TINT_MAX_LUMINANCE",
      "TabBar",
@@ -16239,6 +16247,127 @@
    "usage": "Use it for an unknown wait; use Progress when completion can be measured.",
    "usageExports": [
     "Spinner"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Compact presentational labels, statuses, and keyboard hints.",
+      "id": "marker",
+      "label": "Markers and keycaps"
+     }
+    ],
+    "axes": [
+     {
+      "name": "variants",
+      "values": [
+       "segments",
+       "labelled"
+      ],
+      "default": "segments"
+     },
+     {
+      "name": "stepStates",
+      "values": [
+       "done",
+       "current",
+       "todo"
+      ]
+     },
+     {
+      "name": "tones",
+      "values": [
+       "neutral",
+       "accent"
+      ],
+      "default": "neutral"
+     }
+    ],
+    "crossRenderer": {
+     "accessibilityOutcomes": [
+      "exposes-content-as-text"
+     ],
+     "intent": "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
+     "parity": "strict",
+     "platformAdaptations": {
+      "react": [
+       "Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."
+      ],
+      "swiftUI": [
+       "Combines the steps into one accessibility element whose label names the position and whose value names the current step."
+      ]
+     },
+     "requiredStates": [
+      "rest"
+     ],
+     "sharedOutcomes": [
+      "content-remains-readable"
+     ],
+     "swiftUIRenderer": "AtomSteps"
+    },
+    "exportName": "stepsContract",
+    "requiredParts": [],
+    "slots": [
+     "steps",
+     "steps-item",
+     "steps-segment",
+     "steps-marker",
+     "steps-label"
+    ],
+    "source": "packages/ui-foundation/contracts/components/steps.json",
+    "states": [
+     "rest"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "StepsItem",
+     "StepsProps"
+    ],
+    "values": [
+     "Steps"
+    ]
+   },
+   "group": {
+    "id": "feedback-and-utilities",
+    "title": "Feedback and utilities"
+   },
+   "guidance": [
+    "Put segments under a list row's title and the labelled variant in a project header. Keep the labels to a word or two so five fit a phone. Use Progress for a continuous amount and Tabs for steps the user moves between.",
+    "Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.",
+    "For animated or transient members, preserve reduced-motion behavior and surrounding layout."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Steps",
+   "markdown": "# Steps\n\nSteps shows where a task stands in a short, fixed sequence: which steps are done, which one is current and which are still to do.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Put segments under a list row's title and the labelled variant in a project header. Keep the labels to a word or two so five fit a phone. Use Progress for a continuous amount and Tabs for steps the user moves between.\n- Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.\n- For animated or transient members, preserve reduced-motion behavior and surrounding layout.\n\n## Usage\n\n```tsx\nimport { Steps } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Steps`\n\n**Types:** `StepsItem`, `StepsProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/steps.json` (`stepsContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `variants` | `segments`, `labelled` | `segments` |\n| `stepStates` | `done`, `current`, `todo` | — |\n| `tones` | `neutral`, `accent` | `neutral` |\n\n**Slots:** `steps`, `steps-item`, `steps-segment`, `steps-marker`, `steps-label`\n\n**States:** `rest`\n\n**Visual archetype:** Markers and keycaps — Compact presentational labels, statuses, and keyboard hints.\n\n### Web and iOS\n\nSteps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do. Rendered by `AtomSteps` in SwiftUI, with `strict` parity.\n\n**Required states:** `rest`\n\n**Shared outcomes:**\n\n- Content remains readable\n\n**Accessibility outcomes:**\n\n- Exposes content as text\n\n**Platform adaptations:**\n\n- React: Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels.\n- SwiftUI: Combines the steps into one accessibility element whose label names the position and whose value names the current step.\n\n## Related components\n\n- [Progress](/components/progress)\n- [Chat Steps](/components/chat-steps)\n- [Tabs](/components/tabs)\n",
+   "related": [
+    "progress",
+    "chat-steps",
+    "tabs"
+   ],
+   "route": "/components/steps",
+   "slug": "steps",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/steps/steps.stories.tsx",
+    "names": [
+     "Playground",
+     "Labelled",
+     "InListRow",
+     "LabelledPhone",
+     "Accent",
+     "RightToLeft",
+     "Themes"
+    ],
+    "source": "import { stepsTones, stepsVariants, themes } from '@atom63/ui-foundation'\nimport { Steps, type StepsItem, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst phases: StepsItem[] = [\n  { label: 'Topic', state: 'done' },\n  { label: 'Style', state: 'done' },\n  { label: 'Render', state: 'current' },\n  { label: 'Review', state: 'todo' },\n  { label: 'Publish', state: 'todo' },\n]\n\nconst meta = {\n  title: 'UI React/Steps',\n  component: Steps,\n  argTypes: {\n    tone: { control: 'inline-radio', options: stepsTones },\n    variant: { control: 'inline-radio', options: stepsVariants },\n  },\n  args: { steps: phases, tone: 'neutral', variant: 'segments' },\n  parameters: { layout: 'padded' },\n  render: args => (\n    <div className=\"grid w-full max-w-sm grid-cols-1\">\n      <Steps {...args} />\n    </div>\n  ),\n} satisfies Meta<typeof Steps>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/** `segments`: one bar per step, compact enough to sit under a list row's title. */\nexport const Playground: Story = {}\n\n/** `labelled`: a numbered marker and a label per step, for a project header. */\nexport const Labelled: Story = {\n  args: { variant: 'labelled' },\n}\n\n/** Under a list row's title: the segments take the row's width. */\nexport const InListRow: Story = {\n  render: args => (\n    <div className=\"grid w-full max-w-sm grid-cols-1 gap-item\">\n      {[\n        { name: 'Spring campaign', steps: phases },\n        {\n          name: 'Product launch',\n          steps: phases.map((step, index) => ({\n            ...step,\n            state: index < 4 ? 'done' : index === 4 ? 'current' : 'todo',\n          })) as StepsItem[],\n        },\n      ].map(project => (\n        <div className=\"grid grid-cols-1 gap-tight\" key={project.name}>\n          <span className=\"text-sm text-[var(--a63-text-primary)]\">{project.name}</span>\n          <Steps {...args} aria-label={`${project.name} progress`} steps={project.steps} />\n        </div>\n      ))}\n    </div>\n  ),\n}\n\n/** Five steps fit a phone's width without scrolling; a long label truncates. */\nexport const LabelledPhone: Story = {\n  name: 'Labelled on a phone',\n  args: {\n    steps: [\n      { label: '选题', state: 'done' },\n      { label: '风格', state: 'done' },\n      { label: '出图', state: 'current' },\n      { label: '终审与修改意见', state: 'todo' },\n      { label: '发布', state: 'todo' },\n    ],\n    variant: 'labelled',\n  },\n  globals: { viewport: { value: 'a63-phone', isRotated: false } },\n  render: args => (\n    <div className=\"grid w-full grid-cols-1 px-4\">\n      <Steps {...args} />\n    </div>\n  ),\n}\n\n/** `tone=\"accent\"` when the current step is one of the view's accent cues. */\nexport const Accent: Story = {\n  render: args => (\n    <div className=\"grid w-full max-w-sm grid-cols-1 gap-group\">\n      <Steps {...args} tone=\"accent\" />\n      <Steps {...args} tone=\"accent\" variant=\"labelled\" />\n    </div>\n  ),\n}\n\nexport const RightToLeft: Story = {\n  render: args => (\n    <UIProvider dir=\"rtl\">\n      <div className=\"grid w-full max-w-sm grid-cols-1 gap-group\">\n        <Steps {...args} />\n        <Steps {...args} variant=\"labelled\" />\n      </div>\n    </UIProvider>\n  ),\n}\n\nexport const Themes: Story = {\n  render: args => (\n    <div className=\"grid grid-cols-1 gap-3\">\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div className=\"grid w-full max-w-sm grid-cols-1 gap-item bg-[var(--a63-surface-page)] p-3\">\n              <Steps {...args} />\n              <Steps {...args} variant=\"labelled\" />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "Steps shows where a task stands in a short, fixed sequence: which steps are done, which one is current and which are still to do.",
+   "usage": "Put segments under a list row's title and the labelled variant in a project header. Keep the labels to a word or two so five fit a phone. Use Progress for a continuous amount and Tabs for steps the user moves between.",
+   "usageExports": [
+    "Steps"
    ]
   },
   {

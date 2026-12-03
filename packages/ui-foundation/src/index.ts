@@ -1356,6 +1356,24 @@ export type {
   StatVisualArchetype,
 } from './components/stat/stat-contract'
 export {
+  stepsContract,
+  stepsSlots,
+  stepsStates,
+  stepsStepStates,
+  stepsTones,
+  stepsVariants,
+  stepsVisualArchetypes,
+} from './components/steps/steps-contract'
+export type {
+  StepState,
+  StepsContract,
+  StepsSlot,
+  StepsState,
+  StepsTone,
+  StepsVariant,
+  StepsVisualArchetype,
+} from './components/steps/steps-contract'
+export {
   switchContract,
   switchSizes,
   switchSlots,

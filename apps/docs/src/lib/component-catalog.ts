@@ -715,6 +715,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Put one Stat in each Card of a KPI row. Give the change a direction for its arrow and a tone for its colour separately, since a rising cost is bad news; write the sign into its text so it does not rely on the arrow or the colour.',
     usageExports: ['Stat'],
   },
+  steps: {
+    relatedSlugs: ['progress', 'chat-steps', 'tabs'],
+    summary:
+      'Steps shows where a task stands in a short, fixed sequence: which steps are done, which one is current and which are still to do.',
+    usage:
+      "Put segments under a list row's title and the labelled variant in a project header. Keep the labels to a word or two so five fit a phone. Use Progress for a continuous amount and Tabs for steps the user moves between.",
+    usageExports: ['Steps'],
+  },
   switch: {
     relatedSlugs: ['checkbox', 'toggle', 'field'],
     summary: 'Switch changes one setting between immediate on and off states.',
@@ -1006,6 +1014,7 @@ export const componentCatalogGroups = [
       'resizable',
       'skeleton',
       'spinner',
+      'steps',
       'text-ticker',
       'toaster',
     ]),

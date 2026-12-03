@@ -472,6 +472,13 @@ public enum AtomRendererConformance {
       verifiedAccessibilityOutcomes: ["names-the-sender", "names-the-delivery-status"],
       verifiesMotionRecipe: false
     ),
+    AtomRendererConformanceEvidence(
+      contractId: "steps",
+      implementedStates: ["rest"],
+      verifiedSharedOutcomes: ["content-remains-readable"],
+      verifiedAccessibilityOutcomes: ["exposes-content-as-text"],
+      verifiesMotionRecipe: false
+    ),
   ]
 
   public static func evidence(contractId: String) -> AtomRendererConformanceEvidence? {

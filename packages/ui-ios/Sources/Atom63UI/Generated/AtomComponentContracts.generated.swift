@@ -592,6 +592,23 @@ public enum AtomComponentContracts {
       accessibilityOutcomes: ["names-the-sender", "names-the-delivery-status"],
       motion: nil,
       platformAdaptations: AtomPlatformAdaptations(react: ["MessageList is a log region; Message is an article named by label (the sender), with logical corner radii so a thread mirrors in right-to-left scripts.", "Outgoing bubbles read --a63-message-outgoing-background and -foreground, which default to the accent; a theme or a product can set them."], swiftUI: ["AtomMessage takes direction, position, time and status; AtomMessageEvent is the centred row. The bubble uses UnevenRoundedRectangle for the joined corners.", "The status icon is an SF Symbol with an accessibility label; the bubble combines its children into one VoiceOver element."])
+    ),
+    AtomComponentContract(
+      id: "steps",
+      foundationContract: "steps",
+      foundationAxis: "states",
+      catalogItem: "steps",
+      reactRenderer: "Steps",
+      swiftUIRenderer: "AtomSteps",
+      swiftUIRendererByVariant: [],
+      intent: "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
+      parity: .strict,
+      requiredStates: ["rest"],
+      stateTones: [:],
+      sharedOutcomes: ["content-remains-readable"],
+      accessibilityOutcomes: ["exposes-content-as-text"],
+      motion: nil,
+      platformAdaptations: AtomPlatformAdaptations(react: ["Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."], swiftUI: ["Combines the steps into one accessibility element whose label names the position and whose value names the current step."])
     )
   ]
 

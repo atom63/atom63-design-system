@@ -83,6 +83,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
   case toast
   case inform
   case message
+  case steps
 
   var id: Self { self }
 
@@ -104,6 +105,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       .feedback
     case .message:
       .content
+    case .steps:
+      .feedback
     }
   }
 
@@ -157,6 +160,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .inform: "Inform"
     case .message:
       "Message"
+    case .steps:
+      "Steps"
     }
   }
 
@@ -210,6 +215,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .inform: "megaphone"
     case .message:
       "bubble.left.and.bubble.right"
+    case .steps:
+      "list.number"
     }
   }
 
@@ -309,6 +316,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "One arbiter decides which messages show: a banner, a dialog, and up to three flyouts, never more than one blocking at a time."
     case .message:
       "Message renders one person-to-person chat message as a directional bubble."
+    case .steps:
+      "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do."
     }
   }
 
@@ -362,6 +371,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .inform: "atomInform(_:route:store:)"
     case .message:
       "AtomMessage"
+    case .steps:
+      "AtomSteps"
     }
   }
 
@@ -461,6 +472,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "ContentView()\n  .atomInform(messages, route: \"/projects\", store: dismissals)"
     case .message:
       "AtomMessage { Text(\"Content\") }"
+    case .steps:
+      "AtomSteps([AtomStep(\"Topic\", state: .done), AtomStep(\"Style\", state: .current)], variant: .labelled)"
     }
   }
 
