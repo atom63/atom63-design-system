@@ -284,7 +284,7 @@ export function SheetPanel({
   }
 
   return (
-    <ScrollArea scrollFade={scrollFade}>
+    <ScrollArea orientation="vertical" scrollFade={scrollFade}>
       {useRender({
         defaultTagName: 'div',
         props: mergeProps<'div'>(defaultProps, props),

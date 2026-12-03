@@ -233,6 +233,7 @@ export function AppearanceMenu({
 
                 <ScrollArea
                   className="overflow-hidden"
+                  orientation="vertical"
                   scrollFade
                   showScrollbarOnHover
                   style={{ height: 'min(60svh, 32rem)' }}
