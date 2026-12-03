@@ -1,6 +1,6 @@
 {
   "name": "@atom63/styles",
-  "version": "0.1.0-beta.20",
+  "version": "0.1.0-beta.21",
   "description": "CSS tokens, themes, contracts, and utilities for the Atom63 design system",
   "license": "MIT",
   "repository": {
@@ -78,6 +78,7 @@
     "./tokens/foundation/primitives.tokens.json": "./src/tokens/foundation/primitives.tokens.json",
     "./tokens/foundation/radius": "./src/tokens/foundation/radius.css",
     "./tokens/foundation/typography": "./src/tokens/foundation/typography.css",
+    "./tokens/layer": "./src/tokens/layer.css",
     "./tokens/motion": "./src/tokens/motion.css",
     "./tokens/radius": "./src/tokens/radius.css",
     "./tokens/semantics": "./src/tokens/semantics.css",

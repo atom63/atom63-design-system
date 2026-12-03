@@ -1,5 +1,25 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.32
+
+### Minor Changes
+
+- [#549](https://github.com/atom63/atom63-design-system/pull/549) [`7efa219`](https://github.com/atom63/atom63-design-system/commit/7efa21999aa283674c9383cbab0aea05131ccb3c) Thanks [@atom63](https://github.com/atom63)! - ScrollArea takes the `orientation` its contract already listed (`'vertical' | 'horizontal' | 'both'`, default `'both'`). A vertical area keeps its content as wide as the viewport, so prose wraps and a wide child scrolls inside its own box instead of widening every line, and it shows only the vertical scrollbar. CommandPanel, the Sheet body, the Autocomplete list and the appearance menu now scroll vertically, so long items truncate on a phone instead of pushing the panel wider than the screen.
+
+### Patch Changes
+
+- [#556](https://github.com/atom63/atom63-design-system/pull/556) [`cc199b0`](https://github.com/atom63/atom63-design-system/commit/cc199b0512891cfdc9a8db3259331e8ec2feacac) Thanks [@atom63](https://github.com/atom63)! - Centre the pointer hit area of small controls right to left. Button, Checkbox, Radio, Switch,
+  Toggle, the Slider thumb, Badge, LoadMoreTrigger, the Dialog close button, toast buttons and the
+  Carousel dots grew their target with `inset: 50%` and a minimum width; right to left the browser
+  dropped `left`, so the target slid off the control (an icon button answered beside itself) and the
+  Carousel dot was drawn off centre. They now centre from `inset: 50% auto auto 50%`.
+  
+  The `hit-area` utility in `@atom63/styles` centres its target the same way.
+
+- [#548](https://github.com/atom63/atom63-design-system/pull/548) [`f681bdf`](https://github.com/atom63/atom63-design-system/commit/f681bdfef6e8cbf9bf9331894a92e89df6fe6e16) Thanks [@atom63](https://github.com/atom63)! - VideoModal's full-screen trigger no longer nests a button inside a button, and shows itself with a focus ring to keyboard users instead of only on hover. Sheet and Command fall back to the same stacking values as Dialog and Drawer when the foundation is missing, and the appearance menu now stacks at the popover layer, above modals.
+- Updated dependencies [[`bb42e4c`](https://github.com/atom63/atom63-design-system/commit/bb42e4cb888062f7a47fb091f3c3bee650324fc2), [`83a29a1`](https://github.com/atom63/atom63-design-system/commit/83a29a16bd1431a6f05e2987e81c5a4b1ce80b34), [`e9b1fbc`](https://github.com/atom63/atom63-design-system/commit/e9b1fbce284b9bbeab0343b9c973a46437da9039), [`cc199b0`](https://github.com/atom63/atom63-design-system/commit/cc199b0512891cfdc9a8db3259331e8ec2feacac)]:
+  - @atom63/styles@0.1.0-beta.21
+
 ## 0.2.0-beta.31
 
 ### Minor Changes

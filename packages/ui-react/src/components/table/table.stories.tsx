@@ -33,9 +33,9 @@ const rows = [
 ]
 
 export const Playground: Story = {
-  render: () => (
-    <div style={{ width: 480 }}>
-      <Table>
+  render: args => (
+    <div style={{ maxWidth: 480, width: '100%' }}>
+      <Table {...args}>
         <TableCaption>A list of recent invoices.</TableCaption>
         <TableHeader>
           <TableRow>

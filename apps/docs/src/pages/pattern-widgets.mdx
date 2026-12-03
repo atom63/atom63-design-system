@@ -4,8 +4,8 @@ import { Button } from '@atom63/ui-react'
 import {
   WidgetGrid,
   WidgetViewport,
-  widgetInsetStyle,
-  widgetTypeStyle,
+  widgetInsetClass,
+  widgetTypeClass,
 } from '@atom63/widgets'
 import {
   WidgetCard,
@@ -24,7 +24,6 @@ import {
 import { ExampleContainer } from '@atom63/mdx/blocks'
 
 export const FILL = { blockSize: '100%', inlineSize: '100%' }
-export const MUTED = { color: 'var(--a63-text-secondary)' }
 
 export function Board({ children, columns = 2 }) {
   return (
@@ -43,8 +42,8 @@ export function ActivityCard({ size }) {
         <WidgetCardTitle icon={<Activity aria-hidden />}>Activity</WidgetCardTitle>
       </WidgetCardHeader>
       <WidgetCardContent style={{ flex: 1, justifyContent: 'flex-end' }}>
-        <span style={widgetTypeStyle('display', size)}>42</span>
-        <span style={{ ...MUTED, ...widgetTypeStyle('label', size) }}>commits this week</span>
+        <span className={widgetTypeClass('display', size)}>42</span>
+        <span className={`${widgetTypeClass('label', size)} text-muted-foreground`}>commits this week</span>
       </WidgetCardContent>
     </WidgetCard>
   )
@@ -94,8 +93,8 @@ export function HostedDemo() {
               }
               size={size}
             >
-              <div style={{ ...widgetInsetStyle(size, 'body'), display: 'flex', flex: 1 }}>
-                <span style={{ ...MUTED, ...widgetTypeStyle('body', size), alignSelf: 'flex-end' }}>
+              <div className={`${widgetInsetClass(size, 'body')} flex flex-1`}>
+                <span className={`${widgetTypeClass('body', size)} self-end text-muted-foreground`}>
                   {layout.body}
                 </span>
               </div>
@@ -142,7 +141,49 @@ A widget comes in three footprints, measured in widget units. One unit is one ce
 | `medium` | 2×1 | The same content with room for a second column. |
 | `large` | 2×2 | The full composition. |
 
-Every widget is authored on a 256 design-px canvas per unit and presented at a canonical 188px cell. `WidgetViewport` publishes `--widget-u`, the length of one design px in the host, and scales the whole canvas to the host's cell: down for narrow cells, and up to 137.5% (`WIDGET_MAX_PRESENTATION_SCALE`). Author lengths in design px with `wu()`, type with `widgetTypeStyle(role, size)` and padding with `widgetInsetStyle(size)`, so one dial moves the whole composition. Type roles have CSS-px floors, so labels stay legible when the canvas scales down.
+Every widget is authored on a 256 design-px canvas per unit and presented at a canonical 188px cell. `WidgetViewport` publishes `--widget-u`, the length of one design px in the host, and scales the whole canvas to the host's cell: down for narrow cells, and up to 137.5% (`WIDGET_MAX_PRESENTATION_SCALE`). Author lengths, type and padding in design px, so one dial moves the whole composition. Type roles have CSS-px floors, so labels stay legible when the canvas scales down.
+
+## Authoring in widget units
+
+Widget content takes its units from classes, not a `style` prop, so it passes `atom63/no-inline-style`:
+
+- `widgetTypeClass(role, size)` sets a type ramp role (`label`, `body`, `title`, `display`…) at a footprint: its size in widget units with the role's floor, weight, leading, tracking and case. `<WidgetText variant={role}>` renders text with it.
+- `widgetInsetClass(size, mode)` pads a body with the footprint's inset and gap: `face` on all sides of a chrome-less face, `body` on the sides and bottom under a `WidgetCardHeader`. Pass `{ gap: false }` to leave the gap out.
+- `widgetClampReliefClass()` gives text that carries `line-clamp-*` or `truncate` room for its descenders.
+- `@atom63/widgets/tailwind.css` adds Tailwind utilities that take a design-px count: `p-wu-16`, `px-wu-*`, `pt-wu-*`, `ps-wu-*`, `gap-wu-6`, `gap-x-wu-*`, `m-wu-*`, `mt-wu-*`, `ms-wu-*`, `size-wu-14`, `w-wu-*`, `h-wu-*`, `rounded-wu-*` and `text-wu-20`, with `text-wu-14/12` for a size floored at 12 CSS px. Import it after Tailwind.
+
+```css
+@import 'tailwindcss';
+@import '@atom63/widgets/tailwind.css';
+```
+
+```tsx
+import { cn, widgetInsetClass, widgetTypeClass } from '@atom63/widgets'
+
+<div className={cn('flex flex-col', widgetInsetClass(size, 'face'))}>
+  <span className={widgetTypeClass('display', size)}>42</span>
+  <span className={cn(widgetTypeClass('label', size), 'font-semibold')}>commits this week</span>
+  <div className="flex gap-wu-6 pt-wu-4">…</div>
+</div>
+```
+
+The classes sit in the `components` layer, so a utility in the same `className` overrides one property: `font-medium` or `leading-none` on a type role, `pb-0` or `gap-2` on an inset. That is a change from the style helpers, whose inline values silently beat those utilities; remove any that were there only to be overridden.
+
+The style helpers `widgetTypeStyle`, `widgetInsetStyle`, `widgetClampRelief`, `wuStyle` and `wuMerge` are deprecated and will be removed in a later release. They map one to one:
+
+| Deprecated | Replacement |
+|------------|-------------|
+| `style={widgetTypeStyle('title', size)}` | `className={widgetTypeClass('title', size)}` |
+| `widgetTypeStyle(role, size, { weight: 500, leading: 1 })` | `cn(widgetTypeClass(role, size), 'font-medium leading-none')` |
+| `style={widgetInsetStyle(size, 'body')}` | `className={widgetInsetClass(size, 'body')}` |
+| `style={widgetClampRelief('emoji')}` | `className={widgetClampReliefClass('emoji')}` |
+| `wuStyle.gap(6)`, `wuStyle.px(16)`, `wuStyle.pt(4)` | `gap-wu-6`, `px-wu-16`, `pt-wu-4` |
+| `wuStyle.size(14)`, `wuStyle.h(40)`, `wuStyle.w(80)` | `size-wu-14`, `h-wu-40`, `w-wu-80` |
+| `wuStyle.mr(3)`, `wuStyle.ml(3)` | `me-wu-3`, `ms-wu-3` |
+| `wuStyle.text(20)`, `wuStyle.textMin(14, 12)` | `text-wu-20`, `text-wu-14/12` |
+| `wuMerge(a, b)` | `cn(a, b)` with classes |
+
+`wu()` and `wuClamp()` stay: they return a CSS length, for a value that is computed at run time. `widgetSizeStyle`, `widgetUnitStyle` and `widgetPresentationStyle` stay too: they are host geometry that `WidgetGrid` and `WidgetViewport` apply, computed from the host's cell.
 
 <ExampleContainer align="left">
   <Board>
@@ -189,7 +230,7 @@ The surface reads the widget contract from `@atom63/styles`. A theme or a widget
   <Board>
     <WidgetViewport size="small">
       <WidgetSurface size="small" style={FILL}>
-        <div style={{ ...widgetInsetStyle('small', 'face'), ...widgetTypeStyle('display', 'small') }}>2:26</div>
+        <div className={`${widgetInsetClass('small', 'face')} ${widgetTypeClass('display', 'small')}`}>2:26</div>
       </WidgetSurface>
     </WidgetViewport>
     <WidgetViewport size="small"><ActivityCard size="small" /></WidgetViewport>
@@ -296,4 +337,4 @@ import { WidgetHostedShell, WidgetHostTitleTransition } from '@atom63/widgets/ru
 </WidgetHostedShell>
 ```
 
-The body must supply its own inset (`WidgetCardContent`, or `widgetInsetStyle(size, 'body')`), unless the shell has a `footer`, in which case it pads the body and pins the footer below it.
+The body must supply its own inset (`WidgetCardContent`, or `widgetInsetClass(size, 'body')`), unless the shell has a `footer`, in which case it pads the body and pins the footer below it.

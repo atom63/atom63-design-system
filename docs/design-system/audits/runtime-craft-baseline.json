@@ -184,11 +184,6 @@
       "div \"InvoiceStatusAmountINV001Paid$250.00INV…\"": 1
     }
   },
-  "ui-react-table--playground": {
-    "horizontal-overflow": {
-      "div \"A list of recent invoices.InvoiceStatus…\"": 1
-    }
-  },
   "ui-react-table--right-to-left": {
     "horizontal-overflow": {
       "div \"الفاتورةالعميلالطريقةالتاريخالمبلغ المس…\"": 1

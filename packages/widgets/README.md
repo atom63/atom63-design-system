@@ -19,6 +19,16 @@ own components share; `react-hook-form` is a required peer of `@atom63/ui-react`
 The components ship their own stylesheet (`.a63-Widget*` classes on `--a63-*` tokens and the
 `--a63-widget-*` contract) and need no Tailwind.
 
+Widget content takes its units from classes, not a `style` prop: `widgetTypeClass(role, size)`,
+`widgetInsetClass(size, mode)` and `widgetClampReliefClass()` return classes from that stylesheet,
+and `@atom63/widgets/tailwind.css` adds Tailwind v4 utilities in design px (`p-wu-16`, `gap-wu-6`,
+`size-wu-14`, `text-wu-14/12`):
+
+```css
+@import 'tailwindcss';
+@import '@atom63/widgets/tailwind.css';
+```
+
 - `@atom63/widgets` — widget units and spans, presentation scale, type ramp, insets, `WidgetGrid`,
   `WidgetViewport`, `WidgetImage`, the link and destination helpers, and `WidgetSize`.
 - `@atom63/widgets/primitives` — `WidgetSurface`, `WidgetCard` and its parts, `WidgetShell`,

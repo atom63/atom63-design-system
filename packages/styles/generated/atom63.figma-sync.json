@@ -4,9 +4,9 @@
   "derivedFrom": "packages/styles/generated/atom63.tokens.json",
   "summary": {
     "collections": 14,
-    "variables": 1173,
+    "variables": 1174,
     "aliasValues": 816,
-    "skipped": 534,
+    "skipped": 541,
     "computed": 66
   },
   "collections": [
@@ -3988,6 +3988,18 @@
             }
           },
           "codeSyntax": "var(--a63-gradient-brand-fade-dark-zone)",
+          "scopes": []
+        },
+        {
+          "name": "layer/max",
+          "token": "--a63-layer-max",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "value": 2147483647
+            }
+          },
+          "codeSyntax": "var(--a63-layer-max)",
           "scopes": []
         },
         {
@@ -22231,6 +22243,34 @@
     {
       "token": "--a63-inset-row-min-size",
       "reason": "context scope: [data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-layer-modal",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-layer-overlay",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-layer-popover",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-layer-raised",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-layer-sticky",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-layer-toast",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-layer-tooltip",
+      "reason": "unsupported type: string"
     },
     {
       "token": "--a63-menu-gap",

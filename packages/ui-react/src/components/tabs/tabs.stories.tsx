@@ -1,7 +1,15 @@
-import { tabsContract, tabsSizes, tabsVariants, themes } from '@atom63/ui-foundation'
+import {
+  tabsContract,
+  type TabsSize,
+  tabsSizes,
+  type TabsVariant,
+  tabsVariants,
+  themes,
+} from '@atom63/ui-foundation'
 import { Tabs, TabsList, TabsPanel, TabsTab, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { ComponentProps } from 'react'
 
 const meta = {
   title: 'UI React/Tabs',
@@ -13,10 +21,13 @@ type Story = StoryObj<typeof meta>
 
 const PANEL_STYLE = { color: 'var(--a63-text-secondary)', fontSize: 14, paddingTop: 8 }
 
-export const Playground: Story = {
-  render: () => (
-    <Tabs defaultValue="overview">
-      <TabsList aria-label="Product details">
+/** The root's props, plus the list axes the Playground passes to TabsList. */
+type TabsPlaygroundArgs = ComponentProps<typeof Tabs> & { size?: TabsSize; variant?: TabsVariant }
+
+export const Playground: StoryObj<Meta<TabsPlaygroundArgs>> = {
+  render: ({ size, variant, ...args }) => (
+    <Tabs defaultValue="overview" {...args}>
+      <TabsList aria-label="Product details" size={size} variant={variant}>
         <TabsTab value="overview">Overview</TabsTab>
         <TabsTab value="specs">Specs</TabsTab>
         <TabsTab value="reviews">Reviews</TabsTab>

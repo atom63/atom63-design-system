@@ -37,7 +37,8 @@
       "./primitives": "beta",
       "./state": "beta",
       "./runtime": "beta",
-      "./styles.css": "beta"
+      "./styles.css": "beta",
+      "./tailwind.css": "beta"
     }
   }
 }

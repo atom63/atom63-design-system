@@ -55,8 +55,44 @@ export function widgetInsetPx(size: WidgetSize): number {
  *
  * // Under WidgetCardHeader (GitHub, Profile, …)
  * style={widgetInsetStyle(size, 'body')}
+ *
+ * @deprecated A `style` prop fails `atom63/no-inline-style`. Use
+ * `widgetInsetClass(size, mode, options)`.
  */
 export function widgetInsetStyle(
+  size: WidgetSize,
+  mode: WidgetInsetMode = 'face',
+  options?: WidgetInsetStyleOptions
+): CSSProperties {
+  return insetStyle(size, mode, options)
+}
+
+/**
+ * Class names for the shared inset ramp: padding (and, unless `gap: false`,
+ * the stack gap) for a footprint. The classes live in
+ * `@atom63/widgets/styles.css`, in the `components` layer, so a utility in the
+ * same `className` (`pb-0`, `gap-2`) overrides that one property.
+ *
+ * @example
+ * // Chrome-less face
+ * <div className={cn('flex flex-col', widgetInsetClass(size, 'face'))}>…</div>
+ *
+ * // Under WidgetCardHeader
+ * <WidgetBlock className={widgetInsetClass(size, 'body')}>…</WidgetBlock>
+ */
+export function widgetInsetClass(
+  size: WidgetSize,
+  mode: WidgetInsetMode = 'face',
+  options?: WidgetInsetStyleOptions
+): string {
+  const classes = ['a63-WidgetInset', `a63-WidgetInset-${size}`]
+  if (mode === 'face') classes.push('a63-WidgetInset-face')
+  if (options?.gap !== false) classes.push('a63-WidgetInset-gap')
+  return classes.join(' ')
+}
+
+/** `widgetInsetStyle` without the deprecation, for the package's own components. */
+export function insetStyle(
   size: WidgetSize,
   mode: WidgetInsetMode = 'face',
   options?: WidgetInsetStyleOptions

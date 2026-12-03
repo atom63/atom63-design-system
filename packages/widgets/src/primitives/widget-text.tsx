@@ -5,7 +5,8 @@ import {
   isValidElement,
   type ReactElement,
 } from 'react'
-import { type WidgetTypeRampRole, widgetTypeStyle } from '../layout'
+import type { WidgetTypeRampRole } from '../layout'
+import { typeStyle } from '../layout/widget-type'
 import type { WidgetSize } from '../types'
 import { cn } from '../utils'
 import { useWidgetSurfaceSize } from './widget-surface'
@@ -33,7 +34,8 @@ export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'styl
  * Text on the widget type ramp. It sizes itself in widget units, so it scales
  * with the tile, and takes its color from the widget's foreground or, muted,
  * from the secondary text color. Use it instead of spreading
- * `widgetTypeStyle()` into a `style` prop.
+ * `widgetTypeStyle()` into a `style` prop. Where the element is not text you
+ * can wrap, put `widgetTypeClass()` in its `className`.
  */
 export function WidgetText({
   children,
@@ -52,19 +54,19 @@ export function WidgetText({
     'data-tone': tone,
     'data-variant': variant,
   }
-  const typeStyle = widgetTypeStyle(variant, resolvedSize)
+  const sizeStyle = typeStyle(variant, resolvedSize)
 
   if (render && isValidElement(render)) {
     return cloneElement(render, {
       ...shared,
       className: cn('a63-WidgetText', render.props.className, className),
-      style: { ...typeStyle, ...render.props.style },
+      style: { ...sizeStyle, ...render.props.style },
       ...(children !== undefined ? { children } : {}),
     })
   }
 
   return (
-    <span {...shared} className={cn('a63-WidgetText', className)} style={typeStyle}>
+    <span {...shared} className={cn('a63-WidgetText', className)} style={sizeStyle}>
       {children}
     </span>
   )
