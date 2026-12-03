@@ -64,9 +64,9 @@
   ],
   "summary": {
     "sourceFiles": 59,
-    "declarations": 2356,
-    "uniqueCssVariables": 1238,
-    "figmaMappedDeclarations": 2278,
+    "declarations": 2344,
+    "uniqueCssVariables": 1226,
+    "figmaMappedDeclarations": 2266,
     "publicCssVariables": 152
   },
   "publicTier": {
@@ -38309,21 +38309,6 @@
       "scope": ":root"
     },
     {
-      "name": "z-layer-boot",
-      "cssVar": "--z-layer-boot",
-      "type": "z-index",
-      "value": "1100",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/boot"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
       "name": "z-layer-default",
       "cssVar": "--z-layer-default",
       "type": "z-index",
@@ -38333,21 +38318,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/default"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-dock",
-      "cssVar": "--z-layer-dock",
-      "type": "z-index",
-      "value": "900",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/dock"
       },
       "lifecycle": "preview",
       "tier": "internal",
@@ -38399,36 +38369,6 @@
       "scope": ":root"
     },
     {
-      "name": "z-layer-launcher",
-      "cssVar": "--z-layer-launcher",
-      "type": "z-index",
-      "value": "450",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/launcher"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-lock",
-      "cssVar": "--z-layer-lock",
-      "type": "z-index",
-      "value": "1000",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/lock"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
       "name": "z-layer-menu",
       "cssVar": "--z-layer-menu",
       "type": "z-index",
@@ -38468,51 +38408,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/overlay"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-overview-backdrop",
-      "cssVar": "--z-layer-overview-backdrop",
-      "type": "z-index",
-      "value": "905",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/overview/backdrop"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-overview-label",
-      "cssVar": "--z-layer-overview-label",
-      "type": "z-index",
-      "value": "940",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/overview/label"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-overview-window",
-      "cssVar": "--z-layer-overview-window",
-      "type": "z-index",
-      "value": "910",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/overview/window"
       },
       "lifecycle": "preview",
       "tier": "internal",
@@ -38564,21 +38459,6 @@
       "scope": ":root"
     },
     {
-      "name": "z-layer-snap-preview",
-      "cssVar": "--z-layer-snap-preview",
-      "type": "z-index",
-      "value": "390",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/snap/preview"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
       "name": "z-layer-sticky",
       "cssVar": "--z-layer-sticky",
       "type": "z-index",
@@ -38588,21 +38468,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/sticky"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-switcher",
-      "cssVar": "--z-layer-switcher",
-      "type": "z-index",
-      "value": "950",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/switcher"
       },
       "lifecycle": "preview",
       "tier": "internal",
@@ -38633,51 +38498,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/tooltip"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-window",
-      "cssVar": "--z-layer-window",
-      "type": "z-index",
-      "value": "300",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/window"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-window-ceiling",
-      "cssVar": "--z-layer-window-ceiling",
-      "type": "z-index",
-      "value": "399",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/window/ceiling"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-window-overlay",
-      "cssVar": "--z-layer-window-overlay",
-      "type": "z-index",
-      "value": "40",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/window/overlay"
       },
       "lifecycle": "preview",
       "tier": "internal",

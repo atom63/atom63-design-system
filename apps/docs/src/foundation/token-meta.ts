@@ -178,8 +178,10 @@ export const RADIUS_SCALE = [
 
 /**
  * The canonical z-index scale. Mirrors `--z-layer-*` in
- * `packages/styles/src/tokens/foundation/primitives.css`; the typed
- * `Z_LAYERS` export in `@atom63/styles/z-layers` mirrors the same values for JS.
+ * `packages/styles/src/tokens/foundation/primitives.css` and, for the rows
+ * marked `os`, the OS63 window layers in `packages/styles/src/os/layers.css`.
+ * The typed `Z_LAYERS` (`@atom63/styles/z-layers`) and `OS_Z_LAYERS`
+ * (`@atom63/styles/os/z-layers`) exports mirror the same values for JS.
  * Grouped by the band each token belongs to.
  */
 export const Z_LAYER_SCALE = [
@@ -206,6 +208,7 @@ export const Z_LAYER_SCALE = [
   {
     group: 'In-context',
     token: 'window-overlay',
+    os: true,
     value: 40,
     role: 'Scrim inside a window (behind a sidebar)',
   },
@@ -219,37 +222,48 @@ export const Z_LAYER_SCALE = [
   {
     group: 'Window band',
     token: 'window',
+    os: true,
     value: 300,
     role: 'Floor of the focus-shuffle band (300–399)',
   },
   {
     group: 'Window band',
     token: 'snap-preview',
+    os: true,
     value: 390,
     role: 'Snap-zone preview among windows',
   },
-  { group: 'Window band', token: 'window-ceiling', value: 399, role: 'Ceiling of the focus band' },
+  { group: 'Window band', token: 'window-ceiling',
+    os: true, value: 399, role: 'Ceiling of the focus band' },
   { group: 'Shell', token: 'flyout', value: 400, role: 'Desktop flyout panels' },
-  { group: 'Shell', token: 'launcher', value: 450, role: 'Start / launcher bar' },
+  { group: 'Shell', token: 'launcher',
+    os: true, value: 450, role: 'Start / launcher bar' },
   { group: 'Shell', token: 'scrim', value: 500, role: 'Dim behind modals' },
   { group: 'Shell', token: 'modal', value: 600, role: 'Dialogs, sheets, drawers' },
-  { group: 'Shell', token: 'dock', value: 900, role: 'Dock / taskbar' },
-  { group: 'Shell', token: 'overview-backdrop', value: 905, role: 'Task-view scrim' },
+  { group: 'Shell', token: 'dock',
+    os: true, value: 900, role: 'Dock / taskbar' },
+  { group: 'Shell', token: 'overview-backdrop',
+    os: true, value: 905, role: 'Task-view scrim' },
   {
     group: 'Shell',
     token: 'overview-window',
+    os: true,
     value: 910,
     role: 'Task-view thumbnail base (dynamic)',
   },
-  { group: 'Shell', token: 'overview-label', value: 940, role: 'Task-view window labels' },
-  { group: 'Shell', token: 'switcher', value: 950, role: 'Alt-tab window switcher' },
+  { group: 'Shell', token: 'overview-label',
+    os: true, value: 940, role: 'Task-view window labels' },
+  { group: 'Shell', token: 'switcher',
+    os: true, value: 950, role: 'Alt-tab window switcher' },
   { group: 'Shell', token: 'menu', value: 960, role: 'Dropdowns, selects, context menus' },
   { group: 'Shell', token: 'popover', value: 970, role: 'Popovers, hover cards' },
   { group: 'Shell', token: 'tooltip', value: 980, role: 'Tooltips' },
   { group: 'System', token: 'overlay', value: 990, role: 'Full-screen brightness / dim' },
-  { group: 'System', token: 'lock', value: 1000, role: 'Lock screen' },
+  { group: 'System', token: 'lock',
+    os: true, value: 1000, role: 'Lock screen' },
   { group: 'System', token: 'toast', value: 1050, role: 'Notifications above lock' },
-  { group: 'System', token: 'boot', value: 1100, role: 'Boot / splash — top-most' },
+  { group: 'System', token: 'boot',
+    os: true, value: 1100, role: 'Boot / splash — top-most' },
 ] as const
 
 export const DURATION_PRIMITIVES = [

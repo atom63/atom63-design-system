@@ -66,7 +66,12 @@
         "./themes/retro": "./src/themes/retro.css",
         "./themes/terminal": "./src/themes/terminal.css",
         "./os": "./src/os/index.css",
+        "./os/layers": "./src/os/layers.css",
         "./os/macos": "./src/os/macos.css",
+        "./os/z-layers": {
+          "types": "./generated/os-z-layers.d.ts",
+          "default": "./generated/os-z-layers.js"
+        },
         "./os/windows": "./src/os/windows.css",
         "./tokens": "./src/tokens/index.css",
         "./tokens/brand": "./src/tokens/brand.css",
@@ -126,8 +131,10 @@
         "./contracts/widget",
         "./figma-sync.json",
         "./os",
+        "./os/layers",
         "./os/macos",
         "./os/windows",
+        "./os/z-layers",
         "./tailwind",
         "./tailwind/animations",
         "./tailwind/theme",
