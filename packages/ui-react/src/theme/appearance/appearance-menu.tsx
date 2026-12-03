@@ -197,7 +197,7 @@ export function AppearanceMenu({
       ? createPortal(
           <div
             aria-labelledby={titleId}
-            className="fixed inset-x-3 bottom-3 z-200 w-auto rounded-2xl backdrop-blur-2xl sm:right-4 sm:bottom-4 sm:left-auto sm:w-[24rem]"
+            className="fixed inset-x-3 bottom-3 z-[var(--z-layer-popover,970)] w-auto rounded-2xl backdrop-blur-2xl sm:right-4 sm:bottom-4 sm:left-auto sm:w-[24rem]"
             data-slot="appearance-menu-popover"
             data-state={visible ? 'open' : 'closed'}
             ref={panelRef}
