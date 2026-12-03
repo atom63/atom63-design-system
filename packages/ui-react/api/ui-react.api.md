@@ -606,7 +606,6 @@ export interface ButtonProps extends useRender.ComponentProps<'button'> {
     loading?: boolean;
     nativeButton?: boolean;
     shape?: ButtonShape;
-    // (undocumented)
     size?: ButtonSize;
     tone?: ButtonTone;
     // (undocumented)
