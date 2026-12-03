@@ -365,6 +365,45 @@
       }
     },
     {
+      "id": "elevation",
+      "label": "Elevation",
+      "description": "Shadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set box-shadow from them (shadow-(--a63-elevation-2) in Tailwind) instead of a shadow utility. Read them; do not override them.",
+      "tokens": {
+        "--a63-elevation-1": {
+          "description": "A resting surface on the page: an outlined card or panel.",
+          "readOnly": true
+        },
+        "--a63-elevation-2": {
+          "description": "A raised surface with no border, lifted off its ground: the elevated Card, the raised Button.",
+          "readOnly": true
+        },
+        "--a63-elevation-3": {
+          "description": "A floating surface: a menu, popover, dialog or toast.",
+          "readOnly": true
+        },
+        "--a63-elevation-4": {
+          "description": "A floating surface lifted while it is dragged. The same as 3 unless the theme lifts it.",
+          "readOnly": true
+        },
+        "--a63-overlay-backdrop": {
+          "description": "The backdrop-filter of a floating surface (blur and saturation in glassy themes, none elsewhere). Set backdrop-filter from it.",
+          "readOnly": true
+        },
+        "--a63-overlay-highlight": {
+          "description": "The top-edge highlight a glassy theme draws inside a floating surface; none in other themes.",
+          "readOnly": true
+        },
+        "--a63-overlay-border-width": {
+          "description": "The border width of a floating surface.",
+          "readOnly": true
+        },
+        "--a63-shadow-color": {
+          "description": "The colour the theme casts shadows in, for a shadow the levels above do not cover: color-mix(in oklch, var(--a63-shadow-color) 20%, transparent).",
+          "readOnly": true
+        }
+      }
+    },
+    {
       "id": "media",
       "label": "Media",
       "description": "For controls drawn over photos or video; they hold contrast on any image and do not follow the theme.",

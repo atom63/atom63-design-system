@@ -200,6 +200,13 @@ jobs:
       - name: Smoke-test registry packages
         run: pnpm check:ds-registry-smoke
 
+      # The Version Packages pull request: check the packages a consumer gets
+      # once it merges, registry tarballs for versions already on npm and the
+      # rest packed from this branch. The publish job runs it again.
+      - name: Check the release set
+        if: ${{ github.head_ref == 'changeset-release/main' }}
+        run: pnpm check:release-set
+
       - name: Build the Vite example
         run: pnpm build:example:vite-basic
 

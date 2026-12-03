@@ -83,6 +83,7 @@
         "./tokens/foundation/radius": "./src/tokens/foundation/radius.css",
         "./tokens/foundation/typography": "./src/tokens/foundation/typography.css",
         "./tokens/layer": "./src/tokens/layer.css",
+        "./tokens/elevation": "./src/tokens/elevation.css",
         "./tokens/motion": "./src/tokens/motion.css",
         "./tokens/radius": "./src/tokens/radius.css",
         "./tokens/semantics": "./src/tokens/semantics.css",
@@ -140,6 +141,7 @@
         "./tokens",
         "./tokens.json",
         "./tokens/brand",
+        "./tokens/elevation",
         "./tokens/foundation",
         "./tokens/foundation/effects",
         "./tokens/foundation/fonts",
@@ -532,7 +534,7 @@
       "files": ["API.md", "CONTRIBUTING.md", "dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
-        "@atom63/ui-react": "workspace:^",
+        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       },
@@ -592,7 +594,7 @@
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
-        "@atom63/ui-react": "workspace:^",
+        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       },
@@ -688,7 +690,7 @@
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
-        "@atom63/ui-react": "workspace:^",
+        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       },
