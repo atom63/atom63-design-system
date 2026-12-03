@@ -20,17 +20,20 @@
       "./styles/a63.css": "stable",
       "./styles/shadcn.css": "stable",
       "./styles/mdx-blocks.css": "stable",
-      "./styles/consumer.css": "stable"
+      "./styles/consumer.css": "stable",
+      "./package.json": "stable"
     },
     "@atom63/inform": {
       ".": "beta",
       "./react": "beta",
       "./surfaces": "beta",
-      "./styles.css": "beta"
+      "./styles.css": "beta",
+      "./package.json": "stable"
     },
     "@atom63/agent": {
       ".": "beta",
-      "./react": "beta"
+      "./react": "beta",
+      "./package.json": "stable"
     },
     "@atom63/widgets": {
       ".": "beta",
@@ -38,7 +41,8 @@
       "./state": "beta",
       "./runtime": "beta",
       "./styles.css": "beta",
-      "./tailwind.css": "beta"
+      "./tailwind.css": "beta",
+      "./package.json": "stable"
     }
   }
 }

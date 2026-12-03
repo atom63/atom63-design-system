@@ -152,7 +152,8 @@
       "@atom63/source": "./src/theme/index.ts",
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "sideEffects": [
     "*.css",

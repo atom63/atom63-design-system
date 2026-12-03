@@ -57,7 +57,8 @@
     "test:scripts": "node --test \"scripts/design-system/lib/*.test.mjs\" \"packages/styles/scripts/lib/*.test.mjs\"",
     "version-packages": "changeset version",
     "vibe": "node scripts/design-system/vibe.mjs",
-    "check:release-set": "node scripts/design-system/smoke-packed-ui-react.mjs --release-set"
+    "check:release-set": "node scripts/design-system/smoke-packed-ui-react.mjs --release-set",
+    "check:changesets-consumed": "node scripts/design-system/check-changesets-consumed.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",

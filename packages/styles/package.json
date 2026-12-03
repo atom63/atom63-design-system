@@ -100,7 +100,8 @@
     "./z-layers": {
       "types": "./generated/z-layers.d.ts",
       "default": "./generated/z-layers.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "generated",
