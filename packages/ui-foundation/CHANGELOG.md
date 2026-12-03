@@ -1,5 +1,17 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.19
+
+### Minor Changes
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - Add MediaTile. Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - Add NumberField. Number Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - Add PropertyRow. Property Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - AppView: add `resizable`. People drag the edge of the side panel or the aside, or focus it and press the arrow keys (Shift for larger steps, Home and End for the bounds); a double click returns the default width. `panelMinWidth`, `panelMaxWidth`, `asideMinWidth` and `asideMaxWidth` set the bounds in CSS pixels, `resizeStorageKey` remembers the widths, and `onResize` reports them. The contract gains the `app-view-resize-handle` slot.
+
 ## 0.2.0-beta.18
 
 ### Minor Changes

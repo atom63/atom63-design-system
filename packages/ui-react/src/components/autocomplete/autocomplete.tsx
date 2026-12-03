@@ -285,7 +285,7 @@ export function AutocompleteList({
   ...props
 }: AutocompletePrimitive.List.Props): React.ReactElement {
   return (
-    <ScrollArea scrollFade scrollbarGutter>
+    <ScrollArea orientation="vertical" scrollFade scrollbarGutter>
       <AutocompletePrimitive.List
         className={cn('a63-Autocomplete-list', className)}
         data-slot="autocomplete-list"

@@ -143,6 +143,7 @@ import { RefObject } from 'react';
 import * as ResizablePrimitive from 'react-resizable-panels';
 import { ResizableVariant } from '@atom63/ui-foundation';
 import { ScrollArea as ScrollArea_2 } from '@base-ui/react/scroll-area';
+import { ScrollAreaOrientation } from '@atom63/ui-foundation';
 import { SegmentedControlSize } from '@atom63/ui-foundation';
 import { SegmentedControlTone } from '@atom63/ui-foundation';
 import { SegmentedControlVariant } from '@atom63/ui-foundation';
@@ -2440,6 +2441,7 @@ export interface ScrollableListProps extends Omit<React.ComponentProps<'div'>, '
 
 // @public (undocumented)
 export function ScrollArea(input: ScrollArea_2.Root.Props & {
+    orientation?: ScrollAreaOrientation;
     scrollFade?: ScrollAreaScrollFade;
     scrollbarGutter?: boolean;
     showScrollbarOnHover?: boolean;
