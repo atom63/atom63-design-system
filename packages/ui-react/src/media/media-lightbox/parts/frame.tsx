@@ -396,7 +396,7 @@ export function LightboxMedia(): React.ReactElement | null {
     throw new Error('Lightbox.Media must be rendered inside Lightbox.Slide.')
   }
   const { isActive, isNear, item } = slide
-  const { appearance } = useLightboxConfig()
+  const { appearance, labels } = useLightboxConfig()
 
   const src = resolveMediaSrc(item, appearance?.[item.id])
   const thumbSrc = resolveThumbSrc(item, appearance?.[item.id])
@@ -413,5 +413,14 @@ export function LightboxMedia(): React.ReactElement | null {
     return null
   }
 
-  return <SlideMedia active={isActive} filled={filled} item={item} src={src} thumbSrc={thumbSrc} />
+  return (
+    <SlideMedia
+      active={isActive}
+      filled={filled}
+      item={item}
+      labels={labels}
+      src={src}
+      thumbSrc={thumbSrc}
+    />
+  )
 }

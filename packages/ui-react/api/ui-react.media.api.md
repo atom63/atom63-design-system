@@ -128,6 +128,7 @@ export interface MediaLightboxLabels {
     // (undocumented)
     close: string;
     gallery: string;
+    imageError: string;
     // (undocumented)
     next: string;
     // (undocumented)
@@ -135,6 +136,7 @@ export interface MediaLightboxLabels {
     position: (index: number, total: number) => string;
     // (undocumented)
     previous: string;
+    retry: string;
     slide: string;
     thumbnails: string;
     view: (title: string) => string;

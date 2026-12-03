@@ -119,6 +119,10 @@ export interface MediaLightboxLabels {
   /** `target` is the appearance a press switches TO. */
   appearance: (title: string, target: MediaLightboxAppearance) => string
   openDestination: (title: string) => string
+  /** Shown in place of a photo that failed to load. */
+  imageError: string
+  /** The action that asks for a failed photo again. */
+  retry: string
 }
 
 export interface MediaLightboxProps {
