@@ -46,7 +46,8 @@
       "types": "./dist/surfaces/index.d.ts",
       "import": "./dist/surfaces/index.js"
     },
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
