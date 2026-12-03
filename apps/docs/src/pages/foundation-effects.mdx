@@ -25,6 +25,19 @@ Effects answer one question: is this surface spatially above another one?
 
 If the answer is only "this looks nicer," the effect probably does not belong.
 
+### Elevation levels
+
+Outside the components, take depth from the four public elevation levels. Each one aliases the shadow the components use at that depth, so it follows the theme: a soft drop in Modern, a glassy halo in Aqua, a hard offset in Retro.
+
+| Token | Depth | Components at this depth |
+|--------|-------|--------------------------|
+| `--a63-elevation-1` | Resting | An outlined Card or panel |
+| `--a63-elevation-2` | Raised, no border | The elevated Card, the raised Button |
+| `--a63-elevation-3` | Floating | Menus, popovers, dialogs, toasts |
+| `--a63-elevation-4` | Lifted while dragged | The same as 3 unless the theme lifts it |
+
+Set `box-shadow` from them (`shadow-(--a63-elevation-3)` in Tailwind). A floating surface of your own also reads the overlay material: `--a63-overlay-backdrop` for its `backdrop-filter`, `--a63-overlay-border-width` for its border, and `--a63-overlay-highlight` for the top-edge highlight glassy themes draw. For a shadow the levels do not cover, mix `--a63-shadow-color`. All of them are read-only ([Extend Atom63](/docs/theme-extending)); the `shadow-*` scale below and the `--effect-shadow-*` primitives stay internal.
+
 ### Shadows — seven steps
 
 Seven levels run from `shadow-2xs` (a 1px contact shadow at 4% opacity) to `shadow-2xl` (a 96px ambient blur at 14%). Higher levels read larger, not simply darker, so spread grows faster than opacity.
@@ -78,11 +91,11 @@ This keeps the depth model coherent: menus and dialogs can feel elevated because
 
 ## Usage
 
-Combine shadows with alpha-tinted backgrounds for glass effects:
+A floating panel of your own, at the components' floating depth and in the theme's material:
 
 ```tsx
-<div className="bg-card/60 shadow-lg backdrop-blur-md rounded-xl">
-  Glass panel with depth
+<div className="rounded-xl border-(length:--a63-overlay-border-width) bg-(--a63-surface-overlay) shadow-(--a63-elevation-3) backdrop-filter-(--a63-overlay-backdrop)">
+  Floating panel
 </div>
 ```
 
