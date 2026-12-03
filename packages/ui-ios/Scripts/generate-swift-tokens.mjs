@@ -52,6 +52,12 @@ const iosBlock = {
   label: "[data-a63-design-language='ios']",
   matches: entry => !entry.conditions && entry.scope.includes("[data-a63-design-language='ios']"),
 }
+/* A phone screen; every iOS screen is one, so iOS layout values come from here. */
+const phoneBlock = {
+  label: "[data-a63-form-factor='phone']",
+  matches: entry =>
+    !entry.conditions && /(^|,\s*)\[data-a63-form-factor='phone'\](\s*,|$)/.test(entry.scope),
+}
 const coarseBlock = {
   label: '@media (pointer: coarse)',
   matches: entry => entry.conditions?.includes('@media (pointer: coarse)') ?? false,
@@ -122,6 +128,7 @@ const controlHeights = Object.fromEntries(
 const controlPadding = Object.fromEntries(
   sizes.map(size => [size, spaceToken(iosBlock, `a63-control-padding-inline-${size}`)])
 )
+const pageGutter = spaceToken(phoneBlock, 'a63-page-gutter')
 const controlMinSize = rem(coarseBlock, 'a63-control-min-size')
 const controlMinTarget = rem(coarseBlock, 'a63-control-min-target')
 const controlPressScale = pressScale(iosBlock)
@@ -248,7 +255,8 @@ for (const group of publicTier.groups.filter(group => colorGroups.includes(group
  */
 const notOnIOS = {
   scale: 'Dynamic Type and the density environment scale iOS; there is no root multiplier.',
-  environment: 'SwiftUI lays out inside the safe area itself.',
+  environment:
+    'SwiftUI lays out inside the safe area itself; the page gutter reaches iOS as AtomTokens.Layout.pageGutter.',
   layers: 'SwiftUI stacks by view order and presentation, not z-index.',
   radius:
     'AtomTokens.Radius carries the steps the components draw; the ladder scales with --radius-multiplier, which iOS does not have.',
@@ -539,6 +547,12 @@ ${Object.entries(spacings)
 ${Object.entries(radii)
   .map(([name, token]) => `        public static let ${name}: Double = ${pixels(token)}`)
   .join('\n')}
+    }
+
+    /// Page layout, at the phone values (\`[data-a63-form-factor='phone']\`).
+    public enum Layout {
+        /// --a63-page-gutter: the inline padding between page content and the screen edge.
+        public static let pageGutter: Double = ${pageGutter}
     }
 
     public enum Motion {

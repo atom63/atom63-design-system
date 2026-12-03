@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "Atom63UI",
-  "symbolCount": 699,
+  "symbolCount": 701,
   "symbols": [
     {
       "id": "s:8Atom63UI10AtomAmountV",
@@ -1254,6 +1254,20 @@
       "kind": "swift.type.property",
       "path": "AtomTokens.Space.x6",
       "declaration": "static let x6: Double",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO6LayoutO",
+      "kind": "swift.enum",
+      "path": "AtomTokens.Layout",
+      "declaration": "enum Layout",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO6LayoutO10pageGutterSdvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Layout.pageGutter",
+      "declaration": "static let pageGutter: Double",
       "source": "Generated/Atom63Tokens.generated.swift"
     },
     {
@@ -5831,6 +5845,16 @@
     {
       "source": "s:8Atom63UI10AtomTokensO5SpaceO2x6SdvpZ",
       "target": "s:8Atom63UI10AtomTokensO5SpaceO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO6LayoutO",
+      "target": "s:8Atom63UI10AtomTokensO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO6LayoutO10pageGutterSdvpZ",
+      "target": "s:8Atom63UI10AtomTokensO6LayoutO",
       "kind": "memberOf"
     },
     {

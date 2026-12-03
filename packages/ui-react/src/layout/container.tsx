@@ -30,7 +30,9 @@ export interface ContainerProps {
   gap?: ContainerGap
   maxWidth?: ContainerMaxWidth
   /**
-   * Inline (and for `all`, block) padding. It does not add the safe-area
+   * Inline (and for `all`, block) padding. The inline padding is the page
+   * gutter (`--a63-page-gutter`: 24px, 16px on a phone screen), so content
+   * lines up with SwiftUI's layout margin. It does not add the safe-area
    * insets: `Page` or the app shell owns those.
    * @default 'all'
    */
@@ -48,8 +50,8 @@ const gapStyles: Record<ContainerGap, string> = {
 }
 
 const paddingStyles: Record<ContainerPadding, string> = {
-  all: 'p-6',
-  x: 'px-6',
+  all: 'px-(--a63-page-gutter) py-6',
+  x: 'px-(--a63-page-gutter)',
   none: 'p-0',
 }
 

@@ -6,7 +6,7 @@
     "collections": 14,
     "variables": 1169,
     "aliasValues": 821,
-    "skipped": 550,
+    "skipped": 553,
     "computed": 66
   },
   "collections": [
@@ -22380,6 +22380,18 @@
     },
     {
       "token": "--a63-overlay-texture-image",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-page-gutter",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-page-gutter",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-page-gutter",
       "reason": "unsupported type: string"
     },
     {

@@ -335,6 +335,7 @@
     "--a63-overlay-shadow",
     "--a63-overlay-texture-blend",
     "--a63-overlay-texture-image",
+    "--a63-page-gutter",
     "--a63-radius-control",
     "--a63-row-min-size",
     "--a63-row-padding-block-md",
@@ -2404,6 +2405,9 @@
     },
     "--a63-overlay-texture-image": {
       "tier": "internal"
+    },
+    "--a63-page-gutter": {
+      "tier": "public"
     },
     "--a63-radius-control": {
       "tier": "internal"

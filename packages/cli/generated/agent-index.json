@@ -3535,6 +3535,16 @@
        "declaration": "static let x6: Double"
       },
       {
+       "name": "Layout",
+       "kind": "enum",
+       "declaration": "enum Layout"
+      },
+      {
+       "name": "Layout.pageGutter",
+       "kind": "type.property",
+       "declaration": "static let pageGutter: Double"
+      },
+      {
        "name": "Motion",
        "kind": "enum",
        "declaration": "enum Motion"
@@ -4378,6 +4388,11 @@
      "numberFieldStates",
      "numberFieldVisualArchetypes",
      "osSystems",
+     "pageTitleContract",
+     "pageTitleDisplays",
+     "pageTitleSlots",
+     "pageTitleStates",
+     "pageTitleVisualArchetypes",
      "paginationContract",
      "paginationLinkSizes",
      "paginationSlots",
@@ -4923,6 +4938,8 @@
      "NavigationMenuTrigger",
      "NavigationMenuViewport",
      "NumberField",
+     "PageTitle",
+     "PageTitleBack",
      "Pagination",
      "PaginationContent",
      "PaginationEllipsis",
@@ -5128,7 +5145,7 @@
      "useGridChrome"
     ],
     "sections": {
-     "Container": "The content measure: a centred max-width with inline (or all-round) padding and a gap between its direct children. Its padding does not add the safe-area insets; `Page` or the app shell owns them. Set `gap` instead of overriding it with a class.\n\n```tsx\n<Container gap={6} maxWidth=\"wide\" padding=\"none\">\n  <PageHeader title=\"Invoices\" />\n  <DataTableSection {...table} />\n</Container>\n```\n\nProps of `Container`:\n\n- `children`: `ReactNode` (required)\n- `chrome`: `'none' | 'grid'` (default `'none'`). In-flow vertical rails (`border-x`). Skipped automatically when nested under {@link GridChrome } with `fixedRails` so lines don’t double up.\n- `className`: `string`\n- `gap`: `0 | 2 | 4 | 6 | 8 | 10 | 12` (default `8`). Space between direct children, as a spacing-scale step.\n- `maxWidth`: `'fluid' | 'widest' | 'wider' | 'wide' | 'default' | 'narrow' | 'narrower' | 'narrowest'` (default `'default'`)\n- `padding`: `'none' | 'all' | 'x'` (default `'all'`). Inline (and for `all`, block) padding. It does not add the safe-area insets: `Page` or the app shell owns those.",
+     "Container": "The content measure: a centred max-width with inline (or all-round) padding and a gap between its direct children. Its padding does not add the safe-area insets; `Page` or the app shell owns them. Set `gap` instead of overriding it with a class.\n\n```tsx\n<Container gap={6} maxWidth=\"wide\" padding=\"none\">\n  <PageHeader title=\"Invoices\" />\n  <DataTableSection {...table} />\n</Container>\n```\n\nProps of `Container`:\n\n- `children`: `ReactNode` (required)\n- `chrome`: `'none' | 'grid'` (default `'none'`). In-flow vertical rails (`border-x`). Skipped automatically when nested under {@link GridChrome } with `fixedRails` so lines don’t double up.\n- `className`: `string`\n- `gap`: `0 | 2 | 4 | 6 | 8 | 10 | 12` (default `8`). Space between direct children, as a spacing-scale step.\n- `maxWidth`: `'fluid' | 'widest' | 'wider' | 'wide' | 'default' | 'narrow' | 'narrower' | 'narrowest'` (default `'default'`)\n- `padding`: `'none' | 'all' | 'x'` (default `'all'`). Inline (and for `all`, block) padding. The inline padding is the page gutter (`--a63-page-gutter`: 24px, 16px on a phone screen), so content lines up with SwiftUI's layout margin. It does not add the safe-area insets: `Page` or the app shell owns those.",
      "Page": "The document landmark and the route's inset. Page owns the bottom and inline safe-area insets, which are 0 outside a notched or standalone screen; the top inset belongs to the header above it. Inside a shell that already renders `<main>`, pass `render={<div />}`; when the shell owns the inset too, add `noPadding`. Do not give Page inline padding through `className` (`px-4`): it replaces the inline safe-area inset. Put content padding on the `Container` inside it.\n\n```tsx\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">{content}</Container>\n</Page>\n```\n\nProps of `Page`:\n\n- `noPadding`: `boolean` (default `false`). Drops the block padding and the safe-area insets, for a shell that owns them.\n\nIt also takes the attributes of `<main>` and `render`, which replaces the element.",
      "Section": "A page region with a vertical spacing preset. Name it from its heading so it is a region landmark; other attributes and the ref reach the `<section>`.\n\n```tsx\n<Section aria-labelledby=\"pricing-title\" removeTopSpacing={false} spacing=\"loose\">\n  <SectionHeader title=\"Pricing\" titleId=\"pricing-title\" variant=\"secondary\" />\n  <PricingTable />\n</Section>\n```\n\nProps of `Section`:\n\n- `children`: `ReactNode` (required)\n- `gap`: `boolean` (default `true`). Spaces direct children with a flex gap sized by `spacing`.\n- `removeTopSpacing`: `boolean` (default `true`). Drops the top padding at every breakpoint, for a section that follows another.\n- `spacing`: `'default' | 'tight' | 'loose' | 'generous' | 'spacious'` (default `'default'`)",
      "SectionHeader": "A heading with its description. `variant` sets the scale and `level` the heading element; the title and description take inline content such as a count badge or a link. `align` is logical: `start`, `center` or `end` follow the writing direction (`left` and `right` are deprecated aliases of `start` and `end`). The `label` variant keeps normal tracking in Chinese, Japanese and Korean.\n\n```tsx\n<SectionHeader\n  description=\"Invoices past their due date.\"\n  title={\n    <>\n      Overdue <Badge variant=\"error\">3</Badge>\n    </>\n  }\n  variant=\"secondary\"\n/>\n```\n\nProps of `SectionHeader`:\n\n- `title`: `ReactNode` (required). Text or inline content (a badge, a count); the heading element stays the title's.\n- `align`: `'center' | 'start' | 'end' | 'left' | 'right'` (default `'start'`)\n- `className`: `string`\n- `description`: `ReactNode`. Text or inline content (a link, a count) under the title.\n- `descriptionClassName`: `string`\n- `level`: `2 | 4 | 6 | 1 | 3 | 5`. Semantic heading level for the title. Visual scale is still controlled by `variant`; use this when the surrounding page hierarchy needs a different heading level than the variant default.\n- `titleClassName`: `string`\n- `titleId`: `string`. The title element's id, for a `Section`'s `aria-labelledby`.\n- `variant`: `'label' | 'display' | 'primary' | 'secondary' | 'muted' | 'subtle'` (default `'primary'`)"
@@ -9926,6 +9943,96 @@
     "NavigationMenuItem",
     "NavigationMenuTrigger",
     "NavigationMenuContent"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
+    "axes": [
+     {
+      "name": "displays",
+      "values": [
+       "large",
+       "inline"
+      ],
+      "default": "large"
+     }
+    ],
+    "exportName": "pageTitleContract",
+    "requiredParts": [],
+    "slots": [
+     "page-title",
+     "page-title-bar",
+     "page-title-leading",
+     "page-title-bar-title",
+     "page-title-trailing",
+     "page-title-large",
+     "page-title-heading",
+     "page-title-meta",
+     "page-title-back"
+    ],
+    "source": "packages/ui-foundation/contracts/components/page-title.json",
+    "states": [
+     "rest",
+     "collapsed"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "PageTitleBackProps",
+     "PageTitleProps"
+    ],
+    "values": [
+     "PageTitle",
+     "PageTitleBack"
+    ]
+   },
+   "group": {
+    "id": "navigation",
+    "title": "Navigation"
+   },
+   "guidance": [
+    "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.",
+    "Preserve link, menu, command, or selection semantics instead of styling generic containers.",
+    "Expose current location when applicable and verify alternate input paths at narrow widths."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Page Title",
+   "markdown": "# Page Title\n\nA phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { PageTitle, PageTitleBack } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `PageTitle`, `PageTitleBack`\n\n**Types:** `PageTitleBackProps`, `PageTitleProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/page-title.json` (`pageTitleContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `displays` | `large`, `inline` | `large` |\n\n**Slots:** `page-title`, `page-title-bar`, `page-title-leading`, `page-title-bar-title`, `page-title-trailing`, `page-title-large`, `page-title-heading`, `page-title-meta`, `page-title-back`\n\n**States:** `rest`, `collapsed`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Tab Bar](/components/tab-bar)\n- [App View](/components/app-view)\n- [Breadcrumb](/components/breadcrumb)\n",
+   "related": [
+    "tab-bar",
+    "app-view",
+    "breadcrumb"
+   ],
+   "route": "/components/page-title",
+   "slug": "page-title",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/page-title/page-title.stories.tsx",
+    "names": [
+     "Playground",
+     "Phone",
+     "InlinePhone",
+     "TopLevelPhone",
+     "LongTitlePhone",
+     "RightToLeftPhone",
+     "ThemesPhone"
+    ],
+    "source": "import { themes } from '@atom63/ui-foundation'\nimport { Button, PageTitle, PageTitleBack, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Ellipsis, Plus } from 'lucide-react'\n\nconst actions = (\n  <>\n    <Button aria-label=\"New album\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n      <Plus aria-hidden=\"true\" />\n    </Button>\n    <Button aria-label=\"More\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n      <Ellipsis aria-hidden=\"true\" />\n    </Button>\n  </>\n)\n\nconst rows = Array.from({ length: 30 }, (_, index) => `Album ${index + 1}`)\n\nconst meta = {\n  title: 'UI React/PageTitle',\n  component: PageTitle,\n  argTypes: {\n    display: { control: 'inline-radio', options: ['large', 'inline'] },\n  },\n  args: {\n    back: <PageTitleBack href=\"#\">Library</PageTitleBack>,\n    display: 'large',\n    meta: '30 albums',\n    title: 'Albums',\n    trailing: actions,\n  },\n  render: args => (\n    <div className=\"h-[32rem] overflow-y-auto bg-[var(--a63-surface-page)]\">\n      <PageTitle {...args} />\n      <ul className=\"m-0 grid list-none grid-cols-1 gap-2 px-[var(--a63-page-gutter)] pb-6\">\n        {rows.map(row => (\n          <li key={row}>\n            <a className=\"text-[var(--a63-text-primary)]\" href={`#${row.replace(' ', '-')}`}>\n              {row}\n            </a>\n          </li>\n        ))}\n      </ul>\n    </div>\n  ),\n} satisfies Meta<typeof PageTitle>\n\nexport default meta\n\n/* PageTitle is a phone screen's title: the stories render at phone width, and an\n   export that ends in `Phone` is captured there by the visual test. */\nconst phone = { viewport: { value: 'a63-phone', isRotated: false } }\ntype Story = StoryObj<typeof meta>\n\n/** Scroll the list: the large title passes under the bar, which then shows the title and its edge. */\nexport const Playground: Story = {}\n\n/** The Playground at phone width, where PageTitle belongs. */\nexport const Phone: Story = { globals: phone }\n\n/** `display=\"inline\"`: only the bar, with the title in it, for a detail screen. */\nexport const InlinePhone: Story = {\n  name: 'Inline',\n  globals: phone,\n  args: { display: 'inline', meta: undefined, title: 'Summer 2026' },\n}\n\n/** No back link and no actions: a top-level tab's screen. */\nexport const TopLevelPhone: Story = {\n  name: 'Top level',\n  globals: phone,\n  args: { back: undefined, trailing: undefined },\n}\n\n/** A long title wraps in the large title and truncates in the bar. */\nexport const LongTitlePhone: Story = {\n  name: 'Long title',\n  globals: phone,\n  args: { title: 'Photos from the family trip to the coast, summer 2026' },\n}\n\nexport const RightToLeftPhone: Story = {\n  name: 'Right to left',\n  globals: phone,\n  render: args => (\n    <UIProvider dir=\"rtl\">\n      <PageTitle\n        {...args}\n        back={<PageTitleBack href=\"#\">المكتبة</PageTitleBack>}\n        title=\"الألبومات\"\n      />\n    </UIProvider>\n  ),\n}\n\nexport const ThemesPhone: Story = {\n  name: 'Themes',\n  globals: phone,\n  render: args => (\n    <div className=\"grid grid-cols-1 gap-3\">\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div className=\"bg-[var(--a63-surface-page)]\">\n              <PageTitle {...args} meta={`${theme} / ${mode}`} />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
+   "usage": "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.",
+   "usageExports": [
+    "PageTitle",
+    "PageTitleBack"
    ]
   },
   {
@@ -16675,7 +16782,7 @@
   {
    "area": "docs",
    "label": "Page layout",
-   "markdown": "# Page layout\n\n`Page`, `Container`, and `Section` separate three decisions that otherwise drift together: the document landmark, the content frame, and the rhythm between page regions. They are composable defaults, not a required wrapper stack for every product shell.\n\n## Responsibilities\n\n| Primitive | Actual contract | Use when |\n|-----------|-----------------|----------|\n| `Page` | Renders `<main>` (or the element passed to `render`), fills the available height, adds `pt-8` and `pb-20` plus the bottom safe-area inset, and takes the wider side safe-area inset inline, unless `noPadding` is set | The route does not already have a main landmark, or it does and `Page` renders a `div` |\n| `Container` | Centers a named max-width, adds a `gap` between direct children (`gap-8` by default), and applies `p-6`, `px-6`, or no padding | Content needs a shared measure or inline inset |\n| `Section` | Renders `<section>`, applies a spacing preset, and optionally spaces direct children with a flex gap | A real page region needs repeatable vertical rhythm |\n\n`Container` padding is not responsive: `padding=\"all\"` is `p-6`, while `padding=\"x\"` is `px-6`. `Section` owns breakpoint-dependent vertical padding. `tight` stays `py-8`; `default` stays `py-16`; `loose` changes from `py-16` to `py-20` at 768px. `generous` progresses from `py-20` to `py-28` at 640px and `py-32` at 768px; `spacious` progresses from `py-24` to `py-32` and `py-40`. Its default `removeTopSpacing` is `true`, so a section keeps its bottom padding but removes only the top padding at every breakpoint; set it to `false` for an opening region that needs the preset on both sides.\n\n## Default composition\n\n```tsx\nimport { Container, Page, Section, SectionHeader } from '@atom63/ui-react/layout'\n\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">\n    <Section removeTopSpacing={false} spacing=\"loose\">\n      <SectionHeader\n        title=\"Projects\"\n        description=\"Selected product systems and interface work.\"\n        variant=\"primary\"\n      />\n    </Section>\n\n    <Section>\n      <ProjectGrid />\n    </Section>\n  </Container>\n</Page>\n```\n\nThe first section opts into top spacing. The second uses the default top removal because the container gap and preceding section already establish separation.\n\n## Shell-owned layout\n\nDo not add wrappers only to match the diagram. Current consumers deliberately stop at different layers:\n\n- Design-system and Learn routes render `Page noPadding render={<div />}` because their app shells own the outer frame and the `main` landmark, then use `Container` and `Section` for reading layout.\n- atom63.io route screens commonly let `SiteShellLayout` own the route surface and compose `Container > Section` inside it.\n- Full-bleed desktops, split panes, and other application shells should use their own layout rather than force a document-page pattern.\n\n```tsx\n<Page noPadding render={<div />}>\n  <Container maxWidth=\"widest\" padding=\"none\">\n    <Section gap={false} spacing=\"tight\">\n      <ReaderLayout>{content}</ReaderLayout>\n    </Section>\n  </Container>\n</Page>\n```\n\n## Choose the layout owner\n\n| Decision | Owner |\n|----------|-------|\n| Main landmark, route inset and the bottom and inline safe-area insets | `Page` or the app shell, never both |\n| Maximum width and outer padding | `Container` |\n| Space around a page region | `Section` |\n| Gap between cards or controls | The local grid, stack, or component |\n| Card padding and control internals | The component |\n\nNested containers are valid when a region intentionally changes measure. Otherwise they usually indicate that page and component spacing have been mixed together.\n\n## Accessibility boundary\n\n`Page` renders `<main>` by default, so use it at most once in a document. When `Page` sits inside `SidebarInset`, the inset already renders `<main>` and owns the landmark: give `Page` `render={<div />}` so the document keeps exactly one `main`. `Section` always renders `<section>`; give the region an accessible heading rather than using it as a generic spacing wrapper, and name it with `aria-labelledby` pointing at the heading (`SectionHeader`'s `titleId`). The primitives provide structure, but they do not infer a heading outline.\n\n## Primitives\n\n### Page\n\nThe document landmark and the route's inset. Page owns the bottom and inline safe-area insets, which are 0 outside a notched or standalone screen; the top inset belongs to the header above it. Inside a shell that already renders `<main>`, pass `render={<div />}`; when the shell owns the inset too, add `noPadding`. Do not give Page inline padding through `className` (`px-4`): it replaces the inline safe-area inset. Put content padding on the `Container` inside it.\n\n```tsx\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">{content}</Container>\n</Page>\n```\n\nProps of `Page`:\n\n- `noPadding`: `boolean` (default `false`). Drops the block padding and the safe-area insets, for a shell that owns them.\n\nIt also takes the attributes of `<main>` and `render`, which replaces the element.\n\n### Container\n\nThe content measure: a centred max-width with inline (or all-round) padding and a gap between its direct children. Its padding does not add the safe-area insets; `Page` or the app shell owns them. Set `gap` instead of overriding it with a class.\n\n```tsx\n<Container gap={6} maxWidth=\"wide\" padding=\"none\">\n  <PageHeader title=\"Invoices\" />\n  <DataTableSection {...table} />\n</Container>\n```\n\nProps of `Container`:\n\n- `children`: `ReactNode` (required)\n- `chrome`: `'none' | 'grid'` (default `'none'`). In-flow vertical rails (`border-x`). Skipped automatically when nested under {@link GridChrome } with `fixedRails` so lines don’t double up.\n- `className`: `string`\n- `gap`: `0 | 2 | 4 | 6 | 8 | 10 | 12` (default `8`). Space between direct children, as a spacing-scale step.\n- `maxWidth`: `'fluid' | 'widest' | 'wider' | 'wide' | 'default' | 'narrow' | 'narrower' | 'narrowest'` (default `'default'`)\n- `padding`: `'none' | 'all' | 'x'` (default `'all'`). Inline (and for `all`, block) padding. It does not add the safe-area insets: `Page` or the app shell owns those.\n\n### Section\n\nA page region with a vertical spacing preset. Name it from its heading so it is a region landmark; other attributes and the ref reach the `<section>`.\n\n```tsx\n<Section aria-labelledby=\"pricing-title\" removeTopSpacing={false} spacing=\"loose\">\n  <SectionHeader title=\"Pricing\" titleId=\"pricing-title\" variant=\"secondary\" />\n  <PricingTable />\n</Section>\n```\n\nProps of `Section`:\n\n- `children`: `ReactNode` (required)\n- `gap`: `boolean` (default `true`). Spaces direct children with a flex gap sized by `spacing`.\n- `removeTopSpacing`: `boolean` (default `true`). Drops the top padding at every breakpoint, for a section that follows another.\n- `spacing`: `'default' | 'tight' | 'loose' | 'generous' | 'spacious'` (default `'default'`)\n\n### SectionHeader\n\nA heading with its description. `variant` sets the scale and `level` the heading element; the title and description take inline content such as a count badge or a link. `align` is logical: `start`, `center` or `end` follow the writing direction (`left` and `right` are deprecated aliases of `start` and `end`). The `label` variant keeps normal tracking in Chinese, Japanese and Korean.\n\n```tsx\n<SectionHeader\n  description=\"Invoices past their due date.\"\n  title={\n    <>\n      Overdue <Badge variant=\"error\">3</Badge>\n    </>\n  }\n  variant=\"secondary\"\n/>\n```\n\nProps of `SectionHeader`:\n\n- `title`: `ReactNode` (required). Text or inline content (a badge, a count); the heading element stays the title's.\n- `align`: `'center' | 'start' | 'end' | 'left' | 'right'` (default `'start'`)\n- `className`: `string`\n- `description`: `ReactNode`. Text or inline content (a link, a count) under the title.\n- `descriptionClassName`: `string`\n- `level`: `2 | 4 | 6 | 1 | 3 | 5`. Semantic heading level for the title. Visual scale is still controlled by `variant`; use this when the surrounding page hierarchy needs a different heading level than the variant default.\n- `titleClassName`: `string`\n- `titleId`: `string`. The title element's id, for a `Section`'s `aria-labelledby`.\n- `variant`: `'label' | 'display' | 'primary' | 'secondary' | 'muted' | 'subtle'` (default `'primary'`)",
+   "markdown": "# Page layout\n\n`Page`, `Container`, and `Section` separate three decisions that otherwise drift together: the document landmark, the content frame, and the rhythm between page regions. They are composable defaults, not a required wrapper stack for every product shell.\n\n## Responsibilities\n\n| Primitive | Actual contract | Use when |\n|-----------|-----------------|----------|\n| `Page` | Renders `<main>` (or the element passed to `render`), fills the available height, adds `pt-8` and `pb-20` plus the bottom safe-area inset, and takes the wider side safe-area inset inline, unless `noPadding` is set | The route does not already have a main landmark, or it does and `Page` renders a `div` |\n| `Container` | Centers a named max-width, adds a `gap` between direct children (`gap-8` by default), and pads by the page gutter (`--a63-page-gutter`), inline only, or not at all | Content needs a shared measure or inline inset |\n| `Section` | Renders `<section>`, applies a spacing preset, and optionally spaces direct children with a flex gap | A real page region needs repeatable vertical rhythm |\n\n`Container` pads inline by the page gutter, `--a63-page-gutter`: 24px, and 16px on a phone screen (`AppView layout=\"phone\"`), the same layout margin SwiftUI screens take from `AtomTokens.Layout.pageGutter`. `padding=\"all\"` adds 24px above and below; `padding=\"x\"` pads inline only. Read the token for a full-bleed band or a hand-built header that has to line up with a `Container`. `Section` owns breakpoint-dependent vertical padding. `tight` stays `py-8`; `default` stays `py-16`; `loose` changes from `py-16` to `py-20` at 768px. `generous` progresses from `py-20` to `py-28` at 640px and `py-32` at 768px; `spacious` progresses from `py-24` to `py-32` and `py-40`. Its default `removeTopSpacing` is `true`, so a section keeps its bottom padding but removes only the top padding at every breakpoint; set it to `false` for an opening region that needs the preset on both sides.\n\n## Default composition\n\n```tsx\nimport { Container, Page, Section, SectionHeader } from '@atom63/ui-react/layout'\n\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">\n    <Section removeTopSpacing={false} spacing=\"loose\">\n      <SectionHeader\n        title=\"Projects\"\n        description=\"Selected product systems and interface work.\"\n        variant=\"primary\"\n      />\n    </Section>\n\n    <Section>\n      <ProjectGrid />\n    </Section>\n  </Container>\n</Page>\n```\n\nThe first section opts into top spacing. The second uses the default top removal because the container gap and preceding section already establish separation.\n\n## Shell-owned layout\n\nDo not add wrappers only to match the diagram. Current consumers deliberately stop at different layers:\n\n- Design-system and Learn routes render `Page noPadding render={<div />}` because their app shells own the outer frame and the `main` landmark, then use `Container` and `Section` for reading layout.\n- atom63.io route screens commonly let `SiteShellLayout` own the route surface and compose `Container > Section` inside it.\n- Full-bleed desktops, split panes, and other application shells should use their own layout rather than force a document-page pattern.\n\n```tsx\n<Page noPadding render={<div />}>\n  <Container maxWidth=\"widest\" padding=\"none\">\n    <Section gap={false} spacing=\"tight\">\n      <ReaderLayout>{content}</ReaderLayout>\n    </Section>\n  </Container>\n</Page>\n```\n\n## Choose the layout owner\n\n| Decision | Owner |\n|----------|-------|\n| Main landmark, route inset and the bottom and inline safe-area insets | `Page` or the app shell, never both |\n| Maximum width and outer padding | `Container` |\n| Space around a page region | `Section` |\n| Gap between cards or controls | The local grid, stack, or component |\n| Card padding and control internals | The component |\n\nNested containers are valid when a region intentionally changes measure. Otherwise they usually indicate that page and component spacing have been mixed together.\n\n## Accessibility boundary\n\n`Page` renders `<main>` by default, so use it at most once in a document. When `Page` sits inside `SidebarInset`, the inset already renders `<main>` and owns the landmark: give `Page` `render={<div />}` so the document keeps exactly one `main`. `Section` always renders `<section>`; give the region an accessible heading rather than using it as a generic spacing wrapper, and name it with `aria-labelledby` pointing at the heading (`SectionHeader`'s `titleId`). The primitives provide structure, but they do not infer a heading outline.\n\n## Primitives\n\n### Page\n\nThe document landmark and the route's inset. Page owns the bottom and inline safe-area insets, which are 0 outside a notched or standalone screen; the top inset belongs to the header above it. Inside a shell that already renders `<main>`, pass `render={<div />}`; when the shell owns the inset too, add `noPadding`. Do not give Page inline padding through `className` (`px-4`): it replaces the inline safe-area inset. Put content padding on the `Container` inside it.\n\n```tsx\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">{content}</Container>\n</Page>\n```\n\nProps of `Page`:\n\n- `noPadding`: `boolean` (default `false`). Drops the block padding and the safe-area insets, for a shell that owns them.\n\nIt also takes the attributes of `<main>` and `render`, which replaces the element.\n\n### Container\n\nThe content measure: a centred max-width with inline (or all-round) padding and a gap between its direct children. Its padding does not add the safe-area insets; `Page` or the app shell owns them. Set `gap` instead of overriding it with a class.\n\n```tsx\n<Container gap={6} maxWidth=\"wide\" padding=\"none\">\n  <PageHeader title=\"Invoices\" />\n  <DataTableSection {...table} />\n</Container>\n```\n\nProps of `Container`:\n\n- `children`: `ReactNode` (required)\n- `chrome`: `'none' | 'grid'` (default `'none'`). In-flow vertical rails (`border-x`). Skipped automatically when nested under {@link GridChrome } with `fixedRails` so lines don’t double up.\n- `className`: `string`\n- `gap`: `0 | 2 | 4 | 6 | 8 | 10 | 12` (default `8`). Space between direct children, as a spacing-scale step.\n- `maxWidth`: `'fluid' | 'widest' | 'wider' | 'wide' | 'default' | 'narrow' | 'narrower' | 'narrowest'` (default `'default'`)\n- `padding`: `'none' | 'all' | 'x'` (default `'all'`). Inline (and for `all`, block) padding. The inline padding is the page gutter (`--a63-page-gutter`: 24px, 16px on a phone screen), so content lines up with SwiftUI's layout margin. It does not add the safe-area insets: `Page` or the app shell owns those.\n\n### Section\n\nA page region with a vertical spacing preset. Name it from its heading so it is a region landmark; other attributes and the ref reach the `<section>`.\n\n```tsx\n<Section aria-labelledby=\"pricing-title\" removeTopSpacing={false} spacing=\"loose\">\n  <SectionHeader title=\"Pricing\" titleId=\"pricing-title\" variant=\"secondary\" />\n  <PricingTable />\n</Section>\n```\n\nProps of `Section`:\n\n- `children`: `ReactNode` (required)\n- `gap`: `boolean` (default `true`). Spaces direct children with a flex gap sized by `spacing`.\n- `removeTopSpacing`: `boolean` (default `true`). Drops the top padding at every breakpoint, for a section that follows another.\n- `spacing`: `'default' | 'tight' | 'loose' | 'generous' | 'spacious'` (default `'default'`)\n\n### SectionHeader\n\nA heading with its description. `variant` sets the scale and `level` the heading element; the title and description take inline content such as a count badge or a link. `align` is logical: `start`, `center` or `end` follow the writing direction (`left` and `right` are deprecated aliases of `start` and `end`). The `label` variant keeps normal tracking in Chinese, Japanese and Korean.\n\n```tsx\n<SectionHeader\n  description=\"Invoices past their due date.\"\n  title={\n    <>\n      Overdue <Badge variant=\"error\">3</Badge>\n    </>\n  }\n  variant=\"secondary\"\n/>\n```\n\nProps of `SectionHeader`:\n\n- `title`: `ReactNode` (required). Text or inline content (a badge, a count); the heading element stays the title's.\n- `align`: `'center' | 'start' | 'end' | 'left' | 'right'` (default `'start'`)\n- `className`: `string`\n- `description`: `ReactNode`. Text or inline content (a link, a count) under the title.\n- `descriptionClassName`: `string`\n- `level`: `2 | 4 | 6 | 1 | 3 | 5`. Semantic heading level for the title. Visual scale is still controlled by `variant`; use this when the surrounding page hierarchy needs a different heading level than the variant default.\n- `titleClassName`: `string`\n- `titleId`: `string`. The title element's id, for a `Section`'s `aria-labelledby`.\n- `variant`: `'label' | 'display' | 'primary' | 'secondary' | 'muted' | 'subtle'` (default `'primary'`)",
    "route": "/docs/page-layout",
    "slug": "pattern-layout"
   },
@@ -24965,6 +25072,31 @@
     {
      "scope": "[data-a63-theme='terminal']",
      "value": "var(--a63-surface-texture-image)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-page-gutter",
+   "figma": null,
+   "layer": "contract",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "environment",
+   "description": "The inline padding between page content and the screen edge: 24px, 16px on a phone screen. Read it for a full-bleed band or a hand-built header that must line up with Container; do not override it per component.",
+   "type": "string",
+   "values": [
+    {
+     "scope": ":is([data-a63-density], [data-density])",
+     "value": "var(--a63-space-6)"
+    },
+    {
+     "scope": ":root",
+     "value": "var(--a63-space-6)"
+    },
+    {
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "value": "var(--a63-space-4)"
     }
    ]
   },

@@ -930,6 +930,20 @@ export type {
   NumberFieldVisualArchetype,
 } from './components/number-field/number-field-contract'
 export {
+  pageTitleContract,
+  pageTitleDisplays,
+  pageTitleSlots,
+  pageTitleStates,
+  pageTitleVisualArchetypes,
+} from './components/page-title/page-title-contract'
+export type {
+  PageTitleContract,
+  PageTitleDisplay,
+  PageTitleSlot,
+  PageTitleState,
+  PageTitleVisualArchetype,
+} from './components/page-title/page-title-contract'
+export {
   paginationContract,
   paginationLinkSizes,
   paginationSlots,

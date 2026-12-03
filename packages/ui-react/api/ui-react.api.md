@@ -124,6 +124,7 @@ import { NavigationMenu as NavigationMenu_2 } from '@base-ui/react/navigation-me
 import { NumberField as NumberField_2 } from '@base-ui/react/number-field';
 import { NumberFieldSize } from '@atom63/ui-foundation';
 import { OTPInput } from 'input-otp';
+import { PageTitleDisplay } from '@atom63/ui-foundation';
 import { PaginationLinkSize } from '@atom63/ui-foundation';
 import { PointerInput } from '@atom63/ui-foundation';
 import { Popover as Popover_2 } from '@base-ui/react/popover';
@@ -2207,6 +2208,26 @@ export type NumberFieldProps = Omit<NumberField_2.Root.Props, 'className' | 'ren
     showSteppers?: boolean;
     'aria-label'?: string;
     'aria-labelledby'?: string;
+};
+
+// @public (undocumented)
+export function PageTitle(input: PageTitleProps): React$1.ReactElement;
+
+// @public
+export function PageTitleBack(input: PageTitleBackProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type PageTitleBackProps = useRender.ComponentProps<'a'> & {
+    icon?: React$1.ReactNode;
+};
+
+// @public (undocumented)
+export type PageTitleProps = Omit<React$1.ComponentProps<'div'>, 'title'> & {
+    back?: React$1.ReactNode;
+    display?: PageTitleDisplay;
+    meta?: React$1.ReactNode;
+    title: React$1.ReactNode;
+    trailing?: React$1.ReactNode;
 };
 
 // @public (undocumented)

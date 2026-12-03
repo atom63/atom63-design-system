@@ -283,6 +283,9 @@
         "--a63-safe-area-left": {
           "description": "The device safe-area inset at the left edge.",
           "readOnly": true
+        },
+        "--a63-page-gutter": {
+          "description": "The inline padding between page content and the screen edge: 24px, 16px on a phone screen. Read it for a full-bleed band or a hand-built header that must line up with Container; do not override it per component."
         }
       }
     },

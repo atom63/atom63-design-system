@@ -271,7 +271,7 @@ export function useGridChrome(): GridChromeContextValue | null;
 
 // Warnings were encountered during analysis:
 //
-// dist/layout/index.d.ts:342:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
+// dist/layout/index.d.ts:344:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

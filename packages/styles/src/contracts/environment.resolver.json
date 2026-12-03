@@ -69,6 +69,13 @@
                   "$description": "Rendered floor for a full-width ROW (a list/panel row whose whole width is\n   the target), as opposed to a compact control sitting inside one. A row\n   cannot borrow the pseudo-element trick: rows live in clipping containers\n   (rounded panels, scroll areas) that cut an overhanging pseudo off, so the\n   row's own height has to BE the target. 44px on touch — Apple's HIG default,\n   and our own measurement of shipping iOS apps put primary rows and\n   full-width controls at 42.4-44.1pt (docs/design-system/web-ios-token-parity.md).\n   Equal to min-size on fine pointers, so desktop is unchanged."
                 }
               }
+            },
+            "page": {
+              "gutter": {
+                "$type": "dimension",
+                "$value": "{a63.space.6}",
+                "$description": "The inline padding between a page's content and the screen edge: 24px at defaults. A phone screen ([data-a63-form-factor='phone']) takes 16px, the iOS layout margin. Container padding and the page templates read it, so web and SwiftUI screens keep one gutter (AtomTokens.Layout.pageGutter on iOS). Follows density."
+              }
             }
           }
         }
@@ -1158,6 +1165,13 @@
                   "$value": "{radius.2xl}",
                   "$description": "The corner of a phone's grouped-list card (ItemGroup variant=\"inset\"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere."
                 }
+              }
+            },
+            "page": {
+              "gutter": {
+                "$type": "dimension",
+                "$value": "{a63.space.4}",
+                "$description": "The phone page gutter: 16px, the iOS layout margin of a compact-width screen."
               }
             }
           }
