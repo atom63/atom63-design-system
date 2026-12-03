@@ -30,7 +30,6 @@ const meta = {
     title: 'Albums',
     trailing: actions,
   },
-  globals: { viewport: { value: 'a63-phone', isRotated: false } },
   render: args => (
     <div className="h-[32rem] overflow-y-auto bg-[var(--a63-surface-page)]">
       <PageTitle {...args} />
@@ -48,27 +47,42 @@ const meta = {
 } satisfies Meta<typeof PageTitle>
 
 export default meta
+
+/* PageTitle is a phone screen's title: the stories render at phone width, and an
+   export that ends in `Phone` is captured there by the visual test. */
+const phone = { viewport: { value: 'a63-phone', isRotated: false } }
 type Story = StoryObj<typeof meta>
 
 /** Scroll the list: the large title passes under the bar, which then shows the title and its edge. */
 export const Playground: Story = {}
 
+/** The Playground at phone width, where PageTitle belongs. */
+export const Phone: Story = { globals: phone }
+
 /** `display="inline"`: only the bar, with the title in it, for a detail screen. */
-export const Inline: Story = {
+export const InlinePhone: Story = {
+  name: 'Inline',
+  globals: phone,
   args: { display: 'inline', meta: undefined, title: 'Summer 2026' },
 }
 
 /** No back link and no actions: a top-level tab's screen. */
-export const TopLevel: Story = {
+export const TopLevelPhone: Story = {
+  name: 'Top level',
+  globals: phone,
   args: { back: undefined, trailing: undefined },
 }
 
 /** A long title wraps in the large title and truncates in the bar. */
-export const LongTitle: Story = {
+export const LongTitlePhone: Story = {
+  name: 'Long title',
+  globals: phone,
   args: { title: 'Photos from the family trip to the coast, summer 2026' },
 }
 
-export const RightToLeft: Story = {
+export const RightToLeftPhone: Story = {
+  name: 'Right to left',
+  globals: phone,
   render: args => (
     <UIProvider dir="rtl">
       <PageTitle
@@ -80,7 +94,9 @@ export const RightToLeft: Story = {
   ),
 }
 
-export const Themes: Story = {
+export const ThemesPhone: Story = {
+  name: 'Themes',
+  globals: phone,
   render: args => (
     <div className="grid grid-cols-1 gap-3">
       {themes.map(theme =>
