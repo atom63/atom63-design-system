@@ -7,7 +7,7 @@
  */
 
 .a63-PreviewCard-positioner {
-  z-index: var(--z-layer-popover, 999);
+  z-index: var(--z-layer-popover, 970);
 }
 
 .a63-PreviewCard-popup {

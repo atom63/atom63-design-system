@@ -81,6 +81,35 @@ describe('recipes.css cascade layering', () => {
       expect(reverseCompatCss).toContain('--a63-editable-font-size-min: 1rem')
     })
 
+    it('gives every z-layer fallback the value of its token', () => {
+      // A host without the token layer (a shadcn app) stacks by the fallback, so
+      // a fallback that drifts from the token reorders overlays there.
+      const primitives = readFileSync(
+        join(styleSystemDir, 'tokens', 'foundation', 'primitives.css'),
+        'utf8'
+      )
+      const layers = new Map(
+        [...primitives.matchAll(/(--z-layer-[\w-]+):\s*(-?\d+)\s*;/g)].map(
+          ([, name, value]) => [name, value] as const
+        )
+      )
+      const drift: string[] = []
+      for (const name of readdirSync(componentsDir)) {
+        const file = join(componentsDir, name, `${name}.css`)
+        if (!existsSync(file)) continue
+        for (const [, layer, fallback] of readFileSync(file, 'utf8').matchAll(
+          /var\(\s*(--z-layer-[\w-]+)\s*,\s*(-?\d+)\s*\)/g
+        )) {
+          if (layers.get(layer) !== fallback) {
+            drift.push(
+              `${name}.css: ${layer} falls back to ${fallback}, token is ${layers.get(layer)}`
+            )
+          }
+        }
+      }
+      expect(drift).toEqual([])
+    })
+
     it('defines every token the recipes read without a fallback in the shadcn bridge', () => {
       // A shadcn host loads only compat/a63-from-shadcn.css and recipes.css. A
       // token neither defines resolves to nothing: padding collapses to 0 and

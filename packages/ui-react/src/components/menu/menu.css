@@ -12,7 +12,7 @@
 }
 
 .a63-Menu-positioner {
-  z-index: var(--z-layer-menu, var(--z-layer-popover, 999));
+  z-index: var(--z-layer-menu, 960);
 }
 
 .a63-Menu-popup {

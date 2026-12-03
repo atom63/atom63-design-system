@@ -145,7 +145,7 @@
 /* ── Popup shell (motion + arrows; paint is on .a63-Menu-popup surface) ── */
 
 .a63-Select-positioner {
-  z-index: var(--z-layer-menu, var(--z-layer-popover, 999));
+  z-index: var(--z-layer-menu, 960);
 }
 
 .a63-Select-popup {
@@ -179,7 +179,7 @@
 }
 
 .a63-Select-scroll-arrow {
-  z-index: var(--z-layer-menu, var(--z-layer-popover, 999));
+  z-index: var(--z-layer-menu, 960);
   display: flex;
   width: 100%;
   height: max(
