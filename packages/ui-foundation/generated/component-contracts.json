@@ -2441,7 +2441,12 @@
       "maturity": "stable",
       "axes": [
         { "name": "itemVariants", "values": ["default", "destructive"], "default": "default" },
-        { "name": "tones", "values": ["neutral", "primary"], "default": "neutral" }
+        {
+          "name": "tones",
+          "values": ["neutral", "accent"],
+          "deprecatedAliases": { "primary": "accent" },
+          "default": "neutral"
+        }
       ],
       "slots": [
         "menu-positioner",

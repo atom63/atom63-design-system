@@ -3848,7 +3848,7 @@ export const menuContract: {
     itemVariants: readonly ["default", "destructive"];
     slots: readonly ["menu-positioner", "menu-popup", "menu-item", "menu-item-indicator", "menu-sub-trigger", "menu-label", "menu-separator", "menu-shortcut"];
     states: readonly ["rest", "highlighted", "disabled", "selected", "submenu-open"];
-    tones: readonly ["neutral", "primary"];
+    tones: readonly ["neutral", "accent"];
     visualArchetypes: readonly ["menu", "overlay"];
 };
 
@@ -3873,8 +3873,16 @@ export const menuStates: readonly ["rest", "highlighted", "disabled", "selected"
 // @public (undocumented)
 export type MenuTone = (typeof menuTones)[number];
 
+// @public @deprecated (undocumented)
+export type MenuToneAlias = keyof typeof menuToneAliases;
+
+// @public
+export const menuToneAliases: {
+    readonly primary: "accent";
+};
+
 // @public (undocumented)
-export const menuTones: readonly ["neutral", "primary"];
+export const menuTones: readonly ["neutral", "accent"];
 
 // @public (undocumented)
 export type MenuVisualArchetype = (typeof menuVisualArchetypes)[number];

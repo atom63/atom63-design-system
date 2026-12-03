@@ -111,6 +111,8 @@ import * as lucide_react from 'lucide-react';
 import { MediaTileSize } from '@atom63/ui-foundation';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar as Menubar_2 } from '@base-ui/react/menubar';
+import { MenuTone } from '@atom63/ui-foundation';
+import { MenuToneAlias } from '@atom63/ui-foundation';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
 import { MessageDirection } from '@atom63/ui-foundation';
 import { MessagePosition } from '@atom63/ui-foundation';
@@ -470,6 +472,7 @@ export interface AutocompletePopupProps extends AutocompletePrimitive.Popup.Prop
     side?: AutocompletePrimitive.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: AutocompletePrimitive.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 export { AutocompletePrimitive }
@@ -1069,6 +1072,7 @@ export interface ContextMenuContentProps extends ContextMenu_2.Popup.Props {
     side?: ContextMenu_2.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: ContextMenu_2.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -1121,6 +1125,7 @@ export interface ContextMenuSubContentProps extends ContextMenu_2.Popup.Props {
     portalProps?: ContextMenu_2.Portal.Props;
     // (undocumented)
     sideOffset?: ContextMenu_2.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -1341,6 +1346,7 @@ export interface DropdownMenuContentProps extends Menu.Popup.Props {
     side?: Menu.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: Menu.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -1396,6 +1402,7 @@ export interface DropdownMenuSubContentProps extends Menu.Popup.Props {
     portalProps?: Menu.Portal.Props;
     // (undocumented)
     sideOffset?: Menu.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -2552,6 +2559,7 @@ export interface SelectPopupProps extends Select_2.Popup.Props {
     portalContainer?: Select_2.Portal.Props['container'];
     // (undocumented)
     sideOffset?: Select_2.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)

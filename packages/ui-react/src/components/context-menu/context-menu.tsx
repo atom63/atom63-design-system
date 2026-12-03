@@ -1,9 +1,11 @@
 'use client'
 
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu'
-import type * as React from 'react'
+import type { MenuTone, MenuToneAlias } from '@atom63/ui-foundation'
+import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { MenuToneContext, menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
 import { usePortalContainer } from '../portal-container'
 
 /*
@@ -102,16 +104,21 @@ export interface ContextMenuContentProps extends ContextMenuPrimitive.Popup.Prop
   portalProps?: ContextMenuPrimitive.Portal.Props
   side?: ContextMenuPrimitive.Positioner.Props['side']
   sideOffset?: ContextMenuPrimitive.Positioner.Props['sideOffset']
+  /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
+  tone?: MenuTone | MenuToneAlias
 }
 
 export function ContextMenuContent({
+  children,
   className,
   collisionPadding,
   portalProps,
   side,
   sideOffset = 4,
+  tone,
   ...props
 }: ContextMenuContentProps): React.ReactElement {
+  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
   return (
     <ContextMenuPortal {...portalProps}>
       <ContextMenuPrimitive.Positioner
@@ -124,8 +131,11 @@ export function ContextMenuContent({
         <ContextMenuPrimitive.Popup
           className={cn('a63-Menu-popup', className)}
           data-slot="context-menu-content"
+          data-tone={menuToneAttribute(resolvedTone)}
           {...props}
-        />
+        >
+          <MenuToneContext.Provider value={resolvedTone}>{children}</MenuToneContext.Provider>
+        </ContextMenuPrimitive.Popup>
       </ContextMenuPrimitive.Positioner>
     </ContextMenuPortal>
   )
@@ -181,14 +191,19 @@ export function ContextMenuSubTrigger({
 export interface ContextMenuSubContentProps extends ContextMenuPrimitive.Popup.Props {
   portalProps?: ContextMenuPrimitive.Portal.Props
   sideOffset?: ContextMenuPrimitive.Positioner.Props['sideOffset']
+  /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
+  tone?: MenuTone | MenuToneAlias
 }
 
 export function ContextMenuSubContent({
+  children,
   className,
   portalProps,
   sideOffset = 6,
+  tone,
   ...props
 }: ContextMenuSubContentProps): React.ReactElement {
+  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
   return (
     <ContextMenuPortal {...portalProps}>
       <ContextMenuPrimitive.Positioner
@@ -199,8 +214,11 @@ export function ContextMenuSubContent({
         <ContextMenuPrimitive.Popup
           className={cn('a63-Menu-popup', className)}
           data-slot="context-menu-sub-content"
+          data-tone={menuToneAttribute(resolvedTone)}
           {...props}
-        />
+        >
+          <MenuToneContext.Provider value={resolvedTone}>{children}</MenuToneContext.Provider>
+        </ContextMenuPrimitive.Popup>
       </ContextMenuPrimitive.Positioner>
     </ContextMenuPortal>
   )
