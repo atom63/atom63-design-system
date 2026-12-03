@@ -38,7 +38,10 @@ export function ZLayerScale() {
                   <span className="text-right text-muted-foreground tabular-nums">
                     {layer.value}
                   </span>
-                  <span className="font-sans text-muted-foreground">{layer.role}</span>
+                  <span className="font-sans text-muted-foreground">
+                    {layer.role}
+                    {'os' in layer ? ' (OS entry)' : null}
+                  </span>
                 </div>
               ))}
             </div>
@@ -49,7 +52,11 @@ export function ZLayerScale() {
         Use named CSS tokens in markup, for example{' '}
         <code className="text-foreground/90">z-[var(--z-layer-modal)]</code>, or named constants
         such as <code className="text-foreground/90">Z_LAYERS.modal</code> from{' '}
-        <code className="text-foreground/90">@atom63/styles/z-layers</code> in JS.
+        <code className="text-foreground/90">@atom63/styles/z-layers</code> in JS. Layers marked OS
+        entry come from <code className="text-foreground/90">@atom63/styles/os</code> (or{' '}
+        <code className="text-foreground/90">@atom63/styles/os/layers</code>) in CSS and{' '}
+        <code className="text-foreground/90">OS_Z_LAYERS</code> from{' '}
+        <code className="text-foreground/90">@atom63/styles/os/z-layers</code> in JS.
       </p>
     </div>
   )

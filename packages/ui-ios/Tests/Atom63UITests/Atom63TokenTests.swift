@@ -8,6 +8,11 @@ struct Atom63TokenTests {
   func generatedTokensMatchSharedFoundationValues() {
     #expect(AtomTokens.Space.x1 == 4)
     #expect(AtomTokens.Space.x4 == 16)
+    #expect(AtomTokens.Spacing.tight == 4)
+    #expect(AtomTokens.Spacing.item == 8)
+    #expect(AtomTokens.Spacing.group == 16)
+    #expect(AtomTokens.Spacing.section == 24)
+    #expect(AtomTokens.Spacing.inset == 16)
     #expect(AtomTokens.Radius.large == 10)
     #expect(AtomTokens.Motion.standard == 0.25)
     #expect(AtomTokens.Motion.controlFeedback == 0.15)
@@ -18,6 +23,19 @@ struct Atom63TokenTests {
     // Colors are resolved as painted, so alpha has 8-bit precision (0.1 is 26/255).
     #expect(abs(AtomTokens.Color.skeletonHighlight.light.opacity - 0.6) < 1 / 255)
     #expect(abs(AtomTokens.Color.skeletonHighlight.dark.opacity - 0.1) < 1 / 255)
+  }
+
+  @Test
+  func publicMotionAndPaletteReachSwift() {
+    #expect(AtomTokens.Motion.Duration.instant == 0)
+    #expect(AtomTokens.Motion.Duration.normal == AtomTokens.Motion.standard)
+    #expect(AtomTokens.Motion.Duration.fast == AtomTokens.Motion.fast)
+    #expect(AtomTokens.Motion.Ease.standard.0 == 0.2)
+    #expect(AtomTokens.Motion.Ease.standard.3 == 1)
+    // The category palette and chart series are public, so they are generated.
+    #expect(AtomTokens.Color.categoryGreen.light.green > AtomTokens.Color.categoryGreen.light.red)
+    #expect(AtomTokens.Color.categoryGreenSubtle.dark.opacity < 1)
+    #expect(AtomTokens.Color.chart1 != AtomTokens.Color.chart2)
   }
 
   @Test

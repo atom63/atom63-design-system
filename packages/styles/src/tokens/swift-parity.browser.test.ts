@@ -87,11 +87,13 @@ describe('web/iOS color parity', () => {
       for (const color of swiftColors) {
         const web = paint(color.token)
         const swift = color[mode]
-        // One 8-bit step for rounding; alpha is premultiplied by the canvas read.
+        // One 8-bit step for rounding. The canvas stores color premultiplied by
+        // alpha, so a translucent color reads back in steps of 1/alpha (seven at
+        // 14%); compare the premultiplied channels, which the canvas holds exactly.
         const drift = Math.max(
-          Math.abs(web.r - swift.r),
-          Math.abs(web.g - swift.g),
-          Math.abs(web.b - swift.b),
+          Math.abs(web.r * web.a - swift.r * swift.a),
+          Math.abs(web.g * web.a - swift.g * swift.a),
+          Math.abs(web.b * web.a - swift.b * swift.a),
           Math.abs(web.a - swift.a) * 255
         )
         if (drift > 1.5) {
