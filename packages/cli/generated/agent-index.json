@@ -23337,13 +23337,62 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "Colour, opacity and press feedback on a control (150ms). It stays on under reduced motion because it does not move anything.",
+   "readOnly": true,
    "type": "motion",
    "values": [
     {
      "scope": ":root",
      "value": "var(--duration-fast)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-motion-duration-instant",
+   "figma": {
+    "collection": "Semantic",
+    "path": "motion/duration/instant"
+   },
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "No transition: 0ms, for a state that must change at once.",
+   "readOnly": true,
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--duration-instant)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-motion-duration-normal",
+   "figma": {
+    "collection": "Semantic",
+    "path": "motion/duration/normal"
+   },
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "A small move or a content enter: a list item rising in, a tab panel fading (250ms). 0ms under reduced motion.",
+   "readOnly": true,
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--duration-normal)"
+    },
+    {
+     "scope": ":root",
+     "value": "0ms"
     }
    ]
   },
@@ -23355,13 +23404,41 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "A dialog, sheet, drawer or popover opening or closing (450ms). 0ms under reduced motion.",
+   "readOnly": true,
    "type": "motion",
    "values": [
     {
      "scope": ":root",
      "value": "var(--duration-overlay)"
+    },
+    {
+     "scope": ":root",
+     "value": "0ms"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-motion-duration-slow",
+   "figma": {
+    "collection": "Semantic",
+    "path": "motion/duration/slow"
+   },
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "A larger move across the view (500ms). 0ms under reduced motion.",
+   "readOnly": true,
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--duration-slow)"
     },
     {
      "scope": ":root",
@@ -23399,8 +23476,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "A stronger settle for a larger move or a view hand-over.",
+   "readOnly": true,
    "type": "motion",
    "values": [
     {
@@ -23417,8 +23497,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "The curve overlays open and close on; pair it with --a63-motion-duration-overlay.",
+   "readOnly": true,
    "type": "motion",
    "values": [
     {
@@ -23453,8 +23536,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "The default curve for most transitions: a quick start that settles gently.",
+   "readOnly": true,
    "type": "motion",
    "values": [
     {

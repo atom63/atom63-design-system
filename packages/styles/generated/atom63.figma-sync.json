@@ -4,9 +4,9 @@
   "derivedFrom": "packages/styles/generated/atom63.tokens.json",
   "summary": {
     "collections": 14,
-    "variables": 1170,
-    "aliasValues": 813,
-    "skipped": 532,
+    "variables": 1173,
+    "aliasValues": 816,
+    "skipped": 534,
     "computed": 66
   },
   "collections": [
@@ -4045,6 +4045,30 @@
           "scopes": []
         },
         {
+          "name": "motion/duration/instant",
+          "token": "--a63-motion-duration-instant",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--duration-instant"
+            }
+          },
+          "codeSyntax": "var(--a63-motion-duration-instant)",
+          "scopes": []
+        },
+        {
+          "name": "motion/duration/normal",
+          "token": "--a63-motion-duration-normal",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--duration-normal"
+            }
+          },
+          "codeSyntax": "var(--a63-motion-duration-normal)",
+          "scopes": []
+        },
+        {
           "name": "motion/duration/overlay",
           "token": "--a63-motion-duration-overlay",
           "type": "FLOAT",
@@ -4054,6 +4078,18 @@
             }
           },
           "codeSyntax": "var(--a63-motion-duration-overlay)",
+          "scopes": []
+        },
+        {
+          "name": "motion/duration/slow",
+          "token": "--a63-motion-duration-slow",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--duration-slow"
+            }
+          },
+          "codeSyntax": "var(--a63-motion-duration-slow)",
           "scopes": []
         },
         {
@@ -22257,7 +22293,15 @@
       "reason": "conditional: @media (prefers-reduced-motion: reduce)"
     },
     {
+      "token": "--a63-motion-duration-normal",
+      "reason": "conditional: @media (prefers-reduced-motion: reduce)"
+    },
+    {
       "token": "--a63-motion-duration-overlay",
+      "reason": "conditional: @media (prefers-reduced-motion: reduce)"
+    },
+    {
+      "token": "--a63-motion-duration-slow",
       "reason": "conditional: @media (prefers-reduced-motion: reduce)"
     },
     {
