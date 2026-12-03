@@ -8,7 +8,10 @@
     "variants": ["sidebar", "floating", "inset", "plain"],
     "collapsibles": ["offcanvas", "icon", "none"],
     "menuButtonVariants": ["default", "outline"],
-    "menuButtonSizes": ["default", "sm", "lg"],
+    "menuButtonSizes": {
+      "values": ["sm", "md", "lg"],
+      "deprecatedAliases": { "default": "md" }
+    },
     "menuButtonTones": ["neutral", "accent"],
     "menuSubButtonSizes": ["sm", "md"],
     "states": ["expanded", "collapsed"],
@@ -48,7 +51,7 @@
     "defaultVariant": "sidebar",
     "defaultCollapsible": "offcanvas",
     "defaultMenuButtonVariant": "default",
-    "defaultMenuButtonSize": "default",
+    "defaultMenuButtonSize": "md",
     "defaultMenuButtonTone": "neutral",
     "defaultMenuSubButtonSize": "md",
     "sides": {

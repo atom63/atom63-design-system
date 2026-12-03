@@ -207,6 +207,7 @@ export {
   appViewChromes,
   appViewContract,
   appViewLayouts,
+  appViewScrolls,
   appViewSlots,
   appViewTopBarSpans,
   appViewVisualArchetypes,
@@ -216,6 +217,7 @@ export type {
   AppViewChrome,
   AppViewContract,
   AppViewLayout,
+  AppViewScroll,
   AppViewSlot,
   AppViewTopBarSpan,
   AppViewVisualArchetype,
@@ -842,6 +844,7 @@ export {
   menuItemVariants,
   menuSlots,
   menuStates,
+  menuToneAliases,
   menuTones,
   menuVisualArchetypes,
 } from './components/menu/menu-contract'
@@ -851,6 +854,7 @@ export type {
   MenuSlot,
   MenuState,
   MenuTone,
+  MenuToneAlias,
   MenuVisualArchetype,
 } from './components/menu/menu-contract'
 export {
@@ -1186,6 +1190,7 @@ export type {
 export {
   sidebarCollapsibles,
   sidebarContract,
+  sidebarMenuButtonSizeAliases,
   sidebarMenuButtonSizes,
   sidebarMenuButtonTones,
   sidebarMenuButtonVariants,
@@ -1259,6 +1264,7 @@ export type {
 export type {
   SidebarCollapsible,
   SidebarContract,
+  SidebarMenuButtonSizeAlias,
   SidebarMenuButtonSize,
   SidebarMenuButtonTone,
   SidebarMenuButtonVariant,
@@ -1461,6 +1467,7 @@ export {
   toasterContract,
   toasterSlots,
   toasterStates,
+  toasterToneAliases,
   toasterTones,
   toasterVariants,
   toasterVisualArchetypes,
@@ -1469,6 +1476,7 @@ export type {
   ToasterContract,
   ToasterSlot,
   ToasterState,
+  ToasterToneAlias,
   ToasterTone,
   ToasterVariant,
   ToasterVisualArchetype,

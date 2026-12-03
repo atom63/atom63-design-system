@@ -292,12 +292,13 @@
       "source": "packages/ui-foundation/contracts/components/app-view.json",
       "exportName": "appViewContract",
       "maturity": "preview",
-      "description": "The full-window frame of a product view: the bar across the top, a side panel, the main region (the only part that scrolls), content floating over it, a bar docked at the bottom and bottom navigation. layout=\"window\" draws a desktop window, layout=\"phone\" a phone app screen. The side panel is 18rem wide; panelWidth (or --a63-app-view-panel-width) changes it, and resizable lets people drag or arrow-key the panel's and the aside's edges, within bounds, optionally remembered under resizeStorageKey. A window can add a rail before the panel (an icon column, 4rem, from md up) and an aside after the main region (a thread or details pane, 22rem, from lg up); topBarSpan=\"main\" starts the top bar after the rail and panel, which then run full height. A flush view splits its top bar and docked bar from the main region with a hairline; barDividers=\"hidden\" drops both, for a screen such as onboarding whose bars sit on the page. Each safe-area inset has one owner: the top bar takes the top inset (with no top bar, the first block of the main region pads itself); the tab bar takes the bottom inset, else the docked bar, else the main region; the root takes the inline insets. On iOS the frame is native structure (NavigationStack, toolbar, safeAreaInset with AtomActionBar and AtomTabRow), not a component; the top-bar slot is the native navigation bar for a plain back-and-title screen, and AtomAppBar (placed with .atomAppBar) for a bar the native one cannot draw: icon buttons floating over media, a search field across the bar, or a compact bar.",
+      "description": "The full-window frame of a product view: the bar across the top, a side panel, the main region (the only part that scrolls, unless scroll=\"document\"), content floating over it, a bar docked at the bottom and bottom navigation. layout=\"window\" draws a desktop window, layout=\"phone\" a phone app screen. The side panel is 18rem wide; panelWidth (or --a63-app-view-panel-width) changes it, and resizable lets people drag or arrow-key the panel's and the aside's edges, within bounds, optionally remembered under resizeStorageKey. A window can add a rail before the panel (an icon column, 4rem, from md up) and an aside after the main region (a thread or details pane, 22rem, from lg up); topBarSpan=\"main\" starts the top bar after the rail and panel, which then run full height. A flush view splits its top bar and docked bar from the main region with a hairline; barDividers=\"hidden\" drops both, for a screen such as onboarding whose bars sit on the page. Each safe-area inset has one owner: the top bar takes the top inset (with no top bar, the first block of the main region pads itself); the tab bar takes the bottom inset, else the docked bar, else the main region; the root takes the inline insets. On iOS the frame is native structure (NavigationStack, toolbar, safeAreaInset with AtomActionBar and AtomTabRow), not a component; the top-bar slot is the native navigation bar for a plain back-and-title screen, and AtomAppBar (placed with .atomAppBar) for a bar the native one cannot draw: icon buttons floating over media, a search field across the bar, or a compact bar. scroll=\"document\" lets the page scroll instead, for a phone web app or a PWA in a browser: the top bar sticks to the top, the docked bar and the tab bar stick to the bottom, the side columns stick under the top bar, and --a63-app-view-top-bar-size and --a63-app-view-bottom-size give the bars' heights for sticky content inside the page.",
       "axes": [
         { "name": "layouts", "values": ["window", "phone"], "default": "window" },
         { "name": "chromes", "values": ["inset", "flush"], "default": "inset" },
         { "name": "topBarSpans", "values": ["window", "main"], "default": "window" },
         { "name": "barDividers", "values": ["visible", "hidden"] },
+        { "name": "scrolls", "values": ["region", "document"], "default": "region" },
         { "name": "barDividerss", "values": ["visible", "hidden"], "default": "visible" }
       ],
       "slots": [
@@ -2447,7 +2448,12 @@
       "maturity": "stable",
       "axes": [
         { "name": "itemVariants", "values": ["default", "destructive"], "default": "default" },
-        { "name": "tones", "values": ["neutral", "primary"], "default": "neutral" }
+        {
+          "name": "tones",
+          "values": ["neutral", "accent"],
+          "deprecatedAliases": { "primary": "accent" },
+          "default": "neutral"
+        }
       ],
       "slots": [
         "menu-positioner",
@@ -2738,7 +2744,7 @@
       "exportName": "progressContract",
       "maturity": "stable",
       "axes": [
-        { "name": "tones", "values": ["accent", "neutral"], "default": "accent" },
+        { "name": "tones", "values": ["accent", "neutral"], "default": "neutral" },
         { "name": "valueTones", "values": ["neutral", "muted"], "default": "neutral" }
       ],
       "slots": [
@@ -2793,7 +2799,7 @@
           "react": ["May use a custom CSS indicator that follows web geometry."],
           "swiftUI": [
             "Uses native ProgressView styles and platform progress animation.",
-            "AtomProgressView tone keeps accent as the default and uses primary text for neutral progress."
+            "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."
           ]
         }
       }
@@ -3295,7 +3301,12 @@
         },
         { "name": "collapsibles", "values": ["offcanvas", "icon", "none"], "default": "offcanvas" },
         { "name": "menuButtonVariants", "values": ["default", "outline"], "default": "default" },
-        { "name": "menuButtonSizes", "values": ["default", "sm", "lg"], "default": "default" },
+        {
+          "name": "menuButtonSizes",
+          "values": ["sm", "md", "lg"],
+          "deprecatedAliases": { "default": "md" },
+          "default": "md"
+        },
         { "name": "menuSubButtonSizes", "values": ["sm", "md"], "default": "md" },
         { "name": "menuButtonTones", "values": ["neutral", "accent"], "default": "neutral" }
       ],
@@ -3378,7 +3389,7 @@
       "axes": [
         { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" },
         { "name": "modes", "values": ["single", "range"] },
-        { "name": "tones", "values": ["accent", "neutral"], "default": "accent" }
+        { "name": "tones", "values": ["accent", "neutral"], "default": "neutral" }
       ],
       "slots": [
         "slider",
@@ -3456,7 +3467,7 @@
           ],
           "swiftUI": [
             "Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.",
-            "atomSliderTone(_:) keeps accent as the default and uses primary text for the neutral tint."
+            "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."
           ]
         }
       }
@@ -3870,10 +3881,14 @@
       "source": "packages/ui-foundation/contracts/components/toaster.json",
       "exportName": "toasterContract",
       "maturity": "stable",
-      "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message, the macOS and iOS look for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for default and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
+      "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message, the macOS and iOS look for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
       "axes": [
         { "name": "variants", "values": ["default", "inverse"], "default": "default" },
-        { "name": "tones", "values": ["default", "info", "success", "warning", "error", "loading"] }
+        {
+          "name": "tones",
+          "values": ["neutral", "info", "success", "warning", "error", "loading"],
+          "deprecatedAliases": { "default": "neutral" }
+        }
       ],
       "slots": ["toaster", "toast", "toast-icon", "toast-message"],
       "states": ["visible", "dismissing", "reduced-motion"],

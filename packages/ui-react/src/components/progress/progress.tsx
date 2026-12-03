@@ -13,8 +13,9 @@ import { cn } from '../../lib/cn'
    children. */
 export type ProgressProps = ProgressPrimitive.Root.Props & {
   /**
-   * The indicator's colour. `accent` (the default) is the brand primary;
-   * `neutral` is the primary text colour on a muted track.
+   * The indicator's colour. `neutral` (the default) is the primary text colour
+   * on a muted track; `accent` is the brand primary, for a progress bar that is
+   * one of the view's accent cues.
    */
   tone?: ProgressTone
 }

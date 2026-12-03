@@ -1672,13 +1672,15 @@ private struct NoticeShowcase: View {
 private struct ProgressShowcase: View {
   var body: some View {
     VStack(spacing: AtomTokens.Space.x5) {
-      AtomProgressView("Synchronizing", message: "Contacting the remote source")
+      AtomProgressView(
+        "Synchronizing", message: "Contacting the remote source", tone: .accent)
       AtomProgressView(
         "Foundation coverage",
         message: "Core mobile product patterns",
-        value: 0.72
+        value: 0.72,
+        tone: .accent
       )
-      AtomProgressView("Upload", message: "3 of 8 files", value: 3, total: 8)
+      AtomProgressView("Upload", message: "3 of 8 files", value: 3, total: 8, tone: .neutral)
     }
   }
 }

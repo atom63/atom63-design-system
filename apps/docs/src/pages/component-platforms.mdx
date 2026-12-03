@@ -1,0 +1,21 @@
+import { ComponentPlatformMatrix } from '../components/component-platform-matrix'
+
+# Platform coverage
+
+Every component ships in React. This page shows, for each one, whether `Atom63UI` has a SwiftUI renderer, how closely that renderer must match the web one, how much of its recipe reaches Figma as variables, and what assistive technology must get on both platforms. The table is read from the component contracts, the Figma variable sync and the recipes when the site is built, so it cannot drift from them.
+
+## Reading the table
+
+- **SwiftUI** names the native type. *Web only* means the component has no SwiftUI renderer yet; build that screen from the closest native view and the public tokens.
+- **Parity** is the level the cross-renderer contract holds the two renderers to:
+  - `strict`: states, semantic tone, accessibility outcomes and recovery behavior match.
+  - `recipe`: strict, plus the same motion kind, duration token, easing, direction and reduced-motion fallback.
+  - `platform-adaptive`: intent and accessibility match; geometry or interaction follows the native convention, and the contract lists each adaptation.
+- **Figma variables** counts the `--a63-*` tokens the recipe reads that exist as Figma variables, out of all the tokens it reads. The rest are string or contextual values that Figma variables cannot hold.
+- **Accessibility outcomes** are the results the contract requires of both renderers, whatever API each uses. The React and SwiftUI conformance tests each fail when a renderer stops verifying one. Web-only components are held to axe and their keyboard contracts instead; see [Accessibility](/docs/accessibility).
+
+<ComponentPlatformMatrix />
+
+## Adding a platform
+
+Run `pnpm ds:new <name> --ios` to scaffold a component with its SwiftUI counterpart, or add a `crossRenderer` block to an existing contract in `packages/ui-foundation/contracts/components/<name>.json` and the component's name to `contracts/cross-renderer.json`. Then regenerate the contracts with `pnpm --filter @atom63/ui-foundation generate:contracts`; the component appears here with its parity and outcomes.

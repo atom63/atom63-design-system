@@ -1,10 +1,16 @@
 'use client'
 
-import type { AutocompleteSize, AutocompleteSizeAlias } from '@atom63/ui-foundation'
+import type {
+  AutocompleteSize,
+  AutocompleteSizeAlias,
+  MenuTone,
+  MenuToneAlias,
+} from '@atom63/ui-foundation'
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area/scroll-area'
 
@@ -147,6 +153,8 @@ export interface AutocompletePopupProps extends AutocompletePrimitive.Popup.Prop
   side?: AutocompletePrimitive.Positioner.Props['side']
   anchor?: AutocompletePrimitive.Positioner.Props['anchor']
   portalProps?: AutocompletePrimitive.Portal.Props
+  /** The highlight tone of the rows: `neutral` (default) or `accent`. */
+  tone?: MenuTone | MenuToneAlias
 }
 
 export function AutocompletePopup({
@@ -158,6 +166,7 @@ export function AutocompletePopup({
   portalProps,
   side = 'bottom',
   sideOffset = 4,
+  tone,
   ...props
 }: AutocompletePopupProps): React.ReactElement {
   const contextPortalContainer = usePortalContainer()
@@ -175,7 +184,10 @@ export function AutocompletePopup({
         side={side}
         sideOffset={sideOffset}
       >
-        <span className="a63-Autocomplete-surface a63-Menu-popup">
+        <span
+          className="a63-Autocomplete-surface a63-Menu-popup"
+          data-tone={menuToneAttribute(resolveMenuTone(tone, 'neutral'))}
+        >
           <AutocompletePrimitive.Popup
             className={cn('a63-Autocomplete-popup', className)}
             data-slot="autocomplete-popup"

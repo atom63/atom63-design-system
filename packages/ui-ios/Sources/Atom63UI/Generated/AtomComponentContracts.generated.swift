@@ -319,7 +319,7 @@ public enum AtomComponentContracts {
       sharedOutcomes: ["value-remains-within-the-declared-range", "interaction-updates-value-using-the-declared-step", "disabled-control-prevents-value-change"],
       accessibilityOutcomes: ["exposes-label", "exposes-current-value-and-range", "supports-adjustable-actions"],
       motion: nil,
-      platformAdaptations: AtomPlatformAdaptations(react: ["Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."], swiftUI: ["Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.", "atomSliderTone(_:) keeps accent as the default and uses primary text for the neutral tint."])
+      platformAdaptations: AtomPlatformAdaptations(react: ["Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."], swiftUI: ["Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.", "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."])
     ),
     AtomComponentContract(
       id: "dropdown-menu",
@@ -489,7 +489,7 @@ public enum AtomComponentContracts {
       sharedOutcomes: ["label-identifies-operation", "determinate-value-is-exposed", "completion-is-distinguishable"],
       accessibilityOutcomes: ["exposes-label", "announces-progress-value"],
       motion: nil,
-      platformAdaptations: AtomPlatformAdaptations(react: ["May use a custom CSS indicator that follows web geometry."], swiftUI: ["Uses native ProgressView styles and platform progress animation.", "AtomProgressView tone keeps accent as the default and uses primary text for neutral progress."])
+      platformAdaptations: AtomPlatformAdaptations(react: ["May use a custom CSS indicator that follows web geometry."], swiftUI: ["Uses native ProgressView styles and platform progress animation.", "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."])
     ),
     AtomComponentContract(
       id: "skeleton",

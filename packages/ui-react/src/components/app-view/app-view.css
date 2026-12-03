@@ -301,3 +301,75 @@
   font-size: var(--typography-base-font-size);
   line-height: var(--typography-base-line-height);
 }
+
+/*
+ * scroll="document": the page scrolls instead of the main region, as a phone
+ * web app in a browser should (status-bar tap, collapsing browser bars and
+ * scroll restoration all follow the document). The root is at least as tall
+ * as the viewport and grows with its content; nothing in it clips, so sticky
+ * works. The top bar sticks to the top and the bars docked at the bottom stick
+ * to the bottom, on the page colour so content scrolls under them. Side
+ * columns stick under the top bar and scroll on their own. The root keeps
+ * --a63-app-view-top-bar-size and --a63-app-view-bottom-size current (set from
+ * the component), for sticky content inside the page.
+ */
+.a63-AppView[data-scroll='document'] {
+  block-size: auto;
+  min-block-size: 100dvh;
+  overflow: visible;
+}
+
+.a63-AppView[data-scroll='document'] > [data-slot='app-view-body'],
+.a63-AppView[data-scroll='document'] [data-slot='app-view-content'] > [data-slot='app-view-body'] {
+  flex: 1 0 auto;
+  align-items: flex-start;
+}
+
+.a63-AppView[data-scroll='document'] [data-slot='app-view-content'] {
+  align-self: stretch;
+}
+
+.a63-AppView[data-scroll='document'] [data-slot='app-view-main'] {
+  align-self: stretch;
+  overflow: visible;
+}
+
+.a63-AppView[data-scroll='document'] [data-slot='app-view-top-bar'] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--a63-layer-sticky);
+  background-color: var(--a63-surface-page);
+}
+
+.a63-AppView[data-scroll='document'] > [data-slot='app-view-bottom-bar'],
+.a63-AppView[data-scroll='document'] > [data-slot='app-view-tab-bar'] {
+  position: sticky;
+  z-index: var(--a63-layer-sticky);
+  background-color: var(--a63-surface-page);
+}
+
+.a63-AppView[data-scroll='document'] > [data-slot='app-view-tab-bar'] {
+  inset-block-end: 0;
+}
+
+/* The docked bar sits on top of the tab bar when both are shown. */
+.a63-AppView[data-scroll='document'] > [data-slot='app-view-bottom-bar'] {
+  inset-block-end: var(--a63-app-view-tab-bar-size, 0px);
+}
+
+.a63-AppView[data-scroll='document'] [data-slot='app-view-rail'],
+.a63-AppView[data-scroll='document'] [data-slot='app-view-panel'],
+.a63-AppView[data-scroll='document'] [data-slot='app-view-aside'] {
+  position: sticky;
+  inset-block-start: var(--a63-app-view-top-bar-size, 0px);
+  max-block-size: calc(
+    100dvh - var(--a63-app-view-top-bar-size, 0px) - var(--a63-app-view-bottom-size, 0px)
+  );
+}
+
+/* The overlay floats over the viewport, above the bars docked at the bottom. */
+.a63-AppView[data-scroll='document'] [data-slot='app-view-overlay'] {
+  position: fixed;
+  inset-block-end: calc(var(--a63-space-4) + var(--a63-app-view-bottom-size, 0px));
+  z-index: var(--a63-layer-sticky);
+}
