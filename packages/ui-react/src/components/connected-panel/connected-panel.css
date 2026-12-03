@@ -22,9 +22,9 @@
   box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow);
   color: var(--a63-text-primary);
   transition:
-    border-color var(--connected-panel-transition-duration, 320ms)
+    border-color var(--connected-panel-transition-duration, var(--a63-motion-duration-normal))
       var(--connected-panel-transition-ease, ease),
-    box-shadow var(--connected-panel-transition-duration, 320ms)
+    box-shadow var(--connected-panel-transition-duration, var(--a63-motion-duration-normal))
       var(--connected-panel-transition-ease, ease);
 }
 
@@ -187,7 +187,8 @@
   color: var(--a63-text-primary);
   font-size: var(--a63-control-font-size-sm);
   text-align: start;
-  transition: background var(--connected-panel-transition-duration, 320ms)
+  transition: background
+    var(--connected-panel-transition-duration, var(--a63-motion-duration-normal))
     var(--connected-panel-transition-ease, ease);
 }
 

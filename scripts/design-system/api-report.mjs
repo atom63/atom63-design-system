@@ -28,7 +28,10 @@ const check = process.argv.includes('--check')
 
 /** Package folder -> { report name: entry .d.ts relative to the package }. */
 const packages = {
-  'packages/styles': { 'styles.z-layers': 'generated/z-layers.d.ts' },
+  'packages/styles': {
+    'styles.z-layers': 'generated/z-layers.d.ts',
+    'styles.motion': 'generated/motion.d.ts',
+  },
   'packages/ui-foundation': { 'ui-foundation': 'dist/index.d.ts' },
   'packages/ui-react': {
     'ui-react': 'dist/index.d.ts',

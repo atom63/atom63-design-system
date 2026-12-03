@@ -20,7 +20,14 @@
  * Otherwise the new package would be built against code its published
  * dependency lacks (ui-react 0.2.0-beta.30 against ui-foundation beta.18).
  *
- * Usage: node scripts/design-system/publish-beta.mjs [--dry-run]
+ * In the release workflow the publish runs in two steps, so a broken set never
+ * reaches `beta` or `latest`. `--stage <tag>` publishes the new versions to a
+ * staging dist-tag only; the workflow then installs them from the registry and
+ * checks them (`pnpm check:release-set`). `--promote <tag>` moves `beta` and
+ * `latest` to every package's current version and removes the staging tag.
+ * Without either flag it publishes straight to `beta` and moves `latest`.
+ *
+ * Usage: node scripts/design-system/publish-beta.mjs [--dry-run] [--stage <tag> | --promote <tag>]
  */
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -34,7 +41,19 @@ import { publishedPackageDirs } from './published-packages.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const packageDirectories = publishedPackageDirs
 const dryRun = process.argv.includes('--dry-run')
-const tag = 'beta'
+const flagValue = flag => {
+  const index = process.argv.indexOf(flag)
+  if (index === -1) return undefined
+  const value = process.argv[index + 1]
+  if (!value || value.startsWith('--')) throw new Error(`${flag} needs a dist-tag name`)
+  if (value === 'beta' || value === 'latest')
+    throw new Error(`${flag} takes a staging tag, not "${value}"`)
+  return value
+}
+const stageTag = flagValue('--stage')
+const promoteTag = flagValue('--promote')
+if (stageTag && promoteTag) throw new Error('Pass --stage or --promote, not both')
+const tag = stageTag ?? 'beta'
 
 function isPublished(name, version) {
   try {
@@ -47,9 +66,9 @@ function isPublished(name, version) {
   }
 }
 
-function latestVersion(name) {
+function distTagVersion(name, distTag) {
   try {
-    return execCommandSync('npm', ['view', name, 'dist-tags.latest'], {
+    return execCommandSync('npm', ['view', name, `dist-tags.${distTag}`], {
       stdio: ['ignore', 'pipe', 'ignore'],
     })
       .toString()
@@ -109,6 +128,36 @@ const plan = packageDirectories.map(directory => {
     published: isPublished(name, version),
   }
 })
+
+function moveDistTag(name, version, distTag) {
+  if (distTagVersion(name, distTag) === version) return
+  process.stdout.write(`${dryRun ? 'dry-run ' : ''}dist-tag add ${name}@${version} ${distTag}\n`)
+  if (!dryRun) {
+    execCommandSync('npm', ['dist-tag', 'add', `${name}@${version}`, distTag], { stdio: 'inherit' })
+  }
+}
+
+if (promoteTag) {
+  const missing = plan.filter(entry => !entry.published)
+  if (missing.length > 0) {
+    throw new Error(
+      `Cannot promote versions that are not on npm: ${missing.map(e => `${e.name}@${e.version}`).join(', ')}`
+    )
+  }
+  for (const { name, version } of plan) {
+    moveDistTag(name, version, 'beta')
+    moveDistTag(name, version, 'latest')
+    if (distTagVersion(name, promoteTag)) {
+      process.stdout.write(`${dryRun ? 'dry-run ' : ''}dist-tag rm ${name} ${promoteTag}\n`)
+      if (!dryRun)
+        execCommandSync('npm', ['dist-tag', 'rm', name, promoteTag], { stdio: 'inherit' })
+    }
+  }
+  process.stdout.write(
+    `${dryRun ? 'Dry run: would promote' : 'Promoted'} ${plan.length} package(s) to "beta" and "latest".\n`
+  )
+  process.exit(0)
+}
 
 // Guard: a skipped dependency of a package being published must be unchanged.
 const byName = new Map(plan.map(entry => [entry.name, entry]))
@@ -172,12 +221,7 @@ process.stdout.write(
   `${dryRun ? 'Dry run: would publish' : 'Published'} ${published} package(s) to "${tag}".\n`
 )
 
-for (const { name, version } of plan) {
-  if (latestVersion(name) === version) continue
-  process.stdout.write(`${dryRun ? 'dry-run ' : ''}dist-tag add ${name}@${version} latest\n`)
-  if (!dryRun) {
-    execCommandSync('npm', ['dist-tag', 'add', `${name}@${version}`, 'latest'], {
-      stdio: 'inherit',
-    })
-  }
+// A staged run leaves `beta` and `latest` alone until --promote.
+if (!stageTag) {
+  for (const { name, version } of plan) moveDistTag(name, version, 'latest')
 }
