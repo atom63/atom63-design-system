@@ -77,12 +77,12 @@
   },
   "summary": {
     "sourceFamilies": 88,
-    "sourceExports": 688,
+    "sourceExports": 695,
     "sourceTierCounts": {
-      "monitor-high-risk": 79,
+      "monitor-high-risk": 81,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 382,
-      "beta-supported-composition-conditional": 196
+      "beta-supported-core": 383,
+      "beta-supported-composition-conditional": 200
     },
     "sourceActionCounts": {
       "assign-owner-and-evidence": 15,
@@ -225,11 +225,11 @@
       "source": "./components/carousel",
       "family": "components/carousel",
       "kind": "component-family",
-      "totalExports": 13,
+      "totalExports": 15,
       "valueExports": 7,
-      "typeExports": 6,
+      "typeExports": 8,
       "tierCounts": {
-        "monitor-high-risk": 13
+        "monitor-high-risk": 15
       },
       "dominantTier": "monitor-high-risk",
       "blockingTier": "monitor-high-risk",
@@ -253,8 +253,8 @@
         "CarouselApi",
         "CarouselContextProps",
         "CarouselDotsProps",
-        "CarouselOptions",
-        "CarouselPlugin"
+        "CarouselNextProps",
+        "CarouselOptions"
       ],
       "policyNote": "Needs owner, adopter use case, browser or interaction evidence where relevant, and migration policy.",
       "promotionDecision": {
@@ -899,11 +899,11 @@
       "source": "./components/select",
       "family": "components/select",
       "kind": "component-family",
-      "totalExports": 12,
+      "totalExports": 13,
       "valueExports": 10,
-      "typeExports": 2,
+      "typeExports": 3,
       "tierCounts": {
-        "beta-supported-core": 11,
+        "beta-supported-core": 12,
         "preview-experimental-candidate": 1
       },
       "dominantTier": "beta-supported-core",
@@ -1127,11 +1127,11 @@
       "source": "./components/context-menu",
       "family": "components/context-menu",
       "kind": "component-family",
-      "totalExports": 20,
+      "totalExports": 22,
       "valueExports": 15,
-      "typeExports": 5,
+      "typeExports": 7,
       "tierCounts": {
-        "beta-supported-composition-conditional": 20
+        "beta-supported-composition-conditional": 22
       },
       "dominantTier": "beta-supported-composition-conditional",
       "blockingTier": "beta-supported-composition-conditional",
@@ -1163,11 +1163,11 @@
       "source": "./components/dropdown-menu",
       "family": "components/dropdown-menu",
       "kind": "component-family",
-      "totalExports": 20,
+      "totalExports": 22,
       "valueExports": 15,
-      "typeExports": 5,
+      "typeExports": 7,
       "tierCounts": {
-        "beta-supported-composition-conditional": 20
+        "beta-supported-composition-conditional": 22
       },
       "dominantTier": "beta-supported-composition-conditional",
       "blockingTier": "beta-supported-composition-conditional",
