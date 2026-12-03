@@ -3,6 +3,7 @@ export {
   toasterContract,
   toasterSlots,
   toasterStates,
+  toasterToneAliases,
   toasterTones,
   toasterVariants,
   toasterVisualArchetypes,
@@ -12,6 +13,7 @@ export type {
   ToasterSlot,
   ToasterState,
   ToasterTone,
+  ToasterToneAlias,
   ToasterVariant,
   ToasterVisualArchetype,
 } from './toaster-contract'

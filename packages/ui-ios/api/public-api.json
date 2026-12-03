@@ -2422,7 +2422,7 @@
       "id": "s:8Atom63UI16AtomProgressViewV_7message5value5total4toneACSS_SSSgSdSgSdAA0C9TrackToneOtcfc",
       "kind": "swift.init",
       "path": "AtomProgressView.init(_:message:value:total:tone:)",
-      "declaration": "init(_ title: String, message: String? = nil, value: Double? = nil, total: Double = 1, tone: AtomTrackTone = .accent)",
+      "declaration": "init(_ title: String, message: String? = nil, value: Double? = nil, total: Double = 1, tone: AtomTrackTone = .neutral)",
       "source": "AtomProgressView.swift"
     },
     {

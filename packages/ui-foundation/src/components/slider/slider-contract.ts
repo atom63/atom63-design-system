@@ -37,7 +37,7 @@ export interface SliderContract {
 
 export const sliderContract = {
   defaultOrientation: 'horizontal',
-  defaultTone: 'accent',
+  defaultTone: 'neutral',
   orientations: sliderOrientations,
   modes: sliderModes,
   states: sliderStates,

@@ -17,14 +17,14 @@ describe('Progress', () => {
     expect(el).toHaveAttribute('data-slot', 'progress')
   })
 
-  it('defaults to the accent tone and forwards tone="neutral"', () => {
+  it('defaults to the neutral tone and forwards tone="accent"', () => {
     const { container } = render(
       <>
         <Progress value={40} />
-        <Progress tone="neutral" value={40} />
+        <Progress tone="accent" value={40} />
       </>
     )
-    const [accent, neutral] = container.querySelectorAll('.a63-Progress')
+    const [neutral, accent] = container.querySelectorAll('.a63-Progress')
     expect(accent).toHaveAttribute('data-tone', 'accent')
     expect(neutral).toHaveAttribute('data-tone', 'neutral')
   })
