@@ -188,6 +188,45 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "media-review-page",
+      "type": "registry:page",
+      "title": "Media review page",
+      "description": "Reviews a queue of generated pictures one decision at a time, full screen: the decision in the main column with an inspector beside it on wide screens (prompt, model, earlier versions), and a done state at the end of the queue.",
+      "dependencies": [
+        "@atom63/ui-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://system.atom63.io/r/empty-state.json",
+        "https://system.atom63.io/r/media-decision.json"
+      ],
+      "categories": [
+        "media"
+      ],
+      "meta": {
+        "readiness": "ready",
+        "tags": [
+          "review",
+          "approve",
+          "decision queue",
+          "candidates",
+          "generated images",
+          "inspector",
+          "keyboard",
+          "media"
+        ]
+      },
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
+      "files": [
+        {
+          "path": "templates/pages/media-review-page/media-review-page.tsx",
+          "type": "registry:page",
+          "target": "@components/atom63/pages/media-review-page/media-review-page.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "onboarding-page",
       "type": "registry:page",
       "title": "Onboarding page",
@@ -657,6 +696,44 @@
           "path": "templates/blocks/getting-started-checklist/getting-started-checklist.tsx",
           "type": "registry:component",
           "target": "@components/atom63/blocks/getting-started-checklist/getting-started-checklist.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "media-decision",
+      "type": "registry:block",
+      "title": "Media decision",
+      "description": "One decision from a queue of generated pictures: the slot and the question, two to four labelled candidates to pick from, and the actions that choose one, reject them all or ask for a revision, each with a key.",
+      "dependencies": [
+        "@atom63/ui-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "media"
+      ],
+      "meta": {
+        "readiness": "ready",
+        "tags": [
+          "review",
+          "decision",
+          "candidates",
+          "variations",
+          "pick",
+          "approve",
+          "reject",
+          "queue",
+          "keyboard",
+          "media"
+        ]
+      },
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
+      "files": [
+        {
+          "path": "templates/blocks/media-decision/media-decision.tsx",
+          "type": "registry:component",
+          "target": "@components/atom63/blocks/media-decision/media-decision.tsx"
         }
       ]
     },

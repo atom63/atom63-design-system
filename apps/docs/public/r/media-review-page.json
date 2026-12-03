@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-review-page",
+  "type": "registry:page",
+  "title": "Media review page",
+  "description": "Reviews a queue of generated pictures one decision at a time, full screen: the decision in the main column with an inspector beside it on wide screens (prompt, model, earlier versions), and a done state at the end of the queue.",
+  "dependencies": [
+    "@atom63/ui-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://system.atom63.io/r/empty-state.json",
+    "https://system.atom63.io/r/media-decision.json"
+  ],
+  "files": [
+    {
+      "path": "templates/pages/media-review-page/media-review-page.tsx",
+      "type": "registry:page",
+      "target": "@components/atom63/pages/media-review-page/media-review-page.tsx",
+      "content": "import { Button } from '@atom63/ui-react'\nimport { Container } from '@atom63/ui-react/layout'\nimport { CheckCheck } from 'lucide-react'\nimport { type ReactNode, useState } from 'react'\n\nimport { EmptyState } from '../../blocks/empty-state/empty-state'\nimport { type MediaCandidate, MediaDecision } from '../../blocks/media-decision/media-decision'\n\nexport const template = {\n  id: 'media-review-page',\n  kind: 'page',\n  title: 'Media review page',\n  description:\n    'Reviews a queue of generated pictures one decision at a time, full screen: the decision in the main column with an inspector beside it on wide screens (prompt, model, earlier versions), and a done state at the end of the queue.',\n  category: 'media',\n  tags: [\n    'review',\n    'approve',\n    'decision queue',\n    'candidates',\n    'generated images',\n    'inspector',\n    'keyboard',\n    'media',\n  ],\n  readiness: 'ready',\n} as const\n\nexport interface ReviewDecision {\n  id: string\n  candidates: readonly MediaCandidate[]\n  /** The inspector's rows: prompt, model, seed. */\n  details: readonly { label: string; value: ReactNode }[]\n  /** Earlier versions of the slot, oldest first, for the inspector. */\n  history?: ReactNode\n  prompt?: string\n  title: string\n}\n\nexport type ReviewOutcome =\n  { kind: 'chosen'; candidate: string } | { kind: 'rejected' } | { kind: 'revise'; note: string }\n\nexport interface MediaReviewPageProps {\n  decisions: readonly ReviewDecision[]\n  /** Where the review starts; past the last decision shows the done state. */\n  initialIndex?: number\n  onDecide?: (decision: string, outcome: ReviewOutcome) => void\n  onExit?: () => void\n}\n\n/*\n * The page owns the queue: which decision shows, the pick within it (reset\n * when the decision changes) and the move to the next one after each outcome.\n * A product sends the outcome to its agent in `onDecide`. The inspector is\n * secondary, so below the `lg` page width it drops away and the decision\n * takes the whole screen.\n */\nexport function MediaReviewPage({\n  decisions,\n  initialIndex = 0,\n  onDecide,\n  onExit,\n}: MediaReviewPageProps) {\n  const [index, setIndex] = useState(initialIndex)\n  const [selected, setSelected] = useState<string | null>(null)\n  const decision = decisions[index]\n\n  const go = (next: number) => {\n    setIndex(Math.max(0, Math.min(next, decisions.length)))\n    setSelected(null)\n  }\n  const decide = (outcome: ReviewOutcome) => {\n    if (decision) onDecide?.(decision.id, outcome)\n    go(index + 1)\n  }\n\n  if (!decision) {\n    return (\n      <main className=\"flex min-h-dvh items-center justify-center p-6\">\n        <EmptyState\n          action={\n            <Button onClick={onExit} variant=\"default\">\n              Back to the board\n            </Button>\n          }\n          description={`You made all ${decisions.length} decisions. The agent picks up from your choices and notes.`}\n          headingLevel={2}\n          icon={<CheckCheck aria-hidden />}\n          secondaryAction={\n            <Button onClick={() => go(0)} variant=\"outline\">\n              Review again\n            </Button>\n          }\n          title=\"Queue cleared\"\n        />\n      </main>\n    )\n  }\n\n  return (\n    <div className=\"flex min-h-dvh flex-col lg:flex-row\">\n      <main className=\"min-w-0 flex-1\">\n        <Container maxWidth=\"default\" padding=\"all\">\n          <MediaDecision\n            candidates={decision.candidates}\n            count={decisions.length}\n            index={index}\n            key={decision.id}\n            onChoose={candidate => decide({ candidate, kind: 'chosen' })}\n            onExit={onExit}\n            onNext={index < decisions.length - 1 ? () => go(index + 1) : undefined}\n            onPrevious={index > 0 ? () => go(index - 1) : undefined}\n            onReject={() => decide({ kind: 'rejected' })}\n            onRevise={note => decide({ kind: 'revise', note })}\n            onSelectedChange={setSelected}\n            prompt={decision.prompt}\n            selected={selected}\n            title={decision.title}\n          />\n        </Container>\n      </main>\n      <aside\n        aria-label=\"Decision details\"\n        className=\"border-border flex flex-col gap-6 border-s p-6 max-lg:hidden lg:w-80 lg:shrink-0\"\n      >\n        <dl className=\"grid grid-cols-1 gap-4 text-sm\">\n          {decision.details.map(row => (\n            <div className=\"flex min-w-0 flex-col gap-1\" key={row.label}>\n              <dt className=\"text-muted-foreground text-xs\">{row.label}</dt>\n              <dd className=\"text-foreground break-words\">{row.value}</dd>\n            </div>\n          ))}\n        </dl>\n        {decision.history ? (\n          <section aria-labelledby={`${decision.id}-history`} className=\"flex flex-col gap-2\">\n            <h2 className=\"text-muted-foreground text-xs\" id={`${decision.id}-history`}>\n              Earlier versions\n            </h2>\n            {decision.history}\n          </section>\n        ) : null}\n      </aside>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "media"
+  ],
+  "meta": {
+    "readiness": "ready",
+    "tags": [
+      "review",
+      "approve",
+      "decision queue",
+      "candidates",
+      "generated images",
+      "inspector",
+      "keyboard",
+      "media"
+    ]
+  },
+  "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks"
+}
