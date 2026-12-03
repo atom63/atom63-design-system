@@ -17,6 +17,8 @@ export type FigmaVariableRef = {
 }
 
 export type ComponentSwiftUI = {
+  /** What assistive technology must get on both platforms, from the cross-renderer contract. */
+  accessibilityOutcomes: string[]
   parity: string
   renderer: string
   /** The iOS catalog's usage snippet, when the contract names a catalog item. */
@@ -35,6 +37,7 @@ export type ComponentPlatform = {
 export type ComponentPlatforms = Record<string, ComponentPlatform>
 
 type CrossRenderer = {
+  accessibilityOutcomes?: string[]
   catalogItem?: string
   parity: string
   swiftUIRenderer: string
@@ -149,6 +152,7 @@ export async function readComponentPlatforms(workspaceRoot: string): Promise<Com
       if (shared) {
         const snippet = shared.catalogItem ? usage[shared.catalogItem] : undefined
         platform.swiftUI = {
+          accessibilityOutcomes: shared.accessibilityOutcomes ?? [],
           parity: shared.parity,
           renderer: shared.swiftUIRenderer,
           ...(snippet ? { usage: snippet } : {}),

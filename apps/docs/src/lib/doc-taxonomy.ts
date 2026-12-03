@@ -132,7 +132,12 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
       match: slug => slug.startsWith('decision-adr-'),
     },
   ],
-  components: [{ title: 'Overview', slugs: ['component-overview', 'component-contract'] }],
+  components: [
+    {
+      title: 'Overview',
+      slugs: ['component-overview', 'component-contract', 'component-platforms'],
+    },
+  ],
   blocks: [{ title: 'Blocks', slugs: ['pattern-templates'] }],
   themes: [{ title: 'Themes', slugs: ['theme-builder'] }],
 }
