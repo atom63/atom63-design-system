@@ -106,6 +106,11 @@ describe('phone form factor', () => {
     expect(web.getPropertyValue('--a63-inset-group-radius')).toBe('')
   })
 
+  it('narrows the page gutter to the iOS layout margin on a phone', () => {
+    expect(height(scope({ 'data-a63-form-factor': 'phone' }), '--a63-page-gutter')).toBe('16px')
+    expect(height(scope(), '--a63-page-gutter')).toBe('24px')
+  })
+
   it('leaves the page outside the phone scope on the web sizes', () => {
     const web = scope()
     expect(fontSize(web, '--typography-base-font-size')).toBe('15px')

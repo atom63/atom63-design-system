@@ -76,6 +76,8 @@
           full-width controls at 42.4-44.1pt (docs/design-system/web-ios-token-parity.md).
           Equal to min-size on fine pointers, so desktop is unchanged. */
     --a63-row-min-size: var(--a63-control-min-size);
+    /* The inline padding between a page's content and the screen edge: 24px at defaults. A phone screen ([data-a63-form-factor='phone']) takes 16px, the iOS layout margin. Container padding and the page templates read it, so web and SwiftUI screens keep one gutter (AtomTokens.Layout.pageGutter on iOS). Follows density. */
+    --a63-page-gutter: var(--a63-space-6);
   }
 
   @media (max-width: 40rem) {
@@ -118,6 +120,7 @@
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
+    --a63-page-gutter: var(--a63-space-6);
     --a63-menu-popup-padding: var(--a63-space-1);
     --a63-menu-item-padding-block: var(--a63-space-1_5);
     --a63-menu-item-padding-inline: var(--a63-space-2);
@@ -275,5 +278,7 @@
     --a63-inset-row-min-size: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
     /* The corner of a phone's grouped-list card (ItemGroup variant="inset"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere. */
     --a63-inset-group-radius: var(--radius-2xl);
+    /* The phone page gutter: 16px, the iOS layout margin of a compact-width screen. */
+    --a63-page-gutter: var(--a63-space-4);
   }
 }

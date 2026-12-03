@@ -64,10 +64,10 @@
   ],
   "summary": {
     "sourceFiles": 59,
-    "declarations": 2344,
-    "uniqueCssVariables": 1226,
+    "declarations": 2347,
+    "uniqueCssVariables": 1227,
     "figmaMappedDeclarations": 2266,
-    "publicCssVariables": 164
+    "publicCssVariables": 165
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -677,6 +677,10 @@
       "group": "elevation",
       "description": "The top-edge highlight a glassy theme draws inside a floating surface; none in other themes.",
       "readOnly": true
+    },
+    "--a63-page-gutter": {
+      "group": "environment",
+      "description": "The inline padding between page content and the screen edge: 24px, 16px on a phone screen. Read it for a full-bleed band or a hand-built header that must line up with Container; do not override it per component."
     },
     "--a63-safe-area-bottom": {
       "group": "environment",
@@ -12708,6 +12712,42 @@
       "tier": "internal",
       "aliases": ["--a63-surface-texture-image"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-page-gutter",
+      "cssVar": "--a63-page-gutter",
+      "type": "string",
+      "value": "var(--a63-space-6)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-6"],
+      "scope": ":is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-page-gutter",
+      "cssVar": "--a63-page-gutter",
+      "type": "string",
+      "value": "var(--a63-space-6)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-6"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-page-gutter",
+      "cssVar": "--a63-page-gutter",
+      "type": "string",
+      "value": "var(--a63-space-4)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-4"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
     },
     {
       "name": "a63-radius-control",

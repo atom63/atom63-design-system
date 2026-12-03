@@ -327,6 +327,12 @@ public enum AtomTokens {
         public static let extraLarge: Double = 14
     }
 
+    /// Page layout, at the phone values (`[data-a63-form-factor='phone']`).
+    public enum Layout {
+        /// --a63-page-gutter: the inline padding between page content and the screen edge.
+        public static let pageGutter: Double = 16
+    }
+
     public enum Motion {
         public static let fast: Double = 0.15
         public static let controlFeedback: Double = 0.15
