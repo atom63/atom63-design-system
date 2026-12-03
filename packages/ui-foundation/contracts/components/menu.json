@@ -3,7 +3,12 @@
   "component": "menu",
   "maturity": "stable",
   "lists": {
-    "tones": ["neutral", "primary"],
+    "tones": {
+      "values": ["neutral", "accent"],
+      "deprecatedAliases": {
+        "primary": "accent"
+      }
+    },
     "itemVariants": ["default", "destructive"],
     "states": ["rest", "highlighted", "disabled", "selected", "submenu-open"],
     "slots": [

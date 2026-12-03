@@ -1,10 +1,16 @@
 'use client'
 
 import { Menu as DropdownMenuPrimitive } from '@base-ui/react/menu'
-import { type DropdownMenuItemVariant, dropdownMenuContract } from '@atom63/ui-foundation'
-import type * as React from 'react'
+import {
+  type DropdownMenuItemVariant,
+  dropdownMenuContract,
+  type MenuTone,
+  type MenuToneAlias,
+} from '@atom63/ui-foundation'
+import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { MenuToneContext, menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
 import { usePortalContainer } from '../portal-container'
 
 /*
@@ -96,6 +102,8 @@ export interface DropdownMenuContentProps extends DropdownMenuPrimitive.Popup.Pr
   portalProps?: DropdownMenuPrimitive.Portal.Props
   side?: DropdownMenuPrimitive.Positioner.Props['side']
   sideOffset?: DropdownMenuPrimitive.Positioner.Props['sideOffset']
+  /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
+  tone?: MenuTone | MenuToneAlias
 }
 
 export function DropdownMenuContent({
@@ -107,9 +115,11 @@ export function DropdownMenuContent({
   portalProps,
   side = 'bottom',
   sideOffset = 4,
+  tone,
   ...props
 }: DropdownMenuContentProps): React.ReactElement {
   const contextPortalContainer = usePortalContainer()
+  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
   const container = portalContainer ?? portalProps?.container ?? contextPortalContainer
 
   return (
@@ -125,9 +135,10 @@ export function DropdownMenuContent({
         <DropdownMenuPrimitive.Popup
           className={cn('a63-Menu-popup', className)}
           data-slot="dropdown-menu-content"
+          data-tone={menuToneAttribute(resolvedTone)}
           {...props}
         >
-          {children}
+          <MenuToneContext.Provider value={resolvedTone}>{children}</MenuToneContext.Provider>
         </DropdownMenuPrimitive.Popup>
       </DropdownMenuPrimitive.Positioner>
     </DropdownMenuPrimitive.Portal>
@@ -298,17 +309,22 @@ export interface DropdownMenuSubContentProps extends DropdownMenuPrimitive.Popup
   portalProps?: DropdownMenuPrimitive.Portal.Props
   alignOffset?: DropdownMenuPrimitive.Positioner.Props['alignOffset']
   sideOffset?: DropdownMenuPrimitive.Positioner.Props['sideOffset']
+  /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
+  tone?: MenuTone | MenuToneAlias
 }
 
 export function DropdownMenuSubContent({
   alignOffset,
+  children,
   className,
   portalContainer,
   portalProps,
   sideOffset = 4,
+  tone,
   ...props
 }: DropdownMenuSubContentProps): React.ReactElement {
   const contextPortalContainer = usePortalContainer()
+  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
   const container = portalContainer ?? portalProps?.container ?? contextPortalContainer
 
   return (
@@ -322,8 +338,11 @@ export function DropdownMenuSubContent({
         <DropdownMenuPrimitive.Popup
           className={cn('a63-Menu-popup', className)}
           data-slot="dropdown-menu-sub-content"
+          data-tone={menuToneAttribute(resolvedTone)}
           {...props}
-        />
+        >
+          <MenuToneContext.Provider value={resolvedTone}>{children}</MenuToneContext.Provider>
+        </DropdownMenuPrimitive.Popup>
       </DropdownMenuPrimitive.Positioner>
     </DropdownMenuPrimitive.Portal>
   )

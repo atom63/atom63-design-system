@@ -107,14 +107,14 @@
   color: var(--a63-menu-highlight-foreground, var(--a63-text-primary));
 }
 
-/* Highlighted — PRIMARY tone (opt-in: [data-tone='primary'] on the popup) —
+/* Highlighted — ACCENT tone (opt-in: tone="accent" on the popup, which sets [data-tone='accent']) —
    the classic macOS accent highlight. */
-.a63-Menu-popup[data-tone='primary'] .a63-Menu-item[data-highlighted] {
+.a63-Menu-popup[data-tone='accent'] .a63-Menu-item[data-highlighted] {
   background-color: var(--a63-menu-highlight-primary-background, var(--a63-action-primary));
   color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
 }
-.a63-Menu-popup[data-tone='primary'] .a63-Menu-item[data-highlighted] svg,
-.a63-Menu-popup[data-tone='primary'] .a63-Menu-item[data-highlighted] .a63-Menu-shortcut {
+.a63-Menu-popup[data-tone='accent'] .a63-Menu-item[data-highlighted] svg,
+.a63-Menu-popup[data-tone='accent'] .a63-Menu-item[data-highlighted] .a63-Menu-shortcut {
   color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
 }
 
@@ -129,8 +129,8 @@
     var(--a63-control-focus-ring-color, var(--a63-focus-ring));
   outline-offset: calc(-1 * var(--a63-control-focus-ring-width));
 }
-.a63-Menu-popup[data-tone='primary'] .a63-Menu-item:focus-visible,
-.a63-Menu-popup[data-tone='primary'] .a63-Autocomplete-item[data-highlighted] {
+.a63-Menu-popup[data-tone='accent'] .a63-Menu-item:focus-visible,
+.a63-Menu-popup[data-tone='accent'] .a63-Autocomplete-item[data-highlighted] {
   outline-color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
 }
 
@@ -182,11 +182,11 @@
   box-shadow: var(--a63-menu-highlight-shadow);
   color: var(--a63-menu-highlight-foreground, var(--a63-text-primary));
 }
-.a63-Menu-popup[data-tone='primary'] .a63-Menu-sub-trigger[data-popup-open] {
+.a63-Menu-popup[data-tone='accent'] .a63-Menu-sub-trigger[data-popup-open] {
   background-color: var(--a63-menu-highlight-primary-background, var(--a63-action-primary));
   color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
 }
-.a63-Menu-popup[data-tone='primary'] .a63-Menu-sub-trigger[data-popup-open] svg {
+.a63-Menu-popup[data-tone='accent'] .a63-Menu-sub-trigger[data-popup-open] svg {
   color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
 }
 
