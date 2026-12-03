@@ -1,4 +1,4 @@
-import { cardContract, cardVariants, themes } from '@atom63/ui-foundation'
+import { cardContract, type CardTitleSize, cardVariants, themes } from '@atom63/ui-foundation'
 import {
   Badge,
   Button,
@@ -48,14 +48,19 @@ function MediaFill() {
   )
 }
 
-function FullCard({ variant }: Pick<ComponentProps<typeof Card>, 'variant'>) {
+function FullCard({
+  titleSize,
+  variant,
+}: Pick<ComponentProps<typeof Card>, 'variant'> & { titleSize?: CardTitleSize }) {
   return (
     <Card style={{ width: 300 }} variant={variant}>
       <CardMedia aspectRatio="16/9">
         <MediaFill />
       </CardMedia>
       <CardContent>
-        <CardTitle lineClamp={2}>Timeline entry</CardTitle>
+        <CardTitle lineClamp={2} size={titleSize}>
+          Timeline entry
+        </CardTitle>
         <CardDescription lineClamp={3}>
           A static surface panel with the full base-card anatomy — media, content, tags, footer.
         </CardDescription>
@@ -78,8 +83,8 @@ function FullCard({ variant }: Pick<ComponentProps<typeof Card>, 'variant'>) {
   )
 }
 
-export const Playground: Story = {
-  render: ({ variant }) => <FullCard variant={variant} />,
+export const Playground: StoryObj<Meta<ComponentProps<typeof FullCard>>> = {
+  render: ({ titleSize, variant }) => <FullCard titleSize={titleSize} variant={variant} />,
 }
 
 export const Variants: Story = {

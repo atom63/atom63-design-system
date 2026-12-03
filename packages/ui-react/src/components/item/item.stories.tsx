@@ -1,4 +1,13 @@
-import { itemContract, itemMediaAspects, itemTones, themes } from '@atom63/ui-foundation'
+import {
+  itemContract,
+  type ItemGroupSurface,
+  type ItemGroupVariant,
+  type ItemMediaAspect,
+  itemMediaAspects,
+  type ItemMediaVariant,
+  itemTones,
+  themes,
+} from '@atom63/ui-foundation'
 import { Bell, Bookmark, ChevronRight, Globe, Moon } from 'lucide-react'
 import {
   Button,
@@ -21,6 +30,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { ComponentProps } from 'react'
 
 const meta = {
   title: 'UI React/Item',
@@ -30,11 +40,19 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Playground: Story = {
-  render: args => (
-    <div style={{ width: 'min(360px, 100%)' }}>
+/** The Item's props, plus the axes the Playground passes to its group and media. */
+type ItemPlaygroundArgs = ComponentProps<typeof Item> & {
+  groupSurface?: ItemGroupSurface
+  groupVariant?: ItemGroupVariant
+  mediaAspect?: ItemMediaAspect
+  mediaVariant?: ItemMediaVariant
+}
+
+export const Playground: StoryObj<Meta<ItemPlaygroundArgs>> = {
+  render: ({ groupSurface, groupVariant, mediaAspect, mediaVariant = 'icon', ...args }) => (
+    <ItemGroup style={{ width: 'min(360px, 100%)' }} surface={groupSurface} variant={groupVariant}>
       <Item variant="outline" {...args}>
-        <ItemMedia variant="icon">
+        <ItemMedia aspect={mediaAspect} variant={mediaVariant}>
           <Bookmark aria-hidden />
         </ItemMedia>
         <ItemContent>
@@ -47,7 +65,7 @@ export const Playground: Story = {
           </Button>
         </ItemActions>
       </Item>
-    </div>
+    </ItemGroup>
   ),
 }
 

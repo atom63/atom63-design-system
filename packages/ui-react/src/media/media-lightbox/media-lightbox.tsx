@@ -2,12 +2,12 @@
 
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FocusEvent, PointerEvent, ReactElement, RefObject } from 'react'
 import { cn } from '../../lib/cn'
 import { CHROME_EXIT_OFFSET, CHROME_IN, CHROME_OUT } from './motion'
 import { Lightbox, useLightboxConfig, useLightboxRefs, useLightboxState } from './parts'
-import { isZoomable } from './slide-media'
+import { isZoomable, MediaErrorReporterContext } from './slide-media'
 import { isRevealingPointer, useChromeAutoHide, type ChromeAutoHide } from './use-chrome-auto-hide'
 import { SM_BREAKPOINT_PX, useMinWidth } from './use-min-width'
 import { useTouchTap } from './use-touch-tap'
@@ -90,8 +90,18 @@ function lightboxIconButtonClassName(tone: 'glass' | 'ghost' | 'capsule' = 'glas
 }
 
 /**
- * Close, top right, and — from `md` up, and only while there is more than one
- * item and nothing is zoomed — the side chevrons. Three layers, each owning
+ * The side chevrons. Below `md` they sit on the picture rather than beside it,
+ * so the one with nowhere to go steps out of the way instead of resting there
+ * dimmed; from `md` up it stays, dimmed, as the gallery's edge.
+ */
+const CHEVRON_CLASS_NAME = cn(
+  lightboxIconButtonClassName('glass'),
+  'max-md:data-[disabled]:invisible'
+)
+
+/**
+ * Close, top right, and — while there is more than one item — the side
+ * chevrons. Three layers, each owning
  * one opacity: Motion writes its open/close enter/exit fade to
  * `style.opacity`, which beats any class, so the pull-to-dismiss and
  * auto-hide fades (the outer layer's own combined opacity) have to live on a
@@ -99,13 +109,16 @@ function lightboxIconButtonClassName(tone: 'glass' | 'ghost' | 'capsule' = 'glas
  */
 function PresetFloatingChrome({
   chrome,
+  failed,
   toolbar,
 }: {
   chrome: ChromeAutoHide
+  /** The item on screen failed to load: there is no picture to zoom. */
+  failed: boolean
   toolbar: MediaLightboxProps['toolbar']
 }): ReactElement {
   const { items, transition } = useLightboxConfig()
-  const { index } = useLightboxState()
+  const { index, itemCount } = useLightboxState()
   const { rootRef } = useLightboxRefs()
   const item = items[index]
   const toolbarContent = item && toolbar ? toolbar(item, index) : null
@@ -169,7 +182,7 @@ function PresetFloatingChrome({
             for an item that cannot zoom (a `render` page, by default), where
             it would only cover the top of the content.
           */}
-          {isZoomable(item) ? (
+          {isZoomable(item) && !failed ? (
             <div
               className={cn(
                 'a63-media-lightbox-on-media flex items-center overflow-hidden',
@@ -194,37 +207,44 @@ function PresetFloatingChrome({
           </Lightbox.Close>
         </div>
         {/*
-          Side chevrons, in the gutter beside the picture. Swipe, the strip,
-          and the arrow keys all turn the page already, but none of them says
-          so: a pointer user arriving at a photograph has nothing telling them
-          there is a next one, and a trackpad swipe is a guess until it works.
-          The chevrons are the only affordance that is visible before you try
-          it.
+          Side chevrons. Swipe, the strip, and the arrow keys all turn the
+          page already, but none of them says so: a viewer arriving at a
+          photograph has nothing telling them there is a next one, and a swipe
+          is a guess until it works. The chevrons are the only affordance that
+          is visible before you try it.
 
-          Held back below `md`, where they would have to sit on the picture
-          instead of beside it — a phone leaves no side gutter, and swipe is
-          the native gesture there anyway.
+          On every width (#544). Below `md` there is no side gutter, so they
+          sit on the picture, closer to the edge; their glass backplate holds
+          contrast on any photo, and they fade with the rest of the chrome, so
+          a tap clears them off the picture. A single item has nowhere to go
+          and shows none.
         */}
-        <div
-          className={cn(
-            'absolute top-1/2 left-4 hidden -translate-y-1/2 md:block',
-            pointerEventsClassName
-          )}
-        >
-          <Lightbox.Previous className={lightboxIconButtonClassName('glass')}>
-            <ChevronLeft aria-hidden className="size-5" />
-          </Lightbox.Previous>
-        </div>
-        <div
-          className={cn(
-            'absolute top-1/2 right-4 hidden -translate-y-1/2 md:block',
-            pointerEventsClassName
-          )}
-        >
-          <Lightbox.Next className={lightboxIconButtonClassName('glass')}>
-            <ChevronRight aria-hidden className="size-5" />
-          </Lightbox.Next>
-        </div>
+        {itemCount > 1 ? (
+          <>
+            <div
+              className={cn(
+                'absolute top-1/2 left-2 -translate-y-1/2 md:left-4',
+                pointerEventsClassName
+              )}
+              data-slot="media-lightbox-previous-anchor"
+            >
+              <Lightbox.Previous className={CHEVRON_CLASS_NAME}>
+                <ChevronLeft aria-hidden className="size-5" />
+              </Lightbox.Previous>
+            </div>
+            <div
+              className={cn(
+                'absolute top-1/2 right-2 -translate-y-1/2 md:right-4',
+                pointerEventsClassName
+              )}
+              data-slot="media-lightbox-next-anchor"
+            >
+              <Lightbox.Next className={CHEVRON_CLASS_NAME}>
+                <ChevronRight aria-hidden className="size-5" />
+              </Lightbox.Next>
+            </div>
+          </>
+        ) : null}
       </motion.div>
     </div>
   )
@@ -341,12 +361,13 @@ function Dock({
               {itemCount > 1 && !showThumbnails ? (
                 <Lightbox.Counter
                   aria-hidden
-                  // Dimmed only on the black phone stage: from `sm` the
-                  // secondary text colour is already the quiet step, and
-                  // dimming it further fell to 3:1 on the page.
+                  // On the same glass as the chevrons. The dock floats over
+                  // the picture's lower edge, so bare text read on the black
+                  // stage and vanished on a white photo or a white `render`
+                  // page (#544); the backplate holds contrast on all three.
                   className={cn(
-                    'shrink-0 font-mono text-xs tabular-nums opacity-70 sm:opacity-100',
-                    'text-[var(--a63-on-media-foreground)] sm:text-[var(--a63-text-secondary)]'
+                    'a63-media-lightbox-on-media shrink-0 rounded-full px-2.5 py-0.5',
+                    'font-mono text-xs tabular-nums'
                   )}
                 />
               ) : null}
@@ -546,8 +567,27 @@ export function MediaLightbox({
   // All chrome — the dock and the floating controls alike — hides and shows
   // together, so one hook drives both from here rather than each managing
   // its own idle clock and drifting out of sync.
-  // A `render` item is a page to read: its chrome stays up (#399).
-  const chrome = useChromeAutoHide(open, Boolean(items[index]?.render))
+  // A `render` item is a page to read: its chrome stays up (#399). So does
+  // an item that failed to load: with the chrome faded away there would be
+  // nothing left on screen to tap (#406).
+  const [failedIds, setFailedIds] = useState<ReadonlySet<string>>(() => new Set())
+  const reportMediaError = useCallback((id: string, failed: boolean) => {
+    setFailedIds(current => {
+      if (current.has(id) === failed) {
+        return current
+      }
+      const next = new Set(current)
+      if (failed) {
+        next.add(id)
+      } else {
+        next.delete(id)
+      }
+      return next
+    })
+  }, [])
+  const activeItem = items[index]
+  const activeFailed = activeItem !== undefined && failedIds.has(activeItem.id)
+  const chrome = useChromeAutoHide(open, Boolean(activeItem?.render) || activeFailed)
   const touchRef = useRef(false)
 
   return (
@@ -564,37 +604,38 @@ export function MediaLightbox({
       preload={preload}
       transition={transition}
     >
-      <Lightbox.Portal onExitComplete={onExitComplete}>
-        {/*
+      <MediaErrorReporterContext.Provider value={reportMediaError}>
+        <Lightbox.Portal onExitComplete={onExitComplete}>
+          {/*
           Below the thumbnail-strip breakpoint the photo sits on the media
           stage, black in every theme, the way a phone's own photo viewer
           shows it. From `sm` up the backdrop follows the theme.
         */}
-        <Lightbox.Backdrop className="bg-[var(--a63-media-stage)] sm:bg-[var(--a63-surface-page)]" />
-        <Lightbox.Content
-          className={className}
-          onKeyDownCapture={chrome.reveal}
-          onPointerMove={revealFor(chrome)}
-        >
-          <Lightbox.Status />
-          <ChromeTapToggle
-            chrome={chrome}
-            onPress={touch => {
-              touchRef.current = touch
-            }}
-          />
-          <Lightbox.Viewport
-            className="relative z-10 min-h-0 flex-1"
-            onPointerDown={revealFor(chrome)}
+          <Lightbox.Backdrop className="bg-[var(--a63-media-stage)] sm:bg-[var(--a63-surface-page)]" />
+          <Lightbox.Content
+            className={className}
+            onKeyDownCapture={chrome.reveal}
+            onPointerMove={revealFor(chrome)}
           >
-            <Lightbox.Slides>
-              {slide => (
-                <Lightbox.Slide
-                  className={slide.item.render ? RENDER_SLIDE_CLASS_NAME : undefined}
-                  key={slide.item.id}
-                >
-                  <SlideCloseArea touchRef={touchRef} />
-                  {/*
+            <Lightbox.Status />
+            <ChromeTapToggle
+              chrome={chrome}
+              onPress={touch => {
+                touchRef.current = touch
+              }}
+            />
+            <Lightbox.Viewport
+              className="relative z-10 min-h-0 flex-1"
+              onPointerDown={revealFor(chrome)}
+            >
+              <Lightbox.Slides>
+                {slide => (
+                  <Lightbox.Slide
+                    className={slide.item.render ? RENDER_SLIDE_CLASS_NAME : undefined}
+                    key={slide.item.id}
+                  >
+                    <SlideCloseArea touchRef={touchRef} />
+                    {/*
                     No gutter and no width ceiling: the screen is the frame.
                     A cap at the photo's own resolution reads as principled —
                     upscaling past it only magnifies compression — but it also
@@ -605,20 +646,21 @@ export function MediaLightbox({
                     under zoom; below it the photo runs edge to edge on the
                     black stage with square corners.
                   */}
-                  <Lightbox.Frame className="sm:rounded-2xl">
-                    <Lightbox.Zoom>
-                      <Lightbox.Media />
-                    </Lightbox.Zoom>
-                  </Lightbox.Frame>
-                </Lightbox.Slide>
-              )}
-            </Lightbox.Slides>
-            <PresetFloatingChrome chrome={chrome} toolbar={toolbar} />
-          </Lightbox.Viewport>
-          <Dock actions={actions} chrome={chrome} thumbnails={Boolean(thumbnails)} />
-          <ChromeInsets />
-        </Lightbox.Content>
-      </Lightbox.Portal>
+                    <Lightbox.Frame className="sm:rounded-2xl">
+                      <Lightbox.Zoom>
+                        <Lightbox.Media />
+                      </Lightbox.Zoom>
+                    </Lightbox.Frame>
+                  </Lightbox.Slide>
+                )}
+              </Lightbox.Slides>
+              <PresetFloatingChrome chrome={chrome} failed={activeFailed} toolbar={toolbar} />
+            </Lightbox.Viewport>
+            <Dock actions={actions} chrome={chrome} thumbnails={Boolean(thumbnails)} />
+            <ChromeInsets />
+          </Lightbox.Content>
+        </Lightbox.Portal>
+      </MediaErrorReporterContext.Provider>
     </Lightbox.Root>
   )
 }

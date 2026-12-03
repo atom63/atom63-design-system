@@ -47,8 +47,8 @@
     ]
   },
   "counts": {
-    "rootValueExports": 456,
-    "rootTypeExports": 243,
+    "rootValueExports": 458,
+    "rootTypeExports": 244,
     "packageExportKeys": 95,
     "cssExportKeys": 86
   },
@@ -4037,6 +4037,25 @@
         {
           "name": "UseExtractColorReturn",
           "proposedTier": "monitor-high-risk"
+        }
+      ]
+    },
+    {
+      "source": "./labels",
+      "values": [
+        {
+          "name": "defaultUILabels",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "useUILabels",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "UILabels",
+          "proposedTier": "beta-supported-core"
         }
       ]
     },

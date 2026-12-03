@@ -19,6 +19,7 @@ import { PanelLeft } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import { Button } from '../button'
 import { Input } from '../input'
 import { Separator } from '../separator'
@@ -330,10 +331,11 @@ export type SidebarTriggerProps = React.ComponentProps<typeof Button> & {
 
 function SidebarTrigger({
   className,
-  label = 'Toggle Sidebar',
+  label,
   onClick,
   ...props
 }: SidebarTriggerProps): React.ReactElement {
+  const labels = useUILabels()
   const { toggleSidebar } = useSidebar()
 
   return (
@@ -350,23 +352,24 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeft aria-hidden="true" />
-      <span className="a63-Sidebar-sr-only">{label}</span>
+      <span className="a63-Sidebar-sr-only">{label ?? labels.toggleSidebar}</span>
     </Button>
   )
 }
 
 function SidebarRail({ className, ...props }: React.ComponentProps<'button'>): React.ReactElement {
+  const labels = useUILabels()
   const { toggleSidebar } = useSidebar()
 
   return (
     <button
-      aria-label="Toggle Sidebar"
+      aria-label={labels.toggleSidebar}
       className={cn('a63-Sidebar-rail', className)}
       data-sidebar="rail"
       data-slot="sidebar-rail"
       onClick={toggleSidebar}
       tabIndex={-1}
-      title="Toggle Sidebar"
+      title={labels.toggleSidebar}
       type="button"
       {...props}
     />

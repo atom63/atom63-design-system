@@ -143,6 +143,7 @@ export default defineConfig({
             headless: true,
             provider: playwright(),
             instances: [{ browser: 'chromium' }],
+            commands: visualCommands,
           },
         },
       },

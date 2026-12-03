@@ -48,4 +48,33 @@ describe('MediaTile', () => {
       '--media-tile-aspect': '3 / 4',
     })
   })
+
+  it('draws a decorative check and a corner outside the toggle', () => {
+    const { container } = render(
+      <MediaTile
+        corner={<button type="button">More</button>}
+        indicator="check"
+        label="Take 3"
+        media={<span />}
+        pressed
+      />
+    )
+    const toggle = screen.getByRole('button', { name: 'Take 3' })
+    const check = container.querySelector('[data-slot="media-tile-check"]')
+    expect(check).toHaveAttribute('aria-hidden')
+    expect(toggle).toContainElement(check as HTMLElement)
+    expect(toggle).not.toContainElement(screen.getByRole('button', { name: 'More' }))
+  })
+
+  it('draws no check by default and marks muted and accent tiles', () => {
+    const { container, rerender } = render(<MediaTile label="Take 3" media={<span />} />)
+    const root = container.querySelector('[data-slot="media-tile"]')
+    expect(container.querySelector('[data-slot="media-tile-check"]')).toBeNull()
+    expect(root).not.toHaveAttribute('data-tone')
+    expect(root).not.toHaveAttribute('data-muted')
+    rerender(<MediaTile label="Take 3" media={<span />} muted tone="accent" />)
+    expect(root).toHaveAttribute('data-tone', 'accent')
+    expect(root).toHaveAttribute('data-muted')
+    expect(screen.getByRole('button', { name: 'Take 3' })).not.toBeDisabled()
+  })
 })

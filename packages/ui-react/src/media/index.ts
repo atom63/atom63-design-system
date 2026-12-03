@@ -1,5 +1,5 @@
 export { Image, clearImageAnimationCache } from './image'
-export type { AspectRatio, ImageProps, ImageSource } from './image'
+export type { AspectRatio, ImageNaturalSize, ImageProps, ImageSource } from './image'
 export {
   DEFAULT_MEDIA_LIGHTBOX_LABELS,
   MediaLightbox,
@@ -29,4 +29,9 @@ export {
   type VideoManagerProviderProps,
 } from './video-manager-context'
 export { VideoModal, type VideoModalInteractionMode, type VideoModalProps } from './video-modal'
-export { VideoThumbnail, isVideoSrc, type VideoThumbnailProps } from './video-thumbnail'
+export {
+  VideoThumbnail,
+  isVideoSrc,
+  type VideoThumbnailPlayback,
+  type VideoThumbnailProps,
+} from './video-thumbnail'

@@ -17,6 +17,7 @@ import { useRender } from '@base-ui/react/use-render'
 import * as React from 'react'
 
 import type { FormFactor } from './atom63-theme'
+import { type UILabels, UILabelsContext } from './labels'
 import { cn } from './lib/cn'
 
 const UIEnvironmentContext = React.createContext<UIEnvironment>(defaultUIEnvironment)
@@ -61,6 +62,12 @@ export interface UIProviderProps extends useRender.ComponentProps<'div'>, Partia
    * a phone-only app sets the attribute on `<html>` too.
    */
   formFactor?: FormFactor
+  /**
+   * Translations of the words components add on their own (close buttons, hidden text,
+   * carousel and pagination names). Merged over the nearest ancestor's, so a nested scope
+   * can change a few.
+   */
+  labels?: Partial<UILabels>
 }
 
 export function UIProvider({
@@ -71,6 +78,7 @@ export function UIProvider({
   dir,
   formFactor,
   input,
+  labels,
   mode,
   render,
   surface,
@@ -96,6 +104,11 @@ export function UIProvider({
       }) satisfies UIEnvironment,
     [brand, density, designLanguage, input, mode, parent, surface, theme]
   )
+  const parentLabels = React.useContext(UILabelsContext)
+  const mergedLabels = React.useMemo(
+    () => (labels ? { ...parentLabels, ...labels } : parentLabels),
+    [labels, parentLabels]
+  )
   const systemDark = usePrefersDark(mode === 'system')
   // `system` follows the OS preference, so the scope stamps the mode it resolves to.
   const resolvedMode = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode
@@ -120,11 +133,13 @@ export function UIProvider({
 
   return (
     <UIEnvironmentContext.Provider value={environment}>
-      {dir === 'ltr' || dir === 'rtl' ? (
-        <DirectionProvider direction={dir}>{element}</DirectionProvider>
-      ) : (
-        element
-      )}
+      <UILabelsContext.Provider value={mergedLabels}>
+        {dir === 'ltr' || dir === 'rtl' ? (
+          <DirectionProvider direction={dir}>{element}</DirectionProvider>
+        ) : (
+          element
+        )}
+      </UILabelsContext.Provider>
     </UIEnvironmentContext.Provider>
   )
 }

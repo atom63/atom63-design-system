@@ -13,7 +13,9 @@ caught the bug; if it has none, write the check or add the class to Open.
 | --- | --- | --- |
 | Text reaches 4.5:1 and graphics 3:1 on every surface, theme, mode, brand and tint | #16, #22, #47, #92, #145, #182, #314, #332, #378, #436, #506 | `packages/styles/src/tokens/contrast.browser.test.ts` (every pair × theme × mode × brand × tint); `packages/figma/test/ramp.test.ts` (custom brand ramps, 36 hues × 4 saturations); axe in every story; **`invariants/contract-axes.test.ts`: axe on every contract axis value in light and dark** |
 | A nested scope resolves tokens as the root does | #244, #315, #412 | `contrast.browser.test.ts` nested brand-only, surface-only, mode-only and theme-only scopes; `plate-scope.browser.test.ts` |
-| A contract's axis values, states and slots are what the renderer accepts and stamps | #187, #298, #307, #310, #403 | Generated prop types (a type check rejects other literals); `check:contract-consistency` (slots are rendered `data-slot` values); **`contract-axes.test.ts`: every axis value passed to the Playground reaches the DOM** |
+| A contract's axis values, states and slots are what the renderer accepts and stamps | #187, #298, #307, #310, #403 | Generated prop types (a type check rejects other literals); `check:contract-consistency` (slots are rendered `data-slot` values); **`contract-axes.test.ts`: every axis value passed to the Playground reaches the DOM, axes of parts (`menuButtonSize` as `data-size` on the menu button) included, and an axis a Playground leaks to the DOM fails** |
+| Selection stays visible in forced colours | #287, 09a3299b | ForcedColors stories' screenshots; **`invariants/forced-colors.test.ts`: under forced colours, every tab, radio and pressed button in every story looks different once selected** |
+| Selection does not shift layout | #415 | **`invariants/selection-shift.test.ts`: selecting any tab, radio or pressed button in any story moves no selectable item** |
 | Layouts mirror right to left | #56, #178, #191, #292, #359 | `check:craft` `physical-properties`; RightToLeft stories; **`contract-axes.test.ts` renders every axis value right to left; `invariants/hit-area.test.ts`** |
 | A small control's pointer target is at least the minimum and centred on it | #299, #349, #352, #355, #358, #405 | Runtime craft `target-size`; **`hit-area.test.ts`: the target reaches equally far on both sides, in both directions** |
 | Nothing widens the page at phone width | #261, #388, #397, #513, #521, #536 | `check:craft` `grid-columns`; runtime craft `horizontal-overflow` on every story; **`contract-axes.test.ts`: every axis value at 390px** |
@@ -44,13 +46,26 @@ Running the two new invariant suites against `main` on 2026-12-03 found:
   tried from Storybook, and nothing rendered those values at all outside hand-picked stories. Each
   Playground now passes its axis args to the component.
 
+The second round, for the Open classes:
+
+- **Selecting an attached tab pushed its neighbours.** Tabs `variant="attached"` drew the active
+  label at weight 600 and the rest at 500, so each selection widened one label and moved every tab
+  after it. The fill marks the selection; the label now keeps its weight. The Vertical tabs story's
+  panels also changed width with their text and moved the list; they now have a minimum width.
+- **Part axes that went nowhere.** The Playgrounds of Sidebar, Carousel, Card, Field, Item and
+  Progress dropped the axes of their parts (menu button variant, size and tone, sub-button size, dot
+  shape and tone, title size, legend variant, group surface and variant, media variant and aspect,
+  value tone) or leaked them to the DOM. Each now passes them to the part.
+- No counterexample to forced-colour selection: every selectable item in every story changes under
+  forced colours.
+
 ## Open
 
 Classes with no general check yet:
 
-- Selection stays visible in forced colours (#287, 09a3299b): only the ForcedColors stories'
-  screenshots hold it.
-- Selection does not shift layout (#415, steady selected weight).
 - Hand-overs animate both ways (rule 16): left to review with recorded frames.
-- Axes of parts (Sidebar `menuButtonSize`, Carousel `dotShape`) are not swept: the Playgrounds pass
-  args to the root only.
+- The axis round trip holds only where a Playground stamps the axis at its default on the page. A
+  closed overlay (Dialog, Sheet, Drawer, Tooltip, AlertDialog sizes and sides), a part the
+  Playground does not render (Card `labelTone`) and an axis the renderer does
+  not stamp (Chart `type`) are rendered and checked by axe and for overflow,
+  but whether the value arrives is not checked.

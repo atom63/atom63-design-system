@@ -109,7 +109,9 @@ import { LoadMoreTriggerState } from '@atom63/ui-foundation';
 import { LoadMoreTriggerStateAlias } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
+import { MediaTileIndicator } from '@atom63/ui-foundation';
 import { MediaTileSize } from '@atom63/ui-foundation';
+import { MediaTileTone } from '@atom63/ui-foundation';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar as Menubar_2 } from '@base-ui/react/menubar';
 import { MenuTone } from '@atom63/ui-foundation';
@@ -1196,6 +1198,9 @@ export interface CopyButtonProps extends Omit<ButtonProps, 'children' | 'size' |
     variant?: CopyButtonVariant;
 }
 
+// @public (undocumented)
+export const defaultUILabels: UILabels;
+
 export { Density }
 
 export { DesignLanguage }
@@ -2038,6 +2043,11 @@ export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'o
     label: React$1.ReactNode;
     description?: React$1.ReactNode;
     actions?: React$1.ReactNode;
+    corner?: React$1.ReactNode;
+    indicator?: MediaTileIndicator;
+    checkIcon?: React$1.ReactNode;
+    tone?: MediaTileTone;
+    muted?: boolean;
     pressed?: boolean;
     defaultPressed?: boolean;
     onPressedChange?: (pressed: boolean) => void;
@@ -3317,6 +3327,29 @@ export function TooltipTrigger<Payload = unknown>(props: TooltipPrimitive.Trigge
 
 export { UIEnvironment }
 
+// @public
+export interface UILabels {
+    clear: string;
+    clearSearch: string;
+    close: string;
+    copied: string;
+    copy: string;
+    loading: string;
+    morePages: string;
+    nextPage: string;
+    nextPageShort: string;
+    nextSlide: string;
+    pagination: string;
+    previousPage: string;
+    previousPageShort: string;
+    previousSlide: string;
+    searchCommands: string;
+    showSuggestions: string;
+    slideOf: (index: number, count: number) => string;
+    slides: string;
+    toggleSidebar: string;
+}
+
 // @public (undocumented)
 export function UIProvider(input: UIProviderProps): React$1.ReactElement;
 
@@ -3324,6 +3357,7 @@ export function UIProvider(input: UIProviderProps): React$1.ReactElement;
 export interface UIProviderProps extends useRender.ComponentProps<'div'>, Partial<UIEnvironment> {
     dir?: 'ltr' | 'rtl' | 'auto';
     formFactor?: FormFactor;
+    labels?: Partial<UILabels>;
 }
 
 // @public (undocumented)
@@ -3394,6 +3428,9 @@ export function useSidebar(): SidebarContextProps;
 
 // @public (undocumented)
 export function useUIEnvironment(): UIEnvironment;
+
+// @public
+export function useUILabels(): UILabels;
 
 // (No @packageDocumentation comment for this package)
 

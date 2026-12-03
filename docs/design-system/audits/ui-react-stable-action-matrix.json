@@ -76,24 +76,24 @@
     }
   },
   "summary": {
-    "sourceFamilies": 90,
-    "sourceExports": 699,
+    "sourceFamilies": 91,
+    "sourceExports": 702,
     "sourceTierCounts": {
       "monitor-high-risk": 81,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 387,
+      "beta-supported-core": 390,
       "beta-supported-composition-conditional": 200
     },
     "sourceActionCounts": {
       "assign-owner-and-evidence": 15,
       "move-to-preview-or-approve": 15,
       "document-before-stable": 12,
-      "keep-stable-candidate": 48
+      "keep-stable-candidate": 49
     },
     "sourcePriorityCounts": {
       "P0": 30,
       "P1": 12,
-      "P2": 48
+      "P2": 49
     },
     "packageSubpaths": 95,
     "subpathActionCounts": {
@@ -2724,6 +2724,29 @@
         "ToggleGroupProps",
         "ToggleGroupSeparatorProps"
       ],
+      "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
+    },
+    {
+      "source": "./labels",
+      "family": "labels",
+      "kind": "module",
+      "totalExports": 3,
+      "valueExports": 2,
+      "typeExports": 1,
+      "tierCounts": {
+        "beta-supported-core": 3
+      },
+      "dominantTier": "beta-supported-core",
+      "blockingTier": "beta-supported-core",
+      "recommendedAction": "keep-stable-candidate",
+      "priority": "P2",
+      "stableDecision": "Keep in root for stable after standard QA.",
+      "requiredEvidence": [
+        "visual QA for representative states",
+        "external packed-consumer smoke",
+        "dependency and public type compatibility review"
+      ],
+      "notableSymbols": ["defaultUILabels", "useUILabels", "UILabels"],
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {

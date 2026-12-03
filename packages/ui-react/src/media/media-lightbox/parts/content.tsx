@@ -21,6 +21,22 @@ import { useLightboxZoomRegistry } from './zoom-registry'
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"]), input, select, textarea'
 
+/**
+ * Whether a document-level key event is the lightbox's to handle: it was typed
+ * inside the dialog, or with focus on nothing in particular (`body`, which is
+ * where focus falls when the focused control unmounts). Anything else came
+ * from a layer the caller opened over the lightbox.
+ */
+function isLightboxKeyTarget(target: EventTarget | null, root: HTMLElement | null): boolean {
+  if (!(target instanceof Node) || !root) {
+    return true
+  }
+  if (target === document.body || target === document.documentElement || target === document) {
+    return true
+  }
+  return root.contains(target)
+}
+
 export type LightboxContentProps = useRender.ComponentProps<'div'>
 
 /**
@@ -119,6 +135,13 @@ export function LightboxContent({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      // Keys typed into another layer belong to that layer. A Drawer, Dialog
+      // or Menu opened over the lightbox portals outside this root, and its
+      // arrows, Escape and Tab must not page, close or trap the gallery
+      // underneath it (#544).
+      if (!isLightboxKeyTarget(event.target, rootRef.current)) {
+        return
+      }
       // Modified combos belong to the browser — notably page zoom, which WCAG
       // 1.4.4 requires to keep working while a dialog is open.
       if (!event.ctrlKey && !event.metaKey && !event.altKey && handleKey(event.key)) {

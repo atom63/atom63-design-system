@@ -729,6 +729,8 @@ export {
 } from './lib/extract-color'
 export type { ColorSampleRegion, ExtractColorOptions, ExtractedColor } from './lib/extract-color'
 export { UIProvider, useUIEnvironment } from './provider'
+export { defaultUILabels, useUILabels } from './labels'
+export type { UILabels } from './labels'
 export { Atom63Theme } from './atom63-theme'
 export type { Atom63ThemeMode, Atom63ThemeProps, FormFactor } from './atom63-theme'
 export type {

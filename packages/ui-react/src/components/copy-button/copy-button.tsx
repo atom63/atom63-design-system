@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import { AnimatedCheck } from '../animated-check'
 import { Button, type ButtonProps } from '../button'
 
@@ -55,9 +56,9 @@ const reducedMotionTransition = {
 export function CopyButton({
   children,
   className,
-  copiedLabel = 'Copied to clipboard',
+  copiedLabel,
   icon,
-  label = 'Copy',
+  label,
   onClick,
   size,
   successMessage,
@@ -65,6 +66,9 @@ export function CopyButton({
   variant = 'ghost',
   ...props
 }: CopyButtonProps): React.ReactElement {
+  const labels = useUILabels()
+  const copiedText = copiedLabel ?? labels.copied
+  const copyText = label ?? labels.copy
   const [copied, setCopied] = useState(false)
   const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const resolvedSize = size ?? (children ? 'sm' : 'icon-sm')
@@ -75,7 +79,7 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(value)
       setCopied(true)
-      toast.success(successMessage ?? 'Copied to clipboard')
+      toast.success(successMessage ?? copiedText)
       clearTimeout(resetTimer.current)
       resetTimer.current = setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -86,7 +90,7 @@ export function CopyButton({
   return (
     <Button
       {...props}
-      aria-label={children ? undefined : copied ? copiedLabel : label}
+      aria-label={children ? undefined : copied ? copiedText : copyText}
       className={cn('a63-CopyButton', !children && 'a63-CopyButton--icon-only', className)}
       data-copied={copied ? '' : undefined}
       // `handleCopy` is async and swallows its own failures; `void` marks the
@@ -97,7 +101,7 @@ export function CopyButton({
       }}
       size={resolvedSize}
       // The label only: the copied value may be a secret, and a title shows it on hover.
-      title={label}
+      title={copyText}
       variant={variant}
     >
       <CopyButtonFeedback copied={copied} icon={icon}>

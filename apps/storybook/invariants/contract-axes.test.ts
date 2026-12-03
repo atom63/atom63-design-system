@@ -107,6 +107,9 @@ const subjects: Subject[] = Object.entries(storyModules)
   })
   .sort((a, b) => a.slug.localeCompare(b.slug))
 
+/** Wide enough for the parts a phone layout hides behind a sheet or a menu. */
+const ROUND_TRIP_VIEWPORT = { width: 1280, height: 900 }
+
 const ENVIRONMENTS = [
   { dir: 'ltr', mode: 'light' },
   { dir: 'rtl', mode: 'dark' },
@@ -137,14 +140,37 @@ async function render(
 
 const attribute = (axis: Axis) => `data-${kebab(axis.prop)}`
 /**
+ * The selectors that carry an axis on the component's own parts. An axis of a
+ * part (`menuButtonSize`, `dotShape`) is also stamped as the part's own
+ * attribute (`data-size` on the `…-menu-button` slot, `data-shape` on `…-dot`).
+ */
+function carriers(slots: readonly string[], axis: Axis, value: string) {
+  const own = slots.map(slot => `[data-slot="${CSS.escape(slot)}"]`).join(', ') || '*'
+  const found = [{ attr: attribute(axis), parts: own }]
+  const split = /^([a-z]\w*?)([A-Z][a-z]+)$/.exec(axis.prop)
+  if (split) {
+    const part = kebab(split[1])
+    const partSlots = slots.filter(slot =>
+      [part, `${part}s`].some(name => slot === name || slot.endsWith(`-${name}`))
+    )
+    if (partSlots.length) {
+      found.push({
+        attr: `data-${kebab(split[2].charAt(0).toLowerCase() + split[2].slice(1))}`,
+        parts: partSlots.map(slot => `[data-slot="${CSS.escape(slot)}"]`).join(', '),
+      })
+    }
+  }
+  return found.map(({ attr, parts }) => ({ selector: `[${attr}="${CSS.escape(value)}"]`, parts }))
+}
+
+/**
  * Whether one of the component's own parts carries `value` for the axis.
  * Portals render into the body, so the whole document is searched; a nested
  * component (a Button inside a dialog footer) does not count.
  */
 function mirrors(slots: readonly string[], axis: Axis, value: string) {
-  const parts = slots.map(slot => `[data-slot="${CSS.escape(slot)}"]`).join(', ') || '*'
-  return [...document.querySelectorAll(`[${attribute(axis)}="${CSS.escape(value)}"]`)].some(
-    element => element.matches(parts)
+  return carriers(slots, axis, value).some(({ selector, parts }) =>
+    [...document.querySelectorAll(selector)].some(element => element.matches(parts))
   )
 }
 
@@ -187,33 +213,32 @@ describe('contract axes', () => {
               thrown = String(error)
             }
             const base = `${slug}/${axis.prop}=${value}`
-            // A contract axis of a part (Sidebar's menuButtonSize, Carousel's
-            // dotShape) is not a prop of the root; the story passes it to the DOM.
-            if (
-              errors.some(
-                error => error.includes('does not recognize') && error.includes(axis.prop)
-              )
-            ) {
-              rendered?.cleanup()
-              return
-            }
             try {
               verdict(`${base}/renders`, thrown ?? (errors.length ? errors[0].slice(0, 600) : null))
               if (!rendered) return
 
               // Round trip: only where the story stamps the axis at its default.
+              // It runs at desktop width, where a responsive part (the Sidebar's
+              // menu, which is a closed sheet on a phone) is on the page.
               if (value !== axis.defaultValue) {
                 rendered.cleanup()
+                await page.viewport(ROUND_TRIP_VIEWPORT.width, ROUND_TRIP_VIEWPORT.height)
                 const probe = await render(story, {}, env)
                 const stamped = mirrors(slots, axis, axis.defaultValue)
                 probe.cleanup()
+                const swept = await render(story, { [axis.prop]: value }, env)
+                const carried = mirrors(slots, axis, value)
+                swept.cleanup()
+                await page.viewport(PHONE_VIEWPORT.width, PHONE_VIEWPORT.height)
                 rendered = await render(story, { [axis.prop]: value }, env)
                 if (stamped) {
                   verdict(
                     `${base}/round-trip`,
-                    mirrors(slots, axis, value)
+                    carried
                       ? null
-                      : `no [${attribute(axis)}="${value}"] rendered`
+                      : `no ${carriers(slots, axis, value)
+                          .map(c => c.selector)
+                          .join(' or ')} rendered`
                   )
                 }
               }

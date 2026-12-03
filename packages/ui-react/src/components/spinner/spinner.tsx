@@ -1,6 +1,9 @@
+'use client'
+
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 
 const SPINNER_STYLE = `
 @keyframes a63-animated-spinner-spin {
@@ -25,9 +28,10 @@ const SPINNER_STYLE = `
 `
 
 export function Spinner({ className, ...props }: React.ComponentProps<'svg'>): React.ReactElement {
+  const labels = useUILabels()
   return (
     <svg
-      aria-label="Loading"
+      aria-label={labels.loading}
       className={cn('a63-Spinner', className)}
       data-slot="spinner"
       fill="none"

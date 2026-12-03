@@ -23,8 +23,16 @@ export const DEFAULT_MEDIA_LIGHTBOX_LABELS: MediaLightboxLabels;
 const Image_2: (input: ImageProps) => React_2.JSX.Element;
 export { Image_2 as Image }
 
+// @public
+export interface ImageNaturalSize {
+    // (undocumented)
+    height: number;
+    // (undocumented)
+    width: number;
+}
+
 // @public (undocumented)
-export interface ImageProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ImageProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onLoad'> {
     // (undocumented)
     alt?: string;
     // (undocumented)
@@ -49,8 +57,7 @@ export interface ImageProps extends React.HTMLAttributes<HTMLDivElement> {
     lazy?: boolean;
     // (undocumented)
     onError?: () => void;
-    // (undocumented)
-    onLoad?: () => void;
+    onLoad?: (size: ImageNaturalSize) => void;
     // (undocumented)
     priority?: boolean;
     // (undocumented)
@@ -128,6 +135,7 @@ export interface MediaLightboxLabels {
     // (undocumented)
     close: string;
     gallery: string;
+    imageError: string;
     // (undocumented)
     next: string;
     // (undocumented)
@@ -135,6 +143,7 @@ export interface MediaLightboxLabels {
     position: (index: number, total: number) => string;
     // (undocumented)
     previous: string;
+    retry: string;
     slide: string;
     thumbnails: string;
     view: (title: string) => string;
@@ -360,16 +369,23 @@ export interface VideoSource {
 export function VideoThumbnail(input: VideoThumbnailProps): React_2.JSX.Element;
 
 // @public (undocumented)
+export type VideoThumbnailPlayback = 'auto' | 'hover' | 'still';
+
+// @public (undocumented)
 export interface VideoThumbnailProps {
+    alt?: string;
     // (undocumented)
     className?: string;
+    playback?: VideoThumbnailPlayback;
+    poster?: string;
     // (undocumented)
     src: string;
+    type?: string;
 }
 
 // Warnings were encountered during analysis:
 //
-// dist/media/index.d.ts:80:5 - (ae-forgotten-export) The symbol "ExcludeRef" needs to be exported by the entry point index.d.ts
+// dist/media/index.d.ts:89:5 - (ae-forgotten-export) The symbol "ExcludeRef" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

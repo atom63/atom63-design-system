@@ -10,6 +10,7 @@ import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomple
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area/scroll-area'
@@ -87,6 +88,7 @@ export function AutocompleteInput({
   triggerProps,
   ...props
 }: AutocompleteInputProps): React.ReactElement {
+  const labels = useUILabels()
   const sizeValue = size === undefined || size === 'default' ? 'md' : size
   const dataSize = typeof sizeValue === 'number' ? undefined : sizeValue
   // Numeric size maps to the native <input size> attribute for character-width
@@ -124,7 +126,7 @@ export function AutocompleteInput({
       {showTrigger ? (
         <AutocompleteTrigger
           // Icon-only buttons need a name; callers can override it via triggerProps.
-          aria-label="Show suggestions"
+          aria-label={labels.showSuggestions}
           className={cn('a63-Autocomplete-adornment', triggerProps?.className)}
           {...triggerProps}
         >
@@ -135,7 +137,7 @@ export function AutocompleteInput({
       ) : null}
       {showClear ? (
         <AutocompleteClear
-          aria-label="Clear"
+          aria-label={labels.clear}
           className={cn('a63-Autocomplete-adornment', clearProps?.className)}
           {...clearProps}
         >
