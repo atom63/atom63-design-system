@@ -99,7 +99,8 @@
         "./z-layers": {
           "types": "./generated/z-layers.d.ts",
           "default": "./generated/z-layers.js"
-        }
+        },
+        "./package.json": "./package.json"
       },
       "exportKeys": [
         ".",
@@ -128,6 +129,7 @@
         "./os",
         "./os/macos",
         "./os/windows",
+        "./package.json",
         "./tailwind",
         "./tailwind/animations",
         "./tailwind/theme",
@@ -194,9 +196,10 @@
           "@atom63/source": "./src/index.ts",
           "types": "./dist/index.d.ts",
           "import": "./dist/index.js"
-        }
+        },
+        "./package.json": "./package.json"
       },
-      "exportKeys": ["."],
+      "exportKeys": [".", "./package.json"],
       "files": ["dist"],
       "sideEffects": false,
       "peerDependencies": {},
@@ -343,7 +346,8 @@
           "@atom63/source": "./src/theme/index.ts",
           "types": "./dist/theme/index.d.ts",
           "import": "./dist/theme/index.js"
-        }
+        },
+        "./package.json": "./package.json"
       },
       "exportKeys": [
         ".",
@@ -352,6 +356,7 @@
         "./layout",
         "./media",
         "./media/lightbox",
+        "./package.json",
         "./preview",
         "./recipes.css",
         "./recipes/accordion.css",
@@ -517,7 +522,8 @@
         "./styles/a63.css": "./src/styles/a63.css",
         "./styles/shadcn.css": "./src/styles/shadcn.css",
         "./styles/mdx-blocks.css": "./src/styles/mdx-blocks.css",
-        "./styles/consumer.css": "./src/styles/consumer.css"
+        "./styles/consumer.css": "./src/styles/consumer.css",
+        "./package.json": "./package.json"
       },
       "exportKeys": [
         ".",
@@ -527,6 +533,7 @@
         "./blocks/media-caption",
         "./editor",
         "./lightbox",
+        "./package.json",
         "./primitives",
         "./runtime",
         "./styles/a63.css",
@@ -567,7 +574,8 @@
         "./styles/a63.css": "stable",
         "./styles/shadcn.css": "stable",
         "./styles/mdx-blocks.css": "stable",
-        "./styles/consumer.css": "stable"
+        "./styles/consumer.css": "stable",
+        "./package.json": "stable"
       }
     },
     {
@@ -592,9 +600,10 @@
           "types": "./dist/surfaces/index.d.ts",
           "import": "./dist/surfaces/index.js"
         },
-        "./styles.css": "./src/styles.css"
+        "./styles.css": "./src/styles.css",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./react", "./styles.css", "./surfaces"],
+      "exportKeys": [".", "./package.json", "./react", "./styles.css", "./surfaces"],
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
@@ -617,7 +626,8 @@
         ".": "beta",
         "./react": "beta",
         "./surfaces": "beta",
-        "./styles.css": "beta"
+        "./styles.css": "beta",
+        "./package.json": "stable"
       }
     },
     {
@@ -636,9 +646,10 @@
           "@atom63/source": "./src/react/index.ts",
           "types": "./dist/react/index.d.ts",
           "import": "./dist/react/index.js"
-        }
+        },
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./react"],
+      "exportKeys": [".", "./package.json", "./react"],
       "files": ["dist"],
       "sideEffects": false,
       "peerDependencies": {
@@ -657,7 +668,8 @@
       "publishAccess": "public",
       "exportTiers": {
         ".": "beta",
-        "./react": "beta"
+        "./react": "beta",
+        "./package.json": "stable"
       }
     },
     {
@@ -688,9 +700,18 @@
           "import": "./dist/runtime/index.js"
         },
         "./styles.css": "./src/styles.css",
-        "./tailwind.css": "./src/tailwind.css"
+        "./tailwind.css": "./src/tailwind.css",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./primitives", "./runtime", "./state", "./styles.css", "./tailwind.css"],
+      "exportKeys": [
+        ".",
+        "./package.json",
+        "./primitives",
+        "./runtime",
+        "./state",
+        "./styles.css",
+        "./tailwind.css"
+      ],
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
@@ -715,7 +736,8 @@
         "./state": "beta",
         "./runtime": "beta",
         "./styles.css": "beta",
-        "./tailwind.css": "beta"
+        "./tailwind.css": "beta",
+        "./package.json": "stable"
       }
     },
     {
@@ -727,9 +749,10 @@
       "exports": {
         ".": "./src/core.mjs",
         "./agents-md": "./src/agents-md.mjs",
-        "./agent-index.json": "./generated/agent-index.json"
+        "./agent-index.json": "./generated/agent-index.json",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./agent-index.json", "./agents-md"],
+      "exportKeys": [".", "./agent-index.json", "./agents-md", "./package.json"],
       "files": ["generated", "src", "!src/**/*.test.mjs"],
       "sideEffects": null,
       "peerDependencies": {},
@@ -771,9 +794,10 @@
       "exports": {
         ".": "./src/index.mjs",
         "./core/craft": "./src/core/craft.mjs",
-        "./core/escapes": "./src/core/escapes.mjs"
+        "./core/escapes": "./src/core/escapes.mjs",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./core/craft", "./core/escapes"],
+      "exportKeys": [".", "./core/craft", "./core/escapes", "./package.json"],
       "files": ["src", "generated", "bin", "!src/**/*.test.mjs"],
       "sideEffects": null,
       "peerDependencies": {

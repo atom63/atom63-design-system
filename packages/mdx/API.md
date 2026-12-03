@@ -30,6 +30,7 @@ added, removed, or reclassified, update this file in the same change.
 | `@atom63/mdx/styles/a63.css` | Recommended Atom63 app stylesheet adapter; expects `@atom63/styles` and includes the MDX motion bridge |
 | `@atom63/mdx/styles/shadcn.css` | External shadcn-token app adapter; derives canonical `--a63-*` variables from shadcn variables |
 | `@atom63/mdx/styles/consumer.css` | Backward-compatible alias for `@atom63/mdx/styles/index.css` |
+| `@atom63/mdx/package.json` | The package manifest, for tools that read the installed version |
 | `@atom63/mdx/styles/mdx-blocks.css` | Block CSS without the consumer Tailwind scan |
 
 ## Private Implementation

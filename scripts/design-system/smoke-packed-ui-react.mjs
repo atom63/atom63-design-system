@@ -35,6 +35,8 @@ const packageDefinitions = [
   { name: '@atom63/agent', directory: 'packages/agent', required: true },
   { name: '@atom63/widgets', directory: 'packages/widgets', required: true },
   { name: '@atom63/cli', directory: 'packages/cli', required: true },
+  { name: '@atom63/create', directory: 'packages/create', required: true },
+  { name: '@atom63/eslint-plugin', directory: 'packages/eslint-plugin', required: true },
 ]
 
 /* The packages built from source before packing; @atom63/styles ships generated files. */
@@ -117,9 +119,11 @@ async function cleanNewRepositoryTarballs(tarballsBefore) {
 }
 
 function parsePackResult(output, packageName) {
+  // A prepack script (@atom63/create bakes its versions) prints before the JSON.
+  const jsonStart = output.search(/^[[{]/m)
   let result
   try {
-    result = JSON.parse(output)
+    result = JSON.parse(jsonStart === -1 ? output : output.slice(jsonStart))
   } catch {
     throw new Error(`Could not parse pnpm pack JSON for ${packageName}`)
   }
@@ -262,6 +266,8 @@ async function writeHarness(harnessDirectory, packedPackages) {
         'atom63 component button --json',
         'atom63 example button --json',
         'atom63 token --a63-surface-page --json',
+        'create-atom63 --help',
+        'node lint-plugin.mjs',
       ]
         .map(command => `${command} > /dev/null`)
         .join(' && '),
@@ -279,6 +285,9 @@ async function writeHarness(harnessDirectory, packedPackages) {
     },
     devDependencies: {
       '@atom63/cli': tarballSpec('@atom63/cli'),
+      '@atom63/create': tarballSpec('@atom63/create'),
+      '@atom63/eslint-plugin': tarballSpec('@atom63/eslint-plugin'),
+      eslint: installedVersion('eslint'),
       '@types/react': installedVersion('@types/react'),
       '@types/react-dom': installedVersion('@types/react-dom'),
       typescript: installedVersion('typescript'),
@@ -294,6 +303,9 @@ async function writeHarness(harnessDirectory, packedPackages) {
         '@atom63/inform': tarballSpec('@atom63/inform'),
         '@atom63/agent': tarballSpec('@atom63/agent'),
         '@atom63/widgets': tarballSpec('@atom63/widgets'),
+        '@atom63/cli': tarballSpec('@atom63/cli'),
+        '@atom63/create': tarballSpec('@atom63/create'),
+        '@atom63/eslint-plugin': tarballSpec('@atom63/eslint-plugin'),
       },
     },
   }
@@ -525,6 +537,15 @@ export const otherPackageReferences = {
 }
 `
 
+  // The lint plugin loads from its tarball and carries its rules and presets.
+  const lintPluginSource = `import plugin from '@atom63/eslint-plugin'
+
+const ruleCount = Object.keys(plugin.rules ?? {}).length
+if (ruleCount === 0 || !plugin.configs?.recommended) {
+  throw new Error('@atom63/eslint-plugin has no rules or no recommended config')
+}
+`
+
   await mkdir(resolve(harnessDirectory, 'src'), { recursive: true })
   await Promise.all([
     writeFile(resolve(harnessDirectory, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`),
@@ -540,6 +561,7 @@ export const otherPackageReferences = {
     writeFile(resolve(harnessDirectory, 'src/main.tsx'), source),
     writeFile(resolve(harnessDirectory, 'src/other-packages.ts'), otherPackagesSource),
     writeFile(resolve(harnessDirectory, 'dev-resolve.mjs'), devResolveSource),
+    writeFile(resolve(harnessDirectory, 'lint-plugin.mjs'), lintPluginSource),
   ])
 }
 
@@ -615,7 +637,9 @@ async function main() {
     console.log(
       'Command: pnpm run check (tsc --noEmit per entry && vite build && vite dev resolve)'
     )
-    console.log('Command: pnpm run cli (atom63 build, component, example, token)')
+    console.log(
+      'Command: pnpm run cli (atom63 build, component, example, token; create-atom63; lint plugin)'
+    )
     succeeded = true
   } catch (error) {
     console.error(`\nAtom63 packed package smoke failed. Harness preserved at: ${harnessDirectory}`)

@@ -15,7 +15,8 @@
   "exports": {
     ".": "./src/core.mjs",
     "./agents-md": "./src/agents-md.mjs",
-    "./agent-index.json": "./generated/agent-index.json"
+    "./agent-index.json": "./generated/agent-index.json",
+    "./package.json": "./package.json"
   },
   "files": [
     "generated",

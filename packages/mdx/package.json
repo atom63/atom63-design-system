@@ -76,7 +76,8 @@
     "./styles/a63.css": "./src/styles/a63.css",
     "./styles/shadcn.css": "./src/styles/shadcn.css",
     "./styles/mdx-blocks.css": "./src/styles/mdx-blocks.css",
-    "./styles/consumer.css": "./src/styles/consumer.css"
+    "./styles/consumer.css": "./src/styles/consumer.css",
+    "./package.json": "./package.json"
   },
   "sideEffects": [
     "*.css",
