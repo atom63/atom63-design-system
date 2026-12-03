@@ -17101,6 +17101,51 @@
    ]
   },
   {
+   "id": "media-wall-page",
+   "kind": "page",
+   "title": "Media wall page",
+   "description": "Every picture in a collection, newest first and grouped by day: a large title, search and single-choice filter chips, a grid of pictures that open in a lightbox, and more loading as the page scrolls. Covers loading, empty, no-results and load-error states.",
+   "category": "media",
+   "tags": [
+    "gallery",
+    "pictures",
+    "photos",
+    "grid",
+    "wall",
+    "lightbox",
+    "filter",
+    "search",
+    "infinite scroll",
+    "phone"
+   ],
+   "readiness": "ready",
+   "componentsUsed": [
+    "Container",
+    "Page",
+    "button",
+    "card",
+    "load-more-trigger",
+    "page-title",
+    "search-field",
+    "skeleton"
+   ],
+   "blocksUsed": [
+    "empty-state",
+    "filter-chips"
+   ],
+   "packages": [
+    "@atom63/ui-react",
+    "lucide-react",
+    "react"
+   ],
+   "files": [
+    {
+     "path": "pages/media-wall-page/media-wall-page.tsx",
+     "source": "import {\n  Button,\n  Card,\n  LoadMoreTrigger,\n  type LoadMoreTriggerState,\n  PageTitle,\n  SearchField,\n  Skeleton,\n} from '@atom63/ui-react'\nimport { Container, Page } from '@atom63/ui-react/layout'\nimport { MediaLightbox, type MediaLightboxItem, useMediaLightbox } from '@atom63/ui-react/media'\nimport { ImageOff, Images, SearchX } from 'lucide-react'\nimport { type ReactNode, useId, useMemo, useState } from 'react'\n\nimport { EmptyState } from '../../blocks/empty-state/empty-state'\nimport { type FilterChip, FilterChips } from '../../blocks/filter-chips/filter-chips'\n\nexport const template = {\n  id: 'media-wall-page',\n  kind: 'page',\n  title: 'Media wall page',\n  description:\n    'Every picture in a collection, newest first and grouped by day: a large title, search and single-choice filter chips, a grid of pictures that open in a lightbox, and more loading as the page scrolls. Covers loading, empty, no-results and load-error states.',\n  category: 'media',\n  tags: [\n    'gallery',\n    'pictures',\n    'photos',\n    'grid',\n    'wall',\n    'lightbox',\n    'filter',\n    'search',\n    'infinite scroll',\n    'phone',\n  ],\n  readiness: 'ready',\n} as const\n\nexport interface WallPicture {\n  id: string\n  title: string\n  alt: string\n  /** The filter values this picture belongs to, matched against the chips. */\n  kinds: readonly string[]\n  /** The grid's picture: an `<img>` at thumbnail size, or a drawn stand-in. */\n  thumbnail: ReactNode\n  /** The full-size picture the lightbox shows. */\n  src?: string\n  /** Content the lightbox shows instead of `src`, such as a drawn picture. */\n  render?: ReactNode\n}\n\nexport interface WallDay {\n  id: string\n  /** The day's heading: `Today`, `Tuesday, 1 December`. */\n  label: string\n  pictures: readonly WallPicture[]\n}\n\nexport interface MediaWallPageProps {\n  days: readonly WallDay[]\n  /** The filter chips; the first is the one that keeps everything (`All`). */\n  filters: readonly FilterChip[]\n  /** `loading` before the first page arrives, `error` when it failed. */\n  status?: 'error' | 'loading' | 'ready'\n  /** The state of the next page, at the foot of the wall. */\n  more?: Exclude<LoadMoreTriggerState, 'custom'>\n  onRetry?: () => void\n  title?: string\n}\n\nconst columns = 'grid grid-cols-3 gap-1 @xl:grid-cols-4 @4xl:grid-cols-6 @xl:gap-2'\n\nfunction SkeletonWall() {\n  return (\n    <div aria-hidden className=\"flex flex-col gap-6\">\n      {[0, 1].map(day => (\n        <div className=\"flex flex-col gap-3\" key={day}>\n          <Skeleton className=\"h-4 w-24\" />\n          <div className={columns}>\n            {Array.from({ length: 9 }, (_, tile) => (\n              <Skeleton className=\"aspect-square rounded-md\" key={tile} />\n            ))}\n          </div>\n        </div>\n      ))}\n    </div>\n  )\n}\n\n/*\n * The page filters what it holds; a product that fetches per filter or query\n * keeps the same layout and moves the matching to its server. The lightbox\n * pages through the pictures in view, across days, in the order shown, and\n * returns to the tile it opened from.\n */\nexport function MediaWallPage({\n  days,\n  filters,\n  more = 'hidden',\n  onRetry,\n  status = 'ready',\n  title = 'Wall',\n}: MediaWallPageProps) {\n  const [filter, setFilter] = useState(filters[0]?.value ?? '')\n  const [query, setQuery] = useState('')\n  const headingPrefix = useId()\n\n  const shown = useMemo(() => {\n    const needle = query.trim().toLowerCase()\n    const all = filters[0]?.value\n    return days\n      .map(day => ({\n        ...day,\n        pictures: day.pictures.filter(\n          picture =>\n            (filter === all || picture.kinds.includes(filter)) &&\n            (needle === '' || picture.title.toLowerCase().includes(needle))\n        ),\n      }))\n      .filter(day => day.pictures.length > 0)\n  }, [days, filter, filters, query])\n\n  const pictures = shown.flatMap(day => day.pictures)\n  const items: MediaLightboxItem[] = pictures.map(picture => ({\n    alt: picture.alt,\n    id: picture.id,\n    render: picture.render,\n    src: picture.src,\n    title: picture.title,\n  }))\n  const lightbox = useMediaLightbox(items.length)\n  const total = days.reduce((sum, day) => sum + day.pictures.length, 0)\n  const clear = () => {\n    setFilter(filters[0]?.value ?? '')\n    setQuery('')\n  }\n\n  let body: ReactNode\n  if (status === 'loading') {\n    body = <SkeletonWall />\n  } else if (status === 'error') {\n    body = (\n      <EmptyState\n        action={\n          <Button onClick={onRetry} variant=\"outline\">\n            Try again\n          </Button>\n        }\n        description=\"The pictures did not load. Check the connection and try again.\"\n        icon={<ImageOff aria-hidden />}\n        title=\"Could not load the wall\"\n      />\n    )\n  } else if (total === 0) {\n    body = (\n      <EmptyState\n        description=\"Pictures appear here, newest first, as soon as they are published.\"\n        icon={<Images aria-hidden />}\n        title=\"No pictures yet\"\n      />\n    )\n  } else if (shown.length === 0) {\n    body = (\n      <EmptyState\n        action={\n          <Button onClick={clear} variant=\"outline\">\n            Clear filters\n          </Button>\n        }\n        description=\"No picture matches this filter and search.\"\n        icon={<SearchX aria-hidden />}\n        title=\"No matching pictures\"\n      />\n    )\n  } else {\n    let position = 0\n    body = (\n      <div className=\"flex flex-col gap-6\">\n        {shown.map(day => (\n          <section\n            aria-labelledby={`${headingPrefix}-${day.id}`}\n            className=\"flex flex-col gap-3\"\n            key={day.id}\n          >\n            <h2 className=\"text-foreground text-sm font-semibold\" id={`${headingPrefix}-${day.id}`}>\n              {day.label}\n            </h2>\n            <ul className={columns}>\n              {day.pictures.map(picture => {\n                const index = position++\n                return (\n                  <li className=\"min-w-0\" key={picture.id}>\n                    <Card\n                      aria-label={`View ${picture.title}`}\n                      className=\"aspect-square w-full overflow-hidden\"\n                      padding=\"none\"\n                      render={\n                        <button\n                          onClick={event => lightbox.openAt(index, event.currentTarget)}\n                          type=\"button\"\n                        />\n                      }\n                      variant=\"interactive\"\n                    >\n                      {picture.thumbnail}\n                    </Card>\n                  </li>\n                )\n              })}\n            </ul>\n          </section>\n        ))}\n        <LoadMoreTrigger onRetry={onRetry} state={more} />\n      </div>\n    )\n  }\n\n  return (\n    <Page className=\"pt-0\">\n      {/* One measure for the title and the wall, so their edges line up on a wide screen. */}\n      <Container gap={0} maxWidth=\"wide\" padding=\"none\">\n        <PageTitle\n          display=\"large\"\n          meta={status === 'ready' ? `${total} pictures` : undefined}\n          title={title}\n        />\n        <div className=\"@container flex flex-col gap-6 px-(--a63-page-gutter)\">\n          <div className=\"flex flex-col gap-3\">\n            <SearchField\n              aria-label=\"Search pictures\"\n              onValueChange={setQuery}\n              placeholder=\"Search pictures\"\n              value={query}\n            />\n            <FilterChips\n              aria-label=\"Filter pictures\"\n              chips={filters}\n              onValueChange={setFilter}\n              value={filter}\n            />\n          </div>\n          {body}\n        </div>\n      </Container>\n      <MediaLightbox\n        index={lightbox.index}\n        items={items}\n        onIndexChange={lightbox.setIndex}\n        onOpenChange={open => {\n          if (!open) lightbox.close()\n        }}\n        open={lightbox.isOpen}\n        origin={lightbox.origin}\n        transition={lightbox.transition}\n      />\n    </Page>\n  )\n}\n"
+    }
+   ]
+  },
+  {
    "id": "onboarding-page",
    "kind": "page",
    "title": "Onboarding page",
@@ -17526,6 +17571,38 @@
     {
      "path": "blocks/filter-bar/filter-bar.tsx",
      "source": "import {\n  Button,\n  Field,\n  FieldLabel,\n  Input,\n  Select,\n  SelectItem,\n  SelectPopup,\n  SelectTrigger,\n  SelectValue,\n} from '@atom63/ui-react'\nimport { type RefObject, useId, useRef } from 'react'\n\nexport const template = {\n  id: 'filter-bar',\n  kind: 'block',\n  title: 'Filter bar',\n  description:\n    'A labelled search field and one select filter above a collection, with a clear action that appears once a filter is set.',\n  category: 'collections',\n  tags: ['search', 'filter', 'toolbar', 'list', 'table'],\n  readiness: 'ready',\n} as const\n\nexport interface FilterBarOption {\n  label: string\n  value: string\n}\n\nexport interface FilterBarProps {\n  /** @default 'Clear filters' */\n  clearLabel?: string\n  /** Shown as the filter's visible label, for example \"Status\". */\n  filterLabel: string\n  filterOptions: readonly FilterBarOption[]\n  filterValue: string\n  onClear: () => void\n  onFilterChange: (value: string) => void\n  onQueryChange: (query: string) => void\n  query: string\n  /** Shown as the search field's visible label, for example \"Search invoices\". */\n  searchLabel: string\n  searchPlaceholder?: string\n  /** The search input, so a caller's own clear action (an empty state's) can return focus to it. */\n  searchRef?: RefObject<HTMLInputElement | null>\n  /** Whether any filter differs from its default; shows the clear action. */\n  showClear: boolean\n}\n\n/*\n * Controls stack on a phone and sit on one row from `sm`, the search taking\n * the remaining width. Both fields keep a\n * visible label, the row is a search landmark, and the clear action is a\n * ghost button so the page's primary action stays the only strong one.\n * Clearing moves focus to the search field, since the clear button leaves.\n */\nexport function FilterBar({\n  clearLabel = 'Clear filters',\n  filterLabel,\n  filterOptions,\n  filterValue,\n  onClear,\n  onFilterChange,\n  onQueryChange,\n  query,\n  searchLabel,\n  searchPlaceholder,\n  searchRef,\n  showClear,\n}: FilterBarProps) {\n  const ownSearchRef = useRef<HTMLInputElement>(null)\n  const search = searchRef ?? ownSearchRef\n  const searchId = useId()\n  const filterLabelId = useId()\n  return (\n    <div className=\"flex flex-col gap-4 sm:flex-row sm:items-end\" role=\"search\">\n      <Field className=\"sm:flex-1\">\n        <FieldLabel htmlFor={searchId}>{searchLabel}</FieldLabel>\n        <Input\n          id={searchId}\n          onChange={event => onQueryChange(event.target.value)}\n          placeholder={searchPlaceholder}\n          ref={search}\n          type=\"search\"\n          value={query}\n        />\n      </Field>\n      {/* At least 12rem, growing with a long option up to 20rem before it truncates. */}\n      <Field className=\"sm:w-auto sm:max-w-xs sm:min-w-48\">\n        <FieldLabel id={filterLabelId}>{filterLabel}</FieldLabel>\n        <Select\n          items={filterOptions}\n          onValueChange={next => onFilterChange(next ?? filterOptions[0]?.value ?? '')}\n          value={filterValue}\n        >\n          <SelectTrigger aria-labelledby={filterLabelId}>\n            <SelectValue />\n          </SelectTrigger>\n          <SelectPopup>\n            {filterOptions.map(option => (\n              <SelectItem key={option.value} value={option.value}>\n                {option.label}\n              </SelectItem>\n            ))}\n          </SelectPopup>\n        </Select>\n      </Field>\n      {showClear ? (\n        <Button\n          onClick={() => {\n            onClear()\n            // The button unmounts once nothing is filtered; keep focus in the bar.\n            search.current?.focus()\n          }}\n          tone=\"muted\"\n          variant=\"ghost\"\n        >\n          {clearLabel}\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "filter-chips",
+   "kind": "block",
+   "title": "Filter chips",
+   "description": "A single-choice row of filter pills over a collection (All, Photos, Videos), with an optional count on each. It scrolls sideways when it does not fit, so it stays one row on a phone.",
+   "category": "collections",
+   "tags": [
+    "filter",
+    "chips",
+    "pills",
+    "categories",
+    "tabs",
+    "segments",
+    "scroll",
+    "phone"
+   ],
+   "readiness": "ready",
+   "componentsUsed": [
+    "scrollable-list",
+    "toggle-group"
+   ],
+   "blocksUsed": [],
+   "packages": [
+    "@atom63/ui-react"
+   ],
+   "files": [
+    {
+     "path": "blocks/filter-chips/filter-chips.tsx",
+     "source": "import { ScrollableList, ToggleGroup, ToggleGroupItem } from '@atom63/ui-react'\n\nexport const template = {\n  id: 'filter-chips',\n  kind: 'block',\n  title: 'Filter chips',\n  description:\n    'A single-choice row of filter pills over a collection (All, Photos, Videos), with an optional count on each. It scrolls sideways when it does not fit, so it stays one row on a phone.',\n  category: 'collections',\n  tags: ['filter', 'chips', 'pills', 'categories', 'tabs', 'segments', 'scroll', 'phone'],\n  readiness: 'ready',\n} as const\n\nexport interface FilterChip {\n  value: string\n  label: string\n  /** How many items the filter keeps, shown after the label. */\n  count?: number\n}\n\nexport interface FilterChipsProps {\n  /** Names the row for screen readers: `Filter pictures`. */\n  'aria-label': string\n  chips: readonly FilterChip[]\n  value: string\n  onValueChange: (value: string) => void\n}\n\n/*\n * One filter is always on: pressing the current chip again keeps it, so the\n * collection never falls into an unfiltered state the row does not show.\n * Selection stays neutral; the page's accent belongs to its main action.\n */\nexport function FilterChips({\n  'aria-label': ariaLabel,\n  chips,\n  onValueChange,\n  value,\n}: FilterChipsProps) {\n  return (\n    <ScrollableList className=\"min-w-0\" showChevrons={false}>\n      <ToggleGroup\n        aria-label={ariaLabel}\n        onValueChange={next => {\n          const [picked] = next\n          if (typeof picked === 'string') onValueChange(picked)\n        }}\n        size=\"sm\"\n        value={[value]}\n        variant=\"pills\"\n      >\n        {chips.map(chip => (\n          <ToggleGroupItem key={chip.value} value={chip.value}>\n            {chip.label}\n            {chip.count === undefined ? null : (\n              <span className=\"tabular-nums opacity-70\">{chip.count}</span>\n            )}\n          </ToggleGroupItem>\n        ))}\n      </ToggleGroup>\n    </ScrollableList>\n  )\n}\n"
     }
    ]
   },
