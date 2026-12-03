@@ -1,5 +1,11 @@
 # @atom63/cli
 
+## 0.1.0-beta.16
+
+### Patch Changes
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - The agent index knows NumberField, PropertyRow, MediaTile and AppView's `resizable`.
+
 ## 0.1.0-beta.15
 
 ### Patch Changes
