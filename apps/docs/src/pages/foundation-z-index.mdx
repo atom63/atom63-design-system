@@ -8,7 +8,9 @@ Stacking across windows and shell surfaces comes from one ordered scale of `--z-
 
 Z-index rots fast. The moment someone writes `z-[9999]` to win one fight, the next person writes `z-[99999]`, and soon nothing is predictable. I wanted a single ordered scale where every shell surface — windows, dock, menus, modals, overlays, the lock and boot screens — has exactly one home, and where adding a new surface means slotting it into a named order rather than inventing a number.
 
-The scale is authored as CSS custom properties in `@atom63/styles` and mirrored to a typed `Z_LAYERS` object for JS consumers such as the OS63 windowing engine. CSS is the source of truth; the TypeScript mirror exists so runtime layout code can use named layers instead of raw numbers.
+The scale is authored as CSS custom properties and mirrored to typed objects for JS consumers such as the OS63 windowing engine. CSS is the source of truth; the TypeScript mirror exists so runtime layout code can use named layers instead of raw numbers.
+
+The scale lives in two entries. The foundation (`@atom63/styles`, `Z_LAYERS` from `@atom63/styles/z-layers`) holds the layers any product needs. The OS63 window layers (the window band, launcher, dock, overview, switcher, lock and boot screens) belong to the OS metaphor, so they ship with the OS entry: `@atom63/styles/os` (or `@atom63/styles/os/layers` alone) in CSS and `OS_Z_LAYERS` from `@atom63/styles/os/z-layers` in JS. The table marks them.
 
 ## How the scale works
 
@@ -55,7 +57,7 @@ Product code reads the public `--a63-layer-*` tokens. They name eight layers, lo
 | A toast | `--a63-layer-toast` |
 | A development overlay that must never be covered | `--a63-layer-max` |
 
-Popover and tooltip sit above modal, so a menu or a tooltip opened inside a dialog shows. In markup, write `z-(--a63-layer-modal)`; the OS63 windowing engine reads numbers from `Z_LAYERS` in `@atom63/styles/z-layers`.
+Popover and tooltip sit above modal, so a menu or a tooltip opened inside a dialog shows. In markup, write `z-(--a63-layer-modal)`; the OS63 windowing engine reads numbers from `Z_LAYERS` in `@atom63/styles/z-layers` and `OS_Z_LAYERS` in `@atom63/styles/os/z-layers`.
 
 ## Anti-patterns
 
@@ -69,7 +71,7 @@ Popover and tooltip sit above modal, so a menu or a tooltip opened inside a dial
 <div className="z-(--a63-layer-modal)" />
 ```
 
-Raw z-index for a new cross-surface layer in shared UI, OS63, or widgets should be treated as a review failure. The `--a63-layer-*` tokens and `Z_LAYERS` constants preserve the global stacking order. Local backplates and sibling anatomy may use small values when their stacking context is deliberately isolated.
+Raw z-index for a new cross-surface layer in shared UI, OS63, or widgets should be treated as a review failure. The `--a63-layer-*` tokens and the `Z_LAYERS` and `OS_Z_LAYERS` constants preserve the global stacking order. Local backplates and sibling anatomy may use small values when their stacking context is deliberately isolated.
 
 ## Review checklist
 

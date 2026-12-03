@@ -156,6 +156,7 @@ import { SheetSide as SheetSide_2 } from '@atom63/ui-foundation';
 import { SheetVariant as SheetVariant_2 } from '@atom63/ui-foundation';
 import { SidebarCollapsible } from '@atom63/ui-foundation';
 import { SidebarMenuButtonSize } from '@atom63/ui-foundation';
+import { SidebarMenuButtonSizeAlias } from '@atom63/ui-foundation';
 import { SidebarMenuButtonTone } from '@atom63/ui-foundation';
 import { SidebarMenuButtonVariant } from '@atom63/ui-foundation';
 import { SidebarMenuSubButtonSize } from '@atom63/ui-foundation';
@@ -2718,7 +2719,7 @@ export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> & React$
     asChild?: boolean;
     isActive?: boolean;
     variant?: SidebarMenuButtonVariant;
-    size?: SidebarMenuButtonSize;
+    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias;
     tone?: SidebarMenuButtonTone;
     tooltip?: string | React$1.ComponentProps<typeof TooltipPopup>;
 };
@@ -2731,7 +2732,7 @@ export function SidebarMenuRow(input: SidebarMenuRowProps): React$1.ReactElement
 
 // @public (undocumented)
 export type SidebarMenuRowProps = React$1.ComponentProps<'div'> & {
-    size?: SidebarMenuButtonSize;
+    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias;
 };
 
 // @public (undocumented)

@@ -392,6 +392,7 @@
   --a63-type-display-large-font-weight: 600;
   --a63-type-display-large-font-weight-strong: 700;
   --a63-motion-duration-fast: 150ms;
+  --a63-motion-duration-normal: 250ms;
   --a63-motion-duration-overlay: 450ms;
   --a63-motion-duration-swipe-dismiss: 400ms;
   --a63-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);

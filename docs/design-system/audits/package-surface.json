@@ -27,7 +27,7 @@
       "directory": "packages/styles",
       "manifestPath": "packages/styles/package.json",
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.20",
+      "version": "0.1.0-beta.21",
       "private": false,
       "exports": {
         ".": "./src/index.css",
@@ -66,7 +66,12 @@
         "./themes/retro": "./src/themes/retro.css",
         "./themes/terminal": "./src/themes/terminal.css",
         "./os": "./src/os/index.css",
+        "./os/layers": "./src/os/layers.css",
         "./os/macos": "./src/os/macos.css",
+        "./os/z-layers": {
+          "types": "./generated/os-z-layers.d.ts",
+          "default": "./generated/os-z-layers.js"
+        },
         "./os/windows": "./src/os/windows.css",
         "./tokens": "./src/tokens/index.css",
         "./tokens/brand": "./src/tokens/brand.css",
@@ -83,6 +88,7 @@
         "./tokens/foundation/radius": "./src/tokens/foundation/radius.css",
         "./tokens/foundation/typography": "./src/tokens/foundation/typography.css",
         "./tokens/layer": "./src/tokens/layer.css",
+        "./tokens/elevation": "./src/tokens/elevation.css",
         "./tokens/motion": "./src/tokens/motion.css",
         "./tokens/radius": "./src/tokens/radius.css",
         "./tokens/semantics": "./src/tokens/semantics.css",
@@ -98,7 +104,12 @@
         "./z-layers": {
           "types": "./generated/z-layers.d.ts",
           "default": "./generated/z-layers.js"
-        }
+        },
+        "./motion": {
+          "types": "./generated/motion.d.ts",
+          "default": "./generated/motion.js"
+        },
+        "./package.json": "./package.json"
       },
       "exportKeys": [
         ".",
@@ -124,9 +135,13 @@
         "./contracts/trigger",
         "./contracts/widget",
         "./figma-sync.json",
+        "./motion",
         "./os",
+        "./os/layers",
         "./os/macos",
         "./os/windows",
+        "./os/z-layers",
+        "./package.json",
         "./tailwind",
         "./tailwind/animations",
         "./tailwind/theme",
@@ -140,6 +155,7 @@
         "./tokens",
         "./tokens.json",
         "./tokens/brand",
+        "./tokens/elevation",
         "./tokens/foundation",
         "./tokens/foundation/effects",
         "./tokens/foundation/fonts",
@@ -192,9 +208,10 @@
           "@atom63/source": "./src/index.ts",
           "types": "./dist/index.d.ts",
           "import": "./dist/index.js"
-        }
+        },
+        "./package.json": "./package.json"
       },
-      "exportKeys": ["."],
+      "exportKeys": [".", "./package.json"],
       "files": ["dist"],
       "sideEffects": false,
       "peerDependencies": {},
@@ -213,7 +230,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.31",
+      "version": "0.2.0-beta.32",
       "private": false,
       "exports": {
         ".": {
@@ -339,7 +356,8 @@
           "@atom63/source": "./src/theme/index.ts",
           "types": "./dist/theme/index.d.ts",
           "import": "./dist/theme/index.js"
-        }
+        },
+        "./package.json": "./package.json"
       },
       "exportKeys": [
         ".",
@@ -348,6 +366,7 @@
         "./layout",
         "./media",
         "./media/lightbox",
+        "./package.json",
         "./preview",
         "./recipes.css",
         "./recipes/accordion.css",
@@ -459,7 +478,7 @@
       "directory": "packages/mdx",
       "manifestPath": "packages/mdx/package.json",
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.23",
+      "version": "0.4.0-beta.24",
       "private": false,
       "exports": {
         ".": {
@@ -511,7 +530,8 @@
         "./styles/a63.css": "./src/styles/a63.css",
         "./styles/shadcn.css": "./src/styles/shadcn.css",
         "./styles/mdx-blocks.css": "./src/styles/mdx-blocks.css",
-        "./styles/consumer.css": "./src/styles/consumer.css"
+        "./styles/consumer.css": "./src/styles/consumer.css",
+        "./package.json": "./package.json"
       },
       "exportKeys": [
         ".",
@@ -521,6 +541,7 @@
         "./blocks/media-caption",
         "./editor",
         "./lightbox",
+        "./package.json",
         "./primitives",
         "./runtime",
         "./styles/a63.css",
@@ -532,7 +553,7 @@
       "files": ["API.md", "CONTRIBUTING.md", "dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
-        "@atom63/ui-react": "workspace:^",
+        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       },
@@ -561,7 +582,8 @@
         "./styles/a63.css": "stable",
         "./styles/shadcn.css": "stable",
         "./styles/mdx-blocks.css": "stable",
-        "./styles/consumer.css": "stable"
+        "./styles/consumer.css": "stable",
+        "./package.json": "stable"
       }
     },
     {
@@ -586,13 +608,14 @@
           "types": "./dist/surfaces/index.d.ts",
           "import": "./dist/surfaces/index.js"
         },
-        "./styles.css": "./src/styles.css"
+        "./styles.css": "./src/styles.css",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./react", "./styles.css", "./surfaces"],
+      "exportKeys": [".", "./package.json", "./react", "./styles.css", "./surfaces"],
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
-        "@atom63/ui-react": "workspace:^",
+        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       },
@@ -611,7 +634,8 @@
         ".": "beta",
         "./react": "beta",
         "./surfaces": "beta",
-        "./styles.css": "beta"
+        "./styles.css": "beta",
+        "./package.json": "stable"
       }
     },
     {
@@ -630,9 +654,10 @@
           "@atom63/source": "./src/react/index.ts",
           "types": "./dist/react/index.d.ts",
           "import": "./dist/react/index.js"
-        }
+        },
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./react"],
+      "exportKeys": [".", "./package.json", "./react"],
       "files": ["dist"],
       "sideEffects": false,
       "peerDependencies": {
@@ -651,14 +676,15 @@
       "publishAccess": "public",
       "exportTiers": {
         ".": "beta",
-        "./react": "beta"
+        "./react": "beta",
+        "./package.json": "stable"
       }
     },
     {
       "directory": "packages/widgets",
       "manifestPath": "packages/widgets/package.json",
       "name": "@atom63/widgets",
-      "version": "0.1.0-beta.17",
+      "version": "0.1.0-beta.18",
       "private": false,
       "exports": {
         ".": {
@@ -682,13 +708,22 @@
           "import": "./dist/runtime/index.js"
         },
         "./styles.css": "./src/styles.css",
-        "./tailwind.css": "./src/tailwind.css"
+        "./tailwind.css": "./src/tailwind.css",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./primitives", "./runtime", "./state", "./styles.css", "./tailwind.css"],
+      "exportKeys": [
+        ".",
+        "./package.json",
+        "./primitives",
+        "./runtime",
+        "./state",
+        "./styles.css",
+        "./tailwind.css"
+      ],
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
-        "@atom63/ui-react": "workspace:^",
+        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       },
@@ -709,21 +744,23 @@
         "./state": "beta",
         "./runtime": "beta",
         "./styles.css": "beta",
-        "./tailwind.css": "beta"
+        "./tailwind.css": "beta",
+        "./package.json": "stable"
       }
     },
     {
       "directory": "packages/cli",
       "manifestPath": "packages/cli/package.json",
       "name": "@atom63/cli",
-      "version": "0.1.0-beta.16",
+      "version": "0.1.0-beta.17",
       "private": false,
       "exports": {
         ".": "./src/core.mjs",
         "./agents-md": "./src/agents-md.mjs",
-        "./agent-index.json": "./generated/agent-index.json"
+        "./agent-index.json": "./generated/agent-index.json",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./agent-index.json", "./agents-md"],
+      "exportKeys": [".", "./agent-index.json", "./agents-md", "./package.json"],
       "files": ["generated", "src", "!src/**/*.test.mjs"],
       "sideEffects": null,
       "peerDependencies": {},
@@ -740,7 +777,7 @@
       "directory": "packages/create",
       "manifestPath": "packages/create/package.json",
       "name": "@atom63/create",
-      "version": "0.1.0-beta.7",
+      "version": "0.1.0-beta.8",
       "private": false,
       "exports": null,
       "exportKeys": [],
@@ -760,14 +797,15 @@
       "directory": "packages/eslint-plugin",
       "manifestPath": "packages/eslint-plugin/package.json",
       "name": "@atom63/eslint-plugin",
-      "version": "0.1.0-beta.3",
+      "version": "0.1.0-beta.4",
       "private": false,
       "exports": {
         ".": "./src/index.mjs",
         "./core/craft": "./src/core/craft.mjs",
-        "./core/escapes": "./src/core/escapes.mjs"
+        "./core/escapes": "./src/core/escapes.mjs",
+        "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./core/craft", "./core/escapes"],
+      "exportKeys": [".", "./core/craft", "./core/escapes", "./package.json"],
       "files": ["src", "generated", "bin", "!src/**/*.test.mjs"],
       "sideEffects": null,
       "peerDependencies": {

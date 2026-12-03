@@ -1,0 +1,27 @@
+/*
+ * OS63 window layers — the stacking order of the desktop shell: windows and
+ * their snap preview, the launcher, the dock, the overview, the window
+ * switcher, the lock screen and the boot screen.
+ *
+ * These belong to the OS metaphor, not to product UI, so they live in the OS
+ * entry (`@atom63/styles/os`, or `@atom63/styles/os/layers` alone) rather than
+ * in the foundation. Product UI stacks with the public `--a63-layer-*`
+ * contract. The values interleave with the foundation layers they sit
+ * between: windows (300) sit under the scrim (500) and modal (600); the dock
+ * (900) and the overview sit under menus (960) and popovers (970).
+ */
+
+:root {
+  --z-layer-window-overlay: 40;
+  --z-layer-window: 300;
+  --z-layer-snap-preview: 390;
+  --z-layer-window-ceiling: 399;
+  --z-layer-launcher: 450;
+  --z-layer-dock: 900;
+  --z-layer-overview-backdrop: 905;
+  --z-layer-overview-window: 910;
+  --z-layer-overview-label: 940;
+  --z-layer-switcher: 950;
+  --z-layer-lock: 1000;
+  --z-layer-boot: 1100;
+}

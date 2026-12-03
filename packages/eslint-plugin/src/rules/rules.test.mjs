@@ -165,6 +165,16 @@ run('internal-token', {
   ],
 })
 
+run('internal-primitive', {
+  valid: [{ code: "export const c = 'bg-danger text-(--a63-text-primary)'" }],
+  invalid: [
+    {
+      code: "export const c = 'bg-danger-500 z-(--z-layer-modal)'",
+      errors: [{ messageId: 'finding' }, { messageId: 'finding' }],
+    },
+  ],
+})
+
 run('no-deprecated-value', {
   valid: [
     { code: `${ui}export const A = () => <DialogPopup size="md" />` },

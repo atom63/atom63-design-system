@@ -33,7 +33,7 @@ export interface ProgressContract {
 
 export const progressContract = {
   slots: progressSlots,
-  defaultTone: 'accent',
+  defaultTone: 'neutral',
   defaultValueTone: 'neutral',
   states: progressStates,
   visualArchetypes: progressVisualArchetypes,

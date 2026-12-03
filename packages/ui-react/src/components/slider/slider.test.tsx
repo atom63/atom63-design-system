@@ -13,14 +13,14 @@ describe('Slider', () => {
     expect(thumb).toHaveAttribute('aria-valuenow', '40')
   })
 
-  it('defaults to the accent tone and forwards tone="neutral"', () => {
+  it('defaults to the neutral tone and forwards tone="accent"', () => {
     const { container } = render(
       <>
-        <Slider aria-label="Accent" defaultValue={40} />
-        <Slider aria-label="Neutral" defaultValue={40} tone="neutral" />
+        <Slider aria-label="Neutral" defaultValue={40} />
+        <Slider aria-label="Accent" defaultValue={40} tone="accent" />
       </>
     )
-    const [accent, neutral] = container.querySelectorAll('.a63-Slider')
+    const [neutral, accent] = container.querySelectorAll('.a63-Slider')
     expect(accent).toHaveAttribute('data-tone', 'accent')
     expect(neutral).toHaveAttribute('data-tone', 'neutral')
   })

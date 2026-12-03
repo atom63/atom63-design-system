@@ -15,7 +15,7 @@ export const sidebarSides = ['left', 'right'] as const
 export const sidebarVariants = ['sidebar', 'floating', 'inset', 'plain'] as const
 export const sidebarCollapsibles = ['offcanvas', 'icon', 'none'] as const
 export const sidebarMenuButtonVariants = ['default', 'outline'] as const
-export const sidebarMenuButtonSizes = ['default', 'sm', 'lg'] as const
+export const sidebarMenuButtonSizes = ['sm', 'md', 'lg'] as const
 export const sidebarMenuButtonTones = ['neutral', 'accent'] as const
 export const sidebarMenuSubButtonSizes = ['sm', 'md'] as const
 export const sidebarStates = ['expanded', 'collapsed'] as const
@@ -66,6 +66,15 @@ export type SidebarState = (typeof sidebarStates)[number]
 export type SidebarSlot = (typeof sidebarSlots)[number]
 export type SidebarVisualArchetype = (typeof sidebarVisualArchetypes)[number]
 
+/** Earlier names of SidebarMenuButtonSize values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
+export const sidebarMenuButtonSizeAliases = { default: 'md' } as const satisfies Record<
+  string,
+  SidebarMenuButtonSize
+>
+
+/** @deprecated An earlier name of a value of SidebarMenuButtonSize; use the value sidebarMenuButtonSizeAliases maps it to. */
+export type SidebarMenuButtonSizeAlias = keyof typeof sidebarMenuButtonSizeAliases
+
 export interface SidebarContract {
   defaultSide: SidebarSide
   defaultVariant: SidebarVariant
@@ -91,7 +100,7 @@ export const sidebarContract = {
   defaultVariant: 'sidebar',
   defaultCollapsible: 'offcanvas',
   defaultMenuButtonVariant: 'default',
-  defaultMenuButtonSize: 'default',
+  defaultMenuButtonSize: 'md',
   defaultMenuButtonTone: 'neutral',
   defaultMenuSubButtonSize: 'md',
   sides: sidebarSides,

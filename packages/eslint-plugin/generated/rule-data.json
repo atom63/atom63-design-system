@@ -223,6 +223,10 @@
     "--a63-control-text-shadow",
     "--a63-density-scale",
     "--a63-editable-font-size-min",
+    "--a63-elevation-1",
+    "--a63-elevation-2",
+    "--a63-elevation-3",
+    "--a63-elevation-4",
     "--a63-field-background",
     "--a63-field-shadow",
     "--a63-focus-ring",
@@ -1247,31 +1251,19 @@
     "--typography-xs-line-height",
     "--z-layer-base",
     "--z-layer-below",
-    "--z-layer-boot",
     "--z-layer-default",
-    "--z-layer-dock",
     "--z-layer-drawer",
     "--z-layer-flyout",
     "--z-layer-header",
-    "--z-layer-launcher",
-    "--z-layer-lock",
     "--z-layer-menu",
     "--z-layer-modal",
     "--z-layer-overlay",
-    "--z-layer-overview-backdrop",
-    "--z-layer-overview-label",
-    "--z-layer-overview-window",
     "--z-layer-popover",
     "--z-layer-raised",
     "--z-layer-scrim",
-    "--z-layer-snap-preview",
     "--z-layer-sticky",
-    "--z-layer-switcher",
     "--z-layer-toast",
-    "--z-layer-tooltip",
-    "--z-layer-window",
-    "--z-layer-window-ceiling",
-    "--z-layer-window-overlay"
+    "--z-layer-tooltip"
   ],
   "roles": {
     "background": "--a63-surface-page",
@@ -2152,6 +2144,22 @@
     "--a63-editable-font-size-min": {
       "tier": "internal"
     },
+    "--a63-elevation-1": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-elevation-2": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-elevation-3": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-elevation-4": {
+      "tier": "public",
+      "readOnly": true
+    },
     "--a63-field-background": {
       "tier": "internal"
     },
@@ -2349,13 +2357,15 @@
       "tier": "public"
     },
     "--a63-overlay-backdrop": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-border-style": {
       "tier": "internal"
     },
     "--a63-overlay-border-width": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-drag-shadow": {
       "tier": "internal"
@@ -2364,7 +2374,8 @@
       "tier": "internal"
     },
     "--a63-overlay-highlight": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-highlight-opacity": {
       "tier": "internal"
@@ -2491,7 +2502,8 @@
       "tier": "internal"
     },
     "--a63-shadow-color": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-skeleton-base": {
       "tier": "internal"
@@ -4753,43 +4765,55 @@
       "tier": "internal"
     },
     "--radius": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-2xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-2xs": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-3xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-4xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-full": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-lg": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-md": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-multiplier": {
       "tier": "public"
     },
     "--radius-pill": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-sm": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-xl": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--radius-xs": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--retro-bevel-drop": {
       "tier": "internal"
@@ -5133,13 +5157,7 @@
     "--z-layer-below": {
       "tier": "internal"
     },
-    "--z-layer-boot": {
-      "tier": "internal"
-    },
     "--z-layer-default": {
-      "tier": "internal"
-    },
-    "--z-layer-dock": {
       "tier": "internal"
     },
     "--z-layer-drawer": {
@@ -5151,12 +5169,6 @@
     "--z-layer-header": {
       "tier": "internal"
     },
-    "--z-layer-launcher": {
-      "tier": "internal"
-    },
-    "--z-layer-lock": {
-      "tier": "internal"
-    },
     "--z-layer-menu": {
       "tier": "internal"
     },
@@ -5164,15 +5176,6 @@
       "tier": "internal"
     },
     "--z-layer-overlay": {
-      "tier": "internal"
-    },
-    "--z-layer-overview-backdrop": {
-      "tier": "internal"
-    },
-    "--z-layer-overview-label": {
-      "tier": "internal"
-    },
-    "--z-layer-overview-window": {
       "tier": "internal"
     },
     "--z-layer-popover": {
@@ -5184,28 +5187,13 @@
     "--z-layer-scrim": {
       "tier": "internal"
     },
-    "--z-layer-snap-preview": {
-      "tier": "internal"
-    },
     "--z-layer-sticky": {
-      "tier": "internal"
-    },
-    "--z-layer-switcher": {
       "tier": "internal"
     },
     "--z-layer-toast": {
       "tier": "internal"
     },
     "--z-layer-tooltip": {
-      "tier": "internal"
-    },
-    "--z-layer-window": {
-      "tier": "internal"
-    },
-    "--z-layer-window-ceiling": {
-      "tier": "internal"
-    },
-    "--z-layer-window-overlay": {
       "tier": "internal"
     }
   },
@@ -5327,17 +5315,6 @@
     "--a63-widget-rim-color": "--a63-border-subtle",
     "--a63-widget-rim-image": "--a63-border-subtle",
     "--a63-widget-shadow": "--a63-action-primary",
-    "--radius": "--radius-multiplier",
-    "--radius-2xl": "--radius-multiplier",
-    "--radius-2xs": "--radius-multiplier",
-    "--radius-3xl": "--radius-multiplier",
-    "--radius-4xl": "--radius-multiplier",
-    "--radius-full": "--radius-multiplier",
-    "--radius-lg": "--radius-multiplier",
-    "--radius-md": "--radius-multiplier",
-    "--radius-sm": "--radius-multiplier",
-    "--radius-xl": "--radius-multiplier",
-    "--radius-xs": "--radius-multiplier",
     "--terminal-overlay-glow": "--a63-action-primary",
     "--typography-10xl-font-size": "--typography-scale",
     "--typography-10xl-line-height": "--typography-scale",

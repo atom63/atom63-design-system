@@ -3,6 +3,7 @@
 import {
   type SidebarCollapsible,
   type SidebarMenuButtonSize,
+  type SidebarMenuButtonSizeAlias,
   type SidebarMenuButtonTone,
   type SidebarMenuButtonVariant,
   type SidebarMenuSubButtonSize,
@@ -554,7 +555,7 @@ export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> &
     asChild?: boolean
     isActive?: boolean
     variant?: SidebarMenuButtonVariant
-    size?: SidebarMenuButtonSize
+    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias
     /**
      * How the active state (`isActive`) is coloured. `neutral` (the default) is the
      * hover plate with primary text; `accent` is a light primary wash with accent text.
@@ -586,7 +587,7 @@ function SidebarMenuButton({
         className: cn('a63-Sidebar-menu-button', className),
         'data-active': isActive,
         'data-sidebar': 'menu-button',
-        'data-size': size,
+        'data-size': size === 'default' ? 'md' : size,
         'data-slot': 'sidebar-menu-button',
         'data-tone': tone,
         'data-variant': variant,
@@ -631,7 +632,7 @@ function SidebarMenuButton({
 }
 
 export type SidebarMenuRowProps = React.ComponentProps<'div'> & {
-  size?: SidebarMenuButtonSize
+  size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias
 }
 
 /**
@@ -650,7 +651,7 @@ function SidebarMenuRow({
     <div
       className={cn('a63-Sidebar-menu-row', className)}
       data-sidebar="menu-row"
-      data-size={size}
+      data-size={size === 'default' ? 'md' : size}
       data-slot="sidebar-menu-row"
       {...props}
     />

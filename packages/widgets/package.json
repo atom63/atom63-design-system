@@ -1,6 +1,6 @@
 {
   "name": "@atom63/widgets",
-  "version": "0.1.0-beta.17",
+  "version": "0.1.0-beta.18",
   "description": "The Atom63 widget foundation: widget units and scale, the widget card and surface, loading, empty and error states, and the hosted shell",
   "license": "MIT",
   "repository": {
@@ -51,7 +51,8 @@
       "import": "./dist/runtime/index.js"
     },
     "./styles.css": "./src/styles.css",
-    "./tailwind.css": "./src/tailwind.css"
+    "./tailwind.css": "./src/tailwind.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -70,7 +71,7 @@
     "motion": "^14.14.0"
   },
   "peerDependencies": {
-    "@atom63/ui-react": "workspace:^",
+    "@atom63/ui-react": "workspace:^0.2.0-beta.29",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
