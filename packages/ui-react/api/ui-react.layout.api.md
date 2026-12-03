@@ -7,6 +7,7 @@
 import { AppViewBarDivider } from '@atom63/ui-foundation';
 import { AppViewChrome } from '@atom63/ui-foundation';
 import { AppViewLayout } from '@atom63/ui-foundation';
+import { AppViewScroll } from '@atom63/ui-foundation';
 import { AppViewTopBarSpan } from '@atom63/ui-foundation';
 import { ComponentPropsWithoutRef } from 'react';
 import { ComponentPropsWithRef } from 'react';
@@ -22,6 +23,8 @@ export function AppView(input: AppViewProps): React_2.ReactElement;
 // @public (undocumented)
 export type AppViewProps = Omit<React_2.ComponentProps<'div'>, 'children'> & {
     children: React_2.ReactNode;
+    scroll?: AppViewScroll;
+    mainRef?: React_2.Ref<HTMLElement>;
     layout?: AppViewLayout;
     chrome?: AppViewChrome;
     barDividers?: AppViewBarDivider;
@@ -268,7 +271,7 @@ export function useGridChrome(): GridChromeContextValue | null;
 
 // Warnings were encountered during analysis:
 //
-// dist/layout/index.d.ts:326:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
+// dist/layout/index.d.ts:344:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

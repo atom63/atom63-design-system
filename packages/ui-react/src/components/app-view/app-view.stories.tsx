@@ -282,6 +282,42 @@ export const PhoneWithOverlay: Story = {
   play: ({ canvasElement }) => checkFrame(canvasElement, { bottom: 'tab-bar', top: 'top-bar' }),
 }
 
+/*
+ * scroll="document": a phone web app in a browser. The page scrolls, not the
+ * main region; the top bar sticks to the top and the docked bar and tab bar
+ * stick to the bottom, and the root exposes their heights for sticky content.
+ */
+export const PhoneDocumentScroll: Story = {
+  args: {
+    bottomBar: <Player />,
+    children: <TrackList />,
+    layout: 'phone',
+    scroll: 'document',
+    tabBar: <TabBar />,
+    topBar: <TopBar />,
+  },
+  play: ({ canvasElement }) => {
+    const root = canvasElement.querySelector<HTMLElement>('[data-slot="app-view"]')
+    const main = root?.querySelector<HTMLElement>('[data-slot="app-view-main"]')
+    if (!root || !main) throw new Error('Expected the AppView root and main region')
+    if (getComputedStyle(main).overflowY !== 'visible') {
+      throw new Error('Expected the main region not to be a scroll container')
+    }
+    if (root.scrollHeight > root.clientHeight) {
+      throw new Error('Expected the frame to grow with its content rather than scroll')
+    }
+    for (const slot of ['top-bar', 'bottom-bar', 'tab-bar']) {
+      const bar = root.querySelector<HTMLElement>(`[data-slot="app-view-${slot}"]`)
+      if (!bar || getComputedStyle(bar).position !== 'sticky') {
+        throw new Error(`Expected the ${slot} to stick`)
+      }
+    }
+    if (!root.style.getPropertyValue('--a63-app-view-top-bar-size')) {
+      throw new Error('Expected the root to expose the top bar size')
+    }
+  },
+}
+
 /* rail: an icon column before the side panel, from md up. */
 export const WithRail: Story = {
   args: { ...Playground.args, rail: <Rail /> },

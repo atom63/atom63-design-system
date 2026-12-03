@@ -1,11 +1,17 @@
 'use client'
 
-import { type SelectSize, selectContract } from '@atom63/ui-foundation'
+import {
+  type MenuTone,
+  type MenuToneAlias,
+  type SelectSize,
+  selectContract,
+} from '@atom63/ui-foundation'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { Check, ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
 import { usePortalContainer } from '../portal-container'
 
 export const Select = SelectPrimitive.Root
@@ -99,6 +105,8 @@ export interface SelectPopupProps extends SelectPrimitive.Popup.Props {
   portalContainer?: SelectPrimitive.Portal.Props['container']
   sideOffset?: SelectPrimitive.Positioner.Props['sideOffset']
   alignItemWithTrigger?: SelectPrimitive.Positioner.Props['alignItemWithTrigger']
+  /** The highlight tone of the rows: `neutral` (default) or `accent`. */
+  tone?: MenuTone | MenuToneAlias
 }
 
 export function SelectPopup({
@@ -109,6 +117,7 @@ export function SelectPopup({
   portalContainer,
   sideOffset = 4,
   alignItemWithTrigger = true,
+  tone,
   ...props
 }: SelectPopupProps): React.ReactElement {
   const contextPortalContainer = usePortalContainer()
@@ -150,7 +159,11 @@ export function SelectPopup({
             <ChevronUp aria-hidden="true" />
           </SelectPrimitive.ScrollUpArrow>
           {/* Menu chrome on the surface — scroll arrows sit outside the plate. */}
-          <div className="a63-Select-surface a63-Menu-popup" data-slot="select-surface">
+          <div
+            className="a63-Select-surface a63-Menu-popup"
+            data-slot="select-surface"
+            data-tone={menuToneAttribute(resolveMenuTone(tone, 'neutral'))}
+          >
             <SelectPrimitive.List
               className={cn('a63-Select-list', listClassName)}
               data-slot="select-list"

@@ -92,8 +92,8 @@ export const Vertical: Story = {
   ),
 }
 
-/* tone sets the filled part: accent (the default) is the brand primary,
-   neutral is the primary text colour, for players and tool bars. */
+/* tone sets the filled part: neutral (the default) is the primary text colour,
+   accent is the brand primary, for a slider that is one of the view's cues. */
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, width: 280 }}>

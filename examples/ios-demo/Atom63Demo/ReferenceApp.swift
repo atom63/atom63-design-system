@@ -371,7 +371,8 @@ private struct DashboardView: View {
               AtomProgressView(
                 "Foundation coverage",
                 message: "Core mobile product patterns",
-                value: 0.72
+                value: 0.72,
+                tone: .accent
               )
             }
           }

@@ -46,7 +46,7 @@ describe('Sidebar', () => {
     expect(button).not.toBeNull()
     expect(button).toHaveClass('a63-Sidebar-menu-button')
     expect(button).toHaveTextContent('Home')
-    expect(button).toHaveAttribute('data-size', 'default')
+    expect(button).toHaveAttribute('data-size', 'md')
     expect(button).toHaveAttribute('data-active', 'false')
   })
 
