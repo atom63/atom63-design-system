@@ -197,7 +197,13 @@ jobs:
       - name: Smoke-test packed packages
         run: pnpm check:ds-pack-smoke
 
+      # This step tests what is already on npm, not this pull request. When a
+      # published set is broken, the Version Packages pull request is the fix,
+      # so a failure there must not block it; the packed-package smoke above
+      # still tests the exact tarballs it will publish, and the release
+      # workflow re-runs this smoke once they are on npm.
       - name: Smoke-test registry packages
+        continue-on-error: ${{ github.head_ref == 'changeset-release/main' }}
         run: pnpm check:ds-registry-smoke
 
       - name: Build the Vite example
