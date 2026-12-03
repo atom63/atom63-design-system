@@ -17,6 +17,8 @@
  * --theme-window-caption-*.
  */
 
+@import './layers.css';
+
 [data-a63-os='windows'] {
   /* ── Geometry (archive shell block) ───────────────────────────────────── */
   --a63-os-window-titlebar-height: 2.75rem;
