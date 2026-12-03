@@ -4703,6 +4703,8 @@
      "AppearancePanel",
      "AppearanceSection",
      "BRAND_OPTIONS",
+     "ColorRangeControl",
+     "ColorSliderControl",
      "FONT_OPTIONS",
      "ICON_THEME_OPTIONS",
      "MODE_OPTIONS",

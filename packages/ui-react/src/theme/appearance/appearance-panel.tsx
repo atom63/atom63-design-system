@@ -21,7 +21,7 @@ import {
   TYPE_SCALE_OPTIONS,
 } from '../core/options'
 import { isAutoPrimary } from '../core/auto-primary'
-import { RangeTokenControl } from '../controls/range-token-control'
+import { ColorSliderControl, ColorRangeControl } from '../controls/color-slider-control'
 import { SegmentedTokenControl } from '../controls/segmented-token-control'
 import { SwatchTokenControl } from '../controls/swatch-token-control'
 import type { BrandId, PersonalizationController, SurfaceId } from '../core/types'
@@ -57,6 +57,20 @@ const brandSwatch = (id: BrandId): string =>
     : `var(--color-${id}-500)`
 
 const surfaceSwatch = (id: SurfaceId): string => `var(--color-${id}-light-11)`
+
+/*
+ * A surface dot is split in two: the page as that neutral would tint it (some of its solid
+ * step in the current page surface, so it follows the mode) and the solid step itself, where
+ * the neutrals carry the most of their hue.
+ */
+const surfaceDot = (id: SurfaceId): string =>
+  `linear-gradient(135deg, color-mix(in oklch, var(--color-${id}-light-9) 28%, var(--a63-surface-page)) 50%, var(--color-${id}-light-9) 50%)`
+
+/* The surface dots run cool to warm: Mauve and Slate, then Gray, then Sage, Olive and Sand. */
+const COOL_TO_WARM: readonly SurfaceId[] = ['n2', 'n3', 'n1', 'n4', 'n5', 'n6']
+const SURFACE_COOL_TO_WARM = [...SURFACE_OPTIONS].sort(
+  (a, b) => COOL_TO_WARM.indexOf(a.id) - COOL_TO_WARM.indexOf(b.id)
+)
 
 export interface AppearancePanelProps {
   controller: PersonalizationController
@@ -94,13 +108,21 @@ export function AppearancePanel({
     ? BRAND_OPTIONS
     : BRAND_OPTIONS.filter(option => !isAutoPrimary(option.id))
   const has = (id: AppearanceSectionId) => sections.includes(id)
-  // The tint mixes the brand into the surface, so it sits under the surface swatches.
+  // The tint mixes the brand into the surface: its channel runs from the surface to the primary.
   const surfaceTint = (
-    <RangeTokenControl
-      label="Surface tint"
-      onChange={controller.setSurfaceTint}
-      value={state.surfaceTint}
-    />
+    <AppearanceSection
+      title="Surface tint"
+      value={state.surfaceTint <= 0 ? 'Off' : `${Math.round(state.surfaceTint)}%`}
+    >
+      <ColorRangeControl
+        from={surfaceSwatch(state.surface)}
+        label="Surface tint"
+        onChange={controller.setSurfaceTint}
+        to="var(--a63-action-primary)"
+        value={state.surfaceTint}
+        valueText={state.surfaceTint <= 0 ? 'Off' : `${Math.round(state.surfaceTint)}%`}
+      />
+    </AppearanceSection>
   )
   return (
     <div className={cn('min-w-0', className)} data-slot="appearance-panel">
@@ -140,7 +162,7 @@ export function AppearancePanel({
             title="Primary"
             value={brandOptions.find(o => o.id === state.brand)?.name}
           >
-            <SwatchTokenControl
+            <ColorSliderControl
               label="Primary"
               onChange={controller.setBrand}
               options={brandOptions}
@@ -157,14 +179,13 @@ export function AppearancePanel({
             <SwatchTokenControl
               label="Surface"
               onChange={controller.setSurface}
-              options={SURFACE_OPTIONS}
-              swatch={surfaceSwatch}
+              options={SURFACE_COOL_TO_WARM}
+              swatch={surfaceDot}
               value={state.surface}
             />
-            {has('surfaceTint') && surfaceTint}
           </AppearanceSection>
         )}
-        {has('surfaceTint') && !has('surface') && surfaceTint}
+        {has('surfaceTint') && surfaceTint}
         {has('typeScale') && (
           <AppearanceSection
             title="Type scale"

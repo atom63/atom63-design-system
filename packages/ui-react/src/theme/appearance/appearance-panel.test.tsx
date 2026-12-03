@@ -59,11 +59,11 @@ describe('AppearancePanel', () => {
 
   it('offers the Auto primary unless autoBrand is off', () => {
     const { rerender } = render(<AppearancePanel controller={makeController()} />)
-    const primary = () => screen.getByRole('radiogroup', { name: 'Primary' })
-    expect(within(primary()).getByRole('radio', { name: 'Auto' })).toBeInTheDocument()
+    // The Primary slider steps through every option, so its range counts them.
+    const primary = () => screen.getByRole('slider', { name: 'Primary' })
+    expect(primary().getAttribute('max')).toBe('6')
     rerender(<AppearancePanel autoBrand={false} controller={makeController()} />)
-    expect(within(primary()).queryByRole('radio', { name: 'Auto' })).not.toBeInTheDocument()
-    expect(within(primary()).getAllByRole('radio')).toHaveLength(6)
+    expect(primary().getAttribute('max')).toBe('5')
   })
 
   it('honors the sections allowlist', () => {
@@ -72,14 +72,15 @@ describe('AppearancePanel', () => {
     expect(screen.queryByText('Radius')).toBeNull()
   })
 
-  it('names every segmented choice group after its section', () => {
+  it('names every choice control after its section', () => {
     render(
       <AppearancePanel
         controller={makeController()}
         sections={['brand', 'surface', 'os', 'iconTheme']}
       />
     )
-    for (const name of ['Primary', 'Surface', 'System', 'Icons']) {
+    expect(screen.getByRole('slider', { name: 'Primary' })).toBeTruthy()
+    for (const name of ['Surface', 'System', 'Icons']) {
       expect(screen.getByRole('radiogroup', { name })).toBeTruthy()
     }
   })

@@ -2890,6 +2890,7 @@ export interface SliderProps extends Omit<SliderRootProps, 'value' | 'defaultVal
     // (undocumented)
     defaultValue?: number | readonly number[];
     getThumbAriaLabel?: (index: number) => string;
+    getThumbAriaValueText?: (value: number, index: number) => string;
     onValueChange?: (value: number) => void;
     onValuesChange?: (values: number[], eventDetails: Slider_2.Root.ChangeEventDetails) => void;
     tone?: SliderTone;
