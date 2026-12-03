@@ -1,0 +1,39 @@
+{
+  "$description": "Layer contract.\n\nThe stacking order a product may read for its own floating and pinned UI, in\nascending order: raised, sticky, overlay (the scrim behind a modal), modal,\npopover, tooltip, toast and max. Popovers and tooltips sit above a modal so a\nmenu or a tooltip opened inside a dialog shows. The raw --z-layer-* primitives,\nincluding the OS63 window layers, stay internal.",
+  "a63": {
+    "layer": {
+      "raised": {
+        "$type": "number",
+        "$value": "{z.layer.raised}"
+      },
+      "sticky": {
+        "$type": "number",
+        "$value": "{z.layer.sticky}"
+      },
+      "overlay": {
+        "$type": "number",
+        "$value": "{z.layer.scrim}"
+      },
+      "modal": {
+        "$type": "number",
+        "$value": "{z.layer.modal}"
+      },
+      "popover": {
+        "$type": "number",
+        "$value": "{z.layer.popover}"
+      },
+      "tooltip": {
+        "$type": "number",
+        "$value": "{z.layer.tooltip}"
+      },
+      "toast": {
+        "$type": "number",
+        "$value": "{z.layer.toast}"
+      },
+      "max": {
+        "$type": "number",
+        "$value": 2147483647
+      }
+    }
+  }
+}

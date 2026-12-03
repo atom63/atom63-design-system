@@ -271,6 +271,45 @@
       }
     },
     {
+      "id": "layers",
+      "label": "Layers",
+      "description": "The stacking order for UI of your own that floats or stays pinned, lowest first. Set z-index from them (z-(--a63-layer-modal) in Tailwind) instead of a number, so your UI stacks the same way as the components. Read them; do not override them.",
+      "tokens": {
+        "--a63-layer-raised": {
+          "description": "Lifts an element just above its siblings: a card being dragged, a focused tile.",
+          "readOnly": true
+        },
+        "--a63-layer-sticky": {
+          "description": "Headers, toolbars and columns that stay pinned while the content scrolls under them.",
+          "readOnly": true
+        },
+        "--a63-layer-overlay": {
+          "description": "The scrim behind a modal dialog, sheet or drawer.",
+          "readOnly": true
+        },
+        "--a63-layer-modal": {
+          "description": "A modal dialog, sheet or drawer, above its scrim.",
+          "readOnly": true
+        },
+        "--a63-layer-popover": {
+          "description": "Menus, popovers, selects and comboboxes. Above modal, so one opened inside a dialog shows.",
+          "readOnly": true
+        },
+        "--a63-layer-tooltip": {
+          "description": "Tooltips, above popovers.",
+          "readOnly": true
+        },
+        "--a63-layer-toast": {
+          "description": "Toasts and notifications, above everything a person interacts with.",
+          "readOnly": true
+        },
+        "--a63-layer-max": {
+          "description": "The top of the stack, for development overlays and anything that must never be covered.",
+          "readOnly": true
+        }
+      }
+    },
+    {
       "id": "media",
       "label": "Media",
       "description": "For controls drawn over photos or video; they hold contrast on any image and do not follow the theme.",

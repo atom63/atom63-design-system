@@ -42,16 +42,20 @@ A few components paint an animated background *behind* their own content — the
 
 ## Usage guidance
 
+Product code reads the public `--a63-layer-*` tokens. They name eight layers, lowest first, and map onto the scale above; the `--z-layer-*` primitives, including the OS63 window and shell layers, are internal and may change in any release.
+
 | Surface | Token |
 |---------|-------|
-| Content lift, selected item | `base` |
-| Sticky header inside a scroll area | `header` |
-| A dialog / sheet | `modal` (with `scrim` behind) |
-| A dropdown, select, or context menu | `menu` |
-| A tooltip | `tooltip` |
-| A full-screen system overlay | `overlay` |
+| A card being dragged, a focused tile | `--a63-layer-raised` |
+| A header, toolbar or column pinned while content scrolls | `--a63-layer-sticky` |
+| The scrim behind a dialog, sheet or drawer | `--a63-layer-overlay` |
+| A dialog, sheet or drawer | `--a63-layer-modal` |
+| A dropdown, select, context menu or popover | `--a63-layer-popover` |
+| A tooltip | `--a63-layer-tooltip` |
+| A toast | `--a63-layer-toast` |
+| A development overlay that must never be covered | `--a63-layer-max` |
 
-Reach for a named Tailwind arbitrary value such as `z-[var(--z-layer-modal)]` in markup, or a named constant such as `Z_LAYERS.modal` from `@atom63/styles/z-layers` when the windowing engine needs the number.
+Popover and tooltip sit above modal, so a menu or a tooltip opened inside a dialog shows. In markup, write `z-(--a63-layer-modal)`; the OS63 windowing engine reads numbers from `Z_LAYERS` in `@atom63/styles/z-layers`.
 
 ## Anti-patterns
 
@@ -62,10 +66,10 @@ Reach for a named Tailwind arbitrary value such as `z-[var(--z-layer-modal)]` in
 
 ```tsx
 // Prefer: name the layer you actually mean.
-<div className="z-[var(--z-layer-modal)]" />
+<div className="z-(--a63-layer-modal)" />
 ```
 
-Raw z-index for a new cross-surface layer in shared UI, OS63, or widgets should be treated as a review failure. Named CSS tokens and `Z_LAYERS` constants preserve the global stacking order. Local backplates and sibling anatomy may use small values when their stacking context is deliberately isolated.
+Raw z-index for a new cross-surface layer in shared UI, OS63, or widgets should be treated as a review failure. The `--a63-layer-*` tokens and `Z_LAYERS` constants preserve the global stacking order. Local backplates and sibling anatomy may use small values when their stacking context is deliberately isolated.
 
 ## Review checklist
 
