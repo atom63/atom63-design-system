@@ -30,6 +30,33 @@ import { Image, Video, VideoDialog } from '@atom63/ui-react/media'
 />
 ```
 
+`Image` calls `onLoad` with the picture's natural size, `{ width, height }`, so a grid can choose a fit or a span from the picture's own proportions without loading it twice.
+
+`VideoThumbnail` is a silent preview for a tile. Its `playback` is `auto` (plays while in view, the default), `hover` (plays while the pointer is over it) or `still` (never plays). Give a grid of videos a `poster`: with `playback="still"` the tile draws only the poster, through `Image`, and fetches no video, and iPhone Safari, which does not preload video, would otherwise show an empty tile. The `<source type>` comes from the file extension, ignoring a query or fragment, or from `type`.
+
+```tsx
+<VideoThumbnail playback="still" poster="/take-3.jpg" src="/take-3.mp4" alt="Take 3" />
+```
+
+## Picking pictures
+
+`MediaTile` is a pressable picture with a caption. For picking several pictures from a grid, `indicator="check"` adds a check over the picture's top-start corner, drawn with the on-media tokens so it holds on light and dark pictures, and filled when the tile is pressed. `corner` holds a badge or a small on-media action over the top-end corner, outside the tile's button. `muted` dims a tile that was set aside and keeps it pressable. The pressed edge and the check are neutral; set `tone="accent"` only when the selection is one of the view's accent cues.
+
+```tsx
+import { MediaTile } from '@atom63/ui-react'
+import { VideoThumbnail } from '@atom63/ui-react/media'
+
+<MediaTile
+  aspectRatio="3 / 4"
+  corner={<span className="rounded-sm bg-[var(--a63-on-media-surface)] px-1 tabular-nums">0:12</span>}
+  indicator="check"
+  label="Take 3"
+  media={<VideoThumbnail playback="still" poster="/take-3.jpg" src="/take-3.mp4" />}
+  onPressedChange={setPicked}
+  pressed={picked}
+/>
+```
+
 ## Media viewer
 
 `MediaLightbox` is a full-screen viewer for a gallery of images and videos, with swipe, zoom, thumbnails and a morph from the tile that opened it. `useMediaLightbox` holds its open state, index and origin.

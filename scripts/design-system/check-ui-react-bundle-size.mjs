@@ -181,7 +181,8 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // moves to 122.
 // MediaLightbox's consumer fixes (#544, #514, #406: the image error state with
 // Retry, the render box's measured touch axes, the nested-layer key filter and
-// the phone chevrons) on top of those take it to 122.1, so it moves to 123.
+// the phone chevrons) on top of those take it to 122.1, and MediaTile's check
+// and VideoThumbnail's poster (#576) to 122.4, so it moves to 123.
 const gzipBudgetBytes = 123 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))

@@ -54,7 +54,13 @@ export interface ImageSource {
   type?: string
 }
 
-export interface ImageProps extends React.HTMLAttributes<HTMLDivElement> {
+/** The natural size of a loaded image, in pixels. */
+export interface ImageNaturalSize {
+  height: number
+  width: number
+}
+
+export interface ImageProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onLoad'> {
   alt?: string
   aspectRatio?: AspectRatio
   className?: string
@@ -66,7 +72,11 @@ export interface ImageProps extends React.HTMLAttributes<HTMLDivElement> {
   forceNoLazy?: boolean // Force disable lazy loading (for UI components)
   imageClassName?: string
   lazy?: boolean
-  onLoad?: () => void // Callback when image loads successfully
+  /**
+   * Called once the image has loaded, with its natural size in pixels, so a
+   * caller can pick a fit or a layout from the picture's own proportions.
+   */
+  onLoad?: (size: ImageNaturalSize) => void
   onError?: () => void // Callback when image fails (parent can swap src / fallback)
   priority?: boolean // Disable lazy loading for above-the-fold images
   rootMargin?: string
@@ -173,14 +183,14 @@ const LoadedImage = ({
               setImageSrc(src)
               setImageDimensions({ width: img.naturalWidth, height: img.naturalHeight })
               setIsLoading(false)
-              onLoad?.()
+              onLoad?.({ width: img.naturalWidth, height: img.naturalHeight })
             })
             .catch(() => {
               // decode() failed, fall back to regular onload
               setImageSrc(src)
               setImageDimensions({ width: img.naturalWidth, height: img.naturalHeight })
               setIsLoading(false)
-              onLoad?.()
+              onLoad?.({ width: img.naturalWidth, height: img.naturalHeight })
             })
         } else {
           // Fallback for browsers without decode() or sync decoding
@@ -188,7 +198,7 @@ const LoadedImage = ({
             setImageSrc(src)
             setImageDimensions({ width: img.naturalWidth, height: img.naturalHeight })
             setIsLoading(false)
-            onLoad?.()
+            onLoad?.({ width: img.naturalWidth, height: img.naturalHeight })
           }
         }
       }
@@ -518,9 +528,10 @@ const ResponsiveImage = ({
               }
               setHasError(true)
             }}
-            onLoad={() => {
+            onLoad={event => {
               setIsLoading(false)
-              onLoad?.()
+              const img = event.currentTarget
+              onLoad?.({ width: img.naturalWidth, height: img.naturalHeight })
             }}
             sizes={sizes}
             src={src}
