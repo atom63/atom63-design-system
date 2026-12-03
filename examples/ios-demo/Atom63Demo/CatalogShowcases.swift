@@ -14,6 +14,8 @@ struct CatalogShowcase: View {
       DensityShowcase()
     case .appBar:
       AppBarShowcase()
+    case .pageTitle:
+      PageTitleShowcase()
     case .button:
       ButtonShowcase()
     case .iconButton:
@@ -100,6 +102,53 @@ struct CatalogShowcase: View {
       InformShowcase()
     case .message:
       MessageShowcase()
+    }
+  }
+}
+
+private struct PageTitleShowcase: View {
+  var body: some View {
+    VStack(alignment: .leading, spacing: AtomTokens.Space.x6) {
+      ShowcaseSection("Pages", subtitle: "Open one and scroll: the large title collapses into the bar.") {
+        AtomListSection {
+          NavigationLink {
+            PageTitleSamplePage(display: .large)
+          } label: {
+            AtomValueRow("Large title", value: "large", showsDisclosure: true)
+          }
+          NavigationLink {
+            PageTitleSamplePage(display: .inline)
+          } label: {
+            AtomValueRow("Inline title", value: "inline", showsDisclosure: true)
+          }
+        }
+      }
+    }
+  }
+}
+
+private struct PageTitleSamplePage: View {
+  let display: AtomPageTitleDisplay
+
+  var body: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: AtomTokens.Space.x6) {
+        Text("12 unread · updated just now")
+          .font(.subheadline)
+          .foregroundStyle(.secondary)
+          .atomPageGutter()
+        AtomListSection("Today") {
+          ForEach(1...12, id: \.self) { index in
+            AtomValueRow("Message \(index)", value: "9:\(String(format: "%02d", index))")
+          }
+        }
+      }
+    }
+    .atomPageTitle("Inbox", display: display)
+    .toolbar {
+      ToolbarItem(placement: .primaryAction) {
+        Button("Compose", systemImage: "square.and.pencil") {}
+      }
     }
   }
 }

@@ -49,6 +49,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
   case tabs
   case tabBar
   case appBar
+  case pageTitle
   case formField
   case textField
   case textEditor
@@ -92,7 +93,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       .foundations
     case .button, .iconButton, .actionBar, .menu, .sheet, .confirmationDialog:
       .actions
-    case .destinationLink, .tabs, .tabBar, .appBar:
+    case .destinationLink, .tabs, .tabBar, .appBar, .pageTitle:
       .navigation
     case .formField, .textField, .textEditor, .toggle, .picker, .search, .segmentedControl,
       .toggleGroup, .radioGroup, .slider, .datePicker, .formMessage:
@@ -112,6 +113,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .tokens: "Tokens"
     case .theme: "Theme"
     case .appBar: "App bar"
+    case .pageTitle: "Page title"
     case .density: "Density"
     case .button: "Button"
     case .iconButton: "Icon button"
@@ -165,6 +167,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .tokens: "circle.hexagongrid"
     case .theme: "circle.lefthalf.filled"
     case .appBar: "menubar.rectangle"
+    case .pageTitle: "textformat.size.larger"
     case .density: "rectangle.compress.vertical"
     case .button: "rectangle.and.hand.point.up.left"
     case .iconButton: "square.grid.2x2"
@@ -221,6 +224,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "Semantic colors resolved for the current appearance through the Atom63 environment."
     case .appBar:
       "A custom top bar in the top safe area, on the page surface or floating over media."
+    case .pageTitle:
+      "The screen's title in the navigation bar: large, collapsing on scroll, or inline."
     case .density:
       "Regular and compact rhythm: compact tightens spacing and text but keeps 44-point targets."
     case .button:
@@ -318,6 +323,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .theme: "AtomTheme"
     case .density: "AtomDensity"
     case .appBar: "AtomAppBar"
+    case .pageTitle: "atomPageTitle"
     case .button: "AtomButton"
     case .iconButton: "AtomIconButton"
     case .actionBar: "AtomActionBar"
@@ -373,6 +379,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "RootView()\n  .atomTheme(.standard)"
     case .appBar:
       "ScreenContent()\n  .atomAppBar {\n    AtomAppBar(\"Inbox\") {\n      AtomIconButton(\"Back\", systemImage: \"chevron.backward\") { dismiss() }\n    }\n  }"
+    case .pageTitle:
+      "NavigationStack {\n  InboxList()\n    .atomPageTitle(\"Inbox\")\n    .toolbar { composeButton }\n}"
     case .density:
       "ScreenContent()\n  .atomDensity(.compact)"
     case .button:
