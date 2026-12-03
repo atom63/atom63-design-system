@@ -16,9 +16,11 @@ export {
   ContextMenuTrigger,
 } from './context-menu'
 export type {
+  ContextMenuCheckboxItemProps,
   ContextMenuContentProps,
   ContextMenuItemProps,
   ContextMenuLabelProps,
+  ContextMenuRadioItemProps,
   ContextMenuSubContentProps,
   ContextMenuSubTriggerProps,
 } from './context-menu'

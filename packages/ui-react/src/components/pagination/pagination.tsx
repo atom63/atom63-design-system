@@ -110,11 +110,16 @@ export function PaginationLink({
 /** `children` replaces the visible "Previous" label, such as with a translation, and then
  *  names the link (the label stays readable when it is hidden on narrow screens). Without
  *  children the link is named "Go to previous page". The chevron mirrors under `dir="rtl"`. */
-export type PaginationPreviousProps = React.ComponentProps<typeof PaginationLink>
+export type PaginationPreviousProps = React.ComponentProps<typeof PaginationLink> & {
+  /** Replaces the chevron (lucide ChevronLeft by default). A replacement does not mirror
+   *  under `dir="rtl"` unless it carries its own mirroring. */
+  icon?: React.ReactNode
+}
 
 export function PaginationPrevious({
   children,
   className,
+  icon,
   ...props
 }: PaginationPreviousProps): React.ReactElement {
   return (
@@ -124,7 +129,7 @@ export function PaginationPrevious({
       size="md"
       {...props}
     >
-      <ChevronLeft aria-hidden />
+      {icon ?? <ChevronLeft aria-hidden />}
       <span className="a63-Pagination-nav-label">{children ?? 'Previous'}</span>
     </PaginationLink>
   )
@@ -133,11 +138,16 @@ export function PaginationPrevious({
 /** `children` replaces the visible "Next" label, such as with a translation, and then names
  *  the link (the label stays readable when it is hidden on narrow screens). Without children
  *  the link is named "Go to next page". The chevron mirrors under `dir="rtl"`. */
-export type PaginationNextProps = React.ComponentProps<typeof PaginationLink>
+export type PaginationNextProps = React.ComponentProps<typeof PaginationLink> & {
+  /** Replaces the chevron (lucide ChevronRight by default). A replacement does not mirror
+   *  under `dir="rtl"` unless it carries its own mirroring. */
+  icon?: React.ReactNode
+}
 
 export function PaginationNext({
   children,
   className,
+  icon,
   ...props
 }: PaginationNextProps): React.ReactElement {
   return (
@@ -148,17 +158,21 @@ export function PaginationNext({
       {...props}
     >
       <span className="a63-Pagination-nav-label">{children ?? 'Next'}</span>
-      <ChevronRight aria-hidden />
+      {icon ?? <ChevronRight aria-hidden />}
     </PaginationLink>
   )
 }
 
 /** `children` replaces the visually hidden "More pages" text. */
-export type PaginationEllipsisProps = React.ComponentProps<'span'>
+export type PaginationEllipsisProps = React.ComponentProps<'span'> & {
+  /** Replaces the ellipsis glyph (lucide Ellipsis by default). */
+  icon?: React.ReactNode
+}
 
 export function PaginationEllipsis({
   children = 'More pages',
   className,
+  icon,
   ...props
 }: PaginationEllipsisProps): React.ReactElement {
   return (
@@ -167,7 +181,7 @@ export function PaginationEllipsis({
       data-slot="pagination-ellipsis"
       {...props}
     >
-      <Ellipsis aria-hidden className="a63-Pagination-ellipsis-icon" />
+      {icon ?? <Ellipsis aria-hidden className="a63-Pagination-ellipsis-icon" />}
       <span className="a63-Pagination-sr-only">{children}</span>
     </span>
   )

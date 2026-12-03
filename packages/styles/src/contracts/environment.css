@@ -105,6 +105,11 @@
     --a63-space-1_5: calc(var(--a63-space-unit) * 1.5);
     --a63-space-2_5: calc(var(--a63-space-unit) * 2.5);
     --a63-space-3_5: calc(var(--a63-space-unit) * 3.5);
+    --a63-spacing-tight: var(--a63-space-1);
+    --a63-spacing-item: var(--a63-space-2);
+    --a63-spacing-group: var(--a63-space-4);
+    --a63-spacing-section: var(--a63-space-6);
+    --a63-spacing-inset: var(--a63-space-4);
     --a63-action-control-gap: var(--a63-control-gap);
     --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 6), 1px);
     --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 7), 1px);

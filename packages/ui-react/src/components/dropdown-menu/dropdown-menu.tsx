@@ -168,12 +168,18 @@ export function DropdownMenuItem({
   )
 }
 
+export interface DropdownMenuCheckboxItemProps extends DropdownMenuPrimitive.CheckboxItem.Props {
+  /** Replaces the check that marks the item as on (a check by default). */
+  indicatorIcon?: React.ReactNode
+}
+
 export function DropdownMenuCheckboxItem({
   checked,
   children,
   className,
+  indicatorIcon,
   ...props
-}: DropdownMenuPrimitive.CheckboxItem.Props): React.ReactElement {
+}: DropdownMenuCheckboxItemProps): React.ReactElement {
   return (
     <DropdownMenuPrimitive.CheckboxItem
       checked={checked}
@@ -183,7 +189,7 @@ export function DropdownMenuCheckboxItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="dropdown-menu-item-indicator">
         <DropdownMenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon />
+          {indicatorIcon ?? <CheckIcon />}
         </DropdownMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -191,11 +197,17 @@ export function DropdownMenuCheckboxItem({
   )
 }
 
+export interface DropdownMenuRadioItemProps extends DropdownMenuPrimitive.RadioItem.Props {
+  /** Replaces the check that marks the item as on (a check by default). */
+  indicatorIcon?: React.ReactNode
+}
+
 export function DropdownMenuRadioItem({
   children,
   className,
+  indicatorIcon,
   ...props
-}: DropdownMenuPrimitive.RadioItem.Props): React.ReactElement {
+}: DropdownMenuRadioItemProps): React.ReactElement {
   return (
     <DropdownMenuPrimitive.RadioItem
       className={cn('a63-Menu-item a63-Menu-item--indicator', className)}
@@ -204,7 +216,7 @@ export function DropdownMenuRadioItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="dropdown-menu-item-indicator">
         <DropdownMenuPrimitive.RadioItemIndicator>
-          <CheckIcon />
+          {indicatorIcon ?? <CheckIcon />}
         </DropdownMenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -265,11 +277,15 @@ export function DropdownMenuShortcut({
 
 export interface DropdownMenuSubTriggerProps extends DropdownMenuPrimitive.SubmenuTrigger.Props {
   inset?: boolean
+  /** Replaces the chevron that marks a submenu (a chevron by default). A replacement
+   *  does not mirror under `dir="rtl"` unless it carries its own mirroring. */
+  icon?: React.ReactNode
 }
 
 export function DropdownMenuSubTrigger({
   children,
   className,
+  icon,
   inset,
   ...props
 }: DropdownMenuSubTriggerProps): React.ReactElement {
@@ -282,7 +298,7 @@ export function DropdownMenuSubTrigger({
     >
       {children}
       <span className="a63-Menu-sub-icon" aria-hidden>
-        <ChevronRightIcon />
+        {icon ?? <ChevronRightIcon />}
       </span>
     </DropdownMenuPrimitive.SubmenuTrigger>
   )

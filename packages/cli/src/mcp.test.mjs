@@ -22,6 +22,10 @@ const samples = {
   build: { idea: 'billing settings page' },
   template: { id: 'settings-page' },
   rules: {},
+  spacing: {
+    file: fileURLToPath(new URL('../test/fixtures/ink-rows@2x.png', import.meta.url)),
+    scale: 2,
+  },
   agents: {},
   manifest: {},
 }

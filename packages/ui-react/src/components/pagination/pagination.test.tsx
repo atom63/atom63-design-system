@@ -161,3 +161,18 @@ describe('Pagination', () => {
     expect(container.textContent).not.toContain('Previous')
   })
 })
+
+describe('Pagination icons', () => {
+  it('lets the caller replace the chevrons and the ellipsis', () => {
+    const { getByTestId } = render(
+      <>
+        <PaginationPrevious href="#p" icon={<span data-testid="prev-icon" />} />
+        <PaginationNext href="#n" icon={<span data-testid="next-icon" />} />
+        <PaginationEllipsis icon={<span data-testid="more-icon" />} />
+      </>
+    )
+    expect(getByTestId('prev-icon')).toBeInTheDocument()
+    expect(getByTestId('next-icon')).toBeInTheDocument()
+    expect(getByTestId('more-icon')).toBeInTheDocument()
+  })
+})

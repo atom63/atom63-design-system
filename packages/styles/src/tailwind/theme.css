@@ -523,6 +523,18 @@
   --radius-full: var(--radius-pill);
 }
 
+/* tokens/space.css: the spacing hierarchy */
+
+@theme inline {
+  /* The public --a63-spacing-* roles as spacing keys, so `gap-item`, `p-inset`,
+     `space-y-section` and `ps-tight` read the hierarchy and follow density. */
+  --spacing-tight: var(--a63-spacing-tight);
+  --spacing-item: var(--a63-spacing-item);
+  --spacing-group: var(--a63-spacing-group);
+  --spacing-section: var(--a63-spacing-section);
+  --spacing-inset: var(--a63-spacing-inset);
+}
+
 /* tokens/foundation/fonts.css */
 
 @theme inline {

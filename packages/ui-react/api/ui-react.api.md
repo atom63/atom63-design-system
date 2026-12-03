@@ -606,7 +606,6 @@ export interface ButtonProps extends useRender.ComponentProps<'button'> {
     loading?: boolean;
     nativeButton?: boolean;
     shape?: ButtonShape;
-    // (undocumented)
     size?: ButtonSize;
     tone?: ButtonTone;
     // (undocumented)
@@ -772,7 +771,12 @@ export type CarouselDotsProps = React$1.ComponentProps<'div'> & {
 export function CarouselItem(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
-export function CarouselNext(input: React$1.ComponentProps<'button'>): React$1.ReactElement;
+export function CarouselNext(input: CarouselNextProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type CarouselNextProps = React$1.ComponentProps<'button'> & {
+    icon?: React$1.ReactNode;
+};
 
 // Warning: (ae-forgotten-export) The symbol "UseCarouselParameters" needs to be exported by the entry point index.d.ts
 //
@@ -783,7 +787,12 @@ export type CarouselOptions = UseCarouselParameters[0];
 export type CarouselPlugin = UseCarouselParameters[1];
 
 // @public (undocumented)
-export function CarouselPrevious(input: React$1.ComponentProps<'button'>): React$1.ReactElement;
+export function CarouselPrevious(input: CarouselPreviousProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type CarouselPreviousProps = React$1.ComponentProps<'button'> & {
+    icon?: React$1.ReactNode;
+};
 
 // @public (undocumented)
 export type CarouselProps = {
@@ -1059,7 +1068,12 @@ export type ConnectedPanelVariant = 'button-group' | 'default';
 export function ContextMenu(props: ContextMenu_2.Root.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function ContextMenuCheckboxItem(input: ContextMenu_2.CheckboxItem.Props): React$1.ReactElement;
+export function ContextMenuCheckboxItem(input: ContextMenuCheckboxItemProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface ContextMenuCheckboxItemProps extends ContextMenu_2.CheckboxItem.Props {
+    indicatorIcon?: React$1.ReactNode;
+}
 
 // @public (undocumented)
 export function ContextMenuContent(input: ContextMenuContentProps): React$1.ReactElement;
@@ -1107,7 +1121,12 @@ export function ContextMenuPortal(props: ContextMenu_2.Portal.Props): React$1.Re
 export function ContextMenuRadioGroup(props: ContextMenu_2.RadioGroup.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function ContextMenuRadioItem(input: ContextMenu_2.RadioItem.Props): React$1.ReactElement;
+export function ContextMenuRadioItem(input: ContextMenuRadioItemProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface ContextMenuRadioItemProps extends ContextMenu_2.RadioItem.Props {
+    indicatorIcon?: React$1.ReactNode;
+}
 
 // @public (undocumented)
 export function ContextMenuSeparator(input: ContextMenu_2.Separator.Props): React$1.ReactElement;
@@ -1135,6 +1154,7 @@ export function ContextMenuSubTrigger(input: ContextMenuSubTriggerProps): React$
 
 // @public (undocumented)
 export interface ContextMenuSubTriggerProps extends ContextMenu_2.SubmenuTrigger.Props {
+    icon?: React$1.ReactNode;
     // (undocumented)
     inset?: boolean;
 }
@@ -1154,6 +1174,7 @@ export interface CopyButtonFeedbackProps {
     children?: React$1.ReactNode;
     // (undocumented)
     copied: boolean;
+    icon?: React$1.ReactNode;
 }
 
 // @public (undocumented)
@@ -1162,6 +1183,7 @@ export interface CopyButtonProps extends Omit<ButtonProps, 'children' | 'size' |
     children?: React$1.ReactNode;
     // (undocumented)
     copiedLabel?: string;
+    icon?: React$1.ReactNode;
     // (undocumented)
     label?: string;
     // (undocumented)
@@ -1329,7 +1351,12 @@ export type DrawerTriggerProps = Drawer_2.Trigger.Props & DrawerAsChildProps;
 export function DropdownMenu(props: Menu.Root.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function DropdownMenuCheckboxItem(input: Menu.CheckboxItem.Props): React$1.ReactElement;
+export function DropdownMenuCheckboxItem(input: DropdownMenuCheckboxItemProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface DropdownMenuCheckboxItemProps extends Menu.CheckboxItem.Props {
+    indicatorIcon?: React$1.ReactNode;
+}
 
 // @public (undocumented)
 export function DropdownMenuContent(input: DropdownMenuContentProps): React$1.ReactElement;
@@ -1380,7 +1407,12 @@ export function DropdownMenuPortal(props: Menu.Portal.Props): React$1.ReactEleme
 export function DropdownMenuRadioGroup(props: Menu.RadioGroup.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function DropdownMenuRadioItem(input: Menu.RadioItem.Props): React$1.ReactElement;
+export function DropdownMenuRadioItem(input: DropdownMenuRadioItemProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface DropdownMenuRadioItemProps extends Menu.RadioItem.Props {
+    indicatorIcon?: React$1.ReactNode;
+}
 
 // @public (undocumented)
 export function DropdownMenuSeparator(input: Menu.Separator.Props): React$1.ReactElement;
@@ -1412,6 +1444,7 @@ export function DropdownMenuSubTrigger(input: DropdownMenuSubTriggerProps): Reac
 
 // @public (undocumented)
 export interface DropdownMenuSubTriggerProps extends Menu.SubmenuTrigger.Props {
+    icon?: React$1.ReactNode;
     // (undocumented)
     inset?: boolean;
 }
@@ -2021,6 +2054,7 @@ export function MenubarCheckboxItem(input: MenubarCheckboxItemProps): React$1.Re
 
 // @public (undocumented)
 export interface MenubarCheckboxItemProps extends Menu.CheckboxItem.Props {
+    indicatorIcon?: React$1.ReactNode;
     // (undocumented)
     inset?: boolean;
 }
@@ -2051,6 +2085,7 @@ export function MenubarRadioItem(input: MenubarRadioItemProps): React$1.ReactEle
 
 // @public (undocumented)
 export interface MenubarRadioItemProps extends Menu.RadioItem.Props {
+    indicatorIcon?: React$1.ReactNode;
     // (undocumented)
     inset?: boolean;
 }
@@ -2177,7 +2212,9 @@ export type PaginationContentProps = React$1.ComponentProps<'ul'>;
 export function PaginationEllipsis(input: PaginationEllipsisProps): React$1.ReactElement;
 
 // @public
-export type PaginationEllipsisProps = React$1.ComponentProps<'span'>;
+export type PaginationEllipsisProps = React$1.ComponentProps<'span'> & {
+    icon?: React$1.ReactNode;
+};
 
 // @public (undocumented)
 export function PaginationItem(props: PaginationItemProps): React$1.ReactElement;
@@ -2200,13 +2237,17 @@ export type PaginationLinkProps = {
 export function PaginationNext(input: PaginationNextProps): React$1.ReactElement;
 
 // @public
-export type PaginationNextProps = React$1.ComponentProps<typeof PaginationLink>;
+export type PaginationNextProps = React$1.ComponentProps<typeof PaginationLink> & {
+    icon?: React$1.ReactNode;
+};
 
 // @public (undocumented)
 export function PaginationPrevious(input: PaginationPreviousProps): React$1.ReactElement;
 
 // @public
-export type PaginationPreviousProps = React$1.ComponentProps<typeof PaginationLink>;
+export type PaginationPreviousProps = React$1.ComponentProps<typeof PaginationLink> & {
+    icon?: React$1.ReactNode;
+};
 
 // @public (undocumented)
 export type PaginationProps = React$1.ComponentProps<'nav'>;
@@ -2576,7 +2617,12 @@ export function SelectGroup(props: Select_2.Group.Props): React$1.ReactElement;
 export function SelectGroupLabel(input: Select_2.GroupLabel.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function SelectItem(input: Select_2.Item.Props): React$1.ReactElement;
+export function SelectItem(input: SelectItemProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface SelectItemProps extends Select_2.Item.Props {
+    indicatorIcon?: React$1.ReactNode;
+}
 
 // @public (undocumented)
 export function SelectPopup(input: SelectPopupProps): React$1.ReactElement;
@@ -2589,6 +2635,9 @@ export interface SelectPopupProps extends Select_2.Popup.Props {
     listClassName?: string;
     // (undocumented)
     portalContainer?: Select_2.Portal.Props['container'];
+    // (undocumented)
+    scrollDownIcon?: React$1.ReactNode;
+    scrollUpIcon?: React$1.ReactNode;
     // (undocumented)
     sideOffset?: Select_2.Positioner.Props['sideOffset'];
     tone?: MenuTone | MenuToneAlias;
@@ -2607,6 +2656,7 @@ export const selectTriggerDefaultClassName = "a63-Select-trigger";
 export type SelectTriggerProps = Select_2.Trigger.Props & {
     size?: SelectSize;
     invalid?: boolean;
+    icon?: React$1.ReactNode;
 };
 
 // @public (undocumented)

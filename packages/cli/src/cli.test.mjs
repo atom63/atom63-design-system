@@ -26,6 +26,12 @@ const samples = {
   template: ['template', 'settings-page'],
   copy: ['copy', 'settings-page', mkdtempSync(path.join(tmpdir(), 'atom63-copy-'))],
   rules: ['rules'],
+  spacing: [
+    'spacing',
+    fileURLToPath(new URL('../test/fixtures/ink-rows@2x.png', import.meta.url)),
+    '--scale',
+    '2',
+  ],
   agents: ['agents'],
   manifest: ['manifest'],
 }

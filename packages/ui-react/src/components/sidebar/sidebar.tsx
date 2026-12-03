@@ -459,6 +459,7 @@ function SidebarGroupLabel({
   ...props
 }: useRender.ComponentProps<'div'> &
   React.ComponentProps<'div'> & {
+    /** @deprecated Pass the element as `render` instead. */
     asChild?: boolean
   }): React.ReactElement {
   const render = resolveRender(asChild, renderProp, children)
@@ -490,6 +491,7 @@ function SidebarGroupAction({
   ...props
 }: useRender.ComponentProps<'button'> &
   React.ComponentProps<'button'> & {
+    /** @deprecated Pass the element as `render` instead. */
     asChild?: boolean
   }): React.ReactElement {
   const render = resolveRender(asChild, renderProp, children)
@@ -552,6 +554,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>): R
 
 export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> &
   React.ComponentProps<'button'> & {
+    /** @deprecated Pass the element as `render` instead. */
     asChild?: boolean
     isActive?: boolean
     variant?: SidebarMenuButtonVariant
@@ -667,6 +670,7 @@ function SidebarMenuAction({
   ...props
 }: useRender.ComponentProps<'button'> &
   React.ComponentProps<'button'> & {
+    /** @deprecated Pass the element as `render` instead. */
     asChild?: boolean
     showOnHover?: boolean
   }): React.ReactElement {
@@ -773,6 +777,7 @@ function SidebarMenuSubItem({
 
 export type SidebarMenuSubButtonProps = useRender.ComponentProps<'a'> &
   React.ComponentProps<'a'> & {
+    /** @deprecated Pass the element as `render` instead. */
     asChild?: boolean
     size?: SidebarMenuSubButtonSize
     isActive?: boolean

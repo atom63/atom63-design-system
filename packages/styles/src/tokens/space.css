@@ -7,6 +7,8 @@
  * A proportional unit + the compact set of aliases the system actually uses, so
  * density can tune rhythm without component-local spacing scales. Raw --spacing-*
  * primitives remain available for anything outside this set.
+ *
+ * The spacing roles (--a63-spacing-*) are the public hierarchy built on that scale: the closer two things belong, the smaller the step. They are measured ink to ink, not box to box (docs page 'Spacing').
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
@@ -22,5 +24,10 @@
     --a63-space-1_5: calc(var(--a63-space-unit) * 1.5);
     --a63-space-2_5: calc(var(--a63-space-unit) * 2.5);
     --a63-space-3_5: calc(var(--a63-space-unit) * 3.5);
+    --a63-spacing-tight: var(--a63-space-1);
+    --a63-spacing-item: var(--a63-space-2);
+    --a63-spacing-group: var(--a63-space-4);
+    --a63-spacing-section: var(--a63-space-6);
+    --a63-spacing-inset: var(--a63-space-4);
   }
 }

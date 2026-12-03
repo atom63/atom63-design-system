@@ -8,6 +8,11 @@ struct Atom63TokenTests {
   func generatedTokensMatchSharedFoundationValues() {
     #expect(AtomTokens.Space.x1 == 4)
     #expect(AtomTokens.Space.x4 == 16)
+    #expect(AtomTokens.Spacing.tight == 4)
+    #expect(AtomTokens.Spacing.item == 8)
+    #expect(AtomTokens.Spacing.group == 16)
+    #expect(AtomTokens.Spacing.section == 24)
+    #expect(AtomTokens.Spacing.inset == 16)
     #expect(AtomTokens.Radius.large == 10)
     #expect(AtomTokens.Motion.standard == 0.25)
     #expect(AtomTokens.Motion.controlFeedback == 0.15)
