@@ -119,6 +119,13 @@ const items: MediaLightboxItem[] = [
 ]
 ```
 
+### Videos, failed photos and layers on top
+
+- A video is capped at the slide height less the controls and the dock, so a portrait video fits a laptop screen with its own controls in view. It has no zoom controls unless you pass `zoomable: true`.
+- A photo that fails to load shows a message and a Retry button instead of the browser's broken-image icon, and the controls stay up while it is on screen. If its thumbnail loaded, the thumbnail stays with a small notice over it. Translate the text with `labels.imageError` and `labels.retry`.
+- Keys typed into a Drawer, Dialog or menu you open over the viewer stay with that layer: arrows do not page and Escape does not close the viewer underneath.
+- The previous and next buttons show at every width. On a phone they sit on the picture and fade with the other controls.
+
 ## Lightbox parts
 
 `@atom63/ui-react/media/lightbox` exports each part of the viewer, also grouped as `Lightbox`. Compose them to change the chrome; the parts keep the keyboard, focus and accessible names.

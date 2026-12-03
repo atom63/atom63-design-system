@@ -419,7 +419,21 @@ const PAGE_ITEMS: MediaLightboxItem[] = [
   GALLERY[0] as MediaLightboxItem,
 ]
 
-function OpenPages() {
+/**
+ * A photo whose file does not load, next to one that does: the error panel
+ * with Retry, and the chrome held up over it (#406).
+ */
+const BROKEN_ITEMS: MediaLightboxItem[] = [
+  {
+    alt: 'A photo that is not there',
+    id: 'missing',
+    src: '/missing-media-lightbox-photo.webp',
+    title: 'Missing',
+  },
+  GALLERY[1] as MediaLightboxItem,
+]
+
+function OpenPages({ items = PAGE_ITEMS }: { items?: MediaLightboxItem[] }) {
   const [open, setOpen] = useState(true)
   const [index, setIndex] = useState(0)
   return (
@@ -440,7 +454,7 @@ function OpenPages() {
           </Button>
         )}
         index={index}
-        items={PAGE_ITEMS}
+        items={items}
         onIndexChange={setIndex}
         onOpenChange={setOpen}
         open={open}
@@ -514,5 +528,16 @@ export const RenderPages: Story = {
 /* The same pages at a phone width, where the chrome sits over the black stage. */
 export const RenderPagesPhone: Story = {
   render: () => <OpenPages />,
+  play: settleOpen,
+}
+
+export const ImageError: Story = {
+  render: () => <OpenPages items={BROKEN_ITEMS} />,
+  play: settleOpen,
+}
+
+/* The failed photo at a phone width, on the black stage. */
+export const ImageErrorPhone: Story = {
+  render: () => <OpenPages items={BROKEN_ITEMS} />,
   play: settleOpen,
 }
