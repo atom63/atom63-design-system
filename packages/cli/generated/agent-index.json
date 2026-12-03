@@ -16010,7 +16010,7 @@
   {
    "area": "docs",
    "label": "Effects",
-   "markdown": "# Effects\n\nShadows and blurs define depth in the system. I use them sparingly — most surfaces are flat with border separation. Shadows appear when something genuinely floats: dropdowns, dialogs, popovers, and the portfolio's OS windows.\n\n## Design intent\n\nThe shadow scale exists to create consistent depth layering, not visual richness. It uses low opacity (4–14%). `shadow-2xs` is a single contact shadow; the other six steps pair a tighter contact layer with a broader ambient layer.\n\n## How the scale works\n\n## Mental model\n\nEffects answer one question: is this surface spatially above another one?\n\n| Effect | Communicates | Use when |\n|--------|--------------|----------|\n| Border | Separation | A static object needs a boundary |\n| Shadow | Elevation | A surface floats above the current layer |\n| Backdrop blur | Material | The surface intentionally samples what is behind it |\n| Opacity | Layer mixing | The product theme needs glass or translucency |\n\nIf the answer is only \"this looks nicer,\" the effect probably does not belong.\n\n### Shadows — seven steps\n\nSeven levels run from `shadow-2xs` (a 1px contact shadow at 4% opacity) to `shadow-2xl` (a 96px ambient blur at 14%). Higher levels read larger, not simply darker, so spread grows faster than opacity.\n\n| Level | Typical use |\n|-------|-------------|\n| `shadow-2xs` | Hairline contact separation |\n| `shadow-xs` / `shadow-sm` | Low lift when a surface contract calls for it |\n| `shadow-md` | Raised or sticky surfaces |\n| `shadow-lg` | Dropdowns, popovers |\n| `shadow-xl` / `shadow-2xl` | Modals, OS windows, dialogs |\n\n### Blurs — seven steps\n\nBlur tokens (`blur-xs` through `blur-3xl`, 4px to 64px) are primarily for glassmorphism effects in the portfolio — backdrop blur on panels, overlays, and the OS dock. The progression roughly doubles at each step, giving enough range for subtle frosted glass (`blur-sm`) through heavy depth-of-field effects (`blur-3xl`).\n\nThemes should reuse these shared stops when they fit (`blur(var(--blur-lg))`). A skin-only blur that is not part of the ladder (for example Aqua’s 20px gel backdrop) may live in the theme file.\n\n### Theme material\n\nGel stacks, bevels, CRT glows, gloss, and textures live under `[data-a63-theme]` in `themes/*.css` — not in foundation. Foundation keeps the shared shadow + blur ladders. Promote a skin recipe into foundation only when a second theme or an adapter needs the same stop — see `docs/design-system/authoring-surfaces.md`.\n\n### Contract variables\n\nProduct surfaces usually get depth through archetype contracts. Themes assign `--a63-*` handles (often with theme-private stacks). Shared elevation steps for Tailwind (`shadow-md`, …) still come from the foundation shadow scale.\n\n| Variable | Default | Purpose |\n|----------|---------|---------|\n| `--a63-control-shadow` | `none` | Raised control depth, when the active theme wants controls to feel tactile. |\n| `--a63-field-shadow` | subtle inset | Recessed field treatment. |\n| `--a63-surface-shadow` | subtle two-layer shadow | Static panel/card treatment. |\n| `--a63-overlay-shadow` | elevated | Floating overlay treatment. |\n| `--a63-overlay-backdrop` | `none` | Backdrop blur/saturation for glass themes. |\n| `--a63-overlay-texture-image` | `none` | Texture layer for terminal/retro-style chrome. |\n\n## Decisions worth knowing\n\n### Dual-layer shadows over single\n\nFrom `xs` upward, the scale uses two box-shadows per level. The tight contact layer keeps an edge legible while the diffused layer carries elevation. `2xs` stays single-layer because it is only a hairline contact cue.\n\n### Low opacity ceiling\n\nNo foundation shadow layer exceeds 14% opacity. At 4–14%, shadows define spatial hierarchy without competing with content. Theme-private bevel, gel, and CRT stacks are separate recipes and may use different mixes.\n\n### Shadow is not component polish\n\nButtons, inputs, checkboxes, radios, and select triggers are controls, not floating surfaces. Theme contracts may give them inset, bevel, or tactile shadows, but those communicate material/state rather than overlay elevation.\n\nThis keeps the depth model coherent: menus and dialogs can feel elevated because ordinary controls are not also pretending to float.\n\n## Usage\n\nCombine shadows with alpha-tinted backgrounds for glass effects:\n\n```tsx\n<div className=\"bg-card/60 shadow-lg backdrop-blur-md rounded-xl\">\n  Glass panel with depth\n</div>\n```\n\nOverride a contract in a theme file when a product needs a different depth feel.\nTheme-private stacks are expected there; reuse shared `--blur-*` / `--effect-shadow-*` when they fit.\n\n```css\n[data-a63-theme='aqua'] {\n  --a63-surface-backdrop: saturate(1.4) blur(var(--blur-lg));\n  --a63-overlay-backdrop: saturate(1.6) blur(20px);\n  --a63-overlay-shadow:\n    inset 0 1px 0 color-mix(in oklch, white 60%, transparent),\n    0 12px 32px -8px color-mix(in oklch, black 30%, transparent);\n}\n\n[data-a63-theme='modern'] {\n  --a63-control-shadow: inset 0 1px 0 color-mix(in oklch, white 16%, transparent);\n  --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 8%, transparent);\n}\n```\n\n## Anti-patterns\n\n```tsx\n// Avoid: shadow as default decoration.\n<Input className=\"shadow-sm\" />\n<Button className=\"shadow-sm\" />\n<Card className=\"shadow-md\" />\n```\n\n```tsx\n// Prefer: shadow only for true elevation.\n<Input />\n<Button />\n<Card className=\"border border-border\" />\n<PopoverContent className=\"shadow-lg/5\" />\n```\n\n## Review checklist\n\nWhen reviewing effects, ask:\n\n1. Is the effect communicating elevation, material, or state?\n2. Would a border or background contrast be enough?\n3. Does the effect still work in dark mode?\n4. Is the effect consistent with the surface model?\n5. Does removing the effect make the interface harder to understand?",
+   "markdown": "# Effects\n\nShadows and blurs define depth in the system. I use them sparingly — most surfaces are flat with border separation. Shadows appear when something genuinely floats: dropdowns, dialogs, popovers, and the portfolio's OS windows.\n\n## Design intent\n\nThe shadow scale exists to create consistent depth layering, not visual richness. It uses low opacity (4–14%). `shadow-2xs` is a single contact shadow; the other six steps pair a tighter contact layer with a broader ambient layer.\n\n## How the scale works\n\n## Mental model\n\nEffects answer one question: is this surface spatially above another one?\n\n| Effect | Communicates | Use when |\n|--------|--------------|----------|\n| Border | Separation | A static object needs a boundary |\n| Shadow | Elevation | A surface floats above the current layer |\n| Backdrop blur | Material | The surface intentionally samples what is behind it |\n| Opacity | Layer mixing | The product theme needs glass or translucency |\n\nIf the answer is only \"this looks nicer,\" the effect probably does not belong.\n\n### Elevation levels\n\nOutside the components, take depth from the four public elevation levels. Each one aliases the shadow the components use at that depth, so it follows the theme: a soft drop in Modern, a glassy halo in Aqua, a hard offset in Retro.\n\n| Token | Depth | Components at this depth |\n|--------|-------|--------------------------|\n| `--a63-elevation-1` | Resting | An outlined Card or panel |\n| `--a63-elevation-2` | Raised, no border | The elevated Card, the raised Button |\n| `--a63-elevation-3` | Floating | Menus, popovers, dialogs, toasts |\n| `--a63-elevation-4` | Lifted while dragged | The same as 3 unless the theme lifts it |\n\nSet `box-shadow` from them (`shadow-(--a63-elevation-3)` in Tailwind). A floating surface of your own also reads the overlay material: `--a63-overlay-backdrop` for its `backdrop-filter`, `--a63-overlay-border-width` for its border, and `--a63-overlay-highlight` for the top-edge highlight glassy themes draw. For a shadow the levels do not cover, mix `--a63-shadow-color`. All of them are read-only ([Extend Atom63](/docs/theme-extending)); the `shadow-*` scale below and the `--effect-shadow-*` primitives stay internal.\n\n### Shadows — seven steps\n\nSeven levels run from `shadow-2xs` (a 1px contact shadow at 4% opacity) to `shadow-2xl` (a 96px ambient blur at 14%). Higher levels read larger, not simply darker, so spread grows faster than opacity.\n\n| Level | Typical use |\n|-------|-------------|\n| `shadow-2xs` | Hairline contact separation |\n| `shadow-xs` / `shadow-sm` | Low lift when a surface contract calls for it |\n| `shadow-md` | Raised or sticky surfaces |\n| `shadow-lg` | Dropdowns, popovers |\n| `shadow-xl` / `shadow-2xl` | Modals, OS windows, dialogs |\n\n### Blurs — seven steps\n\nBlur tokens (`blur-xs` through `blur-3xl`, 4px to 64px) are primarily for glassmorphism effects in the portfolio — backdrop blur on panels, overlays, and the OS dock. The progression roughly doubles at each step, giving enough range for subtle frosted glass (`blur-sm`) through heavy depth-of-field effects (`blur-3xl`).\n\nThemes should reuse these shared stops when they fit (`blur(var(--blur-lg))`). A skin-only blur that is not part of the ladder (for example Aqua’s 20px gel backdrop) may live in the theme file.\n\n### Theme material\n\nGel stacks, bevels, CRT glows, gloss, and textures live under `[data-a63-theme]` in `themes/*.css` — not in foundation. Foundation keeps the shared shadow + blur ladders. Promote a skin recipe into foundation only when a second theme or an adapter needs the same stop — see `docs/design-system/authoring-surfaces.md`.\n\n### Contract variables\n\nProduct surfaces usually get depth through archetype contracts. Themes assign `--a63-*` handles (often with theme-private stacks). Shared elevation steps for Tailwind (`shadow-md`, …) still come from the foundation shadow scale.\n\n| Variable | Default | Purpose |\n|----------|---------|---------|\n| `--a63-control-shadow` | `none` | Raised control depth, when the active theme wants controls to feel tactile. |\n| `--a63-field-shadow` | subtle inset | Recessed field treatment. |\n| `--a63-surface-shadow` | subtle two-layer shadow | Static panel/card treatment. |\n| `--a63-overlay-shadow` | elevated | Floating overlay treatment. |\n| `--a63-overlay-backdrop` | `none` | Backdrop blur/saturation for glass themes. |\n| `--a63-overlay-texture-image` | `none` | Texture layer for terminal/retro-style chrome. |\n\n## Decisions worth knowing\n\n### Dual-layer shadows over single\n\nFrom `xs` upward, the scale uses two box-shadows per level. The tight contact layer keeps an edge legible while the diffused layer carries elevation. `2xs` stays single-layer because it is only a hairline contact cue.\n\n### Low opacity ceiling\n\nNo foundation shadow layer exceeds 14% opacity. At 4–14%, shadows define spatial hierarchy without competing with content. Theme-private bevel, gel, and CRT stacks are separate recipes and may use different mixes.\n\n### Shadow is not component polish\n\nButtons, inputs, checkboxes, radios, and select triggers are controls, not floating surfaces. Theme contracts may give them inset, bevel, or tactile shadows, but those communicate material/state rather than overlay elevation.\n\nThis keeps the depth model coherent: menus and dialogs can feel elevated because ordinary controls are not also pretending to float.\n\n## Usage\n\nA floating panel of your own, at the components' floating depth and in the theme's material:\n\n```tsx\n<div className=\"rounded-xl border-(length:--a63-overlay-border-width) bg-(--a63-surface-overlay) shadow-(--a63-elevation-3) backdrop-filter-(--a63-overlay-backdrop)\">\n  Floating panel\n</div>\n```\n\nOverride a contract in a theme file when a product needs a different depth feel.\nTheme-private stacks are expected there; reuse shared `--blur-*` / `--effect-shadow-*` when they fit.\n\n```css\n[data-a63-theme='aqua'] {\n  --a63-surface-backdrop: saturate(1.4) blur(var(--blur-lg));\n  --a63-overlay-backdrop: saturate(1.6) blur(20px);\n  --a63-overlay-shadow:\n    inset 0 1px 0 color-mix(in oklch, white 60%, transparent),\n    0 12px 32px -8px color-mix(in oklch, black 30%, transparent);\n}\n\n[data-a63-theme='modern'] {\n  --a63-control-shadow: inset 0 1px 0 color-mix(in oklch, white 16%, transparent);\n  --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 8%, transparent);\n}\n```\n\n## Anti-patterns\n\n```tsx\n// Avoid: shadow as default decoration.\n<Input className=\"shadow-sm\" />\n<Button className=\"shadow-sm\" />\n<Card className=\"shadow-md\" />\n```\n\n```tsx\n// Prefer: shadow only for true elevation.\n<Input />\n<Button />\n<Card className=\"border border-border\" />\n<PopoverContent className=\"shadow-lg/5\" />\n```\n\n## Review checklist\n\nWhen reviewing effects, ask:\n\n1. Is the effect communicating elevation, material, or state?\n2. Would a border or background contrast be enough?\n3. Does the effect still work in dark mode?\n4. Is the effect consistent with the surface model?\n5. Does removing the effect make the interface harder to understand?",
    "route": "/docs/effects",
    "slug": "foundation-effects"
   },
@@ -16213,7 +16213,7 @@
   {
    "area": "docs",
    "label": "Extend Atom63",
-   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in eight groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Overlay placement\n\nWhere dialogs, sheets and drawers sit. An app with chrome that stays on screen above its overlays, such as a floating dock or a player bar, sets `--a63-overlay-inset-bottom` once on `:root` to the room that chrome takes from the bottom edge, gap included. Dialogs and alert dialogs then end above it, and sheets and drawers that reach the bottom edge pad their content past it. Set it in CSS rather than in a `style` prop:\n\n```css\n:root {\n  --a63-overlay-inset-bottom: 5.5rem; /* the dock, its gap and its distance from the edge */\n}\n```\n\n### Motion\n\nDurations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.\n\n### Layers\n\nThe stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-(--a63-layer-modal)`) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n### Category palette\n\nFor content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --radius-multiplier: 1.25;\n}\n```\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. React, SwiftUI, Figma, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in one renderer only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
+   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in nine groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Overlay placement\n\nWhere dialogs, sheets and drawers sit. An app with chrome that stays on screen above its overlays, such as a floating dock or a player bar, sets `--a63-overlay-inset-bottom` once on `:root` to the room that chrome takes from the bottom edge, gap included. Dialogs and alert dialogs then end above it, and sheets and drawers that reach the bottom edge pad their content past it. Set it in CSS rather than in a `style` prop:\n\n```css\n:root {\n  --a63-overlay-inset-bottom: 5.5rem; /* the dock, its gap and its distance from the edge */\n}\n```\n\n### Motion\n\nDurations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.\n\n### Layers\n\nThe stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-(--a63-layer-modal)`) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.\n\n### Elevation\n\nShadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-(--a63-elevation-2)`) instead of a `shadow-*` utility ([Effects](/docs/effects)). Read them; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n### Category palette\n\nFor content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --radius-multiplier: 1.25;\n}\n```\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. React, SwiftUI, Figma, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in one renderer only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
    "route": "/docs/extending",
    "slug": "theme-extending"
   },
@@ -22770,6 +22770,78 @@
    ]
   },
   {
+   "cssVar": "--a63-elevation-1",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "A resting surface on the page: an outlined card or panel.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-theme]",
+     "value": "var(--a63-surface-shadow)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-elevation-2",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "A raised surface with no border, lifted off its ground: the elevated Card, the raised Button.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-theme]",
+     "value": "var(--a63-surface-raised-shadow)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-elevation-3",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "A floating surface: a menu, popover, dialog or toast.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-theme]",
+     "value": "var(--a63-overlay-shadow)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-elevation-4",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "A floating surface lifted while it is dragged. The same as 3 unless the theme lifts it.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-theme]",
+     "value": "var(--a63-overlay-drag-shadow)"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-field-background",
    "figma": {
     "collection": "Theme",
@@ -24059,8 +24131,11 @@
    "figma": null,
    "layer": "contract",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The backdrop-filter of a floating surface (blur and saturation in glassy themes, none elsewhere). Set backdrop-filter from it.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -24100,8 +24175,11 @@
    },
    "layer": "contract",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The border width of a floating surface.",
+   "readOnly": true,
    "type": "dimension",
    "values": [
     {
@@ -24163,8 +24241,11 @@
    },
    "layer": "contract",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The top-edge highlight a glassy theme draws inside a floating surface; none in other themes.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -25240,8 +25321,11 @@
    },
    "layer": "semantic",
    "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The colour the theme casts shadows in, for a shadow the levels above do not cover: color-mix(in oklch, var(--a63-shadow-color) 20%, transparent).",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {

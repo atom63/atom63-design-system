@@ -6,7 +6,7 @@
     "collections": 14,
     "variables": 1176,
     "aliasValues": 816,
-    "skipped": 541,
+    "skipped": 545,
     "computed": 66
   },
   "collections": [
@@ -22215,6 +22215,22 @@
     {
       "token": "--a63-editable-font-size-min",
       "reason": "conditional: @media (max-width: 40rem)"
+    },
+    {
+      "token": "--a63-elevation-1",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-elevation-2",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-elevation-3",
+      "reason": "unsupported type: string"
+    },
+    {
+      "token": "--a63-elevation-4",
+      "reason": "unsupported type: string"
     },
     {
       "token": "--a63-field-background",

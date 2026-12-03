@@ -1,5 +1,13 @@
 # @atom63/mdx
 
+## 0.4.0-beta.24
+
+### Patch Changes
+
+- Updated dependencies [[`bb42e4c`](https://github.com/atom63/atom63-design-system/commit/bb42e4cb888062f7a47fb091f3c3bee650324fc2), [`83a29a1`](https://github.com/atom63/atom63-design-system/commit/83a29a16bd1431a6f05e2987e81c5a4b1ce80b34), [`e9b1fbc`](https://github.com/atom63/atom63-design-system/commit/e9b1fbce284b9bbeab0343b9c973a46437da9039), [`cc199b0`](https://github.com/atom63/atom63-design-system/commit/cc199b0512891cfdc9a8db3259331e8ec2feacac), [`7efa219`](https://github.com/atom63/atom63-design-system/commit/7efa21999aa283674c9383cbab0aea05131ccb3c), [`f681bdf`](https://github.com/atom63/atom63-design-system/commit/f681bdfef6e8cbf9bf9331894a92e89df6fe6e16)]:
+  - @atom63/styles@0.1.0-beta.21
+  - @atom63/ui-react@0.2.0-beta.32
+
 ## 0.4.0-beta.23
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@atom63/mdx",
-  "version": "0.4.0-beta.23",
+  "version": "0.4.0-beta.24",
   "description": "MDX prose components, blocks, layout primitives and article styles for the Atom63 design system",
   "license": "MIT",
   "repository": {
@@ -110,7 +110,7 @@
     "shiki": "^4.6.0"
   },
   "peerDependencies": {
-    "@atom63/ui-react": "workspace:^",
+    "@atom63/ui-react": "workspace:^0.2.0-beta.29",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

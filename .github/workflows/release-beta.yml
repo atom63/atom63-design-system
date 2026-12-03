@@ -269,6 +269,13 @@ jobs:
           pnpm --filter @atom63/agent build
           pnpm --filter @atom63/widgets build
 
+      # What consumers will install once this run is done: versions already on
+      # npm from their registry tarballs, the rest packed from this commit,
+      # with strict peers, type-checked and built. Nothing is published if the
+      # set does not work together.
+      - name: Check the release set
+        run: pnpm check:release-set
+
       # Trusted publishing needs npm 11.5.1 or later, and moving `latest` over
       # OIDC needs 11.21.0. Pinned so a new npm major cannot change the publish
       # step unreviewed; Dependabot does not track it.

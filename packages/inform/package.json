@@ -61,7 +61,7 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@atom63/ui-react": "workspace:^",
+    "@atom63/ui-react": "workspace:^0.2.0-beta.29",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
