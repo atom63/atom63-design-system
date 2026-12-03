@@ -165,11 +165,15 @@ export function ContextMenuItem({
 
 export interface ContextMenuSubTriggerProps extends ContextMenuPrimitive.SubmenuTrigger.Props {
   inset?: boolean
+  /** Replaces the chevron that marks a submenu (a chevron by default). A replacement
+   *  does not mirror under `dir="rtl"` unless it carries its own mirroring. */
+  icon?: React.ReactNode
 }
 
 export function ContextMenuSubTrigger({
   children,
   className,
+  icon,
   inset,
   ...props
 }: ContextMenuSubTriggerProps): React.ReactElement {
@@ -182,7 +186,7 @@ export function ContextMenuSubTrigger({
     >
       {children}
       <span className="a63-Menu-sub-icon" aria-hidden>
-        <ChevronRightIcon />
+        {icon ?? <ChevronRightIcon />}
       </span>
     </ContextMenuPrimitive.SubmenuTrigger>
   )
@@ -224,12 +228,18 @@ export function ContextMenuSubContent({
   )
 }
 
+export interface ContextMenuCheckboxItemProps extends ContextMenuPrimitive.CheckboxItem.Props {
+  /** Replaces the check that marks the item as on (a check by default). */
+  indicatorIcon?: React.ReactNode
+}
+
 export function ContextMenuCheckboxItem({
   checked,
   children,
   className,
+  indicatorIcon,
   ...props
-}: ContextMenuPrimitive.CheckboxItem.Props): React.ReactElement {
+}: ContextMenuCheckboxItemProps): React.ReactElement {
   return (
     <ContextMenuPrimitive.CheckboxItem
       checked={checked}
@@ -239,7 +249,7 @@ export function ContextMenuCheckboxItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="context-menu-item-indicator">
         <ContextMenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon />
+          {indicatorIcon ?? <CheckIcon />}
         </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -247,11 +257,17 @@ export function ContextMenuCheckboxItem({
   )
 }
 
+export interface ContextMenuRadioItemProps extends ContextMenuPrimitive.RadioItem.Props {
+  /** Replaces the check that marks the item as on (a check by default). */
+  indicatorIcon?: React.ReactNode
+}
+
 export function ContextMenuRadioItem({
   children,
   className,
+  indicatorIcon,
   ...props
-}: ContextMenuPrimitive.RadioItem.Props): React.ReactElement {
+}: ContextMenuRadioItemProps): React.ReactElement {
   return (
     <ContextMenuPrimitive.RadioItem
       className={cn('a63-Menu-item a63-Menu-item--indicator', className)}
@@ -260,7 +276,7 @@ export function ContextMenuRadioItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="context-menu-item-indicator">
         <ContextMenuPrimitive.RadioItemIndicator>
-          <CheckIcon />
+          {indicatorIcon ?? <CheckIcon />}
         </ContextMenuPrimitive.RadioItemIndicator>
       </span>
       {children}

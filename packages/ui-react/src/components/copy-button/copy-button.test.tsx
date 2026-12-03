@@ -122,3 +122,13 @@ describe('CopyButton', () => {
     expect(container.querySelector('.a63-CopyButton-check')).toHaveAttribute('data-animate', 'true')
   })
 })
+
+describe('CopyButton icon', () => {
+  it('lets the caller replace the copy icon', () => {
+    const { container, getByTestId } = render(
+      <CopyButton icon={<span data-testid="copy-icon" />} value="x" />
+    )
+    expect(getByTestId('copy-icon')).toBeInTheDocument()
+    expect(container.querySelector('.a63-CopyButton-icon')).toBeNull()
+  })
+})

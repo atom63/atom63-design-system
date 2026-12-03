@@ -202,6 +202,16 @@ the section and the SF Symbol. The scaffolded contract carries placeholder outco
 `TODO(ds:new)`: replace them with the real shared intent, and keep both conformance entries in
 step.
 
+### Component API conventions
+
+- **Icons are replaceable.** Built-in icons come from `lucide-react` (or a small inline SVG),
+  and every one of them can be swapped by the caller. A part that draws one icon takes `icon`
+  (`SelectTrigger`, `PaginationPrevious`, `CarouselNext`, a menu `SubTrigger`, `CopyButton`); a
+  check that marks an item as on is `indicatorIcon` (`SelectItem`, menu `CheckboxItem` and
+  `RadioItem`); a part that draws several names each `<role>Icon` (`scrollUpIcon`,
+  `incrementIcon`, `sendIcon`). Each prop documents its default. Never hard-wire an ATOM63
+  brand icon.
+
 ## Adding an accessibility pattern contract
 
 Components that implement a [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) pattern

@@ -16,9 +16,11 @@ export {
   DropdownMenuTrigger,
 } from './dropdown-menu'
 export type {
+  DropdownMenuCheckboxItemProps,
   DropdownMenuContentProps,
   DropdownMenuItemProps,
   DropdownMenuLabelProps,
+  DropdownMenuRadioItemProps,
   DropdownMenuSubContentProps,
   DropdownMenuSubTriggerProps,
 } from './dropdown-menu'

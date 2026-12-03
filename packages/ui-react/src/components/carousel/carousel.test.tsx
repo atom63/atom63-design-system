@@ -334,3 +334,19 @@ describe('Carousel', () => {
     expect(group).toHaveAttribute('data-tone', 'on-media')
   })
 })
+
+describe('Carousel nav icons', () => {
+  it('lets the caller replace the arrows', () => {
+    const { getByTestId } = render(
+      <Carousel>
+        <CarouselContent>
+          <CarouselItem>A</CarouselItem>
+        </CarouselContent>
+        <CarouselPrevious icon={<span data-testid="prev-icon" />} />
+        <CarouselNext icon={<span data-testid="next-icon" />} />
+      </Carousel>
+    )
+    expect(getByTestId('prev-icon')).toBeInTheDocument()
+    expect(getByTestId('next-icon')).toBeInTheDocument()
+  })
+})
