@@ -140,7 +140,7 @@
 
 .a63-NavigationMenu-positioner {
   isolation: isolate;
-  z-index: var(--z-layer-menu, var(--z-layer-popover, 999));
+  z-index: var(--z-layer-menu, 960);
   width: var(--positioner-width);
   height: var(--positioner-height);
   max-width: var(--available-width);

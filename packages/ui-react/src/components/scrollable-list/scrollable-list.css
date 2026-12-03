@@ -88,7 +88,7 @@
 .a63-ScrollableList-control {
   position: absolute;
   top: 50%;
-  z-index: var(--z-layer-base, 1);
+  z-index: var(--z-layer-base, 10);
   display: flex;
   align-items: center;
   pointer-events: none;

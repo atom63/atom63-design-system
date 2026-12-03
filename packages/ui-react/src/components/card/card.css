@@ -441,6 +441,9 @@
   position: absolute;
   left: var(--a63-card-cursor-x, 50%);
   top: var(--a63-card-cursor-y, 50%);
+  /* A local order, not a page layer: it clears the card's media and link
+     overlay (z-index 10) and the overlays of neighbouring cards, and stays under
+     the overlay, popover and modal page layers. */
   z-index: 50;
   display: inline-flex;
   align-items: center;

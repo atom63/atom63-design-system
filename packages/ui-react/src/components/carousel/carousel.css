@@ -44,7 +44,7 @@
 /* ── Nav buttons (overlay-surface pills) ───────────────────────────────── */
 .a63-Carousel-nav {
   position: absolute;
-  z-index: var(--z-layer-base, 1);
+  z-index: var(--z-layer-base, 10);
   display: inline-flex;
   align-items: center;
   justify-content: center;

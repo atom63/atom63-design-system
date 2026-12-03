@@ -12,7 +12,7 @@
  */
 
 .a63-Tooltip-positioner {
-  z-index: var(--z-layer-tooltip, var(--z-layer-popover, 999));
+  z-index: var(--z-layer-tooltip, 980);
   width: var(--positioner-width);
   max-width: var(--available-width);
   height: var(--positioner-height);
