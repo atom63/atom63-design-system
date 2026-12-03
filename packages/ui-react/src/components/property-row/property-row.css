@@ -10,6 +10,7 @@
   --property-row-font-size: var(--a63-control-font-size-md);
 
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--property-row-gap);
   min-width: 0;
   color: var(--a63-text-primary);

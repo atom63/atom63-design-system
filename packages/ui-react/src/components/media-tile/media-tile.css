@@ -41,6 +41,7 @@
 
 .a63-MediaTile-button {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-column: 1 / -1;
   grid-row: 1;
   gap: var(--media-tile-padding);
@@ -82,6 +83,7 @@
 
 .a63-MediaTile-caption {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   /* Leave room for the actions, which sit over the caption's end. */
   padding-inline-end: var(--media-tile-actions-width, 0);
