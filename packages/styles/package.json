@@ -94,6 +94,10 @@
     "./z-layers": {
       "types": "./generated/z-layers.d.ts",
       "default": "./generated/z-layers.js"
+    },
+    "./motion": {
+      "types": "./generated/motion.d.ts",
+      "default": "./generated/motion.js"
     }
   },
   "files": [
@@ -105,7 +109,7 @@
     "*.css"
   ],
   "scripts": {
-    "generate:tokens": "node scripts/build-css-from-dtcg.mjs && node scripts/generate-token-manifest.mjs && node scripts/generate-role-bridges.mjs && node scripts/generate-figma-sync.mjs && node scripts/generate-z-layers.mjs",
+    "generate:tokens": "node scripts/build-css-from-dtcg.mjs && node scripts/generate-token-manifest.mjs && node scripts/generate-role-bridges.mjs && node scripts/generate-figma-sync.mjs && node scripts/generate-z-layers.mjs && node scripts/generate-motion.mjs",
     "check:tokens": "node scripts/check-token-manifest.mjs",
     "generate:roles": "node scripts/generate-role-bridges.mjs",
     "check:roles": "node scripts/generate-role-bridges.mjs --check",
@@ -115,6 +119,8 @@
     "check:figma": "node scripts/generate-figma-sync.mjs --check",
     "generate:z-layers": "node scripts/generate-z-layers.mjs",
     "check:z-layers": "node scripts/generate-z-layers.mjs --check",
+    "generate:motion": "node scripts/generate-motion.mjs",
+    "check:motion": "node scripts/generate-motion.mjs --check",
     "check:dtcg": "node scripts/build-css-from-dtcg.mjs --check",
     "tokens:apply": "node scripts/apply-token-patch.mjs"
   },

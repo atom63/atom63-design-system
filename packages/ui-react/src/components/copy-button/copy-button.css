@@ -18,7 +18,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .a63-CopyButton-icon,
   .a63-CopyButton-check {
-    transition: scale 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: scale var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);
   }
 
   .a63-CopyButton:active :is(.a63-CopyButton-icon, .a63-CopyButton-check) {
