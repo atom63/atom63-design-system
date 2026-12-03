@@ -100,3 +100,21 @@
   line-height: 0;
   vertical-align: baseline;
 }
+
+/* A touch target larger than what is drawn, the same one every Button has: an
+   invisible ::before centred on the element, at least --a63-control-min-target
+   on each side (44px on a touch screen, 24px with a fine pointer). Use it on a
+   product's own tappable element (a tile's check, a row action, a chip, an
+   icon link) so it meets the target without growing visually. The element must
+   be positioned (`relative` or `absolute`) and must not use its own ::before.
+   Keep about 8px between neighbouring targets so one tap cannot hit two. */
+@utility hit-area {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 50%;
+    min-width: var(--a63-control-min-target);
+    min-height: var(--a63-control-min-target);
+    translate: -50% -50%;
+  }
+}

@@ -12,7 +12,7 @@
 .a63-Command-backdrop {
   position: fixed;
   inset: 0;
-  z-index: var(--z-layer-scrim, 40);
+  z-index: var(--z-layer-scrim, 500);
   background: var(--a63-scrim);
   backdrop-filter: blur(2px);
   transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
@@ -25,7 +25,7 @@
 .a63-Command-viewport {
   position: fixed;
   inset: 0;
-  z-index: var(--z-layer-modal, 50);
+  z-index: var(--z-layer-modal, 600);
   display: flex;
   flex-direction: column;
   align-items: center;

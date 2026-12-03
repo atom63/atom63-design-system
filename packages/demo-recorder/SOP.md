@@ -10,7 +10,7 @@ rules and the checks live here.
 ## 0. Set up a project (once)
 
 ```bash
-npm i -D @atom63/demo-recorder@beta playwright tsx   # before the first npm publish: github:atom63/demo-recorder#<sha>
+pnpm add -D link:<path to>/packages/demo-recorder playwright tsx   # private: not on npm
 npx demo-recorder init          # demo.config.ts, demo/scenes.ts, .claude/skills/record-ui-demo/SKILL.md
 ```
 
