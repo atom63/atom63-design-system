@@ -4,20 +4,26 @@
   "maturity": "preview",
   "lists": {
     "sizes": ["sm", "md"],
+    "indicators": ["none", "check"],
+    "tones": ["neutral", "accent"],
     "slots": [
       "media-tile",
       "media-tile-button",
       "media-tile-media",
+      "media-tile-check",
+      "media-tile-corner",
       "media-tile-caption",
       "media-tile-label",
       "media-tile-description",
       "media-tile-actions"
     ],
-    "states": ["rest", "pressed", "disabled"],
+    "states": ["rest", "pressed", "muted", "disabled"],
     "visualArchetypes": ["toggle"]
   },
   "contract": {
     "defaultSize": "md",
+    "defaultIndicator": "none",
+    "defaultTone": "neutral",
     "sizes": {
       "$ref": "#/lists/sizes"
     },
@@ -29,6 +35,12 @@
     },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"
+    },
+    "indicators": {
+      "$ref": "#/lists/indicators"
+    },
+    "tones": {
+      "$ref": "#/lists/tones"
     }
   }
 }

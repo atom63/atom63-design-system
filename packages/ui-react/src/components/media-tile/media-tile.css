@@ -35,7 +35,8 @@
 }
 
 .a63-MediaTile:has(> .a63-MediaTile-button[data-pressed]) {
-  outline: var(--a63-control-border-width) solid var(--a63-text-secondary);
+  outline: var(--a63-control-border-width) solid
+    var(--media-tile-pressed-edge, var(--a63-text-secondary));
   outline-offset: calc(-1 * var(--a63-control-border-width));
 }
 
@@ -68,6 +69,7 @@
 }
 
 .a63-MediaTile-media {
+  position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: var(--media-tile-aspect, 1);
@@ -115,4 +117,99 @@
   align-items: center;
   gap: var(--a63-space-0_5);
   padding: var(--media-tile-padding);
+}
+
+/*
+ * Corner content sits over the picture's top-end corner, outside the button,
+ * so it can hold its own control. The caller draws it with on-media tokens.
+ */
+.a63-MediaTile-corner {
+  position: absolute;
+  inset-block-start: calc(var(--media-tile-padding) + var(--a63-space-1));
+  inset-inline-end: calc(var(--media-tile-padding) + var(--a63-space-1));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a63-space-1);
+  color: var(--a63-on-media-foreground);
+}
+
+/*
+ * The check: a circle over the picture's top-start corner, drawn with the
+ * on-media tokens so it holds on any picture. At rest it is an empty ring on a
+ * light shade; pressed, it fills (a dark plate in the neutral tone, the accent
+ * in the accent tone) and shows its icon. It is decorative: the tile's button
+ * already reports aria-pressed.
+ */
+.a63-MediaTile-check {
+  --media-tile-check-size: 1.5rem;
+  --media-tile-check-fill: var(--a63-on-media-surface);
+  --media-tile-check-foreground: var(--a63-on-media-foreground);
+
+  position: absolute;
+  inset-block-start: var(--a63-space-1_5);
+  inset-inline-start: var(--a63-space-1_5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--media-tile-check-size);
+  block-size: var(--media-tile-check-size);
+  border: var(--a63-control-border-width) solid var(--a63-on-media-ring);
+  border-radius: var(--radius-full);
+  background-color: var(--a63-on-media-veil-strong);
+  color: var(--media-tile-check-foreground);
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-MediaTile[data-size='sm'] .a63-MediaTile-check {
+  --media-tile-check-size: 1.25rem;
+
+  inset-block-start: var(--a63-space-1);
+  inset-inline-start: var(--a63-space-1);
+}
+
+.a63-MediaTile-check > svg {
+  inline-size: 70%;
+  block-size: 70%;
+  opacity: 0;
+  transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-MediaTile-button[data-pressed] .a63-MediaTile-check {
+  background-color: var(--media-tile-check-fill);
+}
+
+.a63-MediaTile-button[data-pressed] .a63-MediaTile-check > svg {
+  opacity: 1;
+}
+
+/* Accent tone: the pressed edge and the filled check take the selection accent. */
+.a63-MediaTile[data-tone='accent'] {
+  --media-tile-pressed-edge: var(--a63-selection-accent, var(--a63-action-primary));
+}
+
+.a63-MediaTile[data-tone='accent'] .a63-MediaTile-check {
+  --media-tile-check-fill: var(--a63-selection-accent, var(--a63-action-primary));
+  --media-tile-check-foreground: var(--a63-action-primary-foreground);
+}
+
+/* Muted: a tile set aside. The picture fades and loses its colour; the tile stays pressable. */
+.a63-MediaTile-media > :not(.a63-MediaTile-check) {
+  transition:
+    filter var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-MediaTile[data-muted] .a63-MediaTile-media > :not(.a63-MediaTile-check) {
+  filter: grayscale(1);
+  opacity: var(--a63-action-disabled-opacity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-MediaTile-check,
+  .a63-MediaTile-check > svg,
+  .a63-MediaTile-media > * {
+    transition: none;
+  }
 }

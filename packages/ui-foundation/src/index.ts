@@ -837,16 +837,20 @@ export type {
 } from './components/marquee/marquee-contract'
 export {
   mediaTileContract,
+  mediaTileIndicators,
   mediaTileSizes,
   mediaTileSlots,
   mediaTileStates,
+  mediaTileTones,
   mediaTileVisualArchetypes,
 } from './components/media-tile/media-tile-contract'
 export type {
   MediaTileContract,
+  MediaTileIndicator,
   MediaTileSize,
   MediaTileSlot,
   MediaTileState,
+  MediaTileTone,
   MediaTileVisualArchetype,
 } from './components/media-tile/media-tile-contract'
 export {

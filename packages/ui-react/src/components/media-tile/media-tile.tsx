@@ -1,7 +1,13 @@
 'use client'
 
-import { type MediaTileSize, mediaTileContract } from '@atom63/ui-foundation'
+import {
+  type MediaTileIndicator,
+  type MediaTileSize,
+  type MediaTileTone,
+  mediaTileContract,
+} from '@atom63/ui-foundation'
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
+import { Check } from 'lucide-react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
@@ -15,6 +21,25 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
   description?: React.ReactNode
   /** Small actions beside the caption, outside the button: view, save, more. */
   actions?: React.ReactNode
+  /**
+   * Content over the picture's top-end corner, outside the button: a duration,
+   * a badge or a small on-media action. Draw it with the `--a63-on-media-*` tokens.
+   */
+  corner?: React.ReactNode
+  /**
+   * `check` draws an on-media check over the picture's top-start corner, filled
+   * when the tile is pressed: for picking several pictures from a grid. Default `none`.
+   */
+  indicator?: MediaTileIndicator
+  /** Replaces the check's icon. Default: lucide `Check`. */
+  checkIcon?: React.ReactNode
+  /**
+   * The colour of the pressed edge and the check. `neutral` by default; `accent`
+   * only when the selection is one of the view's one or two accent cues.
+   */
+  tone?: MediaTileTone
+  /** Dims the picture, for a tile set aside (rejected, hidden) that stays pressable. */
+  muted?: boolean
   /** Whether this is the chosen tile. Uncontrolled when left out. */
   pressed?: boolean
   defaultPressed?: boolean
@@ -31,6 +56,8 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
  * caption are one toggle button (aria-pressed); actions sit beside the caption
  * outside it, so each stays its own control. The tile has a muted fill and no
  * border; the chosen one gets a single neutral edge, not an accent.
+ * `indicator="check"` adds an on-media check for multi-select grids, and
+ * `muted` dims a tile that was set aside without disabling it.
  */
 export function MediaTile({
   media,
@@ -40,6 +67,11 @@ export function MediaTile({
   pressed,
   defaultPressed,
   onPressedChange,
+  corner,
+  indicator = mediaTileContract.defaultIndicator,
+  checkIcon,
+  tone = mediaTileContract.defaultTone,
+  muted = false,
   aspectRatio = 1,
   size = mediaTileContract.defaultSize,
   disabled = false,
@@ -51,7 +83,9 @@ export function MediaTile({
     <div
       className={cn('a63-MediaTile', className)}
       data-disabled={disabled || undefined}
+      data-muted={muted || undefined}
       data-size={size}
+      data-tone={tone === 'neutral' ? undefined : tone}
       data-slot="media-tile"
       style={{ '--media-tile-aspect': String(aspectRatio), ...style } as React.CSSProperties}
       {...props}
@@ -66,6 +100,11 @@ export function MediaTile({
       >
         <span className="a63-MediaTile-media" data-slot="media-tile-media">
           {media}
+          {indicator === 'check' ? (
+            <span aria-hidden className="a63-MediaTile-check" data-slot="media-tile-check">
+              {checkIcon ?? <Check absoluteStrokeWidth strokeWidth={2.5} />}
+            </span>
+          ) : null}
         </span>
         <span className="a63-MediaTile-caption" data-slot="media-tile-caption">
           <span className="a63-MediaTile-label" data-slot="media-tile-label">
@@ -78,6 +117,11 @@ export function MediaTile({
           ) : null}
         </span>
       </TogglePrimitive>
+      {corner ? (
+        <span className="a63-MediaTile-corner" data-slot="media-tile-corner">
+          {corner}
+        </span>
+      ) : null}
       {actions ? (
         <span className="a63-MediaTile-actions" data-slot="media-tile-actions">
           {actions}
