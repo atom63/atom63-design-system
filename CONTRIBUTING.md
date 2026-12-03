@@ -211,6 +211,15 @@ step.
   `RadioItem`); a part that draws several names each `<role>Icon` (`scrollUpIcon`,
   `incrementIcon`, `sendIcon`). Each prop documents its default. Never hard-wire an ATOM63
   brand icon.
+- **Built-in words come from `useUILabels()`.** A name or hidden text a component adds on its own
+  (a close button, "Next slide", "Loading") is a key of `UILabels` in
+  `packages/ui-react/src/labels.tsx`, with its English default there. Read it with
+  `useUILabels()`, and keep a per-instance prop (`label`, `aria-label`, `children`) that wins
+  over it. Never write an English string into a component's markup.
+- **`render`, not `asChild`.** A part that renders as another element takes `render`. `asChild`
+  remains only on Drawer and Sidebar parts, deprecated.
+- **Icon-only controls need a name.** Button warns in the console when an `icon-*` size renders
+  without an `aria-label`, an `aria-labelledby` or text inside it.
 
 ## Adding an accessibility pattern contract
 

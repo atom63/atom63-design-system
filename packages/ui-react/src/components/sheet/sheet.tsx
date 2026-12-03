@@ -13,6 +13,7 @@ import { X } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import { Button } from '../button'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area'
@@ -171,6 +172,7 @@ export function SheetPopup({
   portalProps,
   ...props
 }: SheetPopupProps): React.ReactElement {
+  const labels = useUILabels()
   const modal = React.useContext(SheetModalContext)
   return (
     <SheetPortal {...portalProps}>
@@ -187,7 +189,7 @@ export function SheetPopup({
           {children}
           {showCloseButton && (
             <SheetPrimitive.Close
-              aria-label="Close"
+              aria-label={labels.close}
               className="a63-Sheet-close-button"
               data-slot="sheet-close-button"
               render={<Button size="icon" variant="ghost" />}

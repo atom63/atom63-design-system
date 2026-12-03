@@ -8,6 +8,7 @@ import {
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import {
   InputGroup,
   InputGroupAddon,
@@ -54,7 +55,7 @@ function ClearIcon() {
 export function SearchField({
   autoComplete = 'off',
   className,
-  clearLabel = 'Clear search',
+  clearLabel,
   defaultValue = '',
   disabled,
   endAddon,
@@ -69,6 +70,7 @@ export function SearchField({
   variant = searchFieldContract.defaultVariant,
   ...props
 }: SearchFieldProps): React.ReactElement {
+  const labels = useUILabels()
   const inputRef = React.useRef<HTMLInputElement | null>(null)
   const setInputRef = React.useCallback(
     (node: HTMLInputElement | null) => {
@@ -124,7 +126,7 @@ export function SearchField({
       {currentValue.length > 0 && !disabled ? (
         <InputGroupAddon align="inline-end">
           <InputGroupButton
-            aria-label={clearLabel}
+            aria-label={clearLabel ?? labels.clearSearch}
             data-slot="search-field-clear"
             onClick={() => {
               updateValue('')
