@@ -2182,6 +2182,96 @@
      ]
     },
     {
+     "name": "AtomStep",
+     "kind": "struct",
+     "declaration": "struct AtomStep",
+     "source": "packages/ui-ios/Sources/Atom63UI/AtomSteps.swift",
+     "summary": "One step of an `AtomSteps` sequence.",
+     "component": null,
+     "members": [
+      {
+       "name": "init(_:state:)",
+       "kind": "init",
+       "declaration": "init(_ label: String, state: AtomStepState)"
+      },
+      {
+       "name": "label",
+       "kind": "property",
+       "declaration": "var label: String"
+      },
+      {
+       "name": "state",
+       "kind": "property",
+       "declaration": "var state: AtomStepState"
+      }
+     ]
+    },
+    {
+     "name": "AtomSteps",
+     "kind": "struct",
+     "declaration": "struct AtomSteps",
+     "source": "packages/ui-ios/Sources/Atom63UI/AtomSteps.swift",
+     "summary": "Where a task stands in a short, fixed sequence of steps: which are done, which one is current and which are still to do. Mirrors `Steps` in `@atom63/ui-react`; the shared intent lives in the cross-renderer contract. For a continuous amount, use `AtomProgressView`.",
+     "component": "steps",
+     "members": [
+      {
+       "name": "init(_:variant:tone:)",
+       "kind": "init",
+       "declaration": "init(_ steps: [AtomStep], variant: AtomStepsVariant = .segments, tone: AtomTrackTone = .neutral)"
+      },
+      {
+       "name": "body",
+       "kind": "property",
+       "declaration": "var body: some View { get }"
+      }
+     ]
+    },
+    {
+     "name": "AtomStepState",
+     "kind": "enum",
+     "declaration": "enum AtomStepState",
+     "source": "packages/ui-ios/Sources/Atom63UI/AtomSteps.swift",
+     "summary": "Where a step stands in an `AtomSteps` sequence. Mirrors `StepState` in `@atom63/ui-foundation`.",
+     "component": null,
+     "members": [
+      {
+       "name": "done",
+       "kind": "enum.case",
+       "declaration": "case done"
+      },
+      {
+       "name": "todo",
+       "kind": "enum.case",
+       "declaration": "case todo"
+      },
+      {
+       "name": "current",
+       "kind": "enum.case",
+       "declaration": "case current"
+      }
+     ]
+    },
+    {
+     "name": "AtomStepsVariant",
+     "kind": "enum",
+     "declaration": "enum AtomStepsVariant",
+     "source": "packages/ui-ios/Sources/Atom63UI/AtomSteps.swift",
+     "summary": "How `AtomSteps` draws its steps. Mirrors `StepsVariant` in `@atom63/ui-foundation`.",
+     "component": null,
+     "members": [
+      {
+       "name": "labelled",
+       "kind": "enum.case",
+       "declaration": "case labelled"
+      },
+      {
+       "name": "segments",
+       "kind": "enum.case",
+       "declaration": "case segments"
+      }
+     ]
+    },
+    {
      "name": "AtomSurface",
      "kind": "enum",
      "declaration": "enum AtomSurface",
