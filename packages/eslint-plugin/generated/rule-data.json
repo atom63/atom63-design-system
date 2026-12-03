@@ -222,6 +222,7 @@
     "--a63-control-shadow-tint",
     "--a63-control-text-shadow",
     "--a63-density-scale",
+    "--a63-drawer-gutter",
     "--a63-editable-font-size-min",
     "--a63-elevation-1",
     "--a63-elevation-2",
@@ -330,6 +331,7 @@
     "--a63-overlay-highlight",
     "--a63-overlay-highlight-opacity",
     "--a63-overlay-inner-shadow",
+    "--a63-overlay-inset-bottom",
     "--a63-overlay-shadow",
     "--a63-overlay-texture-blend",
     "--a63-overlay-texture-image",
@@ -2142,6 +2144,9 @@
     "--a63-density-scale": {
       "tier": "public"
     },
+    "--a63-drawer-gutter": {
+      "tier": "public"
+    },
     "--a63-editable-font-size-min": {
       "tier": "internal"
     },
@@ -2383,6 +2388,9 @@
     },
     "--a63-overlay-inner-shadow": {
       "tier": "internal"
+    },
+    "--a63-overlay-inset-bottom": {
+      "tier": "public"
     },
     "--a63-overlay-shadow": {
       "tier": "internal"

@@ -173,7 +173,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // and their width hook) take it to 116.2, so it moves to 117.
 // The appearance panel's colour sliders (ColorSliderControl and
 // ColorRangeControl) take it to 117.0, so it moves to 118.
-const gzipBudgetBytes = 118 * 1024
+// Prose and FileDropzone (two new components; Prose's scroll-focus observer
+// and FileDropzone's drag handling and accept filter) take it to 118.6-118.9,
+// so it moves to 120.
+const gzipBudgetBytes = 120 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

@@ -36,11 +36,11 @@
 .a63-Drawer-viewport {
   /* Screen edge the sheet must never occupy, so a top/bottom drawer always
      leaves the opposite edge visible. Reserved as viewport padding below.
-     The public slot is --a63-drawer-gutter: DrawerContent's `gutter` prop sets
-     it on this one viewport, and a theme or :root can set it for every drawer.
-     It is read here rather than declared, so either of those wins. The resolved
-     value stays readable as --a63-drawer-viewport-gutter, so a host sizing its
-     own sheet can subtract it instead of guessing at it. */
+     The public token is --a63-drawer-gutter (6rem at :root): DrawerContent's
+     `gutter` prop sets it on this one viewport, and a theme or :root can set it
+     for every drawer. A host sizing its own sheet reads --a63-drawer-gutter.
+     --a63-drawer-viewport-gutter is the older name of the resolved value, kept
+     for hosts that already read it. */
   --a63-drawer-viewport-gutter: var(--a63-drawer-gutter, 6rem);
   position: fixed;
   inset: 0;
@@ -63,7 +63,7 @@
 
 .a63-Drawer-viewport[data-side='top'] {
   grid-template-rows: auto 1fr;
-  padding-bottom: var(--a63-drawer-viewport-gutter);
+  padding-bottom: max(var(--a63-drawer-viewport-gutter), var(--a63-overlay-inset-bottom, 0px));
 }
 
 .a63-Drawer-viewport[data-side='bottom'] {
@@ -149,7 +149,9 @@
 .a63-Drawer-content[data-side='bottom'] {
   grid-row-start: 2;
   max-height: min(80dvh, calc(var(--a63-viewport-height, 100vh) - var(--a63-safe-area-top, 0px)));
-  padding-bottom: var(--a63-safe-area-bottom, 0px);
+  /* The sheet reaches the bottom edge; its content stops above the home
+     indicator and above persistent bottom chrome (--a63-overlay-inset-bottom). */
+  padding-bottom: max(var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
   border-radius: var(--a63-overlay-radius, var(--radius-2xl))
     var(--a63-overlay-radius, var(--radius-2xl)) 0 0;
   transform-origin: bottom;
@@ -163,6 +165,7 @@
   width: min(calc(100% - 3rem), 24rem);
   min-height: 100%;
   padding-right: var(--a63-safe-area-right, 0px);
+  padding-bottom: var(--a63-overlay-inset-bottom, 0px);
   transform-origin: right;
   --a63-drawer-closed-transform: translate3d(calc(100% + 2px), 0, 0);
   --a63-drawer-translate-x: var(--drawer-swipe-movement-x, 0px);
@@ -172,6 +175,7 @@
   width: min(calc(100% - 3rem), 24rem);
   min-height: 100%;
   padding-left: var(--a63-safe-area-left, 0px);
+  padding-bottom: var(--a63-overlay-inset-bottom, 0px);
   transform-origin: left;
   --a63-drawer-closed-transform: translate3d(calc(-100% - 2px), 0, 0);
   --a63-drawer-translate-x: var(--drawer-swipe-movement-x, 0px);
