@@ -64,10 +64,10 @@
   ],
   "summary": {
     "sourceFiles": 59,
-    "declarations": 2354,
-    "uniqueCssVariables": 1231,
-    "figmaMappedDeclarations": 2276,
-    "publicCssVariables": 169
+    "declarations": 2356,
+    "uniqueCssVariables": 1233,
+    "figmaMappedDeclarations": 2278,
+    "publicCssVariables": 171
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -514,6 +514,10 @@
       "group": "scale",
       "description": "Scales control heights and padding. Set it through the density axis."
     },
+    "--a63-drawer-gutter": {
+      "group": "overlay-placement",
+      "description": "How far a top or bottom drawer stops short of the opposite screen edge (6rem). DrawerContent's gutter prop sets it for one drawer."
+    },
     "--a63-elevation-1": {
       "group": "elevation",
       "description": "A resting surface on the page: an outlined card or panel.",
@@ -677,6 +681,10 @@
       "group": "elevation",
       "description": "The top-edge highlight a glassy theme draws inside a floating surface; none in other themes.",
       "readOnly": true
+    },
+    "--a63-overlay-inset-bottom": {
+      "group": "overlay-placement",
+      "description": "Room at the bottom of the viewport that dialogs, alert dialogs, sheets and drawers keep clear of: the height of a dock or player bar that stays on screen above them, including its gap. 0 by default."
     },
     "--a63-safe-area-bottom": {
       "group": "environment",
@@ -10701,6 +10709,21 @@
       "scope": ":root"
     },
     {
+      "name": "a63-drawer-gutter",
+      "cssVar": "--a63-drawer-gutter",
+      "type": "dimension",
+      "value": "6rem",
+      "sourceFile": "packages/styles/src/contracts/overlay.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "drawer/gutter"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root"
+    },
+    {
       "name": "a63-editable-font-size-min",
       "cssVar": "--a63-editable-font-size-min",
       "type": "typography",
@@ -12599,6 +12622,21 @@
       },
       "lifecycle": "preview",
       "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-overlay-inset-bottom",
+      "cssVar": "--a63-overlay-inset-bottom",
+      "type": "dimension",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/contracts/overlay.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "overlay/inset/bottom"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "file-dropzone",
+  "maturity": "preview",
+  "lists": {
+    "orientations": ["vertical", "horizontal"],
+    "states": ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"],
+    "slots": [
+      "file-dropzone",
+      "file-dropzone-icon",
+      "file-dropzone-label",
+      "file-dropzone-description",
+      "file-dropzone-input"
+    ],
+    "visualArchetypes": ["field"]
+  },
+  "contract": {
+    "defaultOrientation": "vertical",
+    "orientations": {
+      "$ref": "#/lists/orientations"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

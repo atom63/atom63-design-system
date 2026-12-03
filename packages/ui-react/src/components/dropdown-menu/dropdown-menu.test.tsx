@@ -55,6 +55,47 @@ describe('DropdownMenu', () => {
     expect(document.querySelector('[data-slot="dropdown-menu-shortcut"]')).not.toBeNull()
   })
 
+  it('leaves the neutral tone unmarked and writes data-tone for the accent tone', () => {
+    const { unmount } = render(<Example />)
+    expect(document.querySelector('[data-slot="dropdown-menu-content"]')).not.toHaveAttribute(
+      'data-tone'
+    )
+    unmount()
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent tone="primary">
+          <DropdownMenuItem>Copy</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+    // `primary` is the earlier name of `accent`.
+    expect(document.querySelector('[data-slot="dropdown-menu-content"]')).toHaveAttribute(
+      'data-tone',
+      'accent'
+    )
+  })
+
+  it('opens a submenu in the tone of its parent', () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent tone="accent">
+          <DropdownMenuSub defaultOpen>
+            <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Nested</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+    expect(document.querySelector('[data-slot="dropdown-menu-sub-content"]')).toHaveAttribute(
+      'data-tone',
+      'accent'
+    )
+  })
+
   it('reflects the item variant', () => {
     render(<Example />)
     const destructive = screen.getByText('Delete')
