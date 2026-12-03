@@ -3147,17 +3147,9 @@
         "$type": "number",
         "$value": -1
       },
-      "boot": {
-        "$type": "number",
-        "$value": 1100
-      },
       "default": {
         "$type": "number",
         "$value": 0
-      },
-      "dock": {
-        "$type": "number",
-        "$value": 900
       },
       "drawer": {
         "$type": "number",
@@ -3171,14 +3163,6 @@
         "$type": "number",
         "$value": 50
       },
-      "launcher": {
-        "$type": "number",
-        "$value": 450
-      },
-      "lock": {
-        "$type": "number",
-        "$value": 1000
-      },
       "menu": {
         "$type": "number",
         "$value": 960
@@ -3190,20 +3174,6 @@
       "overlay": {
         "$type": "number",
         "$value": 990
-      },
-      "overview": {
-        "backdrop": {
-          "$type": "number",
-          "$value": 905
-        },
-        "label": {
-          "$type": "number",
-          "$value": 940
-        },
-        "window": {
-          "$type": "number",
-          "$value": 910
-        }
       },
       "popover": {
         "$type": "number",
@@ -3217,19 +3187,9 @@
         "$type": "number",
         "$value": 500
       },
-      "snap": {
-        "preview": {
-          "$type": "number",
-          "$value": 390
-        }
-      },
       "sticky": {
         "$type": "number",
         "$value": 20
-      },
-      "switcher": {
-        "$type": "number",
-        "$value": 950
       },
       "toast": {
         "$type": "number",
@@ -3238,20 +3198,6 @@
       "tooltip": {
         "$type": "number",
         "$value": 980
-      },
-      "window": {
-        "$root": {
-          "$type": "number",
-          "$value": 300
-        },
-        "ceiling": {
-          "$type": "number",
-          "$value": 399
-        },
-        "overlay": {
-          "$type": "number",
-          "$value": 40
-        }
       }
     }
   }

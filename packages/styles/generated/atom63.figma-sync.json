@@ -4,7 +4,7 @@
   "derivedFrom": "packages/styles/generated/atom63.tokens.json",
   "summary": {
     "collections": 14,
-    "variables": 1176,
+    "variables": 1164,
     "aliasValues": 816,
     "skipped": 545,
     "computed": 66
@@ -15221,18 +15221,6 @@
           "scopes": []
         },
         {
-          "name": "z/layer/boot",
-          "token": "--z-layer-boot",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 1100
-            }
-          },
-          "codeSyntax": "var(--z-layer-boot)",
-          "scopes": []
-        },
-        {
           "name": "z/layer/default",
           "token": "--z-layer-default",
           "type": "FLOAT",
@@ -15242,18 +15230,6 @@
             }
           },
           "codeSyntax": "var(--z-layer-default)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/dock",
-          "token": "--z-layer-dock",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 900
-            }
-          },
-          "codeSyntax": "var(--z-layer-dock)",
           "scopes": []
         },
         {
@@ -15293,30 +15269,6 @@
           "scopes": []
         },
         {
-          "name": "z/layer/launcher",
-          "token": "--z-layer-launcher",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 450
-            }
-          },
-          "codeSyntax": "var(--z-layer-launcher)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/lock",
-          "token": "--z-layer-lock",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 1000
-            }
-          },
-          "codeSyntax": "var(--z-layer-lock)",
-          "scopes": []
-        },
-        {
           "name": "z/layer/menu",
           "token": "--z-layer-menu",
           "type": "FLOAT",
@@ -15350,42 +15302,6 @@
             }
           },
           "codeSyntax": "var(--z-layer-overlay)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/overview/backdrop",
-          "token": "--z-layer-overview-backdrop",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 905
-            }
-          },
-          "codeSyntax": "var(--z-layer-overview-backdrop)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/overview/label",
-          "token": "--z-layer-overview-label",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 940
-            }
-          },
-          "codeSyntax": "var(--z-layer-overview-label)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/overview/window",
-          "token": "--z-layer-overview-window",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 910
-            }
-          },
-          "codeSyntax": "var(--z-layer-overview-window)",
           "scopes": []
         },
         {
@@ -15425,18 +15341,6 @@
           "scopes": []
         },
         {
-          "name": "z/layer/snap/preview",
-          "token": "--z-layer-snap-preview",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 390
-            }
-          },
-          "codeSyntax": "var(--z-layer-snap-preview)",
-          "scopes": []
-        },
-        {
           "name": "z/layer/sticky",
           "token": "--z-layer-sticky",
           "type": "FLOAT",
@@ -15446,18 +15350,6 @@
             }
           },
           "codeSyntax": "var(--z-layer-sticky)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/switcher",
-          "token": "--z-layer-switcher",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 950
-            }
-          },
-          "codeSyntax": "var(--z-layer-switcher)",
           "scopes": []
         },
         {
@@ -15482,42 +15374,6 @@
             }
           },
           "codeSyntax": "var(--z-layer-tooltip)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/window",
-          "token": "--z-layer-window",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 300
-            }
-          },
-          "codeSyntax": "var(--z-layer-window)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/window/ceiling",
-          "token": "--z-layer-window-ceiling",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 399
-            }
-          },
-          "codeSyntax": "var(--z-layer-window-ceiling)",
-          "scopes": []
-        },
-        {
-          "name": "z/layer/window/overlay",
-          "token": "--z-layer-window-overlay",
-          "type": "FLOAT",
-          "values": {
-            "Value": {
-              "value": 40
-            }
-          },
-          "codeSyntax": "var(--z-layer-window-overlay)",
           "scopes": []
         }
       ]

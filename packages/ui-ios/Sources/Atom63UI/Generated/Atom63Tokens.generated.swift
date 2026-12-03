@@ -135,6 +135,180 @@ public enum AtomTokens {
         public static let widgetBorder = AtomDynamicColor(light: AtomColorComponents(red: 0.909804, green: 0.909804, blue: 0.909804, opacity: 1), dark: AtomColorComponents(red: 0.227451, green: 0.227451, blue: 0.227451, opacity: 1))
         /// --a63-widget-rim-color
         public static let widgetRim = AtomDynamicColor(light: AtomColorComponents(red: 0.909804, green: 0.909804, blue: 0.909804, opacity: 1), dark: AtomColorComponents(red: 0.227451, green: 0.227451, blue: 0.227451, opacity: 1))
+        /// --a63-text-warning
+        public static let textWarning = AtomDynamicColor(light: AtomColorComponents(red: 0.364706, green: 0.164706, blue: 0, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.784314, blue: 0.388235, opacity: 1))
+        /// --a63-text-success
+        public static let textSuccess = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.4, blue: 0.207843, opacity: 1), dark: AtomColorComponents(red: 0.462745, green: 0.917647, blue: 0.678431, opacity: 1))
+        /// --a63-text-info
+        public static let textInfo = AtomDynamicColor(light: AtomColorComponents(red: 0.082353, green: 0.247059, blue: 0.568627, opacity: 1), dark: AtomColorComponents(red: 0.552941, green: 0.760784, blue: 1, opacity: 1))
+        /// --a63-surface-control-hover
+        public static let surfaceControlHover = AtomDynamicColor(light: AtomColorComponents(red: 0.909804, green: 0.909804, blue: 0.909804, opacity: 0.8), dark: AtomColorComponents(red: 0.227451, green: 0.227451, blue: 0.227451, opacity: 0.8))
+        /// --a63-selected-background
+        public static let selectedBackground = AtomDynamicColor(light: AtomColorComponents(red: 0.941176, green: 0.941176, blue: 0.941176, opacity: 1), dark: AtomColorComponents(red: 0.133333, green: 0.133333, blue: 0.133333, opacity: 1))
+        /// --a63-selected-foreground
+        public static let selectedForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.12549, green: 0.12549, blue: 0.12549, opacity: 1), dark: AtomColorComponents(red: 0.933333, green: 0.933333, blue: 0.933333, opacity: 1))
+        /// --a63-status-info-foreground
+        public static let statusInfoForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.966718, green: 0.98156, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.034602, green: 0.044008, blue: 0.060799, opacity: 1))
+        /// --a63-status-success-foreground
+        public static let statusSuccessForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.032973, green: 0.048009, blue: 0.038035, opacity: 1), dark: AtomColorComponents(red: 0.031373, green: 0.048568, blue: 0.037995, opacity: 1))
+        /// --a63-status-warning-foreground
+        public static let statusWarningForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.053612, green: 0.041074, blue: 0.029855, opacity: 1), dark: AtomColorComponents(red: 0.054112, green: 0.041215, blue: 0.027188, opacity: 1))
+        /// --a63-chart-1
+        public static let chart1 = AtomDynamicColor(light: AtomColorComponents(red: 0.019608, green: 0.364706, blue: 0.823529, opacity: 1), dark: AtomColorComponents(red: 0.462745, green: 0.74902, blue: 1, opacity: 1))
+        /// --a63-chart-2
+        public static let chart2 = AtomDynamicColor(light: AtomColorComponents(red: 0.780881, green: 0.3618, blue: 0.167442, opacity: 1), dark: AtomColorComponents(red: 0.992936, green: 0.551494, blue: 0.478817, opacity: 1))
+        /// --a63-chart-3
+        public static let chart3 = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.523292, blue: 0.484518, opacity: 1), dark: AtomColorComponents(red: 0.072759, green: 0.722045, blue: 0.599749, opacity: 1))
+        /// --a63-chart-4
+        public static let chart4 = AtomDynamicColor(light: AtomColorComponents(red: 0.471677, green: 0.513338, blue: 0, opacity: 1), dark: AtomColorComponents(red: 0.832528, green: 0.78138, blue: 0.357068, opacity: 1))
+        /// --a63-chart-5
+        public static let chart5 = AtomDynamicColor(light: AtomColorComponents(red: 0.579664, green: 0.220036, blue: 0.548836, opacity: 1), dark: AtomColorComponents(red: 0.747757, green: 0.468924, blue: 0.827728, opacity: 1))
+        /// --a63-brand-200
+        public static let brand200 = AtomDynamicColor(light: AtomColorComponents(red: 0.74902, green: 0.917647, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.74902, green: 0.917647, blue: 1, opacity: 1))
+        /// --a63-brand-300
+        public static let brand300 = AtomDynamicColor(light: AtomColorComponents(red: 0.615686, green: 0.847059, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.615686, green: 0.847059, blue: 1, opacity: 1))
+        /// --a63-brand-400
+        public static let brand400 = AtomDynamicColor(light: AtomColorComponents(red: 0.462745, green: 0.74902, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.462745, green: 0.74902, blue: 1, opacity: 1))
+        /// --a63-brand-600
+        public static let brand600 = AtomDynamicColor(light: AtomColorComponents(red: 0.019608, green: 0.364706, blue: 0.823529, opacity: 1), dark: AtomColorComponents(red: 0.019608, green: 0.364706, blue: 0.823529, opacity: 1))
+        /// --a63-brand-900
+        public static let brand900 = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.015686, blue: 0.25098, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.015686, blue: 0.25098, opacity: 1))
+        /// --a63-brand-950
+        public static let brand950 = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0, blue: 0.117647, opacity: 1), dark: AtomColorComponents(red: 0, green: 0, blue: 0.117647, opacity: 1))
+        /// --a63-media-surface
+        public static let mediaSurface = AtomDynamicColor(light: AtomColorComponents(red: 0.098039, green: 0.098039, blue: 0.098039, opacity: 1), dark: AtomColorComponents(red: 0.098039, green: 0.098039, blue: 0.098039, opacity: 1))
+        /// --a63-category-amber
+        public static let categoryAmber = AtomDynamicColor(light: AtomColorComponents(red: 0.952941, green: 0.623529, blue: 0, opacity: 1), dark: AtomColorComponents(red: 0.952941, green: 0.623529, blue: 0, opacity: 1))
+        /// --a63-category-amber-subtle
+        public static let categoryAmberSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.952941, green: 0.623529, blue: 0, opacity: 0.14), dark: AtomColorComponents(red: 0.952941, green: 0.623529, blue: 0, opacity: 0.14))
+        /// --a63-category-amber-subtle-foreground
+        public static let categoryAmberSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.364706, green: 0.164706, blue: 0, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.784314, blue: 0.388235, opacity: 1))
+        /// --a63-category-blue
+        public static let categoryBlue = AtomDynamicColor(light: AtomColorComponents(red: 0.169184, green: 0.498083, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.169184, green: 0.498083, blue: 1, opacity: 1))
+        /// --a63-category-blue-subtle
+        public static let categoryBlueSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.169184, green: 0.498083, blue: 1, opacity: 0.14), dark: AtomColorComponents(red: 0.169184, green: 0.498083, blue: 1, opacity: 0.14))
+        /// --a63-category-blue-subtle-foreground
+        public static let categoryBlueSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.077831, green: 0.279166, blue: 0.901828, opacity: 1), dark: AtomColorComponents(red: 0.315659, green: 0.635627, blue: 1, opacity: 1))
+        /// --a63-category-cyan
+        public static let categoryCyan = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.721907, blue: 0.857391, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.721907, blue: 0.857391, opacity: 1))
+        /// --a63-category-cyan-subtle
+        public static let categoryCyanSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.721907, blue: 0.857391, opacity: 0.14), dark: AtomColorComponents(red: 0, green: 0.721907, blue: 0.857391, opacity: 0.14))
+        /// --a63-category-cyan-subtle-foreground
+        public static let categoryCyanSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.371194, blue: 0.471279, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.8274, blue: 0.951024, opacity: 1))
+        /// --a63-category-emerald
+        public static let categoryEmerald = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.73882, blue: 0.489317, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.73882, blue: 0.489317, opacity: 1))
+        /// --a63-category-emerald-subtle
+        public static let categoryEmeraldSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.73882, blue: 0.489317, opacity: 0.14), dark: AtomColorComponents(red: 0, green: 0.73882, blue: 0.489317, opacity: 0.14))
+        /// --a63-category-emerald-subtle-foreground
+        public static let categoryEmeraldSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.377745, blue: 0.270598, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.832628, blue: 0.572383, opacity: 1))
+        /// --a63-category-fuchsia
+        public static let categoryFuchsia = AtomDynamicColor(light: AtomColorComponents(red: 0.883646, green: 0.165848, blue: 0.984563, opacity: 1), dark: AtomColorComponents(red: 0.883646, green: 0.165848, blue: 0.984563, opacity: 1))
+        /// --a63-category-fuchsia-subtle
+        public static let categoryFuchsiaSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.883646, green: 0.165848, blue: 0.984563, opacity: 0.14), dark: AtomColorComponents(red: 0.883646, green: 0.165848, blue: 0.984563, opacity: 0.14))
+        /// --a63-category-fuchsia-subtle-foreground
+        public static let categoryFuchsiaSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.658441, green: 0, blue: 0.717997, opacity: 1), dark: AtomColorComponents(red: 0.929883, green: 0.417619, blue: 1, opacity: 1))
+        /// --a63-category-gray
+        public static let categoryGray = AtomDynamicColor(light: AtomColorComponents(red: 0.415391, green: 0.447116, blue: 0.510532, opacity: 1), dark: AtomColorComponents(red: 0.415391, green: 0.447116, blue: 0.510532, opacity: 1))
+        /// --a63-category-gray-subtle
+        public static let categoryGraySubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.415391, green: 0.447116, blue: 0.510532, opacity: 0.14), dark: AtomColorComponents(red: 0.415391, green: 0.447116, blue: 0.510532, opacity: 0.14))
+        /// --a63-category-gray-subtle-foreground
+        public static let categoryGraySubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.211491, green: 0.255045, blue: 0.324728, opacity: 1), dark: AtomColorComponents(red: 0.599923, green: 0.63143, blue: 0.68527, opacity: 1))
+        /// --a63-category-green
+        public static let categoryGreen = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.787188, blue: 0.315656, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.787188, blue: 0.315656, opacity: 1))
+        /// --a63-category-green-subtle
+        public static let categoryGreenSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.787188, blue: 0.315656, opacity: 0.14), dark: AtomColorComponents(red: 0, green: 0.787188, blue: 0.315656, opacity: 0.14))
+        /// --a63-category-green-subtle-foreground
+        public static let categoryGreenSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.005464, green: 0.401495, blue: 0.188608, opacity: 1), dark: AtomColorComponents(red: 0.018048, green: 0.875349, blue: 0.44855, opacity: 1))
+        /// --a63-category-indigo
+        public static let categoryIndigo = AtomDynamicColor(light: AtomColorComponents(red: 0.38213, green: 0.371924, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.38213, green: 0.371924, blue: 1, opacity: 1))
+        /// --a63-category-indigo-subtle
+        public static let categoryIndigoSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.38213, green: 0.371924, blue: 1, opacity: 0.14), dark: AtomColorComponents(red: 0.38213, green: 0.371924, blue: 1, opacity: 0.14))
+        /// --a63-category-indigo-subtle-foreground
+        public static let categoryIndigoSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.264334, green: 0.176631, blue: 0.844884, opacity: 1), dark: AtomColorComponents(red: 0.487776, green: 0.526554, blue: 1, opacity: 1))
+        /// --a63-category-lime
+        public static let categoryLime = AtomDynamicColor(light: AtomColorComponents(red: 0.487136, green: 0.809953, blue: 0, opacity: 1), dark: AtomColorComponents(red: 0.487136, green: 0.809953, blue: 0, opacity: 1))
+        /// --a63-category-lime-subtle
+        public static let categoryLimeSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.487136, green: 0.809953, blue: 0, opacity: 0.14), dark: AtomColorComponents(red: 0.487136, green: 0.809953, blue: 0, opacity: 0.14))
+        /// --a63-category-lime-subtle-foreground
+        public static let categoryLimeSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.237149, green: 0.38809, blue: 0, opacity: 1), dark: AtomColorComponents(red: 0.602285, green: 0.901711, blue: 0, opacity: 1))
+        /// --a63-category-neutral
+        public static let categoryNeutral = AtomDynamicColor(light: AtomColorComponents(red: 0.451457, green: 0.451545, blue: 0.451553, opacity: 1), dark: AtomColorComponents(red: 0.451457, green: 0.451545, blue: 0.451553, opacity: 1))
+        /// --a63-category-neutral-subtle
+        public static let categoryNeutralSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.451457, green: 0.451545, blue: 0.451553, opacity: 0.14), dark: AtomColorComponents(red: 0.451457, green: 0.451545, blue: 0.451553, opacity: 0.14))
+        /// --a63-category-neutral-subtle-foreground
+        public static let categoryNeutralSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.250433, green: 0.250486, blue: 0.250491, opacity: 1), dark: AtomColorComponents(red: 0.630079, green: 0.630198, blue: 0.630209, opacity: 1))
+        /// --a63-category-orange
+        public static let categoryOrange = AtomDynamicColor(light: AtomColorComponents(red: 1, green: 0.410778, blue: 0, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.410778, blue: 0, opacity: 1))
+        /// --a63-category-orange-subtle
+        public static let categoryOrangeSubtle = AtomDynamicColor(light: AtomColorComponents(red: 1, green: 0.410778, blue: 0, opacity: 0.14), dark: AtomColorComponents(red: 1, green: 0.410778, blue: 0, opacity: 0.14))
+        /// --a63-category-orange-subtle-foreground
+        public static let categoryOrangeSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.624464, green: 0.176665, blue: 0, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.537064, blue: 0.014073, opacity: 1))
+        /// --a63-category-pink
+        public static let categoryPink = AtomDynamicColor(light: AtomColorComponents(red: 0.965758, green: 0.198214, blue: 0.604372, opacity: 1), dark: AtomColorComponents(red: 0.965758, green: 0.198214, blue: 0.604372, opacity: 1))
+        /// --a63-category-pink-subtle
+        public static let categoryPinkSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.965758, green: 0.198214, blue: 0.604372, opacity: 0.14), dark: AtomColorComponents(red: 0.965758, green: 0.198214, blue: 0.604372, opacity: 0.14))
+        /// --a63-category-pink-subtle-foreground
+        public static let categoryPinkSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.638573, green: 0, blue: 0.298074, opacity: 1), dark: AtomColorComponents(red: 0.985552, green: 0.392091, blue: 0.713915, opacity: 1))
+        /// --a63-category-purple
+        public static let categoryPurple = AtomDynamicColor(light: AtomColorComponents(red: 0.677871, green: 0.275996, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.677871, green: 0.275996, blue: 1, opacity: 1))
+        /// --a63-category-purple-subtle
+        public static let categoryPurpleSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.677871, green: 0.275996, blue: 1, opacity: 0.14), dark: AtomColorComponents(red: 0.677871, green: 0.275996, blue: 1, opacity: 0.14))
+        /// --a63-category-purple-subtle-foreground
+        public static let categoryPurpleSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.509884, green: 0, blue: 0.857309, opacity: 1), dark: AtomColorComponents(red: 0.759511, green: 0.479844, blue: 1, opacity: 1))
+        /// --a63-category-red
+        public static let categoryRed = AtomDynamicColor(light: AtomColorComponents(red: 0.982613, green: 0.171874, blue: 0.213126, opacity: 1), dark: AtomColorComponents(red: 0.982613, green: 0.171874, blue: 0.213126, opacity: 1))
+        /// --a63-category-red-subtle
+        public static let categoryRedSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.982613, green: 0.171874, blue: 0.213126, opacity: 0.14), dark: AtomColorComponents(red: 0.982613, green: 0.171874, blue: 0.213126, opacity: 0.14))
+        /// --a63-category-red-subtle-foreground
+        public static let categoryRedSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.756849, green: 0, blue: 0.028855, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.391199, blue: 0.403904, opacity: 1))
+        /// --a63-category-rose
+        public static let categoryRose = AtomDynamicColor(light: AtomColorComponents(red: 1, green: 0.124723, blue: 0.33905, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.124723, blue: 0.33905, opacity: 1))
+        /// --a63-category-rose-subtle
+        public static let categoryRoseSubtle = AtomDynamicColor(light: AtomColorComponents(red: 1, green: 0.124723, blue: 0.33905, opacity: 0.14), dark: AtomColorComponents(red: 1, green: 0.124723, blue: 0.33905, opacity: 0.14))
+        /// --a63-category-rose-subtle-foreground
+        public static let categoryRoseSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.64666, green: 0, blue: 0.211698, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.388909, blue: 0.49438, opacity: 1))
+        /// --a63-category-sky
+        public static let categorySky = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.649797, blue: 0.957189, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.649797, blue: 0.957189, opacity: 1))
+        /// --a63-category-sky-subtle
+        public static let categorySkySubtle = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.649797, blue: 0.957189, opacity: 0.14), dark: AtomColorComponents(red: 0, green: 0.649797, blue: 0.957189, opacity: 0.14))
+        /// --a63-category-sky-subtle-foreground
+        public static let categorySkySubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.411658, blue: 0.660336, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.736449, blue: 1, opacity: 1))
+        /// --a63-category-slate
+        public static let categorySlate = AtomDynamicColor(light: AtomColorComponents(red: 0.383844, green: 0.454813, blue: 0.556698, opacity: 1), dark: AtomColorComponents(red: 0.383844, green: 0.454813, blue: 0.556698, opacity: 1))
+        /// --a63-category-slate-subtle
+        public static let categorySlateSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.383844, green: 0.454813, blue: 0.556698, opacity: 0.14), dark: AtomColorComponents(red: 0.383844, green: 0.454813, blue: 0.556698, opacity: 0.14))
+        /// --a63-category-slate-subtle-foreground
+        public static let categorySlateSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.193456, green: 0.255282, blue: 0.343511, opacity: 1), dark: AtomColorComponents(red: 0.564759, green: 0.631731, blue: 0.725288, opacity: 1))
+        /// --a63-category-stone
+        public static let categoryStone = AtomDynamicColor(light: AtomColorComponents(red: 0.472655, green: 0.442027, blue: 0.42007, opacity: 1), dark: AtomColorComponents(red: 0.472655, green: 0.442027, blue: 0.42007, opacity: 1))
+        /// --a63-category-stone-subtle
+        public static let categoryStoneSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.472655, green: 0.442027, blue: 0.42007, opacity: 0.14), dark: AtomColorComponents(red: 0.472655, green: 0.442027, blue: 0.42007, opacity: 0.14))
+        /// --a63-category-stone-subtle-foreground
+        public static let categoryStoneSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.268451, green: 0.250439, blue: 0.232351, opacity: 1), dark: AtomColorComponents(red: 0.652049, green: 0.626257, blue: 0.608983, opacity: 1))
+        /// --a63-category-teal
+        public static let categoryTeal = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.733391, blue: 0.654915, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.733391, blue: 0.654915, opacity: 1))
+        /// --a63-category-teal-subtle
+        public static let categoryTealSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.733391, blue: 0.654915, opacity: 0.14), dark: AtomColorComponents(red: 0, green: 0.733391, blue: 0.654915, opacity: 0.14))
+        /// --a63-category-teal-subtle-foreground
+        public static let categoryTealSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0, green: 0.373161, blue: 0.35216, opacity: 1), dark: AtomColorComponents(red: 0, green: 0.835287, blue: 0.743367, opacity: 1))
+        /// --a63-category-violet
+        public static let categoryViolet = AtomDynamicColor(light: AtomColorComponents(red: 0.555889, green: 0.318207, blue: 1, opacity: 1), dark: AtomColorComponents(red: 0.555889, green: 0.318207, blue: 1, opacity: 1))
+        /// --a63-category-violet-subtle
+        public static let categoryVioletSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.555889, green: 0.318207, blue: 1, opacity: 0.14), dark: AtomColorComponents(red: 0.555889, green: 0.318207, blue: 1, opacity: 0.14))
+        /// --a63-category-violet-subtle-foreground
+        public static let categoryVioletSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.439667, green: 0.031569, blue: 0.906475, opacity: 1), dark: AtomColorComponents(red: 0.652543, green: 0.516975, blue: 1, opacity: 1))
+        /// --a63-category-yellow
+        public static let categoryYellow = AtomDynamicColor(light: AtomColorComponents(red: 0.941227, green: 0.692955, blue: 0, opacity: 1), dark: AtomColorComponents(red: 0.941227, green: 0.692955, blue: 0, opacity: 1))
+        /// --a63-category-yellow-subtle
+        public static let categoryYellowSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.941227, green: 0.692955, blue: 0, opacity: 0.14), dark: AtomColorComponents(red: 0.941227, green: 0.692955, blue: 0, opacity: 0.14))
+        /// --a63-category-yellow-subtle-foreground
+        public static let categoryYellowSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.53587, green: 0.292735, blue: 0, opacity: 1), dark: AtomColorComponents(red: 0.992908, green: 0.781987, blue: 0, opacity: 1))
+        /// --a63-category-zinc
+        public static let categoryZinc = AtomDynamicColor(light: AtomColorComponents(red: 0.442934, green: 0.442955, blue: 0.483839, opacity: 1), dark: AtomColorComponents(red: 0.442934, green: 0.442955, blue: 0.483839, opacity: 1))
+        /// --a63-category-zinc-subtle
+        public static let categoryZincSubtle = AtomDynamicColor(light: AtomColorComponents(red: 0.442934, green: 0.442955, blue: 0.483839, opacity: 0.14), dark: AtomColorComponents(red: 0.442934, green: 0.442955, blue: 0.483839, opacity: 0.14))
+        /// --a63-category-zinc-subtle-foreground
+        public static let categoryZincSubtleForeground = AtomDynamicColor(light: AtomColorComponents(red: 0.246448, green: 0.246463, blue: 0.276486, opacity: 1), dark: AtomColorComponents(red: 0.622531, green: 0.622596, blue: 0.663406, opacity: 1))
     }
 
     public enum Space {
@@ -160,6 +334,31 @@ public enum AtomTokens {
         public static let skeletonShimmer: Double = 1.5
         /// --ease-emphasized, the iOS design-language control feedback curve.
         public static let emphasizedControlPoints: (Double, Double, Double, Double) = (0.3, 0, 0, 1)
+
+        /// The public durations (`--a63-motion-duration-*`), in seconds. They do not
+        /// follow Reduce Motion; check `accessibilityReduceMotion` at the call site.
+        public enum Duration {
+            /// --a63-motion-duration-instant
+            public static let instant: Double = 0
+            /// --a63-motion-duration-fast
+            public static let fast: Double = 0.15
+            /// --a63-motion-duration-normal
+            public static let normal: Double = 0.25
+            /// --a63-motion-duration-slow
+            public static let slow: Double = 0.5
+            /// --a63-motion-duration-overlay
+            public static let overlay: Double = 0.45
+        }
+
+        /// The public curves (`--a63-motion-ease-*`) as cubic-bezier control points.
+        public enum Ease {
+            /// --a63-motion-ease-standard
+            public static let standard: (Double, Double, Double, Double) = (0.2, 0, 0, 1)
+            /// --a63-motion-ease-emphasized
+            public static let emphasized: (Double, Double, Double, Double) = (0.3, 0, 0, 1)
+            /// --a63-motion-ease-overlay
+            public static let overlay: (Double, Double, Double, Double) = (0.22, 1, 0.36, 1)
+        }
     }
 
     /// Gradient stops that are not colors of AtomThemeColors (AtomGradients.swift).

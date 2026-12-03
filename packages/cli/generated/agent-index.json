@@ -2850,6 +2850,16 @@
        "declaration": "static let borderInput: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryRed",
+       "kind": "type.property",
+       "declaration": "static let categoryRed: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySky",
+       "kind": "type.property",
+       "declaration": "static let categorySky: AtomDynamicColor"
+      },
+      {
        "name": "Color.onMediaRing",
        "kind": "type.property",
        "declaration": "static let onMediaRing: AtomDynamicColor"
@@ -2870,6 +2880,16 @@
        "declaration": "static let textPrimary: AtomDynamicColor"
       },
       {
+       "name": "Color.textSuccess",
+       "kind": "type.property",
+       "declaration": "static let textSuccess: AtomDynamicColor"
+      },
+      {
+       "name": "Color.textWarning",
+       "kind": "type.property",
+       "declaration": "static let textWarning: AtomDynamicColor"
+      },
+      {
        "name": "Color.actionDanger",
        "kind": "type.property",
        "declaration": "static let actionDanger: AtomDynamicColor"
@@ -2878,6 +2898,51 @@
        "name": "Color.borderSubtle",
        "kind": "type.property",
        "declaration": "static let borderSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryBlue",
+       "kind": "type.property",
+       "declaration": "static let categoryBlue: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryCyan",
+       "kind": "type.property",
+       "declaration": "static let categoryCyan: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGray",
+       "kind": "type.property",
+       "declaration": "static let categoryGray: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryLime",
+       "kind": "type.property",
+       "declaration": "static let categoryLime: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPink",
+       "kind": "type.property",
+       "declaration": "static let categoryPink: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRose",
+       "kind": "type.property",
+       "declaration": "static let categoryRose: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryTeal",
+       "kind": "type.property",
+       "declaration": "static let categoryTeal: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryZinc",
+       "kind": "type.property",
+       "declaration": "static let categoryZinc: AtomDynamicColor"
+      },
+      {
+       "name": "Color.mediaSurface",
+       "kind": "type.property",
+       "declaration": "static let mediaSurface: AtomDynamicColor"
       },
       {
        "name": "Color.statusDanger",
@@ -2915,6 +2980,26 @@
        "declaration": "static let borderControl: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryAmber",
+       "kind": "type.property",
+       "declaration": "static let categoryAmber: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGreen",
+       "kind": "type.property",
+       "declaration": "static let categoryGreen: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySlate",
+       "kind": "type.property",
+       "declaration": "static let categorySlate: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryStone",
+       "kind": "type.property",
+       "declaration": "static let categoryStone: AtomDynamicColor"
+      },
+      {
        "name": "Color.onMediaBorder",
        "kind": "type.property",
        "declaration": "static let onMediaBorder: AtomDynamicColor"
@@ -2933,6 +3018,31 @@
        "name": "Color.textSecondary",
        "kind": "type.property",
        "declaration": "static let textSecondary: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryIndigo",
+       "kind": "type.property",
+       "declaration": "static let categoryIndigo: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryOrange",
+       "kind": "type.property",
+       "declaration": "static let categoryOrange: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPurple",
+       "kind": "type.property",
+       "declaration": "static let categoryPurple: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryViolet",
+       "kind": "type.property",
+       "declaration": "static let categoryViolet: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryYellow",
+       "kind": "type.property",
+       "declaration": "static let categoryYellow: AtomDynamicColor"
       },
       {
        "name": "Color.onMediaSurface",
@@ -2955,6 +3065,21 @@
        "declaration": "static let surfaceOverlay: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryEmerald",
+       "kind": "type.property",
+       "declaration": "static let categoryEmerald: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryFuchsia",
+       "kind": "type.property",
+       "declaration": "static let categoryFuchsia: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryNeutral",
+       "kind": "type.property",
+       "declaration": "static let categoryNeutral: AtomDynamicColor"
+      },
+      {
        "name": "Color.widgetBackground",
        "kind": "type.property",
        "declaration": "static let widgetBackground: AtomDynamicColor"
@@ -2963,6 +3088,16 @@
        "name": "Color.widgetForeground",
        "kind": "type.property",
        "declaration": "static let widgetForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRedSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryRedSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySkySubtle",
+       "kind": "type.property",
+       "declaration": "static let categorySkySubtle: AtomDynamicColor"
       },
       {
        "name": "Color.onMediaForeground",
@@ -2985,6 +3120,81 @@
        "declaration": "static let skeletonHighlight: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryBlueSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryBlueSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryCyanSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryCyanSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGraySubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryGraySubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryLimeSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryLimeSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPinkSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryPinkSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRoseSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryRoseSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryTealSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryTealSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryZincSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryZincSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.selectedBackground",
+       "kind": "type.property",
+       "declaration": "static let selectedBackground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.selectedForeground",
+       "kind": "type.property",
+       "declaration": "static let selectedForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryAmberSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryAmberSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGreenSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryGreenSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySlateSubtle",
+       "kind": "type.property",
+       "declaration": "static let categorySlateSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryStoneSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryStoneSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.surfaceControlHover",
+       "kind": "type.property",
+       "declaration": "static let surfaceControlHover: AtomDynamicColor"
+      },
+      {
        "name": "Color.actionDisabledBorder",
        "kind": "type.property",
        "declaration": "static let actionDisabledBorder: AtomDynamicColor"
@@ -2995,9 +3205,54 @@
        "declaration": "static let actionPrimaryPressed: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryIndigoSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryIndigoSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryOrangeSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryOrangeSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPurpleSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryPurpleSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryVioletSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryVioletSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryYellowSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryYellowSubtle: AtomDynamicColor"
+      },
+      {
        "name": "Color.onMediaSurfaceStrong",
        "kind": "type.property",
        "declaration": "static let onMediaSurfaceStrong: AtomDynamicColor"
+      },
+      {
+       "name": "Color.statusInfoForeground",
+       "kind": "type.property",
+       "declaration": "static let statusInfoForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryEmeraldSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryEmeraldSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryFuchsiaSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryFuchsiaSubtle: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryNeutralSubtle",
+       "kind": "type.property",
+       "declaration": "static let categoryNeutralSubtle: AtomDynamicColor"
       },
       {
        "name": "Color.actionDangerForeground",
@@ -3015,6 +3270,16 @@
        "declaration": "static let actionPrimaryForeground: AtomDynamicColor"
       },
       {
+       "name": "Color.statusSuccessForeground",
+       "kind": "type.property",
+       "declaration": "static let statusSuccessForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.statusWarningForeground",
+       "kind": "type.property",
+       "declaration": "static let statusWarningForeground: AtomDynamicColor"
+      },
+      {
        "name": "Color.actionDisabledBackground",
        "kind": "type.property",
        "declaration": "static let actionDisabledBackground: AtomDynamicColor"
@@ -3025,9 +3290,144 @@
        "declaration": "static let actionDisabledForeground: AtomDynamicColor"
       },
       {
+       "name": "Color.categoryRedSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryRedSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySkySubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categorySkySubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryBlueSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryBlueSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryCyanSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryCyanSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGraySubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryGraySubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryLimeSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryLimeSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPinkSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryPinkSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryRoseSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryRoseSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryTealSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryTealSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryZincSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryZincSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryAmberSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryAmberSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryGreenSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryGreenSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categorySlateSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categorySlateSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryStoneSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryStoneSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryIndigoSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryIndigoSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryOrangeSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryOrangeSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryPurpleSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryPurpleSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryVioletSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryVioletSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryYellowSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryYellowSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryEmeraldSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryEmeraldSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryFuchsiaSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryFuchsiaSubtleForeground: AtomDynamicColor"
+      },
+      {
+       "name": "Color.categoryNeutralSubtleForeground",
+       "kind": "type.property",
+       "declaration": "static let categoryNeutralSubtleForeground: AtomDynamicColor"
+      },
+      {
        "name": "Color.scrim",
        "kind": "type.property",
        "declaration": "static let scrim: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart1",
+       "kind": "type.property",
+       "declaration": "static let chart1: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart2",
+       "kind": "type.property",
+       "declaration": "static let chart2: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart3",
+       "kind": "type.property",
+       "declaration": "static let chart3: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart4",
+       "kind": "type.property",
+       "declaration": "static let chart4: AtomDynamicColor"
+      },
+      {
+       "name": "Color.chart5",
+       "kind": "type.property",
+       "declaration": "static let chart5: AtomDynamicColor"
       },
       {
        "name": "Color.brand50",
@@ -3040,9 +3440,29 @@
        "declaration": "static let brand100: AtomDynamicColor"
       },
       {
+       "name": "Color.brand200",
+       "kind": "type.property",
+       "declaration": "static let brand200: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand300",
+       "kind": "type.property",
+       "declaration": "static let brand300: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand400",
+       "kind": "type.property",
+       "declaration": "static let brand400: AtomDynamicColor"
+      },
+      {
        "name": "Color.brand500",
        "kind": "type.property",
        "declaration": "static let brand500: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand600",
+       "kind": "type.property",
+       "declaration": "static let brand600: AtomDynamicColor"
       },
       {
        "name": "Color.brand700",
@@ -3053,6 +3473,21 @@
        "name": "Color.brand800",
        "kind": "type.property",
        "declaration": "static let brand800: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand900",
+       "kind": "type.property",
+       "declaration": "static let brand900: AtomDynamicColor"
+      },
+      {
+       "name": "Color.brand950",
+       "kind": "type.property",
+       "declaration": "static let brand950: AtomDynamicColor"
+      },
+      {
+       "name": "Color.textInfo",
+       "kind": "type.property",
+       "declaration": "static let textInfo: AtomDynamicColor"
       },
       {
        "name": "Color.focusRing",
@@ -3120,9 +3555,59 @@
        "declaration": "static let emphasizedControlPoints: (Double, Double, Double, Double)"
       },
       {
+       "name": "Motion.Ease",
+       "kind": "enum",
+       "declaration": "enum Ease"
+      },
+      {
+       "name": "Motion.Ease.emphasized",
+       "kind": "type.property",
+       "declaration": "static let emphasized: (Double, Double, Double, Double)"
+      },
+      {
+       "name": "Motion.Ease.overlay",
+       "kind": "type.property",
+       "declaration": "static let overlay: (Double, Double, Double, Double)"
+      },
+      {
+       "name": "Motion.Ease.standard",
+       "kind": "type.property",
+       "declaration": "static let standard: (Double, Double, Double, Double)"
+      },
+      {
        "name": "Motion.fast",
        "kind": "type.property",
        "declaration": "static let fast: Double"
+      },
+      {
+       "name": "Motion.Duration",
+       "kind": "enum",
+       "declaration": "enum Duration"
+      },
+      {
+       "name": "Motion.Duration.fast",
+       "kind": "type.property",
+       "declaration": "static let fast: Double"
+      },
+      {
+       "name": "Motion.Duration.slow",
+       "kind": "type.property",
+       "declaration": "static let slow: Double"
+      },
+      {
+       "name": "Motion.Duration.normal",
+       "kind": "type.property",
+       "declaration": "static let normal: Double"
+      },
+      {
+       "name": "Motion.Duration.instant",
+       "kind": "type.property",
+       "declaration": "static let instant: Double"
+      },
+      {
+       "name": "Motion.Duration.overlay",
+       "kind": "type.property",
+       "declaration": "static let overlay: Double"
       },
       {
        "name": "Motion.standard",
@@ -16066,7 +16551,7 @@
   {
    "area": "docs",
    "label": "Z-index",
-   "markdown": "# Z-index\n\nStacking across windows and shell surfaces comes from one ordered scale of `--z-layer-*` tokens. Small numeric z-index values still exist inside isolated component stacking contexts; the shared scale governs layers that must compete across surfaces.\n\n## Design intent\n\nZ-index rots fast. The moment someone writes `z-[9999]` to win one fight, the next person writes `z-[99999]`, and soon nothing is predictable. I wanted a single ordered scale where every shell surface — windows, dock, menus, modals, overlays, the lock and boot screens — has exactly one home, and where adding a new surface means slotting it into a named order rather than inventing a number.\n\nThe scale is authored as CSS custom properties in `@atom63/styles` and mirrored to a typed `Z_LAYERS` object for JS consumers such as the OS63 windowing engine. CSS is the source of truth; the TypeScript mirror exists so runtime layout code can use named layers instead of raw numbers.\n\n## How the scale works\n\nThe scale is banded. Each band answers a different question, which is why the numbers jump rather than increment evenly.\n\nThe bands matter more than the exact numbers:\n\n- **In-context** layers (−1 to 90) only compete inside whatever element established the stacking context — a card, a window, the desktop canvas. Their values are small and reusable because they never escape their parent.\n- The **window band** (300–399) is dynamic: focusing a window shuffles it within this range, and it compacts back down so windows never escape the ceiling.\n- **Shell** and **System** layers (400+) are global. Notifications use the system `toast` layer at 1050, between the lock screen and boot screen. This is where the order has real consequences.\n\n## Decisions worth knowing\n\n### Portaled overlays live near the top, not at `z-50`\n\nMenus, popovers, and tooltips render into a portal at `document.body`, so they stack against the whole app, not their trigger. A dropdown opened from the dock has to clear the dock. That is why `menu` (960), `popover` (970), and `tooltip` (980) sit above `dock` (900) instead of at the conventional `z-50`. The library default would have been correct only if these elements stayed inside their parent — they don't.\n\n### Shell chrome outranks windows\n\nThe dock, menus, and tooltips all sit above the window band, which matches how both macOS and Windows behave: focusing a window restacks it only among other windows — it never lifts above the taskbar or a tooltip. Focus shuffling stays inside 300–399; nothing a window does pushes it past the shell.\n\n### Task view and brightness are deliberate exceptions\n\nThe window overview (task view) is intentionally placed *above* the dock (905–940), because it is a full-shell mode whose scrim is meant to cover the dock. The brightness overlay sits at 990 — just under the lock screen — so dimming the display actually dims the chrome too, not just the desktop. Both were magic numbers before; tokenizing them kept the behavior while making the order legible.\n\n### `below` exists for backplates\n\nA few components paint an animated background *behind* their own content — the active-tab indicator, the segment-control backplate. Rather than scatter `-z-1`, there is one `below` (−1) token for \"behind the local baseline.\"\n\n## Usage guidance\n\nProduct code reads the public `--a63-layer-*` tokens. They name eight layers, lowest first, and map onto the scale above; the `--z-layer-*` primitives, including the OS63 window and shell layers, are internal and may change in any release.\n\n| Surface | Token |\n|---------|-------|\n| A card being dragged, a focused tile | `--a63-layer-raised` |\n| A header, toolbar or column pinned while content scrolls | `--a63-layer-sticky` |\n| The scrim behind a dialog, sheet or drawer | `--a63-layer-overlay` |\n| A dialog, sheet or drawer | `--a63-layer-modal` |\n| A dropdown, select, context menu or popover | `--a63-layer-popover` |\n| A tooltip | `--a63-layer-tooltip` |\n| A toast | `--a63-layer-toast` |\n| A development overlay that must never be covered | `--a63-layer-max` |\n\nPopover and tooltip sit above modal, so a menu or a tooltip opened inside a dialog shows. In markup, write `z-(--a63-layer-modal)`; the OS63 windowing engine reads numbers from `Z_LAYERS` in `@atom63/styles/z-layers`.\n\n## Anti-patterns\n\n```tsx\n// Avoid: a raw number to win a stacking fight.\n<div className=\"z-[9999]\" />\n```\n\n```tsx\n// Prefer: name the layer you actually mean.\n<div className=\"z-(--a63-layer-modal)\" />\n```\n\nRaw z-index for a new cross-surface layer in shared UI, OS63, or widgets should be treated as a review failure. The `--a63-layer-*` tokens and `Z_LAYERS` constants preserve the global stacking order. Local backplates and sibling anatomy may use small values when their stacking context is deliberately isolated.\n\n## Review checklist\n\nWhen reviewing stacking, ask:\n\n1. Is the layer a named token, or a raw number that will rot?\n2. Does the surface portal to `body`? If so, it belongs in the shell bands, not `z-50`.\n3. Does a window try to outrank the dock, a menu, or a tooltip? It shouldn't.\n4. If this is a new shell surface, does it slot into the existing order, or does it overlap an existing band?\n5. For a backplate, is it using `below` rather than a fresh negative number?",
+   "markdown": "# Z-index\n\nStacking across windows and shell surfaces comes from one ordered scale of `--z-layer-*` tokens. Small numeric z-index values still exist inside isolated component stacking contexts; the shared scale governs layers that must compete across surfaces.\n\n## Design intent\n\nZ-index rots fast. The moment someone writes `z-[9999]` to win one fight, the next person writes `z-[99999]`, and soon nothing is predictable. I wanted a single ordered scale where every shell surface — windows, dock, menus, modals, overlays, the lock and boot screens — has exactly one home, and where adding a new surface means slotting it into a named order rather than inventing a number.\n\nThe scale is authored as CSS custom properties and mirrored to typed objects for JS consumers such as the OS63 windowing engine. CSS is the source of truth; the TypeScript mirror exists so runtime layout code can use named layers instead of raw numbers.\n\nThe scale lives in two entries. The foundation (`@atom63/styles`, `Z_LAYERS` from `@atom63/styles/z-layers`) holds the layers any product needs. The OS63 window layers (the window band, launcher, dock, overview, switcher, lock and boot screens) belong to the OS metaphor, so they ship with the OS entry: `@atom63/styles/os` (or `@atom63/styles/os/layers` alone) in CSS and `OS_Z_LAYERS` from `@atom63/styles/os/z-layers` in JS. The table marks them.\n\n## How the scale works\n\nThe scale is banded. Each band answers a different question, which is why the numbers jump rather than increment evenly.\n\nThe bands matter more than the exact numbers:\n\n- **In-context** layers (−1 to 90) only compete inside whatever element established the stacking context — a card, a window, the desktop canvas. Their values are small and reusable because they never escape their parent.\n- The **window band** (300–399) is dynamic: focusing a window shuffles it within this range, and it compacts back down so windows never escape the ceiling.\n- **Shell** and **System** layers (400+) are global. Notifications use the system `toast` layer at 1050, between the lock screen and boot screen. This is where the order has real consequences.\n\n## Decisions worth knowing\n\n### Portaled overlays live near the top, not at `z-50`\n\nMenus, popovers, and tooltips render into a portal at `document.body`, so they stack against the whole app, not their trigger. A dropdown opened from the dock has to clear the dock. That is why `menu` (960), `popover` (970), and `tooltip` (980) sit above `dock` (900) instead of at the conventional `z-50`. The library default would have been correct only if these elements stayed inside their parent — they don't.\n\n### Shell chrome outranks windows\n\nThe dock, menus, and tooltips all sit above the window band, which matches how both macOS and Windows behave: focusing a window restacks it only among other windows — it never lifts above the taskbar or a tooltip. Focus shuffling stays inside 300–399; nothing a window does pushes it past the shell.\n\n### Task view and brightness are deliberate exceptions\n\nThe window overview (task view) is intentionally placed *above* the dock (905–940), because it is a full-shell mode whose scrim is meant to cover the dock. The brightness overlay sits at 990 — just under the lock screen — so dimming the display actually dims the chrome too, not just the desktop. Both were magic numbers before; tokenizing them kept the behavior while making the order legible.\n\n### `below` exists for backplates\n\nA few components paint an animated background *behind* their own content — the active-tab indicator, the segment-control backplate. Rather than scatter `-z-1`, there is one `below` (−1) token for \"behind the local baseline.\"\n\n## Usage guidance\n\nProduct code reads the public `--a63-layer-*` tokens. They name eight layers, lowest first, and map onto the scale above; the `--z-layer-*` primitives, including the OS63 window and shell layers, are internal and may change in any release.\n\n| Surface | Token |\n|---------|-------|\n| A card being dragged, a focused tile | `--a63-layer-raised` |\n| A header, toolbar or column pinned while content scrolls | `--a63-layer-sticky` |\n| The scrim behind a dialog, sheet or drawer | `--a63-layer-overlay` |\n| A dialog, sheet or drawer | `--a63-layer-modal` |\n| A dropdown, select, context menu or popover | `--a63-layer-popover` |\n| A tooltip | `--a63-layer-tooltip` |\n| A toast | `--a63-layer-toast` |\n| A development overlay that must never be covered | `--a63-layer-max` |\n\nPopover and tooltip sit above modal, so a menu or a tooltip opened inside a dialog shows. In markup, write `z-(--a63-layer-modal)`; the OS63 windowing engine reads numbers from `Z_LAYERS` in `@atom63/styles/z-layers` and `OS_Z_LAYERS` in `@atom63/styles/os/z-layers`.\n\n## Anti-patterns\n\n```tsx\n// Avoid: a raw number to win a stacking fight.\n<div className=\"z-[9999]\" />\n```\n\n```tsx\n// Prefer: name the layer you actually mean.\n<div className=\"z-(--a63-layer-modal)\" />\n```\n\nRaw z-index for a new cross-surface layer in shared UI, OS63, or widgets should be treated as a review failure. The `--a63-layer-*` tokens and the `Z_LAYERS` and `OS_Z_LAYERS` constants preserve the global stacking order. Local backplates and sibling anatomy may use small values when their stacking context is deliberately isolated.\n\n## Review checklist\n\nWhen reviewing stacking, ask:\n\n1. Is the layer a named token, or a raw number that will rot?\n2. Does the surface portal to `body`? If so, it belongs in the shell bands, not `z-50`.\n3. Does a window try to outrank the dock, a menu, or a tooltip? It shouldn't.\n4. If this is a new shell surface, does it slot into the existing order, or does it overlap an existing band?\n5. For a backplate, is it using `below` rather than a fresh negative number?",
    "route": "/docs/z-index",
    "slug": "foundation-z-index"
   },
@@ -43705,24 +44190,6 @@
    ]
   },
   {
-   "cssVar": "--z-layer-boot",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/boot"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "1100"
-    }
-   ]
-  },
-  {
    "cssVar": "--z-layer-default",
    "figma": {
     "collection": "Foundation",
@@ -43737,24 +44204,6 @@
     {
      "scope": ":root",
      "value": "0"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-dock",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/dock"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "900"
     }
    ]
   },
@@ -43813,42 +44262,6 @@
    ]
   },
   {
-   "cssVar": "--z-layer-launcher",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/launcher"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "450"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-lock",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/lock"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "1000"
-    }
-   ]
-  },
-  {
    "cssVar": "--z-layer-menu",
    "figma": {
     "collection": "Foundation",
@@ -43899,60 +44312,6 @@
     {
      "scope": ":root",
      "value": "990"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-overview-backdrop",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/overview/backdrop"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "905"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-overview-label",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/overview/label"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "940"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-overview-window",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/overview/window"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "910"
     }
    ]
   },
@@ -44011,24 +44370,6 @@
    ]
   },
   {
-   "cssVar": "--z-layer-snap-preview",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/snap/preview"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "390"
-    }
-   ]
-  },
-  {
    "cssVar": "--z-layer-sticky",
    "figma": {
     "collection": "Foundation",
@@ -44043,24 +44384,6 @@
     {
      "scope": ":root",
      "value": "20"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-switcher",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/switcher"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "950"
     }
    ]
   },
@@ -44097,60 +44420,6 @@
     {
      "scope": ":root",
      "value": "980"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-window",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/window"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "300"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-window-ceiling",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/window/ceiling"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "399"
-    }
-   ]
-  },
-  {
-   "cssVar": "--z-layer-window-overlay",
-   "figma": {
-    "collection": "Foundation",
-    "path": "z/layer/window/overlay"
-   },
-   "layer": "foundation",
-   "swift": null,
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "z-index",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "40"
     }
    ]
   }
