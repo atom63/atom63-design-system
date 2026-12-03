@@ -223,6 +223,10 @@
     "--a63-control-text-shadow",
     "--a63-density-scale",
     "--a63-editable-font-size-min",
+    "--a63-elevation-1",
+    "--a63-elevation-2",
+    "--a63-elevation-3",
+    "--a63-elevation-4",
     "--a63-field-background",
     "--a63-field-shadow",
     "--a63-focus-ring",
@@ -2152,6 +2156,22 @@
     "--a63-editable-font-size-min": {
       "tier": "internal"
     },
+    "--a63-elevation-1": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-elevation-2": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-elevation-3": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-elevation-4": {
+      "tier": "public",
+      "readOnly": true
+    },
     "--a63-field-background": {
       "tier": "internal"
     },
@@ -2349,13 +2369,15 @@
       "tier": "public"
     },
     "--a63-overlay-backdrop": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-border-style": {
       "tier": "internal"
     },
     "--a63-overlay-border-width": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-drag-shadow": {
       "tier": "internal"
@@ -2364,7 +2386,8 @@
       "tier": "internal"
     },
     "--a63-overlay-highlight": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-highlight-opacity": {
       "tier": "internal"
@@ -2491,7 +2514,8 @@
       "tier": "internal"
     },
     "--a63-shadow-color": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-skeleton-base": {
       "tier": "internal"
