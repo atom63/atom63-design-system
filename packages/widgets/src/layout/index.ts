@@ -23,6 +23,7 @@ export { wu, wuClamp, wuMerge, wuStyle } from './widget-unit-style'
 export {
   WIDGET_BODY_GAP,
   WIDGET_BODY_INSET,
+  widgetInsetClass,
   widgetInsetPx,
   widgetInsetStyle,
   type WidgetInsetMode,
@@ -33,6 +34,8 @@ export {
   WIDGET_TYPE_ROLE_FLOOR,
   widgetChromeIconStyle,
   widgetClampRelief,
+  widgetClampReliefClass,
+  widgetTypeClass,
   widgetTypeDesignPx,
   widgetTypeStyle,
   type WidgetTypeRampRole,

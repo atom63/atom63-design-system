@@ -1,13 +1,8 @@
 import type React from 'react'
 import type { CSSProperties } from 'react'
-import {
-  WIDGET_BODY_INSET,
-  widgetChromeIconStyle,
-  widgetInsetStyle,
-  widgetTypeStyle,
-  wu,
-  wuMerge,
-} from '../layout'
+import { WIDGET_BODY_INSET, widgetChromeIconStyle, wu } from '../layout'
+import { insetStyle } from '../layout/widget-inset'
+import { typeStyle } from '../layout/widget-type'
 import type { WidgetSize } from '../types'
 import { cn } from '../utils'
 import { useWidgetSurfaceSize, WidgetSurface } from './widget-surface'
@@ -23,11 +18,11 @@ interface WidgetCardProps extends React.HTMLAttributes<HTMLDivElement> {
 /*
  * Footprint chrome/card rhythm (header height, card gap) lives in the
  * stylesheet, keyed on the surface size. Horizontal padding comes from
- * `widgetInsetStyle`.
+ * the shared inset ramp (`widgetInsetClass`).
  */
 
 /**
- * @deprecated Prefer `widgetInsetStyle(size, 'body')`. Kept as a thin alias so
+ * @deprecated Prefer `widgetInsetClass(size, 'body')`. Kept as a thin alias so
  * existing call sites can migrate without a flag day.
  */
 export const WIDGET_BODY_INSET_CLASS: Record<WidgetSize, string> = {
@@ -74,13 +69,11 @@ export function WidgetCardHeader({ children, className, style }: WidgetCardHeade
       className={cn('a63-WidgetCardHeader', className)}
       data-size={size}
       data-slot="widget-card-header"
-      style={wuMerge(
-        {
-          paddingInline: wu(WIDGET_BODY_INSET[size]),
-          columnGap: wu(size === 'small' ? 6 : 8),
-        },
-        style
-      )}
+      style={{
+        paddingInline: wu(WIDGET_BODY_INSET[size]),
+        columnGap: wu(size === 'small' ? 6 : 8),
+        ...style,
+      }}
     >
       {children}
     </div>
@@ -130,7 +123,7 @@ interface WidgetCardContentProps {
 
 /**
  * Widget Card Content - Main content area for widgets.
- * Padding/gap come from `widgetInsetStyle(size, 'body')`.
+ * Padding/gap come from the shared inset ramp (`widgetInsetClass(size, 'body')`).
  */
 export function WidgetCardContent({ children, className, style }: WidgetCardContentProps) {
   const size = useWidgetSurfaceSize() ?? 'large'
@@ -139,7 +132,7 @@ export function WidgetCardContent({ children, className, style }: WidgetCardCont
     <div
       className={cn('a63-WidgetCardContent', className)}
       data-slot="widget-card-content"
-      style={wuMerge(widgetInsetStyle(size, 'body'), style)}
+      style={{ ...insetStyle(size, 'body'), ...style }}
     >
       {children}
     </div>
@@ -154,7 +147,7 @@ interface WidgetBlockProps {
 
 /**
  * Widget block — stacks optional header, content, and footer regions.
- * Pass `style={widgetInsetStyle(size, 'body')}` when the block owns padding.
+ * Pass `className={widgetInsetClass(size, 'body')}` when the block owns padding.
  */
 export function WidgetBlock({ children, className, style }: WidgetBlockProps) {
   return (
@@ -222,7 +215,7 @@ export function WidgetCardTitle({ children, icon, className }: WidgetCardTitlePr
       <div
         className="a63-WidgetCardTitle-text"
         data-slot="widget-card-title-text"
-        style={widgetTypeStyle('chrome')}
+        style={typeStyle('chrome')}
       >
         {children}
       </div>

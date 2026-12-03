@@ -168,8 +168,11 @@ export const WIDGET_UNIT_SPAN: Record<WidgetSize, WidgetUnitSpan>;
 // @public
 export function widgetChromeIconStyle(): CSSProperties;
 
-// @public
+// @public @deprecated
 export function widgetClampRelief(content?: 'emoji' | 'text'): CSSProperties;
+
+// @public
+export function widgetClampReliefClass(content?: 'emoji' | 'text'): string;
 
 // @public (undocumented)
 export type WidgetDensity = keyof typeof WIDGET_DENSITY_SCALE;
@@ -194,6 +197,9 @@ export interface WidgetGridProps extends ComponentPropsWithRef<'div'> {
 // @public
 export function WidgetImage(input: WidgetImageProps): React_2.JSX.Element;
 
+// @public
+export function widgetInsetClass(size: WidgetSize, mode?: WidgetInsetMode, options?: WidgetInsetStyleOptions): string;
+
 // @public (undocumented)
 export type WidgetInsetMode =
 /** Full-face chrome-less body — padding on all sides. */
@@ -207,7 +213,7 @@ export type WidgetInsetMode =
 // @public
 export function widgetInsetPx(size: WidgetSize): number;
 
-// @public
+// @public @deprecated
 export function widgetInsetStyle(size: WidgetSize, mode?: WidgetInsetMode, options?: WidgetInsetStyleOptions): CSSProperties;
 
 // @public (undocumented)
@@ -279,6 +285,9 @@ export interface WidgetSizeStyleOptions {
 }
 
 // @public
+export function widgetTypeClass(role: WidgetTypeRampRole, size?: WidgetSize): string;
+
+// @public
 export function widgetTypeDesignPx(role: WidgetTypeRampRole, size?: WidgetSize): number;
 
 // @public
@@ -290,7 +299,7 @@ export type WidgetTypeRampRole = keyof typeof WIDGET_TYPE_ROLE_FLOOR;
 // @public @deprecated (undocumented)
 export type WidgetTypeRole = WidgetTypeFloorRole;
 
-// @public
+// @public @deprecated
 export function widgetTypeStyle(role: WidgetTypeRampRole, size?: WidgetSize, options?: WidgetTypeStyleOptions): CSSProperties;
 
 // @public (undocumented)
@@ -350,10 +359,10 @@ export function wuClamp(designPx: number, minPx?: number, maxPx?: number): strin
 
 // Warning: (ae-forgotten-export) The symbol "Style" needs to be exported by the entry point index.d.ts
 //
-// @public
+// @public @deprecated
 export function wuMerge(...parts: Array<Style | undefined | null | false>): Style;
 
-// @public
+// @public @deprecated
 export const wuStyle: {
     readonly p: (n: number) => Style;
     readonly px: (n: number) => Style;
