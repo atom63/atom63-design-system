@@ -128,7 +128,8 @@ export const PickPictures: Story = {
           display: 'grid',
           gap: 8,
           gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-          inlineSize: '28rem',
+          inlineSize: '100%',
+          maxInlineSize: '28rem',
         }}
       >
         {takes.map(take => (
