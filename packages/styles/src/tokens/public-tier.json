@@ -232,6 +232,19 @@
       }
     },
     {
+      "id": "overlay-placement",
+      "label": "Overlay placement",
+      "description": "Where dialogs, sheets and drawers sit. Set them on :root (or a theme) when the app has chrome that overlays must leave room for; read them to size content that fills an overlay.",
+      "tokens": {
+        "--a63-overlay-inset-bottom": {
+          "description": "Room at the bottom of the viewport that dialogs, alert dialogs, sheets and drawers keep clear of: the height of a dock or player bar that stays on screen above them, including its gap. 0 by default."
+        },
+        "--a63-drawer-gutter": {
+          "description": "How far a top or bottom drawer stops short of the opposite screen edge (6rem). DrawerContent's gutter prop sets it for one drawer."
+        }
+      }
+    },
+    {
       "id": "motion",
       "label": "Motion",
       "description": "Durations and curves for a transition or animation of your own: a list insert, a view hand-over, a panel that opens. They match the components, and normal, slow and overlay drop to 0ms under reduced motion. Read them, or use the matching duration-* and ease-* utilities; do not override them.",

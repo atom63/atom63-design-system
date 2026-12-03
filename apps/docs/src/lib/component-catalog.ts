@@ -334,7 +334,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     relatedSlugs: ['sheet', 'dialog'],
     summary: 'Drawer presents modal content from a viewport edge with drag-aware behavior.',
     usage:
-      'Use it for a temporary edge surface, not as a replacement for persistent page navigation.',
+      'Use it for a temporary edge surface, not as a replacement for persistent page navigation. A top or bottom drawer stops --a63-drawer-gutter (6rem) short of the opposite edge; pass gutter to change it for one drawer. When the app keeps a dock or bar on screen above its overlays, set --a63-overlay-inset-bottom on :root and drawers, sheets and dialogs leave room for it.',
     usageExports: ['Drawer', 'DrawerTrigger', 'DrawerContent'],
   },
   'dropdown-menu': {
