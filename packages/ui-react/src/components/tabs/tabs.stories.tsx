@@ -20,6 +20,8 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const PANEL_STYLE = { color: 'var(--a63-text-secondary)', fontSize: 14, paddingTop: 8 }
+/* A vertical set sits in a row; a panel as wide as its text would move the next set on every change. */
+const VERTICAL_PANEL_STYLE = { ...PANEL_STYLE, minWidth: 160 }
 
 /** The root's props, plus the list axes the Playground passes to TabsList. */
 type TabsPlaygroundArgs = ComponentProps<typeof Tabs> & { size?: TabsSize; variant?: TabsVariant }
@@ -79,13 +81,13 @@ export const Vertical: Story = {
             <TabsTab value="specs">Specs</TabsTab>
             <TabsTab value="reviews">Reviews</TabsTab>
           </TabsList>
-          <TabsPanel style={PANEL_STYLE} value="overview">
+          <TabsPanel style={VERTICAL_PANEL_STYLE} value="overview">
             Overview content
           </TabsPanel>
-          <TabsPanel style={PANEL_STYLE} value="specs">
+          <TabsPanel style={VERTICAL_PANEL_STYLE} value="specs">
             Specs content
           </TabsPanel>
-          <TabsPanel style={PANEL_STYLE} value="reviews">
+          <TabsPanel style={VERTICAL_PANEL_STYLE} value="reviews">
             Reviews content
           </TabsPanel>
         </Tabs>
