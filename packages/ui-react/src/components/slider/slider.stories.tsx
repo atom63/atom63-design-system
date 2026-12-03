@@ -9,11 +9,18 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
-  render: () => {
+  render: args => {
     const [value, setValue] = useState(40)
     return (
       <div style={{ width: 280 }}>
-        <Slider aria-label="Tint" max={100} min={0} onValueChange={setValue} value={value} />
+        <Slider
+          aria-label="Tint"
+          max={100}
+          min={0}
+          {...args}
+          onValueChange={setValue}
+          value={value}
+        />
       </div>
     )
   },

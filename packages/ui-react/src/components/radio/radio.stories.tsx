@@ -1,4 +1,10 @@
-import { radioContract, radioSizes, themes } from '@atom63/ui-foundation'
+import {
+  type RadioIndicator,
+  radioContract,
+  type RadioSize,
+  radioSizes,
+  themes,
+} from '@atom63/ui-foundation'
 import {
   Field,
   FieldContent,
@@ -12,6 +18,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { ComponentProps } from 'react'
 
 const meta = {
   title: 'UI React/Radio',
@@ -27,12 +34,18 @@ const OPTIONS = [
   { value: 'tree', label: 'Tree' },
 ]
 
-export const Playground: Story = {
-  render: () => (
-    <RadioGroup aria-label="View" defaultValue="grid">
+/** The group's props, plus the item axes the Playground passes to every Radio. */
+type RadioPlaygroundArgs = ComponentProps<typeof RadioGroup> & {
+  indicator?: RadioIndicator
+  size?: RadioSize
+}
+
+export const Playground: StoryObj<Meta<RadioPlaygroundArgs>> = {
+  render: ({ indicator, size, ...args }) => (
+    <RadioGroup aria-label="View" defaultValue="grid" {...args}>
       {OPTIONS.map(o => (
         <div key={o.value} style={{ alignItems: 'center', display: 'flex', gap: 8 }}>
-          <Radio id={`radio-${o.value}`} value={o.value} />
+          <Radio id={`radio-${o.value}`} indicator={indicator} size={size} value={o.value} />
           <Label
             htmlFor={`radio-${o.value}`}
             style={{ color: 'var(--a63-text-primary)', cursor: 'pointer', fontSize: 14 }}

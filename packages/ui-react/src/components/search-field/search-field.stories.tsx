@@ -2,9 +2,9 @@ import { Button, SearchField } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { LayoutGrid } from 'lucide-react'
-import { useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 
-function SearchFieldDemo() {
+function SearchFieldDemo({ variant }: Pick<ComponentProps<typeof SearchField>, 'variant'>) {
   const [query, setQuery] = useState('')
   return (
     <form
@@ -18,6 +18,7 @@ function SearchFieldDemo() {
         onValueChange={setQuery}
         placeholder="Search projects"
         value={query}
+        variant={variant}
       />
     </form>
   )
@@ -32,7 +33,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
-  render: () => <SearchFieldDemo />,
+  render: ({ variant }) => <SearchFieldDemo variant={variant} />,
 }
 
 /* endAddon: a control after the field, such as a browse button. */

@@ -11,7 +11,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Playground: Story = { render: () => <Skeleton style={{ height: 20, width: 200 }} /> }
+export const Playground: Story = {
+  render: args => <Skeleton {...args} style={{ height: 20, width: 200 }} />,
+}
 
 /* Composed into a card placeholder — the muted pulse reads per theme/mode. */
 export const CardPlaceholder: Story = {

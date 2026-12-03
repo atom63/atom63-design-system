@@ -68,7 +68,7 @@ function Tree({ tone }: { tone?: SidebarNavTreeTone }) {
 }
 
 export const Playground: Story = {
-  render: () => <Tree />,
+  render: ({ tone }: { tone?: SidebarNavTreeTone }) => <Tree tone={tone} />,
 }
 
 function SectionOnlyTree() {

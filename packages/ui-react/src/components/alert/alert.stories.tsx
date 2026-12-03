@@ -85,8 +85,8 @@ function expectActionContrast(canvasElement: HTMLElement) {
 }
 
 export const Playground: Story = {
-  render: () => (
-    <Alert style={{ maxWidth: 420 }}>
+  render: args => (
+    <Alert {...args} style={{ maxWidth: 420 }}>
       <AlertIcon>
         <Info aria-hidden />
       </AlertIcon>

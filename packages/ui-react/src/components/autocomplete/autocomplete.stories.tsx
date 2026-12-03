@@ -1,4 +1,4 @@
-import { autocompleteContract, themes } from '@atom63/ui-foundation'
+import { autocompleteContract, type AutocompleteSize, themes } from '@atom63/ui-foundation'
 import {
   Autocomplete,
   AutocompleteEmpty,
@@ -107,8 +107,9 @@ function GroupedDemo({ open, size }: { open?: boolean; size?: 'sm' | 'md' | 'lg'
   )
 }
 
-export const Playground: Story = {
-  render: () => <Demo />,
+/** The trigger size, which the Playground passes to the demo's trigger. */
+export const Playground: StoryObj<Meta<{ size?: AutocompleteSize }>> = {
+  render: ({ size }) => <Demo size={size} />,
 }
 
 /** With a typed value, the clear button sits beside the trigger: neither covers the other. */

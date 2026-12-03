@@ -137,11 +137,14 @@
    checkbox/radio/switch/toggle use. Absolutely positioned so it stays out of the
    inline-flex layout; a tap on it still activates the button, since it is a
    child. `tile` opts out: it is a bespoke 5rem stacked shape, already far above
-   any target minimum. */
+   any target minimum. It is centred from the physical left: with `inset: 50%`
+   the min-width over-constrains the box, and right to left the browser drops
+   `left`, sliding the hit area off the button. Checkbox, Radio, Switch, Toggle,
+   Slider, Badge and the close buttons use the same rule. */
 .a63-Button:not([data-size='tile'])::before {
   content: '';
   position: absolute;
-  inset: 50%;
+  inset: 50% auto auto 50%;
   min-width: var(--a63-control-min-target);
   min-height: var(--a63-control-min-target);
   translate: -50% -50%;
