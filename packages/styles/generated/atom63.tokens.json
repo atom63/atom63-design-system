@@ -64,10 +64,10 @@
   ],
   "summary": {
     "sourceFiles": 59,
-    "declarations": 2346,
-    "uniqueCssVariables": 1228,
-    "figmaMappedDeclarations": 2268,
-    "publicCssVariables": 166
+    "declarations": 2356,
+    "uniqueCssVariables": 1233,
+    "figmaMappedDeclarations": 2278,
+    "publicCssVariables": 171
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -719,6 +719,31 @@
     "--a63-shadow-color": {
       "group": "elevation",
       "description": "The colour the theme casts shadows in, for a shadow the levels above do not cover: color-mix(in oklch, var(--a63-shadow-color) 20%, transparent).",
+      "readOnly": true
+    },
+    "--a63-spacing-group": {
+      "group": "spacing",
+      "description": "16px. A heading and its content; rows of a list; fields inside one group.",
+      "readOnly": true
+    },
+    "--a63-spacing-inset": {
+      "group": "spacing",
+      "description": "16px. A panel's or card's padding to its content edge.",
+      "readOnly": true
+    },
+    "--a63-spacing-item": {
+      "group": "spacing",
+      "description": "8px. A label and its control; items in a row.",
+      "readOnly": true
+    },
+    "--a63-spacing-section": {
+      "group": "spacing",
+      "description": "24px. Between sections and blocks; a hairline that marks the break gets this on each side.",
+      "readOnly": true
+    },
+    "--a63-spacing-tight": {
+      "group": "spacing",
+      "description": "4px. A label and its value, an icon and its text.",
       "readOnly": true
     },
     "--a63-status-info": {
@@ -14915,6 +14940,166 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--spacing-1"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-spacing-group",
+      "cssVar": "--a63-spacing-group",
+      "type": "dimension",
+      "value": "var(--a63-space-4)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "spacing/group"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-4"],
+      "scope": ":is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-spacing-group",
+      "cssVar": "--a63-spacing-group",
+      "type": "dimension",
+      "value": "var(--a63-space-4)",
+      "sourceFile": "packages/styles/src/tokens/space.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "spacing/group"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-4"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-spacing-inset",
+      "cssVar": "--a63-spacing-inset",
+      "type": "dimension",
+      "value": "var(--a63-space-4)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "spacing/inset"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-4"],
+      "scope": ":is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-spacing-inset",
+      "cssVar": "--a63-spacing-inset",
+      "type": "dimension",
+      "value": "var(--a63-space-4)",
+      "sourceFile": "packages/styles/src/tokens/space.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "spacing/inset"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-4"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-spacing-item",
+      "cssVar": "--a63-spacing-item",
+      "type": "dimension",
+      "value": "var(--a63-space-2)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "spacing/item"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-2"],
+      "scope": ":is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-spacing-item",
+      "cssVar": "--a63-spacing-item",
+      "type": "dimension",
+      "value": "var(--a63-space-2)",
+      "sourceFile": "packages/styles/src/tokens/space.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "spacing/item"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-2"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-spacing-section",
+      "cssVar": "--a63-spacing-section",
+      "type": "dimension",
+      "value": "var(--a63-space-6)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "spacing/section"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-6"],
+      "scope": ":is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-spacing-section",
+      "cssVar": "--a63-spacing-section",
+      "type": "dimension",
+      "value": "var(--a63-space-6)",
+      "sourceFile": "packages/styles/src/tokens/space.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "spacing/section"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-6"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-spacing-tight",
+      "cssVar": "--a63-spacing-tight",
+      "type": "dimension",
+      "value": "var(--a63-space-1)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "spacing/tight"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-1"],
+      "scope": ":is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-spacing-tight",
+      "cssVar": "--a63-spacing-tight",
+      "type": "dimension",
+      "value": "var(--a63-space-1)",
+      "sourceFile": "packages/styles/src/tokens/space.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "spacing/tight"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-space-1"],
       "scope": ":root"
     },
     {

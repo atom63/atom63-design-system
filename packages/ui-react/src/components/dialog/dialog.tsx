@@ -12,6 +12,7 @@ import type {
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import { usePortalContainer } from '../portal-container'
 
 /*
@@ -144,6 +145,7 @@ export function DialogPopup({
   closeProps?: DialogPrimitive.Close.Props
   portalProps?: DialogPrimitive.Portal.Props
 }): React.ReactElement {
+  const labels = useUILabels()
   const modal = React.useContext(DialogModalContext)
   const resolvedMobilePlacement = mobilePlacement ?? (bottomStickOnMobile ? 'bottom' : 'center')
   const stickToBottomOnMobile = resolvedMobilePlacement === 'bottom'
@@ -164,7 +166,7 @@ export function DialogPopup({
           {children}
           {showCloseButton && (
             <DialogPrimitive.Close
-              aria-label="Close"
+              aria-label={labels.close}
               className="a63-Dialog-close-button"
               data-slot="dialog-close-button"
               {...closeProps}

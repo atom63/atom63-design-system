@@ -202,6 +202,25 @@ the section and the SF Symbol. The scaffolded contract carries placeholder outco
 `TODO(ds:new)`: replace them with the real shared intent, and keep both conformance entries in
 step.
 
+### Component API conventions
+
+- **Icons are replaceable.** Built-in icons come from `lucide-react` (or a small inline SVG),
+  and every one of them can be swapped by the caller. A part that draws one icon takes `icon`
+  (`SelectTrigger`, `PaginationPrevious`, `CarouselNext`, a menu `SubTrigger`, `CopyButton`); a
+  check that marks an item as on is `indicatorIcon` (`SelectItem`, menu `CheckboxItem` and
+  `RadioItem`); a part that draws several names each `<role>Icon` (`scrollUpIcon`,
+  `incrementIcon`, `sendIcon`). Each prop documents its default. Never hard-wire an ATOM63
+  brand icon.
+- **Built-in words come from `useUILabels()`.** A name or hidden text a component adds on its own
+  (a close button, "Next slide", "Loading") is a key of `UILabels` in
+  `packages/ui-react/src/labels.tsx`, with its English default there. Read it with
+  `useUILabels()`, and keep a per-instance prop (`label`, `aria-label`, `children`) that wins
+  over it. Never write an English string into a component's markup.
+- **`render`, not `asChild`.** A part that renders as another element takes `render`. `asChild`
+  remains only on Drawer and Sidebar parts, deprecated.
+- **Icon-only controls need a name.** Button warns in the console when an `icon-*` size renders
+  without an `aria-label`, an `aria-labelledby` or text inside it.
+
 ## Adding an accessibility pattern contract
 
 Components that implement a [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) pattern

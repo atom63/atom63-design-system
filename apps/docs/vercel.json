@@ -309,6 +309,16 @@
       "statusCode": 301
     },
     {
+      "source": "/foundations/foundation-spacing",
+      "destination": "/docs/spacing",
+      "statusCode": 301
+    },
+    {
+      "source": "/foundations/foundation-spacing.md",
+      "destination": "/docs/spacing.md",
+      "statusCode": 301
+    },
+    {
       "source": "/foundations/foundation-surface-model",
       "destination": "/docs/surface-model",
       "statusCode": 301

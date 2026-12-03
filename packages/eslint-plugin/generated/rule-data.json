@@ -385,6 +385,11 @@
     "--a63-space-5",
     "--a63-space-6",
     "--a63-space-unit",
+    "--a63-spacing-group",
+    "--a63-spacing-inset",
+    "--a63-spacing-item",
+    "--a63-spacing-section",
+    "--a63-spacing-tight",
     "--a63-status-danger",
     "--a63-status-danger-foreground",
     "--a63-status-danger-subtle",
@@ -2551,6 +2556,26 @@
     },
     "--a63-space-unit": {
       "tier": "internal"
+    },
+    "--a63-spacing-group": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-inset": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-item": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-section": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-tight": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-status-danger": {
       "tier": "internal"

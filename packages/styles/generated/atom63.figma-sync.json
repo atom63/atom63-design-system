@@ -4,9 +4,9 @@
   "derivedFrom": "packages/styles/generated/atom63.tokens.json",
   "summary": {
     "collections": 14,
-    "variables": 1164,
-    "aliasValues": 816,
-    "skipped": 545,
+    "variables": 1169,
+    "aliasValues": 821,
+    "skipped": 550,
     "computed": 66
   },
   "collections": [
@@ -4364,6 +4364,76 @@
             }
           },
           "codeSyntax": "var(--a63-space-1)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        {
+          "name": "spacing/group",
+          "token": "--a63-spacing-group",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--a63-space-4"
+            }
+          },
+          "codeSyntax": "var(--a63-spacing-group)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        {
+          "name": "spacing/inset",
+          "token": "--a63-spacing-inset",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--a63-space-4"
+            }
+          },
+          "codeSyntax": "var(--a63-spacing-inset)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        {
+          "name": "spacing/item",
+          "token": "--a63-spacing-item",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--a63-space-2"
+            }
+          },
+          "codeSyntax": "var(--a63-spacing-item)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        {
+          "name": "spacing/section",
+          "token": "--a63-spacing-section",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--a63-space-6"
+            }
+          },
+          "codeSyntax": "var(--a63-spacing-section)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        {
+          "name": "spacing/tight",
+          "token": "--a63-spacing-tight",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "alias": "--a63-space-1"
+            }
+          },
+          "codeSyntax": "var(--a63-spacing-tight)",
           "scopes": [
             "GAP"
           ]
@@ -22490,6 +22560,26 @@
     },
     {
       "token": "--a63-space-6",
+      "reason": "context scope: :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-spacing-group",
+      "reason": "context scope: :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-spacing-inset",
+      "reason": "context scope: :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-spacing-item",
+      "reason": "context scope: :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-spacing-section",
+      "reason": "context scope: :is([data-a63-density], [data-density])"
+    },
+    {
+      "token": "--a63-spacing-tight",
       "reason": "context scope: :is([data-a63-density], [data-density])"
     },
     {

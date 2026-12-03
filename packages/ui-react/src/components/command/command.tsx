@@ -5,6 +5,7 @@ import { Dialog as CommandDialogPrimitive } from '@base-ui/react/dialog'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area/scroll-area'
 
@@ -181,10 +182,11 @@ export function CommandInput({
   className,
   endAddon,
   icon = <SearchIcon />,
-  label = 'Search commands',
+  label,
   placeholder,
   ...props
 }: CommandInputProps): React.ReactElement {
+  const labels = useUILabels()
   const namedByCaller = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
   return (
     <div className="a63-Command-input-wrapper" data-slot="command-input-wrapper">
@@ -197,7 +199,7 @@ export function CommandInput({
         // The list is inline and always open (see Command), so the combobox is
         // always expanded; ARIA requires the attribute on role="combobox".
         aria-expanded
-        aria-label={namedByCaller ? undefined : label}
+        aria-label={namedByCaller ? undefined : (label ?? labels.searchCommands)}
         autoFocus
         className={cn('a63-Command-input', className)}
         data-slot="command-input"

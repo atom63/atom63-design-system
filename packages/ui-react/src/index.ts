@@ -140,8 +140,10 @@ export type {
   CarouselApi,
   CarouselContextProps,
   CarouselDotsProps,
+  CarouselNextProps,
   CarouselOptions,
   CarouselPlugin,
+  CarouselPreviousProps,
   CarouselProps,
 } from './components/carousel'
 export { ChatComposer } from './components/chat-composer'
@@ -221,9 +223,11 @@ export {
   ContextMenuTrigger,
 } from './components/context-menu'
 export type {
+  ContextMenuCheckboxItemProps,
   ContextMenuContentProps,
   ContextMenuItemProps,
   ContextMenuLabelProps,
+  ContextMenuRadioItemProps,
   ContextMenuSubContentProps,
   ContextMenuSubTriggerProps,
 } from './components/context-menu'
@@ -289,9 +293,11 @@ export {
   DropdownMenuTrigger,
 } from './components/dropdown-menu'
 export type {
+  DropdownMenuCheckboxItemProps,
   DropdownMenuContentProps,
   DropdownMenuItemProps,
   DropdownMenuLabelProps,
+  DropdownMenuRadioItemProps,
   DropdownMenuSubContentProps,
   DropdownMenuSubTriggerProps,
 } from './components/dropdown-menu'
@@ -561,7 +567,7 @@ export {
   SelectValue,
   selectTriggerDefaultClassName,
 } from './components/select'
-export type { SelectPopupProps, SelectTriggerProps } from './components/select'
+export type { SelectItemProps, SelectPopupProps, SelectTriggerProps } from './components/select'
 export { Separator, SeparatorPrimitive } from './components/separator'
 export type { SeparatorProps } from './components/separator'
 export {
@@ -723,6 +729,8 @@ export {
 } from './lib/extract-color'
 export type { ColorSampleRegion, ExtractColorOptions, ExtractedColor } from './lib/extract-color'
 export { UIProvider, useUIEnvironment } from './provider'
+export { defaultUILabels, useUILabels } from './labels'
+export type { UILabels } from './labels'
 export { Atom63Theme } from './atom63-theme'
 export type { Atom63ThemeMode, Atom63ThemeProps, FormFactor } from './atom63-theme'
 export type {

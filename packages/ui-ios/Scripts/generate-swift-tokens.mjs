@@ -257,7 +257,7 @@ const notOnIOS = {
   'overlay-placement':
     'Sheets and dialogs are presented by SwiftUI, which places them and keeps them clear of tab and tool bars itself.',
 }
-const onIOS = [...colorGroups, 'motion']
+const onIOS = [...colorGroups, 'motion', 'spacing']
 for (const group of publicTier.groups) {
   if (!onIOS.includes(group.id) && !notOnIOS[group.id]) {
     throw new Error(
@@ -310,6 +310,18 @@ const spaces = {
   x5: 'spacing-5',
   x6: 'spacing-6',
 }
+
+/*
+ * The public spacing hierarchy (--a63-spacing-*): the steps a layout is spaced
+ * from, measured ink to ink (docs page 'Spacing').
+ */
+const spacingGroup = publicTier.groups.find(group => group.id === 'spacing')
+const spacings = Object.fromEntries(
+  Object.keys(spacingGroup.tokens).map(token => {
+    const name = token.replace(/^--a63-spacing-/, '')
+    return [name, spaceToken(rootBlock, token.slice(2))]
+  })
+)
 
 const radii = {
   small: 'rounded-sm',
@@ -512,6 +524,14 @@ ${Object.entries(colors)
     public enum Space {
 ${Object.entries(spaces)
   .map(([name, token]) => `        public static let ${name}: Double = ${pixels(token)}`)
+  .join('\n')}
+    }
+
+    /// The spacing hierarchy (\`--a63-spacing-*\`), in points: the closer two things
+    /// belong, the smaller the step. Measure it ink to ink, not box to box.
+    public enum Spacing {
+${Object.entries(spacings)
+  .map(([name, value]) => `        public static let ${name}: Double = ${value}`)
   .join('\n')}
     }
 

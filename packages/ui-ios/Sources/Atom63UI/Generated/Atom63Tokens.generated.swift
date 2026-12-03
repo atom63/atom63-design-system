@@ -320,6 +320,16 @@ public enum AtomTokens {
         public static let x6: Double = 24
     }
 
+    /// The spacing hierarchy (`--a63-spacing-*`), in points: the closer two things
+    /// belong, the smaller the step. Measure it ink to ink, not box to box.
+    public enum Spacing {
+        public static let tight: Double = 4
+        public static let item: Double = 8
+        public static let group: Double = 16
+        public static let section: Double = 24
+        public static let inset: Double = 16
+    }
+
     public enum Radius {
         public static let small: Double = 6
         public static let medium: Double = 8

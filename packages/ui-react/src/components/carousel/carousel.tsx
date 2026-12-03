@@ -11,6 +11,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 
 /*
  * Carousel — an embla-carousel-react-backed slider. Faithful port of prod
@@ -346,11 +347,18 @@ function ArrowRightIcon() {
   )
 }
 
+export type CarouselPreviousProps = React.ComponentProps<'button'> & {
+  /** Replaces the arrow (a chevron by default). */
+  icon?: React.ReactNode
+}
+
 export function CarouselPrevious({
   className,
+  icon,
   ...props
-}: React.ComponentProps<'button'>): React.ReactElement {
+}: CarouselPreviousProps): React.ReactElement {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+  const labels = useUILabels()
 
   return (
     <button
@@ -363,17 +371,20 @@ export function CarouselPrevious({
       type="button"
       {...props}
     >
-      <ArrowLeftIcon />
-      <span className="a63-Carousel-sr-only">Previous slide</span>
+      {icon ?? <ArrowLeftIcon />}
+      <span className="a63-Carousel-sr-only">{labels.previousSlide}</span>
     </button>
   )
 }
 
-export function CarouselNext({
-  className,
-  ...props
-}: React.ComponentProps<'button'>): React.ReactElement {
+export type CarouselNextProps = React.ComponentProps<'button'> & {
+  /** Replaces the arrow (a chevron by default). */
+  icon?: React.ReactNode
+}
+
+export function CarouselNext({ className, icon, ...props }: CarouselNextProps): React.ReactElement {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
+  const labels = useUILabels()
 
   return (
     <button
@@ -386,8 +397,8 @@ export function CarouselNext({
       type="button"
       {...props}
     >
-      <ArrowRightIcon />
-      <span className="a63-Carousel-sr-only">Next slide</span>
+      {icon ?? <ArrowRightIcon />}
+      <span className="a63-Carousel-sr-only">{labels.nextSlide}</span>
     </button>
   )
 }
@@ -405,11 +416,13 @@ export type CarouselDotsProps = React.ComponentProps<'div'> & {
    click scrolls there; the group itself is named "Slides". */
 export function CarouselDots({
   className,
-  getLabel = (index, count) => `Slide ${index + 1} of ${count}`,
+  getLabel,
   shape = carouselContract.defaultDotShape,
   tone = carouselContract.defaultDotTone,
   ...props
 }: CarouselDotsProps): React.ReactElement {
+  const labels = useUILabels()
+  const labelFor = getLabel ?? labels.slideOf
   const { api, orientation } = useCarousel()
   const [snaps, setSnaps] = React.useState<number[]>([])
   const [selected, setSelected] = React.useState(0)
@@ -431,7 +444,7 @@ export function CarouselDots({
 
   return (
     <div
-      aria-label="Slides"
+      aria-label={labels.slides}
       className={cn('a63-Carousel-dots', className)}
       data-orientation={orientation}
       data-shape={shape}
@@ -443,7 +456,7 @@ export function CarouselDots({
       {snaps.map((_, index) => (
         <button
           aria-current={index === selected ? 'true' : undefined}
-          aria-label={getLabel(index, snaps.length)}
+          aria-label={labelFor(index, snaps.length)}
           className="a63-Carousel-dot"
           data-slot="carousel-dot"
           // Snap points are positions, so their index is the stable key.
