@@ -4684,6 +4684,53 @@ export type PropertyRowVisualArchetype = (typeof propertyRowVisualArchetypes)[nu
 export const propertyRowVisualArchetypes: readonly ["field"];
 
 // @public (undocumented)
+export interface ProseContract {
+    // (undocumented)
+    defaultSize: ProseSize;
+    // (undocumented)
+    sizes: readonly ProseSize[];
+    // (undocumented)
+    slots: readonly ProseSlot[];
+    // (undocumented)
+    states: readonly ProseState[];
+    // (undocumented)
+    visualArchetypes: readonly ProseVisualArchetype[];
+}
+
+// @public (undocumented)
+export const proseContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md", "lg"];
+    slots: readonly ["prose"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type ProseSize = (typeof proseSizes)[number];
+
+// @public (undocumented)
+export const proseSizes: readonly ["sm", "md", "lg"];
+
+// @public (undocumented)
+export type ProseSlot = (typeof proseSlots)[number];
+
+// @public (undocumented)
+export const proseSlots: readonly ["prose"];
+
+// @public (undocumented)
+export type ProseState = (typeof proseStates)[number];
+
+// @public (undocumented)
+export const proseStates: readonly ["rest"];
+
+// @public (undocumented)
+export type ProseVisualArchetype = (typeof proseVisualArchetypes)[number];
+
+// @public (undocumented)
+export const proseVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
 export const radii: readonly ["none", "subtle", "default", "round"];
 
 // @public (undocumented)
@@ -6644,7 +6691,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose"];
         readonly contracts: readonly ["surface"];
     };
 };

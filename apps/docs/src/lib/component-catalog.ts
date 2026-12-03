@@ -561,6 +561,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
     usageExports: ['PropertyRow'],
   },
+  prose: {
+    relatedSlugs: ['message', 'card', 'table'],
+    summary:
+      "Prose sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.",
+    usage:
+      'Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.',
+    usageExports: ['Prose'],
+  },
   radio: {
     relatedSlugs: ['checkbox', 'segmented-control', 'select'],
     summary: 'Radio provides single-choice items and a coordinated radio group.',
@@ -956,6 +964,7 @@ export const componentCatalogGroups = [
       'item',
       'layered-scene',
       'message',
+      'prose',
       'scroll-area',
       'scrollable-list',
       'separator',

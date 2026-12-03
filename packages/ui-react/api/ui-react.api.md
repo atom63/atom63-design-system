@@ -129,6 +129,7 @@ import { ProgressTone } from '@atom63/ui-foundation';
 import { ProgressValueTone } from '@atom63/ui-foundation';
 import { PropertyRowOrientation } from '@atom63/ui-foundation';
 import { PropertyRowSize } from '@atom63/ui-foundation';
+import { ProseSize } from '@atom63/ui-foundation';
 import { Radio as Radio_2 } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroup_2 } from '@base-ui/react/radio-group';
 import { RadioIndicator } from '@atom63/ui-foundation';
@@ -2327,6 +2328,14 @@ export type PropertyRowProps = Omit<React$1.ComponentProps<'div'>, 'children'> &
     orientation?: PropertyRowOrientation;
     size?: PropertyRowSize;
     disabled?: boolean;
+};
+
+// @public (undocumented)
+export function Prose(input: ProseProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ProseProps = useRender.ComponentProps<'div'> & {
+    size?: ProseSize;
 };
 
 // @public (undocumented)

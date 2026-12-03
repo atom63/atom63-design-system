@@ -1014,6 +1014,20 @@ export type {
   PropertyRowVisualArchetype,
 } from './components/property-row/property-row-contract'
 export {
+  proseContract,
+  proseSizes,
+  proseSlots,
+  proseStates,
+  proseVisualArchetypes,
+} from './components/prose/prose-contract'
+export type {
+  ProseContract,
+  ProseSize,
+  ProseSlot,
+  ProseState,
+  ProseVisualArchetype,
+} from './components/prose/prose-contract'
+export {
   radioContract,
   radioIndicators,
   radioSizes,

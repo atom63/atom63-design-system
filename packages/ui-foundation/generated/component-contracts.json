@@ -2826,6 +2826,16 @@
       "tokenSlots": [],
       "visualArchetypes": ["field"]
     },
+    "prose": {
+      "source": "packages/ui-foundation/contracts/components/prose.json",
+      "exportName": "proseContract",
+      "maturity": "preview",
+      "axes": [{ "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" }],
+      "slots": ["prose"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
     "radio": {
       "source": "packages/ui-foundation/contracts/components/radio.json",
       "exportName": "radioContract",

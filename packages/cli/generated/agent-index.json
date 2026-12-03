@@ -3893,6 +3893,11 @@
      "propertyRowSlots",
      "propertyRowStates",
      "propertyRowVisualArchetypes",
+     "proseContract",
+     "proseSizes",
+     "proseSlots",
+     "proseStates",
+     "proseVisualArchetypes",
      "radii",
      "radioContract",
      "radioIndicators",
@@ -4420,6 +4425,7 @@
      "ProgressValue",
      "ProgressiveBlur",
      "PropertyRow",
+     "Prose",
      "Radio",
      "RadioGroup",
      "RadioGroupItem",
@@ -13841,6 +13847,83 @@
     "Message",
     "MessageList",
     "MessageEvent"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
+    "axes": [
+     {
+      "name": "sizes",
+      "values": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "default": "md"
+     }
+    ],
+    "exportName": "proseContract",
+    "requiredParts": [],
+    "slots": [
+     "prose"
+    ],
+    "source": "packages/ui-foundation/contracts/components/prose.json",
+    "states": [
+     "rest"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ProseProps"
+    ],
+    "values": [
+     "Prose"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Prose",
+   "markdown": "# Prose\n\nProse sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { Prose } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Prose`\n\n**Types:** `ProseProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/prose.json` (`proseContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Slots:** `prose`\n\n**States:** `rest`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Message](/components/message)\n- [Card](/components/card)\n- [Table](/components/table)\n",
+   "related": [
+    "message",
+    "card",
+    "table"
+   ],
+   "route": "/components/prose",
+   "slug": "prose",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/prose/prose.stories.tsx",
+    "names": [
+     "Playground",
+     "Sizes",
+     "WideTable",
+     "RightToLeft",
+     "Themes"
+    ],
+    "source": "import { proseSizes, themes } from '@atom63/ui-foundation'\nimport { Prose, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\n/* What react-markdown (with remark-gfm) renders for a short document: plain\n   HTML elements, no classes. */\nfunction SampleDocument() {\n  return (\n    <>\n      <h1>Release notes</h1>\n      <p>\n        This release moves the <strong>reader</strong> onto the design system. Body text, links such\n        as <a href=\"#changes\">the change list</a>, <em>emphasis</em> and <code>inline code</code>{' '}\n        follow the theme, the mode and the type scale.\n      </p>\n      <h2 id=\"changes\">Changes</h2>\n      <ul>\n        <li>Headings, lists and quotes take the system&apos;s type ramp.</li>\n        <li>\n          Nested lists keep their rhythm:\n          <ul>\n            <li>a second level draws a circle</li>\n            <li>and markers stay quiet</li>\n          </ul>\n        </li>\n      </ul>\n      <ol>\n        <li>Install the package.</li>\n        <li>Wrap the rendered Markdown in Prose.</li>\n      </ol>\n      <ul className=\"contains-task-list\">\n        <li className=\"task-list-item\">\n          <input aria-label=\"Done\" defaultChecked disabled type=\"checkbox\" /> Task lists show a\n          checkbox, not a bullet\n        </li>\n        <li className=\"task-list-item\">\n          <input aria-label=\"Not done\" disabled type=\"checkbox\" /> Still to do\n        </li>\n      </ul>\n      <blockquote>\n        <p>Quotes sit in the secondary text colour behind a single rule.</p>\n      </blockquote>\n      <h3>Code</h3>\n      <pre>\n        <code>{`import { Prose } from '@atom63/ui-react'\n\nexport function Notes({ html }: { html: string }) {\n  return <Prose dangerouslySetInnerHTML={{ __html: html }} />\n}`}</code>\n      </pre>\n      <h3>Table</h3>\n      <table>\n        <thead>\n          <tr>\n            <th>Section</th>\n            <th>Time</th>\n            <th>Notes</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td>Verse 1</td>\n            <td>0:21–0:49</td>\n            <td>Five long lines, dense, low register; prose cells wrap instead of clipping.</td>\n          </tr>\n          <tr>\n            <td>Chorus</td>\n            <td>0:49–1:12</td>\n            <td>The hook repeats twice.</td>\n          </tr>\n        </tbody>\n      </table>\n      <hr />\n      <p>\n        Press <kbd>⌘</kbd> <kbd>K</kbd> to search. <del>Old behaviour</del> is gone.\n      </p>\n    </>\n  )\n}\n\nconst meta = {\n  title: 'UI React/Prose',\n  component: Prose,\n  argTypes: {\n    size: { control: 'inline-radio', options: proseSizes },\n  },\n  args: { size: 'md' },\n  render: args => (\n    <div style={{ maxWidth: '42rem' }}>\n      <Prose {...args}>\n        <SampleDocument />\n      </Prose>\n    </div>\n  ),\n} satisfies Meta<typeof Prose>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\n/** `sm` for a panel or window, `md` for an article, `lg` for a long read. */\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 32 }}>\n      {proseSizes.map(size => (\n        <div key={size} style={{ maxWidth: '42rem' }}>\n          <Prose size={size}>\n            <h2>Size {size}</h2>\n            <p>\n              Prose sets plain HTML in the reading type. A <a href=\"#sizes\">link</a> stays in the\n              text colour with an underline, and <code>code</code> sits on a muted chip.\n            </p>\n            <ul>\n              <li>Lists keep one gap</li>\n              <li>between items</li>\n            </ul>\n          </Prose>\n        </div>\n      ))}\n    </div>\n  ),\n}\n\n/** A table wider than its column scrolls inside itself; the page does not. */\nexport const WideTable: Story = {\n  render: args => (\n    <div style={{ maxWidth: '20rem' }}>\n      <Prose {...args}>\n        <table>\n          <thead>\n            <tr>\n              <th>Token</th>\n              <th>Light</th>\n              <th>Dark</th>\n              <th>Figma</th>\n              <th>Swift</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <td>\n                <code>--a63-text-primary</code>\n              </td>\n              <td>neutral 950</td>\n              <td>neutral 50</td>\n              <td>text/primary</td>\n              <td>Atom63.Text.primary</td>\n            </tr>\n          </tbody>\n        </table>\n      </Prose>\n    </div>\n  ),\n}\n\nexport const RightToLeft: Story = {\n  render: args => (\n    <div dir=\"rtl\" lang=\"ar\" style={{ maxWidth: '42rem' }}>\n      <Prose {...args}>\n        <h2>ملاحظات الإصدار</h2>\n        <p>\n          يتبع النص <a href=\"#rtl\">الروابط</a> والقوائم اتجاه الكتابة.\n        </p>\n        <ul>\n          <li>العنصر الأول</li>\n          <li>العنصر الثاني</li>\n        </ul>\n        <blockquote>\n          <p>يقع خط الاقتباس عند بداية السطر.</p>\n        </blockquote>\n      </Prose>\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div style={{ background: 'var(--a63-surface-page)', padding: '0.75rem' }}>\n              <Prose size=\"sm\">\n                <h3>\n                  {theme} / {mode}\n                </h3>\n                <p>\n                  Body text with a <a href=\"#themes\">link</a> and <code>code</code>.\n                </p>\n                <blockquote>\n                  <p>A quote.</p>\n                </blockquote>\n              </Prose>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "Prose sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.",
+   "usage": "Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.",
+   "usageExports": [
+    "Prose"
    ]
   },
   {

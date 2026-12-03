@@ -1,0 +1,289 @@
+/*
+ * Prose recipe — the SURFACE archetype in its reading form: plain HTML that
+ * Markdown, a CMS or an agent produced (h1–h6, p, a, lists, blockquote, code,
+ * pre, table, img, figure, hr, dl, kbd), set in the system's type ramp and
+ * reading colours. The element can't take a class per tag, so every rule sits in
+ * :where() and has no specificity: any class on an element inside (a DS
+ * component, a utility) wins over the prose rule for it.
+ *
+ * Levers: the size axis sets the --a63-prose-* steps below (body and heading
+ * sizes from --typography-*, the paragraph and heading gaps from --a63-space-*).
+ * Colours: --a63-text-primary for body and headings, --a63-text-secondary for
+ * quotes, captions and h6, --a63-text-tertiary for list markers,
+ * --a63-border-subtle for rules, quote bars and table lines, --a63-surface-muted
+ * for code. Links stay in the text colour with an underline (rule 5: the accent
+ * is for one or two cues per view, and a document can hold dozens of links).
+ */
+
+.a63-Prose {
+  --a63-prose-body-size: var(--typography-base-font-size);
+  --a63-prose-h1-size: var(--typography-3xl-font-size);
+  --a63-prose-h2-size: var(--typography-2xl-font-size);
+  --a63-prose-h3-size: var(--typography-xl-font-size);
+  --a63-prose-h4-size: var(--typography-lg-font-size);
+  --a63-prose-h5-size: var(--typography-base-font-size);
+  --a63-prose-h6-size: var(--typography-sm-font-size);
+  --a63-prose-gap: var(--a63-space-4);
+  --a63-prose-heading-gap: calc(var(--a63-space-6) * 1.5);
+
+  min-width: 0;
+  color: var(--a63-text-primary);
+  font-size: var(--a63-prose-body-size);
+  /* Leading is a ratio, so it follows the type-scale axis with the text. */
+  line-height: 1.7;
+  /* Break a long URL or word only when it would overflow, never mid-word in a
+     table column that has room to grow (see #499). */
+  overflow-wrap: break-word;
+}
+
+.a63-Prose[data-size='sm'] {
+  --a63-prose-body-size: var(--typography-sm-font-size);
+  --a63-prose-h1-size: var(--typography-xl-font-size);
+  --a63-prose-h2-size: var(--typography-lg-font-size);
+  --a63-prose-h3-size: var(--typography-base-font-size);
+  --a63-prose-h4-size: var(--typography-sm-font-size);
+  --a63-prose-h5-size: var(--typography-sm-font-size);
+  --a63-prose-h6-size: var(--typography-xs-font-size);
+  --a63-prose-gap: var(--a63-space-3);
+  --a63-prose-heading-gap: var(--a63-space-6);
+
+  line-height: 1.6;
+}
+
+.a63-Prose[data-size='lg'] {
+  --a63-prose-body-size: var(--typography-lg-font-size);
+  --a63-prose-h1-size: var(--typography-4xl-font-size);
+  --a63-prose-h2-size: var(--typography-3xl-font-size);
+  --a63-prose-h3-size: var(--typography-2xl-font-size);
+  --a63-prose-h4-size: var(--typography-xl-font-size);
+  --a63-prose-h5-size: var(--typography-lg-font-size);
+  --a63-prose-h6-size: var(--typography-base-font-size);
+  --a63-prose-gap: var(--a63-space-5);
+  --a63-prose-heading-gap: calc(var(--a63-space-6) * 2);
+}
+
+/* ── Flow: one gap between blocks, a larger one before a heading ─────────── */
+:where(.a63-Prose)
+  :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, blockquote, pre, figure, table, hr) {
+  margin: 0;
+}
+:where(.a63-Prose) > :where(* + *),
+:where(.a63-Prose) :where(blockquote, li, dd, figure) > :where(* + *) {
+  margin-block-start: var(--a63-prose-gap);
+}
+:where(.a63-Prose) > :where(* + :is(h1, h2, h3, h4, h5, h6)) {
+  margin-block-start: var(--a63-prose-heading-gap);
+}
+:where(.a63-Prose) > :where(:is(h1, h2, h3, h4, h5, h6) + *) {
+  margin-block-start: calc(var(--a63-prose-gap) * 0.75);
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────────── */
+:where(.a63-Prose) :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--a63-text-primary);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+  scroll-margin-block-start: var(--a63-space-6);
+}
+:where(.a63-Prose) :where(h1) {
+  font-size: var(--a63-prose-h1-size);
+}
+:where(.a63-Prose) :where(h2) {
+  font-size: var(--a63-prose-h2-size);
+}
+:where(.a63-Prose) :where(h3) {
+  font-size: var(--a63-prose-h3-size);
+}
+:where(.a63-Prose) :where(h4) {
+  font-size: var(--a63-prose-h4-size);
+}
+:where(.a63-Prose) :where(h5) {
+  font-size: var(--a63-prose-h5-size);
+}
+:where(.a63-Prose) :where(h6) {
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-prose-h6-size);
+}
+
+/* ── Inline text ──────────────────────────────────────────────────────────── */
+:where(.a63-Prose) :where(strong, b) {
+  font-weight: 600;
+}
+:where(.a63-Prose) :where(del, s) {
+  color: var(--a63-text-secondary);
+}
+:where(.a63-Prose) :where(a) {
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);
+}
+@media (hover: hover) {
+  :where(.a63-Prose) :where(a:hover) {
+    text-decoration-color: currentColor;
+  }
+}
+:where(.a63-Prose) :where(a:focus-visible) {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  outline-offset: var(--a63-space-0_5);
+}
+
+:where(.a63-Prose) :where(code, kbd, samp) {
+  font-family: var(--font-family-mono);
+  font-size: 0.875em;
+}
+/* Inline code is a chip; code inside a block (pre) is not. */
+:where(.a63-Prose) :where(:not(pre) > code) {
+  padding-inline: var(--a63-space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--a63-surface-muted);
+  /* A chip that wraps redraws its padding and radius on each line. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:where(.a63-Prose) :where(kbd) {
+  padding-inline: var(--a63-space-1);
+  border: var(--a63-control-border-width) solid var(--a63-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+/* ── Code blocks ──────────────────────────────────────────────────────────── */
+:where(.a63-Prose) :where(pre) {
+  /* Code keeps its own line breaks and scrolls inside the block, so a long
+     line never widens the page. Code is always left to right. */
+  direction: ltr;
+  overflow-x: auto;
+  /* Its longest line does not size a shrink-to-fit parent (a centred column, a
+     flex item), so one long line cannot widen the page on a phone: the block
+     takes the width it is given and scrolls. A table needs no such rule: its
+     cells wrap, so its narrowest width is its longest word. */
+  contain: inline-size;
+  padding: var(--a63-space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--a63-surface-muted);
+  font-size: 0.875em;
+  line-height: 1.6;
+  text-align: start;
+  white-space: pre;
+}
+:where(.a63-Prose) :where(pre code) {
+  font-size: inherit;
+}
+
+/* ── Lists ────────────────────────────────────────────────────────────────── */
+:where(.a63-Prose) :where(ul, ol) {
+  padding-inline-start: var(--a63-space-6);
+}
+:where(.a63-Prose) :where(ul) {
+  list-style-type: disc;
+}
+:where(.a63-Prose) :where(ul ul) {
+  list-style-type: circle;
+}
+:where(.a63-Prose) :where(ol) {
+  list-style-type: decimal;
+}
+:where(.a63-Prose) :where(li + li),
+:where(.a63-Prose) :where(li) > :where(ul, ol) {
+  margin-block-start: var(--a63-space-1);
+}
+:where(.a63-Prose) :where(li)::marker {
+  color: var(--a63-text-tertiary);
+}
+/* GFM task lists: the checkbox is the marker, so the bullet goes (see #499). */
+:where(.a63-Prose)
+  :where(ul.contains-task-list, ul:has(> li > input[type='checkbox']:first-child)) {
+  padding-inline-start: 0;
+  list-style-type: none;
+}
+:where(.a63-Prose) :where(li > input[type='checkbox']:first-child) {
+  margin-block: 0;
+  margin-inline: 0 var(--a63-space-2);
+  vertical-align: middle;
+  accent-color: var(--a63-text-primary);
+}
+
+:where(.a63-Prose) :where(dt) {
+  font-weight: 600;
+}
+:where(.a63-Prose) :where(dd) {
+  padding-inline-start: var(--a63-space-4);
+  color: var(--a63-text-secondary);
+}
+
+/* ── Quotes and rules ─────────────────────────────────────────────────────── */
+:where(.a63-Prose) :where(blockquote) {
+  padding-inline-start: var(--a63-space-4);
+  border-inline-start: calc(var(--a63-control-border-width) * 3) solid var(--a63-border-subtle);
+  color: var(--a63-text-secondary);
+}
+:where(.a63-Prose) :where(hr) {
+  border: 0;
+  border-block-start: var(--a63-control-border-width) solid var(--a63-border-subtle);
+}
+:where(.a63-Prose) > :where(hr),
+:where(.a63-Prose) > :where(hr + *) {
+  margin-block-start: var(--a63-prose-heading-gap);
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────────── */
+/* A table is a block that scrolls inside itself when it really has too many
+   columns, and fits its column otherwise. Prose cells wrap, unlike a data
+   Table's (see #499). */
+:where(.a63-Prose) :where(table) {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375em;
+  line-height: 1.5;
+}
+:where(.a63-Prose) :where(th, td) {
+  padding-block: var(--a63-space-2);
+  padding-inline: var(--a63-space-3);
+  border-block-end: var(--a63-control-border-width) solid var(--a63-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+:where(.a63-Prose) :where(th:first-child, td:first-child) {
+  padding-inline-start: 0;
+}
+:where(.a63-Prose) :where(th) {
+  font-weight: 600;
+}
+/* A token or identifier in a cell stays on one line; the table scrolls instead. */
+:where(.a63-Prose) :where(th code, td code) {
+  white-space: nowrap;
+}
+:where(.a63-Prose) :where(tbody tr:last-child) > :where(th, td) {
+  border-block-end: 0;
+}
+
+/* ── Media ────────────────────────────────────────────────────────────────── */
+:where(.a63-Prose) :where(img, video) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-lg);
+}
+:where(.a63-Prose) :where(p > img) {
+  display: inline-block;
+}
+:where(.a63-Prose) :where(figcaption) {
+  color: var(--a63-text-secondary);
+  font-size: 0.875em;
+}
+:where(.a63-Prose) :where(figure) > :where(figcaption) {
+  margin-block-start: var(--a63-space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.a63-Prose) :where(a) {
+    transition: none;
+  }
+}
