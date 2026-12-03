@@ -219,6 +219,40 @@ const b = 'ring-1 ring-[var(--a63-border-subtle)] focus-visible:ring-0 focus-vis
   })
 })
 
+describe('internal-primitive', () => {
+  const entries = [
+    { cssVar: '--color-red-500', tier: 'internal' },
+    { cssVar: '--z-layer-modal', tier: 'internal' },
+    { cssVar: '--radius-multiplier', tier: 'public' },
+    { cssVar: '--a63-control-radius', tier: 'internal' },
+  ]
+  const tiers = tokenTiers(entries, {})
+  const primitive = found => rules(found).filter(line => line.includes('internal-primitive'))
+
+  it('flags reads and writes of internal primitives in CSS, and leaves --a63-* to internal-token', () => {
+    const css = `.a { color: var(--color-red-500); z-index: var(--z-layer-modal, 50); }
+.b { --color-red-500: red; --radius-multiplier: 1.2; --own-hook: 1; width: var(--a63-control-radius); }`
+    assert.deepEqual(primitive(scanCss(css, { tiers })), [
+      '1 internal-primitive --color-red-500',
+      '1 internal-primitive --z-layer-modal',
+      '2 internal-primitive --color-red-500:',
+    ])
+  })
+
+  it('flags arbitrary utilities and numbered status-ramp utilities, not status roles', () => {
+    const tsx = `<div className="bg-(--color-red-500) bg-danger-500 hover:text-success-700/50 bg-danger text-info-text" />`
+    assert.deepEqual(primitive(scanSource(tsx, { tiers })), [
+      '1 internal-primitive --color-red-500',
+      '1 internal-primitive bg-danger-500',
+      '1 internal-primitive hover:text-success-700/50',
+    ])
+  })
+
+  it('runs only when given the tiers', () => {
+    assert.deepEqual(primitive(scanSource('<div className="bg-danger-500" />')), [])
+  })
+})
+
 describe('internal-token', () => {
   const entries = [
     { cssVar: '--a63-surface-panel', tier: 'public' },

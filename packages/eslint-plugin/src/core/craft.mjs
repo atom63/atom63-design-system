@@ -62,6 +62,12 @@
  *   (styles' src/tokens/public-tier.json) is the stable surface. Names the
  *   manifest does not list (a file's own hooks) pass. Runs only when the
  *   scanner is given the tiers (`tiers`).
+ * - `internal-primitive`: the same check for every other prefix the manifest
+ *   lists, which are all internal: the `--color-*` ramps, `--z-layer-*`,
+ *   `--duration-*`, `--ease-*`, `--blur-*`, and a numbered status-ramp
+ *   utility (`bg-danger-500`, where the role is `bg-danger`). A separate rule
+ *   so consumers meet it as a warning; it folds into `internal-token` in the
+ *   next major. Runs only with `tiers`.
  * - `grid-columns`: a grid states its column tracks. Flags a class string
  *   whose base (unprefixed) display is `grid` or `inline-grid` with no base
  *   `grid-cols-*`, and a CSS rule that sets `display: grid` with no
@@ -131,6 +137,14 @@ const TOKEN_DECLARATION = /(?<![\w-])(--a63-[\w-]+)['"]?\s*:|(?<=['"`])(--a63-[\
 // Every read of an `--a63-*` name, fallback or not, and every write of one.
 const ANY_TOKEN_READ = /var\(\s*(--a63-[\w-]+)|(?<=[\w-])\((--a63-[\w-]+)\)/g
 const TOKEN_WRITE = /(?<![\w-])(--a63-[\w-]+)['"]?\s*:(?!:)/g
+// The same for every other prefix the manifest lists (`--color-*`, `--z-layer-*`, `--duration-*`).
+const ANY_PRIMITIVE_READ = /var\(\s*(--(?!a63-)[\w-]+)|(?<=[\w-])\((--(?!a63-)[\w-]+)\)/g
+const PRIMITIVE_WRITE = /(?<![\w-])(--(?!a63-)[\w-]+)['"]?\s*:(?!:)/g
+// A numbered step of a status ramp (`bg-danger-500`), which reads `--color-danger-500`.
+// The roles (`bg-danger`, `text-success-text`) are the public surface.
+const STATUS_RAMP_UTILITY = new RegExp(
+  `^${COLOR_UTILITY}-(?:danger|warning|success|info)-\\d{2,3}(?:\\/\\d+)?$`
+)
 
 const GRID_COLUMNS_PROPERTY = /^(?:grid-template-columns|grid-template|grid)$/
 const GRID_DISPLAY_UTILITY = /^(?:inline-)?grid$/
@@ -240,6 +254,33 @@ function internalTokens(src, tiers) {
 }
 
 /**
+ * `internal-primitive` violations in comment-blanked source: a read or write
+ * of a token outside the `--a63-` prefix that the manifest marks internal or
+ * read-only (the `--color-*` ramps, `--z-layer-*`, `--duration-*`). A warning
+ * until the next major, when it folds into `internal-token`.
+ * @param {string} src
+ * @param {Map<string, { tier: string, readOnly?: boolean }> | undefined} tiers
+ */
+function internalPrimitives(src, tiers) {
+  if (!tiers) return []
+  const found = []
+  for (const match of src.matchAll(ANY_PRIMITIVE_READ)) {
+    const name = match[1] ?? match[2]
+    if (tiers.get(name)?.tier === 'internal') {
+      found.push({ rule: 'internal-primitive', match: name, line: lineAt(src, match.index) })
+    }
+  }
+  for (const match of src.matchAll(PRIMITIVE_WRITE)) {
+    const name = match[1]
+    const token = tiers.get(name)
+    if (token?.tier === 'internal' || token?.readOnly) {
+      found.push({ rule: 'internal-primitive', match: `${name}:`, line: lineAt(src, match.index) })
+    }
+  }
+  return found
+}
+
+/**
  * The public token closest to an internal one: the first public token its
  * value reads, following aliases, or null. Read-only tokens are skipped: they
  * are not something to set instead.
@@ -308,7 +349,11 @@ function onlyResetsFocus(src, start) {
  */
 export function scanCss(css, { knownTokens, tiers } = {}) {
   const src = blank(css, CSS_COMMENT)
-  const found = [...unknownTokens(src, knownTokens), ...internalTokens(src, tiers)]
+  const found = [
+    ...unknownTokens(src, knownTokens),
+    ...internalTokens(src, tiers),
+    ...internalPrimitives(src, tiers),
+  ]
   const selectors = []
   // Per open block: the line of a `display: grid` and whether it names columns.
   const grids = []
@@ -401,7 +446,11 @@ export function scanCss(css, { knownTokens, tiers } = {}) {
  */
 export function scanSource(source, { knownTokens, roles = {}, tiers } = {}) {
   const src = blank(source, JS_COMMENT)
-  const found = [...unknownTokens(src, knownTokens), ...internalTokens(src, tiers)]
+  const found = [
+    ...unknownTokens(src, knownTokens),
+    ...internalTokens(src, tiers),
+    ...internalPrimitives(src, tiers),
+  ]
   const token = /[^\s"'`{}]+/g
   let m
   while ((m = token.exec(src))) {
@@ -411,6 +460,9 @@ export function scanSource(source, { knownTokens, roles = {}, tiers } = {}) {
     const line = () => lineAt(src, m.index)
     if (PALETTE_UTILITY.test(utility) || ARBITRARY_COLOR_UTILITY.test(utility)) {
       found.push({ rule: 'raw-color', match: raw, line: line() })
+    }
+    if (tiers && STATUS_RAMP_UTILITY.test(utility)) {
+      found.push({ rule: 'internal-primitive', match: raw, line: line() })
     }
     if (PHYSICAL_UTILITY.test(utility) && !SAFE_AREA.test(raw)) {
       found.push({ rule: 'physical-properties', match: raw, line: line() })

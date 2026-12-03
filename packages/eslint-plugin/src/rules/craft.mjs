@@ -75,6 +75,22 @@ export const internalToken = defineRule({
   }),
 })
 
+export const internalPrimitive = defineRule({
+  description:
+    'Read and set only public tokens: the --color-*, --z-layer-*, --duration-* and other primitives are internal.',
+  message:
+    '`{{match}}` is an internal primitive, which can change in any release.{{hint}} This warning becomes `internal-token` in the next major.',
+  find: fromCraft('internal-primitive', match => {
+    const nearest = nearestPublic[match.replace(/:$/, '')]
+    return {
+      match,
+      hint: nearest
+        ? ` Use \`${nearest}\`.`
+        : ' Use a public `--a63-*` role or its utility (`atom63 token <words>`).',
+    }
+  }),
+})
+
 export const gridColumns = defineRule({
   description: 'Give a grid its column tracks, so its content cannot widen it.',
   message:
