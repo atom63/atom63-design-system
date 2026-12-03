@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "Atom63UI",
-  "symbolCount": 693,
+  "symbolCount": 699,
   "symbols": [
     {
       "id": "s:8Atom63UI10AtomAmountV",
@@ -1541,6 +1541,48 @@
       "kind": "swift.type.property",
       "path": "AtomTokens.Control.minSize",
       "declaration": "static let minSize: Double",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO7SpacingO",
+      "kind": "swift.enum",
+      "path": "AtomTokens.Spacing",
+      "declaration": "enum Spacing",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO7SpacingO4itemSdvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Spacing.item",
+      "declaration": "static let item: Double",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO7SpacingO5groupSdvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Spacing.group",
+      "declaration": "static let group: Double",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO7SpacingO5insetSdvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Spacing.inset",
+      "declaration": "static let inset: Double",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO7SpacingO5tightSdvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Spacing.tight",
+      "declaration": "static let tight: Double",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO7SpacingO7sectionSdvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Spacing.section",
+      "declaration": "static let section: Double",
       "source": "Generated/Atom63Tokens.generated.swift"
     },
     {
@@ -5994,6 +6036,36 @@
     {
       "source": "s:8Atom63UI10AtomTokensO7ControlO7minSizeSdvpZ",
       "target": "s:8Atom63UI10AtomTokensO7ControlO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO7SpacingO",
+      "target": "s:8Atom63UI10AtomTokensO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO7SpacingO4itemSdvpZ",
+      "target": "s:8Atom63UI10AtomTokensO7SpacingO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO7SpacingO5groupSdvpZ",
+      "target": "s:8Atom63UI10AtomTokensO7SpacingO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO7SpacingO5insetSdvpZ",
+      "target": "s:8Atom63UI10AtomTokensO7SpacingO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO7SpacingO5tightSdvpZ",
+      "target": "s:8Atom63UI10AtomTokensO7SpacingO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO7SpacingO7sectionSdvpZ",
+      "target": "s:8Atom63UI10AtomTokensO7SpacingO",
       "kind": "memberOf"
     },
     {

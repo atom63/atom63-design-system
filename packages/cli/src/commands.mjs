@@ -9,6 +9,7 @@
  */
 import { agentsBlock } from './agents-md.mjs'
 import { api, component, docsPage, example, rules, search, searchKinds, token } from './core.mjs'
+import { spacing } from './ink.mjs'
 import { build, copy, template, templateKinds } from './templates.mjs'
 
 export const commands = [
@@ -122,6 +123,29 @@ export const commands = [
     run: () => rules(),
   },
   {
+    name: 'spacing',
+    summary:
+      'Measure the spacing in a screenshot ink to ink: the bands of ink along one axis, the gaps between them in CSS px, and the nearest step of the spacing ladder (4, 8, 16, 24, 32, 48, 64) each gap should land on within 2px. Crop the screenshot to one surface first.',
+    args: [{ name: 'file', description: 'A PNG screenshot, e.g. inspector.png.' }],
+    flags: [
+      {
+        name: 'axis',
+        type: 'string',
+        choices: ['y', 'x'],
+        default: 'y',
+        description: 'y measures vertical rhythm (rows); x measures a row of items (columns).',
+      },
+      {
+        name: 'scale',
+        type: 'number',
+        default: 1,
+        description: 'Device pixels per CSS px: 2 for a 2x (retina) screenshot.',
+      },
+    ],
+    returns: ['spacing.measure'],
+    run: (_, { file, axis, scale }) => spacing(file, { axis, scale }),
+  },
+  {
     name: 'agents',
     summary:
       'The AGENTS.md section for a project that builds UI with Atom63: how to query the system and the rules, wrapped in markers so it can be kept in sync.',
@@ -164,6 +188,7 @@ export const errorCodes = [
   'docs.not_found',
   'template.not_found',
   'api.not_found',
+  'spacing.unreadable_image',
 ]
 
 /** The self-describing manifest an agent reads once to learn the interface. */
