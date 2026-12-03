@@ -6,7 +6,7 @@ A product makes Atom63 its own through tokens, not through new component variant
 
 ## What you can change
 
-There are {publicTokenCount} public tokens, in seven groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
+There are {publicTokenCount} public tokens, in eight groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
 
 ### Semantic roles
 
@@ -31,6 +31,12 @@ Single multipliers the personalization axes set. Change them through the axis wh
 Set by the platform and `UIProvider`. Read them for layout; do not override them.
 
 <PublicTokenTable group="environment" />
+
+### Motion
+
+Durations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.
+
+<PublicTokenTable group="motion" />
 
 ### Layers
 

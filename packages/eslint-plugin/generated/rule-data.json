@@ -266,7 +266,10 @@
     "--a63-message-incoming-foreground",
     "--a63-motion-control-feedback-duration",
     "--a63-motion-duration-fast",
+    "--a63-motion-duration-instant",
+    "--a63-motion-duration-normal",
     "--a63-motion-duration-overlay",
+    "--a63-motion-duration-slow",
     "--a63-motion-duration-swipe-dismiss",
     "--a63-motion-ease-emphasized",
     "--a63-motion-ease-overlay",
@@ -2284,25 +2287,42 @@
       "tier": "internal"
     },
     "--a63-motion-duration-fast": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-motion-duration-instant": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-motion-duration-normal": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-motion-duration-overlay": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-motion-duration-slow": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-motion-duration-swipe-dismiss": {
       "tier": "internal"
     },
     "--a63-motion-ease-emphasized": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-motion-ease-overlay": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-motion-ease-scrim": {
       "tier": "internal"
     },
     "--a63-motion-ease-standard": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-motion-skeleton-shimmer-duration": {
       "tier": "internal"

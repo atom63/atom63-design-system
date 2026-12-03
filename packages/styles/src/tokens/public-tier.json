@@ -232,6 +232,45 @@
       }
     },
     {
+      "id": "motion",
+      "label": "Motion",
+      "description": "Durations and curves for a transition or animation of your own: a list insert, a view hand-over, a panel that opens. They match the components, and normal, slow and overlay drop to 0ms under reduced motion. Read them, or use the matching duration-* and ease-* utilities; do not override them.",
+      "tokens": {
+        "--a63-motion-duration-instant": {
+          "description": "No transition: 0ms, for a state that must change at once.",
+          "readOnly": true
+        },
+        "--a63-motion-duration-fast": {
+          "description": "Colour, opacity and press feedback on a control (150ms). It stays on under reduced motion because it does not move anything.",
+          "readOnly": true
+        },
+        "--a63-motion-duration-normal": {
+          "description": "A small move or a content enter: a list item rising in, a tab panel fading (250ms). 0ms under reduced motion.",
+          "readOnly": true
+        },
+        "--a63-motion-duration-slow": {
+          "description": "A larger move across the view (500ms). 0ms under reduced motion.",
+          "readOnly": true
+        },
+        "--a63-motion-duration-overlay": {
+          "description": "A dialog, sheet, drawer or popover opening or closing (450ms). 0ms under reduced motion.",
+          "readOnly": true
+        },
+        "--a63-motion-ease-standard": {
+          "description": "The default curve for most transitions: a quick start that settles gently.",
+          "readOnly": true
+        },
+        "--a63-motion-ease-emphasized": {
+          "description": "A stronger settle for a larger move or a view hand-over.",
+          "readOnly": true
+        },
+        "--a63-motion-ease-overlay": {
+          "description": "The curve overlays open and close on; pair it with --a63-motion-duration-overlay.",
+          "readOnly": true
+        }
+      }
+    },
+    {
       "id": "layers",
       "label": "Layers",
       "description": "The stacking order for UI of your own that floats or stays pinned, lowest first. Set z-index from them (z-(--a63-layer-modal) in Tailwind) instead of a number, so your UI stacks the same way as the components. Read them; do not override them.",

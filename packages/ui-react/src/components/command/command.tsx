@@ -222,6 +222,7 @@ export function CommandPanel({
     <ScrollArea
       className={cn('a63-Command-panel', className)}
       data-slot="command-panel"
+      orientation="vertical"
       scrollFade
       showScrollbarOnHover
       {...props}

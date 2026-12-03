@@ -5,7 +5,8 @@ name: Release beta
 #    "Version Packages" pull request (versions, changelogs, regenerated audits).
 # 2. Merging that pull request pushes unpublished versions to main; this
 #    workflow waits for CI to pass on that commit and publishes them to the
-#    npm beta tag.
+#    npm beta tag. Only that commit publishes: a later push that still finds
+#    unpublished versions fails in detect and publishes nothing.
 #    The npm-publish environment's protection rules, if any, still apply.
 # workflow_dispatch keeps the manual dry run (publish=false) and manual publish.
 
@@ -44,10 +45,13 @@ jobs:
     outputs:
       unpublished_count: ${{ steps.unpublished.outputs.count }}
       pending_changesets: ${{ steps.pending.outputs.count }}
+      version_commit: ${{ steps.version-commit.outputs.bumped }}
 
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -81,6 +85,33 @@ jobs:
           echo "count=${count}" >> "$GITHUB_OUTPUT"
           if [ "${{ inputs.publish }}" = "true" ] && [ "$count" -eq 0 ]; then
             echo "publish=true but no unpublished first-wave versions were found" >&2
+            exit 1
+          fi
+
+      # A push publishes only from the commit that bumped the versions (the
+      # merged Version Packages pull request). Any other push that finds
+      # unpublished versions means that publish did not happen; it fails here
+      # instead of publishing whatever main holds now, which is how ui-react
+      # 0.2.0-beta.30 went out against an older ui-foundation. Recover with a
+      # manual run (workflow_dispatch, publish=true) after checking main.
+      - name: Check that this commit bumped the versions
+        id: version-commit
+        run: |
+          set -euo pipefail
+          bumped=0
+          if git rev-parse --verify --quiet HEAD^ >/dev/null; then
+            for dir in ${PUBLISHED_PACKAGES}; do
+              before=$(git show "HEAD^:${dir}/package.json" 2>/dev/null | node -p "JSON.parse(require('fs').readFileSync(0)).version" 2>/dev/null || echo "")
+              after=$(node -p "require('./${dir}/package.json').version")
+              if [ "${before}" != "${after}" ]; then
+                echo "bumped: ${dir} ${before} -> ${after}"
+                bumped=$((bumped + 1))
+              fi
+            done
+          fi
+          echo "bumped=${bumped}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ steps.unpublished.outputs.count }}" != "0" ] && [ "${bumped}" = "0" ]; then
+            echo "::error::Unpublished versions are on main, but ${GITHUB_SHA} did not bump them. Publishing runs only from the Version Packages commit. Check main and publish with a manual run (publish=true)." >&2
             exit 1
           fi
 
@@ -160,7 +191,7 @@ jobs:
   preflight:
     name: Release preflight
     needs: detect
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.detect.outputs.unpublished_count != '0' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (needs.detect.outputs.unpublished_count != '0' && needs.detect.outputs.version_commit != '0') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
@@ -199,7 +230,7 @@ jobs:
   publish:
     name: Publish beta
     needs: [detect, preflight]
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish == true) || (github.event_name == 'push' && needs.detect.outputs.unpublished_count != '0') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish == true) || (github.event_name == 'push' && needs.detect.outputs.unpublished_count != '0' && needs.detect.outputs.version_commit != '0') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: npm-publish
@@ -208,8 +239,12 @@ jobs:
       id-token: write
 
     steps:
+      # Full history and tags: publish-beta.mjs compares each skipped
+      # dependency with its <name>@<version> tag.
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       # No registry-url here: it would write an .npmrc with an _authToken line,
       # and trusted publishing needs npm to authenticate through OIDC alone.

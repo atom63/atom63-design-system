@@ -97,4 +97,28 @@ describe('ScrollArea', () => {
       'data-scroll-root'
     )
   })
+
+  it('keeps vertical content as wide as the viewport, so text wraps (#518)', () => {
+    const { container } = render(
+      <ScrollArea orientation="vertical">
+        <p>prose</p>
+      </ScrollArea>
+    )
+    expect(container.querySelector('[data-slot="scroll-area"]')).toHaveAttribute(
+      'data-orientation',
+      'vertical'
+    )
+    const content = container.querySelector<HTMLElement>('[data-slot="scroll-area-content"]')
+    expect(content?.style.minWidth).toBe('0px')
+  })
+
+  it('lets content grow to its widest child by default', () => {
+    const { container } = render(
+      <ScrollArea>
+        <p>prose</p>
+      </ScrollArea>
+    )
+    const content = container.querySelector<HTMLElement>('[data-slot="scroll-area-content"]')
+    expect(content?.style.minWidth).toBe('fit-content')
+  })
 })
