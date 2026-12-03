@@ -209,6 +209,61 @@
       }
     },
     {
+      "id": "radius",
+      "label": "Corner radius",
+      "description": "The corner ladder the rounded-* utilities read. Each step scales with the theme's corner and --radius-multiplier, so a corner of your own follows the radius axis. Read them (rounded-md, or calc(var(--radius-md) - 2px) for a nested corner); change corners with the radius axis, not by overriding a step.",
+      "tokens": {
+        "--radius": {
+          "description": "The default corner, the same as --radius-md; rounded-[calc(var(--radius)-2px)] nests a corner inside it.",
+          "readOnly": true
+        },
+        "--radius-2xs": {
+          "description": "rounded-2xs.",
+          "readOnly": true
+        },
+        "--radius-xs": {
+          "description": "rounded-xs.",
+          "readOnly": true
+        },
+        "--radius-sm": {
+          "description": "rounded-sm.",
+          "readOnly": true
+        },
+        "--radius-md": {
+          "description": "rounded-md: controls and small panels.",
+          "readOnly": true
+        },
+        "--radius-lg": {
+          "description": "rounded-lg: cards and panels.",
+          "readOnly": true
+        },
+        "--radius-xl": {
+          "description": "rounded-xl: dialogs and large surfaces.",
+          "readOnly": true
+        },
+        "--radius-2xl": {
+          "description": "rounded-2xl.",
+          "readOnly": true
+        },
+        "--radius-3xl": {
+          "description": "rounded-3xl.",
+          "readOnly": true
+        },
+        "--radius-4xl": {
+          "description": "rounded-4xl.",
+          "readOnly": true
+        },
+        "--radius-full": {
+          "description": "rounded-full on a control: twice the xl corner, so it follows the theme.",
+          "readOnly": true
+        },
+        "--radius-pill": {
+          "description": "A fully round end at any height, whatever the theme.",
+          "readOnly": true
+        }
+      }
+    },
+    {
       "id": "environment",
       "label": "Environment",
       "description": "Set by the platform and UIProvider. Read them; do not override.",

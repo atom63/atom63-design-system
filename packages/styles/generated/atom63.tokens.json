@@ -67,7 +67,7 @@
     "declarations": 2358,
     "uniqueCssVariables": 1240,
     "figmaMappedDeclarations": 2280,
-    "publicCssVariables": 154
+    "publicCssVariables": 166
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -814,9 +814,69 @@
       "role": "warning-text",
       "description": "Warning text on a plain surface, such as a count or label; keeps AA 4.5:1 where the warning accent would not."
     },
+    "--radius": {
+      "group": "radius",
+      "description": "The default corner, the same as --radius-md; rounded-[calc(var(--radius)-2px)] nests a corner inside it.",
+      "readOnly": true
+    },
+    "--radius-2xl": {
+      "group": "radius",
+      "description": "rounded-2xl.",
+      "readOnly": true
+    },
+    "--radius-2xs": {
+      "group": "radius",
+      "description": "rounded-2xs.",
+      "readOnly": true
+    },
+    "--radius-3xl": {
+      "group": "radius",
+      "description": "rounded-3xl.",
+      "readOnly": true
+    },
+    "--radius-4xl": {
+      "group": "radius",
+      "description": "rounded-4xl.",
+      "readOnly": true
+    },
+    "--radius-full": {
+      "group": "radius",
+      "description": "rounded-full on a control: twice the xl corner, so it follows the theme.",
+      "readOnly": true
+    },
+    "--radius-lg": {
+      "group": "radius",
+      "description": "rounded-lg: cards and panels.",
+      "readOnly": true
+    },
+    "--radius-md": {
+      "group": "radius",
+      "description": "rounded-md: controls and small panels.",
+      "readOnly": true
+    },
     "--radius-multiplier": {
       "group": "scale",
       "description": "Scales every radius token. 0 squares the corners; set it through the radius axis or override it."
+    },
+    "--radius-pill": {
+      "group": "radius",
+      "description": "A fully round end at any height, whatever the theme.",
+      "readOnly": true
+    },
+    "--radius-sm": {
+      "group": "radius",
+      "description": "rounded-sm.",
+      "readOnly": true
+    },
+    "--radius-xl": {
+      "group": "radius",
+      "description": "rounded-xl: dialogs and large surfaces.",
+      "readOnly": true
+    },
+    "--radius-xs": {
+      "group": "radius",
+      "description": "rounded-xs.",
+      "readOnly": true
     },
     "--typography-scale": {
       "group": "scale",
@@ -29495,8 +29555,8 @@
         "collection": "Foundation",
         "path": "radius"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29511,8 +29571,8 @@
         "collection": "Semantic",
         "path": "radius"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29527,8 +29587,8 @@
         "collection": "Foundation",
         "path": "radius/2xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29543,8 +29603,8 @@
         "collection": "Semantic",
         "path": "radius/2xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29559,8 +29619,8 @@
         "collection": "Foundation",
         "path": "radius/2xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29575,8 +29635,8 @@
         "collection": "Semantic",
         "path": "radius/2xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29591,8 +29651,8 @@
         "collection": "Foundation",
         "path": "radius/3xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29607,8 +29667,8 @@
         "collection": "Semantic",
         "path": "radius/3xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29623,8 +29683,8 @@
         "collection": "Foundation",
         "path": "radius/4xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29639,8 +29699,8 @@
         "collection": "Semantic",
         "path": "radius/4xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29655,8 +29715,8 @@
         "collection": "Foundation",
         "path": "radius/full"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-xl"],
       "scope": ":root"
     },
@@ -29671,8 +29731,8 @@
         "collection": "Semantic",
         "path": "radius/full"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-xl"],
       "scope": "[data-a63-radius]"
     },
@@ -29687,8 +29747,8 @@
         "collection": "Foundation",
         "path": "radius/lg"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29703,8 +29763,8 @@
         "collection": "Semantic",
         "path": "radius/lg"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29719,8 +29779,8 @@
         "collection": "Foundation",
         "path": "radius/md"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29735,8 +29795,8 @@
         "collection": "Semantic",
         "path": "radius/md"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29830,8 +29890,8 @@
         "collection": "Foundation",
         "path": "radius/pill"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -29845,8 +29905,8 @@
         "collection": "Foundation",
         "path": "radius/sm"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29861,8 +29921,8 @@
         "collection": "Semantic",
         "path": "radius/sm"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29877,8 +29937,8 @@
         "collection": "Foundation",
         "path": "radius/xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29893,8 +29953,8 @@
         "collection": "Semantic",
         "path": "radius/xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29909,8 +29969,8 @@
         "collection": "Foundation",
         "path": "radius/xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29925,8 +29985,8 @@
         "collection": "Semantic",
         "path": "radius/xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },

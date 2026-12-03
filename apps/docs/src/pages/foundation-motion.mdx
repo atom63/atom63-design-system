@@ -49,6 +49,20 @@ A transition of your own (a list insert, a view hand-over, a panel that opens) t
 
 `fast` is for colour, opacity and press feedback and stays on under reduced motion, because nothing moves. `normal`, `slow` and `overlay` drop to 0ms there. Read these tokens; do not override them. The raw `--duration-*` and `--ease-*` primitives and the recipe-only `--a63-motion-*` timings stay internal.
 
+An animation that runs in JavaScript (Motion, the Web Animations API, a canvas loop) reads the same set as numbers from `@atom63/styles/motion`, generated from the tokens:
+
+```tsx
+import { MOTION_DURATION_MS, MOTION_EASE } from '@atom63/styles/motion'
+
+const reduce = useReducedMotion()
+<motion.li
+  animate={{ opacity: 1 }}
+  transition={{ duration: reduce ? 0 : MOTION_DURATION_MS.normal / 1000, ease: MOTION_EASE.standard }}
+/>
+```
+
+Numbers do not follow reduced motion as the custom properties do, so check it yourself. Where the animation runs in CSS, pass `MOTION_CSS.duration.normal` (the `var()` string) instead.
+
 ### Easing curves
 
 Six raw curves ship for general use. Four semantic curves (`standard`, `emphasized`, `overlay`, and `scrim`) sit above them for recipe intent:
