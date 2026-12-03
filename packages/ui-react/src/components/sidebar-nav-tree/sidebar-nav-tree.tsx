@@ -201,14 +201,12 @@ function SidebarNavLinkItem({
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
-        asChild
         className={cn('a63-SidebarNavTree-item', className)}
         isActive={isActive}
+        render={link}
         size="sm"
         tone={tone}
-      >
-        {link}
-      </SidebarMenuButton>
+      />
     </SidebarMenuItem>
   )
 }
@@ -255,14 +253,12 @@ function SidebarNavCollapsibleItem({
         {link ? (
           <div className="a63-SidebarNavTree-row">
             <SidebarMenuButton
-              asChild
               className={cn('a63-SidebarNavTree-item', 'a63-SidebarNavTree-row-item')}
               isActive={isActive}
+              render={withTickerLabel(link)}
               size="sm"
               tone={tone}
-            >
-              {withTickerLabel(link)}
-            </SidebarMenuButton>
+            />
             <CollapsibleTrigger
               aria-label={`${open ? 'Collapse' : 'Expand'} ${label}`}
               className="a63-SidebarNavTree-toggle"
@@ -318,14 +314,12 @@ function SidebarNavSubLinkItem({
   return (
     <SidebarMenuSubItem>
       <SidebarMenuSubButton
-        asChild
         className={cn('a63-SidebarNavTree-item', className)}
         isActive={isActive}
+        render={withTickerLabel(children)}
         size="sm"
         tone={tone}
-      >
-        {withTickerLabel(children)}
-      </SidebarMenuSubButton>
+      />
     </SidebarMenuSubItem>
   )
 }

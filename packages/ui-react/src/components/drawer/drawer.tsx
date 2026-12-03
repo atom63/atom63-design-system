@@ -15,7 +15,8 @@ import { usePortalContainer } from '../portal-container'
  */
 
 export type DrawerAsChildProps = {
-  /** Merges trigger props onto the single child element (Radix-compatible). */
+  /** Merges trigger props onto the single child element (Radix-compatible).
+   *  @deprecated Pass the element as `render` instead. */
   asChild?: boolean
   render?: ReactElement
   children?: ReactNode

@@ -638,7 +638,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     summary:
       'Sidebar provides responsive application-shell structure, state, rail, menus, and inset content.',
     usage:
-      'Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint. For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it. For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode="dark"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens. A component you pass with asChild must spread the props it receives onto the element it renders and forward its ref.',
+      'Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint. For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it. For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode="dark"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens. A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref.',
     usageExports: [
       'SidebarProvider',
       'Sidebar',
