@@ -14,6 +14,12 @@
  * packages skipped in this run. Over OIDC this needs the "Allow npm dist-tag"
  * option on each package's trusted publisher and npm 11.21.0 or later.
  *
+ * Before publishing anything it checks every dependency that this run skips
+ * because its version is already on npm: if a package being published depends
+ * on it, its source must not have changed since its `<name>@<version>` tag.
+ * Otherwise the new package would be built against code its published
+ * dependency lacks (ui-react 0.2.0-beta.30 against ui-foundation beta.18).
+ *
  * Usage: node scripts/design-system/publish-beta.mjs [--dry-run]
  */
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
@@ -53,28 +59,93 @@ function latestVersion(name) {
   }
 }
 
+function tagExists(tagName) {
+  try {
+    execCommandSync('git', ['rev-parse', '--verify', '--quiet', `refs/tags/${tagName}`], {
+      cwd: root,
+      stdio: ['ignore', 'ignore', 'ignore'],
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+
+// Source that does not ship: a change to it does not need a new version.
+const unshippedPathspecs = [
+  ':(exclude,glob)**/*.test.*',
+  ':(exclude,glob)**/*.stories.*',
+  ':(exclude,glob)**/CHANGELOG.md',
+]
+
+function changedSinceTag(tagName, directory) {
+  try {
+    execCommandSync(
+      'git',
+      ['diff', '--quiet', tagName, 'HEAD', '--', directory, ...unshippedPathspecs],
+      { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] }
+    )
+    return false
+  } catch {
+    return true
+  }
+}
+
+// Plan: read every package and ask npm which versions are already published.
+const plan = packageDirectories.map(directory => {
+  const packageDir = path.join(root, directory)
+  const manifest = JSON.parse(readFileSync(path.join(packageDir, 'package.json'), 'utf8'))
+  const { name, version, private: isPrivate, files = [] } = manifest
+  if (isPrivate) throw new Error(`${name} is private and cannot be published`)
+  if (!/-beta\.\d+$/.test(version))
+    throw new Error(`${name}@${version} is not a beta version; refusing to publish it to "${tag}"`)
+  return {
+    directory,
+    packageDir,
+    name,
+    version,
+    files,
+    dependencies: Object.keys({ ...manifest.dependencies, ...manifest.peerDependencies }),
+    published: isPublished(name, version),
+  }
+})
+
+// Guard: a skipped dependency of a package being published must be unchanged.
+const byName = new Map(plan.map(entry => [entry.name, entry]))
+const stale = []
+for (const entry of plan) {
+  if (entry.published) continue
+  for (const dependencyName of entry.dependencies) {
+    const dependency = byName.get(dependencyName)
+    if (!dependency?.published) continue
+    const tagName = `${dependency.name}@${dependency.version}`
+    if (!tagExists(tagName)) {
+      process.stdout.write(
+        `warning: no git tag ${tagName}; cannot check that ${dependency.name} is unchanged since it was published\n`
+      )
+      continue
+    }
+    if (changedSinceTag(tagName, dependency.directory)) {
+      stale.push(
+        `${entry.name}@${entry.version} depends on ${tagName}, whose source changed since that tag`
+      )
+    }
+  }
+}
+if (stale.length > 0) {
+  throw new Error(
+    `Refusing to publish:\n  ${[...new Set(stale)].join('\n  ')}\nAdd a changeset for the changed package so it gets a new version, then release again.`
+  )
+}
+
 const outDir = mkdtempSync(path.join(tmpdir(), 'atom63-publish-'))
-const releases = []
 let published = 0
 try {
-  for (const directory of packageDirectories) {
-    const packageDir = path.join(root, directory)
-    const {
-      name,
-      version,
-      private: isPrivate,
-      files = [],
-    } = JSON.parse(readFileSync(path.join(packageDir, 'package.json'), 'utf8'))
-    if (isPrivate) throw new Error(`${name} is private and cannot be published`)
-    releases.push({ name, version })
+  for (const { name, version, packageDir, files, published: onNpm } of plan) {
     if (files.includes('dist') && !existsSync(path.join(packageDir, 'dist/index.js'))) {
       throw new Error(`${name} has no dist/index.js; build it before publishing`)
     }
-    if (!/-beta\.\d+$/.test(version))
-      throw new Error(
-        `${name}@${version} is not a beta version; refusing to publish it to "${tag}"`
-      )
-    if (isPublished(name, version)) {
+    if (onNpm) {
       process.stdout.write(`skip ${name}@${version} (already on npm)\n`)
       continue
     }
@@ -101,7 +172,7 @@ process.stdout.write(
   `${dryRun ? 'Dry run: would publish' : 'Published'} ${published} package(s) to "${tag}".\n`
 )
 
-for (const { name, version } of releases) {
+for (const { name, version } of plan) {
   if (latestVersion(name) === version) continue
   process.stdout.write(`${dryRun ? 'dry-run ' : ''}dist-tag add ${name}@${version} latest\n`)
   if (!dryRun) {

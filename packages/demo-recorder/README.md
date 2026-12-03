@@ -11,8 +11,10 @@ same code re-records every video after a UI change.
 
 ## Quick start
 
+The package is private: it is not published to npm. Use it from this repository's workspace, or link it
+into another project (`pnpm add -D link:<path to>/packages/demo-recorder playwright tsx`).
+
 ```bash
-npm i -D @atom63/demo-recorder@beta playwright tsx
 npx demo-recorder init                       # demo.config.ts, demo/scenes.ts, the Claude skill
 npx demo-recorder --preview first-feature    # demos/preview/first-feature.mp4
 npx demo-recorder sheet demos/preview/first-feature.mp4
