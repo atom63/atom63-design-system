@@ -62,10 +62,10 @@
   ],
   "summary": {
     "sourceFiles": 57,
-    "declarations": 2339,
-    "uniqueCssVariables": 1223,
-    "figmaMappedDeclarations": 2272,
-    "publicCssVariables": 128
+    "declarations": 2344,
+    "uniqueCssVariables": 1226,
+    "figmaMappedDeclarations": 2277,
+    "publicCssVariables": 136
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -532,6 +532,46 @@
     "--a63-media-surface": {
       "group": "media",
       "description": "The panel colour around media, such as a player's chrome."
+    },
+    "--a63-motion-duration-fast": {
+      "group": "motion",
+      "description": "Colour, opacity and press feedback on a control (150ms). It stays on under reduced motion because it does not move anything.",
+      "readOnly": true
+    },
+    "--a63-motion-duration-instant": {
+      "group": "motion",
+      "description": "No transition: 0ms, for a state that must change at once.",
+      "readOnly": true
+    },
+    "--a63-motion-duration-normal": {
+      "group": "motion",
+      "description": "A small move or a content enter: a list item rising in, a tab panel fading (250ms). 0ms under reduced motion.",
+      "readOnly": true
+    },
+    "--a63-motion-duration-overlay": {
+      "group": "motion",
+      "description": "A dialog, sheet, drawer or popover opening or closing (450ms). 0ms under reduced motion.",
+      "readOnly": true
+    },
+    "--a63-motion-duration-slow": {
+      "group": "motion",
+      "description": "A larger move across the view (500ms). 0ms under reduced motion.",
+      "readOnly": true
+    },
+    "--a63-motion-ease-emphasized": {
+      "group": "motion",
+      "description": "A stronger settle for a larger move or a view hand-over.",
+      "readOnly": true
+    },
+    "--a63-motion-ease-overlay": {
+      "group": "motion",
+      "description": "The curve overlays open and close on; pair it with --a63-motion-duration-overlay.",
+      "readOnly": true
+    },
+    "--a63-motion-ease-standard": {
+      "group": "motion",
+      "description": "The default curve for most transitions: a quick start that settles gently.",
+      "readOnly": true
     },
     "--a63-on-media-border": {
       "group": "media",
@@ -11681,10 +11721,59 @@
         "collection": "Semantic",
         "path": "motion/duration/fast"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--duration-fast"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-motion-duration-instant",
+      "cssVar": "--a63-motion-duration-instant",
+      "type": "motion",
+      "value": "var(--duration-instant)",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "motion/duration/instant"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--duration-instant"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-duration-normal",
+      "cssVar": "--a63-motion-duration-normal",
+      "type": "motion",
+      "value": "var(--duration-normal)",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "motion/duration/normal"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--duration-normal"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-duration-normal",
+      "cssVar": "--a63-motion-duration-normal",
+      "type": "motion",
+      "value": "0ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "motion/duration/normal",
+        "mode": "@media (prefers-reduced-motion: reduce)"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root",
+      "conditions": ["@media (prefers-reduced-motion: reduce)"]
     },
     {
       "name": "a63-motion-duration-overlay",
@@ -11697,8 +11786,8 @@
         "collection": "Semantic",
         "path": "motion/duration/overlay"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--duration-overlay"],
       "scope": ":root"
     },
@@ -11714,8 +11803,41 @@
         "path": "motion/duration/overlay",
         "mode": "@media (prefers-reduced-motion: reduce)"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root",
+      "conditions": ["@media (prefers-reduced-motion: reduce)"]
+    },
+    {
+      "name": "a63-motion-duration-slow",
+      "cssVar": "--a63-motion-duration-slow",
+      "type": "motion",
+      "value": "var(--duration-slow)",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "motion/duration/slow"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--duration-slow"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-duration-slow",
+      "cssVar": "--a63-motion-duration-slow",
+      "type": "motion",
+      "value": "0ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "motion/duration/slow",
+        "mode": "@media (prefers-reduced-motion: reduce)"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root",
       "conditions": ["@media (prefers-reduced-motion: reduce)"]
     },
@@ -11763,8 +11885,8 @@
         "collection": "Semantic",
         "path": "motion/ease/emphasized"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--ease-emphasized"],
       "scope": ":root"
     },
@@ -11779,8 +11901,8 @@
         "collection": "Semantic",
         "path": "motion/ease/overlay"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--ease-overlay"],
       "scope": ":root"
     },
@@ -11811,8 +11933,8 @@
         "collection": "Semantic",
         "path": "motion/ease/standard"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--ease-standard"],
       "scope": ":root"
     },

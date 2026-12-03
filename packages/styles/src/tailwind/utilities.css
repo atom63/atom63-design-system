@@ -1,3 +1,47 @@
+/* Motion: the public --a63-motion-* durations and curves as transition utilities,
+   so a custom transition matches the components and honours reduced motion
+   (normal, slow and overlay drop to 0ms). Pair a duration with an ease:
+   `transition-opacity duration-normal ease-standard`. */
+@utility duration-instant {
+  --tw-duration: var(--a63-motion-duration-instant);
+  transition-duration: var(--a63-motion-duration-instant);
+}
+
+@utility duration-fast {
+  --tw-duration: var(--a63-motion-duration-fast);
+  transition-duration: var(--a63-motion-duration-fast);
+}
+
+@utility duration-normal {
+  --tw-duration: var(--a63-motion-duration-normal);
+  transition-duration: var(--a63-motion-duration-normal);
+}
+
+@utility duration-slow {
+  --tw-duration: var(--a63-motion-duration-slow);
+  transition-duration: var(--a63-motion-duration-slow);
+}
+
+@utility duration-overlay {
+  --tw-duration: var(--a63-motion-duration-overlay);
+  transition-duration: var(--a63-motion-duration-overlay);
+}
+
+@utility ease-standard {
+  --tw-ease: var(--a63-motion-ease-standard);
+  transition-timing-function: var(--a63-motion-ease-standard);
+}
+
+@utility ease-emphasized {
+  --tw-ease: var(--a63-motion-ease-emphasized);
+  transition-timing-function: var(--a63-motion-ease-emphasized);
+}
+
+@utility ease-overlay {
+  --tw-ease: var(--a63-motion-ease-overlay);
+  transition-timing-function: var(--a63-motion-ease-overlay);
+}
+
 @utility scroll-mask-t-from-* {
   --scroll-mask-fade-from-t: --spacing(--value(integer));
   --scroll-mask-fade-from-t: --value(percentage);
@@ -55,4 +99,22 @@
   font-size: 0.5em;
   line-height: 0;
   vertical-align: baseline;
+}
+
+/* A touch target larger than what is drawn, the same one every Button has: an
+   invisible ::before centred on the element, at least --a63-control-min-target
+   on each side (44px on a touch screen, 24px with a fine pointer). Use it on a
+   product's own tappable element (a tile's check, a row action, a chip, an
+   icon link) so it meets the target without growing visually. The element must
+   be positioned (`relative` or `absolute`) and must not use its own ::before.
+   Keep about 8px between neighbouring targets so one tap cannot hit two. */
+@utility hit-area {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 50%;
+    min-width: var(--a63-control-min-target);
+    min-height: var(--a63-control-min-target);
+    translate: -50% -50%;
+  }
 }

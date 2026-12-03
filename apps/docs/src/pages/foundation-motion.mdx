@@ -39,6 +39,16 @@ Product code should use semantic aliases, not raw primitives. The foundation ali
 
 <DurationAliasVisualization />
 
+### Motion for your own transitions
+
+A transition of your own (a list insert, a view hand-over, a panel that opens) takes the public motion tokens, so it moves like the components and stops under reduced motion. Five durations: `--a63-motion-duration-instant`, `-fast`, `-normal`, `-slow` and `-overlay`. Three curves: `--a63-motion-ease-standard`, `-emphasized` and `-overlay`. Each has a Tailwind utility of the same name:
+
+```tsx
+<li className="transition-opacity duration-normal ease-standard">…</li>
+```
+
+`fast` is for colour, opacity and press feedback and stays on under reduced motion, because nothing moves. `normal`, `slow` and `overlay` drop to 0ms there. Read these tokens; do not override them. The raw `--duration-*` and `--ease-*` primitives and the recipe-only `--a63-motion-*` timings stay internal.
+
 ### Easing curves
 
 Six raw curves ship for general use. Four semantic curves (`standard`, `emphasized`, `overlay`, and `scrim`) sit above them for recipe intent:
@@ -80,12 +90,14 @@ Review a transition from recorded frames of both directions, not from the forwar
 
 ## Reduced motion
 
-The shared motion bridge zeros control feedback, overlay, and swipe-dismiss durations under `prefers-reduced-motion: reduce`. Component recipes also provide local alternatives; meaningful activity indicators slow down rather than disappearing. Do not use a global animation kill:
+The shared motion bridge zeros the control feedback, normal, slow, overlay and swipe-dismiss durations under `prefers-reduced-motion: reduce`. Component recipes also provide local alternatives; meaningful activity indicators slow down rather than disappearing. Do not use a global animation kill:
 
 ```css
 @media (prefers-reduced-motion: reduce) {
   :root {
     --a63-motion-control-feedback-duration: 0ms;
+    --a63-motion-duration-normal: 0ms;
+    --a63-motion-duration-slow: 0ms;
     --a63-motion-duration-overlay: 0ms;
     --a63-motion-duration-swipe-dismiss: 0ms;
   }
