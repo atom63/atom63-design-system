@@ -15,7 +15,8 @@
   "exports": {
     ".": "./src/index.mjs",
     "./core/craft": "./src/core/craft.mjs",
-    "./core/escapes": "./src/core/escapes.mjs"
+    "./core/escapes": "./src/core/escapes.mjs",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",

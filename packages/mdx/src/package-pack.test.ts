@@ -40,6 +40,7 @@ const publicExportSpecifiers = [
   './styles/shadcn.css',
   './styles/mdx-blocks.css',
   './styles/consumer.css',
+  './package.json',
 ] as const
 
 describe('package tarball', () => {
@@ -76,6 +77,10 @@ describe('package tarball', () => {
     expect(Object.keys(packageJson.exports)).toEqual(publicExportSpecifiers)
 
     for (const [specifier, target] of Object.entries(packageJson.exports)) {
+      if (specifier === './package.json') {
+        expect(target).toBe('./package.json')
+        continue
+      }
       if (typeof target === 'string') {
         expect(specifier).toMatch(/\.css$/)
         expect(target).toMatch(/^\.\/src\/.+\.css$/)

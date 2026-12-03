@@ -49,7 +49,7 @@
   "counts": {
     "rootValueExports": 454,
     "rootTypeExports": 234,
-    "packageExportKeys": 92,
+    "packageExportKeys": 93,
     "cssExportKeys": 84
   },
   "packageExportKeys": [
@@ -59,6 +59,7 @@
     "./layout",
     "./media",
     "./media/lightbox",
+    "./package.json",
     "./preview",
     "./recipes.css",
     "./recipes/accordion.css",
@@ -286,6 +287,11 @@
         "import": "./dist/media/media-lightbox/parts/index.js",
         "types": "./dist/media/media-lightbox/parts/index.d.ts"
       }
+    },
+    {
+      "subpath": "./package.json",
+      "kind": "module",
+      "target": "./package.json"
     },
     {
       "subpath": "./preview",

@@ -6,7 +6,7 @@ A product makes Atom63 its own through tokens, not through new component variant
 
 ## What you can change
 
-There are {publicTokenCount} public tokens, in eight groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
+There are {publicTokenCount} public tokens, in nine groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
 
 ### Semantic roles
 
@@ -43,6 +43,12 @@ Durations and curves for a transition of your own, matching the components. `nor
 The stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-(--a63-layer-modal)`) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.
 
 <PublicTokenTable group="layers" />
+
+### Elevation
+
+Shadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-(--a63-elevation-2)`) instead of a `shadow-*` utility ([Effects](/docs/effects)). Read them; do not override them.
+
+<PublicTokenTable group="elevation" />
 
 ### Media
 

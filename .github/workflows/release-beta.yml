@@ -232,7 +232,7 @@ jobs:
     needs: [detect, preflight]
     if: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish == true) || (github.event_name == 'push' && needs.detect.outputs.unpublished_count != '0' && needs.detect.outputs.version_commit != '0') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment: npm-publish
     permissions:
       contents: read
@@ -269,18 +269,56 @@ jobs:
           pnpm --filter @atom63/agent build
           pnpm --filter @atom63/widgets build
 
+      # What consumers will install once this run is done: versions already on
+      # npm from their registry tarballs, the rest packed from this commit,
+      # with strict peers, type-checked and built. Nothing is published if the
+      # set does not work together.
+      - name: Check the release set
+        run: pnpm check:release-set
+
       # Trusted publishing needs npm 11.5.1 or later, and moving `latest` over
       # OIDC needs 11.21.0. Pinned so a new npm major cannot change the publish
       # step unreviewed; Dependabot does not track it.
       - name: Upgrade npm for OIDC publishing
         run: npm install -g npm@11.21.1
 
-      - name: Publish with npm provenance
-        run: pnpm release
+      # The new versions go to a staging dist-tag first: nobody installing
+      # `beta` or `latest` gets them until the published tarballs pass the
+      # release-set check below.
+      - name: Publish to the release-candidate tag with npm provenance
+        run: node scripts/design-system/publish-beta.mjs --stage release-candidate
         env:
           NPM_CONFIG_PROVENANCE: 'true'
           NPM_CONFIG_ACCESS: public
           # Verbose npm logs show the OIDC token exchange if publishing fails.
+          NPM_CONFIG_LOGLEVEL: verbose
+
+      - name: Wait for the published versions on npm
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            pending=0
+            for dir in ${PUBLISHED_PACKAGES}; do
+              spec=$(node -p "const p = require('./${dir}/package.json'); p.name + '@' + p.version")
+              npm view "${spec}" version --prefer-online > /dev/null 2>&1 || pending=1
+            done
+            [ "${pending}" = 0 ] && exit 0
+            echo "Waiting for npm (attempt ${attempt})"
+            sleep 20
+          done
+          echo "The published versions did not resolve on npm in time" >&2
+          exit 1
+
+      # Every package now comes from the registry: the exact tarballs a
+      # consumer will install, with strict peers, type-checked and built.
+      - name: Check the published release set
+        run: pnpm check:release-set
+
+      # Only now do `beta` and `latest` move. If the check above failed, the
+      # versions stay on release-candidate only; fix forward with new versions.
+      - name: Move beta and latest to the new versions
+        run: node scripts/design-system/publish-beta.mjs --promote release-candidate
+        env:
           NPM_CONFIG_LOGLEVEL: verbose
 
   # A publish makes the committed registry smoke evidence name the previous
