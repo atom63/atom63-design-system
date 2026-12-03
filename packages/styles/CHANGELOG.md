@@ -1,5 +1,25 @@
 # @atom63/styles
 
+## 0.1.0-beta.21
+
+### Minor Changes
+
+- [#550](https://github.com/atom63/atom63-design-system/pull/550) [`bb42e4c`](https://github.com/atom63/atom63-design-system/commit/bb42e4cb888062f7a47fb091f3c3bee650324fc2) Thanks [@atom63](https://github.com/atom63)! - Add a public `hit-area` Tailwind utility: it centres an invisible touch target of at least `--a63-control-min-target` on a positioned element, so custom tappable elements (a check on a picture tile, a row action, an icon link) meet the WCAG 2.2 target size without changing what is drawn.
+
+- [#553](https://github.com/atom63/atom63-design-system/pull/553) [`83a29a1`](https://github.com/atom63/atom63-design-system/commit/83a29a16bd1431a6f05e2987e81c5a4b1ce80b34) Thanks [@atom63](https://github.com/atom63)! - Add public stacking layers: `--a63-layer-raised`, `-sticky`, `-overlay` (the scrim behind a modal), `-modal`, `-popover`, `-tooltip`, `-toast` and `-max`, in a read-only `layers` group of the public tier and a new `@atom63/styles/tokens/layer` entry. Set `z-index` from them (`z-(--a63-layer-modal)`) instead of the internal `--z-layer-*` primitives.
+
+- [#552](https://github.com/atom63/atom63-design-system/pull/552) [`e9b1fbc`](https://github.com/atom63/atom63-design-system/commit/e9b1fbce284b9bbeab0343b9c973a46437da9039) Thanks [@atom63](https://github.com/atom63)! - Make motion public. Five durations (`--a63-motion-duration-instant`, `-fast`, `-normal`, `-slow`, `-overlay`) and three curves (`--a63-motion-ease-standard`, `-emphasized`, `-overlay`) join the public tier as read-only tokens, with Tailwind utilities of the same names (`duration-normal`, `ease-standard`, …). `normal` and `slow` are new and, like `overlay`, drop to 0ms under reduced motion. Products can now build their own transitions without reading internal tokens or literal curves.
+
+### Patch Changes
+
+- [#556](https://github.com/atom63/atom63-design-system/pull/556) [`cc199b0`](https://github.com/atom63/atom63-design-system/commit/cc199b0512891cfdc9a8db3259331e8ec2feacac) Thanks [@atom63](https://github.com/atom63)! - Centre the pointer hit area of small controls right to left. Button, Checkbox, Radio, Switch,
+  Toggle, the Slider thumb, Badge, LoadMoreTrigger, the Dialog close button, toast buttons and the
+  Carousel dots grew their target with `inset: 50%` and a minimum width; right to left the browser
+  dropped `left`, so the target slid off the control (an icon button answered beside itself) and the
+  Carousel dot was drawn off centre. They now centre from `inset: 50% auto auto 50%`.
+  
+  The `hit-area` utility in `@atom63/styles` centres its target the same way.
+
 ## 0.1.0-beta.20
 
 ### Patch Changes

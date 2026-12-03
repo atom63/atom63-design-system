@@ -1,5 +1,20 @@
 # @atom63/widgets
 
+## 0.1.0-beta.18
+
+### Minor Changes
+
+- [#558](https://github.com/atom63/atom63-design-system/pull/558) [`836823d`](https://github.com/atom63/atom63-design-system/commit/836823dcd57b2e9c9023bca022ff4fe32f66d76b) Thanks [@atom63](https://github.com/atom63)! - Widget units no longer need a `style` prop, so widget content passes `atom63/no-inline-style` ([#543](https://github.com/ATOM63/atom63-design-system/issues/543)).
+  
+  - `widgetTypeClass(role, size)`, `widgetInsetClass(size, mode, options)` and `widgetClampReliefClass(content)` return classes from `@atom63/widgets/styles.css` that compute exactly what `widgetTypeStyle`, `widgetInsetStyle` and `widgetClampRelief` did. The classes sit in the `components` layer, so a utility in the same `className` (`font-medium`, `leading-none`, `pb-0`, `gap-2`) now overrides one property, where the inline style used to win.
+  - The new `@atom63/widgets/tailwind.css` adds Tailwind v4 utilities that take a design-px count: `p-wu-16`, `px-wu-*`, `py-wu-*`, `pt-wu-*`, `pb-wu-*`, `ps-wu-*`, `pe-wu-*`, `gap-wu-6`, `gap-x-wu-*`, `gap-y-wu-*`, the matching `m*-wu-*` margins, `size-wu-*`, `w-wu-*`, `h-wu-*`, `rounded-wu-*`, and `text-wu-20` with `text-wu-14/12` for a size floored at 12 CSS px. Import it after `tailwindcss`.
+  - `widgetTypeStyle`, `widgetInsetStyle`, `widgetClampRelief`, `wuStyle` and `wuMerge` are deprecated and keep working. The Widgets docs page maps each one to its replacement: `wuStyle.gap(6)` is `gap-wu-6`, `wuStyle.mr(3)` is `me-wu-3`, `widgetTypeStyle(role, size, { weight: 500 })` is `cn(widgetTypeClass(role, size), 'font-medium')`.
+
+### Patch Changes
+
+- Updated dependencies [[`cc199b0`](https://github.com/atom63/atom63-design-system/commit/cc199b0512891cfdc9a8db3259331e8ec2feacac), [`7efa219`](https://github.com/atom63/atom63-design-system/commit/7efa21999aa283674c9383cbab0aea05131ccb3c), [`f681bdf`](https://github.com/atom63/atom63-design-system/commit/f681bdfef6e8cbf9bf9331894a92e89df6fe6e16)]:
+  - @atom63/ui-react@0.2.0-beta.32
+
 ## 0.1.0-beta.17
 
 ### Patch Changes
