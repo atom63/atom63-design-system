@@ -51,7 +51,8 @@
       "import": "./dist/runtime/index.js"
     },
     "./styles.css": "./src/styles.css",
-    "./tailwind.css": "./src/tailwind.css"
+    "./tailwind.css": "./src/tailwind.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

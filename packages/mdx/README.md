@@ -30,6 +30,7 @@ entry; such a change is called out in the changelog.
 | `@atom63/mdx/styles/a63.css` | Stable | Atom63 app stylesheet adapter |
 | `@atom63/mdx/styles/shadcn.css` | Stable | shadcn-token stylesheet adapter |
 | `@atom63/mdx/styles/consumer.css` | Stable | Backward-compatible alias for `styles/index.css` |
+| `@atom63/mdx/package.json` | Stable | The package manifest, for tools that read the installed version |
 | `@atom63/mdx/styles/mdx-blocks.css` | Stable | Block CSS without the consumer Tailwind scan |
 
 Anything under `src/foundations/**` is private and can change without a release note.

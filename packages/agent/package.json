@@ -38,7 +38,8 @@
       "@atom63/source": "./src/react/index.ts",
       "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
