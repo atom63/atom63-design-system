@@ -2007,6 +2007,24 @@
         }
       }
     },
+    "file-dropzone": {
+      "source": "packages/ui-foundation/contracts/components/file-dropzone.json",
+      "exportName": "fileDropzoneContract",
+      "maturity": "preview",
+      "axes": [
+        { "name": "orientations", "values": ["vertical", "horizontal"], "default": "vertical" }
+      ],
+      "slots": [
+        "file-dropzone",
+        "file-dropzone-icon",
+        "file-dropzone-label",
+        "file-dropzone-description",
+        "file-dropzone-input"
+      ],
+      "states": ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"],
+      "tokenSlots": [],
+      "visualArchetypes": ["field"]
+    },
     "form": {
       "source": "packages/ui-foundation/contracts/components/form.json",
       "exportName": "formContract",
@@ -2831,6 +2849,16 @@
       "states": ["rest", "disabled"],
       "tokenSlots": [],
       "visualArchetypes": ["field"]
+    },
+    "prose": {
+      "source": "packages/ui-foundation/contracts/components/prose.json",
+      "exportName": "proseContract",
+      "maturity": "preview",
+      "axes": [{ "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" }],
+      "slots": ["prose"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
     },
     "radio": {
       "source": "packages/ui-foundation/contracts/components/radio.json",

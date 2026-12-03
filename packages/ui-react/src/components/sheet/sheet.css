@@ -41,7 +41,7 @@
 }
 .a63-Sheet-viewport[data-side='top'] {
   grid-template-rows: auto 1fr;
-  padding-bottom: max(3rem, var(--a63-safe-area-bottom, 0px));
+  padding-bottom: max(3rem, var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
 }
 /* `left` and `right` are physical screen edges, in right-to-left pages too: the
    placement, the entrance translate, the safe-area padding and the inner border
@@ -100,9 +100,19 @@
 }
 
 /* ── Per-side anchoring + entrance/exit translate ──────────────────────── */
+/* A side sheet runs to the bottom edge, so it pads its content past persistent
+   bottom chrome (--a63-overlay-inset-bottom, 0 unless the app sets it). */
+.a63-Sheet-popup:is(
+  [data-side='left'],
+  [data-side='right'],
+  [data-side='inline-start'],
+  [data-side='inline-end']
+) {
+  padding-bottom: var(--a63-overlay-inset-bottom, 0px);
+}
 .a63-Sheet-popup[data-side='bottom'] {
   grid-row-start: 2;
-  padding-bottom: var(--a63-safe-area-bottom, 0px);
+  padding-bottom: max(var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
   border-top-width: var(--a63-control-border-width);
 }
 .a63-Sheet-popup[data-side='bottom'][data-starting-style],

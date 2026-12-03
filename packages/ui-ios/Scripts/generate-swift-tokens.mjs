@@ -254,6 +254,8 @@ const notOnIOS = {
     'AtomTokens.Radius carries the steps the components draw; the ladder scales with --radius-multiplier, which iOS does not have.',
   elevation:
     'Floating iOS surfaces use system materials and presentation shadows; the web shadow stacks are not ported yet.',
+  'overlay-placement':
+    'Sheets and dialogs are presented by SwiftUI, which places them and keeps them clear of tab and tool bars itself.',
 }
 const onIOS = [...colorGroups, 'motion']
 for (const group of publicTier.groups) {

@@ -92,6 +92,26 @@
             "unit": "px"
           }
         }
+      },
+      "inset": {
+        "bottom": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0,
+            "unit": "px"
+          },
+          "$description": "Room at the bottom of the viewport that overlays keep clear of: the height of persistent bottom chrome that stays on screen while a dialog, sheet or drawer is open (a floating dock, a player bar), measured from the viewport's bottom edge and including any gap. 0 by default. An app with such chrome sets it once on :root; dialogs, alert dialogs, sheets and drawers then end above it (or pad their content past it when they reach the bottom edge). It is combined with the safe-area inset by max(), so include the safe area only if the chrome sits above it."
+        }
+      }
+    },
+    "drawer": {
+      "gutter": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "rem"
+        },
+        "$description": "How far a top or bottom drawer stops short of the opposite screen edge. DrawerContent's gutter prop sets it for one drawer; set it on :root or a theme for every drawer, and read it to size a sheet that fills the room the drawer leaves."
       }
     }
   },

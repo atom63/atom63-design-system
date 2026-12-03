@@ -40,6 +40,18 @@ Set by the platform and `UIProvider`. Read them for layout; do not override them
 
 <PublicTokenTable group="environment" />
 
+### Overlay placement
+
+Where dialogs, sheets and drawers sit. An app with chrome that stays on screen above its overlays, such as a floating dock or a player bar, sets `--a63-overlay-inset-bottom` once on `:root` to the room that chrome takes from the bottom edge, gap included. Dialogs and alert dialogs then end above it, and sheets and drawers that reach the bottom edge pad their content past it. Set it in CSS rather than in a `style` prop:
+
+```css
+:root {
+  --a63-overlay-inset-bottom: 5.5rem; /* the dock, its gap and its distance from the edge */
+}
+```
+
+<PublicTokenTable group="overlay-placement" />
+
 ### Motion
 
 Durations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.
