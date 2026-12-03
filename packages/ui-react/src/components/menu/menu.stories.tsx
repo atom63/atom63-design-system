@@ -20,8 +20,8 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /* The full state gallery, rendered as a static popup. `tone` opts into the
-   primary-highlight variant. */
-function MenuPreview({ focusable, tone }: { focusable?: boolean; tone?: 'primary' }) {
+   accent-highlight tone. */
+function MenuPreview({ focusable, tone }: { focusable?: boolean; tone?: 'accent' }) {
   return (
     <div
       className="a63-Menu-popup"
@@ -87,7 +87,7 @@ export const Preview: Story = {
   ),
 }
 
-/* The two authored highlight tones side by side: neutral (default) vs primary.
+/* The two authored highlight tones side by side: neutral (default) vs accent.
    The columns wrap on a narrow viewport instead of overlapping. */
 export const Tones: Story = {
   render: () => (
@@ -113,9 +113,9 @@ export const Tones: Story = {
               fontFamily: 'Geist Mono, monospace',
             }}
           >
-            primary (data-tone)
+            accent (tone="accent")
           </div>
-          <MenuPreview tone="primary" />
+          <MenuPreview tone="accent" />
         </div>
       </div>
     </EnvironmentShell>
@@ -128,7 +128,7 @@ export const ForcedColors: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
       <MenuPreview />
-      <MenuPreview tone="primary" />
+      <MenuPreview tone="accent" />
     </div>
   ),
 }
@@ -139,7 +139,7 @@ export const FocusVisible: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
       <MenuPreview focusable />
-      <MenuPreview tone="primary" />
+      <MenuPreview tone="accent" />
     </div>
   ),
   parameters: { visualState: { focusVisible: '.a63-Menu-item[tabindex="0"]' } },

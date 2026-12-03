@@ -83,6 +83,7 @@ import { FieldLegendVariant } from '@atom63/ui-foundation';
 import { FieldOrientation } from '@atom63/ui-foundation';
 import { FieldPath } from 'react-hook-form';
 import { FieldValues } from 'react-hook-form';
+import { FileDropzoneOrientation } from '@atom63/ui-foundation';
 import { FrameBorder } from '@atom63/ui-foundation';
 import { FramePanelSurface } from '@atom63/ui-foundation';
 import { FrameTray } from '@atom63/ui-foundation';
@@ -111,6 +112,8 @@ import * as lucide_react from 'lucide-react';
 import { MediaTileSize } from '@atom63/ui-foundation';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar as Menubar_2 } from '@base-ui/react/menubar';
+import { MenuTone } from '@atom63/ui-foundation';
+import { MenuToneAlias } from '@atom63/ui-foundation';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
 import { MessageDirection } from '@atom63/ui-foundation';
 import { MessagePosition } from '@atom63/ui-foundation';
@@ -129,6 +132,7 @@ import { ProgressTone } from '@atom63/ui-foundation';
 import { ProgressValueTone } from '@atom63/ui-foundation';
 import { PropertyRowOrientation } from '@atom63/ui-foundation';
 import { PropertyRowSize } from '@atom63/ui-foundation';
+import { ProseSize } from '@atom63/ui-foundation';
 import { Radio as Radio_2 } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroup_2 } from '@base-ui/react/radio-group';
 import { RadioIndicator } from '@atom63/ui-foundation';
@@ -156,6 +160,7 @@ import { SheetSide as SheetSide_2 } from '@atom63/ui-foundation';
 import { SheetVariant as SheetVariant_2 } from '@atom63/ui-foundation';
 import { SidebarCollapsible } from '@atom63/ui-foundation';
 import { SidebarMenuButtonSize } from '@atom63/ui-foundation';
+import { SidebarMenuButtonSizeAlias } from '@atom63/ui-foundation';
 import { SidebarMenuButtonTone } from '@atom63/ui-foundation';
 import { SidebarMenuButtonVariant } from '@atom63/ui-foundation';
 import { SidebarMenuSubButtonSize } from '@atom63/ui-foundation';
@@ -469,6 +474,7 @@ export interface AutocompletePopupProps extends AutocompletePrimitive.Popup.Prop
     side?: AutocompletePrimitive.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: AutocompletePrimitive.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 export { AutocompletePrimitive }
@@ -1068,6 +1074,7 @@ export interface ContextMenuContentProps extends ContextMenu_2.Popup.Props {
     side?: ContextMenu_2.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: ContextMenu_2.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -1120,6 +1127,7 @@ export interface ContextMenuSubContentProps extends ContextMenu_2.Popup.Props {
     portalProps?: ContextMenu_2.Portal.Props;
     // (undocumented)
     sideOffset?: ContextMenu_2.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -1340,6 +1348,7 @@ export interface DropdownMenuContentProps extends Menu.Popup.Props {
     side?: Menu.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: Menu.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -1395,6 +1404,7 @@ export interface DropdownMenuSubContentProps extends Menu.Popup.Props {
     portalProps?: Menu.Portal.Props;
     // (undocumented)
     sideOffset?: Menu.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -1614,6 +1624,28 @@ export function FieldTitle(input: FieldTitleProps): React$1.ReactElement;
 
 // @public (undocumented)
 export type FieldTitleProps = React$1.ComponentProps<'div'>;
+
+// @public (undocumented)
+export function FileDropzone(input: FileDropzoneProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type FileDropzoneProps = Omit<React$1.ComponentProps<'div'>, 'onChange' | 'title'> & {
+    label: React$1.ReactNode;
+    draggingLabel?: React$1.ReactNode;
+    description?: React$1.ReactNode;
+    icon?: React$1.ReactNode;
+    orientation?: FileDropzoneOrientation;
+    accept?: string;
+    multiple?: boolean;
+    disabled?: boolean;
+    busy?: boolean;
+    invalid?: boolean;
+    name?: string;
+    id?: string;
+    onFilesChange?: (files: File[]) => void;
+    onFilesRejected?: (files: File[]) => void;
+    inputProps?: Omit<React$1.ComponentProps<'input'>, 'type' | 'accept' | 'multiple' | 'disabled' | 'name' | 'id'>;
+};
 
 // @public (undocumented)
 export const Form: <TFieldValues extends FieldValues, TContext = any, TTransformedValues = TFieldValues>(input: react_hook_form.FormProviderProps<TFieldValues, TContext, TTransformedValues>) => React$1.JSX.Element;
@@ -2330,6 +2362,14 @@ export type PropertyRowProps = Omit<React$1.ComponentProps<'div'>, 'children'> &
 };
 
 // @public (undocumented)
+export function Prose(input: ProseProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ProseProps = useRender.ComponentProps<'div'> & {
+    size?: ProseSize;
+};
+
+// @public (undocumented)
 function Radio(input: RadioProps): React$1.ReactElement;
 export { Radio }
 export { Radio as RadioGroupItem }
@@ -2551,6 +2591,7 @@ export interface SelectPopupProps extends Select_2.Popup.Props {
     portalContainer?: Select_2.Portal.Props['container'];
     // (undocumented)
     sideOffset?: Select_2.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
 }
 
 // @public (undocumented)
@@ -2718,7 +2759,7 @@ export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> & React$
     asChild?: boolean;
     isActive?: boolean;
     variant?: SidebarMenuButtonVariant;
-    size?: SidebarMenuButtonSize;
+    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias;
     tone?: SidebarMenuButtonTone;
     tooltip?: string | React$1.ComponentProps<typeof TooltipPopup>;
 };
@@ -2731,7 +2772,7 @@ export function SidebarMenuRow(input: SidebarMenuRowProps): React$1.ReactElement
 
 // @public (undocumented)
 export type SidebarMenuRowProps = React$1.ComponentProps<'div'> & {
-    size?: SidebarMenuButtonSize;
+    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias;
 };
 
 // @public (undocumented)

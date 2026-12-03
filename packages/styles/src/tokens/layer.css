@@ -7,8 +7,8 @@
  * The stacking order a product may read for its own floating and pinned UI, in
  * ascending order: raised, sticky, overlay (the scrim behind a modal), modal,
  * popover, tooltip, toast and max. Popovers and tooltips sit above a modal so a
- * menu or a tooltip opened inside a dialog shows. The raw --z-layer-* primitives,
- * including the OS63 window layers, stay internal.
+ * menu or a tooltip opened inside a dialog shows. The raw --z-layer-* primitives stay internal; the OS63
+ * window layers ship with the OS entry (@atom63/styles/os/layers).
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {

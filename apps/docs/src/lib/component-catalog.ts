@@ -334,7 +334,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     relatedSlugs: ['sheet', 'dialog'],
     summary: 'Drawer presents modal content from a viewport edge with drag-aware behavior.',
     usage:
-      'Use it for a temporary edge surface, not as a replacement for persistent page navigation.',
+      'Use it for a temporary edge surface, not as a replacement for persistent page navigation. A top or bottom drawer stops --a63-drawer-gutter (6rem) short of the opposite edge; pass gutter to change it for one drawer. When the app keeps a dock or bar on screen above its overlays, set --a63-overlay-inset-bottom on :root and drawers, sheets and dialogs leave room for it.',
     usageExports: ['Drawer', 'DrawerTrigger', 'DrawerContent'],
   },
   'dropdown-menu': {
@@ -370,6 +370,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage:
       'Keep the control id and ARIA relationships explicit; layout does not replace semantic wiring.',
     usageExports: ['Field', 'FieldLabel', 'FieldDescription', 'FieldError'],
+  },
+  'file-dropzone': {
+    relatedSlugs: ['input', 'field', 'button'],
+    summary:
+      'File Dropzone takes files dropped onto it or chosen from the system picker, with a title, a hint about accepted files and a dragging state.',
+    usage:
+      'Use it where a person adds a photo, a document or several files; it filters drops by accept, reports accepted and rejected files, and keeps the native file input so keyboard and screen readers pick files the usual way. Pass orientation horizontal for a compact row in a form or side panel.',
+    usageExports: ['FileDropzone'],
   },
   form: {
     relatedSlugs: ['field', 'input', 'button'],
@@ -560,6 +568,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage:
       "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
     usageExports: ['PropertyRow'],
+  },
+  prose: {
+    relatedSlugs: ['message', 'card', 'table'],
+    summary:
+      "Prose sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.",
+    usage:
+      'Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.',
+    usageExports: ['Prose'],
   },
   radio: {
     relatedSlugs: ['checkbox', 'segmented-control', 'select'],
@@ -877,6 +893,7 @@ export const componentCatalogGroups = [
       'chat-composer',
       'checkbox',
       'field',
+      'file-dropzone',
       'form',
       'input',
       'input-otp',
@@ -956,6 +973,7 @@ export const componentCatalogGroups = [
       'item',
       'layered-scene',
       'message',
+      'prose',
       'scroll-area',
       'scrollable-list',
       'separator',

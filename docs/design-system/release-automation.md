@@ -20,10 +20,20 @@ It runs on every push to `main` and on `workflow_dispatch`:
 1. `detect` counts pending changesets (`.changeset/*.md`) and first-wave package versions that are not on npm yet.
 2. `version-pr` runs on a push with pending changesets. It runs `pnpm release:version` (`changeset version` plus the audit regenerations the version bump requires), force-pushes the result to `changeset-release/main`, and opens or updates the **chore: version packages** pull request.
 3. `preflight` runs when there are unpublished versions (or on `workflow_dispatch`): it checks prerelease mode, then waits for the `ci-status` check of the CI run on the same commit and fails unless it passed. CI runs on every push to `main`, so the release gates are exactly the CI gates.
-4. `publish` runs after a green preflight when there are unpublished versions on a push, or when `workflow_dispatch` sets `publish=true`. It uses `permissions.id-token: write`, runs in the `npm-publish` environment, and publishes with `NPM_CONFIG_PROVENANCE=true`.
+4. `publish` runs after a green preflight when there are unpublished versions on a push, or when `workflow_dispatch` sets `publish=true`. It uses `permissions.id-token: write`, runs in the `npm-publish` environment, and publishes with `NPM_CONFIG_PROVENANCE=true`. Before publishing it runs `pnpm check:release-set` (below), and `publish-beta.mjs` refuses to publish a package whose already-published dependency changed since its `<name>@<version>` tag. It publishes in two steps: `publish-beta.mjs --stage release-candidate` puts the new versions on the `release-candidate` dist-tag only, the job waits until they resolve on npm and runs `pnpm check:release-set` again (now every package comes from the registry), and only then does `publish-beta.mjs --promote release-candidate` move `beta` and `latest` and remove the staging tag. If the second check fails, nobody installing `beta` or `latest` gets the broken set; fix forward with new versions.
 5. `record-evidence` runs after a publish. It waits until the npm `beta` tag resolves to the published versions, regenerates `docs/design-system/audits/registry-consumer-smoke.json`, and commits it to `main`, so CI does not fail on evidence that still names the previous versions. The publish step also moves each package's `latest` to its current beta; updating `beta-release-notes.md` stays manual.
 
+A push publishes only from the commit that bumped the versions, the merged Version Packages pull request. `detect` fails on any other push that still finds unpublished versions, instead of publishing whatever `main` holds then; publish those with a manual run after checking `main`.
+
 `workflow_dispatch` with `publish=false` remains a dry run of the preflight: it reports whether CI passed on the dispatched commit.
+
+## Release set check
+
+`pnpm check:release-set` installs the packages a consumer gets once the current commit is released, in a clean project with strict peer dependencies: each version already on npm comes from its registry tarball, because the release skips it, and only the versions not on npm yet are packed from source. It then type-checks every entry with `skipLibCheck` off, builds with Vite and resolves each import the way `vite dev` does. CI runs it on the Version Packages pull request, and the publish job runs it before publishing and again on the published tarballs before moving `beta` and `latest`.
+
+Every other pull request gets a preview: the `release-preview` CI job versions the pending changesets the way the Version Packages pull request will (`changeset version`, changelog off) and runs the same check, so a package built against code its published dependency lacks fails while the change is still a pull request. It is skipped when nothing is pending for a published package. On the Version Packages pull request, `pnpm check:changesets-consumed` fails if a changeset for a published package is still pending, which means one merged after the versions were computed.
+
+`pnpm check:ds-pack-smoke` runs the same harness with every package packed from source. That proves the source, but not the release: ui-react 0.2.0-beta.30 passed it while the ui-foundation version on npm lacked the components it imported, and `check:release-set` fails on that commit.
 
 ## Required npm trusted-publisher setup
 

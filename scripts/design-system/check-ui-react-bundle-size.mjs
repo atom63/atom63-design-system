@@ -173,10 +173,13 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // and their width hook) take it to 116.2, so it moves to 117.
 // The appearance panel's colour sliders (ColorSliderControl and
 // ColorRangeControl) take it to 117.0, so it moves to 118.
+// Prose and FileDropzone (two new components; Prose's scroll-focus observer
+// and FileDropzone's drag handling and accept filter) take it to 118.6-118.9,
+// so it moves to 120.
 // MediaLightbox's consumer fixes (#544, #514, #406: the image error state with
 // Retry, the render box's measured touch axes, the nested-layer key filter and
-// the phone chevrons) take it to 118.4, so it moves to 119.
-const gzipBudgetBytes = 119 * 1024
+// the phone chevrons) on top of those take it to 120.7, so it moves to 121.
+const gzipBudgetBytes = 121 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

@@ -10,6 +10,17 @@ const scriptDirectory = dirname(fileURLToPath(import.meta.url))
 const repositoryRoot = resolve(scriptDirectory, '../..')
 const require = createRequire(import.meta.url)
 const pnpmCommand = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
+const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+
+/*
+ * --release-set checks the set of packages a consumer gets once this commit is
+ * released: a package whose version is already on npm comes from its registry
+ * tarball, because the release skips it; only the versions not on npm yet are
+ * packed from source. The default mode packs every package from source, which
+ * proves the source but not the release: ui-react 0.2.0-beta.30 passed it while
+ * the ui-foundation on npm lacked the components it imported.
+ */
+const releaseSet = process.argv.includes('--release-set')
 
 const packageDefinitions = [
   { name: '@atom63/styles', directory: 'packages/styles', required: true },
@@ -24,6 +35,8 @@ const packageDefinitions = [
   { name: '@atom63/agent', directory: 'packages/agent', required: true },
   { name: '@atom63/widgets', directory: 'packages/widgets', required: true },
   { name: '@atom63/cli', directory: 'packages/cli', required: true },
+  { name: '@atom63/create', directory: 'packages/create', required: true },
+  { name: '@atom63/eslint-plugin', directory: 'packages/eslint-plugin', required: true },
 ]
 
 /* The packages built from source before packing; @atom63/styles ships generated files. */
@@ -106,9 +119,11 @@ async function cleanNewRepositoryTarballs(tarballsBefore) {
 }
 
 function parsePackResult(output, packageName) {
+  // A prepack script (@atom63/create bakes its versions) prints before the JSON.
+  const jsonStart = output.search(/^[[{]/m)
   let result
   try {
-    result = JSON.parse(output)
+    result = JSON.parse(jsonStart === -1 ? output : output.slice(jsonStart))
   } catch {
     throw new Error(`Could not parse pnpm pack JSON for ${packageName}`)
   }
@@ -121,6 +136,50 @@ function parsePackResult(output, packageName) {
   return packResult.filename
 }
 
+async function isOnRegistry(name, version) {
+  try {
+    const output = await run(npmCommand, ['view', `${name}@${version}`, 'version'], {
+      capture: true,
+    })
+    return output.trim() === version
+  } catch {
+    return false
+  }
+}
+
+async function fetchRegistryTarball(packageDefinition, version, tarballDirectory) {
+  const output = await run(
+    npmCommand,
+    [
+      'pack',
+      `${packageDefinition.name}@${version}`,
+      '--json',
+      '--pack-destination',
+      tarballDirectory,
+    ],
+    { capture: true }
+  )
+  const result = JSON.parse(output)
+  const filename = (Array.isArray(result) ? result[0] : result)?.filename
+  if (!filename)
+    throw new Error(`npm pack did not report a tarball for ${packageDefinition.name}@${version}`)
+  const tarballPath = resolve(tarballDirectory, basename(filename))
+  await access(tarballPath)
+
+  return { ...packageDefinition, tarballPath, source: `npm ${version}` }
+}
+
+/* Where each package comes from: the registry when --release-set finds its version there. */
+async function planSources() {
+  const plan = []
+  for (const packageDefinition of packageDefinitions) {
+    const { version } = await readPackageManifest(packageDefinition.directory)
+    const fromRegistry = releaseSet && (await isOnRegistry(packageDefinition.name, version))
+    plan.push({ ...packageDefinition, version, fromRegistry })
+  }
+  return plan
+}
+
 async function packPackage(packageDefinition, tarballDirectory) {
   const output = await run(
     pnpmCommand,
@@ -130,7 +189,7 @@ async function packPackage(packageDefinition, tarballDirectory) {
   const tarballPath = parsePackResult(output, packageDefinition.name)
   await access(tarballPath)
 
-  return { ...packageDefinition, tarballPath }
+  return { ...packageDefinition, tarballPath, source: 'packed from source' }
 }
 
 // csstype 3.2.4 (published 2026-11-17) breaks framer-motion's MotionStyle type (TS2320 on
@@ -207,6 +266,8 @@ async function writeHarness(harnessDirectory, packedPackages) {
         'atom63 component button --json',
         'atom63 example button --json',
         'atom63 token --a63-surface-page --json',
+        'create-atom63 --help',
+        'node lint-plugin.mjs',
       ]
         .map(command => `${command} > /dev/null`)
         .join(' && '),
@@ -224,6 +285,9 @@ async function writeHarness(harnessDirectory, packedPackages) {
     },
     devDependencies: {
       '@atom63/cli': tarballSpec('@atom63/cli'),
+      '@atom63/create': tarballSpec('@atom63/create'),
+      '@atom63/eslint-plugin': tarballSpec('@atom63/eslint-plugin'),
+      eslint: installedVersion('eslint'),
       '@types/react': installedVersion('@types/react'),
       '@types/react-dom': installedVersion('@types/react-dom'),
       typescript: installedVersion('typescript'),
@@ -239,6 +303,9 @@ async function writeHarness(harnessDirectory, packedPackages) {
         '@atom63/inform': tarballSpec('@atom63/inform'),
         '@atom63/agent': tarballSpec('@atom63/agent'),
         '@atom63/widgets': tarballSpec('@atom63/widgets'),
+        '@atom63/cli': tarballSpec('@atom63/cli'),
+        '@atom63/create': tarballSpec('@atom63/create'),
+        '@atom63/eslint-plugin': tarballSpec('@atom63/eslint-plugin'),
       },
     },
   }
@@ -470,6 +537,15 @@ export const otherPackageReferences = {
 }
 `
 
+  // The lint plugin loads from its tarball and carries its rules and presets.
+  const lintPluginSource = `import plugin from '@atom63/eslint-plugin'
+
+const ruleCount = Object.keys(plugin.rules ?? {}).length
+if (ruleCount === 0 || !plugin.configs?.recommended) {
+  throw new Error('@atom63/eslint-plugin has no rules or no recommended config')
+}
+`
+
   await mkdir(resolve(harnessDirectory, 'src'), { recursive: true })
   await Promise.all([
     writeFile(resolve(harnessDirectory, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`),
@@ -485,6 +561,7 @@ export const otherPackageReferences = {
     writeFile(resolve(harnessDirectory, 'src/main.tsx'), source),
     writeFile(resolve(harnessDirectory, 'src/other-packages.ts'), otherPackagesSource),
     writeFile(resolve(harnessDirectory, 'dev-resolve.mjs'), devResolveSource),
+    writeFile(resolve(harnessDirectory, 'lint-plugin.mjs'), lintPluginSource),
   ])
 }
 
@@ -519,18 +596,27 @@ async function main() {
   await mkdir(harnessDirectory, { recursive: true })
 
   try {
-    const stylesPackage = packageDefinitions.find(item => item.name === '@atom63/styles')
-    await runPackageScript(stylesPackage, 'check:tokens')
+    const plan = await planSources()
+    const stylesPlan = plan.find(item => item.name === '@atom63/styles')
+    if (!stylesPlan.fromRegistry) await runPackageScript(stylesPlan, 'check:tokens')
     for (const name of builtPackageNames) {
-      await runPackageScript(
-        packageDefinitions.find(item => item.name === name),
-        'build'
-      )
+      const entry = plan.find(item => item.name === name)
+      if (!entry.fromRegistry) await runPackageScript(entry, 'build')
     }
 
     const packedPackages = []
-    for (const packageDefinition of packageDefinitions) {
-      packedPackages.push(await packPackage(packageDefinition, tarballDirectory))
+    for (const entry of plan) {
+      packedPackages.push(
+        entry.fromRegistry
+          ? await fetchRegistryTarball(entry, entry.version, tarballDirectory)
+          : await packPackage(entry, tarballDirectory)
+      )
+    }
+    if (releaseSet) {
+      console.log('\nRelease set:')
+      for (const item of packedPackages) console.log(`  ${item.name}: ${item.source}`)
+      // Every peer must be met by the set itself, as a consumer's install would require.
+      await writeFile(resolve(harnessDirectory, '.npmrc'), 'strict-peer-dependencies=true\n')
     }
 
     await writeHarness(harnessDirectory, packedPackages)
@@ -540,16 +626,20 @@ async function main() {
 
     const requiredTarballs = packedPackages
       .filter(item => item.required)
-      .map(item => `${item.name} (${basename(item.tarballPath)})`)
+      .map(item => `${item.name} (${basename(item.tarballPath)}, ${item.source})`)
       .join(', ')
-    console.log('\nAtom63 packed package smoke passed.')
+    console.log(
+      releaseSet ? '\nAtom63 release set check passed.' : '\nAtom63 packed package smoke passed.'
+    )
     console.log(`Harness: ${harnessDirectory} (removed after success)`)
     console.log(`Tarballs: ${requiredTarballs}`)
     console.log(`Install: ${installCommand}`)
     console.log(
       'Command: pnpm run check (tsc --noEmit per entry && vite build && vite dev resolve)'
     )
-    console.log('Command: pnpm run cli (atom63 build, component, example, token)')
+    console.log(
+      'Command: pnpm run cli (atom63 build, component, example, token; create-atom63; lint plugin)'
+    )
     succeeded = true
   } catch (error) {
     console.error(`\nAtom63 packed package smoke failed. Harness preserved at: ${harnessDirectory}`)

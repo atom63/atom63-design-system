@@ -41,6 +41,7 @@
     "packages/styles/src/tokens/brand-action.css",
     "packages/styles/src/tokens/brand-ramp.css",
     "packages/styles/src/tokens/brand.css",
+    "packages/styles/src/tokens/elevation.css",
     "packages/styles/src/tokens/font.css",
     "packages/styles/src/tokens/foundation.css",
     "packages/styles/src/tokens/foundation/effects.css",
@@ -62,11 +63,11 @@
     "packages/styles/src/tokens/type-scale.css"
   ],
   "summary": {
-    "sourceFiles": 58,
-    "declarations": 2352,
-    "uniqueCssVariables": 1234,
-    "figmaMappedDeclarations": 2278,
-    "publicCssVariables": 144
+    "sourceFiles": 59,
+    "declarations": 2346,
+    "uniqueCssVariables": 1228,
+    "figmaMappedDeclarations": 2268,
+    "publicCssVariables": 166
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -513,6 +514,30 @@
       "group": "scale",
       "description": "Scales control heights and padding. Set it through the density axis."
     },
+    "--a63-drawer-gutter": {
+      "group": "overlay-placement",
+      "description": "How far a top or bottom drawer stops short of the opposite screen edge (6rem). DrawerContent's gutter prop sets it for one drawer."
+    },
+    "--a63-elevation-1": {
+      "group": "elevation",
+      "description": "A resting surface on the page: an outlined card or panel.",
+      "readOnly": true
+    },
+    "--a63-elevation-2": {
+      "group": "elevation",
+      "description": "A raised surface with no border, lifted off its ground: the elevated Card, the raised Button.",
+      "readOnly": true
+    },
+    "--a63-elevation-3": {
+      "group": "elevation",
+      "description": "A floating surface: a menu, popover, dialog or toast.",
+      "readOnly": true
+    },
+    "--a63-elevation-4": {
+      "group": "elevation",
+      "description": "A floating surface lifted while it is dragged. The same as 3 unless the theme lifts it.",
+      "readOnly": true
+    },
     "--a63-focus-ring": {
       "group": "roles",
       "role": "ring",
@@ -642,6 +667,25 @@
       "group": "media",
       "description": "A stronger shade laid over media."
     },
+    "--a63-overlay-backdrop": {
+      "group": "elevation",
+      "description": "The backdrop-filter of a floating surface (blur and saturation in glassy themes, none elsewhere). Set backdrop-filter from it.",
+      "readOnly": true
+    },
+    "--a63-overlay-border-width": {
+      "group": "elevation",
+      "description": "The border width of a floating surface.",
+      "readOnly": true
+    },
+    "--a63-overlay-highlight": {
+      "group": "elevation",
+      "description": "The top-edge highlight a glassy theme draws inside a floating surface; none in other themes.",
+      "readOnly": true
+    },
+    "--a63-overlay-inset-bottom": {
+      "group": "overlay-placement",
+      "description": "Room at the bottom of the viewport that dialogs, alert dialogs, sheets and drawers keep clear of: the height of a dock or player bar that stays on screen above them, including its gap. 0 by default."
+    },
     "--a63-safe-area-bottom": {
       "group": "environment",
       "description": "The device safe-area inset at the bottom edge.",
@@ -671,6 +715,11 @@
       "group": "roles",
       "role": "selected-foreground",
       "description": "Text and icons on selected."
+    },
+    "--a63-shadow-color": {
+      "group": "elevation",
+      "description": "The colour the theme casts shadows in, for a shadow the levels above do not cover: color-mix(in oklch, var(--a63-shadow-color) 20%, transparent).",
+      "readOnly": true
     },
     "--a63-status-info": {
       "group": "roles",
@@ -765,9 +814,69 @@
       "role": "warning-text",
       "description": "Warning text on a plain surface, such as a count or label; keeps AA 4.5:1 where the warning accent would not."
     },
+    "--radius": {
+      "group": "radius",
+      "description": "The default corner, the same as --radius-md; rounded-[calc(var(--radius)-2px)] nests a corner inside it.",
+      "readOnly": true
+    },
+    "--radius-2xl": {
+      "group": "radius",
+      "description": "rounded-2xl.",
+      "readOnly": true
+    },
+    "--radius-2xs": {
+      "group": "radius",
+      "description": "rounded-2xs.",
+      "readOnly": true
+    },
+    "--radius-3xl": {
+      "group": "radius",
+      "description": "rounded-3xl.",
+      "readOnly": true
+    },
+    "--radius-4xl": {
+      "group": "radius",
+      "description": "rounded-4xl.",
+      "readOnly": true
+    },
+    "--radius-full": {
+      "group": "radius",
+      "description": "rounded-full on a control: twice the xl corner, so it follows the theme.",
+      "readOnly": true
+    },
+    "--radius-lg": {
+      "group": "radius",
+      "description": "rounded-lg: cards and panels.",
+      "readOnly": true
+    },
+    "--radius-md": {
+      "group": "radius",
+      "description": "rounded-md: controls and small panels.",
+      "readOnly": true
+    },
     "--radius-multiplier": {
       "group": "scale",
       "description": "Scales every radius token. 0 squares the corners; set it through the radius axis or override it."
+    },
+    "--radius-pill": {
+      "group": "radius",
+      "description": "A fully round end at any height, whatever the theme.",
+      "readOnly": true
+    },
+    "--radius-sm": {
+      "group": "radius",
+      "description": "rounded-sm.",
+      "readOnly": true
+    },
+    "--radius-xl": {
+      "group": "radius",
+      "description": "rounded-xl: dialogs and large surfaces.",
+      "readOnly": true
+    },
+    "--radius-xs": {
+      "group": "radius",
+      "description": "rounded-xs.",
+      "readOnly": true
     },
     "--typography-scale": {
       "group": "scale",
@@ -10575,6 +10684,21 @@
       "scope": ":root"
     },
     {
+      "name": "a63-drawer-gutter",
+      "cssVar": "--a63-drawer-gutter",
+      "type": "dimension",
+      "value": "6rem",
+      "sourceFile": "packages/styles/src/contracts/overlay.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "drawer/gutter"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root"
+    },
+    {
       "name": "a63-editable-font-size-min",
       "cssVar": "--a63-editable-font-size-min",
       "type": "typography",
@@ -10605,6 +10729,54 @@
       "tier": "internal",
       "scope": ":root",
       "conditions": ["@media (max-width: 40rem)"]
+    },
+    {
+      "name": "a63-elevation-1",
+      "cssVar": "--a63-elevation-1",
+      "type": "string",
+      "value": "var(--a63-surface-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-shadow"],
+      "scope": ":root, [data-a63-theme]"
+    },
+    {
+      "name": "a63-elevation-2",
+      "cssVar": "--a63-elevation-2",
+      "type": "string",
+      "value": "var(--a63-surface-raised-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-raised-shadow"],
+      "scope": ":root, [data-a63-theme]"
+    },
+    {
+      "name": "a63-elevation-3",
+      "cssVar": "--a63-elevation-3",
+      "type": "string",
+      "value": "var(--a63-overlay-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-overlay-shadow"],
+      "scope": ":root, [data-a63-theme]"
+    },
+    {
+      "name": "a63-elevation-4",
+      "cssVar": "--a63-elevation-4",
+      "type": "string",
+      "value": "var(--a63-overlay-drag-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-overlay-drag-shadow"],
+      "scope": ":root, [data-a63-theme]"
     },
     {
       "name": "a63-field-background",
@@ -12230,8 +12402,8 @@
       "value": "none",
       "sourceFile": "packages/styles/src/contracts/overlay.native.css",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -12241,8 +12413,8 @@
       "value": "saturate(1.6) blur(20px)",
       "sourceFile": "packages/styles/src/themes/aqua.native.css",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='aqua']"
     },
     {
@@ -12278,8 +12450,8 @@
         "collection": "Contract",
         "path": "overlay/border/width"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -12294,8 +12466,8 @@
         "path": "overlay/border/width",
         "mode": "theme: retro"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='retro']"
     },
     {
@@ -12361,8 +12533,8 @@
       "value": "none",
       "sourceFile": "packages/styles/src/contracts/overlay.native.css",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -12377,8 +12549,8 @@
         "path": "overlay/highlight",
         "mode": "theme: aqua"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='aqua']"
     },
     {
@@ -12425,6 +12597,21 @@
       },
       "lifecycle": "preview",
       "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-overlay-inset-bottom",
+      "cssVar": "--a63-overlay-inset-bottom",
+      "type": "dimension",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/contracts/overlay.css",
+      "layer": "contract",
+      "figma": {
+        "collection": "Contract",
+        "path": "overlay/inset/bottom"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -14255,8 +14442,8 @@
         "collection": "Semantic",
         "path": "shadow/color"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-black-100"],
       "scope": ":root"
     },
@@ -29368,8 +29555,8 @@
         "collection": "Foundation",
         "path": "radius"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29384,8 +29571,8 @@
         "collection": "Semantic",
         "path": "radius"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29400,8 +29587,8 @@
         "collection": "Foundation",
         "path": "radius/2xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29416,8 +29603,8 @@
         "collection": "Semantic",
         "path": "radius/2xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29432,8 +29619,8 @@
         "collection": "Foundation",
         "path": "radius/2xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29448,8 +29635,8 @@
         "collection": "Semantic",
         "path": "radius/2xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29464,8 +29651,8 @@
         "collection": "Foundation",
         "path": "radius/3xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29480,8 +29667,8 @@
         "collection": "Semantic",
         "path": "radius/3xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29496,8 +29683,8 @@
         "collection": "Foundation",
         "path": "radius/4xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29512,8 +29699,8 @@
         "collection": "Semantic",
         "path": "radius/4xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29528,8 +29715,8 @@
         "collection": "Foundation",
         "path": "radius/full"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-xl"],
       "scope": ":root"
     },
@@ -29544,8 +29731,8 @@
         "collection": "Semantic",
         "path": "radius/full"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-xl"],
       "scope": "[data-a63-radius]"
     },
@@ -29560,8 +29747,8 @@
         "collection": "Foundation",
         "path": "radius/lg"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29576,8 +29763,8 @@
         "collection": "Semantic",
         "path": "radius/lg"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29592,8 +29779,8 @@
         "collection": "Foundation",
         "path": "radius/md"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29608,8 +29795,8 @@
         "collection": "Semantic",
         "path": "radius/md"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29703,8 +29890,8 @@
         "collection": "Foundation",
         "path": "radius/pill"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -29718,8 +29905,8 @@
         "collection": "Foundation",
         "path": "radius/sm"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29734,8 +29921,8 @@
         "collection": "Semantic",
         "path": "radius/sm"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29750,8 +29937,8 @@
         "collection": "Foundation",
         "path": "radius/xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29766,8 +29953,8 @@
         "collection": "Semantic",
         "path": "radius/xl"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -29782,8 +29969,8 @@
         "collection": "Foundation",
         "path": "radius/xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": ":root"
     },
@@ -29798,8 +29985,8 @@
         "collection": "Semantic",
         "path": "radius/xs"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
     },
@@ -38220,21 +38407,6 @@
       "scope": ":root"
     },
     {
-      "name": "z-layer-boot",
-      "cssVar": "--z-layer-boot",
-      "type": "z-index",
-      "value": "1100",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/boot"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
       "name": "z-layer-default",
       "cssVar": "--z-layer-default",
       "type": "z-index",
@@ -38244,21 +38416,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/default"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-dock",
-      "cssVar": "--z-layer-dock",
-      "type": "z-index",
-      "value": "900",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/dock"
       },
       "lifecycle": "preview",
       "tier": "internal",
@@ -38310,36 +38467,6 @@
       "scope": ":root"
     },
     {
-      "name": "z-layer-launcher",
-      "cssVar": "--z-layer-launcher",
-      "type": "z-index",
-      "value": "450",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/launcher"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-lock",
-      "cssVar": "--z-layer-lock",
-      "type": "z-index",
-      "value": "1000",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/lock"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
       "name": "z-layer-menu",
       "cssVar": "--z-layer-menu",
       "type": "z-index",
@@ -38379,51 +38506,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/overlay"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-overview-backdrop",
-      "cssVar": "--z-layer-overview-backdrop",
-      "type": "z-index",
-      "value": "905",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/overview/backdrop"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-overview-label",
-      "cssVar": "--z-layer-overview-label",
-      "type": "z-index",
-      "value": "940",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/overview/label"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-overview-window",
-      "cssVar": "--z-layer-overview-window",
-      "type": "z-index",
-      "value": "910",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/overview/window"
       },
       "lifecycle": "preview",
       "tier": "internal",
@@ -38475,21 +38557,6 @@
       "scope": ":root"
     },
     {
-      "name": "z-layer-snap-preview",
-      "cssVar": "--z-layer-snap-preview",
-      "type": "z-index",
-      "value": "390",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/snap/preview"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
       "name": "z-layer-sticky",
       "cssVar": "--z-layer-sticky",
       "type": "z-index",
@@ -38499,21 +38566,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/sticky"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-switcher",
-      "cssVar": "--z-layer-switcher",
-      "type": "z-index",
-      "value": "950",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/switcher"
       },
       "lifecycle": "preview",
       "tier": "internal",
@@ -38544,51 +38596,6 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/tooltip"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-window",
-      "cssVar": "--z-layer-window",
-      "type": "z-index",
-      "value": "300",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/window"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-window-ceiling",
-      "cssVar": "--z-layer-window-ceiling",
-      "type": "z-index",
-      "value": "399",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/window/ceiling"
-      },
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "z-layer-window-overlay",
-      "cssVar": "--z-layer-window-overlay",
-      "type": "z-index",
-      "value": "40",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "figma": {
-        "collection": "Foundation",
-        "path": "z/layer/window/overlay"
       },
       "lifecycle": "preview",
       "tier": "internal",

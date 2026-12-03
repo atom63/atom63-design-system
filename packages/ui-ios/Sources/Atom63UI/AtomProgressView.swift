@@ -15,7 +15,7 @@ public struct AtomProgressView: View {
     message: String? = nil,
     value: Double? = nil,
     total: Double = 1,
-    tone: AtomTrackTone = .accent
+    tone: AtomTrackTone = .neutral
   ) {
     self.title = title
     self.message = message

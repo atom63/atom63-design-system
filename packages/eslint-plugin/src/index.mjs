@@ -34,6 +34,7 @@ const rules = {
   'unknown-token': craft.unknownToken,
   'token-role': craft.tokenRole,
   'internal-token': craft.internalToken,
+  'internal-primitive': craft.internalPrimitive,
   'grid-columns': craft.gridColumns,
   'no-deprecated-value': noDeprecatedValue,
   'icon-button-label': labels.iconButtonLabel,
@@ -66,6 +67,8 @@ const jsxRules = [
   'complete-composition',
 ]
 const warningRules = ['single-primary', 'ghost-needs-tone']
+/** Source rules that warn in `recommended` while consumers migrate; errors in `strict`. */
+const sourceWarningRules = ['internal-primitive']
 
 const plugin = {
   meta: { name: '@atom63/eslint-plugin', version: manifest.version },
@@ -78,7 +81,10 @@ const config = (name, severity, warningSeverity) => [
     name: `@atom63/${name}/source`,
     files: ['**/*.{js,jsx,mjs,ts,tsx,mts}'],
     plugins: { atom63: plugin },
-    rules: Object.fromEntries(sourceRules.map(rule => [`atom63/${rule}`, severity])),
+    rules: Object.fromEntries([
+      ...sourceRules.map(rule => [`atom63/${rule}`, severity]),
+      ...sourceWarningRules.map(rule => [`atom63/${rule}`, warningSeverity]),
+    ]),
   },
   {
     name: `@atom63/${name}/jsx`,

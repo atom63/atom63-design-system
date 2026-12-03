@@ -207,6 +207,7 @@ export {
   appViewChromes,
   appViewContract,
   appViewLayouts,
+  appViewScrolls,
   appViewSlots,
   appViewTopBarSpans,
   appViewVisualArchetypes,
@@ -216,6 +217,7 @@ export type {
   AppViewChrome,
   AppViewContract,
   AppViewLayout,
+  AppViewScroll,
   AppViewSlot,
   AppViewTopBarSpan,
   AppViewVisualArchetype,
@@ -663,6 +665,20 @@ export {
   frameVisualArchetypes,
   resolveFrameChrome,
 } from './components/frame'
+export {
+  fileDropzoneContract,
+  fileDropzoneOrientations,
+  fileDropzoneSlots,
+  fileDropzoneStates,
+  fileDropzoneVisualArchetypes,
+} from './components/file-dropzone/file-dropzone-contract'
+export type {
+  FileDropzoneContract,
+  FileDropzoneOrientation,
+  FileDropzoneSlot,
+  FileDropzoneState,
+  FileDropzoneVisualArchetype,
+} from './components/file-dropzone/file-dropzone-contract'
 export type {
   FrameBorder,
   FrameContract,
@@ -838,6 +854,7 @@ export {
   menuItemVariants,
   menuSlots,
   menuStates,
+  menuToneAliases,
   menuTones,
   menuVisualArchetypes,
 } from './components/menu/menu-contract'
@@ -847,6 +864,7 @@ export type {
   MenuSlot,
   MenuState,
   MenuTone,
+  MenuToneAlias,
   MenuVisualArchetype,
 } from './components/menu/menu-contract'
 export {
@@ -1013,6 +1031,20 @@ export type {
   PropertyRowState,
   PropertyRowVisualArchetype,
 } from './components/property-row/property-row-contract'
+export {
+  proseContract,
+  proseSizes,
+  proseSlots,
+  proseStates,
+  proseVisualArchetypes,
+} from './components/prose/prose-contract'
+export type {
+  ProseContract,
+  ProseSize,
+  ProseSlot,
+  ProseState,
+  ProseVisualArchetype,
+} from './components/prose/prose-contract'
 export {
   radioContract,
   radioIndicators,
@@ -1182,6 +1214,7 @@ export type {
 export {
   sidebarCollapsibles,
   sidebarContract,
+  sidebarMenuButtonSizeAliases,
   sidebarMenuButtonSizes,
   sidebarMenuButtonTones,
   sidebarMenuButtonVariants,
@@ -1255,6 +1288,7 @@ export type {
 export type {
   SidebarCollapsible,
   SidebarContract,
+  SidebarMenuButtonSizeAlias,
   SidebarMenuButtonSize,
   SidebarMenuButtonTone,
   SidebarMenuButtonVariant,
@@ -1457,6 +1491,7 @@ export {
   toasterContract,
   toasterSlots,
   toasterStates,
+  toasterToneAliases,
   toasterTones,
   toasterVariants,
   toasterVisualArchetypes,
@@ -1465,6 +1500,7 @@ export type {
   ToasterContract,
   ToasterSlot,
   ToasterState,
+  ToasterToneAlias,
   ToasterTone,
   ToasterVariant,
   ToasterVisualArchetype,

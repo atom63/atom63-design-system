@@ -21,6 +21,19 @@ struct Atom63TokenTests {
   }
 
   @Test
+  func publicMotionAndPaletteReachSwift() {
+    #expect(AtomTokens.Motion.Duration.instant == 0)
+    #expect(AtomTokens.Motion.Duration.normal == AtomTokens.Motion.standard)
+    #expect(AtomTokens.Motion.Duration.fast == AtomTokens.Motion.fast)
+    #expect(AtomTokens.Motion.Ease.standard.0 == 0.2)
+    #expect(AtomTokens.Motion.Ease.standard.3 == 1)
+    // The category palette and chart series are public, so they are generated.
+    #expect(AtomTokens.Color.categoryGreen.light.green > AtomTokens.Color.categoryGreen.light.red)
+    #expect(AtomTokens.Color.categoryGreenSubtle.dark.opacity < 1)
+    #expect(AtomTokens.Color.chart1 != AtomTokens.Color.chart2)
+  }
+
+  @Test
   func standardThemeUsesGeneratedSemanticTokens() {
     #expect(AtomTheme.standard.colors.actionPrimary == AtomTokens.Color.actionPrimary)
     #expect(AtomTheme.standard.colors.surfacePage == AtomTokens.Color.surfacePage)

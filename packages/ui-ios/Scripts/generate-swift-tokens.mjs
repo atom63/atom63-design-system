@@ -218,6 +218,90 @@ const colors = {
   widgetRim: '--a63-widget-rim-color',
 }
 
+/*
+ * Every public color (styles' src/tokens/public-tier.json) reaches Swift. The
+ * names above stay as they are; any public color they do not cover is added
+ * under its token name in lower camel case (--a63-category-green-subtle →
+ * categoryGreenSubtle), so a token joining the public tier joins AtomTokens.Color.
+ */
+const publicTier = JSON.parse(
+  await readFile(resolve(packageRoot, '../styles/src/tokens/public-tier.json'), 'utf8')
+)
+const colorGroups = ['roles', 'brand', 'media', 'category']
+const swiftName = token =>
+  token.replace(/^--a63-/, '').replace(/-(\w)/g, (_, letter) => letter.toUpperCase())
+const mappedTokens = new Set(Object.values(colors))
+for (const group of publicTier.groups.filter(group => colorGroups.includes(group.id))) {
+  for (const token of Object.keys(group.tokens)) {
+    if (mappedTokens.has(token)) continue
+    const name = swiftName(token)
+    if (colors[name])
+      throw new Error(`${token} would take AtomTokens.Color.${name}, which reads ${colors[name]}`)
+    colors[name] = token
+    mappedTokens.add(token)
+  }
+}
+
+/*
+ * The public groups with no Swift value, and why. Any other public group fails
+ * the generator until it reaches Swift or is listed here.
+ */
+const notOnIOS = {
+  scale: 'Dynamic Type and the density environment scale iOS; there is no root multiplier.',
+  environment: 'SwiftUI lays out inside the safe area itself.',
+  layers: 'SwiftUI stacks by view order and presentation, not z-index.',
+  radius:
+    'AtomTokens.Radius carries the steps the components draw; the ladder scales with --radius-multiplier, which iOS does not have.',
+  elevation:
+    'Floating iOS surfaces use system materials and presentation shadows; the web shadow stacks are not ported yet.',
+  'overlay-placement':
+    'Sheets and dialogs are presented by SwiftUI, which places them and keeps them clear of tab and tool bars itself.',
+}
+const onIOS = [...colorGroups, 'motion']
+for (const group of publicTier.groups) {
+  if (!onIOS.includes(group.id) && !notOnIOS[group.id]) {
+    throw new Error(
+      `The public group "${group.id}" has no Swift tokens. Generate them in generate-swift-tokens.mjs or list it in notOnIOS with a reason.`
+    )
+  }
+}
+
+/* The public motion set (D7): five durations and three curves, from --a63-motion-*. */
+const motionGroup = publicTier.groups.find(group => group.id === 'motion')
+const motionDurations = Object.keys(motionGroup.tokens)
+  .filter(token => token.startsWith('--a63-motion-duration-'))
+  .map(token => [token.replace('--a63-motion-duration-', ''), resolvedMilliseconds(token.slice(2))])
+const motionEases = Object.keys(motionGroup.tokens)
+  .filter(token => token.startsWith('--a63-motion-ease-'))
+  .map(token => [token.replace('--a63-motion-ease-', ''), resolvedEasing(token.slice(2))])
+if (motionDurations.length + motionEases.length !== Object.keys(motionGroup.tokens).length) {
+  throw new Error('The public motion group holds a token that is neither a duration nor a curve')
+}
+
+/** The :root value of a token, following `var()` aliases. */
+function resolvedValue(name, seen = new Set()) {
+  if (seen.has(name)) throw new Error(`Circular reference resolving --${name}`)
+  seen.add(name)
+  const value = declaration(name).trim()
+  const alias = /^var\(--([\w-]+)\)$/.exec(value)
+  return alias ? resolvedValue(alias[1], seen) : value
+}
+function resolvedMilliseconds(name) {
+  const value = resolvedValue(name)
+  const match = /^([\d.]+)(ms|s)$/.exec(value)
+  if (!match) throw new Error(`Expected --${name} to be a duration, received ${value}`)
+  return match[2] === 's' ? Number(match[1]) * 1000 : Number(match[1])
+}
+function resolvedEasing(name) {
+  const value = resolvedValue(name)
+  const match = /^cubic-bezier\(([^)]+)\)$/.exec(value)
+  const parts = match?.[1].split(',').map(part => Number(part.trim()))
+  if (!parts || parts.length !== 4 || parts.some(part => !Number.isFinite(part))) {
+    throw new Error(`Expected --${name} to be a cubic-bezier(), received ${value}`)
+  }
+  return parts
+}
+
 const spaces = {
   x1: 'spacing-1',
   x2: 'spacing-2',
@@ -444,6 +528,17 @@ ${Object.entries(radii)
         public static let skeletonShimmer: Double = ${milliseconds('duration-1500') / 1000}
         /// --ease-emphasized, the iOS design-language control feedback curve.
         public static let emphasizedControlPoints: (Double, Double, Double, Double) = (${controlEase.join(', ')})
+
+        /// The public durations (\`--a63-motion-duration-*\`), in seconds. They do not
+        /// follow Reduce Motion; check \`accessibilityReduceMotion\` at the call site.
+        public enum Duration {
+${motionDurations.map(([name, ms]) => `            /// --a63-motion-duration-${name}\n            public static let ${name}: Double = ${ms / 1000}`).join('\n')}
+        }
+
+        /// The public curves (\`--a63-motion-ease-*\`) as cubic-bezier control points.
+        public enum Ease {
+${motionEases.map(([name, points]) => `            /// --a63-motion-ease-${name}\n            public static let ${name}: (Double, Double, Double, Double) = (${points.join(', ')})`).join('\n')}
+        }
     }
 
     /// Gradient stops that are not colors of AtomThemeColors (AtomGradients.swift).

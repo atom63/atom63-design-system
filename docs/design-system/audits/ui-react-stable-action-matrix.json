@@ -76,37 +76,37 @@
     }
   },
   "summary": {
-    "sourceFamilies": 88,
-    "sourceExports": 688,
+    "sourceFamilies": 90,
+    "sourceExports": 692,
     "sourceTierCounts": {
       "monitor-high-risk": 79,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 382,
+      "beta-supported-core": 386,
       "beta-supported-composition-conditional": 196
     },
     "sourceActionCounts": {
       "assign-owner-and-evidence": 15,
       "move-to-preview-or-approve": 15,
       "document-before-stable": 12,
-      "keep-stable-candidate": 46
+      "keep-stable-candidate": 48
     },
     "sourcePriorityCounts": {
       "P0": 30,
       "P1": 12,
-      "P2": 46
+      "P2": 48
     },
-    "packageSubpaths": 92,
+    "packageSubpaths": 95,
     "subpathActionCounts": {
       "assign-owner-and-evidence": 1,
       "keep-preview-subpath-or-add-evidence": 2,
       "keep-preview-labeled": 1,
       "document-subpath-contract": 2,
-      "keep-import-path-stable": 86
+      "keep-import-path-stable": 89
     },
     "subpathPriorityCounts": {
       "P0": 4,
       "P1": 2,
-      "P2": 86
+      "P2": 89
     }
   },
   "sourceActions": [
@@ -1922,6 +1922,29 @@
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
+      "source": "./components/file-dropzone",
+      "family": "components/file-dropzone",
+      "kind": "component-family",
+      "totalExports": 2,
+      "valueExports": 1,
+      "typeExports": 1,
+      "tierCounts": {
+        "beta-supported-core": 2
+      },
+      "dominantTier": "beta-supported-core",
+      "blockingTier": "beta-supported-core",
+      "recommendedAction": "keep-stable-candidate",
+      "priority": "P2",
+      "stableDecision": "Keep in root for stable after standard QA.",
+      "requiredEvidence": [
+        "visual QA for representative states",
+        "external packed-consumer smoke",
+        "dependency and public type compatibility review"
+      ],
+      "notableSymbols": ["FileDropzone", "FileDropzoneProps"],
+      "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
+    },
+    {
       "source": "./components/form",
       "family": "components/form",
       "kind": "component-family",
@@ -2198,6 +2221,29 @@
         "dependency and public type compatibility review"
       ],
       "notableSymbols": ["PropertyRow", "PropertyRowProps"],
+      "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
+    },
+    {
+      "source": "./components/prose",
+      "family": "components/prose",
+      "kind": "component-family",
+      "totalExports": 2,
+      "valueExports": 1,
+      "typeExports": 1,
+      "tierCounts": {
+        "beta-supported-core": 2
+      },
+      "dominantTier": "beta-supported-core",
+      "blockingTier": "beta-supported-core",
+      "recommendedAction": "keep-stable-candidate",
+      "priority": "P2",
+      "stableDecision": "Keep in root for stable after standard QA.",
+      "requiredEvidence": [
+        "visual QA for representative states",
+        "external packed-consumer smoke",
+        "dependency and public type compatibility review"
+      ],
+      "notableSymbols": ["Prose", "ProseProps"],
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
@@ -3136,6 +3182,15 @@
       "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
     },
     {
+      "subpath": "./recipes/file-dropzone.css",
+      "kind": "css",
+      "target": "./src/components/file-dropzone/file-dropzone.css",
+      "recommendedAction": "keep-import-path-stable",
+      "priority": "P2",
+      "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
+      "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
+    },
+    {
       "subpath": "./recipes/form.css",
       "kind": "css",
       "target": "./src/components/form/form.css",
@@ -3337,6 +3392,15 @@
       "subpath": "./recipes/property-row.css",
       "kind": "css",
       "target": "./src/components/property-row/property-row.css",
+      "recommendedAction": "keep-import-path-stable",
+      "priority": "P2",
+      "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
+      "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
+    },
+    {
+      "subpath": "./recipes/prose.css",
+      "kind": "css",
+      "target": "./src/components/prose/prose.css",
       "recommendedAction": "keep-import-path-stable",
       "priority": "P2",
       "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
@@ -3606,6 +3670,15 @@
         "import": "./dist/chart/index.js",
         "types": "./dist/chart/index.d.ts"
       },
+      "recommendedAction": "keep-import-path-stable",
+      "priority": "P2",
+      "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
+      "policyNote": "Root package API or public JavaScript subpath."
+    },
+    {
+      "subpath": "./package.json",
+      "kind": "module",
+      "target": "./package.json",
       "recommendedAction": "keep-import-path-stable",
       "priority": "P2",
       "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",

@@ -40,8 +40,8 @@ export type DrawerContentProps = Omit<DrawerPrimitive.Popup.Props, 'children'> &
   /**
    * How far a top or bottom drawer stops short of the opposite screen edge, as
    * a CSS length such as `'3rem'` or `'max(3rem, var(--a63-safe-area-top, 0px))'`.
-   * Left and right drawers ignore it. Without it, the drawer reads the
-   * `--a63-drawer-gutter` variable from its scope, else 6rem.
+   * Left and right drawers ignore it. Without it, the drawer reads the public
+   * `--a63-drawer-gutter` token from its scope (6rem at `:root`).
    */
   gutter?: string
   portalProps?: DrawerPrimitive.Portal.Props

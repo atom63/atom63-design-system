@@ -28,9 +28,14 @@
 /** Lists whose values are names, not slot or token paths. */
 const SKIP_LISTS = new Set(['slots', 'tokenSlots', 'visualArchetypes', 'dotColors', 'sizePairs'])
 
-/** Canonical names, per list (`*` for every list). */
+/**
+ * Canonical names, per list (`*` for every list). A list named `<thing>Sizes`
+ * or `<thing>Tones` (`iconSizes`, `trackTones`) follows `sizes` or `tones`.
+ * The resting tone is `neutral`, as Button, Badge and Selection call it.
+ */
 const SYNONYMS = {
   sizes: { default: 'md' },
+  tones: { default: 'neutral' },
   states: {
     active: 'current',
     default: 'rest',
@@ -56,6 +61,9 @@ export const PHYSICAL_SIDES = {
     "Base UI Positioner's `side`, which takes physical `left` and `right`; the logical `inline-start` and `inline-end` are not in the contract yet.",
 }
 
+/** `iconSizes` → `sizes`, `trackTones` → `tones`; other names unchanged. */
+const listFamily = list => /[a-z](Sizes|Tones)$/.exec(list)?.[1].toLowerCase() ?? list
+
 const STATUS = ['info', 'success', 'warning']
 const DANGER = ['error', 'destructive', 'danger']
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -75,7 +83,7 @@ export function checkContracts(contracts) {
       for (const value of values) {
         if (typeof value !== 'string') continue
         if (!KEBAB.test(value)) found.push({ rule: 'value-case', component, list, match: value })
-        const canonical = SYNONYMS[list]?.[value] ?? SYNONYMS['*'][value]
+        const canonical = SYNONYMS[listFamily(list)]?.[value] ?? SYNONYMS['*'][value]
         if (canonical)
           found.push({ rule: 'synonym', component, list, match: `${value} -> ${canonical}` })
         if ((value === 'left' || value === 'right') && !PHYSICAL_SIDES[`${component}.${list}`]) {

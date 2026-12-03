@@ -46,9 +46,9 @@ export interface SliderProps extends Omit<
    */
   getThumbAriaValueText?: (value: number, index: number) => string
   /**
-   * The filled part's colour. `accent` (the default) is the brand primary;
-   * `neutral` is the primary text colour, for players and tool bars where the
-   * accent is spent elsewhere.
+   * The filled part's colour. `neutral` (the default) is the primary text colour;
+   * `accent` is the brand primary, for a slider that is one of the view's one or
+   * two accent cues.
    */
   tone?: SliderTone
   'aria-label'?: string
@@ -57,7 +57,7 @@ export interface SliderProps extends Omit<
 /*
  * Slider — a value control (Base UI Slider). The rail is a recessed track (reads the
  * `track` archetype --a63-track-shadow); the filled indicator is the brand accent
- * (tone="accent", the default) or the primary text colour (tone="neutral");
+ * (tone="accent") or the primary text colour (tone="neutral", the default);
  * the thumb is a raised CONTROL. Faithful port of the prod `@atom63/ui` Slider:
  * exports `Slider` + `SliderValue`, renders `children` plus one Thumb per value
  * (multi-thumb), and keeps a single-value number convenience over Base UI's
