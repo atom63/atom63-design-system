@@ -48,7 +48,7 @@
   },
   "counts": {
     "rootValueExports": 454,
-    "rootTypeExports": 234,
+    "rootTypeExports": 241,
     "packageExportKeys": 93,
     "cssExportKeys": 84
   },
@@ -1368,11 +1368,19 @@
           "proposedTier": "monitor-high-risk"
         },
         {
+          "name": "CarouselNextProps",
+          "proposedTier": "monitor-high-risk"
+        },
+        {
           "name": "CarouselOptions",
           "proposedTier": "monitor-high-risk"
         },
         {
           "name": "CarouselPlugin",
+          "proposedTier": "monitor-high-risk"
+        },
+        {
+          "name": "CarouselPreviousProps",
           "proposedTier": "monitor-high-risk"
         },
         {
@@ -1719,6 +1727,10 @@
       ],
       "types": [
         {
+          "name": "ContextMenuCheckboxItemProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
           "name": "ContextMenuContentProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
@@ -1728,6 +1740,10 @@
         },
         {
           "name": "ContextMenuLabelProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "ContextMenuRadioItemProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
@@ -2010,6 +2026,10 @@
       ],
       "types": [
         {
+          "name": "DropdownMenuCheckboxItemProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
           "name": "DropdownMenuContentProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
@@ -2019,6 +2039,10 @@
         },
         {
           "name": "DropdownMenuLabelProps",
+          "proposedTier": "beta-supported-composition-conditional"
+        },
+        {
+          "name": "DropdownMenuRadioItemProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
@@ -3236,6 +3260,10 @@
         }
       ],
       "types": [
+        {
+          "name": "SelectItemProps",
+          "proposedTier": "beta-supported-core"
+        },
         {
           "name": "SelectPopupProps",
           "proposedTier": "beta-supported-core"
