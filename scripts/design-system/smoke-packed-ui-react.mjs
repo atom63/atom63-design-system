@@ -10,6 +10,17 @@ const scriptDirectory = dirname(fileURLToPath(import.meta.url))
 const repositoryRoot = resolve(scriptDirectory, '../..')
 const require = createRequire(import.meta.url)
 const pnpmCommand = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
+const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+
+/*
+ * --release-set checks the set of packages a consumer gets once this commit is
+ * released: a package whose version is already on npm comes from its registry
+ * tarball, because the release skips it; only the versions not on npm yet are
+ * packed from source. The default mode packs every package from source, which
+ * proves the source but not the release: ui-react 0.2.0-beta.30 passed it while
+ * the ui-foundation on npm lacked the components it imported.
+ */
+const releaseSet = process.argv.includes('--release-set')
 
 const packageDefinitions = [
   { name: '@atom63/styles', directory: 'packages/styles', required: true },
@@ -121,6 +132,50 @@ function parsePackResult(output, packageName) {
   return packResult.filename
 }
 
+async function isOnRegistry(name, version) {
+  try {
+    const output = await run(npmCommand, ['view', `${name}@${version}`, 'version'], {
+      capture: true,
+    })
+    return output.trim() === version
+  } catch {
+    return false
+  }
+}
+
+async function fetchRegistryTarball(packageDefinition, version, tarballDirectory) {
+  const output = await run(
+    npmCommand,
+    [
+      'pack',
+      `${packageDefinition.name}@${version}`,
+      '--json',
+      '--pack-destination',
+      tarballDirectory,
+    ],
+    { capture: true }
+  )
+  const result = JSON.parse(output)
+  const filename = (Array.isArray(result) ? result[0] : result)?.filename
+  if (!filename)
+    throw new Error(`npm pack did not report a tarball for ${packageDefinition.name}@${version}`)
+  const tarballPath = resolve(tarballDirectory, basename(filename))
+  await access(tarballPath)
+
+  return { ...packageDefinition, tarballPath, source: `npm ${version}` }
+}
+
+/* Where each package comes from: the registry when --release-set finds its version there. */
+async function planSources() {
+  const plan = []
+  for (const packageDefinition of packageDefinitions) {
+    const { version } = await readPackageManifest(packageDefinition.directory)
+    const fromRegistry = releaseSet && (await isOnRegistry(packageDefinition.name, version))
+    plan.push({ ...packageDefinition, version, fromRegistry })
+  }
+  return plan
+}
+
 async function packPackage(packageDefinition, tarballDirectory) {
   const output = await run(
     pnpmCommand,
@@ -130,7 +185,7 @@ async function packPackage(packageDefinition, tarballDirectory) {
   const tarballPath = parsePackResult(output, packageDefinition.name)
   await access(tarballPath)
 
-  return { ...packageDefinition, tarballPath }
+  return { ...packageDefinition, tarballPath, source: 'packed from source' }
 }
 
 // csstype 3.2.4 (published 2026-11-17) breaks framer-motion's MotionStyle type (TS2320 on
@@ -519,18 +574,27 @@ async function main() {
   await mkdir(harnessDirectory, { recursive: true })
 
   try {
-    const stylesPackage = packageDefinitions.find(item => item.name === '@atom63/styles')
-    await runPackageScript(stylesPackage, 'check:tokens')
+    const plan = await planSources()
+    const stylesPlan = plan.find(item => item.name === '@atom63/styles')
+    if (!stylesPlan.fromRegistry) await runPackageScript(stylesPlan, 'check:tokens')
     for (const name of builtPackageNames) {
-      await runPackageScript(
-        packageDefinitions.find(item => item.name === name),
-        'build'
-      )
+      const entry = plan.find(item => item.name === name)
+      if (!entry.fromRegistry) await runPackageScript(entry, 'build')
     }
 
     const packedPackages = []
-    for (const packageDefinition of packageDefinitions) {
-      packedPackages.push(await packPackage(packageDefinition, tarballDirectory))
+    for (const entry of plan) {
+      packedPackages.push(
+        entry.fromRegistry
+          ? await fetchRegistryTarball(entry, entry.version, tarballDirectory)
+          : await packPackage(entry, tarballDirectory)
+      )
+    }
+    if (releaseSet) {
+      console.log('\nRelease set:')
+      for (const item of packedPackages) console.log(`  ${item.name}: ${item.source}`)
+      // Every peer must be met by the set itself, as a consumer's install would require.
+      await writeFile(resolve(harnessDirectory, '.npmrc'), 'strict-peer-dependencies=true\n')
     }
 
     await writeHarness(harnessDirectory, packedPackages)
@@ -540,9 +604,11 @@ async function main() {
 
     const requiredTarballs = packedPackages
       .filter(item => item.required)
-      .map(item => `${item.name} (${basename(item.tarballPath)})`)
+      .map(item => `${item.name} (${basename(item.tarballPath)}, ${item.source})`)
       .join(', ')
-    console.log('\nAtom63 packed package smoke passed.')
+    console.log(
+      releaseSet ? '\nAtom63 release set check passed.' : '\nAtom63 packed package smoke passed.'
+    )
     console.log(`Harness: ${harnessDirectory} (removed after success)`)
     console.log(`Tarballs: ${requiredTarballs}`)
     console.log(`Install: ${installCommand}`)
