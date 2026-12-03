@@ -25,6 +25,16 @@ describe('Image responsive path', () => {
     expect(img).toHaveAttribute('alt', 'Studio')
   })
 
+  it('reports the natural size on load', () => {
+    const onLoad = vi.fn()
+    const { container } = render(<Image onLoad={onLoad} src="/a.webp" srcSet="/a.webp 1x" />)
+    const img = container.querySelector('img') as HTMLImageElement
+    Object.defineProperty(img, 'naturalWidth', { value: 1080 })
+    Object.defineProperty(img, 'naturalHeight', { value: 1920 })
+    fireEvent.load(img)
+    expect(onLoad).toHaveBeenCalledWith({ width: 1080, height: 1920 })
+  })
+
   it('loads eagerly with high fetch priority for an above-the-fold image', () => {
     const { container } = render(
       <Image fetchPriority="high" priority src="/a.webp" srcSet="/a.webp 1x" />

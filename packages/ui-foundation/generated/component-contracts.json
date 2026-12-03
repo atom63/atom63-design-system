@@ -2421,17 +2421,23 @@
       "source": "packages/ui-foundation/contracts/components/media-tile.json",
       "exportName": "mediaTileContract",
       "maturity": "preview",
-      "axes": [{ "name": "sizes", "values": ["sm", "md"], "default": "md" }],
+      "axes": [
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "indicators", "values": ["none", "check"], "default": "none" },
+        { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
+      ],
       "slots": [
         "media-tile",
         "media-tile-button",
         "media-tile-media",
+        "media-tile-check",
+        "media-tile-corner",
         "media-tile-caption",
         "media-tile-label",
         "media-tile-description",
         "media-tile-actions"
       ],
-      "states": ["rest", "pressed", "disabled"],
+      "states": ["rest", "pressed", "muted", "disabled"],
       "tokenSlots": [],
       "visualArchetypes": ["toggle"]
     },

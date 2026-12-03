@@ -3741,7 +3741,13 @@ export const marqueeVisualArchetypes: readonly [];
 // @public (undocumented)
 export interface MediaTileContract {
     // (undocumented)
+    defaultIndicator: MediaTileIndicator;
+    // (undocumented)
     defaultSize: MediaTileSize;
+    // (undocumented)
+    defaultTone: MediaTileTone;
+    // (undocumented)
+    indicators: readonly MediaTileIndicator[];
     // (undocumented)
     sizes: readonly MediaTileSize[];
     // (undocumented)
@@ -3749,17 +3755,29 @@ export interface MediaTileContract {
     // (undocumented)
     states: readonly MediaTileState[];
     // (undocumented)
+    tones: readonly MediaTileTone[];
+    // (undocumented)
     visualArchetypes: readonly MediaTileVisualArchetype[];
 }
 
 // @public (undocumented)
 export const mediaTileContract: {
     defaultSize: "md";
+    defaultIndicator: "none";
+    defaultTone: "neutral";
     sizes: readonly ["sm", "md"];
-    slots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
-    states: readonly ["rest", "pressed", "disabled"];
+    slots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-check", "media-tile-corner", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
+    states: readonly ["rest", "pressed", "muted", "disabled"];
     visualArchetypes: readonly ["toggle"];
+    indicators: readonly ["none", "check"];
+    tones: readonly ["neutral", "accent"];
 };
+
+// @public (undocumented)
+export type MediaTileIndicator = (typeof mediaTileIndicators)[number];
+
+// @public (undocumented)
+export const mediaTileIndicators: readonly ["none", "check"];
 
 // @public (undocumented)
 export type MediaTileSize = (typeof mediaTileSizes)[number];
@@ -3771,13 +3789,19 @@ export const mediaTileSizes: readonly ["sm", "md"];
 export type MediaTileSlot = (typeof mediaTileSlots)[number];
 
 // @public (undocumented)
-export const mediaTileSlots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
+export const mediaTileSlots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-check", "media-tile-corner", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
 
 // @public (undocumented)
 export type MediaTileState = (typeof mediaTileStates)[number];
 
 // @public (undocumented)
-export const mediaTileStates: readonly ["rest", "pressed", "disabled"];
+export const mediaTileStates: readonly ["rest", "pressed", "muted", "disabled"];
+
+// @public (undocumented)
+export type MediaTileTone = (typeof mediaTileTones)[number];
+
+// @public (undocumented)
+export const mediaTileTones: readonly ["neutral", "accent"];
 
 // @public (undocumented)
 export type MediaTileVisualArchetype = (typeof mediaTileVisualArchetypes)[number];

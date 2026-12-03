@@ -108,6 +108,78 @@ export const ContactSheet: Story = {
   },
 }
 
+/**
+ * Picking several pictures from a grid: an on-media check at the corner of each
+ * picture, a corner badge, and a muted tile that was set aside. The check holds
+ * on light and dark pictures alike.
+ */
+export const PickPictures: Story = {
+  render: () => {
+    const takes = [
+      { id: 'take-1', hue: 'neutral', length: '0:12' },
+      { id: 'take-2', hue: 'slate', length: '0:09' },
+      { id: 'take-3', hue: 'amber', length: '0:15' },
+      { id: 'take-4', hue: 'sky', length: '0:11' },
+    ]
+    const [picked, setPicked] = useState<string[]>(['take-1', 'take-3'])
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gap: 8,
+          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+          inlineSize: '28rem',
+        }}
+      >
+        {takes.map(take => (
+          <MediaTile
+            aspectRatio="3 / 4"
+            corner={
+              <span
+                style={{
+                  background: 'var(--a63-on-media-surface)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontVariantNumeric: 'tabular-nums',
+                  paddingInline: 4,
+                }}
+              >
+                {take.length}
+              </span>
+            }
+            indicator="check"
+            key={take.id}
+            label={take.id}
+            media={<Swatch hue={take.hue} />}
+            muted={take.id === 'take-4'}
+            onPressedChange={pressed =>
+              setPicked(current =>
+                pressed ? [...current, take.id] : current.filter(item => item !== take.id)
+              )
+            }
+            pressed={picked.includes(take.id)}
+          />
+        ))}
+      </div>
+    )
+  },
+}
+
+/** The accent tone, for a view where the selection is one of its accent cues. */
+export const AccentTone: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(2, minmax(0, 8rem))' }}>
+      <MediaTile defaultPressed indicator="check" label="Neutral" media={<Swatch hue="green" />} />
+      <MediaTile
+        defaultPressed
+        indicator="check"
+        label="Accent"
+        media={<Swatch hue="green" />}
+        tone="accent"
+      />
+    </div>
+  ),
+}
+
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'end' }}>
@@ -126,6 +198,9 @@ export const States: Story = {
       <MediaTile label="Rest" media={<Swatch hue="green" />} />
       <MediaTile defaultPressed label="Pressed" media={<Swatch hue="amber" />} />
       <MediaTile disabled label="Disabled" media={<Swatch hue="blue" />} />
+      <MediaTile label="Muted" media={<Swatch hue="red" />} muted />
+      <MediaTile indicator="check" label="Check" media={<Swatch hue="sky" />} />
+      <MediaTile defaultPressed indicator="check" label="Checked" media={<Swatch hue="sky" />} />
     </div>
   ),
 }
