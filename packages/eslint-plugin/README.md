@@ -30,7 +30,8 @@ shareable config from a plugin, so list the rules you want:
 
 ## Configs
 
-- `recommended`: the craft and escape rules as errors, the two Button warnings as warnings. Pair
+- `recommended`: the craft and escape rules as errors; the two Button warnings and
+  `internal-primitive` as warnings. Pair
   it with a baseline so an existing codebase passes today and can only get better.
 - `strict`: every rule as an error.
 - `migrate`: every rule as a warning, for a first look at a codebase before any baseline exists.
@@ -55,6 +56,7 @@ Each config is an array: the craft rules apply to `js/jsx/mjs/ts/tsx/mts` files,
 | `unknown-token`         | An `--a63-*` name the token manifest does not have.                                                                                                      | `check:craft`                    |
 | `token-role`            | A text token used as a fill, or a fill token as text.                                                                                                    | `check:craft`                    |
 | `internal-token`        | An internal token read or written outside the design system; the message names the nearest public one.                                                   | `check:craft`                    |
+| `internal-primitive`    | An internal token outside the `--a63-` prefix (`--color-red-500`, `--z-layer-modal`, `--duration-167`) or a numbered status-ramp utility (`bg-danger-500`). A warning in `recommended` until the next major, when it joins `internal-token`. | `check:craft`                    |
 | `grid-columns`          | A `grid` or `inline-grid` with no base column template (`grid gap-4 md:grid-cols-2`). Its implicit `auto` column sizes to its content, so a wide image or long word widens the page; WebKit on iPhone does this even with `max-width: 100%`. Add `grid-cols-1`. | `check:craft`                    |
 | `no-deprecated-value`   | A contract axis value that is a deprecated alias (`size="default"` → `size="md"`). Autofixes.                                                            | contracts `deprecatedAliases`    |
 | `single-primary`        | More than one `variant="primary"` Button in a file.                                                                                                      | vibe `multiple-primary`          |
