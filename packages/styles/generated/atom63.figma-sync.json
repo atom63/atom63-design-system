@@ -4,7 +4,7 @@
   "derivedFrom": "packages/styles/generated/atom63.tokens.json",
   "summary": {
     "collections": 14,
-    "variables": 1162,
+    "variables": 1164,
     "aliasValues": 816,
     "skipped": 545,
     "computed": 66
@@ -2651,6 +2651,20 @@
           "scopes": []
         },
         {
+          "name": "drawer/gutter",
+          "token": "--a63-drawer-gutter",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "value": 96
+            }
+          },
+          "codeSyntax": "var(--a63-drawer-gutter)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        {
           "name": "editable/font/size/min",
           "token": "--a63-editable-font-size-min",
           "type": "FLOAT",
@@ -2771,6 +2785,20 @@
           },
           "codeSyntax": "var(--a63-overlay-inner-shadow)",
           "scopes": []
+        },
+        {
+          "name": "overlay/inset/bottom",
+          "token": "--a63-overlay-inset-bottom",
+          "type": "FLOAT",
+          "values": {
+            "Value": {
+              "value": 0
+            }
+          },
+          "codeSyntax": "var(--a63-overlay-inset-bottom)",
+          "scopes": [
+            "GAP"
+          ]
         },
         {
           "name": "safe/area/bottom",

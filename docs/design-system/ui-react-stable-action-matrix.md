@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Root export symbols: **695** across **88** source families.
-- Package export-map subpaths: **93**.
+- Root export symbols: **692** across **90** source families.
+- Package export-map subpaths: **95**.
 - P0 root/source families: **30**.
 - P1 root/source families: **12**.
 - P0 package subpaths: **4**.
@@ -27,9 +27,9 @@
 
 ### Root export tier counts
 
-- `beta-supported-composition-conditional`: 200
-- `beta-supported-core`: 383
-- `monitor-high-risk`: 81
+- `beta-supported-composition-conditional`: 196
+- `beta-supported-core`: 386
+- `monitor-high-risk`: 79
 - `preview-experimental-candidate`: 31
 
 ## P0: must resolve before stable/latest
@@ -39,7 +39,7 @@
 | `components/animated-check`       | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |       2 | `monitor-high-risk`: 2                                                                     | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
 | `components/autocomplete`         | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |      19 | `monitor-high-risk`: 18<br>`preview-experimental-candidate`: 1                             | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
 | `components/card`                 | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |      32 | `beta-supported-core`: 27<br>`monitor-high-risk`: 4<br>`preview-experimental-candidate`: 1 | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
-| `components/carousel`             | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |      15 | `monitor-high-risk`: 15                                                                    | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
+| `components/carousel`             | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |      13 | `monitor-high-risk`: 13                                                                    | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
 | `components/copy-button`          | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |       4 | `monitor-high-risk`: 4                                                                     | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
 | `components/destination-link`     | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |       4 | `monitor-high-risk`: 4                                                                     | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
 | `components/input-otp`            | P0       | `assign-owner-and-evidence`  | `monitor-until-evidence`                          | `keep-beta-root-unchanged-and-monitor`  |       4 | `monitor-high-risk`: 4                                                                     | Do not promise stable compatibility until an owner, adopter use case, and specific browser/interaction evidence are recorded. |
@@ -60,7 +60,7 @@
 | `components/navigation-menu`      | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      12 | `beta-supported-composition-conditional`: 11<br>`preview-experimental-candidate`: 1        | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/progress`             | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       8 | `beta-supported-core`: 7<br>`preview-experimental-candidate`: 1                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/scrollable-list`      | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       3 | `beta-supported-core`: 2<br>`preview-experimental-candidate`: 1                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
-| `components/select`               | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      13 | `beta-supported-core`: 12<br>`preview-experimental-candidate`: 1                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
+| `components/select`               | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      12 | `beta-supported-core`: 11<br>`preview-experimental-candidate`: 1                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/separator`            | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       3 | `beta-supported-core`: 2<br>`preview-experimental-candidate`: 1                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/sheet`                | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |      21 | `beta-supported-core`: 20<br>`preview-experimental-candidate`: 1                           | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
 | `components/tooltip`              | P0       | `move-to-preview-or-approve` | `preview-only-pending-root-removal-before-stable` | `keep-beta-root-unchanged-preview-only` |       9 | `beta-supported-core`: 7<br>`preview-experimental-candidate`: 2                            | Move behind preview/experimental boundary, make private, or explicitly approve support before stable/latest.                  |
@@ -81,8 +81,8 @@
 | Family                        | Priority | Action                   | Register status | Decision             | Exports | Tier mix                                     | Stable decision                                                                                                        |
 | ----------------------------- | -------- | ------------------------ | --------------- | -------------------- | ------: | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `components/connected-panel`  | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      12 | `beta-supported-composition-conditional`: 12 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
-| `components/context-menu`     | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      22 | `beta-supported-composition-conditional`: 22 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
-| `components/dropdown-menu`    | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      22 | `beta-supported-composition-conditional`: 22 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
+| `components/context-menu`     | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      20 | `beta-supported-composition-conditional`: 20 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
+| `components/dropdown-menu`    | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      20 | `beta-supported-composition-conditional`: 20 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/empty`            | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |      10 | `beta-supported-composition-conditional`: 10 | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/feedback-state`   | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |       8 | `beta-supported-composition-conditional`: 8  | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |
 | `components/frame`            | P1       | `document-before-stable` | `not-required`  | `matrix-action-only` |       8 | `beta-supported-composition-conditional`: 8  | Keep in root only if composition docs and focused coverage remain green; otherwise downgrade to monitor before stable. |

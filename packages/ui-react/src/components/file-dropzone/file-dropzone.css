@@ -1,0 +1,152 @@
+/*
+ * FileDropzone recipe — the FIELD archetype in its drop-target form. One
+ * boundary: a dashed --a63-border-input edge and no fill at rest; hover and a
+ * file drag add the --a63-surface-control-hover fill as feedback. The focus ring
+ * is the field's (--a63-control-focus-ring-*), drawn when the covering file
+ * input has keyboard focus. Invalid takes --a63-border-danger as Input does;
+ * disabled dims like Input. Layout follows the orientation axis: vertical is a
+ * centred block for a page or dialog, horizontal a compact row for a form or
+ * side panel.
+ */
+
+.a63-FileDropzone {
+  --file-dropzone-border: var(--a63-border-input);
+
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: var(--a63-space-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: var(--a63-space-6);
+  padding-inline: var(--a63-space-4);
+  border: var(--a63-control-border-width) dashed var(--file-dropzone-border);
+  border-radius: var(--radius-lg);
+  color: var(--a63-text-secondary);
+  font-family: var(--a63-control-font-family);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-FileDropzone[data-orientation='horizontal'] {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  column-gap: var(--a63-space-3);
+  min-block-size: var(--a63-control-min-target);
+  padding-block: var(--a63-space-2);
+  padding-inline: var(--a63-space-3);
+  border-radius: var(--a63-control-radius);
+  text-align: start;
+}
+
+/* With no icon, the text takes the whole row. */
+.a63-FileDropzone[data-orientation='horizontal']:not(:has(> .a63-FileDropzone-icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.a63-FileDropzone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--a63-text-secondary);
+}
+.a63-FileDropzone-icon svg {
+  inline-size: var(--a63-control-icon-size-xl);
+  block-size: var(--a63-control-icon-size-xl);
+}
+.a63-FileDropzone[data-orientation='horizontal'] .a63-FileDropzone-icon svg {
+  inline-size: var(--a63-control-icon-size-md);
+  block-size: var(--a63-control-icon-size-md);
+}
+
+.a63-FileDropzone-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--a63-space-0_5);
+  min-inline-size: 0;
+}
+
+.a63-FileDropzone-label {
+  color: var(--a63-text-primary);
+  font-size: var(--a63-control-font-size-md);
+  font-weight: 600;
+  line-height: var(--typography-sm-line-height);
+}
+
+.a63-FileDropzone-description {
+  font-size: var(--a63-control-font-size-sm);
+  line-height: var(--typography-sm-line-height);
+}
+
+.a63-FileDropzone[data-orientation='horizontal'] .a63-FileDropzone-label {
+  font-size: var(--a63-control-font-size-sm);
+}
+.a63-FileDropzone[data-orientation='horizontal'] .a63-FileDropzone-description {
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
+}
+
+/* The native file input covers the zone, invisible: a click anywhere opens the
+   picker, and keyboard and assistive technology reach a real file button. */
+.a63-FileDropzone-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* ── States ─────────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .a63-FileDropzone:not([data-disabled], [data-busy]):hover {
+    --file-dropzone-border: color-mix(
+      in oklch,
+      var(--a63-border-input),
+      var(--a63-text-primary) 18%
+    );
+    background-color: var(--a63-surface-control-hover);
+  }
+}
+
+.a63-FileDropzone[data-dragging] {
+  --file-dropzone-border: var(--a63-text-secondary);
+  background-color: var(--a63-surface-control-hover);
+  color: var(--a63-text-primary);
+}
+.a63-FileDropzone[data-dragging] .a63-FileDropzone-icon {
+  color: var(--a63-text-primary);
+}
+
+.a63-FileDropzone:has(> .a63-FileDropzone-input:focus-visible) {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  outline-offset: var(--a63-space-0_5);
+}
+
+.a63-FileDropzone[data-invalid] {
+  --file-dropzone-border: var(--a63-border-danger);
+}
+
+.a63-FileDropzone[data-busy] {
+  cursor: progress;
+}
+
+.a63-FileDropzone[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-FileDropzone {
+    transition: none;
+  }
+}

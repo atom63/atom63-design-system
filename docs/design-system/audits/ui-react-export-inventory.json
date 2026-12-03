@@ -47,10 +47,10 @@
     ]
   },
   "counts": {
-    "rootValueExports": 454,
-    "rootTypeExports": 241,
-    "packageExportKeys": 93,
-    "cssExportKeys": 84
+    "rootValueExports": 456,
+    "rootTypeExports": 236,
+    "packageExportKeys": 95,
+    "cssExportKeys": 86
   },
   "packageExportKeys": [
     ".",
@@ -95,6 +95,7 @@
     "./recipes/empty.css",
     "./recipes/feedback-state.css",
     "./recipes/field.css",
+    "./recipes/file-dropzone.css",
     "./recipes/form.css",
     "./recipes/frame.css",
     "./recipes/hover-card.css",
@@ -118,6 +119,7 @@
     "./recipes/preview-card.css",
     "./recipes/progress.css",
     "./recipes/property-row.css",
+    "./recipes/prose.css",
     "./recipes/radio.css",
     "./recipes/rating.css",
     "./recipes/resizable.css",
@@ -182,6 +184,7 @@
     "./recipes/empty.css",
     "./recipes/feedback-state.css",
     "./recipes/field.css",
+    "./recipes/file-dropzone.css",
     "./recipes/form.css",
     "./recipes/frame.css",
     "./recipes/hover-card.css",
@@ -205,6 +208,7 @@
     "./recipes/preview-card.css",
     "./recipes/progress.css",
     "./recipes/property-row.css",
+    "./recipes/prose.css",
     "./recipes/radio.css",
     "./recipes/rating.css",
     "./recipes/resizable.css",
@@ -473,6 +477,11 @@
       "target": "./src/components/field/field.css"
     },
     {
+      "subpath": "./recipes/file-dropzone.css",
+      "kind": "css",
+      "target": "./src/components/file-dropzone/file-dropzone.css"
+    },
+    {
       "subpath": "./recipes/form.css",
       "kind": "css",
       "target": "./src/components/form/form.css"
@@ -586,6 +595,11 @@
       "subpath": "./recipes/property-row.css",
       "kind": "css",
       "target": "./src/components/property-row/property-row.css"
+    },
+    {
+      "subpath": "./recipes/prose.css",
+      "kind": "css",
+      "target": "./src/components/prose/prose.css"
     },
     {
       "subpath": "./recipes/radio.css",
@@ -1368,19 +1382,11 @@
           "proposedTier": "monitor-high-risk"
         },
         {
-          "name": "CarouselNextProps",
-          "proposedTier": "monitor-high-risk"
-        },
-        {
           "name": "CarouselOptions",
           "proposedTier": "monitor-high-risk"
         },
         {
           "name": "CarouselPlugin",
-          "proposedTier": "monitor-high-risk"
-        },
-        {
-          "name": "CarouselPreviousProps",
           "proposedTier": "monitor-high-risk"
         },
         {
@@ -1727,10 +1733,6 @@
       ],
       "types": [
         {
-          "name": "ContextMenuCheckboxItemProps",
-          "proposedTier": "beta-supported-composition-conditional"
-        },
-        {
           "name": "ContextMenuContentProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
@@ -1740,10 +1742,6 @@
         },
         {
           "name": "ContextMenuLabelProps",
-          "proposedTier": "beta-supported-composition-conditional"
-        },
-        {
-          "name": "ContextMenuRadioItemProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
@@ -2026,10 +2024,6 @@
       ],
       "types": [
         {
-          "name": "DropdownMenuCheckboxItemProps",
-          "proposedTier": "beta-supported-composition-conditional"
-        },
-        {
           "name": "DropdownMenuContentProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
@@ -2039,10 +2033,6 @@
         },
         {
           "name": "DropdownMenuLabelProps",
-          "proposedTier": "beta-supported-composition-conditional"
-        },
-        {
-          "name": "DropdownMenuRadioItemProps",
           "proposedTier": "beta-supported-composition-conditional"
         },
         {
@@ -2228,6 +2218,21 @@
         },
         {
           "name": "FieldTitleProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
+      "source": "./components/file-dropzone",
+      "values": [
+        {
+          "name": "FileDropzone",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "FileDropzoneProps",
           "proposedTier": "beta-supported-core"
         }
       ]
@@ -3063,6 +3068,21 @@
       ]
     },
     {
+      "source": "./components/prose",
+      "values": [
+        {
+          "name": "Prose",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "ProseProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
       "source": "./components/radio",
       "values": [
         {
@@ -3260,10 +3280,6 @@
         }
       ],
       "types": [
-        {
-          "name": "SelectItemProps",
-          "proposedTier": "beta-supported-core"
-        },
         {
           "name": "SelectPopupProps",
           "proposedTier": "beta-supported-core"

@@ -14,7 +14,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type ComponentProps, useState } from 'react'
+import { type ComponentProps, useEffect, useState } from 'react'
 
 const meta = {
   title: 'UI React/Drawer',
@@ -131,6 +131,64 @@ export const Gutter: Story = {
         </DrawerBody>
       </DrawerContent>
     </Drawer>
+  ),
+}
+
+/** A dock that stays on screen above overlays, and the inset the app sets for it. */
+function BottomDock() {
+  useEffect(() => {
+    const root = document.documentElement
+    root.style.setProperty('--a63-overlay-inset-bottom', '5.5rem')
+    return () => {
+      root.style.removeProperty('--a63-overlay-inset-bottom')
+    }
+  }, [])
+  return (
+    <div
+      aria-hidden
+      style={{
+        background: 'var(--a63-surface-overlay)',
+        borderRadius: 'var(--radius-full)',
+        bottom: '1.5rem',
+        boxShadow: 'var(--a63-overlay-shadow)',
+        color: 'var(--a63-text-secondary)',
+        fontSize: 13,
+        height: '3.25rem',
+        insetInline: 0,
+        lineHeight: '3.25rem',
+        marginInline: 'auto',
+        position: 'fixed',
+        textAlign: 'center',
+        width: '16rem',
+        zIndex: 'calc(var(--z-layer-modal, 600) + 1)',
+      }}
+    >
+      Persistent dock
+    </div>
+  )
+}
+
+/** An app whose dock stays on screen sets `--a63-overlay-inset-bottom` on `:root`
+    (5.5rem here); the drawer's content then ends above the dock. */
+export const BottomInset: Story = {
+  render: args => (
+    <>
+      <BottomDock />
+      <Drawer {...args} defaultOpen>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>Project detail</DrawerTitle>
+            <DrawerDescription>The footer sits above the dock, not under it.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody style={{ color: 'var(--a63-text-secondary)' }}>
+            Dialogs, alert dialogs and sheets read the same token.
+          </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose render={<Button variant="primary">Done</Button>} />
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+    </>
   ),
 }
 

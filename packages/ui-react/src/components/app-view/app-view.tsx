@@ -4,12 +4,14 @@ import {
   type AppViewBarDivider,
   type AppViewChrome,
   type AppViewLayout,
+  type AppViewScroll,
   type AppViewTopBarSpan,
   appViewContract,
 } from '@atom63/ui-foundation'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { mergeRefs } from '../../lib/merge-refs'
 import {
   type AppViewResizeBounds,
   AppViewResizeHandle,
@@ -20,8 +22,26 @@ import {
 export type { AppViewResizeSide }
 
 export type AppViewProps = Omit<React.ComponentProps<'div'>, 'children'> & {
-  /** The main region; it is the only part that scrolls. */
+  /** The main region; it is the only part that scrolls, unless `scroll="document"`. */
   children: React.ReactNode
+  /**
+   * What scrolls. `region` (the default): the view is as tall as the viewport
+   * and only the main region (and each side column) scrolls, as in a desktop
+   * app window. `document`: the page scrolls, as a phone web app or a PWA in a
+   * browser should, so the status-bar tap scrolls to the top, the browser bars
+   * collapse and scroll restoration works. The top bar sticks to the top, the
+   * docked bar and the tab bar stick to the bottom, and side columns stick
+   * under the top bar. Either way the root sets `--a63-app-view-top-bar-size`
+   * and `--a63-app-view-bottom-size` to the bars' heights, so sticky content in
+   * the page can sit between them without hard-coded offsets.
+   */
+  scroll?: AppViewScroll
+  /**
+   * The main region's element. With `scroll="region"` it is the scroll
+   * container (for `scrollTo`, an IntersectionObserver root or scroll
+   * restoration); with `scroll="document"` the document scrolls instead.
+   */
+  mainRef?: React.Ref<HTMLElement>
   /**
    * `window` (the default): a desktop window, the side panel from `md` up and
    * the tab bar on narrow screens only. `phone`: a phone app screen, edge to
@@ -150,6 +170,9 @@ export function AppView({
   railWidth,
   resizable = false,
   resizeStorageKey,
+  mainRef,
+  ref,
+  scroll = appViewContract.defaultScroll,
   style,
   tabBar,
   topBar,
@@ -171,6 +194,11 @@ export function AppView({
     bounds,
     onResize
   )
+  const isDocument = scroll === 'document'
+  const rootRef = React.useRef<HTMLDivElement | null>(null)
+  const rootRefs = React.useMemo(() => mergeRefs(rootRef, ref), [ref])
+  const barsKey = `${topBar ? 't' : ''}${bottomBar ? 'b' : ''}${tabBar ? 'n' : ''}${spansMain ? 's' : ''}`
+  useAppViewBarSizes(rootRef, barsKey)
   const panelRef = React.useRef<HTMLElement | null>(null)
   const asideRef = React.useRef<HTMLElement | null>(null)
   const ids = React.useId()
@@ -186,8 +214,7 @@ export function AppView({
   const header = topBar ? <header data-slot="app-view-top-bar">{topBar}</header> : null
   const content = (
     <>
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it. */}
-      <main data-slot="app-view-main" tabIndex={0}>
+      <main data-slot="app-view-main" ref={mainRef} tabIndex={isDocument ? undefined : 0}>
         {children}
       </main>
       {overlay ? <div data-slot="app-view-overlay">{overlay}</div> : null}
@@ -226,8 +253,10 @@ export function AppView({
       data-chrome={layout === 'phone' ? 'flush' : chrome}
       data-layout={layout}
       data-resizable={resizable && isWindow ? '' : undefined}
+      data-scroll={scroll}
       data-slot="app-view"
       data-top-bar-span={isWindow ? topBarSpan : undefined}
+      ref={rootRefs}
       style={Object.keys(widths).length ? { ...widths, ...style } : style}
       {...props}
     >
@@ -279,4 +308,45 @@ export function AppView({
       {tabBar ? <div data-slot="app-view-tab-bar">{tabBar}</div> : null}
     </div>
   )
+}
+
+/*
+ * Keeps --a63-app-view-top-bar-size and --a63-app-view-bottom-size on the root
+ * equal to the heights of the top bar and of the bars docked at the bottom
+ * (the docked bar plus the tab bar, where shown), so sticky content inside the
+ * page can sit between them. The bars' content can change size, so it watches
+ * them rather than reading a fixed value. A hidden bar (the tab bar of a window
+ * from md up) measures 0.
+ */
+function useAppViewBarSizes(
+  rootRef: React.RefObject<HTMLDivElement | null>,
+  barsKey: string
+): void {
+  React.useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root || typeof ResizeObserver === 'undefined') {
+      return
+    }
+    const measure = () => {
+      const top = root.querySelector<HTMLElement>('[data-slot="app-view-top-bar"]')
+      const docked = root.querySelector<HTMLElement>(':scope > [data-slot="app-view-bottom-bar"]')
+      const tabs = root.querySelector<HTMLElement>(':scope > [data-slot="app-view-tab-bar"]')
+      const tabsSize = tabs?.offsetHeight ?? 0
+      root.style.setProperty('--a63-app-view-top-bar-size', `${top?.offsetHeight ?? 0}px`)
+      root.style.setProperty('--a63-app-view-tab-bar-size', `${tabsSize}px`)
+      root.style.setProperty(
+        '--a63-app-view-bottom-size',
+        `${(docked?.offsetHeight ?? 0) + tabsSize}px`
+      )
+    }
+    const observer = new ResizeObserver(measure)
+    for (const bar of root.querySelectorAll<HTMLElement>(
+      '[data-slot="app-view-top-bar"], :scope > [data-slot="app-view-bottom-bar"], :scope > [data-slot="app-view-tab-bar"]'
+    )) {
+      observer.observe(bar)
+    }
+    measure()
+    return () => observer.disconnect()
+    // barsKey changes when a bar is added or removed, so the observer re-attaches.
+  }, [rootRef, barsKey])
 }

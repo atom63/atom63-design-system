@@ -350,6 +350,8 @@ export type {
   FieldSetProps,
   FieldTitleProps,
 } from './components/field'
+export { FileDropzone } from './components/file-dropzone'
+export type { FileDropzoneProps } from './components/file-dropzone'
 export {
   Form,
   FormControl,
@@ -532,6 +534,8 @@ export { ProgressiveBlur } from './components/progressive-blur'
 export type { ProgressiveBlurPosition, ProgressiveBlurProps } from './components/progressive-blur'
 export { PropertyRow } from './components/property-row'
 export type { PropertyRowProps } from './components/property-row'
+export { Prose } from './components/prose'
+export type { ProseProps } from './components/prose'
 export { Radio, RadioGroup, RadioGroupItem } from './components/radio'
 export type { RadioGroupProps, RadioProps } from './components/radio'
 export { Rating } from './components/rating'

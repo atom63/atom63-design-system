@@ -68,7 +68,7 @@ const numberRules = [
   { group: 'blur', test: /(^|-)blur(-|$)/, scopes: ['EFFECT_FLOAT'] },
   {
     group: 'gap and padding',
-    test: /(^|-)(gap|inset|padding|space|spacing|safe-area)(-|$)/,
+    test: /(^|-)(gap|gutter|inset|padding|space|spacing|safe-area)(-|$)/,
     scopes: ['GAP'],
   },
   {
