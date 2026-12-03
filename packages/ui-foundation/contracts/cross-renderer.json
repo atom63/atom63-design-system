@@ -33,6 +33,7 @@
     "toaster",
     "item",
     "carousel",
-    "message"
+    "message",
+    "amount"
   ]
 }
