@@ -24,6 +24,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { ComponentProps } from 'react'
 import { Bookmark } from 'lucide-react'
 
 const meta = {
@@ -47,9 +48,9 @@ function MediaFill() {
   )
 }
 
-function FullCard() {
+function FullCard({ variant }: Pick<ComponentProps<typeof Card>, 'variant'>) {
   return (
-    <Card style={{ width: 300 }}>
+    <Card style={{ width: 300 }} variant={variant}>
       <CardMedia aspectRatio="16/9">
         <MediaFill />
       </CardMedia>
@@ -78,7 +79,7 @@ function FullCard() {
 }
 
 export const Playground: Story = {
-  render: () => <FullCard />,
+  render: ({ variant }) => <FullCard variant={variant} />,
 }
 
 export const Variants: Story = {

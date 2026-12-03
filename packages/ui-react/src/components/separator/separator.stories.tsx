@@ -12,10 +12,10 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
-  render: () => (
+  render: args => (
     <div style={{ width: 240 }}>
       <p style={{ margin: 0 }}>Above</p>
-      <Separator style={{ margin: '12px 0' }} />
+      <Separator {...args} style={{ margin: '12px 0' }} />
       <p style={{ margin: 0 }}>Below</p>
     </div>
   ),

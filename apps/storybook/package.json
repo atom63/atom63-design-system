@@ -12,7 +12,8 @@
     "test:cross-browser": "vitest run --project='cross-browser*'",
     "test:ssr": "vitest run --project=ssr",
     "test:visual": "vitest run --project=visual",
-    "test:a11y": "vitest run --project=a11y"
+    "test:a11y": "vitest run --project=a11y",
+    "test:invariants": "vitest run --project=invariants"
   },
   "dependencies": {
     "@atom63/brand": "workspace:*",

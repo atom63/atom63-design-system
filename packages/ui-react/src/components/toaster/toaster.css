@@ -62,7 +62,7 @@
 .a63-Toaster [data-sonner-toast] :is([data-button], [data-close-button])::before {
   content: '';
   position: absolute;
-  inset: 50%;
+  inset: 50% auto auto 50%;
   min-width: var(--a63-control-min-target);
   min-height: var(--a63-control-min-target);
   translate: -50% -50%;
