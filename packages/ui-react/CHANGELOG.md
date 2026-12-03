@@ -1,5 +1,28 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.31
+
+### Minor Changes
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - Add MediaTile. Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - Add NumberField. Number Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - Add PropertyRow. Property Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.
+
+- [#529](https://github.com/atom63/atom63-design-system/pull/529) [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b) Thanks [@atom63](https://github.com/atom63)! - AppView: add `resizable`. People drag the edge of the side panel or the aside, or focus it and press the arrow keys (Shift for larger steps, Home and End for the bounds); a double click returns the default width. `panelMinWidth`, `panelMaxWidth`, `asideMinWidth` and `asideMaxWidth` set the bounds in CSS pixels, `resizeStorageKey` remembers the widths, and `onResize` reports them. The contract gains the `app-view-resize-handle` slot.
+
+- [#530](https://github.com/atom63/atom63-design-system/pull/530) [`e2c0991`](https://github.com/atom63/atom63-design-system/commit/e2c0991dbbc3d0df8553ffb050196d1d5460844b) Thanks [@atom63](https://github.com/atom63)! - The appearance panel picks Primary on a colour slider: the system Slider with a track painted in the options' colours and a thumb filled with the chosen one, snapping from option to option. Surface tint is a slider whose track runs from the surface to the primary. Surface stays a row of colour dots, now ordered cool to warm, each split between the page tinted by that neutral and its solid step. Retro and Terminal draw the thumb square. New exports from `@atom63/ui-react/theme`: `ColorSliderControl` and `ColorRangeControl`. `Slider` takes `getThumbAriaValueText`, for a value a number alone does not name.
+
+### Patch Changes
+
+- [#536](https://github.com/atom63/atom63-design-system/pull/536) [`f860416`](https://github.com/atom63/atom63-design-system/commit/f8604166a6b856826b2d275a612e7b4961484c55) Thanks [@atom63](https://github.com/atom63)! - `MediaTile` and `PropertyRow` hold their single column to the container (`minmax(0, 1fr)`), so a long label or a wide control cannot widen them.
+
+- [#530](https://github.com/atom63/atom63-design-system/pull/530) [`e2c0991`](https://github.com/atom63/atom63-design-system/commit/e2c0991dbbc3d0df8553ffb050196d1d5460844b) Thanks [@atom63](https://github.com/atom63)! - MediaTile and PropertyRow give their single-column grids an explicit `minmax(0, 1fr)` template, so a long word or a wide image cannot widen them.
+- Updated dependencies [[`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`75848f5`](https://github.com/atom63/atom63-design-system/commit/75848f508b41577ebbcaeb5d3aad083c20d628cb)]:
+  - @atom63/ui-foundation@0.2.0-beta.19
+  - @atom63/styles@0.1.0-beta.20
+
 ## 0.2.0-beta.30
 
 ### Patch Changes

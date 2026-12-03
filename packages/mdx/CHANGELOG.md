@@ -1,5 +1,17 @@
 # @atom63/mdx
 
+## 0.4.0-beta.23
+
+### Minor Changes
+
+- [#506](https://github.com/atom63/atom63-design-system/pull/506) [`75848f5`](https://github.com/atom63/atom63-design-system/commit/75848f508b41577ebbcaeb5d3aad083c20d628cb) Thanks [@atom63](https://github.com/atom63)! - `CodeBlock` takes an optional `title`, such as a file name, and shows it in the header in place of the language. In MDX, write it on the fence: ```` ```md title="AGENTS.md" ````. The `figure` that rehype-pretty-code wraps around a titled fence now moves its caption into the block's header, so the title no longer renders as loose text above the block. Any other `figure` renders as written.
+
+### Patch Changes
+
+- Updated dependencies [[`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`551ea9a`](https://github.com/atom63/atom63-design-system/commit/551ea9ae424baab8844fcf5308b13091e7708b2b), [`e2c0991`](https://github.com/atom63/atom63-design-system/commit/e2c0991dbbc3d0df8553ffb050196d1d5460844b), [`f860416`](https://github.com/atom63/atom63-design-system/commit/f8604166a6b856826b2d275a612e7b4961484c55), [`e2c0991`](https://github.com/atom63/atom63-design-system/commit/e2c0991dbbc3d0df8553ffb050196d1d5460844b), [`75848f5`](https://github.com/atom63/atom63-design-system/commit/75848f508b41577ebbcaeb5d3aad083c20d628cb)]:
+  - @atom63/ui-react@0.2.0-beta.31
+  - @atom63/styles@0.1.0-beta.20
+
 ## 0.4.0-beta.22
 
 ### Minor Changes

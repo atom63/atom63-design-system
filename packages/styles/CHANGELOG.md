@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.20
+
+### Patch Changes
+
+- [#506](https://github.com/atom63/atom63-design-system/pull/506) [`75848f5`](https://github.com/atom63/atom63-design-system/commit/75848f508b41577ebbcaeb5d3aad083c20d628cb) Thanks [@atom63](https://github.com/atom63)! - Light-mode `--a63-text-secondary` darkens to eight parts step 11 and two parts step 12. It now reads at about 7:1 on the page, up from 5.6:1, and keeps a clear step above `--a63-text-tertiary` (about 4.9:1). Before, the two greys were too close to read as separate levels. Dark mode is unchanged. The SwiftUI tokens and the Figma model are regenerated to match.
+
 ## 0.1.0-beta.19
 
 ### Minor Changes
