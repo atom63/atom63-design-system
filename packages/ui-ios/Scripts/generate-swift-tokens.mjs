@@ -250,6 +250,10 @@ const notOnIOS = {
   scale: 'Dynamic Type and the density environment scale iOS; there is no root multiplier.',
   environment: 'SwiftUI lays out inside the safe area itself.',
   layers: 'SwiftUI stacks by view order and presentation, not z-index.',
+  radius:
+    'AtomTokens.Radius carries the steps the components draw; the ladder scales with --radius-multiplier, which iOS does not have.',
+  elevation:
+    'Floating iOS surfaces use system materials and presentation shadows; the web shadow stacks are not ported yet.',
 }
 const onIOS = [...colorGroups, 'motion']
 for (const group of publicTier.groups) {
