@@ -310,6 +310,33 @@
       }
     },
     {
+      "id": "spacing",
+      "label": "Spacing",
+      "description": "The spacing hierarchy for layouts of your own: the closer two things belong, the smaller the step. Each step is a whole step of the spacing scale and follows density. Set gaps and padding from them (gap-item, p-inset, space-y-section in Tailwind) and land the rendered ink on them: measure ink to ink, not box to box, and offset a box that carries whitespace around its ink by whole 4px steps (docs page 'Spacing'; `atom63 spacing` measures a screenshot). Read them; do not override them.",
+      "tokens": {
+        "--a63-spacing-tight": {
+          "description": "4px. A label and its value, an icon and its text.",
+          "readOnly": true
+        },
+        "--a63-spacing-item": {
+          "description": "8px. A label and its control; items in a row.",
+          "readOnly": true
+        },
+        "--a63-spacing-group": {
+          "description": "16px. A heading and its content; rows of a list; fields inside one group.",
+          "readOnly": true
+        },
+        "--a63-spacing-section": {
+          "description": "24px. Between sections and blocks; a hairline that marks the break gets this on each side.",
+          "readOnly": true
+        },
+        "--a63-spacing-inset": {
+          "description": "16px. A panel's or card's padding to its content edge.",
+          "readOnly": true
+        }
+      }
+    },
+    {
       "id": "media",
       "label": "Media",
       "description": "For controls drawn over photos or video; they hold contrast on any image and do not follow the theme.",

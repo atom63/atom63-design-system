@@ -96,6 +96,7 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
         'foundation-colors',
         'foundation-surface-model',
         'foundation-typography',
+        'foundation-spacing',
         'foundation-radius',
         'foundation-effects',
         'foundation-z-index',

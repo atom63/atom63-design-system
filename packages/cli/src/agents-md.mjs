@@ -21,6 +21,7 @@ const cliQueries = [
   '- `atom63 component <slug>`: the import line, contract (axes, defaults, slots, states, web and iOS), related components and examples.',
   '- `atom63 example <slug> [story]`: a known-good usage sample to start from.',
   '- `atom63 token <name or words>`: a token with its values per theme and mode, Figma path and Swift name.',
+  '- `atom63 spacing <screenshot.png>`: the gaps between the ink in a screenshot, in CSS px, against the spacing ladder.',
   '- `atom63 rules`: the rules below, with their reasons.',
   '',
   'Add `--json` for a typed `{ type, data }` envelope. `atom63 manifest` lists every command and error code.',

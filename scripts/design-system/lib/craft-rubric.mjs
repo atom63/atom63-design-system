@@ -40,18 +40,19 @@ export const craftCriteria = [
     id: 'spacing-rhythm',
     name: 'Spacing rhythm',
     definition:
-      'Gaps come from a few steps of the space scale, and the gap grows with the level of grouping.',
+      'Gaps come from the spacing hierarchy (tight 4, item 8, group 16, section 24, inset 16), the gap grows with the level of grouping, and the rendered ink lands on the step, measured ink to ink.',
     levels: {
-      3: 'Gaps use two or three space steps in a consistent ratio, for example 2 inside a row, 4 between rows and 8 between sections. Items of the same kind have the same padding, and related items sit closer together than unrelated ones.',
-      2: 'Gaps come from the space scale, but one level mixes four or more steps, or one group breaks the ratio (a section gap no larger than a row gap).',
+      3: 'Gaps use the hierarchy steps in a consistent ratio, for example `gap-item` inside a row, `gap-group` between rows and `gap-section` between sections. Items of the same kind have the same padding, related items sit closer together than unrelated ones, and every ink gap is within 2px of its step: where a box carries half-leading, icon padding or a hit area, a whole 4px offset moves the ink onto the step.',
+      2: 'Gaps come from the space scale, but one level mixes four or more steps, one group breaks the ratio (a section gap no larger than a row gap), or the box values are right and the ink is not (two text rows set a group apart read a section apart).',
       1: 'Gaps are one-off values (`mt-[13px]`, inline `style` margins) or margins set on individual children. Items of the same kind have different padding, and groups sit as close together as the items inside them.',
     },
     automated: [
       '`check:craft` `physical-properties` requires logical margins and padding (`ms-2`, `ps-4`), but not their values.',
       'The density axis scales the space tokens, so a result built on the scale stays proportional at every density.',
+      '`atom63 spacing <screenshot.png>` measures the ink gaps of a screenshot and flags each one more than 2px from its step.',
     ],
     judged:
-      'Everything about rhythm: which steps are used, whether the ratio holds, and whether proximity matches grouping.',
+      'Which steps are used, whether the ratio holds, whether proximity matches grouping, and whether an optical correction was made in whole steps.',
   },
   {
     id: 'hierarchy',

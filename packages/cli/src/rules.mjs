@@ -118,4 +118,11 @@ export const rules = [
     why: 'Assistive technology reads the roles, states and names those elements carry.',
     checkedBy: 'Every story runs axe in CI; code that removes semantics fails it.',
   },
+  {
+    id: 'optical-spacing',
+    rule: "Space a layout from one hierarchy, the closer two things belong the smaller the step: `--a63-spacing-tight` 4, `-item` 8, `-group` 16, `-section` 24 and `-inset` 16 (`gap-item`, `p-inset` in Tailwind). Set it in two passes. First the numbers: every gap and padding is a whole step. Then the eye: measure the rendered ink ink to ink (`atom63 spacing <screenshot.png>`), and where a box carries whitespace around its ink (half-leading, an icon's padding, a control's hit area) offset it by whole 4px steps until the ink lands on the step within 2px. The result is still a whole step, never an odd value.",
+    why: 'People see ink, not boxes: two text rows set 16px apart read 24px apart once their half-leading is counted, so box values alone break the hierarchy. Offsets in whole steps keep the values on the scale, so they follow density and stay legible in review.',
+    unchecked:
+      'optical spacing is a fact of rendered pixels the source does not show; `atom63 spacing` measures a screenshot for review.',
+  },
 ]

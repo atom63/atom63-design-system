@@ -275,6 +275,29 @@ function apiEntry({ module, import: importLine, docs, symbols }) {
   ].join('\n')
 }
 
+function spacingMeasure(data) {
+  const axis = data.axis === 'y' ? 'rows (top to bottom)' : 'columns (start to end)'
+  const lines = [
+    `${data.file}: ${data.size.width}×${data.size.height} CSS px at ${data.scale}x, ink bands along ${axis}, background ${data.background}`,
+  ]
+  if (data.bands.length === 0) return [...lines, 'No ink found.'].join('\n')
+  lines.push(`Edge to first ink ${data.edges.before}px; last ink to edge ${data.edges.after}px.`)
+  data.bands.forEach((band, index) => {
+    lines.push(`  ${String(band.band).padStart(2)}  ink ${band.start}–${band.end} (${band.size}px)`)
+    const gap = data.gaps[index]
+    if (gap) {
+      const mark = gap.onLadder ? `≈ ${gap.step}` : `off the ladder: nearest ${gap.step}`
+      lines.push(`        gap ${gap.gap}px  ${mark}`)
+    }
+  })
+  lines.push(
+    data.offLadder === 0
+      ? `Every gap lands on the ladder (${data.ladder.join(', ')}) within ${data.tolerance}px.`
+      : `${data.offLadder} gap(s) off the ladder. Move the box by whole 4px steps until the ink lands on a step.`
+  )
+  return lines.join('\n')
+}
+
 const renderers = {
   'api.detail': apiDetail,
   'api.entry': apiEntry,
@@ -290,6 +313,7 @@ const renderers = {
   'build.kit': buildKit,
   'build.playbook': buildPlaybook,
   'agents.md': data => data.markdown,
+  'spacing.measure': spacingMeasure,
   rules: rulesText,
   manifest: manifestText,
   error: ({ code, message, suggestions }) =>

@@ -1,0 +1,76 @@
+import { PublicTokenTable } from '../components/foundation/public-token-table'
+
+# Spacing
+
+Spacing says what belongs together. Every layout in Atom63 is spaced from one hierarchy of five steps, and every step is checked twice: once as a number, once by eye. The numbers come first, the optical correction second, and the result still lands on a whole step of the scale.
+
+## Design intent
+
+A layout with a dozen spacing values has no hierarchy; the eye cannot tell a 14px gap from a 16px one, so it reads them all as noise. I wanted few steps that are far enough apart to be seen, and one rule for picking between them: the closer two things belong, the smaller the step.
+
+The steps are also measured where people see them. Nobody sees a box. They see ink: the glyphs of a label, the strokes of an icon, the track of a slider. A 24px text row carries about 5px of half-leading above and below its glyphs, so two rows set 16px apart read about 26px apart. Spacing that is right in the inspector and wrong on the screen is wrong.
+
+## The hierarchy
+
+| Step | Value | Between |
+|------|-------|---------|
+| `tight` | 4px | A label and its value; an icon and its text |
+| `item` | 8px | A label and its control; items in a row |
+| `group` | 16px | A heading and its content; rows of a list; fields inside one group |
+| `section` | 24px | Sections and blocks; a hairline that marks the break gets 24 on each side |
+| `inset` | 16px | A panel's or a card's padding to its content edge |
+
+Page-level steps continue on the same ladder: 32, 48 and 64. Each step is a multiple of the spacing unit, so it follows density: compact density tightens every step together and the order between them holds.
+
+<PublicTokenTable group="spacing" />
+
+In Tailwind, the steps are spacing keys of the same name: `gap-item`, `p-inset`, `space-y-section`, `ps-tight`. In CSS, read the token: `gap: var(--a63-spacing-group)`. Components inside the design system keep their own measured spacing; the hierarchy is for the layouts you compose from them.
+
+## Two passes
+
+### 1. Numbers
+
+Pick the step from the hierarchy, and set every gap, padding and margin to a whole step. No 6, no 14, no 18. If no step fits, the hierarchy is wrong for this layout, not the number: decide which two things belong closer and move one step.
+
+### 2. Optical
+
+Take a screenshot at 2x, crop it to one surface, and measure the ink:
+
+```sh
+atom63 spacing inspector.png --scale 2
+```
+
+It prints the bands of ink from top to bottom, the gap between each pair in CSS px and the step each gap is nearest to (`--axis x` measures a row of items). A gap more than 2px from its step is off the ladder.
+
+Where a gap is off, find the box that carries whitespace around its ink and offset it:
+
+| Whitespace inside the box | Typical size | Correction |
+|---------------------------|--------------|------------|
+| Half-leading of a text row | 4–6px per side of a 24–28px row | Set the gap between two rows one step smaller, or pull the row by `-4px` |
+| Padding of an icon button | 4–8px around the glyph | Outdent the button by its padding so the stroke meets the inset |
+| Hit area of a slider, switch or checkbox | 4–8px around the track | Count the track, not the hit area |
+| Cap height against a heading's box | 2–4px above the caps | Usually within tolerance; leave it |
+
+Offsets are whole 4px steps (`calc(var(--a63-spacing-group) - var(--a63-spacing-item))`, `-mt-1`), never a measured fraction, so the result is still a whole step that follows density. Measure again: every gap should now land on its step within 2px.
+
+## Decisions worth knowing
+
+### Ink, not boxes
+
+Box spacing is easy to check in code and wrong on screen. The difference is largest exactly where hierarchy matters most: between a heading and its content, and between rows of text, where half-leading doubles up. Measuring ink is the only way the hierarchy you designed is the one people read.
+
+### Whole steps after correction
+
+An optical pass that ends in 13px or 19px has traded one problem for another: values no one can review, which drift every time someone touches them, and which no longer follow density. The correction changes which box carries the space, by whole steps, until the ink lands on the ladder. A measured 15 or 17 reads as 16; that is what the 2px tolerance is for.
+
+### Five steps, not a scale
+
+The spacing scale has many more values, for components to be precise with. A layout needs five. Fewer steps make each one visible, and make a wrong one obvious in review.
+
+## Review checklist
+
+1. Is every gap, padding and margin a whole step of the hierarchy?
+2. Are related things closer than unrelated ones, at every level?
+3. Does `atom63 spacing` find every ink gap within 2px of its step?
+4. Is each optical correction a whole 4px step, with the reason (half-leading, icon padding, hit area) in a comment?
+5. Does the order of the steps hold at compact density?

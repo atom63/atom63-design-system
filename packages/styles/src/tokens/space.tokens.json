@@ -1,5 +1,5 @@
 {
-  "$description": "Space contract.\n\nA proportional unit + the compact set of aliases the system actually uses, so\ndensity can tune rhythm without component-local spacing scales. Raw --spacing-*\nprimitives remain available for anything outside this set.",
+  "$description": "Space contract.\n\nA proportional unit + the compact set of aliases the system actually uses, so\ndensity can tune rhythm without component-local spacing scales. Raw --spacing-*\nprimitives remain available for anything outside this set.\n\nThe spacing roles (--a63-spacing-*) are the public hierarchy built on that scale: the closer two things belong, the smaller the step. They are measured ink to ink, not box to box (docs page 'Spacing').",
   "a63": {
     "space": {
       "unit": {
@@ -72,6 +72,28 @@
         "$extensions": {
           "io.atom63.derive": "calc({a63.space.unit} * 6)"
         }
+      }
+    },
+    "spacing": {
+      "tight": {
+        "$type": "dimension",
+        "$value": "{a63.space.1}"
+      },
+      "item": {
+        "$type": "dimension",
+        "$value": "{a63.space.2}"
+      },
+      "group": {
+        "$type": "dimension",
+        "$value": "{a63.space.4}"
+      },
+      "section": {
+        "$type": "dimension",
+        "$value": "{a63.space.6}"
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": "{a63.space.4}"
       }
     }
   }
