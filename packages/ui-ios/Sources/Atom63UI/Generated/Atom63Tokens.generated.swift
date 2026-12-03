@@ -50,7 +50,7 @@ public enum AtomTokens {
         /// --a63-text-primary
         public static let textPrimary = AtomDynamicColor(light: AtomColorComponents(red: 0.12549, green: 0.12549, blue: 0.12549, opacity: 1), dark: AtomColorComponents(red: 0.933333, green: 0.933333, blue: 0.933333, opacity: 1))
         /// --a63-text-secondary
-        public static let textSecondary = AtomDynamicColor(light: AtomColorComponents(red: 0.392157, green: 0.392157, blue: 0.392157, opacity: 1), dark: AtomColorComponents(red: 0.705882, green: 0.705882, blue: 0.705882, opacity: 1))
+        public static let textSecondary = AtomDynamicColor(light: AtomColorComponents(red: 0.335232, green: 0.335232, blue: 0.335232, opacity: 1), dark: AtomColorComponents(red: 0.705882, green: 0.705882, blue: 0.705882, opacity: 1))
         /// --a63-text-accent
         public static let textAccent = AtomDynamicColor(light: AtomColorComponents(red: 0.019608, green: 0.364706, blue: 0.823529, opacity: 1), dark: AtomColorComponents(red: 0.462745, green: 0.74902, blue: 1, opacity: 1))
         /// --a63-text-danger

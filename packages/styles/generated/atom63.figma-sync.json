@@ -5,7 +5,7 @@
   "summary": {
     "collections": 14,
     "variables": 1170,
-    "aliasValues": 816,
+    "aliasValues": 813,
     "skipped": 532,
     "computed": 66
   },
@@ -1551,19 +1551,34 @@
           "type": "COLOR",
           "values": {
             "modern-light": {
-              "alias": "--surface-light-11"
+              "value": {
+                "r": 0.335232,
+                "g": 0.335232,
+                "b": 0.335232,
+                "a": 1
+              }
             },
             "modern-dark": {
               "alias": "--surface-dark-11"
             },
             "aqua-light": {
-              "alias": "--surface-light-11"
+              "value": {
+                "r": 0.335232,
+                "g": 0.335232,
+                "b": 0.335232,
+                "a": 1
+              }
             },
             "aqua-dark": {
               "alias": "--surface-dark-11"
             },
             "retro-light": {
-              "alias": "--surface-light-11"
+              "value": {
+                "r": 0.335232,
+                "g": 0.335232,
+                "b": 0.335232,
+                "a": 1
+              }
             },
             "retro-dark": {
               "alias": "--surface-dark-11"

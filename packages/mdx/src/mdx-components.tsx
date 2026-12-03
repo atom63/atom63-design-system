@@ -11,7 +11,7 @@ import {
 } from '@atom63/ui-react'
 import { clsx } from 'clsx'
 import type React from 'react'
-import { createElement, useEffect, useState } from 'react'
+import { Children, cloneElement, createElement, isValidElement, useEffect, useState } from 'react'
 import { Callout } from './blocks/callout/callout'
 import { FigureBlock } from './blocks/figure-block/figure-block'
 import {
@@ -111,6 +111,49 @@ function getCodeContent(element: React.ReactNode): string {
     }
   }
   return ''
+}
+
+type PrettyCodeFigureProps = React.HTMLAttributes<HTMLElement> & {
+  'data-rehype-pretty-code-figure'?: string
+}
+
+/** rehype-pretty-code's `title="…"` caption: a figcaption marked as the code block's title. */
+function isCodeTitle(
+  node: React.ReactNode
+): node is React.ReactElement<{ children?: React.ReactNode }> {
+  return (
+    isValidElement<Record<string, unknown>>(node) &&
+    node.props['data-rehype-pretty-code-title'] !== undefined
+  )
+}
+
+/**
+ * rehype-pretty-code wraps a fence that has `title="…"` in a figure, with the title as a
+ * figcaption before the pre. The title moves into the code block's header, where the
+ * language would be, and the figcaption is dropped. Any other figure renders as written.
+ */
+function MdxFigure({ children, ...props }: PrettyCodeFigureProps) {
+  if (props['data-rehype-pretty-code-figure'] === undefined) {
+    return <figure {...props}>{children}</figure>
+  }
+
+  const parts = Children.toArray(children)
+  const caption = parts.find(isCodeTitle)
+  const title = caption ? getCodeContent(caption).trim() : ''
+
+  return (
+    <>
+      {parts
+        .filter(part => part !== caption)
+        .map(part =>
+          title && isValidElement(part)
+            ? cloneElement(part as React.ReactElement<{ 'data-code-title'?: string }>, {
+                'data-code-title': title,
+              })
+            : part
+        )}
+    </>
+  )
 }
 
 function getCodeLanguage(element: React.ReactNode): string | undefined {
@@ -286,7 +329,13 @@ export const mdxComponents = {
 
   code: MdxCode,
 
-  pre: ({ className, ...props }: React.HTMLAttributes<HTMLPreElement>) => {
+  figure: MdxFigure,
+
+  pre: ({
+    className,
+    'data-code-title': title,
+    ...props
+  }: React.HTMLAttributes<HTMLPreElement> & { 'data-code-title'?: string }) => {
     const language = getCodeLanguage(props.children)
     const code = getCodeContent(props.children).trim()
     const preProps = props as React.HTMLAttributes<HTMLPreElement> & { 'data-theme'?: string }
@@ -298,13 +347,13 @@ export const mdxComponents = {
 
     if (isHighlighted) {
       return (
-        <CodeBlock code={code} lang={language}>
+        <CodeBlock code={code} lang={language} title={title}>
           <pre className={cn('code-block-pre !p-0', className)} {...props} />
         </CodeBlock>
       )
     }
 
-    return <CodeBlock code={code} lang={language} />
+    return <CodeBlock code={code} lang={language} title={title} />
   },
 
   ul: createStyledTag<React.HTMLAttributes<HTMLUListElement>>('ul', mdxStyles.content.ul),

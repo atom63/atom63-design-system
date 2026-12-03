@@ -27,6 +27,11 @@ export type CodeBlockProps = {
   showLineNumbers?: boolean
   showCopyButton?: boolean
   spacing?: 'component' | 'none'
+  /**
+   * The file the code belongs to, such as `AGENTS.md`. The article header shows it in place
+   * of the language. In MDX, write it on the fence: ```md title="AGENTS.md".
+   */
+  title?: string
   variant?: CodeBlockVariant
 }
 
@@ -54,6 +59,7 @@ function CodeBlockSurface({
   showLineNumbers = false,
   showCopyButton = true,
   spacing,
+  title,
   variant = 'article',
 }: CodeBlockProps) {
   const displayLanguage = lang?.replace(/^language-/, '').trim()
@@ -118,9 +124,13 @@ function CodeBlockSurface({
         ) : null
       }
       headerStart={
-        <span className="mdx-code-block-lang truncate font-mono text-xs">
-          {displayLanguage || fallbackLangLabel}
-        </span>
+        title ? (
+          <span className="mdx-code-block-title truncate font-mono text-xs">{title}</span>
+        ) : (
+          <span className="mdx-code-block-lang truncate font-mono text-xs">
+            {displayLanguage || fallbackLangLabel}
+          </span>
+        )
       }
       panelClassName="mdx-code-block-panel code-block-body min-w-0 overflow-hidden p-0"
       width="wide"

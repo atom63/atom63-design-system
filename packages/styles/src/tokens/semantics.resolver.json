@@ -529,9 +529,9 @@
                 "secondary": {
                   "$type": "color",
                   "$value": "{surface.light.11}",
-                  "$description": "The second text grey. It darkens toward brand 800 by three tenths of\n--a63-surface-tint, so it keeps WCAG AA 4.5:1 on the page, the panel and the muted fill\nas they tint toward the brand.",
+                  "$description": "The second text grey. Eight parts step 11 to two parts step 12, so it reads at about 7:1\non the page and keeps a clear step above tertiary (about 4.9:1); step 11 alone sat at 5.6:1,\ntoo close to tertiary to read as a separate level. It darkens toward brand 800 by three\ntenths of --a63-surface-tint, so it keeps WCAG AA 4.5:1 on the page, the panel and the muted\nfill as they tint toward the brand.",
                   "$extensions": {
-                    "io.atom63.derive": "color-mix( in oklab, {surface.light.11} calc(100% - {a63.surface.tint} * 0.3), {a63.brand.800} calc({a63.surface.tint} * 0.3) )"
+                    "io.atom63.derive": "color-mix( in oklab, color-mix(in oklab, {surface.light.11} 80%, {surface.light.12}) calc(100% - {a63.surface.tint} * 0.3), {a63.brand.800} calc({a63.surface.tint} * 0.3) )"
                   }
                 },
                 "tertiary": {
