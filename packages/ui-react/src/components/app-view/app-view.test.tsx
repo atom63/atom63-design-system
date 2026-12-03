@@ -214,4 +214,35 @@ describe('AppView', () => {
     fireEvent.doubleClick(panelEdge)
     expect(root.style.getPropertyValue('--a63-app-view-panel-width')).toBe('15rem')
   })
+
+  it('scrolls the main region by default and the document when asked', () => {
+    const mainRef = { current: null as HTMLElement | null }
+    const { container, rerender } = render(<AppView mainRef={mainRef}>Content</AppView>)
+    const root = slot(container, '')
+    expect(root).toHaveAttribute('data-scroll', appViewContract.defaultScroll)
+    expect(screen.getByRole('main')).toHaveAttribute('tabindex', '0')
+    expect(mainRef.current).toBe(screen.getByRole('main'))
+    rerender(
+      <AppView mainRef={mainRef} scroll="document">
+        Content
+      </AppView>
+    )
+    expect(root).toHaveAttribute('data-scroll', 'document')
+    // The document scrolls, so the main region is no longer a focusable scroll region.
+    expect(screen.getByRole('main')).not.toHaveAttribute('tabindex')
+  })
+
+  it('sets the bar size properties on the root and forwards its ref', () => {
+    const ref = { current: null as HTMLDivElement | null }
+    const { container } = render(
+      <AppView bottomBar="Player" ref={ref} tabBar="Tabs" topBar="Title">
+        Content
+      </AppView>
+    )
+    const root = slot(container, '') as HTMLElement
+    expect(ref.current).toBe(root)
+    expect(root.style.getPropertyValue('--a63-app-view-top-bar-size')).toMatch(/px$/)
+    expect(root.style.getPropertyValue('--a63-app-view-tab-bar-size')).toMatch(/px$/)
+    expect(root.style.getPropertyValue('--a63-app-view-bottom-size')).toMatch(/px$/)
+  })
 })
