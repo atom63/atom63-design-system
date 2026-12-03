@@ -73,7 +73,7 @@ export const Variants: Story = {
    to the inline end. The play function checks the plate follows a click. */
 export const Vertical: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+    <div style={{ alignItems: 'flex-start', display: 'flex', flexWrap: 'wrap', gap: 32 }}>
       {(['default', 'underline'] as const).map(variant => (
         <Tabs defaultValue="overview" key={variant} orientation="vertical">
           <TabsList aria-label={`Settings (${variant})`} variant={variant}>
