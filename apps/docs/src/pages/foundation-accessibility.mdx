@@ -28,6 +28,8 @@ Controls meet the WCAG 2.2 minimum target of 24 by 24 CSS pixels with a fine poi
 
 A compact control can look smaller than its target: the hit area extends past the visible box.
 
+Every Button draws that hit area already. For a tappable element of your own (a check on a picture tile, a row action, a chip, an icon link), add the `hit-area` utility: it centres an invisible target of at least `--a63-control-min-target` on the element without changing what is drawn. The element must be positioned (`relative` or `absolute`) and must not use its own `::before`. Keep about 8px between neighbouring targets.
+
 ### Contrast
 
 Colors are defined as foreground and background pairs, such as `--a63-action-primary` with `--a63-action-primary-foreground`, and each pair is reviewed for contrast in every theme and mode ([Contrast as a contract](/docs/colors#contrast-as-a-contract)). Text on a surface stays legible as long as it uses the text token meant for that surface. Over photos and video, use the `--a63-on-media-*` tokens, which hold contrast on any image.
