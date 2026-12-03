@@ -250,7 +250,7 @@ export const VideoModal = ({
             className={cn(
               'absolute inset-0 z-10 flex items-center justify-center',
               'bg-[var(--a63-on-media-veil-strong)] transition-opacity duration-300',
-              'focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-solid focus-visible:outline-on-media-ring',
+              'focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-on-media-ring focus-visible:outline-solid',
               getButtonOpacity()
             )}
             onKeyDown={handleKeyDown}
