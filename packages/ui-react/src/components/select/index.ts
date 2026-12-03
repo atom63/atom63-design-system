@@ -10,4 +10,4 @@ export {
   SelectValue,
   selectTriggerDefaultClassName,
 } from './select'
-export type { SelectPopupProps, SelectTriggerProps } from './select'
+export type { SelectItemProps, SelectPopupProps, SelectTriggerProps } from './select'

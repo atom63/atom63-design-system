@@ -22,6 +22,8 @@ export type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
   /** Draws the danger edge and sets `aria-invalid`, as `Input`'s `invalid` does.
    *  `aria-invalid` on its own draws the same state. */
   invalid?: boolean
+  /** Replaces the open indicator (lucide ChevronsUpDown by default). */
+  icon?: React.ReactNode
 }
 
 /* Base UI Select 1.6 opens only on Enter, Space and the arrow keys. The APG
@@ -48,6 +50,7 @@ export function SelectTrigger({
   'aria-invalid': ariaInvalid,
   children,
   className,
+  icon,
   invalid = false,
   onKeyDown,
   size = selectContract.defaultSize,
@@ -75,7 +78,7 @@ export function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon className="a63-Select-icon" data-slot="select-icon">
-        <ChevronsUpDown aria-hidden="true" />
+        {icon ?? <ChevronsUpDown aria-hidden="true" />}
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -99,6 +102,9 @@ export interface SelectPopupProps extends SelectPrimitive.Popup.Props {
   portalContainer?: SelectPrimitive.Portal.Props['container']
   sideOffset?: SelectPrimitive.Positioner.Props['sideOffset']
   alignItemWithTrigger?: SelectPrimitive.Positioner.Props['alignItemWithTrigger']
+  /** Replace the scroll arrows' icons (lucide ChevronUp and ChevronDown by default). */
+  scrollUpIcon?: React.ReactNode
+  scrollDownIcon?: React.ReactNode
 }
 
 export function SelectPopup({
@@ -109,6 +115,8 @@ export function SelectPopup({
   portalContainer,
   sideOffset = 4,
   alignItemWithTrigger = true,
+  scrollUpIcon,
+  scrollDownIcon,
   ...props
 }: SelectPopupProps): React.ReactElement {
   const contextPortalContainer = usePortalContainer()
@@ -147,7 +155,7 @@ export function SelectPopup({
             className="a63-Select-scroll-arrow"
             data-slot="select-scroll-up-arrow"
           >
-            <ChevronUp aria-hidden="true" />
+            {scrollUpIcon ?? <ChevronUp aria-hidden="true" />}
           </SelectPrimitive.ScrollUpArrow>
           {/* Menu chrome on the surface — scroll arrows sit outside the plate. */}
           <div className="a63-Select-surface a63-Menu-popup" data-slot="select-surface">
@@ -162,7 +170,7 @@ export function SelectPopup({
             className="a63-Select-scroll-arrow"
             data-slot="select-scroll-down-arrow"
           >
-            <ChevronDown aria-hidden="true" />
+            {scrollDownIcon ?? <ChevronDown aria-hidden="true" />}
           </SelectPrimitive.ScrollDownArrow>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -170,11 +178,17 @@ export function SelectPopup({
   )
 }
 
+export interface SelectItemProps extends SelectPrimitive.Item.Props {
+  /** Replaces the selected-item check (lucide Check by default). */
+  indicatorIcon?: React.ReactNode
+}
+
 export function SelectItem({
   children,
   className,
+  indicatorIcon,
   ...props
-}: SelectPrimitive.Item.Props): React.ReactElement {
+}: SelectItemProps): React.ReactElement {
   return (
     <SelectPrimitive.Item
       className={cn('a63-Menu-item', 'a63-Select-item', className)}
@@ -185,7 +199,7 @@ export function SelectItem({
         className="a63-Select-item-indicator"
         data-slot="select-item-indicator"
       >
-        <Check aria-hidden="true" />
+        {indicatorIcon ?? <Check aria-hidden="true" />}
       </SelectPrimitive.ItemIndicator>
       <SelectPrimitive.ItemText className="a63-Select-item-text" data-slot="select-item-text">
         {children}

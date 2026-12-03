@@ -125,12 +125,15 @@ export function MenubarItem({
 
 export interface MenubarCheckboxItemProps extends MenuPrimitive.CheckboxItem.Props {
   inset?: boolean
+  /** Replaces the check that marks the item as on (a check by default). */
+  indicatorIcon?: React.ReactNode
 }
 
 export function MenubarCheckboxItem({
   checked,
   children,
   className,
+  indicatorIcon,
   inset,
   ...props
 }: MenubarCheckboxItemProps): React.ReactElement {
@@ -144,7 +147,7 @@ export function MenubarCheckboxItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="menubar-item-indicator">
         <MenuPrimitive.CheckboxItemIndicator>
-          <Check aria-hidden />
+          {indicatorIcon ?? <Check aria-hidden />}
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -154,11 +157,14 @@ export function MenubarCheckboxItem({
 
 export interface MenubarRadioItemProps extends MenuPrimitive.RadioItem.Props {
   inset?: boolean
+  /** Replaces the check that marks the item as on (a check by default). */
+  indicatorIcon?: React.ReactNode
 }
 
 export function MenubarRadioItem({
   children,
   className,
+  indicatorIcon,
   inset,
   ...props
 }: MenubarRadioItemProps): React.ReactElement {
@@ -171,7 +177,7 @@ export function MenubarRadioItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="menubar-item-indicator">
         <MenuPrimitive.RadioItemIndicator>
-          <Check aria-hidden />
+          {indicatorIcon ?? <Check aria-hidden />}
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}

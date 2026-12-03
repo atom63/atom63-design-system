@@ -11,7 +11,9 @@ export type {
   CarouselApi,
   CarouselContextProps,
   CarouselDotsProps,
+  CarouselNextProps,
   CarouselOptions,
   CarouselPlugin,
+  CarouselPreviousProps,
   CarouselProps,
 } from './carousel'

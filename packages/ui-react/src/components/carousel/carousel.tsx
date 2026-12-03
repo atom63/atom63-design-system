@@ -346,10 +346,16 @@ function ArrowRightIcon() {
   )
 }
 
+export type CarouselPreviousProps = React.ComponentProps<'button'> & {
+  /** Replaces the arrow (a chevron by default). */
+  icon?: React.ReactNode
+}
+
 export function CarouselPrevious({
   className,
+  icon,
   ...props
-}: React.ComponentProps<'button'>): React.ReactElement {
+}: CarouselPreviousProps): React.ReactElement {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
@@ -363,16 +369,18 @@ export function CarouselPrevious({
       type="button"
       {...props}
     >
-      <ArrowLeftIcon />
+      {icon ?? <ArrowLeftIcon />}
       <span className="a63-Carousel-sr-only">Previous slide</span>
     </button>
   )
 }
 
-export function CarouselNext({
-  className,
-  ...props
-}: React.ComponentProps<'button'>): React.ReactElement {
+export type CarouselNextProps = React.ComponentProps<'button'> & {
+  /** Replaces the arrow (a chevron by default). */
+  icon?: React.ReactNode
+}
+
+export function CarouselNext({ className, icon, ...props }: CarouselNextProps): React.ReactElement {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
@@ -386,7 +394,7 @@ export function CarouselNext({
       type="button"
       {...props}
     >
-      <ArrowRightIcon />
+      {icon ?? <ArrowRightIcon />}
       <span className="a63-Carousel-sr-only">Next slide</span>
     </button>
   )

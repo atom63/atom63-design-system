@@ -159,3 +159,25 @@ describe('DropdownMenu', () => {
     expect(onEnabled).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('DropdownMenu icons', () => {
+  it('lets the caller replace the item check and the submenu chevron', () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuCheckboxItem checked indicatorIcon={<span data-testid="check-icon" />}>
+            Show grid
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger icon={<span data-testid="sub-icon" />}>
+              More
+            </DropdownMenuSubTrigger>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+    expect(screen.getByTestId('check-icon')).toBeInTheDocument()
+    expect(screen.getByTestId('sub-icon')).toBeInTheDocument()
+  })
+})

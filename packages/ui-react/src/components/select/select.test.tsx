@@ -181,3 +181,16 @@ describe('Select', () => {
     await vi.waitFor(() => expect(document.activeElement).toBe(option))
   })
 })
+
+describe('Select icons', () => {
+  it('lets the caller replace the trigger indicator', () => {
+    render(
+      <Select items={ITEMS}>
+        <SelectTrigger aria-label="Type" icon={<span data-testid="open-icon" />}>
+          <SelectValue />
+        </SelectTrigger>
+      </Select>
+    )
+    expect(screen.getByTestId('open-icon')).toBeInTheDocument()
+  })
+})

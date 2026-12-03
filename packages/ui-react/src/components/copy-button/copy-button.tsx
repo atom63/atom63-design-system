@@ -17,6 +17,8 @@ export interface CopyButtonProps extends Omit<
 > {
   children?: React.ReactNode
   copiedLabel?: string
+  /** Replaces the copy icon (lucide Copy by default). The check that confirms a copy stays. */
+  icon?: React.ReactNode
   label?: string
   size?: CopyButtonSize
   successMessage?: string
@@ -27,6 +29,8 @@ export interface CopyButtonProps extends Omit<
 export interface CopyButtonFeedbackProps {
   children?: React.ReactNode
   copied: boolean
+  /** Replaces the copy icon (lucide Copy by default). */
+  icon?: React.ReactNode
 }
 
 const feedbackEnterTransition = {
@@ -52,6 +56,7 @@ export function CopyButton({
   children,
   className,
   copiedLabel = 'Copied to clipboard',
+  icon,
   label = 'Copy',
   onClick,
   size,
@@ -95,7 +100,9 @@ export function CopyButton({
       title={label}
       variant={variant}
     >
-      <CopyButtonFeedback copied={copied}>{children}</CopyButtonFeedback>
+      <CopyButtonFeedback copied={copied} icon={icon}>
+        {children}
+      </CopyButtonFeedback>
     </Button>
   )
 }
@@ -104,6 +111,7 @@ export function CopyButton({
 export function CopyButtonFeedback({
   children,
   copied,
+  icon,
 }: CopyButtonFeedbackProps): React.ReactElement {
   const reduceMotion = useReducedMotion()
   const swapFrom = reduceMotion ? { opacity: 0 } : { filter: 'blur(2px)', opacity: 0 }
@@ -125,7 +133,7 @@ export function CopyButtonFeedback({
               : feedbackEnterTransition
         }
       >
-        <Copy className="a63-CopyButton-icon" />
+        {icon ?? <Copy className="a63-CopyButton-icon" />}
         {children}
       </motion.span>
       <motion.span
