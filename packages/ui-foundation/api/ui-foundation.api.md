@@ -5398,6 +5398,14 @@ export const sidebarContract: {
 // @public (undocumented)
 export type SidebarMenuButtonSize = (typeof sidebarMenuButtonSizes)[number];
 
+// @public @deprecated (undocumented)
+export type SidebarMenuButtonSizeAlias = keyof typeof sidebarMenuButtonSizeAliases;
+
+// @public
+export const sidebarMenuButtonSizeAliases: {
+    readonly default: "md";
+};
+
 // @public (undocumented)
 export const sidebarMenuButtonSizes: readonly ["sm", "md", "lg"];
 
@@ -6261,6 +6269,14 @@ export const toasterStates: readonly ["visible", "dismissing", "reduced-motion"]
 
 // @public (undocumented)
 export type ToasterTone = (typeof toasterTones)[number];
+
+// @public @deprecated (undocumented)
+export type ToasterToneAlias = keyof typeof toasterToneAliases;
+
+// @public
+export const toasterToneAliases: {
+    readonly default: "neutral";
+};
 
 // @public (undocumented)
 export const toasterTones: readonly ["neutral", "info", "success", "warning", "error", "loading"];

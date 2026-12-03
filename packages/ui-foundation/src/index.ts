@@ -1182,6 +1182,7 @@ export type {
 export {
   sidebarCollapsibles,
   sidebarContract,
+  sidebarMenuButtonSizeAliases,
   sidebarMenuButtonSizes,
   sidebarMenuButtonTones,
   sidebarMenuButtonVariants,
@@ -1255,6 +1256,7 @@ export type {
 export type {
   SidebarCollapsible,
   SidebarContract,
+  SidebarMenuButtonSizeAlias,
   SidebarMenuButtonSize,
   SidebarMenuButtonTone,
   SidebarMenuButtonVariant,
@@ -1457,6 +1459,7 @@ export {
   toasterContract,
   toasterSlots,
   toasterStates,
+  toasterToneAliases,
   toasterTones,
   toasterVariants,
   toasterVisualArchetypes,
@@ -1465,6 +1468,7 @@ export type {
   ToasterContract,
   ToasterSlot,
   ToasterState,
+  ToasterToneAlias,
   ToasterTone,
   ToasterVariant,
   ToasterVisualArchetype,
