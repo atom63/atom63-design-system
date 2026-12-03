@@ -2999,6 +2999,53 @@ export type FieldVisualArchetype = (typeof fieldVisualArchetypes)[number];
 export const fieldVisualArchetypes: readonly ["field", "choice"];
 
 // @public (undocumented)
+export interface FileDropzoneContract {
+    // (undocumented)
+    defaultOrientation: FileDropzoneOrientation;
+    // (undocumented)
+    orientations: readonly FileDropzoneOrientation[];
+    // (undocumented)
+    slots: readonly FileDropzoneSlot[];
+    // (undocumented)
+    states: readonly FileDropzoneState[];
+    // (undocumented)
+    visualArchetypes: readonly FileDropzoneVisualArchetype[];
+}
+
+// @public (undocumented)
+export const fileDropzoneContract: {
+    defaultOrientation: "vertical";
+    orientations: readonly ["vertical", "horizontal"];
+    slots: readonly ["file-dropzone", "file-dropzone-icon", "file-dropzone-label", "file-dropzone-description", "file-dropzone-input"];
+    states: readonly ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"];
+    visualArchetypes: readonly ["field"];
+};
+
+// @public (undocumented)
+export type FileDropzoneOrientation = (typeof fileDropzoneOrientations)[number];
+
+// @public (undocumented)
+export const fileDropzoneOrientations: readonly ["vertical", "horizontal"];
+
+// @public (undocumented)
+export type FileDropzoneSlot = (typeof fileDropzoneSlots)[number];
+
+// @public (undocumented)
+export const fileDropzoneSlots: readonly ["file-dropzone", "file-dropzone-icon", "file-dropzone-label", "file-dropzone-description", "file-dropzone-input"];
+
+// @public (undocumented)
+export type FileDropzoneState = (typeof fileDropzoneStates)[number];
+
+// @public (undocumented)
+export const fileDropzoneStates: readonly ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"];
+
+// @public (undocumented)
+export type FileDropzoneVisualArchetype = (typeof fileDropzoneVisualArchetypes)[number];
+
+// @public (undocumented)
+export const fileDropzoneVisualArchetypes: readonly ["field"];
+
+// @public (undocumented)
 export type FontFamily = (typeof fonts)[number];
 
 // @public (undocumented)
@@ -4726,6 +4773,53 @@ export type PropertyRowVisualArchetype = (typeof propertyRowVisualArchetypes)[nu
 
 // @public (undocumented)
 export const propertyRowVisualArchetypes: readonly ["field"];
+
+// @public (undocumented)
+export interface ProseContract {
+    // (undocumented)
+    defaultSize: ProseSize;
+    // (undocumented)
+    sizes: readonly ProseSize[];
+    // (undocumented)
+    slots: readonly ProseSlot[];
+    // (undocumented)
+    states: readonly ProseState[];
+    // (undocumented)
+    visualArchetypes: readonly ProseVisualArchetype[];
+}
+
+// @public (undocumented)
+export const proseContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md", "lg"];
+    slots: readonly ["prose"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type ProseSize = (typeof proseSizes)[number];
+
+// @public (undocumented)
+export const proseSizes: readonly ["sm", "md", "lg"];
+
+// @public (undocumented)
+export type ProseSlot = (typeof proseSlots)[number];
+
+// @public (undocumented)
+export const proseSlots: readonly ["prose"];
+
+// @public (undocumented)
+export type ProseState = (typeof proseStates)[number];
+
+// @public (undocumented)
+export const proseStates: readonly ["rest"];
+
+// @public (undocumented)
+export type ProseVisualArchetype = (typeof proseVisualArchetypes)[number];
+
+// @public (undocumented)
+export const proseVisualArchetypes: readonly ["surface"];
 
 // @public (undocumented)
 export const radii: readonly ["none", "subtle", "default", "round"];
@@ -6655,7 +6749,7 @@ export const visualArchetypes: {
         readonly id: "field";
         readonly label: "Field controls";
         readonly description: "Editable or field-like data-entry surfaces.";
-        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow"];
+        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone"];
         readonly contracts: readonly ["control", "field", "trigger"];
     };
     readonly range: {
@@ -6704,7 +6798,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose"];
         readonly contracts: readonly ["surface"];
     };
 };

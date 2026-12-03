@@ -665,6 +665,20 @@ export {
   frameVisualArchetypes,
   resolveFrameChrome,
 } from './components/frame'
+export {
+  fileDropzoneContract,
+  fileDropzoneOrientations,
+  fileDropzoneSlots,
+  fileDropzoneStates,
+  fileDropzoneVisualArchetypes,
+} from './components/file-dropzone/file-dropzone-contract'
+export type {
+  FileDropzoneContract,
+  FileDropzoneOrientation,
+  FileDropzoneSlot,
+  FileDropzoneState,
+  FileDropzoneVisualArchetype,
+} from './components/file-dropzone/file-dropzone-contract'
 export type {
   FrameBorder,
   FrameContract,
@@ -1021,6 +1035,20 @@ export type {
   PropertyRowState,
   PropertyRowVisualArchetype,
 } from './components/property-row/property-row-contract'
+export {
+  proseContract,
+  proseSizes,
+  proseSlots,
+  proseStates,
+  proseVisualArchetypes,
+} from './components/prose/prose-contract'
+export type {
+  ProseContract,
+  ProseSize,
+  ProseSlot,
+  ProseState,
+  ProseVisualArchetype,
+} from './components/prose/prose-contract'
 export {
   radioContract,
   radioIndicators,

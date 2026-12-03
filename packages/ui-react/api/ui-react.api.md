@@ -83,6 +83,7 @@ import { FieldLegendVariant } from '@atom63/ui-foundation';
 import { FieldOrientation } from '@atom63/ui-foundation';
 import { FieldPath } from 'react-hook-form';
 import { FieldValues } from 'react-hook-form';
+import { FileDropzoneOrientation } from '@atom63/ui-foundation';
 import { FrameBorder } from '@atom63/ui-foundation';
 import { FramePanelSurface } from '@atom63/ui-foundation';
 import { FrameTray } from '@atom63/ui-foundation';
@@ -133,6 +134,7 @@ import { ProgressTone } from '@atom63/ui-foundation';
 import { ProgressValueTone } from '@atom63/ui-foundation';
 import { PropertyRowOrientation } from '@atom63/ui-foundation';
 import { PropertyRowSize } from '@atom63/ui-foundation';
+import { ProseSize } from '@atom63/ui-foundation';
 import { Radio as Radio_2 } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroup_2 } from '@base-ui/react/radio-group';
 import { RadioIndicator } from '@atom63/ui-foundation';
@@ -1626,6 +1628,28 @@ export function FieldTitle(input: FieldTitleProps): React$1.ReactElement;
 export type FieldTitleProps = React$1.ComponentProps<'div'>;
 
 // @public (undocumented)
+export function FileDropzone(input: FileDropzoneProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type FileDropzoneProps = Omit<React$1.ComponentProps<'div'>, 'onChange' | 'title'> & {
+    label: React$1.ReactNode;
+    draggingLabel?: React$1.ReactNode;
+    description?: React$1.ReactNode;
+    icon?: React$1.ReactNode;
+    orientation?: FileDropzoneOrientation;
+    accept?: string;
+    multiple?: boolean;
+    disabled?: boolean;
+    busy?: boolean;
+    invalid?: boolean;
+    name?: string;
+    id?: string;
+    onFilesChange?: (files: File[]) => void;
+    onFilesRejected?: (files: File[]) => void;
+    inputProps?: Omit<React$1.ComponentProps<'input'>, 'type' | 'accept' | 'multiple' | 'disabled' | 'name' | 'id'>;
+};
+
+// @public (undocumented)
 export const Form: <TFieldValues extends FieldValues, TContext = any, TTransformedValues = TFieldValues>(input: react_hook_form.FormProviderProps<TFieldValues, TContext, TTransformedValues>) => React$1.JSX.Element;
 
 // @public (undocumented)
@@ -2342,6 +2366,14 @@ export type PropertyRowProps = Omit<React$1.ComponentProps<'div'>, 'children'> &
     orientation?: PropertyRowOrientation;
     size?: PropertyRowSize;
     disabled?: boolean;
+};
+
+// @public (undocumented)
+export function Prose(input: ProseProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ProseProps = useRender.ComponentProps<'div'> & {
+    size?: ProseSize;
 };
 
 // @public (undocumented)

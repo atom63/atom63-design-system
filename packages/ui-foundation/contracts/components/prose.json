@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "prose",
+  "maturity": "preview",
+  "lists": {
+    "sizes": ["sm", "md", "lg"],
+    "slots": ["prose"],
+    "states": ["rest"],
+    "visualArchetypes": ["surface"]
+  },
+  "contract": {
+    "defaultSize": "md",
+    "sizes": {
+      "$ref": "#/lists/sizes"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}
