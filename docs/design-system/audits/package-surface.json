@@ -681,9 +681,10 @@
           "types": "./dist/runtime/index.d.ts",
           "import": "./dist/runtime/index.js"
         },
-        "./styles.css": "./src/styles.css"
+        "./styles.css": "./src/styles.css",
+        "./tailwind.css": "./src/tailwind.css"
       },
-      "exportKeys": [".", "./primitives", "./runtime", "./state", "./styles.css"],
+      "exportKeys": [".", "./primitives", "./runtime", "./state", "./styles.css", "./tailwind.css"],
       "files": ["dist", "src/**/*.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
@@ -707,7 +708,8 @@
         "./primitives": "beta",
         "./state": "beta",
         "./runtime": "beta",
-        "./styles.css": "beta"
+        "./styles.css": "beta",
+        "./tailwind.css": "beta"
       }
     },
     {

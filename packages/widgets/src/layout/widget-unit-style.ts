@@ -66,6 +66,11 @@ type Style = CSSProperties
  *
  * Prefer these over Tailwind arbitrary classes — dynamic class strings are not
  * detected by the Tailwind scanner.
+ *
+ * @deprecated A `style` prop fails `atom63/no-inline-style`. Import
+ * `@atom63/widgets/tailwind.css` and use the widget-unit utilities, which take
+ * the same design-px count: `wuStyle.gap(6)` is `gap-wu-6`, `wuStyle.px(16)` is
+ * `px-wu-16`, `wuStyle.textMin(14, 12)` is `text-wu-14/12`.
  */
 export const wuStyle = {
   p: (n: number): Style => ({ padding: wu(n) }),
@@ -93,7 +98,12 @@ export const wuStyle = {
   rounded: (n: number): Style => ({ borderRadius: wu(n) }),
 } as const
 
-/** Merge style objects (later wins). */
+/**
+ * Merge style objects (later wins).
+ *
+ * @deprecated Only `wuStyle` and the other style helpers need merging; with
+ * the class helpers and the widget-unit utilities, join classes with `cn()`.
+ */
 export function wuMerge(...parts: Array<Style | undefined | null | false>): Style {
   const merged: Style = {}
   for (const part of parts) {

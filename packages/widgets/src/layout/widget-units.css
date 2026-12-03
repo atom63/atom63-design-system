@@ -1,0 +1,171 @@
+/*
+ * Widget unit classes: the type ramp, the body inset and the clamp relief as
+ * classes, so widget content needs no `style` prop. The helpers
+ * `widgetTypeClass()`, `widgetInsetClass()` and `widgetClampReliefClass()`
+ * return these class names; `widget-units.cascade.test.ts` holds every class to
+ * the same computed values as the style helpers it replaces.
+ *
+ * Every length is a design-px count times `--widget-u`, the unit a host
+ * publishes on the tile. `1px` is the fallback where no host published one,
+ * as in `wu()`.
+ */
+
+/* ── Type ramp ─────────────────────────────────────────────────────────── */
+
+/*
+ * A role class sets the design-px for each footprint, the floor in CSS px and
+ * the role's weight, leading, tracking and case; a footprint class picks the
+ * design-px. Keep the role values in step with WIDGET_TYPE_RAMP.
+ */
+.a63-WidgetType {
+  --widget-type-px: var(--widget-type-medium);
+  font-size: max(var(--widget-type-floor, 0px), calc(var(--widget-type-px) * var(--widget-u, 1px)));
+}
+
+.a63-WidgetType-small {
+  --widget-type-px: var(--widget-type-small);
+}
+
+.a63-WidgetType-medium {
+  --widget-type-px: var(--widget-type-medium);
+}
+
+.a63-WidgetType-large {
+  --widget-type-px: var(--widget-type-large);
+}
+
+.a63-WidgetType-chrome {
+  --widget-type-small: 14;
+  --widget-type-medium: 14;
+  --widget-type-large: 14;
+  --widget-type-floor: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.a63-WidgetType-label {
+  --widget-type-small: 15;
+  --widget-type-medium: 15;
+  --widget-type-large: 15;
+  --widget-type-floor: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.a63-WidgetType-body {
+  --widget-type-small: 17;
+  --widget-type-medium: 17;
+  --widget-type-large: 17;
+  --widget-type-floor: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.a63-WidgetType-name {
+  --widget-type-small: 18;
+  --widget-type-medium: 19;
+  --widget-type-large: 22;
+  --widget-type-floor: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.a63-WidgetType-title {
+  --widget-type-small: 20;
+  --widget-type-medium: 22;
+  --widget-type-large: 24;
+  --widget-type-floor: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.a63-WidgetType-headline {
+  --widget-type-small: 26;
+  --widget-type-medium: 28;
+  --widget-type-large: 32;
+  --widget-type-floor: 12px;
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+.a63-WidgetType-stat {
+  --widget-type-small: 22;
+  --widget-type-medium: 23;
+  --widget-type-large: 26;
+  --widget-type-floor: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Hero figures are unfloored: flooring them would distort the composition. */
+.a63-WidgetType-display {
+  --widget-type-small: 48;
+  --widget-type-medium: 44;
+  --widget-type-large: 64;
+  --widget-type-floor: 0px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.a63-WidgetType-displayCompact {
+  --widget-type-small: 40;
+  --widget-type-medium: 34;
+  --widget-type-large: 52;
+  --widget-type-floor: 0px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ── Body inset ────────────────────────────────────────────────────────── */
+
+/*
+ * The shared inset ramp (WIDGET_BODY_INSET and WIDGET_BODY_GAP). `body` pads
+ * the inline sides and the block end, for content under a WidgetCardHeader;
+ * `face` pads the block start too, for a chrome-less face.
+ */
+.a63-WidgetInset {
+  padding-inline: calc(var(--widget-inset) * var(--widget-u, 1px));
+  padding-block-end: calc(var(--widget-inset) * var(--widget-u, 1px));
+}
+
+.a63-WidgetInset-small {
+  --widget-inset: 16;
+  --widget-inset-gap: 11;
+}
+
+.a63-WidgetInset-medium {
+  --widget-inset: 22;
+  --widget-inset-gap: 11;
+}
+
+.a63-WidgetInset-large {
+  --widget-inset: 22;
+  --widget-inset-gap: 16;
+}
+
+.a63-WidgetInset-face {
+  padding-block-start: calc(var(--widget-inset) * var(--widget-u, 1px));
+}
+
+.a63-WidgetInset-gap {
+  gap: calc(var(--widget-inset-gap) * var(--widget-u, 1px));
+}
+
+/* ── Clamp relief ──────────────────────────────────────────────────────── */
+
+/*
+ * Room for descenders under `line-clamp-*` or `truncate`, handed back to layout
+ * by the matching negative margin (see widgetClampRelief). Emoji ink runs
+ * further past the font's declared descent.
+ */
+.a63-WidgetClampRelief {
+  --widget-clamp-relief: 0.24em;
+  padding-block-end: var(--widget-clamp-relief);
+  margin-block-end: calc(-1 * var(--widget-clamp-relief));
+}
+
+.a63-WidgetClampRelief-emoji {
+  --widget-clamp-relief: 0.55em;
+}

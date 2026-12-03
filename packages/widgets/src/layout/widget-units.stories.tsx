@@ -3,8 +3,8 @@ import {
   WIDGET_TYPE_RAMP,
   WIDGET_UNIT_SPAN,
   WidgetGrid,
-  widgetInsetStyle,
-  widgetTypeStyle,
+  widgetInsetClass,
+  widgetTypeClass,
   WidgetViewport,
   type WidgetSize,
   type WidgetTypeRampRole,
@@ -28,10 +28,12 @@ function SpanCard({ size }: { size: WidgetSize }) {
         <WidgetCardTitle icon={<Ruler aria-hidden />}>{size}</WidgetCardTitle>
       </WidgetCardHeader>
       <WidgetCardContent style={{ flex: 1, justifyContent: 'flex-end' }}>
-        <span style={widgetTypeStyle('headline', size)}>
+        <span className={widgetTypeClass('headline', size)}>
           {cols}×{rows}
         </span>
-        <span style={{ ...MUTED, ...widgetTypeStyle('label', size) }}>widget units</span>
+        <span className={widgetTypeClass('label', size)} style={MUTED}>
+          widget units
+        </span>
       </WidgetCardContent>
     </WidgetCard>
   )
@@ -92,9 +94,9 @@ export const TypeRamp: Story = {
   render: () => (
     <SingleWidget size="large">
       <WidgetCard size="large" style={FILL}>
-        <div style={{ ...widgetInsetStyle('large', 'face'), display: 'grid' }}>
+        <div className={widgetInsetClass('large', 'face')} style={{ display: 'grid' }}>
           {ROLES.map(role => (
-            <span key={role} style={{ ...widgetTypeStyle(role, 'large'), lineHeight: 1.1 }}>
+            <span className={widgetTypeClass(role, 'large')} key={role} style={{ lineHeight: 1.1 }}>
               {role}
             </span>
           ))}
