@@ -158,6 +158,7 @@ export const visualArchetypes = {
       'Stat',
       'Spot',
       'Prose',
+      'PageTitle',
     ],
     contracts: ['surface'],
   },

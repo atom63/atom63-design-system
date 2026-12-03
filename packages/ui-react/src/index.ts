@@ -485,6 +485,8 @@ export type {
 } from './components/navigation-menu'
 export { NumberField } from './components/number-field'
 export type { NumberFieldProps } from './components/number-field'
+export { PageTitle, PageTitleBack } from './components/page-title'
+export type { PageTitleBackProps, PageTitleProps } from './components/page-title'
 export {
   Pagination,
   PaginationContent,

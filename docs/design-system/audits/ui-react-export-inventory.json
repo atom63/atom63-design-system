@@ -47,10 +47,10 @@
     ]
   },
   "counts": {
-    "rootValueExports": 458,
-    "rootTypeExports": 244,
-    "packageExportKeys": 95,
-    "cssExportKeys": 86
+    "rootValueExports": 460,
+    "rootTypeExports": 246,
+    "packageExportKeys": 96,
+    "cssExportKeys": 87
   },
   "packageExportKeys": [
     ".",
@@ -113,6 +113,7 @@
     "./recipes/message.css",
     "./recipes/navigation-menu.css",
     "./recipes/number-field.css",
+    "./recipes/page-title.css",
     "./recipes/pagination.css",
     "./recipes/panel-setting-button.css",
     "./recipes/popover.css",
@@ -202,6 +203,7 @@
     "./recipes/message.css",
     "./recipes/navigation-menu.css",
     "./recipes/number-field.css",
+    "./recipes/page-title.css",
     "./recipes/pagination.css",
     "./recipes/panel-setting-button.css",
     "./recipes/popover.css",
@@ -565,6 +567,11 @@
       "subpath": "./recipes/number-field.css",
       "kind": "css",
       "target": "./src/components/number-field/number-field.css"
+    },
+    {
+      "subpath": "./recipes/page-title.css",
+      "kind": "css",
+      "target": "./src/components/page-title/page-title.css"
     },
     {
       "subpath": "./recipes/pagination.css",
@@ -2843,6 +2850,29 @@
       "types": [
         {
           "name": "NumberFieldProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
+      "source": "./components/page-title",
+      "values": [
+        {
+          "name": "PageTitle",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "PageTitleBack",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "PageTitleBackProps",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "PageTitleProps",
           "proposedTier": "beta-supported-core"
         }
       ]

@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "page-title",
+  "maturity": "preview",
+  "description": "The title of a screen, drawn the way a phone navigation bar draws it: a bar with an optional back link at the start and actions at the end, and under it a large title (the page's h1) with an optional meta line. When the large title scrolls under the bar, the bar collapses: it shows the title in a compact size and draws its edge. display inline keeps only the bar, with the title in it. The bar sticks to the top of the scrolling area and starts below the top safe-area inset when nothing sits above it. In SwiftUI the same screen is a NavigationStack page with .navigationTitle and .navigationBarTitleDisplayMode(.large) or (.inline), its actions in .toolbar.",
+  "lists": {
+    "displays": ["large", "inline"],
+    "slots": [
+      "page-title",
+      "page-title-bar",
+      "page-title-leading",
+      "page-title-bar-title",
+      "page-title-trailing",
+      "page-title-large",
+      "page-title-heading",
+      "page-title-meta",
+      "page-title-back"
+    ],
+    "states": ["rest", "collapsed"],
+    "visualArchetypes": ["surface"]
+  },
+  "contract": {
+    "defaultDisplay": "large",
+    "displays": {
+      "$ref": "#/lists/displays"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

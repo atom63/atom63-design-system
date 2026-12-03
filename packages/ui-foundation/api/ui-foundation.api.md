@@ -4144,6 +4144,53 @@ export type OsSystem = (typeof osSystems)[number];
 export const osSystems: readonly ["macos", "windows"];
 
 // @public (undocumented)
+export interface PageTitleContract {
+    // (undocumented)
+    defaultDisplay: PageTitleDisplay;
+    // (undocumented)
+    displays: readonly PageTitleDisplay[];
+    // (undocumented)
+    slots: readonly PageTitleSlot[];
+    // (undocumented)
+    states: readonly PageTitleState[];
+    // (undocumented)
+    visualArchetypes: readonly PageTitleVisualArchetype[];
+}
+
+// @public (undocumented)
+export const pageTitleContract: {
+    defaultDisplay: "large";
+    displays: readonly ["large", "inline"];
+    slots: readonly ["page-title", "page-title-bar", "page-title-leading", "page-title-bar-title", "page-title-trailing", "page-title-large", "page-title-heading", "page-title-meta", "page-title-back"];
+    states: readonly ["rest", "collapsed"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type PageTitleDisplay = (typeof pageTitleDisplays)[number];
+
+// @public (undocumented)
+export const pageTitleDisplays: readonly ["large", "inline"];
+
+// @public (undocumented)
+export type PageTitleSlot = (typeof pageTitleSlots)[number];
+
+// @public (undocumented)
+export const pageTitleSlots: readonly ["page-title", "page-title-bar", "page-title-leading", "page-title-bar-title", "page-title-trailing", "page-title-large", "page-title-heading", "page-title-meta", "page-title-back"];
+
+// @public (undocumented)
+export type PageTitleState = (typeof pageTitleStates)[number];
+
+// @public (undocumented)
+export const pageTitleStates: readonly ["rest", "collapsed"];
+
+// @public (undocumented)
+export type PageTitleVisualArchetype = (typeof pageTitleVisualArchetypes)[number];
+
+// @public (undocumented)
+export const pageTitleVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
 export interface PaginationContract {
     // (undocumented)
     defaultLinkSize: PaginationLinkSize;
@@ -6798,7 +6845,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle"];
         readonly contracts: readonly ["surface"];
     };
 };

@@ -183,7 +183,9 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // Retry, the render box's measured touch axes, the nested-layer key filter and
 // the phone chevrons) on top of those take it to 122.1, and MediaTile's check
 // and VideoThumbnail's poster (#576) to 122.4, so it moves to 123.
-const gzipBudgetBytes = 123 * 1024
+// PageTitle (a new component: the sticky bar, the large title and its
+// collapse observer) takes it to 123.2, so it moves to 125.
+const gzipBudgetBytes = 125 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

@@ -76,37 +76,37 @@
     }
   },
   "summary": {
-    "sourceFamilies": 91,
-    "sourceExports": 702,
+    "sourceFamilies": 92,
+    "sourceExports": 706,
     "sourceTierCounts": {
       "monitor-high-risk": 81,
       "preview-experimental-candidate": 31,
-      "beta-supported-core": 390,
+      "beta-supported-core": 394,
       "beta-supported-composition-conditional": 200
     },
     "sourceActionCounts": {
       "assign-owner-and-evidence": 15,
       "move-to-preview-or-approve": 15,
       "document-before-stable": 12,
-      "keep-stable-candidate": 49
+      "keep-stable-candidate": 50
     },
     "sourcePriorityCounts": {
       "P0": 30,
       "P1": 12,
-      "P2": 49
+      "P2": 50
     },
-    "packageSubpaths": 95,
+    "packageSubpaths": 96,
     "subpathActionCounts": {
       "assign-owner-and-evidence": 1,
       "keep-preview-subpath-or-add-evidence": 2,
       "keep-preview-labeled": 1,
       "document-subpath-contract": 2,
-      "keep-import-path-stable": 89
+      "keep-import-path-stable": 90
     },
     "subpathPriorityCounts": {
       "P0": 4,
       "P1": 2,
-      "P2": 89
+      "P2": 90
     }
   },
   "sourceActions": [
@@ -2131,6 +2131,29 @@
       "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
     },
     {
+      "source": "./components/page-title",
+      "family": "components/page-title",
+      "kind": "component-family",
+      "totalExports": 4,
+      "valueExports": 2,
+      "typeExports": 2,
+      "tierCounts": {
+        "beta-supported-core": 4
+      },
+      "dominantTier": "beta-supported-core",
+      "blockingTier": "beta-supported-core",
+      "recommendedAction": "keep-stable-candidate",
+      "priority": "P2",
+      "stableDecision": "Keep in root for stable after standard QA.",
+      "requiredEvidence": [
+        "visual QA for representative states",
+        "external packed-consumer smoke",
+        "dependency and public type compatibility review"
+      ],
+      "notableSymbols": ["PageTitle", "PageTitleBack", "PageTitleBackProps", "PageTitleProps"],
+      "policyNote": "Eligible for stable after visual QA, docs, external-consumer evidence, and dependency policy checks pass."
+    },
+    {
       "source": "./components/pagination",
       "family": "components/pagination",
       "kind": "component-family",
@@ -3361,6 +3384,15 @@
       "subpath": "./recipes/number-field.css",
       "kind": "css",
       "target": "./src/components/number-field/number-field.css",
+      "recommendedAction": "keep-import-path-stable",
+      "priority": "P2",
+      "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",
+      "policyNote": "Every package export-map CSS entry is API. Removing, renaming, or consolidating a CSS path is an API change."
+    },
+    {
+      "subpath": "./recipes/page-title.css",
+      "kind": "css",
+      "target": "./src/components/page-title/page-title.css",
       "recommendedAction": "keep-import-path-stable",
       "priority": "P2",
       "stableDecision": "Keep public import path stable; treat removal/rename as an API change.",

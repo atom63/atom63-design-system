@@ -4388,6 +4388,11 @@
      "numberFieldStates",
      "numberFieldVisualArchetypes",
      "osSystems",
+     "pageTitleContract",
+     "pageTitleDisplays",
+     "pageTitleSlots",
+     "pageTitleStates",
+     "pageTitleVisualArchetypes",
      "paginationContract",
      "paginationLinkSizes",
      "paginationSlots",
@@ -4933,6 +4938,8 @@
      "NavigationMenuTrigger",
      "NavigationMenuViewport",
      "NumberField",
+     "PageTitle",
+     "PageTitleBack",
      "Pagination",
      "PaginationContent",
      "PaginationEllipsis",
@@ -9936,6 +9943,95 @@
     "NavigationMenuItem",
     "NavigationMenuTrigger",
     "NavigationMenuContent"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
+    "axes": [
+     {
+      "name": "displays",
+      "values": [
+       "large",
+       "inline"
+      ],
+      "default": "large"
+     }
+    ],
+    "exportName": "pageTitleContract",
+    "requiredParts": [],
+    "slots": [
+     "page-title",
+     "page-title-bar",
+     "page-title-leading",
+     "page-title-bar-title",
+     "page-title-trailing",
+     "page-title-large",
+     "page-title-heading",
+     "page-title-meta",
+     "page-title-back"
+    ],
+    "source": "packages/ui-foundation/contracts/components/page-title.json",
+    "states": [
+     "rest",
+     "collapsed"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "PageTitleBackProps",
+     "PageTitleProps"
+    ],
+    "values": [
+     "PageTitle",
+     "PageTitleBack"
+    ]
+   },
+   "group": {
+    "id": "navigation",
+    "title": "Navigation"
+   },
+   "guidance": [
+    "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.",
+    "Preserve link, menu, command, or selection semantics instead of styling generic containers.",
+    "Expose current location when applicable and verify alternate input paths at narrow widths."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Page Title",
+   "markdown": "# Page Title\n\nA phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.\n- Preserve link, menu, command, or selection semantics instead of styling generic containers.\n- Expose current location when applicable and verify alternate input paths at narrow widths.\n\n## Usage\n\n```tsx\nimport { PageTitle, PageTitleBack } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `PageTitle`, `PageTitleBack`\n\n**Types:** `PageTitleBackProps`, `PageTitleProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/page-title.json` (`pageTitleContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `displays` | `large`, `inline` | `large` |\n\n**Slots:** `page-title`, `page-title-bar`, `page-title-leading`, `page-title-bar-title`, `page-title-trailing`, `page-title-large`, `page-title-heading`, `page-title-meta`, `page-title-back`\n\n**States:** `rest`, `collapsed`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Tab Bar](/components/tab-bar)\n- [App View](/components/app-view)\n- [Breadcrumb](/components/breadcrumb)\n",
+   "related": [
+    "tab-bar",
+    "app-view",
+    "breadcrumb"
+   ],
+   "route": "/components/page-title",
+   "slug": "page-title",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/page-title/page-title.stories.tsx",
+    "names": [
+     "Playground",
+     "Inline",
+     "TopLevel",
+     "LongTitle",
+     "RightToLeft",
+     "Themes"
+    ],
+    "source": "import { themes } from '@atom63/ui-foundation'\nimport { Button, PageTitle, PageTitleBack, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Ellipsis, Plus } from 'lucide-react'\n\nconst actions = (\n  <>\n    <Button aria-label=\"New album\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n      <Plus aria-hidden=\"true\" />\n    </Button>\n    <Button aria-label=\"More\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n      <Ellipsis aria-hidden=\"true\" />\n    </Button>\n  </>\n)\n\nconst rows = Array.from({ length: 30 }, (_, index) => `Album ${index + 1}`)\n\nconst meta = {\n  title: 'UI React/PageTitle',\n  component: PageTitle,\n  argTypes: {\n    display: { control: 'inline-radio', options: ['large', 'inline'] },\n  },\n  args: {\n    back: <PageTitleBack href=\"#\">Library</PageTitleBack>,\n    display: 'large',\n    meta: '30 albums',\n    title: 'Albums',\n    trailing: actions,\n  },\n  globals: { viewport: { value: 'a63-phone', isRotated: false } },\n  render: args => (\n    <div className=\"h-[32rem] overflow-y-auto bg-[var(--a63-surface-page)]\">\n      <PageTitle {...args} />\n      <ul className=\"m-0 grid list-none grid-cols-1 gap-2 px-[var(--a63-page-gutter)] pb-6\">\n        {rows.map(row => (\n          <li className=\"text-[var(--a63-text-primary)]\" key={row}>\n            {row}\n          </li>\n        ))}\n      </ul>\n    </div>\n  ),\n} satisfies Meta<typeof PageTitle>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/** Scroll the list: the large title passes under the bar, which then shows the title and its edge. */\nexport const Playground: Story = {}\n\n/** `display=\"inline\"`: only the bar, with the title in it, for a detail screen. */\nexport const Inline: Story = {\n  args: { display: 'inline', meta: undefined, title: 'Summer 2026' },\n}\n\n/** No back link and no actions: a top-level tab's screen. */\nexport const TopLevel: Story = {\n  args: { back: undefined, trailing: undefined },\n}\n\n/** A long title wraps in the large title and truncates in the bar. */\nexport const LongTitle: Story = {\n  args: { title: 'Photos from the family trip to the coast, summer 2026' },\n}\n\nexport const RightToLeft: Story = {\n  render: args => (\n    <UIProvider dir=\"rtl\">\n      <PageTitle\n        {...args}\n        back={<PageTitleBack href=\"#\">المكتبة</PageTitleBack>}\n        title=\"الألبومات\"\n      />\n    </UIProvider>\n  ),\n}\n\nexport const Themes: Story = {\n  render: args => (\n    <div className=\"grid grid-cols-1 gap-3\">\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div className=\"bg-[var(--a63-surface-page)]\">\n              <PageTitle {...args} meta={`${theme} / ${mode}`} />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
+   },
+   "summary": "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
+   "usage": "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.",
+   "usageExports": [
+    "PageTitle",
+    "PageTitleBack"
    ]
   },
   {

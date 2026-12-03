@@ -509,6 +509,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.',
     usageExports: ['NumberField'],
   },
+  'page-title': {
+    relatedSlugs: ['tab-bar', 'app-view', 'breadcrumb'],
+    summary:
+      "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
+    usage:
+      'Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.',
+    usageExports: ['PageTitle', 'PageTitleBack'],
+  },
   pagination: {
     relatedSlugs: ['breadcrumb', 'button'],
     summary:
@@ -925,6 +933,7 @@ export const componentCatalogGroups = [
       'dropdown-menu',
       'menubar',
       'navigation-menu',
+      'page-title',
       'pagination',
       'sidebar',
       'sidebar-nav-tree',
