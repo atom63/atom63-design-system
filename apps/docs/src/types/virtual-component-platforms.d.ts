@@ -6,6 +6,7 @@ declare module 'virtual:atom63-component-platforms' {
   }
 
   export type ComponentSwiftUI = {
+    accessibilityOutcomes: string[]
     parity: string
     renderer: string
     usage?: string

@@ -47,6 +47,7 @@ describe('component platforms', () => {
     const button = platforms.button
     expect(button?.swiftUI?.renderer).toBe('AtomButton')
     expect(button?.swiftUI?.usage).toContain('AtomButton(')
+    expect(button?.swiftUI?.accessibilityOutcomes).toContain('exposes-label')
     expect(button?.figma.variables.length).toBeGreaterThan(0)
     for (const variable of button?.figma.variables ?? []) {
       expect(variable.token).toMatch(/^--a63-/)
@@ -58,6 +59,16 @@ describe('component platforms', () => {
     const platforms = await readComponentPlatforms(workspaceRoot)
     const missing = Object.entries(platforms)
       .filter(([, platform]) => platform.swiftUI && !platform.swiftUI.usage)
+      .map(([slug]) => slug)
+    expect(missing).toEqual([])
+  })
+
+  it('lists accessibility outcomes for every component with a SwiftUI renderer', async () => {
+    const platforms = await readComponentPlatforms(workspaceRoot)
+    const missing = Object.entries(platforms)
+      .filter(
+        ([, platform]) => platform.swiftUI && platform.swiftUI.accessibilityOutcomes.length === 0
+      )
       .map(([slug]) => slug)
     expect(missing).toEqual([])
   })
