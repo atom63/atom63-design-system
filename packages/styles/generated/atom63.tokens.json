@@ -41,6 +41,7 @@
     "packages/styles/src/tokens/brand-action.css",
     "packages/styles/src/tokens/brand-ramp.css",
     "packages/styles/src/tokens/brand.css",
+    "packages/styles/src/tokens/elevation.css",
     "packages/styles/src/tokens/font.css",
     "packages/styles/src/tokens/foundation.css",
     "packages/styles/src/tokens/foundation/effects.css",
@@ -62,11 +63,11 @@
     "packages/styles/src/tokens/type-scale.css"
   ],
   "summary": {
-    "sourceFiles": 58,
-    "declarations": 2362,
-    "uniqueCssVariables": 1239,
+    "sourceFiles": 59,
+    "declarations": 2366,
+    "uniqueCssVariables": 1243,
     "figmaMappedDeclarations": 2288,
-    "publicCssVariables": 149
+    "publicCssVariables": 157
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -513,6 +514,26 @@
       "group": "scale",
       "description": "Scales control heights and padding. Set it through the density axis."
     },
+    "--a63-elevation-1": {
+      "group": "elevation",
+      "description": "A resting surface on the page: an outlined card or panel.",
+      "readOnly": true
+    },
+    "--a63-elevation-2": {
+      "group": "elevation",
+      "description": "A raised surface with no border, lifted off its ground: the elevated Card, the raised Button.",
+      "readOnly": true
+    },
+    "--a63-elevation-3": {
+      "group": "elevation",
+      "description": "A floating surface: a menu, popover, dialog or toast.",
+      "readOnly": true
+    },
+    "--a63-elevation-4": {
+      "group": "elevation",
+      "description": "A floating surface lifted while it is dragged. The same as 3 unless the theme lifts it.",
+      "readOnly": true
+    },
     "--a63-focus-ring": {
       "group": "roles",
       "role": "ring",
@@ -642,6 +663,21 @@
       "group": "media",
       "description": "A stronger shade laid over media."
     },
+    "--a63-overlay-backdrop": {
+      "group": "elevation",
+      "description": "The backdrop-filter of a floating surface (blur and saturation in glassy themes, none elsewhere). Set backdrop-filter from it.",
+      "readOnly": true
+    },
+    "--a63-overlay-border-width": {
+      "group": "elevation",
+      "description": "The border width of a floating surface.",
+      "readOnly": true
+    },
+    "--a63-overlay-highlight": {
+      "group": "elevation",
+      "description": "The top-edge highlight a glassy theme draws inside a floating surface; none in other themes.",
+      "readOnly": true
+    },
     "--a63-safe-area-bottom": {
       "group": "environment",
       "description": "The device safe-area inset at the bottom edge.",
@@ -671,6 +707,11 @@
       "group": "roles",
       "role": "selected-foreground",
       "description": "Text and icons on selected."
+    },
+    "--a63-shadow-color": {
+      "group": "elevation",
+      "description": "The colour the theme casts shadows in, for a shadow the levels above do not cover: color-mix(in oklch, var(--a63-shadow-color) 20%, transparent).",
+      "readOnly": true
     },
     "--a63-spacing-group": {
       "group": "spacing",
@@ -10632,6 +10673,54 @@
       "conditions": ["@media (max-width: 40rem)"]
     },
     {
+      "name": "a63-elevation-1",
+      "cssVar": "--a63-elevation-1",
+      "type": "string",
+      "value": "var(--a63-surface-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-shadow"],
+      "scope": ":root, [data-a63-theme]"
+    },
+    {
+      "name": "a63-elevation-2",
+      "cssVar": "--a63-elevation-2",
+      "type": "string",
+      "value": "var(--a63-surface-raised-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-raised-shadow"],
+      "scope": ":root, [data-a63-theme]"
+    },
+    {
+      "name": "a63-elevation-3",
+      "cssVar": "--a63-elevation-3",
+      "type": "string",
+      "value": "var(--a63-overlay-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-overlay-shadow"],
+      "scope": ":root, [data-a63-theme]"
+    },
+    {
+      "name": "a63-elevation-4",
+      "cssVar": "--a63-elevation-4",
+      "type": "string",
+      "value": "var(--a63-overlay-drag-shadow)",
+      "sourceFile": "packages/styles/src/tokens/elevation.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-overlay-drag-shadow"],
+      "scope": ":root, [data-a63-theme]"
+    },
+    {
       "name": "a63-field-background",
       "cssVar": "--a63-field-background",
       "type": "color",
@@ -12255,8 +12344,8 @@
       "value": "none",
       "sourceFile": "packages/styles/src/contracts/overlay.native.css",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -12266,8 +12355,8 @@
       "value": "saturate(1.6) blur(20px)",
       "sourceFile": "packages/styles/src/themes/aqua.native.css",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='aqua']"
     },
     {
@@ -12303,8 +12392,8 @@
         "collection": "Contract",
         "path": "overlay/border/width"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -12319,8 +12408,8 @@
         "path": "overlay/border/width",
         "mode": "theme: retro"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='retro']"
     },
     {
@@ -12386,8 +12475,8 @@
       "value": "none",
       "sourceFile": "packages/styles/src/contracts/overlay.native.css",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -12402,8 +12491,8 @@
         "path": "overlay/highlight",
         "mode": "theme: aqua"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='aqua']"
     },
     {
@@ -14280,8 +14369,8 @@
         "collection": "Semantic",
         "path": "shadow/color"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--color-black-100"],
       "scope": ":root"
     },
