@@ -30,6 +30,7 @@ const check = process.argv.includes('--check')
 const packages = {
   'packages/styles': {
     'styles.z-layers': 'generated/z-layers.d.ts',
+    'styles.motion': 'generated/motion.d.ts',
     'styles.os.z-layers': 'generated/os-z-layers.d.ts',
   },
   'packages/ui-foundation': { 'ui-foundation': 'dist/index.d.ts' },

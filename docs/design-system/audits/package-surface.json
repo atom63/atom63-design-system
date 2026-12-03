@@ -105,6 +105,10 @@
           "types": "./generated/z-layers.d.ts",
           "default": "./generated/z-layers.js"
         },
+        "./motion": {
+          "types": "./generated/motion.d.ts",
+          "default": "./generated/motion.js"
+        },
         "./package.json": "./package.json"
       },
       "exportKeys": [
@@ -131,6 +135,7 @@
         "./contracts/trigger",
         "./contracts/widget",
         "./figma-sync.json",
+        "./motion",
         "./os",
         "./os/layers",
         "./os/macos",

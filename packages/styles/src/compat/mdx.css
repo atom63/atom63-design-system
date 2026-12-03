@@ -5,9 +5,9 @@
  * that still need the @atom63/mdx CSS motion names can opt into this adapter.
  */
 :root {
-  --mdx-motion-fast: var(--duration-fast);
-  --mdx-motion-base: var(--duration-normal);
-  --mdx-motion-slow: var(--duration-slow);
-  --mdx-ease-standard: var(--ease-standard);
-  --mdx-ease-emphasized: var(--ease-emphasized);
+  --mdx-motion-fast: var(--a63-motion-duration-fast);
+  --mdx-motion-base: var(--a63-motion-duration-normal);
+  --mdx-motion-slow: var(--a63-motion-duration-slow);
+  --mdx-ease-standard: var(--a63-motion-ease-standard);
+  --mdx-ease-emphasized: var(--a63-motion-ease-emphasized);
 }

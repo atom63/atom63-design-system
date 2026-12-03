@@ -99,6 +99,9 @@ jobs:
       - name: Check z-layer output
         run: pnpm --filter @atom63/styles check:z-layers
 
+      - name: Check motion output
+        run: pnpm --filter @atom63/styles check:motion
+
       - name: Check React UI utilities CSS
         run: pnpm --filter @atom63/ui-react check:utilities
 
