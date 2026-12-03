@@ -6,7 +6,7 @@ A product makes Atom63 its own through tokens, not through new component variant
 
 ## What you can change
 
-There are {publicTokenCount} public tokens, in eight groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
+There are {publicTokenCount} public tokens, in nine groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.
 
 ### Semantic roles
 
@@ -25,6 +25,14 @@ Eleven steps derived from the brand axis. Read them for brand-coloured content; 
 Single multipliers the personalization axes set. Change them through the axis where there is one.
 
 <PublicTokenTable group="scale" />
+
+### Corner radius
+
+The ladder the `rounded-*` utilities read. Every step scales with the theme's corner and `--radius-multiplier`, so a corner of your own follows the radius axis. Read them (`rounded-md`, or `rounded-[calc(var(--radius-md)-2px)]` for a corner nested inside another); change corners through the radius axis, not by overriding a step.
+
+<PublicTokenTable group="radius" />
+
+The rest of the Tailwind theme scale is public through its utilities and theme functions: space (`p-4`, `gap-2`, or `--spacing(2)` in CSS), type (`text-sm`, `--theme(--text-sm)`) and faces (`font-sans`, `font-mono`, `--theme(--font-mono)`). Use those names rather than the primitives behind them: the numbered `--spacing-*` and `--font-family-*` primitives, the `--color-*` palette (which does not follow the mode) and the `--z-layer-*` scale stay internal.
 
 ### Environment
 
