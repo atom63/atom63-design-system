@@ -173,7 +173,11 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // and their width hook) take it to 116.2, so it moves to 117.
 // The appearance panel's colour sliders (ColorSliderControl and
 // ColorRangeControl) take it to 117.0, so it moves to 118.
-const gzipBudgetBytes = 118 * 1024
+// 118 kB held 118.0 kB after the menu tone props (#574), AppView
+// `scroll="document"` (#577) and the platform matrix merged. Replaceable icons on
+// Select, the menus, Pagination, Carousel and CopyButton (`icon`, `indicatorIcon`)
+// take it to 118.1, so it moves to 119.
+const gzipBudgetBytes = 119 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
