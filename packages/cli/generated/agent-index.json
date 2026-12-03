@@ -1892,6 +1892,26 @@
      ]
     },
     {
+     "name": "AtomPageTitleDisplay",
+     "kind": "enum",
+     "declaration": "enum AtomPageTitleDisplay",
+     "source": "packages/ui-ios/Sources/Atom63UI/AtomPage.swift",
+     "summary": "How a page shows its title. Mirrors `PageTitleDisplay` in `@atom63/ui-foundation`.",
+     "component": null,
+     "members": [
+      {
+       "name": "large",
+       "kind": "enum.case",
+       "declaration": "case large"
+      },
+      {
+       "name": "inline",
+       "kind": "enum.case",
+       "declaration": "case inline"
+      }
+     ]
+    },
+    {
      "name": "AtomPaginationIntent",
      "kind": "enum",
      "declaration": "enum AtomPaginationIntent",
