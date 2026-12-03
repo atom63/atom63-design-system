@@ -1,10 +1,9 @@
 ---
 '@atom63/ui-foundation': minor
 '@atom63/ui-react': minor
-'@atom63/ui-ios': minor
 ---
 
-**Breaking:** `Slider` and `Progress` default to `tone="neutral"` (the primary text colour) instead of the accent, as rule 5 asks: the accent is for one or two cues per view. Pass `tone="accent"` where the slider or bar is one of them. iOS follows: `AtomProgressView` and `atomSliderTone(_:)` default to `.neutral`.
+**Breaking:** `Slider` and `Progress` default to `tone="neutral"` (the primary text colour) instead of the accent, as rule 5 asks: the accent is for one or two cues per view. Pass `tone="accent"` where the slider or bar is one of them.
 
 Contract names follow `check:contract-consistency`, which now also reads lists named `*Sizes` and `*Tones` and holds the resting tone to `neutral`:
 
