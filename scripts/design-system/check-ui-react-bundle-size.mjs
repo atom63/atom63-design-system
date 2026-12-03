@@ -176,7 +176,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // Prose and FileDropzone (two new components; Prose's scroll-focus observer
 // and FileDropzone's drag handling and accept filter) take it to 118.6-118.9,
 // so it moves to 120.
-const gzipBudgetBytes = 120 * 1024
+// Replaceable icon slots, the icon-only Button name check and UIProvider
+// `labels` (the built-in words, now read from context) take it to 120.4, so it
+// moves to 122.
+const gzipBudgetBytes = 122 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

@@ -1,3 +1,5 @@
+'use client'
+
 import { type PaginationLinkSize, paginationContract } from '@atom63/ui-foundation'
 import { mergeProps } from '@base-ui/react/merge-props'
 import type { useRender } from '@base-ui/react/use-render'
@@ -6,6 +8,7 @@ import { cloneElement, isValidElement } from 'react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUILabels } from '../../labels'
 import { Button } from '../button'
 
 /* Pagination — the page-navigation cluster. Faithful port of prod @atom63/ui
@@ -16,9 +19,10 @@ import { Button } from '../button'
 export type PaginationProps = React.ComponentProps<'nav'>
 
 export function Pagination({ className, ...props }: PaginationProps): React.ReactElement {
+  const labels = useUILabels()
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={labels.pagination}
       className={cn('a63-Pagination', className)}
       data-slot="pagination"
       {...props}
@@ -122,15 +126,16 @@ export function PaginationPrevious({
   icon,
   ...props
 }: PaginationPreviousProps): React.ReactElement {
+  const labels = useUILabels()
   return (
     <PaginationLink
-      aria-label={children === undefined ? 'Go to previous page' : undefined}
+      aria-label={children === undefined ? labels.previousPage : undefined}
       className={cn('a63-Pagination-nav-link', className)}
       size="md"
       {...props}
     >
       {icon ?? <ChevronLeft aria-hidden />}
-      <span className="a63-Pagination-nav-label">{children ?? 'Previous'}</span>
+      <span className="a63-Pagination-nav-label">{children ?? labels.previousPageShort}</span>
     </PaginationLink>
   )
 }
@@ -150,14 +155,15 @@ export function PaginationNext({
   icon,
   ...props
 }: PaginationNextProps): React.ReactElement {
+  const labels = useUILabels()
   return (
     <PaginationLink
-      aria-label={children === undefined ? 'Go to next page' : undefined}
+      aria-label={children === undefined ? labels.nextPage : undefined}
       className={cn('a63-Pagination-nav-link', className)}
       size="md"
       {...props}
     >
-      <span className="a63-Pagination-nav-label">{children ?? 'Next'}</span>
+      <span className="a63-Pagination-nav-label">{children ?? labels.nextPageShort}</span>
       {icon ?? <ChevronRight aria-hidden />}
     </PaginationLink>
   )
@@ -170,11 +176,12 @@ export type PaginationEllipsisProps = React.ComponentProps<'span'> & {
 }
 
 export function PaginationEllipsis({
-  children = 'More pages',
+  children,
   className,
   icon,
   ...props
 }: PaginationEllipsisProps): React.ReactElement {
+  const labels = useUILabels()
   return (
     <span
       className={cn('a63-Pagination-ellipsis', className)}
@@ -182,7 +189,7 @@ export function PaginationEllipsis({
       {...props}
     >
       {icon ?? <Ellipsis aria-hidden className="a63-Pagination-ellipsis-icon" />}
-      <span className="a63-Pagination-sr-only">{children}</span>
+      <span className="a63-Pagination-sr-only">{children ?? labels.morePages}</span>
     </span>
   )
 }

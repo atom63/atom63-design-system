@@ -46,6 +46,18 @@ In Windows high contrast mode (`forced-colors: active`), components that draw st
 
 Recipes use logical properties (`margin-inline-start`, `padding-inline`, `inset-inline-end`), so layouts mirror when the page sets `dir="rtl"`. Icons that point a direction, such as a chevron in a breadcrumb, flip with it.
 
+### Built-in words
+
+Components name some controls themselves, such as a dialog's close button, the carousel arrows, pagination and the spinner. These names are in English by default. To translate them, pass `labels` to `UIProvider`. A nested provider changes only the words it passes, and a component's own `label`, `aria-label` or `children` still wins.
+
+```tsx
+<UIProvider labels={{ close: '关闭', loading: '加载中', previousSlide: '上一张', nextSlide: '下一张' }}>
+  <App />
+</UIProvider>
+```
+
+`useUILabels()` reads them in your own components, and the `UILabels` type lists every key.
+
 ## What the app owns
 
 The components cannot know what your content means. These are the app's to get right:
