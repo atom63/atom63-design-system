@@ -195,4 +195,48 @@ describe('Button', () => {
     rerender(<Button indicator={false}>Inbox</Button>)
     expect(screen.getByRole('button', { name: 'Inbox' })).toBeInTheDocument()
   })
+
+  describe('icon-only accessible name', () => {
+    it('warns when an icon-size button has no name', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+      render(
+        <Button size="icon-sm">
+          <svg aria-hidden="true" />
+        </Button>
+      )
+      expect(warn).toHaveBeenCalledTimes(1)
+      expect(String(warn.mock.calls[0]?.[0])).toContain('size="icon-sm"')
+      warn.mockRestore()
+    })
+
+    it('stays quiet with an aria-label, hidden text or a labelled size', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+      render(
+        <>
+          <Button aria-label="Close" size="icon">
+            <svg aria-hidden="true" />
+          </Button>
+          <Button size="icon-xs">
+            <svg aria-hidden="true" />
+            <span className="sr-only">Delete</span>
+          </Button>
+          <Button size="sm">
+            <svg aria-hidden="true" />
+          </Button>
+        </>
+      )
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+
+    it('still forwards the caller ref', () => {
+      const ref = createRef<HTMLButtonElement>()
+      render(
+        <Button aria-label="Close" ref={ref} size="icon">
+          <svg aria-hidden="true" />
+        </Button>
+      )
+      expect(ref.current).toBeInstanceOf(HTMLButtonElement)
+    })
+  })
 })

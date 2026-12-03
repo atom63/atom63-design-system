@@ -9,7 +9,7 @@ import {
 } from '@atom63/ui-foundation'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 
 import { cn } from '../../lib/cn'
 import { wrapTextRuns } from '../../lib/wrap-text-runs'
@@ -29,6 +29,10 @@ export interface ButtonProps extends useRender.ComponentProps<'button'> {
   nativeButton?: boolean
   /** `round` gives a full radius: a circle for icon sizes, a pill for labelled ones. */
   shape?: ButtonShape
+  /**
+   * `icon-*` sizes draw only an icon, so the button needs an accessible name: an `aria-label`,
+   * an `aria-labelledby` or visually hidden text. One without a name warns in the console.
+   */
   size?: ButtonSize
   /** `muted` (ghost only) rests in the secondary text colour and goes to full contrast on hover, focus and press: a quiet secondary action. */
   tone?: ButtonTone
@@ -45,6 +49,36 @@ function compactButtonChildren(children: ReactNode): ReactNode {
       {text}
     </span>
   ))
+}
+
+/* Whether the element has an accessible name of its own: a label attribute,
+   a title, or text inside it (visually hidden text counts). */
+function hasAccessibleName(element: HTMLElement): boolean {
+  if (element.getAttribute('aria-label')?.trim()) return true
+  const labelledBy = element.getAttribute('aria-labelledby')
+  if (
+    labelledBy
+      ?.split(/\s+/)
+      .some(id => element.ownerDocument.getElementById(id)?.textContent?.trim())
+  )
+    return true
+  if (element.getAttribute('title')?.trim()) return true
+  return Boolean(element.textContent?.trim())
+}
+
+/* An icon-only button with no accessible name reads as "button" to a screen reader. */
+function useIconOnlyNameWarning(size: ButtonSize) {
+  const ref = useRef<HTMLElement>(null)
+  const iconOnly = size.startsWith('icon')
+  useEffect(() => {
+    const element = ref.current
+    if (!iconOnly || !element || hasAccessibleName(element)) return
+    console.warn(
+      `Button: an icon-only button (size="${size}") needs an accessible name. Pass aria-label, aria-labelledby or visually hidden text.`,
+      element
+    )
+  }, [iconOnly, size])
+  return ref
 }
 
 /* Cancel activation of a button that is busy or (when not native) disabled. */
@@ -70,6 +104,7 @@ export function Button({
   'data-slot': triggerSlot,
   ...props
 }: ButtonProps): React.ReactElement {
+  const nameCheckRef = useIconOnlyNameWarning(size)
   const isDisabled = Boolean(disabled || loading)
   const isNative = nativeButton ?? render === undefined
   /* Only an explicitly disabled native button takes the `disabled` attribute.
@@ -135,6 +170,7 @@ export function Button({
   return useRender({
     defaultTagName: 'button',
     props: merged,
+    ref: nameCheckRef,
     render,
   })
 }
