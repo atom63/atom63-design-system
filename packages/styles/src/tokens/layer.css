@@ -1,0 +1,25 @@
+/*
+ * Generated from src/tokens/layer.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
+ *
+ * Layer contract.
+ *
+ * The stacking order a product may read for its own floating and pinned UI, in
+ * ascending order: raised, sticky, overlay (the scrim behind a modal), modal,
+ * popover, tooltip, toast and max. Popovers and tooltips sit above a modal so a
+ * menu or a tooltip opened inside a dialog shows. The raw --z-layer-* primitives,
+ * including the OS63 window layers, stay internal.
+ */
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@layer a63.tokens {
+  :root {
+    --a63-layer-raised: var(--z-layer-raised);
+    --a63-layer-sticky: var(--z-layer-sticky);
+    --a63-layer-overlay: var(--z-layer-scrim);
+    --a63-layer-modal: var(--z-layer-modal);
+    --a63-layer-popover: var(--z-layer-popover);
+    --a63-layer-tooltip: var(--z-layer-tooltip);
+    --a63-layer-toast: var(--z-layer-toast);
+    --a63-layer-max: 2147483647;
+  }
+}

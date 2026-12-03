@@ -22902,6 +22902,153 @@
    ]
   },
   {
+   "cssVar": "--a63-layer-max",
+   "figma": {
+    "collection": "Semantic",
+    "path": "layer/max"
+   },
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "The top of the stack, for development overlays and anything that must never be covered.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "2147483647"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-layer-modal",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "A modal dialog, sheet or drawer, above its scrim.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--z-layer-modal)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-layer-overlay",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "The scrim behind a modal dialog, sheet or drawer.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--z-layer-scrim)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-layer-popover",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "Menus, popovers, selects and comboboxes. Above modal, so one opened inside a dialog shows.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--z-layer-popover)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-layer-raised",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "Lifts an element just above its siblings: a card being dragged, a focused tile.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--z-layer-raised)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-layer-sticky",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "Headers, toolbars and columns that stay pinned while the content scrolls under them.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--z-layer-sticky)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-layer-toast",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "Toasts and notifications, above everything a person interacts with.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--z-layer-toast)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-layer-tooltip",
+   "figma": null,
+   "layer": "semantic",
+   "swift": null,
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "layers",
+   "description": "Tooltips, above popovers.",
+   "readOnly": true,
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--z-layer-tooltip)"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-marker-shadow",
    "figma": {
     "collection": "Contract",

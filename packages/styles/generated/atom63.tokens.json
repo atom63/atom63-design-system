@@ -52,6 +52,7 @@
     "packages/styles/src/tokens/foundation/typography.css",
     "packages/styles/src/tokens/foundation/typography.native.css",
     "packages/styles/src/tokens/index.css",
+    "packages/styles/src/tokens/layer.css",
     "packages/styles/src/tokens/motion.css",
     "packages/styles/src/tokens/radius.css",
     "packages/styles/src/tokens/semantics.css",
@@ -61,11 +62,11 @@
     "packages/styles/src/tokens/type-scale.css"
   ],
   "summary": {
-    "sourceFiles": 57,
-    "declarations": 2339,
-    "uniqueCssVariables": 1223,
-    "figmaMappedDeclarations": 2272,
-    "publicCssVariables": 128
+    "sourceFiles": 58,
+    "declarations": 2347,
+    "uniqueCssVariables": 1231,
+    "figmaMappedDeclarations": 2273,
+    "publicCssVariables": 136
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -520,6 +521,46 @@
     "--a63-font-app": {
       "group": "scale",
       "description": "The app's text font stack."
+    },
+    "--a63-layer-max": {
+      "group": "layers",
+      "description": "The top of the stack, for development overlays and anything that must never be covered.",
+      "readOnly": true
+    },
+    "--a63-layer-modal": {
+      "group": "layers",
+      "description": "A modal dialog, sheet or drawer, above its scrim.",
+      "readOnly": true
+    },
+    "--a63-layer-overlay": {
+      "group": "layers",
+      "description": "The scrim behind a modal dialog, sheet or drawer.",
+      "readOnly": true
+    },
+    "--a63-layer-popover": {
+      "group": "layers",
+      "description": "Menus, popovers, selects and comboboxes. Above modal, so one opened inside a dialog shows.",
+      "readOnly": true
+    },
+    "--a63-layer-raised": {
+      "group": "layers",
+      "description": "Lifts an element just above its siblings: a card being dragged, a focused tile.",
+      "readOnly": true
+    },
+    "--a63-layer-sticky": {
+      "group": "layers",
+      "description": "Headers, toolbars and columns that stay pinned while the content scrolls under them.",
+      "readOnly": true
+    },
+    "--a63-layer-toast": {
+      "group": "layers",
+      "description": "Toasts and notifications, above everything a person interacts with.",
+      "readOnly": true
+    },
+    "--a63-layer-tooltip": {
+      "group": "layers",
+      "description": "Tooltips, above popovers.",
+      "readOnly": true
     },
     "--a63-media-scrim": {
       "group": "media",
@@ -11080,6 +11121,105 @@
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
       "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-layer-max",
+      "cssVar": "--a63-layer-max",
+      "type": "dimension",
+      "value": "2147483647",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "figma": {
+        "collection": "Semantic",
+        "path": "layer/max"
+      },
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-layer-modal",
+      "cssVar": "--a63-layer-modal",
+      "type": "string",
+      "value": "var(--z-layer-modal)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-modal"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-layer-overlay",
+      "cssVar": "--a63-layer-overlay",
+      "type": "string",
+      "value": "var(--z-layer-scrim)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-scrim"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-layer-popover",
+      "cssVar": "--a63-layer-popover",
+      "type": "string",
+      "value": "var(--z-layer-popover)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-popover"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-layer-raised",
+      "cssVar": "--a63-layer-raised",
+      "type": "string",
+      "value": "var(--z-layer-raised)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-raised"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-layer-sticky",
+      "cssVar": "--a63-layer-sticky",
+      "type": "string",
+      "value": "var(--z-layer-sticky)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-sticky"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-layer-toast",
+      "cssVar": "--a63-layer-toast",
+      "type": "string",
+      "value": "var(--z-layer-toast)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-toast"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-layer-tooltip",
+      "cssVar": "--a63-layer-tooltip",
+      "type": "string",
+      "value": "var(--z-layer-tooltip)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-tooltip"],
+      "scope": ":root"
     },
     {
       "name": "a63-marker-shadow",
