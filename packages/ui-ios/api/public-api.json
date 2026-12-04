@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "Atom63UI",
-  "symbolCount": 715,
+  "symbolCount": 716,
   "symbols": [
     {
       "id": "s:8Atom63UI10AtomAmountV",
@@ -1687,7 +1687,7 @@
       "id": "s:8Atom63UI11AtomListRowV5title8subtitle11systemImage5badge0J4Tone15showsDisclosureACSS_SSSgSSAjA0c5BadgeK0OSbtcfc",
       "kind": "swift.init",
       "path": "AtomListRow.init(title:subtitle:systemImage:badge:badgeTone:showsDisclosure:)",
-      "declaration": "init(title: String, subtitle: String? = nil, systemImage: String, badge: String? = nil, badgeTone: AtomBadgeTone = .accent, showsDisclosure: Bool = false)",
+      "declaration": "init(title: String, subtitle: String? = nil, systemImage: String, badge: String? = nil, badgeTone: AtomBadgeTone = .primary, showsDisclosure: Bool = false)",
       "source": "AtomListRow.swift"
     },
     {
@@ -1852,10 +1852,10 @@
       "source": "Generated/AtomComponentIntent.generated.swift"
     },
     {
-      "id": "s:8Atom63UI13AtomBadgeToneO6accentyA2CmF",
-      "kind": "swift.enum.case",
+      "id": "s:8Atom63UI13AtomBadgeToneO6accentACvpZ",
+      "kind": "swift.type.property",
       "path": "AtomBadgeTone.accent",
-      "declaration": "case accent",
+      "declaration": "static var accent: AtomBadgeTone { get }",
       "source": "Generated/AtomComponentIntent.generated.swift"
     },
     {
@@ -1870,6 +1870,13 @@
       "kind": "swift.enum.case",
       "path": "AtomBadgeTone.neutral",
       "declaration": "case neutral",
+      "source": "Generated/AtomComponentIntent.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI13AtomBadgeToneO7primaryyA2CmF",
+      "kind": "swift.enum.case",
+      "path": "AtomBadgeTone.primary",
+      "declaration": "case primary",
       "source": "Generated/AtomComponentIntent.generated.swift"
     },
     {
@@ -6436,7 +6443,7 @@
       "kind": "memberOf"
     },
     {
-      "source": "s:8Atom63UI13AtomBadgeToneO6accentyA2CmF",
+      "source": "s:8Atom63UI13AtomBadgeToneO6accentACvpZ",
       "target": "s:8Atom63UI13AtomBadgeToneO",
       "kind": "memberOf"
     },
@@ -6447,6 +6454,11 @@
     },
     {
       "source": "s:8Atom63UI13AtomBadgeToneO7neutralyA2CmF",
+      "target": "s:8Atom63UI13AtomBadgeToneO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI13AtomBadgeToneO7primaryyA2CmF",
       "target": "s:8Atom63UI13AtomBadgeToneO",
       "kind": "memberOf"
     },
