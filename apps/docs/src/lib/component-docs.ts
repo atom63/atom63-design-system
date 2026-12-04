@@ -1,3 +1,4 @@
+import { componentAccessibilityMarkdown } from './component-accessibility'
 import { componentContractMarkdown } from './component-contract'
 import {
   componentCatalogGroupForSlug,
@@ -255,6 +256,7 @@ export function componentDocMarkdown(slug: string, uiReactIndexSource: string): 
   const status = doc.item.status === 'stable' ? 'Stable' : 'Preview'
   const guidance = doc.guidance.map(item => `- ${item}`).join('\n')
   const axisGuidance = componentAxisGuidanceSectionMarkdown(slug)
+  const accessibility = componentAccessibilityMarkdown(slug)
   const reference = componentReferenceMarkdown(slug, uiReactIndexSource)
 
   return `# ${doc.label}
@@ -270,7 +272,7 @@ The live documentation page renders the \`${doc.item.storyExport}\` story mainta
 ## Guidance
 
 ${guidance}
-${axisGuidance ? `\n${axisGuidance}\n` : ''}
+${axisGuidance ? `\n${axisGuidance}\n` : ''}${accessibility ? `\n${accessibility}\n` : ''}
 ${reference}
 `
 }

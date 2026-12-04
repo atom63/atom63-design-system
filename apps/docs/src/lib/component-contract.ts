@@ -1,4 +1,9 @@
-import { type A11yPatternBinding, getA11yPattern, visualArchetypes } from '@atom63/ui-foundation'
+import {
+  type A11yPatternBinding,
+  type A11yPatternId,
+  getA11yPattern,
+  visualArchetypes,
+} from '@atom63/ui-foundation'
 
 import contractIndex from '../../../../packages/ui-foundation/generated/component-contracts.json'
 import type { ComponentStatus } from './component-catalog'
@@ -21,6 +26,7 @@ export type ContractAxis = {
 }
 
 export type AccessibilityPatternDoc = {
+  id: A11yPatternId
   knownGaps: readonly { check: string; reason: string }[]
   name: string
   options: [option: string, value: string][]
@@ -83,6 +89,7 @@ function accessibilityDoc(
   }
   const pattern = getA11yPattern(binding.pattern)
   return {
+    id: pattern.id,
     knownGaps: binding.knownGaps ?? [],
     name: pattern.name,
     options: Object.entries(binding.options ?? {}),
