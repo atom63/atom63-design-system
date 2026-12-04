@@ -86,6 +86,16 @@ async function main() {
   }
 
   const workspacePeers = ownObject(policy.workspacePeerDependencies, 'workspacePeerDependencies')
+  if (Object.keys(workspacePeers).length > 0) {
+    // `changeset version` rewrites a fixed workspace peer range to the new release unless
+    // this option is on, which breaks the floor below and the Release beta workflow.
+    const changesetConfig = await readJson('.changeset/config.json')
+    assert(
+      changesetConfig.___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH
+        ?.onlyUpdatePeerDependentsWhenOutOfRange === true,
+      '.changeset/config.json must set onlyUpdatePeerDependentsWhenOutOfRange so changeset version keeps workspace peer floors'
+    )
+  }
   for (const [peerName, peerPolicy] of Object.entries(workspacePeers)) {
     assert(isNonEmptyString(peerPolicy.range), `${peerName}.range is required`)
     assert(isNonEmptyString(peerPolicy.reason), `${peerName}.reason is required`)
