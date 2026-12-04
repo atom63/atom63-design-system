@@ -7,6 +7,7 @@ import { template as appView } from './pages/app-view/app-view'
 import { template as chatPage } from './pages/chat-page/chat-page'
 import { template as dashboardPage } from './pages/dashboard-page/dashboard-page'
 import { template as listPage } from './pages/list-page/list-page'
+import { template as mediaReviewPage } from './pages/media-review-page/media-review-page'
 import { template as onboardingPage } from './pages/onboarding-page/onboarding-page'
 import { template as readingPage } from './pages/reading-page/reading-page'
 import { template as settingsPage } from './pages/settings-page/settings-page'
@@ -20,6 +21,7 @@ import { template as detailPanel } from './blocks/detail-panel/detail-panel'
 import { template as emptyState } from './blocks/empty-state/empty-state'
 import { template as filterBar } from './blocks/filter-bar/filter-bar'
 import { template as gettingStartedChecklist } from './blocks/getting-started-checklist/getting-started-checklist'
+import { template as mediaDecision } from './blocks/media-decision/media-decision'
 import { template as pageHeader } from './blocks/page-header/page-header'
 import { template as settingsSection } from './blocks/settings-section/settings-section'
 import { template as statRow } from './blocks/stat-row/stat-row'
@@ -45,6 +47,7 @@ export const templateCatalog: readonly TemplateEntry[] = [
   chatPage,
   dashboardPage,
   listPage,
+  mediaReviewPage,
   onboardingPage,
   readingPage,
   settingsPage,
@@ -58,6 +61,7 @@ export const templateCatalog: readonly TemplateEntry[] = [
   emptyState,
   filterBar,
   gettingStartedChecklist,
+  mediaDecision,
   pageHeader,
   settingsSection,
   statRow,
