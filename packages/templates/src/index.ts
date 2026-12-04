@@ -51,6 +51,12 @@ export {
   type ChecklistStep,
   type GettingStartedChecklistProps,
 } from './blocks/getting-started-checklist/getting-started-checklist'
+export {
+  type MediaCandidate,
+  MediaDecision,
+  type MediaDecisionLabels,
+  type MediaDecisionProps,
+} from './blocks/media-decision/media-decision'
 export { PageHeader, type PageHeaderProps } from './blocks/page-header/page-header'
 export {
   SettingsRow,
@@ -83,6 +89,12 @@ export {
   type DashboardState,
 } from './pages/dashboard-page/dashboard-page'
 export { ListContent, ListPage, type ListPageProps } from './pages/list-page/list-page'
+export {
+  MediaReviewPage,
+  type MediaReviewPageProps,
+  type ReviewDecision,
+  type ReviewOutcome,
+} from './pages/media-review-page/media-review-page'
 export {
   MediaWallPage,
   type MediaWallPageProps,
