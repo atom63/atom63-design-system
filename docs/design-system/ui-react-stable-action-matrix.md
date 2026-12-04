@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Root export symbols: **706** across **92** source families.
-- Package export-map subpaths: **96**.
+- Root export symbols: **709** across **93** source families.
+- Package export-map subpaths: **97**.
 - P0 root/source families: **30**.
 - P1 root/source families: **12**.
 - P0 package subpaths: **4**.
@@ -28,7 +28,7 @@
 ### Root export tier counts
 
 - `beta-supported-composition-conditional`: 200
-- `beta-supported-core`: 394
+- `beta-supported-core`: 397
 - `monitor-high-risk`: 81
 - `preview-experimental-candidate`: 31
 

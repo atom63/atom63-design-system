@@ -47,10 +47,10 @@
     ]
   },
   "counts": {
-    "rootValueExports": 460,
-    "rootTypeExports": 246,
-    "packageExportKeys": 96,
-    "cssExportKeys": 87
+    "rootValueExports": 461,
+    "rootTypeExports": 248,
+    "packageExportKeys": 97,
+    "cssExportKeys": 88
   },
   "packageExportKeys": [
     ".",
@@ -136,6 +136,7 @@
     "./recipes/slider.css",
     "./recipes/spot.css",
     "./recipes/stat.css",
+    "./recipes/steps.css",
     "./recipes/switch.css",
     "./recipes/tab-bar.css",
     "./recipes/table.css",
@@ -226,6 +227,7 @@
     "./recipes/slider.css",
     "./recipes/spot.css",
     "./recipes/stat.css",
+    "./recipes/steps.css",
     "./recipes/switch.css",
     "./recipes/tab-bar.css",
     "./recipes/table.css",
@@ -682,6 +684,11 @@
       "subpath": "./recipes/stat.css",
       "kind": "css",
       "target": "./src/components/stat/stat.css"
+    },
+    {
+      "subpath": "./recipes/steps.css",
+      "kind": "css",
+      "target": "./src/components/steps/steps.css"
     },
     {
       "subpath": "./recipes/switch.css",
@@ -3722,6 +3729,25 @@
         },
         {
           "name": "StatProps",
+          "proposedTier": "beta-supported-core"
+        }
+      ]
+    },
+    {
+      "source": "./components/steps",
+      "values": [
+        {
+          "name": "Steps",
+          "proposedTier": "beta-supported-core"
+        }
+      ],
+      "types": [
+        {
+          "name": "StepsItem",
+          "proposedTier": "beta-supported-core"
+        },
+        {
+          "name": "StepsProps",
           "proposedTier": "beta-supported-core"
         }
       ]

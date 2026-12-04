@@ -180,6 +180,9 @@ import { SpotHue } from '@atom63/ui-foundation';
 import { SpotPlate } from '@atom63/ui-foundation';
 import { StatDirection } from '@atom63/ui-foundation';
 import { StatTone } from '@atom63/ui-foundation';
+import { StepState } from '@atom63/ui-foundation';
+import { StepsTone } from '@atom63/ui-foundation';
+import { StepsVariant } from '@atom63/ui-foundation';
 import { Switch as Switch_2 } from '@base-ui/react/switch';
 import { SwitchSize } from '@atom63/ui-foundation';
 import { TabBarTone } from '@atom63/ui-foundation';
@@ -3062,6 +3065,23 @@ export type StatProps = Omit<React$1.ComponentProps<'dl'>, 'children'> & {
     icon?: React$1.ReactNode;
 };
 
+// @public
+export function Steps(input: StepsProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type StepsItem = {
+    label: React$1.ReactNode;
+    state: StepState;
+};
+
+// @public (undocumented)
+export type StepsProps = Omit<React$1.ComponentProps<'ol'>, 'children'> & {
+    steps: readonly StepsItem[];
+    variant?: StepsVariant;
+    tone?: StepsTone;
+    doneIcon?: React$1.ReactNode;
+};
+
 // @public (undocumented)
 export function Switch(input: SwitchProps): React$1.ReactElement;
 
@@ -3368,6 +3388,8 @@ export interface UILabels {
     showSuggestions: string;
     slideOf: (index: number, count: number) => string;
     slides: string;
+    stepDone: string;
+    stepOf: (index: number, count: number) => string;
     toggleSidebar: string;
 }
 
