@@ -24,12 +24,31 @@ const published = new Set(
   )
 )
 
+// `changeset status` diffs against the local `main` branch (the config's baseBranch). A pull
+// request checkout in CI has only `origin/main`, and without `main` the command exits 1 with no
+// release plan, so give it a local `main` at `origin/main` first.
+function hasRef(ref) {
+  try {
+    execCommandSync('git', ['rev-parse', '--verify', '--quiet', ref], {
+      cwd: root,
+      stdio: 'ignore',
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+if (!hasRef('refs/heads/main') && hasRef('refs/remotes/origin/main')) {
+  execCommandSync('git', ['branch', 'main', 'origin/main'], { cwd: root, stdio: 'ignore' })
+}
+
 const dir = mkdtempSync(path.join(tmpdir(), 'atom63-changeset-status-'))
 try {
   const output = path.join(dir, 'status.json')
   execCommandSync('pnpm', ['exec', 'changeset', 'status', `--output=${output}`], {
     cwd: root,
-    stdio: ['ignore', 'ignore', 'inherit'],
+    // Changesets logs its errors to stdout, so keep it: the plan itself goes to the file.
+    stdio: ['ignore', 'inherit', 'inherit'],
   })
   const status = JSON.parse(readFileSync(output, 'utf8'))
   const pending = status.changesets.filter(changeset =>
