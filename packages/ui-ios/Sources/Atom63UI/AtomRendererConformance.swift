@@ -479,6 +479,13 @@ public enum AtomRendererConformance {
       verifiedAccessibilityOutcomes: ["amount-reads-as-one-label"],
       verifiesMotionRecipe: false
     ),
+    AtomRendererConformanceEvidence(
+      contractId: "steps",
+      implementedStates: ["rest"],
+      verifiedSharedOutcomes: ["content-remains-readable"],
+      verifiedAccessibilityOutcomes: ["exposes-content-as-text"],
+      verifiesMotionRecipe: false
+    ),
   ]
 
   public static func evidence(contractId: String) -> AtomRendererConformanceEvidence? {

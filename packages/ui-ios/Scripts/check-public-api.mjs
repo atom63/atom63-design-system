@@ -135,14 +135,16 @@ if (shouldWrite) {
   console.log(`Atom63UI public API matches ${symbols.length} frozen symbols`)
 }
 
-/* What differs, so a mismatch that only one toolchain produces can be read from the CI log. */
+/* What differs, so a mismatch that only one toolchain produces can be read from the CI log.
+   An added symbol prints as its manifest entry, so a contributor without Swift can copy it from
+   the log into api/public-api.json. */
 function printDifferences(expected, actual) {
   const byId = list => new Map(list.map(symbol => [symbol.id, symbol]))
   const before = byId(expected.symbols)
   const after = byId(actual.symbols)
   const lines = []
   for (const [id, symbol] of after) {
-    if (!before.has(id)) lines.push(`+ ${symbol.path}  ${symbol.declaration}`)
+    if (!before.has(id)) lines.push(`+ ${JSON.stringify(symbol)}`)
     else if (before.get(id).declaration !== symbol.declaration) {
       lines.push(
         `~ ${symbol.path}\n    was: ${before.get(id).declaration}\n    now: ${symbol.declaration}`
@@ -162,5 +164,5 @@ function printDifferences(expected, actual) {
     if (!afterRelationships.has(relationship)) lines.push(`- relationship ${relationship}`)
   }
   console.error(`Public API differences (${lines.length}):`)
-  for (const line of lines.slice(0, 40)) console.error(line)
+  for (const line of lines.slice(0, 200)) console.error(line)
 }

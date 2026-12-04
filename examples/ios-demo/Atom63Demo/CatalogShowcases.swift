@@ -102,6 +102,8 @@ struct CatalogShowcase: View {
       InformShowcase()
     case .message:
       MessageShowcase()
+    case .steps:
+      StepsShowcase()
     }
   }
 }
@@ -1841,5 +1843,32 @@ private struct MessageShowcase: View {
 
   private var avatar: some View {
     AtomAvatar(name: "Ada Lovelace", size: 28)
+  }
+}
+
+private struct StepsShowcase: View {
+  private let phases = [
+    AtomStep("Topic", state: .done),
+    AtomStep("Style", state: .done),
+    AtomStep("Render", state: .current),
+    AtomStep("Review", state: .todo),
+    AtomStep("Publish", state: .todo),
+  ]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: AtomTokens.Space.x6) {
+      ShowcaseSection("Segments", subtitle: "One bar per step, under a list row's title.") {
+        AtomSteps(phases)
+      }
+      ShowcaseSection("Labelled", subtitle: "A numbered marker and a label per step.") {
+        AtomSteps(phases, variant: .labelled)
+      }
+      ShowcaseSection("Accent", subtitle: "When the current step is one of the view's accent cues.") {
+        VStack(spacing: AtomTokens.Space.x4) {
+          AtomSteps(phases, tone: .accent)
+          AtomSteps(phases, variant: .labelled, tone: .accent)
+        }
+      }
+    }
   }
 }

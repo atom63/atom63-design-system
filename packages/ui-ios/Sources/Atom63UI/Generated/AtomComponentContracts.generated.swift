@@ -609,6 +609,23 @@ public enum AtomComponentContracts {
       accessibilityOutcomes: ["amount-reads-as-one-label"],
       motion: nil,
       platformAdaptations: AtomPlatformAdaptations(react: ["Formats with Intl.NumberFormat and draws tabular figures."], swiftUI: ["Formats with FormatStyle.Currency, draws monospaced digits and scales with Dynamic Type."])
+    ),
+    AtomComponentContract(
+      id: "steps",
+      foundationContract: "steps",
+      foundationAxis: "states",
+      catalogItem: "steps",
+      reactRenderer: "Steps",
+      swiftUIRenderer: "AtomSteps",
+      swiftUIRendererByVariant: [],
+      intent: "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
+      parity: .strict,
+      requiredStates: ["rest"],
+      stateTones: [:],
+      sharedOutcomes: ["content-remains-readable"],
+      accessibilityOutcomes: ["exposes-content-as-text"],
+      motion: nil,
+      platformAdaptations: AtomPlatformAdaptations(react: ["Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."], swiftUI: ["Combines the steps into one accessibility element whose label names the position and whose value names the current step."])
     )
   ]
 

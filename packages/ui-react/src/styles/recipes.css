@@ -87,6 +87,7 @@
 @import '../components/prose/prose.css' layer(components);
 @import '../components/file-dropzone/file-dropzone.css' layer(components);
 @import '../components/page-title/page-title.css' layer(components);
+@import '../components/steps/steps.css' layer(components);
 @import '../media/image.css' layer(components);
 @import '../theme/controls/color-slider-control.css' layer(components);
 /* Document-level ::view-transition pseudos — deliberately unlayered so they are

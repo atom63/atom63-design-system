@@ -86,6 +86,14 @@ async function main() {
   }
 
   const workspacePeers = ownObject(policy.workspacePeerDependencies, 'workspacePeerDependencies')
+  // `changeset version` rewrites a workspace peer range to the new version unless told to leave
+  // ranges that still match alone, which would replace the hand-written floors below.
+  const changesetConfig = await readJson('.changeset/config.json')
+  assert(
+    changesetConfig.___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH
+      ?.onlyUpdatePeerDependentsWhenOutOfRange === true,
+    '.changeset/config.json must set onlyUpdatePeerDependentsWhenOutOfRange, or changeset version overwrites the workspace peer floors'
+  )
   for (const [peerName, peerPolicy] of Object.entries(workspacePeers)) {
     assert(isNonEmptyString(peerPolicy.range), `${peerName}.range is required`)
     assert(isNonEmptyString(peerPolicy.reason), `${peerName}.reason is required`)

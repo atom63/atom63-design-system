@@ -8,6 +8,7 @@ import { template as chatPage } from './pages/chat-page/chat-page'
 import { template as dashboardPage } from './pages/dashboard-page/dashboard-page'
 import { template as listPage } from './pages/list-page/list-page'
 import { template as mediaReviewPage } from './pages/media-review-page/media-review-page'
+import { template as mediaWallPage } from './pages/media-wall-page/media-wall-page'
 import { template as onboardingPage } from './pages/onboarding-page/onboarding-page'
 import { template as readingPage } from './pages/reading-page/reading-page'
 import { template as settingsPage } from './pages/settings-page/settings-page'
@@ -20,6 +21,7 @@ import { template as dataTableSection } from './blocks/data-table-section/data-t
 import { template as detailPanel } from './blocks/detail-panel/detail-panel'
 import { template as emptyState } from './blocks/empty-state/empty-state'
 import { template as filterBar } from './blocks/filter-bar/filter-bar'
+import { template as filterChips } from './blocks/filter-chips/filter-chips'
 import { template as gettingStartedChecklist } from './blocks/getting-started-checklist/getting-started-checklist'
 import { template as mediaDecision } from './blocks/media-decision/media-decision'
 import { template as pageHeader } from './blocks/page-header/page-header'
@@ -48,6 +50,7 @@ export const templateCatalog: readonly TemplateEntry[] = [
   dashboardPage,
   listPage,
   mediaReviewPage,
+  mediaWallPage,
   onboardingPage,
   readingPage,
   settingsPage,
@@ -60,6 +63,7 @@ export const templateCatalog: readonly TemplateEntry[] = [
   detailPanel,
   emptyState,
   filterBar,
+  filterChips,
   gettingStartedChecklist,
   mediaDecision,
   pageHeader,

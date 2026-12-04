@@ -34,6 +34,7 @@
     "item",
     "carousel",
     "message",
-    "amount"
+    "amount",
+    "steps"
   ]
 }

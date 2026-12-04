@@ -515,6 +515,13 @@ const verifiedEvidence = [
     verifiedAccessibilityOutcomes: ['amount-reads-as-one-label'],
     verifiesMotionRecipe: false,
   },
+  {
+    contractId: 'steps',
+    implementedStates: ['rest'],
+    verifiedSharedOutcomes: ['content-remains-readable'],
+    verifiedAccessibilityOutcomes: ['exposes-content-as-text'],
+    verifiesMotionRecipe: false,
+  },
 ] as const satisfies readonly ReactRendererConformanceEvidence[]
 
 // embla-carousel measures layout jsdom does not have, so the carousel's API is a stub with three
