@@ -54,6 +54,7 @@ import {
   DropdownMenuTrigger,
 } from '../components/dropdown-menu'
 import { Radio, RadioGroup } from '../components/radio'
+import { PageTitle, PageTitleBack } from '../components/page-title'
 import { Progress } from '../components/progress'
 import { SearchField } from '../components/search-field'
 import { SegmentedControl } from '../components/segmented-control'
@@ -520,6 +521,17 @@ const verifiedEvidence = [
     implementedStates: ['rest'],
     verifiedSharedOutcomes: ['content-remains-readable'],
     verifiedAccessibilityOutcomes: ['exposes-content-as-text'],
+    verifiesMotionRecipe: false,
+  },
+  {
+    contractId: 'page-title',
+    implementedStates: ['rest', 'collapsed'],
+    verifiedSharedOutcomes: [
+      'title-is-the-page-heading',
+      'back-returns-to-the-parent',
+      'actions-stay-reachable-while-scrolled',
+    ],
+    verifiedAccessibilityOutcomes: ['exposes-one-page-heading', 'names-the-back-control'],
     verifiesMotionRecipe: false,
   },
 ] as const satisfies readonly ReactRendererConformanceEvidence[]
@@ -1314,5 +1326,40 @@ describe('React renderer conformance', () => {
     const { container } = render(<Skeleton />)
     expect(container.querySelector('[data-slot="skeleton"]')).toHaveAttribute('aria-hidden', 'true')
     expect(getCrossRendererContract('skeleton').motion?.reducedMotion).toBe('static')
+  })
+
+  it('verifies the page title is the one page heading, with a named back link and reachable actions', () => {
+    const observers: ((entries: Partial<IntersectionObserverEntry>[]) => void)[] = []
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+          observers.push(callback)
+        }
+        observe() {}
+        disconnect() {}
+      }
+    )
+    const { container } = render(
+      <PageTitle
+        back={<PageTitleBack href="/library">Library</PageTitleBack>}
+        title="Albums"
+        trailing={<Button type="button">Add</Button>}
+      />
+    )
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getByRole('heading', { level: 1, name: 'Albums' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('href', '/library')
+
+    act(() =>
+      observers.forEach(callback =>
+        callback([{ boundingClientRect: { top: -40 } as DOMRect, isIntersecting: false }])
+      )
+    )
+    expect(container.querySelector('[data-slot="page-title"]')).toHaveAttribute('data-collapsed')
+    expect(screen.getByRole('button', { name: 'Add' })).toBeVisible()
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    vi.unstubAllGlobals()
   })
 })

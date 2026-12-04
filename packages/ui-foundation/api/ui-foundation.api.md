@@ -2544,6 +2544,22 @@ export const crossRendererContracts: readonly [{
         readonly react: readonly ["Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."];
         readonly swiftUI: readonly ["Combines the steps into one accessibility element whose label names the position and whose value names the current step."];
     };
+}, {
+    readonly id: "page-title";
+    readonly foundationContract: "page-title";
+    readonly foundationAxis: "states";
+    readonly catalogItem: "pageTitle";
+    readonly reactRenderer: "PageTitle";
+    readonly swiftUIRenderer: "atomPageTitle(_:display:)";
+    readonly intent: "Name the screen once, as its top-level heading, with a way back and the page actions in the bar; a large title gives way to a compact one as the page scrolls.";
+    readonly parity: "platform-adaptive";
+    readonly requiredStates: readonly ["rest", "collapsed"];
+    readonly sharedOutcomes: readonly ["title-is-the-page-heading", "back-returns-to-the-parent", "actions-stay-reachable-while-scrolled"];
+    readonly accessibilityOutcomes: readonly ["exposes-one-page-heading", "names-the-back-control"];
+    readonly platformAdaptations: {
+        readonly react: readonly ["PageTitle renders the bar (back link, actions) and the large title as the page h1; it sticks to the top of the scrolling area and collapses when the large title scrolls under it.", "display=\"inline\" keeps only the bar, with the title in it, for a dense or nested screen.", "The bar and the large title are inset by --a63-page-gutter, so they line up with a Container below them."];
+        readonly swiftUI: readonly ["atomPageTitle(_:display:) sets .navigationTitle and, on iOS, .navigationBarTitleDisplayMode(.large or .inline) inside a NavigationStack; the system draws, sticks and collapses the bar.", "The back button comes from the NavigationStack; the page actions go in .toolbar.", "A meta line has no place in the system bar: put it at the top of the content, inset by atomPageGutter().", "A screen with a custom bar (over media, or with no NavigationStack) uses AtomAppBar with .atomAppBar instead."];
+    };
 }];
 
 // @public (undocumented)

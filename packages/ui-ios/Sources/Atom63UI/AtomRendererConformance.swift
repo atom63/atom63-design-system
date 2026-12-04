@@ -486,6 +486,17 @@ public enum AtomRendererConformance {
       verifiedAccessibilityOutcomes: ["exposes-content-as-text"],
       verifiesMotionRecipe: false
     ),
+    AtomRendererConformanceEvidence(
+      contractId: "page-title",
+      implementedStates: ["rest", "collapsed"],
+      verifiedSharedOutcomes: [
+        "title-is-the-page-heading",
+        "back-returns-to-the-parent",
+        "actions-stay-reachable-while-scrolled",
+      ],
+      verifiedAccessibilityOutcomes: ["exposes-one-page-heading", "names-the-back-control"],
+      verifiesMotionRecipe: false
+    ),
   ]
 
   public static func evidence(contractId: String) -> AtomRendererConformanceEvidence? {

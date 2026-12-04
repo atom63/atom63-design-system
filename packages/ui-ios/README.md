@@ -24,6 +24,7 @@ The package targets iOS 17+ and macOS 14+.
 - `AtomIconButton`
 - `AtomActionBar`
 - `AtomAppBar`, `AtomAppBarTitle` and `.atomAppBar(_:)`
+- `.atomPageTitle(_:display:)` and `.atomPageGutter()`
 - `AtomFormField`
 - `AtomFormMessage`
 - `AtomTextField`
@@ -92,6 +93,26 @@ touch target. Use it for dense phone screens; the default is `.regular`.
 ```swift
 ScreenContent()
   .atomDensity(.compact)
+```
+
+### Page title and gutter
+
+`.atomPageTitle(_:display:)` titles a screen the way `PageTitle` does on the web:
+inside a `NavigationStack`, `.large` (the default) draws a large title that
+collapses into the bar as the page scrolls, and `.inline` keeps the title in the
+bar. Page actions go in `.toolbar`; a meta line goes at the top of the content.
+`.atomPageGutter()` insets content by `AtomTokens.Layout.pageGutter`, the
+`--a63-page-gutter` a web `Container` pads by.
+
+```swift
+NavigationStack {
+  ScrollView {
+    Text("12 unread").atomPageGutter()
+    AtomListSection("Today") { rows }
+  }
+  .atomPageTitle("Inbox")
+  .toolbar { composeButton }
+}
 ```
 
 ### App bar
