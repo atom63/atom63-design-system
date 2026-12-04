@@ -1,5 +1,18 @@
 # @atom63/create
 
+## 0.1.0-beta.9
+
+### Minor Changes
+
+- [#589](https://github.com/atom63/atom63-design-system/pull/589) [`5b9af93`](https://github.com/atom63/atom63-design-system/commit/5b9af93ec2d275e48acf1d6e9f8b213841b6fe3a) Thanks [@atom63](https://github.com/atom63)! - Adds the `media-decision` block and the `media-review-page` page template: one decision at a time from a queue of generated pictures, with two to four labelled candidates to pick from (single-select Media Tiles), a main action that names the choice, reject all and request changes with a note, and keys for each (1–4, Enter, X, R, ← →). The page holds the queue, shows an inspector beside the decision on wide screens and a done state at the end. Candidates can be loading or failed. `atom63 build` and `atom63 template` find both.
+
+- [#591](https://github.com/atom63/atom63-design-system/pull/591) [`3e16288`](https://github.com/atom63/atom63-design-system/commit/3e162880e7df4e6ab2e7851524983b00443d004e) Thanks [@atom63](https://github.com/atom63)! - Adds the `media-wall-page` page template and the `filter-chips` block. The wall shows every picture in a collection, newest first and grouped by day, under a large `PageTitle`, with search, single-choice filter chips, a picture grid that opens `MediaLightbox` and returns to the tile, and `LoadMoreTrigger` at the foot. It covers loading, empty, no-results and load-error states and lays its grid out by container width (3, 4, then 6 columns). The filter chips are a `ToggleGroup variant="pills"` in a `ScrollableList`, one always on, scrolling sideways on a phone.
+
+### Patch Changes
+
+- Updated dependencies [[`07da067`](https://github.com/atom63/atom63-design-system/commit/07da0671705e100cc84e579f4907bb380503abdd), [`fed7468`](https://github.com/atom63/atom63-design-system/commit/fed7468eead1b39653d52c40689f4aaf157aeb69), [`f70755e`](https://github.com/atom63/atom63-design-system/commit/f70755e2a327246dc53dc625ea4ef6996a3afacb), [`5b9af93`](https://github.com/atom63/atom63-design-system/commit/5b9af93ec2d275e48acf1d6e9f8b213841b6fe3a), [`3e16288`](https://github.com/atom63/atom63-design-system/commit/3e162880e7df4e6ab2e7851524983b00443d004e), [`85c850b`](https://github.com/atom63/atom63-design-system/commit/85c850b5b741f8c77ba2c9262761effb7fcbc88d), [`6a2887c`](https://github.com/atom63/atom63-design-system/commit/6a2887cde677e1d28b37c9948e9aebe1d1149886), [`0e34dbb`](https://github.com/atom63/atom63-design-system/commit/0e34dbbe13ce3ae285d25252584ffb39a066e568), [`1149f7e`](https://github.com/atom63/atom63-design-system/commit/1149f7e33b2c6b4fc9d7c8ad6f71d27faed25fe6), [`1b08a86`](https://github.com/atom63/atom63-design-system/commit/1b08a86ad7e3064cddf2598a797139911c8ea6ba), [`e75dfb5`](https://github.com/atom63/atom63-design-system/commit/e75dfb58a5677eb91159235a30907c5eb8eebe16), [`a0b50b6`](https://github.com/atom63/atom63-design-system/commit/a0b50b659d2a97d875bb46a1f7db4cc3eb55ea5f), [`859bc74`](https://github.com/atom63/atom63-design-system/commit/859bc741c9e7774642587472dce248b019c9da1f)]:
+  - @atom63/cli@0.1.0-beta.18
+
 ## 0.1.0-beta.8
 
 ### Patch Changes

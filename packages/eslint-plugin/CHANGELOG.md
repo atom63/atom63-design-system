@@ -1,5 +1,29 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.5
+
+### Minor Changes
+
+- [#571](https://github.com/atom63/atom63-design-system/pull/571) [`f70755e`](https://github.com/atom63/atom63-design-system/commit/f70755e2a327246dc53dc625ea4ef6996a3afacb) Thanks [@atom63](https://github.com/atom63)! - Add `internal-primitive`, which holds the token tier to every prefix the manifest lists, not only `--a63-*`. It reports a read or write of an internal primitive (`var(--color-red-500)`, `z-(--z-layer-modal)`, `var(--duration-167)`, `--spacing-4: …`) and a numbered status-ramp utility (`bg-danger-500`, `text-success-700`), where the role (`bg-danger`, `text-success-text`) is the public surface. It is a warning in `recommended` and an error in `strict`; it joins `internal-token` as an error in the next major.
+  
+  Migrating: colours go to an `--a63-*` role or the `--a63-category-*` palette, durations and curves to `--a63-motion-*` (or `MOTION_DURATION_MS` from `@atom63/styles/motion`), stacking to the `--a63-layer-*` tokens, space, radius and type to their utilities and `--spacing()` / `--theme()`. Each message names the closest public token where one exists. A codebase with a baseline can record the new findings with `atom63-lint-baseline` and pay them down.
+
+### Patch Changes
+
+- [#575](https://github.com/atom63/atom63-design-system/pull/575) [`85c850b`](https://github.com/atom63/atom63-design-system/commit/85c850b5b741f8c77ba2c9262761effb7fcbc88d) Thanks [@atom63](https://github.com/atom63)! - **Breaking:** the OS63 window layers move out of the foundation into the OS entry. `--z-layer-window`, `-window-overlay`, `-window-ceiling`, `-snap-preview`, `-launcher`, `-dock`, `-overview-backdrop`, `-overview-window`, `-overview-label`, `-switcher`, `-lock` and `-boot` are now declared by `@atom63/styles/os` (or `@atom63/styles/os/layers` alone), and their JS numbers come from `OS_Z_LAYERS` in the new `@atom63/styles/os/z-layers` entry instead of `Z_LAYERS`. The values do not change, and the foundation keeps the layers any product needs; product UI should keep using the public `--a63-layer-*` tokens.
+  
+  Migration: an OS63 shell that reads these layers imports `@atom63/styles/os/layers` (or `@atom63/styles/os`) in its global CSS, and reads `OS_Z_LAYERS.window`, `.windowCeiling`, `.snapPreview` and `.overview*` from `@atom63/styles/os/z-layers`.
+
+- [#561](https://github.com/atom63/atom63-design-system/pull/561) [`6a2887c`](https://github.com/atom63/atom63-design-system/commit/6a2887cde677e1d28b37c9948e9aebe1d1149886) Thanks [@atom63](https://github.com/atom63)! - Overlays can leave room for persistent bottom chrome. A new public token, `--a63-overlay-inset-bottom` (0 by default), is the room a dock or player bar takes from the bottom of the viewport while overlays are open. Set it once on `:root`: Dialog and AlertDialog end above it, and Sheet and Drawer pad their content past it where they reach the bottom edge. `--a63-drawer-gutter` (6rem) is now a public token too, so a host can read the drawer's gutter instead of the recipe's internal `--a63-drawer-viewport-gutter`, which keeps working.
+
+- [#565](https://github.com/atom63/atom63-design-system/pull/565) [`0e34dbb`](https://github.com/atom63/atom63-design-system/commit/0e34dbbe13ce3ae285d25252584ffb39a066e568) Thanks [@atom63](https://github.com/atom63)! - Export `./package.json`, so tools can read the installed version with `import pkg from '@atom63/<name>/package.json'` or `require.resolve`.
+
+- [#566](https://github.com/atom63/atom63-design-system/pull/566) [`1b08a86`](https://github.com/atom63/atom63-design-system/commit/1b08a86ad7e3064cddf2598a797139911c8ea6ba) Thanks [@atom63](https://github.com/atom63)! - Add four public, read-only elevation levels, `--a63-elevation-1` to `--a63-elevation-4` (resting, raised, floating, lifted), which alias the shadows the components use at each depth and follow the theme, also inside a nested `[data-a63-theme]`. The overlay material (`--a63-overlay-backdrop`, `--a63-overlay-highlight`, `--a63-overlay-border-width`) and `--a63-shadow-color` join them in a new public "elevation" group. Import `@atom63/styles/tokens/elevation` on its own if needed.
+
+- [#568](https://github.com/atom63/atom63-design-system/pull/568) [`e75dfb5`](https://github.com/atom63/atom63-design-system/commit/e75dfb58a5677eb91159235a30907c5eb8eebe16) Thanks [@atom63](https://github.com/atom63)! - The corner ladder is public and read-only: `--radius`, `--radius-2xs` to `--radius-4xl`, `--radius-full` and `--radius-pill`, the values the `rounded-*` utilities read. A corner of your own (`rounded-[calc(var(--radius-md)-2px)]`) no longer reports `internal-token`. "Extend Atom63" documents the tier model for the rest of the Tailwind theme: space, type and faces are public through their utilities and theme functions, while the numbered `--spacing-*` and `--font-family-*` primitives, the `--color-*` palette and `--z-layer-*` stay internal.
+
+- [#562](https://github.com/atom63/atom63-design-system/pull/562) [`859bc74`](https://github.com/atom63/atom63-design-system/commit/859bc741c9e7774642587472dce248b019c9da1f) Thanks [@atom63](https://github.com/atom63)! - Add the spacing hierarchy as a foundation. `--a63-spacing-tight` (4), `-item` (8), `-group` (16), `-section` (24) and `-inset` (16) join the public tier as a read-only `spacing` group, follow density, and are Tailwind spacing keys (`gap-item`, `p-inset`, `space-y-section`). The new Spacing docs page and rule 18 of `atom63 rules` set spacing in two passes: whole steps first, then an optical pass measured ink to ink, with corrections in whole 4px steps so the result still lands on the ladder. The new `atom63 spacing <screenshot.png>` command measures the ink gaps of a screenshot and flags any more than 2px from its step.
+
 ## 0.1.0-beta.4
 
 ### Patch Changes

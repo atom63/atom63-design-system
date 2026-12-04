@@ -1,5 +1,11 @@
 # @atom63/agent
 
+## 0.3.0-beta.2
+
+### Patch Changes
+
+- [#565](https://github.com/atom63/atom63-design-system/pull/565) [`0e34dbb`](https://github.com/atom63/atom63-design-system/commit/0e34dbbe13ce3ae285d25252584ffb39a066e568) Thanks [@atom63](https://github.com/atom63)! - Export `./package.json`, so tools can read the installed version with `import pkg from '@atom63/<name>/package.json'` or `require.resolve`.
+
 ## 0.3.0-beta.1
 
 ### Patch Changes
