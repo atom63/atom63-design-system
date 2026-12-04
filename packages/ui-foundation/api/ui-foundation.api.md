@@ -2714,6 +2714,7 @@ export const dialogVisualArchetypes: readonly ["overlay", "surface", "trigger", 
 
 // @public (undocumented)
 export interface DrawerContract {
+    accessibility: A11yPatternBinding;
     // (undocumented)
     defaultDirection: DrawerDirection;
     // (undocumented)
@@ -2732,6 +2733,9 @@ export interface DrawerContract {
 
 // @public (undocumented)
 export const drawerContract: {
+    accessibility: {
+        pattern: "dialog-modal";
+    };
     defaultDirection: "bottom";
     defaultFooterVariant: "default";
     directions: readonly ["top", "bottom", "left", "right"];
@@ -5446,6 +5450,7 @@ export const separatorVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface SheetContract {
+    accessibility: A11yPatternBinding;
     // (undocumented)
     defaultFooterVariant: SheetFooterVariant;
     // (undocumented)
@@ -5468,6 +5473,9 @@ export interface SheetContract {
 
 // @public (undocumented)
 export const sheetContract: {
+    accessibility: {
+        pattern: "dialog-modal";
+    };
     defaultFooterVariant: "default";
     defaultSide: "inline-end";
     defaultVariant: "default";
