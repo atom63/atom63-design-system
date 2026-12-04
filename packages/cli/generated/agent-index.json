@@ -301,8 +301,8 @@
       },
       {
        "name": "accent",
-       "kind": "enum.case",
-       "declaration": "case accent"
+       "kind": "type.property",
+       "declaration": "static var accent: AtomBadgeTone { get }"
       },
       {
        "name": "danger",
@@ -313,6 +313,11 @@
        "name": "neutral",
        "kind": "enum.case",
        "declaration": "case neutral"
+      },
+      {
+       "name": "primary",
+       "kind": "enum.case",
+       "declaration": "case primary"
       },
       {
        "name": "success",
@@ -1527,7 +1532,7 @@
       {
        "name": "init(title:subtitle:systemImage:badge:badgeTone:showsDisclosure:)",
        "kind": "init",
-       "declaration": "init(title: String, subtitle: String? = nil, systemImage: String, badge: String? = nil, badgeTone: AtomBadgeTone = .accent, showsDisclosure: Bool = false)"
+       "declaration": "init(title: String, subtitle: String? = nil, systemImage: String, badge: String? = nil, badgeTone: AtomBadgeTone = .primary, showsDisclosure: Bool = false)"
       }
      ]
     },
