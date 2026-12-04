@@ -371,6 +371,9 @@
   --a63-inset-row-min-size: calc(var(--a63-space-unit) * 13);
   /* The inline padding between a page's content and the screen edge: 24px, the gutter of a PageTitle bar. */
   --a63-page-gutter: var(--a63-space-6);
+  /* The spacing hierarchy, read by the Steps recipe. */
+  --a63-spacing-tight: var(--a63-space-1);
+  --a63-spacing-item: var(--a63-space-2);
 
   /* Space half steps, type and motion. */
   --a63-space-0_5: 0.125rem;

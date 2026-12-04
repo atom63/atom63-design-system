@@ -73,6 +73,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
   case sectionHeader
   case chip
   case badge
+  case amount
   case avatar
   case asyncImage
   case contentState
@@ -84,6 +85,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
   case toast
   case inform
   case message
+  case steps
 
   var id: Self { self }
 
@@ -99,12 +101,14 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       .toggleGroup, .radioGroup, .slider, .datePicker, .formMessage:
       .forms
     case .card, .widgetCard, .listRow, .valueRow, .listSection, .pageDots, .selectionRow,
-      .disclosureGroup, .sectionHeader, .chip, .badge, .avatar, .asyncImage:
+      .disclosureGroup, .sectionHeader, .chip, .badge, .amount, .avatar, .asyncImage:
       .content
     case .contentState, .notice, .progress, .skeleton, .syncStatus, .pagination, .toast, .inform:
       .feedback
     case .message:
       .content
+    case .steps:
+      .feedback
     }
   }
 
@@ -147,6 +151,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .sectionHeader: "Section header"
     case .chip: "Chip"
     case .badge: "Badge"
+    case .amount: "Amount"
     case .avatar: "Avatar"
     case .asyncImage: "Async image"
     case .contentState: "Content state"
@@ -159,6 +164,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .inform: "Inform"
     case .message:
       "Message"
+    case .steps:
+      "Steps"
     }
   }
 
@@ -201,6 +208,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .sectionHeader: "textformat.size"
     case .chip: "capsule"
     case .badge: "app.badge"
+    case .amount: "dollarsign.circle"
     case .avatar: "person.crop.circle"
     case .asyncImage: "photo"
     case .contentState: "rectangle.slash"
@@ -213,6 +221,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .inform: "megaphone"
     case .message:
       "bubble.left.and.bubble.right"
+    case .steps:
+      "list.number"
     }
   }
 
@@ -292,6 +302,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "Compact, selectable filter action with optional SF Symbol."
     case .badge:
       "Small status or category label across five semantic tones."
+    case .amount:
+      "A money amount in a display role, formatted for the locale, its cents at half size."
     case .avatar:
       "Remote image or deterministic initials fallback with an accessible name."
     case .asyncImage:
@@ -314,6 +326,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "One arbiter decides which messages show: a banner, a dialog, and up to three flyouts, never more than one blocking at a time."
     case .message:
       "Message renders one person-to-person chat message as a directional bubble."
+    case .steps:
+      "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do."
     }
   }
 
@@ -356,6 +370,7 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .sectionHeader: "AtomSectionHeader"
     case .chip: "AtomChip"
     case .badge: "AtomBadge"
+    case .amount: "AtomAmountText"
     case .avatar: "AtomAvatar"
     case .asyncImage: "AtomAsyncImage"
     case .contentState: "AtomContentStateView"
@@ -368,6 +383,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
     case .inform: "atomInform(_:route:store:)"
     case .message:
       "AtomMessage"
+    case .steps:
+      "AtomSteps"
     }
   }
 
@@ -447,6 +464,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "AtomChip(\"Active\", isSelected: filter == .active) {\n  filter = .active\n}"
     case .badge:
       "AtomBadge(\"Synchronized\", tone: .success)"
+    case .amount:
+      "AtomAmountText(13.25, currencyCode: \"USD\", role: .displayLarge, strong: true)"
     case .avatar:
       "AtomAvatar(\n  name: \"You Zhang\",\n  imageURL: profileURL,\n  badge: .dot(accessibilityLabel: \"Online\")\n)"
     case .asyncImage:
@@ -469,6 +488,8 @@ enum CatalogItem: String, CaseIterable, Hashable, Identifiable {
       "ContentView()\n  .atomInform(messages, route: \"/projects\", store: dismissals)"
     case .message:
       "AtomMessage { Text(\"Content\") }"
+    case .steps:
+      "AtomSteps([AtomStep(\"Topic\", state: .done), AtomStep(\"Style\", state: .current)], variant: .labelled)"
     }
   }
 

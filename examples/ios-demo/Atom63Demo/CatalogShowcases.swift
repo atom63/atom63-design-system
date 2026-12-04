@@ -78,6 +78,8 @@ struct CatalogShowcase: View {
       SectionHeaderShowcase()
     case .chip:
       ChipShowcase()
+    case .amount:
+      AmountShowcase()
     case .badge:
       BadgeShowcase()
     case .avatar:
@@ -102,6 +104,8 @@ struct CatalogShowcase: View {
       InformShowcase()
     case .message:
       MessageShowcase()
+    case .steps:
+      StepsShowcase()
     }
   }
 }
@@ -1374,7 +1378,7 @@ private struct ListSectionShowcase: View {
           title: "Face ID",
           systemImage: "faceid",
           badge: "Set Up",
-          badgeTone: .accent,
+          badgeTone: .primary,
           showsDisclosure: true
         )
       }
@@ -1512,11 +1516,32 @@ private struct ChipShowcase: View {
   }
 }
 
+private struct AmountShowcase: View {
+  var body: some View {
+    VStack(alignment: .leading, spacing: AtomTokens.Space.x6) {
+      ShowcaseSection("Raised", subtitle: "The default: cents at half size, raised.") {
+        VStack(alignment: .leading, spacing: AtomTokens.Space.x3) {
+          AtomAmountText(13.25, currencyCode: "USD", role: .displayLarge, strong: true)
+          AtomAmountText(1234.5, currencyCode: "EUR", locale: Locale(identifier: "de_DE"))
+        }
+      }
+      ShowcaseSection("Baseline", subtitle: "Cents at half size, on the baseline.") {
+        VStack(alignment: .leading, spacing: AtomTokens.Space.x3) {
+          AtomAmountText(
+            13.25, currencyCode: "USD", role: .displayLarge, strong: true, fraction: .baseline)
+          AtomAmountText(
+            1234.5, currencyCode: "EUR", fraction: .baseline, locale: Locale(identifier: "de_DE"))
+        }
+      }
+    }
+  }
+}
+
 private struct BadgeShowcase: View {
   var body: some View {
     FlowLayout(spacing: AtomTokens.Space.x2) {
       AtomBadge("Neutral")
-      AtomBadge("Accent", tone: .accent)
+      AtomBadge("Primary", tone: .primary)
       AtomBadge("Success", tone: .success)
       AtomBadge("Warning", tone: .warning)
       AtomBadge("Danger", tone: .danger)
@@ -1867,5 +1892,32 @@ private struct MessageShowcase: View {
 
   private var avatar: some View {
     AtomAvatar(name: "Ada Lovelace", size: 28)
+  }
+}
+
+private struct StepsShowcase: View {
+  private let phases = [
+    AtomStep("Topic", state: .done),
+    AtomStep("Style", state: .done),
+    AtomStep("Render", state: .current),
+    AtomStep("Review", state: .todo),
+    AtomStep("Publish", state: .todo),
+  ]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: AtomTokens.Space.x6) {
+      ShowcaseSection("Segments", subtitle: "One bar per step, under a list row's title.") {
+        AtomSteps(phases)
+      }
+      ShowcaseSection("Labelled", subtitle: "A numbered marker and a label per step.") {
+        AtomSteps(phases, variant: .labelled)
+      }
+      ShowcaseSection("Accent", subtitle: "When the current step is one of the view's accent cues.") {
+        VStack(spacing: AtomTokens.Space.x4) {
+          AtomSteps(phases, tone: .accent)
+          AtomSteps(phases, variant: .labelled, tone: .accent)
+        }
+      }
+    }
   }
 }

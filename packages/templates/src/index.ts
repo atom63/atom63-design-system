@@ -42,6 +42,11 @@ export {
   type FilterBarProps,
 } from './blocks/filter-bar/filter-bar'
 export {
+  type FilterChip,
+  FilterChips,
+  type FilterChipsProps,
+} from './blocks/filter-chips/filter-chips'
+export {
   GettingStartedChecklist,
   type ChecklistStep,
   type GettingStartedChecklistProps,
@@ -90,6 +95,12 @@ export {
   type ReviewDecision,
   type ReviewOutcome,
 } from './pages/media-review-page/media-review-page'
+export {
+  MediaWallPage,
+  type MediaWallPageProps,
+  type WallDay,
+  type WallPicture,
+} from './pages/media-wall-page/media-wall-page'
 export { OnboardingContent, OnboardingPage } from './pages/onboarding-page/onboarding-page'
 export {
   ReadingPage,

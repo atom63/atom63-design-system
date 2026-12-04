@@ -32,6 +32,9 @@
     ]
   },
   "contract": {
+    "accessibility": {
+      "pattern": "dialog-modal"
+    },
     "defaultDirection": "bottom",
     "defaultFooterVariant": "default",
     "directions": {

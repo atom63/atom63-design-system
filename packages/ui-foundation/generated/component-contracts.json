@@ -276,7 +276,64 @@
       "slots": ["amount", "amount-fraction"],
       "states": ["rest"],
       "tokenSlots": [],
-      "visualArchetypes": ["surface"]
+      "visualArchetypes": ["surface"],
+      "intent": {
+        "description": "What an amount is, independent of any platform: its display size and where its fraction sits. On iOS the size is the display role (AtomDisplayRole).",
+        "axes": { "size": ["md", "lg"], "fraction": ["raised", "baseline"] },
+        "platforms": {
+          "web": {
+            "props": {
+              "size": {
+                "list": "sizes",
+                "map": { "md": { "size": "md" }, "lg": { "size": "lg" } },
+                "extensions": {}
+              },
+              "fraction": {
+                "list": "fractions",
+                "map": {
+                  "raised": { "fraction": "raised" },
+                  "baseline": { "fraction": "baseline" }
+                },
+                "extensions": {}
+              }
+            }
+          },
+          "ios": {
+            "props": {
+              "role": {
+                "swiftEnum": "AtomDisplayRole",
+                "map": { "display": { "size": "md" }, "displayLarge": { "size": "lg" } },
+                "extensions": {}
+              },
+              "fraction": {
+                "swiftEnum": "AtomAmountFraction",
+                "map": {
+                  "raised": { "fraction": "raised" },
+                  "baseline": { "fraction": "baseline" }
+                },
+                "extensions": {}
+              }
+            }
+          }
+        }
+      },
+      "crossRenderer": {
+        "foundationAxis": "states",
+        "catalogItem": "amount",
+        "reactRenderer": "Amount",
+        "swiftUIRenderer": "AtomAmountText",
+        "intent": "Show a money amount in a display text role, formatted for the locale, with its fraction at half size, raised or on the baseline.",
+        "parity": "strict",
+        "requiredStates": ["rest"],
+        "sharedOutcomes": ["amount-is-formatted-for-the-locale", "fraction-is-drawn-at-half-size"],
+        "accessibilityOutcomes": ["amount-reads-as-one-label"],
+        "platformAdaptations": {
+          "react": ["Formats with Intl.NumberFormat and draws tabular figures."],
+          "swiftUI": [
+            "Formats with FormatStyle.Currency, draws monospaced digits and scales with Dynamic Type."
+          ]
+        }
+      }
     },
     "animated-check": {
       "source": "packages/ui-foundation/contracts/components/animated-check.json",
@@ -584,7 +641,9 @@
                     "description": "A translucent surface with a hairline, for badges over imagery."
                   },
                   "muted": { "description": "A quieter neutral on the muted surface." },
-                  "accent": { "description": "A neutral on the control hover surface." },
+                  "accent": {
+                    "description": "A neutral on the control hover surface. Not the iOS `accent`, which was the earlier name of `primary`."
+                  },
                   "red": {
                     "description": "A palette hue for a category with no status.",
                     "group": "hue"
@@ -667,14 +726,14 @@
                 "swiftType": "AtomBadgeTone",
                 "map": {
                   "neutral": { "tone": "neutral", "emphasis": "soft" },
-                  "accent": { "tone": "primary", "emphasis": "solid" },
+                  "primary": { "tone": "primary", "emphasis": "solid" },
                   "info": { "tone": "info", "emphasis": "soft" },
                   "success": { "tone": "success", "emphasis": "soft" },
                   "warning": { "tone": "warning", "emphasis": "soft" },
                   "error": { "tone": "error", "emphasis": "soft" }
                 },
                 "extensions": {},
-                "aliases": { "danger": "error" }
+                "aliases": { "accent": "primary", "danger": "error" }
               }
             }
           }
@@ -687,7 +746,7 @@
         "swiftUIRenderer": "AtomBadge",
         "intent": "Communicate a compact label or semantic status alongside primary content.",
         "parity": "strict",
-        "requiredStates": ["neutral", "accent", "success", "warning", "error"],
+        "requiredStates": ["neutral", "primary", "success", "warning", "error"],
         "sharedOutcomes": ["label-remains-readable-without-color", "semantic-tone-retains-meaning"],
         "accessibilityOutcomes": ["text-does-not-rely-on-color"],
         "platformAdaptations": {
@@ -1718,6 +1777,7 @@
       "states": ["closed", "open", "dragging", "snapped"],
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
+      "accessibility": { "pattern": "dialog-modal" },
       "composition": {
         "requiredParts": [
           {
@@ -3332,6 +3392,7 @@
       "states": ["closed", "open", "starting", "ending", "focus-visible"],
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
+      "accessibility": { "pattern": "dialog-modal" },
       "composition": {
         "requiredParts": [
           {
@@ -3610,6 +3671,40 @@
       "states": ["rest"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
+    },
+    "steps": {
+      "source": "packages/ui-foundation/contracts/components/steps.json",
+      "exportName": "stepsContract",
+      "maturity": "preview",
+      "description": "Where a task stands in a short, fixed sequence of steps. Each step is done, current or still to do. `segments` draws one equal bar per step, compact enough for a list row; `labelled` draws a numbered marker and a label per step, for a header. Neutral by default; `tone=\"accent\"` when the current step is one of the view's accent cues.",
+      "axes": [
+        { "name": "variants", "values": ["segments", "labelled"], "default": "segments" },
+        { "name": "stepStates", "values": ["done", "current", "todo"] },
+        { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
+      ],
+      "slots": ["steps", "steps-item", "steps-segment", "steps-marker", "steps-label"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["marker"],
+      "crossRenderer": {
+        "foundationAxis": "states",
+        "catalogItem": "steps",
+        "reactRenderer": "Steps",
+        "swiftUIRenderer": "AtomSteps",
+        "intent": "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
+        "parity": "strict",
+        "requiredStates": ["rest"],
+        "sharedOutcomes": ["content-remains-readable"],
+        "accessibilityOutcomes": ["exposes-content-as-text"],
+        "platformAdaptations": {
+          "react": [
+            "Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."
+          ],
+          "swiftUI": [
+            "Combines the steps into one accessibility element whose label names the position and whose value names the current step."
+          ]
+        }
+      }
     },
     "switch": {
       "source": "packages/ui-foundation/contracts/components/switch.json",

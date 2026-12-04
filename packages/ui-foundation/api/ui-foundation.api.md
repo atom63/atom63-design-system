@@ -2176,7 +2176,7 @@ export const crossRendererContracts: readonly [{
     readonly swiftUIRenderer: "AtomBadge";
     readonly intent: "Communicate a compact label or semantic status alongside primary content.";
     readonly parity: "strict";
-    readonly requiredStates: readonly ["neutral", "accent", "success", "warning", "error"];
+    readonly requiredStates: readonly ["neutral", "primary", "success", "warning", "error"];
     readonly sharedOutcomes: readonly ["label-remains-readable-without-color", "semantic-tone-retains-meaning"];
     readonly accessibilityOutcomes: readonly ["text-does-not-rely-on-color"];
     readonly platformAdaptations: {
@@ -2513,6 +2513,38 @@ export const crossRendererContracts: readonly [{
         readonly swiftUI: readonly ["AtomMessage takes direction, position, time and status; AtomMessageEvent is the centred row. The bubble uses UnevenRoundedRectangle for the joined corners.", "The status icon is an SF Symbol with an accessibility label; the bubble combines its children into one VoiceOver element."];
     };
 }, {
+    readonly id: "amount";
+    readonly foundationContract: "amount";
+    readonly foundationAxis: "states";
+    readonly catalogItem: "amount";
+    readonly reactRenderer: "Amount";
+    readonly swiftUIRenderer: "AtomAmountText";
+    readonly intent: "Show a money amount in a display text role, formatted for the locale, with its fraction at half size, raised or on the baseline.";
+    readonly parity: "strict";
+    readonly requiredStates: readonly ["rest"];
+    readonly sharedOutcomes: readonly ["amount-is-formatted-for-the-locale", "fraction-is-drawn-at-half-size"];
+    readonly accessibilityOutcomes: readonly ["amount-reads-as-one-label"];
+    readonly platformAdaptations: {
+        readonly react: readonly ["Formats with Intl.NumberFormat and draws tabular figures."];
+        readonly swiftUI: readonly ["Formats with FormatStyle.Currency, draws monospaced digits and scales with Dynamic Type."];
+    };
+}, {
+    readonly id: "steps";
+    readonly foundationContract: "steps";
+    readonly foundationAxis: "states";
+    readonly catalogItem: "steps";
+    readonly reactRenderer: "Steps";
+    readonly swiftUIRenderer: "AtomSteps";
+    readonly intent: "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.";
+    readonly parity: "strict";
+    readonly requiredStates: readonly ["rest"];
+    readonly sharedOutcomes: readonly ["content-remains-readable"];
+    readonly accessibilityOutcomes: readonly ["exposes-content-as-text"];
+    readonly platformAdaptations: {
+        readonly react: readonly ["Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."];
+        readonly swiftUI: readonly ["Combines the steps into one accessibility element whose label names the position and whose value names the current step."];
+    };
+}, {
     readonly id: "page-title";
     readonly foundationContract: "page-title";
     readonly foundationAxis: "states";
@@ -2730,6 +2762,7 @@ export const dialogVisualArchetypes: readonly ["overlay", "surface", "trigger", 
 
 // @public (undocumented)
 export interface DrawerContract {
+    accessibility: A11yPatternBinding;
     // (undocumented)
     defaultDirection: DrawerDirection;
     // (undocumented)
@@ -2748,6 +2781,9 @@ export interface DrawerContract {
 
 // @public (undocumented)
 export const drawerContract: {
+    accessibility: {
+        pattern: "dialog-modal";
+    };
     defaultDirection: "bottom";
     defaultFooterVariant: "default";
     directions: readonly ["top", "bottom", "left", "right"];
@@ -5462,6 +5498,7 @@ export const separatorVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface SheetContract {
+    accessibility: A11yPatternBinding;
     // (undocumented)
     defaultFooterVariant: SheetFooterVariant;
     // (undocumented)
@@ -5484,6 +5521,9 @@ export interface SheetContract {
 
 // @public (undocumented)
 export const sheetContract: {
+    accessibility: {
+        pattern: "dialog-modal";
+    };
     defaultFooterVariant: "default";
     defaultSide: "inline-end";
     defaultVariant: "default";
@@ -5998,6 +6038,74 @@ export type StatVisualArchetype = (typeof statVisualArchetypes)[number];
 
 // @public (undocumented)
 export const statVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
+export interface StepsContract {
+    // (undocumented)
+    defaultTone: StepsTone;
+    // (undocumented)
+    defaultVariant: StepsVariant;
+    // (undocumented)
+    slots: readonly StepsSlot[];
+    // (undocumented)
+    states: readonly StepsState[];
+    // (undocumented)
+    stepStates: readonly StepState[];
+    // (undocumented)
+    tones: readonly StepsTone[];
+    // (undocumented)
+    variants: readonly StepsVariant[];
+    // (undocumented)
+    visualArchetypes: readonly StepsVisualArchetype[];
+}
+
+// @public (undocumented)
+export const stepsContract: {
+    defaultVariant: "segments";
+    defaultTone: "neutral";
+    variants: readonly ["segments", "labelled"];
+    stepStates: readonly ["done", "current", "todo"];
+    tones: readonly ["neutral", "accent"];
+    slots: readonly ["steps", "steps-item", "steps-segment", "steps-marker", "steps-label"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["marker"];
+};
+
+// @public (undocumented)
+export type StepsSlot = (typeof stepsSlots)[number];
+
+// @public (undocumented)
+export const stepsSlots: readonly ["steps", "steps-item", "steps-segment", "steps-marker", "steps-label"];
+
+// @public (undocumented)
+export type StepsState = (typeof stepsStates)[number];
+
+// @public (undocumented)
+export const stepsStates: readonly ["rest"];
+
+// @public (undocumented)
+export const stepsStepStates: readonly ["done", "current", "todo"];
+
+// @public (undocumented)
+export type StepState = (typeof stepsStepStates)[number];
+
+// @public (undocumented)
+export type StepsTone = (typeof stepsTones)[number];
+
+// @public (undocumented)
+export const stepsTones: readonly ["neutral", "accent"];
+
+// @public (undocumented)
+export type StepsVariant = (typeof stepsVariants)[number];
+
+// @public (undocumented)
+export const stepsVariants: readonly ["segments", "labelled"];
+
+// @public (undocumented)
+export type StepsVisualArchetype = (typeof stepsVisualArchetypes)[number];
+
+// @public (undocumented)
+export const stepsVisualArchetypes: readonly ["marker"];
 
 // @public (undocumented)
 export type Surface = (typeof surfaces)[number];
@@ -6833,7 +6941,7 @@ export const visualArchetypes: {
         readonly id: "marker";
         readonly label: "Markers and keycaps";
         readonly description: "Compact presentational labels, statuses, and keyboard hints.";
-        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator"];
+        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator", "Steps"];
         readonly contracts: readonly ["marker"];
     };
     readonly trigger: {

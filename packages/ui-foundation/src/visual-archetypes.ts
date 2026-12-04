@@ -89,7 +89,7 @@ export const visualArchetypes = {
     id: 'marker',
     label: 'Markers and keycaps',
     description: 'Compact presentational labels, statuses, and keyboard hints.',
-    components: ['Avatar', 'Badge', 'Kbd', 'ChatTypingIndicator'],
+    components: ['Avatar', 'Badge', 'Kbd', 'ChatTypingIndicator', 'Steps'],
     contracts: ['marker'],
   },
   trigger: {

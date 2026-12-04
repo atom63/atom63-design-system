@@ -44,6 +44,10 @@ export interface UILabels {
   slideOf: (index: number, count: number) => string
   /** The CarouselDots group. */
   slides: string
+  /** Hidden text after a done step in Steps. */
+  stepDone: string
+  /** The Steps list, from the zero-based index of the current step and the count. */
+  stepOf: (index: number, count: number) => string
   /** SidebarTrigger and SidebarRail. */
   toggleSidebar: string
 }
@@ -67,6 +71,8 @@ export const defaultUILabels: UILabels = {
   showSuggestions: 'Show suggestions',
   slideOf: (index, count) => `Slide ${index + 1} of ${count}`,
   slides: 'Slides',
+  stepDone: 'done',
+  stepOf: (index, count) => `Step ${index + 1} of ${count}`,
   toggleSidebar: 'Toggle Sidebar',
 }
 

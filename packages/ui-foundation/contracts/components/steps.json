@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "steps",
+  "maturity": "preview",
+  "description": "Where a task stands in a short, fixed sequence of steps. Each step is done, current or still to do. `segments` draws one equal bar per step, compact enough for a list row; `labelled` draws a numbered marker and a label per step, for a header. Neutral by default; `tone=\"accent\"` when the current step is one of the view's accent cues.",
+  "lists": {
+    "variants": ["segments", "labelled"],
+    "stepStates": {
+      "values": ["done", "current", "todo"],
+      "typeName": "StepState"
+    },
+    "tones": ["neutral", "accent"],
+    "slots": ["steps", "steps-item", "steps-segment", "steps-marker", "steps-label"],
+    "states": ["rest"],
+    "visualArchetypes": ["marker"]
+  },
+  "contract": {
+    "defaultVariant": "segments",
+    "defaultTone": "neutral",
+    "variants": {
+      "$ref": "#/lists/variants"
+    },
+    "stepStates": {
+      "$ref": "#/lists/stepStates"
+    },
+    "tones": {
+      "$ref": "#/lists/tones"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  },
+  "crossRenderer": {
+    "foundationAxis": "states",
+    "catalogItem": "steps",
+    "reactRenderer": "Steps",
+    "swiftUIRenderer": "AtomSteps",
+    "intent": "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
+    "parity": "strict",
+    "requiredStates": ["rest"],
+    "sharedOutcomes": ["content-remains-readable"],
+    "accessibilityOutcomes": ["exposes-content-as-text"],
+    "platformAdaptations": {
+      "react": [
+        "Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."
+      ],
+      "swiftUI": [
+        "Combines the steps into one accessibility element whose label names the position and whose value names the current step."
+      ]
+    }
+  }
+}

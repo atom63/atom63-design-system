@@ -227,6 +227,47 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "media-wall-page",
+      "type": "registry:page",
+      "title": "Media wall page",
+      "description": "Every picture in a collection, newest first and grouped by day: a large title, search and single-choice filter chips, a grid of pictures that open in a lightbox, and more loading as the page scrolls. Covers loading, empty, no-results and load-error states.",
+      "dependencies": [
+        "@atom63/ui-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://system.atom63.io/r/empty-state.json",
+        "https://system.atom63.io/r/filter-chips.json"
+      ],
+      "categories": [
+        "media"
+      ],
+      "meta": {
+        "readiness": "ready",
+        "tags": [
+          "gallery",
+          "pictures",
+          "photos",
+          "grid",
+          "wall",
+          "lightbox",
+          "filter",
+          "search",
+          "infinite scroll",
+          "phone"
+        ]
+      },
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
+      "files": [
+        {
+          "path": "templates/pages/media-wall-page/media-wall-page.tsx",
+          "type": "registry:page",
+          "target": "@components/atom63/pages/media-wall-page/media-wall-page.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "onboarding-page",
       "type": "registry:page",
       "title": "Onboarding page",
@@ -661,6 +702,41 @@
           "path": "templates/blocks/filter-bar/filter-bar.tsx",
           "type": "registry:component",
           "target": "@components/atom63/blocks/filter-bar/filter-bar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "filter-chips",
+      "type": "registry:block",
+      "title": "Filter chips",
+      "description": "A single-choice row of filter pills over a collection (All, Photos, Videos), with an optional count on each. It scrolls sideways when it does not fit, so it stays one row on a phone.",
+      "dependencies": [
+        "@atom63/ui-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "collections"
+      ],
+      "meta": {
+        "readiness": "ready",
+        "tags": [
+          "filter",
+          "chips",
+          "pills",
+          "categories",
+          "tabs",
+          "segments",
+          "scroll",
+          "phone"
+        ]
+      },
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
+      "files": [
+        {
+          "path": "templates/blocks/filter-chips/filter-chips.tsx",
+          "type": "registry:component",
+          "target": "@components/atom63/blocks/filter-chips/filter-chips.tsx"
         }
       ]
     },
