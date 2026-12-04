@@ -1718,6 +1718,7 @@
       "states": ["closed", "open", "dragging", "snapped"],
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
+      "accessibility": { "pattern": "dialog-modal" },
       "composition": {
         "requiredParts": [
           {
@@ -3304,6 +3305,7 @@
       "states": ["closed", "open", "starting", "ending", "focus-visible"],
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
+      "accessibility": { "pattern": "dialog-modal" },
       "composition": {
         "requiredParts": [
           {

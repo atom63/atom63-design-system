@@ -34,6 +34,9 @@
     ]
   },
   "contract": {
+    "accessibility": {
+      "pattern": "dialog-modal"
+    },
     "defaultFooterVariant": "default",
     "defaultSide": "inline-end",
     "defaultVariant": "default",

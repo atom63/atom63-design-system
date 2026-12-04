@@ -71,6 +71,7 @@ describe('component contract docs', () => {
     const tabs = getComponentContractDoc('tabs')
 
     expect(tabs?.accessibility).toEqual({
+      id: 'tabs',
       knownGaps: [],
       name: 'Tabs',
       options: [['activation', 'manual']],

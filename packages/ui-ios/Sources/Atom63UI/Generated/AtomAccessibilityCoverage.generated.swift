@@ -10,9 +10,11 @@ enum AtomAccessibilityCoverage {
     "alert-dialog": "alertdialog",
     "checkbox": "checkbox",
     "dialog": "dialog-modal",
+    "drawer": "dialog-modal",
     "dropdown-menu": "menu-button",
     "radio": "radio",
     "select": "combobox-select-only",
+    "sheet": "dialog-modal",
     "switch": "switch",
     "tabs": "tabs",
   ]

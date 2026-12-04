@@ -15,10 +15,12 @@ import {
   alertDialogContract,
   checkboxContract,
   dialogContract,
+  drawerContract,
   dropdownMenuContract,
   getA11yPattern,
   radioContract,
   selectContract,
+  sheetContract,
   switchContract,
   tabsContract,
 } from '@atom63/ui-foundation'
@@ -119,15 +121,13 @@ const bindings: Binding[] = [
   },
   {
     exportName: 'sheetContract',
-    contract: { accessibility: { pattern: 'dialog-modal' } },
+    contract: sheetContract,
     stories: [{ module: sheetStories, name: 'Playground', names: { trigger: 'Open sheet' } }],
-    webOnly: true,
   },
   {
     exportName: 'drawerContract',
-    contract: { accessibility: { pattern: 'dialog-modal' } },
+    contract: drawerContract,
     stories: [{ module: drawerStories, name: 'Playground', names: { trigger: 'Open drawer' } }],
-    webOnly: true,
   },
   {
     exportName: 'commandContract',

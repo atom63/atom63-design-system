@@ -15,6 +15,7 @@ import {
   type ComponentCatalogItem,
 } from '../lib/component-catalog'
 import { getComponentDoc } from '../lib/component-docs'
+import { ComponentAccessibilitySection } from './component-accessibility-section'
 import { ComponentContractSection } from './component-contract-section'
 import { ComponentGuidanceSection } from './component-guidance'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
@@ -306,6 +307,8 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
       </Ul>
 
       <ComponentGuidanceSection slug={componentSlug} />
+
+      <ComponentAccessibilitySection componentSlug={componentSlug} />
 
       <ComponentContractSection componentSlug={componentSlug} />
 
