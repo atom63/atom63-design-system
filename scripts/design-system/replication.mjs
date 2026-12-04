@@ -322,7 +322,18 @@ async function judge(screen) {
       lastError = error
     }
   }
-  throw new Error(`The visual judge failed for ${screen.id}: ${lastError}`)
+  throw new Error(judgeFailure(lastError))
+}
+
+/** The reason a judge run failed, in one line: the CLI's own message when its JSON says why. */
+function judgeFailure(error) {
+  try {
+    const envelope = JSON.parse(error?.stdout ?? '')
+    if (envelope.is_error && envelope.result) return String(envelope.result).split('\n')[0]
+  } catch {
+    // Not JSON: fall back to the process error below.
+  }
+  return String(error?.message ?? error).split('\n')[0]
 }
 
 if (args.judge) {
@@ -330,7 +341,13 @@ if (args.judge) {
   await Promise.all(
     screens.map(async screen => {
       screen.judge = []
-      for (let run = 0; run < runs; run++) screen.judge.push(await judge(screen))
+      try {
+        for (let run = 0; run < runs; run++) screen.judge.push(await judge(screen))
+      } catch (error) {
+        // Keep the structural scores and screenshots: report the judge as failed instead of losing the run.
+        screen.judgeError = error.message
+        console.error(`The visual judge failed for ${screen.id}: ${error.message}`)
+      }
     })
   )
 }
@@ -364,6 +381,10 @@ for (const screen of screens) {
     screen.score.visualSpread = Math.max(...totals) - Math.min(...totals)
   }
   screen.verdict = meetsThresholds(screen.score, thresholds)
+  if (screen.judgeError) {
+    // The visual score was asked for and is missing: the screen cannot be said to meet the bar.
+    screen.verdict = { pass: false, reasons: [...screen.verdict.reasons, 'visual judge failed'] }
+  }
 }
 
 const date = new Date().toISOString().slice(0, 10)
@@ -382,13 +403,15 @@ lines.push(
   '| Screen | Escapes | Visual | Fidelity | Gaps | axe | LOC | Components | System share | Meets thresholds |'
 )
 lines.push('| --- | --: | --: | --: | --: | --: | --: | --: | --: | --- |')
-const visualCell = score =>
-  score.visual === undefined
-    ? '–'
-    : `${score.visual}${score.visualSpread ? ` ±${score.visualSpread / 2}` : ''}`
+const visualCell = (score, judgeError) =>
+  judgeError
+    ? 'judge failed'
+    : score.visual === undefined
+      ? '–'
+      : `${score.visual}${score.visualSpread ? ` ±${score.visualSpread / 2}` : ''}`
 for (const screen of screens) {
   lines.push(
-    `| ${screen.reference.title} | ${screen.score.escapeCount} | ${visualCell(screen.score)} | ${percent(screen.score.fidelity)} | ${screen.source.gaps.length} | ${screen.score.axe} | ${screen.source.loc} | ${screen.source.components} | ${screen.source.share === null ? '–' : percent(screen.source.share)} | ${screen.verdict.pass ? 'yes' : `no: ${screen.verdict.reasons.join(', ')}`} |`
+    `| ${screen.reference.title} | ${screen.score.escapeCount} | ${visualCell(screen.score, screen.judgeError)} | ${percent(screen.score.fidelity)} | ${screen.source.gaps.length} | ${screen.score.axe} | ${screen.source.loc} | ${screen.source.components} | ${screen.source.share === null ? '–' : percent(screen.source.share)} | ${screen.verdict.pass ? 'yes' : `no: ${screen.verdict.reasons.join(', ')}`} |`
   )
 }
 const total = key => screens.reduce((sum, screen) => sum + screen.score[key], 0)
@@ -440,6 +463,7 @@ for (const screen of screens) {
     for (const issue of screen.judge[0].issues) lines.push(`- ${issue}`)
     lines.push('')
   }
+  if (screen.judgeError) lines.push(`**Visual judge failed:** ${screen.judgeError}`, '')
   const axeIds = [...new Set(screen.renders.flatMap(render => render.axe.map(entry => entry.id)))]
   if (axeIds.length) lines.push(`**axe:** ${axeIds.join(', ')}`, '')
   const errors = [...new Set(screen.renders.flatMap(render => render.errors))]
