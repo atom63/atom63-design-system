@@ -1,5 +1,15 @@
 # @atom63/mdx
 
+## 0.4.0-beta.25
+
+### Patch Changes
+
+- [#565](https://github.com/atom63/atom63-design-system/pull/565) [`0e34dbb`](https://github.com/atom63/atom63-design-system/commit/0e34dbbe13ce3ae285d25252584ffb39a066e568) Thanks [@atom63](https://github.com/atom63)! - Export `./package.json`, so tools can read the installed version with `import pkg from '@atom63/<name>/package.json'` or `require.resolve`.
+
+- [#563](https://github.com/atom63/atom63-design-system/pull/563) [`4ae2452`](https://github.com/atom63/atom63-design-system/commit/4ae2452def821fb3d0b10bb8cef390860f62921d) Thanks [@atom63](https://github.com/atom63)! - Widen the `@atom63/ui-react` peer range to `^0.2.0-beta.29` instead of the release each package was built against, so moving ui-react's dist-tags back to an earlier beta no longer leaves an unmeetable peer.
+- Updated dependencies [[`9be7715`](https://github.com/atom63/atom63-design-system/commit/9be77158657e3e90f59e1f8547f00fa48905e10b), [`862b0c2`](https://github.com/atom63/atom63-design-system/commit/862b0c26a709ecd57306db42d89e4d3e34be60d0), [`67fe35d`](https://github.com/atom63/atom63-design-system/commit/67fe35d2a49809a8897d5c3e2b4e4dabaf904092), [`85c850b`](https://github.com/atom63/atom63-design-system/commit/85c850b5b741f8c77ba2c9262761effb7fcbc88d), [`6a2887c`](https://github.com/atom63/atom63-design-system/commit/6a2887cde677e1d28b37c9948e9aebe1d1149886), [`0e34dbb`](https://github.com/atom63/atom63-design-system/commit/0e34dbbe13ce3ae285d25252584ffb39a066e568), [`50c5ad6`](https://github.com/atom63/atom63-design-system/commit/50c5ad6ca66f91102ffdf2371f374a0bb9b1c616), [`50c5ad6`](https://github.com/atom63/atom63-design-system/commit/50c5ad6ca66f91102ffdf2371f374a0bb9b1c616), [`1b08a86`](https://github.com/atom63/atom63-design-system/commit/1b08a86ad7e3064cddf2598a797139911c8ea6ba), [`e75dfb5`](https://github.com/atom63/atom63-design-system/commit/e75dfb58a5677eb91159235a30907c5eb8eebe16), [`859bc74`](https://github.com/atom63/atom63-design-system/commit/859bc741c9e7774642587472dce248b019c9da1f)]:
+  - @atom63/styles@0.1.0-beta.22
+
 ## 0.4.0-beta.24
 
 ### Patch Changes

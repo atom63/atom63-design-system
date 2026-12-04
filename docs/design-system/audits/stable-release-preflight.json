@@ -10,19 +10,19 @@
   "packages": [
     {
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.21",
+      "version": "0.1.0-beta.22",
       "prerelease": true,
       "private": false
     },
     {
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.19",
+      "version": "0.2.0-beta.20",
       "prerelease": true,
       "private": false
     },
     {
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.32",
+      "version": "0.2.0-beta.33",
       "prerelease": true,
       "private": false
     }

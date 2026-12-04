@@ -1,5 +1,13 @@
 # @atom63/inform
 
+## 0.2.0-beta.17
+
+### Patch Changes
+
+- [#565](https://github.com/atom63/atom63-design-system/pull/565) [`0e34dbb`](https://github.com/atom63/atom63-design-system/commit/0e34dbbe13ce3ae285d25252584ffb39a066e568) Thanks [@atom63](https://github.com/atom63)! - Export `./package.json`, so tools can read the installed version with `import pkg from '@atom63/<name>/package.json'` or `require.resolve`.
+
+- [#563](https://github.com/atom63/atom63-design-system/pull/563) [`4ae2452`](https://github.com/atom63/atom63-design-system/commit/4ae2452def821fb3d0b10bb8cef390860f62921d) Thanks [@atom63](https://github.com/atom63)! - Widen the `@atom63/ui-react` peer range to `^0.2.0-beta.29` instead of the release each package was built against, so moving ui-react's dist-tags back to an earlier beta no longer leaves an unmeetable peer.
+
 ## 0.2.0-beta.16
 
 ### Patch Changes
