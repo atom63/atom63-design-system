@@ -52,9 +52,7 @@ export function FilterChips({
         {chips.map(chip => (
           <ToggleGroupItem key={chip.value} value={chip.value}>
             {chip.label}
-            {chip.count === undefined ? null : (
-              <span className="tabular-nums">{chip.count}</span>
-            )}
+            {chip.count === undefined ? null : <span className="tabular-nums">{chip.count}</span>}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
