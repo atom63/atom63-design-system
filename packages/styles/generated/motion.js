@@ -32,3 +32,32 @@ export const MOTION_CSS = Object.freeze({
     overlay: 'var(--a63-motion-ease-overlay)',
   }),
 })
+
+/** Springs in Motion's shape: { type: 'spring', visualDuration, bounce }. SwiftUI: AtomTokens.Motion.Spring. */
+export const MOTION_SPRING = Object.freeze({
+  /** A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. Settles fast, no overshoot. */
+  snappy: Object.freeze({ type: 'spring', visualDuration: 0.25, bounce: 0 }),
+  /** A panel, sheet or layout change, and a released drag. Matches the overlay duration, no overshoot. */
+  smooth: Object.freeze({ type: 'spring', visualDuration: 0.45, bounce: 0 }),
+  /** A playful arrival that should feel physical: a dock item, a carousel slide, a sticker dropped in place. Use sparingly. */
+  bouncy: Object.freeze({ type: 'spring', visualDuration: 0.45, bounce: 0.2 }),
+})
+
+/** Tween transitions in Motion's shape: duration in seconds and a cubic-bezier ease. */
+export const MOTION_TRANSITION = Object.freeze({
+  fast: Object.freeze({ duration: 0.15, ease: MOTION_EASE.standard }),
+  normal: Object.freeze({ duration: 0.25, ease: MOTION_EASE.standard }),
+  slow: Object.freeze({ duration: 0.5, ease: MOTION_EASE.emphasized }),
+  overlay: Object.freeze({ duration: 0.45, ease: MOTION_EASE.overlay }),
+})
+
+/** The transition to use under prefers-reduced-motion: no movement. */
+export const MOTION_REDUCED = Object.freeze({ duration: 0 })
+
+/**
+ * Returns `transition`, or MOTION_REDUCED when `reducedMotion` is true. Pass the
+ * value of Motion's useReducedMotion() or a matchMedia('(prefers-reduced-motion: reduce)') check.
+ */
+export function motionTransition(transition, reducedMotion) {
+  return reducedMotion ? MOTION_REDUCED : transition
+}

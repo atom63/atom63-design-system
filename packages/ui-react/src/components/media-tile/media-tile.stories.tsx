@@ -70,6 +70,37 @@ export const Presets: Story = {
   },
 }
 
+/** Action tiles: `onActivate` makes each tile a plain button that applies a swatch, with no chosen state. */
+export const ActionTiles: Story = {
+  render: () => {
+    const [applied, setApplied] = useState('None yet')
+    return (
+      <div style={{ display: 'grid', gap: 8, inlineSize: '22rem' }}>
+        <div
+          style={{
+            display: 'grid',
+            gap: 8,
+            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+          }}
+        >
+          {presets.map(preset => (
+            <MediaTile
+              key={preset.id}
+              label={preset.label}
+              media={<Swatch hue={preset.hue} />}
+              onActivate={() => setApplied(preset.label)}
+              size="sm"
+            />
+          ))}
+        </div>
+        <p aria-live="polite" style={{ color: 'var(--a63-text-secondary)', fontSize: 13 }}>
+          Applied: {applied}
+        </p>
+      </div>
+    )
+  },
+}
+
 /** A contact sheet: portrait pictures, a second line and an action beside the caption. */
 export const ContactSheet: Story = {
   render: () => {

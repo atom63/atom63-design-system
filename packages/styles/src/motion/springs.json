@@ -1,0 +1,20 @@
+{
+  "$description": "The public springs, for JS animation (Motion) and SwiftUI. CSS has no spring, so these are not DTCG tokens; generate-motion.mjs and the Swift token generator read this file. Each spring is a perceived duration in seconds and a bounce from 0 (no overshoot) to 1, the parameters Motion's { type: 'spring', visualDuration, bounce } and SwiftUI's .spring(duration:bounce:) share.",
+  "springs": {
+    "snappy": {
+      "duration": 0.25,
+      "bounce": 0,
+      "description": "A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. Settles fast, no overshoot."
+    },
+    "smooth": {
+      "duration": 0.45,
+      "bounce": 0,
+      "description": "A panel, sheet or layout change, and a released drag. Matches the overlay duration, no overshoot."
+    },
+    "bouncy": {
+      "duration": 0.45,
+      "bounce": 0.2,
+      "description": "A playful arrival that should feel physical: a dock item, a carousel slide, a sticker dropped in place. Use sparingly."
+    }
+  }
+}
