@@ -286,6 +286,12 @@ if (motionDurations.length + motionEases.length !== Object.keys(motionGroup.toke
   throw new Error('The public motion group holds a token that is neither a duration nor a curve')
 }
 
+/* The public springs, from @atom63/styles src/motion/springs.json (the same file MOTION_SPRING is generated from). */
+const motionSprings = Object.entries(
+  JSON.parse(await readFile(resolve(packageRoot, '../styles/src/motion/springs.json'), 'utf8'))
+    .springs
+)
+
 /** The :root value of a token, following `var()` aliases. */
 function resolvedValue(name, seen = new Set()) {
   if (seen.has(name)) throw new Error(`Circular reference resolving --${name}`)
@@ -572,6 +578,12 @@ ${motionDurations.map(([name, ms]) => `            /// --a63-motion-duration-${n
         /// The public curves (\`--a63-motion-ease-*\`) as cubic-bezier control points.
         public enum Ease {
 ${motionEases.map(([name, points]) => `            /// --a63-motion-ease-${name}\n            public static let ${name}: (Double, Double, Double, Double) = (${points.join(', ')})`).join('\n')}
+        }
+
+        /// The public springs (\`MOTION_SPRING\` in \`@atom63/styles/motion\`). They do not
+        /// follow Reduce Motion; check \`accessibilityReduceMotion\` at the call site.
+        public enum Spring {
+${motionSprings.map(([name, spring]) => `            /// ${spring.description}\n            public static let ${name}: Animation = .spring(duration: ${spring.duration}, bounce: ${spring.bounce})`).join('\n')}
         }
     }
 

@@ -63,6 +63,24 @@ const reduce = useReducedMotion()
 
 Numbers do not follow reduced motion as the custom properties do, so check it yourself. Where the animation runs in CSS, pass `MOTION_CSS.duration.normal` (the `var()` string) instead.
 
+The same module has the transitions ready to pass to Motion, and three springs:
+
+```tsx
+import { MOTION_SPRING, MOTION_TRANSITION, motionTransition } from '@atom63/styles/motion'
+
+const reduce = useReducedMotion()
+<motion.div layout transition={motionTransition(MOTION_SPRING.snappy, reduce)} />
+<motion.li animate={{ opacity: 1 }} transition={motionTransition(MOTION_TRANSITION.normal, reduce)} />
+```
+
+| Spring | Duration | Bounce | Use it for |
+| --- | --- | --- | --- |
+| `snappy` | 0.25s | 0 | A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. |
+| `smooth` | 0.45s | 0 | A panel, sheet or layout change, and a released drag. |
+| `bouncy` | 0.45s | 0.2 | A playful arrival that should feel physical, such as a dock item or a carousel slide. Use it sparingly. |
+
+`MOTION_TRANSITION` has `fast`, `normal` and `slow` with the matching curve, and `overlay`. `motionTransition(transition, reduce)` returns `{ duration: 0 }` when `reduce` is true. In SwiftUI the springs are `AtomTokens.Motion.Spring.snappy`, `.smooth` and `.bouncy`, built with `.spring(duration:bounce:)`, the same two numbers Motion's `visualDuration` and `bounce` take.
+
 ### Easing curves
 
 Six raw curves ship for general use. Four semantic curves (`standard`, `emphasized`, `overlay`, and `scrim`) sit above them for recipe intent:

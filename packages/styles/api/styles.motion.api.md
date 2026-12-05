@@ -37,10 +37,40 @@ export const MOTION_EASE: {
 };
 
 // @public (undocumented)
+export const MOTION_REDUCED: { readonly duration: 0 };
+
+// @public (undocumented)
+export const MOTION_SPRING: {
+    readonly snappy: { readonly type: 'spring'; readonly visualDuration: 0.25; readonly bounce: 0 }
+    readonly smooth: { readonly type: 'spring'; readonly visualDuration: 0.45; readonly bounce: 0 }
+    readonly bouncy: { readonly type: 'spring'; readonly visualDuration: 0.45; readonly bounce: 0.2 }
+};
+
+// @public (undocumented)
+export const MOTION_TRANSITION: {
+    readonly fast: { readonly duration: 0.15; readonly ease: readonly [0.2, 0, 0, 1] }
+    readonly normal: { readonly duration: 0.25; readonly ease: readonly [0.2, 0, 0, 1] }
+    readonly slow: { readonly duration: 0.5; readonly ease: readonly [0.3, 0, 0, 1] }
+    readonly overlay: { readonly duration: 0.45; readonly ease: readonly [0.22, 1, 0.36, 1] }
+};
+
+// @public (undocumented)
 export type MotionDuration = keyof typeof MOTION_DURATION_MS
 
 // @public (undocumented)
 export type MotionEase = keyof typeof MOTION_EASE
+
+// @public (undocumented)
+export type MotionSpring = keyof typeof MOTION_SPRING
+
+// @public (undocumented)
+export type MotionTransition = keyof typeof MOTION_TRANSITION
+
+// @public (undocumented)
+export function motionTransition<T>(
+transition: T,
+reducedMotion: boolean | null | undefined
+): T | typeof MOTION_REDUCED
 
 // (No @packageDocumentation comment for this package)
 

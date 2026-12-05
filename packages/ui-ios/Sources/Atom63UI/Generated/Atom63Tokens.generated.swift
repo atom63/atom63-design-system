@@ -375,6 +375,17 @@ public enum AtomTokens {
             /// --a63-motion-ease-overlay
             public static let overlay: (Double, Double, Double, Double) = (0.22, 1, 0.36, 1)
         }
+
+        /// The public springs (`MOTION_SPRING` in `@atom63/styles/motion`). They do not
+        /// follow Reduce Motion; check `accessibilityReduceMotion` at the call site.
+        public enum Spring {
+            /// A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. Settles fast, no overshoot.
+            public static let snappy: Animation = .spring(duration: 0.25, bounce: 0)
+            /// A panel, sheet or layout change, and a released drag. Matches the overlay duration, no overshoot.
+            public static let smooth: Animation = .spring(duration: 0.45, bounce: 0)
+            /// A playful arrival that should feel physical: a dock item, a carousel slide, a sticker dropped in place. Use sparingly.
+            public static let bouncy: Animation = .spring(duration: 0.45, bounce: 0.2)
+        }
     }
 
     /// Gradient stops that are not colors of AtomThemeColors (AtomGradients.swift).

@@ -30,5 +30,27 @@ export declare const MOTION_CSS: {
   }
 }
 
+export declare const MOTION_SPRING: {
+  readonly snappy: { readonly type: 'spring'; readonly visualDuration: 0.25; readonly bounce: 0 }
+  readonly smooth: { readonly type: 'spring'; readonly visualDuration: 0.45; readonly bounce: 0 }
+  readonly bouncy: { readonly type: 'spring'; readonly visualDuration: 0.45; readonly bounce: 0.2 }
+}
+
+export declare const MOTION_TRANSITION: {
+  readonly fast: { readonly duration: 0.15; readonly ease: readonly [0.2, 0, 0, 1] }
+  readonly normal: { readonly duration: 0.25; readonly ease: readonly [0.2, 0, 0, 1] }
+  readonly slow: { readonly duration: 0.5; readonly ease: readonly [0.3, 0, 0, 1] }
+  readonly overlay: { readonly duration: 0.45; readonly ease: readonly [0.22, 1, 0.36, 1] }
+}
+
+export declare const MOTION_REDUCED: { readonly duration: 0 }
+
+export declare function motionTransition<T>(
+  transition: T,
+  reducedMotion: boolean | null | undefined
+): T | typeof MOTION_REDUCED
+
 export type MotionDuration = keyof typeof MOTION_DURATION_MS
 export type MotionEase = keyof typeof MOTION_EASE
+export type MotionSpring = keyof typeof MOTION_SPRING
+export type MotionTransition = keyof typeof MOTION_TRANSITION
