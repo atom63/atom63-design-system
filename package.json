@@ -105,7 +105,9 @@
       "lucide-react": "1.78.0",
       "react-hook-form": "7.92.0",
       "@base-ui/react": "1.6.0",
-      "geist>next": "-"
+      "geist>next": "-",
+      "cross-spawn@>=7.0.0 <7.1.1": "^7.1.2",
+      "minimatch@>=11.0.0 <11.0.10": "^11.0.10"
     }
   }
 }
