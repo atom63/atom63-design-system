@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "Atom63UI",
-  "symbolCount": 719,
+  "symbolCount": 723,
   "symbols": [
     {
       "id": "s:8Atom63UI10AtomAmountV",
@@ -1331,6 +1331,34 @@
       "kind": "swift.type.property",
       "path": "AtomTokens.Motion.fast",
       "declaration": "static let fast: Double",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
+      "kind": "swift.enum",
+      "path": "AtomTokens.Motion.Spring",
+      "declaration": "enum Spring",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6bouncy7SwiftUI9AnimationVvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Motion.Spring.bouncy",
+      "declaration": "static let bouncy: Animation",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6smooth7SwiftUI9AnimationVvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Motion.Spring.smooth",
+      "declaration": "static let smooth: Animation",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6snappy7SwiftUI9AnimationVvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Motion.Spring.snappy",
+      "declaration": "static let snappy: Animation",
       "source": "Generated/Atom63Tokens.generated.swift"
     },
     {
@@ -6026,6 +6054,26 @@
     {
       "source": "s:8Atom63UI10AtomTokensO6MotionO4fastSdvpZ",
       "target": "s:8Atom63UI10AtomTokensO6MotionO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
+      "target": "s:8Atom63UI10AtomTokensO6MotionO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6bouncy7SwiftUI9AnimationVvpZ",
+      "target": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6smooth7SwiftUI9AnimationVvpZ",
+      "target": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6snappy7SwiftUI9AnimationVvpZ",
+      "target": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
       "kind": "memberOf"
     },
     {
