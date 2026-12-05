@@ -125,9 +125,11 @@ if (added.length > 0) {
       .map(v => v.line)
     const nearest =
       rule === 'internal-token'
-        ? nearestPublicToken(match, manifest.entries, manifest.publicTier)
+        ? nearestPublicToken(match, manifest.entries, manifest.publicTier, {
+            forWrite: match.endsWith(':'),
+          })
         : null
-    const hint = nearest ? `  (closest public token: ${nearest})` : ''
+    const hint = nearest ? `  (same value as the public ${nearest})` : ''
     process.stderr.write(`  ${file}:${lines.join(',')}  ${rule}  ${match}${hint}\n`)
   }
 }

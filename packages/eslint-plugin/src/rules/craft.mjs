@@ -4,7 +4,7 @@
  * JS linter reads CSS.
  */
 import { defineRule } from '../lib/define.mjs'
-import { nearestPublic } from '../lib/data.mjs'
+import { publicSuggestion } from '../lib/suggest.mjs'
 import { craftOf } from '../lib/scans.mjs'
 
 /** @param {string} craftRule @param {(match: string) => Record<string, string>} [data] */
@@ -63,16 +63,40 @@ export const tokenRole = defineRule({
   find: fromCraft('token-role'),
 })
 
+/**
+ * Findings for an internal-token rule, with a fix where a public token has the
+ * same value. Only reads are fixed: setting the public token in place of the
+ * internal one would reach every component that reads it.
+ * @param {string} craftRule
+ * @param {string} fallback
+ */
+const internalFindings = (craftRule, fallback) => sourceCode => {
+  const seen = new Map()
+  return craftOf(sourceCode)
+    .filter(violation => violation.rule === craftRule)
+    .map(violation => {
+      const { hint, exact } = publicSuggestion(violation.match, fallback)
+      const finding = { line: violation.line, data: { match: violation.match, hint } }
+      if (!exact || violation.match.endsWith(':')) return finding
+      /* The nth finding of this name on this line fixes its nth occurrence. */
+      const key = `${violation.line} ${violation.match}`
+      const nth = seen.get(key) ?? 0
+      seen.set(key, nth + 1)
+      const lineStart = sourceCode.getIndexFromLoc({ line: violation.line, column: 0 })
+      const text = sourceCode.lines[violation.line - 1] ?? ''
+      const pattern = new RegExp(`${violation.match.replace(/[-]/g, '\\-')}(?![\\w-])`, 'g')
+      const occurrence = [...text.matchAll(pattern)][nth]
+      if (!occurrence || occurrence.index === undefined) return finding
+      const start = lineStart + occurrence.index
+      return { ...finding, range: [start, start + violation.match.length], fix: exact }
+    })
+}
+
 export const internalToken = defineRule({
   description: 'Read and set only public tokens.',
   message: '`{{match}}` is an internal token, which can change in any release.{{hint}}',
-  find: fromCraft('internal-token', match => {
-    const nearest = nearestPublic[match.replace(/:$/, '')]
-    return {
-      match,
-      hint: nearest ? ` Use \`${nearest}\`.` : ' Use a public token (`atom63 token`).',
-    }
-  }),
+  fixable: 'code',
+  find: internalFindings('internal-token', ' Use a public token (`atom63 token`).'),
 })
 
 export const internalPrimitive = defineRule({
@@ -80,15 +104,32 @@ export const internalPrimitive = defineRule({
     'Read and set only public tokens: the --color-*, --z-layer-*, --duration-* and other primitives are internal.',
   message:
     '`{{match}}` is an internal primitive, which can change in any release.{{hint}} This warning becomes `internal-token` in the next major.',
-  find: fromCraft('internal-primitive', match => {
-    const nearest = nearestPublic[match.replace(/:$/, '')]
-    return {
-      match,
-      hint: nearest
-        ? ` Use \`${nearest}\`.`
-        : ' Use a public `--a63-*` role or its utility (`atom63 token <words>`).',
-    }
-  }),
+  fixable: 'code',
+  find: internalFindings(
+    'internal-primitive',
+    ' Use a public `--a63-*` role or its utility (`atom63 token <words>`).'
+  ),
+})
+
+export const rawZIndex = defineRule({
+  description: 'Stack on the public layers, not on z-index numbers.',
+  message:
+    '`{{match}}` picks its own z-index, which ignores the shared stacking order. Stack on a public layer: `z-(--a63-layer-sticky)`, `--a63-layer-popover`, `--a63-layer-modal` and the rest (`atom63 token layer`). A z-index of 10 or less inside a component passes.',
+  find: fromCraft('raw-z-index'),
+})
+
+export const rawMotion = defineRule({
+  description: 'Time transitions with the public motion tokens, not literal durations and curves.',
+  message:
+    '`{{match}}` times motion with a literal, which ignores reduced motion and drifts from the components. Use `duration-fast`, `duration-normal` or `duration-slow` with `ease-standard` or `ease-emphasized`, or `var(--a63-motion-duration-normal)` and `var(--a63-motion-ease-standard)`.',
+  find: fromCraft('raw-motion'),
+})
+
+export const rawShadow = defineRule({
+  description: 'Draw drop shadows with the public elevations.',
+  message:
+    '`{{match}}` draws its own drop shadow, which ignores the theme and mode. Use an elevation: `shadow-(--a63-elevation-1)` up to `--a63-elevation-4` (a floating menu or dialog is 3). A hairline with no blur passes.',
+  find: fromCraft('raw-shadow'),
 })
 
 export const gridColumns = defineRule({

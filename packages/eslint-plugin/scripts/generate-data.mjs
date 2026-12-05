@@ -1,6 +1,8 @@
 /**
  * Writes generated/rule-data.json from the design system's sources: the token
- * manifest and the tokens styles' CSS declares, the public tier, the Tailwind
+ * manifest and the tokens styles' CSS declares, the public tier and the public
+ * token to suggest for an internal one (a same-value stand-in, or the closest
+ * choice when none has the same value), the Tailwind
  * color roles, each component contract's deprecated prop values, and the parts
  * each contract requires inside another, with the aliases ui-react exports
  * for either name.
@@ -13,6 +15,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { declaredTokens, nearestPublicToken, roleTokens, tokenTiers } from '../src/core/craft.mjs'
+import { publicHints } from '../src/data/public-hints.mjs'
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const repo = path.resolve(packageRoot, '../..')
@@ -39,6 +42,10 @@ for (const [name, { tier }] of Object.entries(tiers)) {
   const nearest = nearestPublicToken(name, manifest.entries, manifest.publicTier)
   if (nearest) nearestPublic[name] = nearest
 }
+const hints = publicHints(
+  manifest.entries.filter(entry => tiers[entry.cssVar]?.tier === 'internal'),
+  nearestPublic
+)
 
 const pascal = slug => slug.replace(/(^|-)([a-z])/g, (_, __, letter) => letter.toUpperCase())
 /* A contract list and the prop that takes its values, where the contract does not say. */
@@ -109,6 +116,7 @@ const data = {
   roles: roleTokens(read('packages/styles/src/tailwind/roles.json')),
   tiers,
   nearestPublic,
+  publicHints: hints,
   deprecatedValues,
   requiredParts,
 }

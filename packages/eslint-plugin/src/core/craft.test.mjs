@@ -117,7 +117,7 @@ describe('scanCss', () => {
   it('honours craft-allow comments on the same line or the line above', () => {
     const css = `.a {
   /* craft-allow: physical-properties — rotated arrow, not a direction */
-  border-top-left-radius: 2px;
+  border-top-left-radius: var(--radius-xs);
   margin-left: 1px; /* craft-allow: physical-properties */
   margin-right: 1px;
 }`
@@ -253,18 +253,82 @@ describe('internal-primitive', () => {
   })
 })
 
+describe('raw-z-index, raw-motion, raw-shadow, raw-radius', () => {
+  const only = (found, prefix) => rules(found).filter(line => line.includes(prefix))
+
+  it('flags literal values in CSS and passes tokens', () => {
+    const css = `.a {
+  z-index: 959;
+  transition: opacity 200ms ease-out, transform var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);
+  box-shadow: 0 8px 24px color-mix(in oklch, var(--a63-shadow-color) 20%, transparent);
+  border-radius: 999px;
+}
+.b {
+  z-index: 2;
+  transition: opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-standard);
+  box-shadow: inset 0 0 0 1px var(--a63-border-subtle), var(--a63-elevation-2);
+  border-radius: calc(var(--radius-md) - 2px);
+  animation: spin 1s linear infinite;
+  transition-duration: 0ms;
+}`
+    assert.deepEqual(only(scanCss(css), 'raw-'), [
+      '2 raw-z-index z-index: 959',
+      '3 raw-motion transition: 200ms',
+      '4 raw-shadow box-shadow: 0 8px 24px color-mix(in oklch, var(--a63-shadow-color) 20%, transparent)',
+      '5 raw-radius border-radius: 999px',
+    ])
+  })
+
+  it('flags Tailwind scale and arbitrary utilities and passes the public ones', () => {
+    const tsx = `<div className="z-50 z-10 -z-[20] duration-300 ease-out ease-fast shadow-lg shadow-[0_1px_0_white] shadow-[0_8px_24px_black]" />
+<div className="z-(--a63-layer-modal) duration-normal ease-standard ease-linear duration-0 duration-[var(--a63-motion-duration-fast)] shadow-(--a63-elevation-3) shadow-none" />`
+    assert.deepEqual(only(scanSource(tsx), 'raw-'), [
+      '1 raw-z-index z-50',
+      '1 raw-z-index -z-[20]',
+      '1 raw-motion duration-300',
+      '1 raw-motion ease-out',
+      '1 raw-motion ease-fast',
+      '1 raw-shadow shadow-lg',
+      '1 raw-shadow shadow-[0_8px_24px_black]',
+    ])
+  })
+})
+
 describe('internal-token', () => {
   const entries = [
-    { cssVar: '--a63-surface-panel', tier: 'public' },
-    { cssVar: '--a63-brand-500', tier: 'public' },
-    { cssVar: '--a63-control-radius', tier: 'internal', aliases: ['--a63-radius-md'] },
+    { cssVar: '--a63-surface-panel', tier: 'public', value: 'var(--surface-light-2)' },
+    { cssVar: '--a63-brand-500', tier: 'public', value: 'oklch(0.6 0.2 260)' },
+    { cssVar: '--a63-control-radius', tier: 'internal', value: 'var(--a63-radius-md)' },
     {
       cssVar: '--a63-radius-md',
       tier: 'internal',
-      aliases: ['--a63-brand-500', '--radius-multiplier'],
+      value: 'calc(var(--a63-radius-base) * var(--radius-multiplier))',
     },
-    { cssVar: '--radius-multiplier', tier: 'public' },
-    { cssVar: '--a63-card-background', tier: 'internal', aliases: ['--a63-surface-panel'] },
+    { cssVar: '--radius-multiplier', tier: 'public', value: '1' },
+    { cssVar: '--a63-card-background', tier: 'internal', value: 'var(--a63-surface-panel)' },
+    /* --a63-elevation-3 is nothing but the internal shadow, so it stands in for it. */
+    { cssVar: '--a63-overlay-shadow', tier: 'internal', value: '0 8px 24px black' },
+    {
+      cssVar: '--a63-overlay-shadow',
+      tier: 'internal',
+      value: 'inset 0 1px 0 white',
+      layer: 'theme',
+    },
+    { cssVar: '--a63-elevation-3', tier: 'public', value: 'var(--a63-overlay-shadow)' },
+    /* A theme that sets the alias to something else breaks the chain. */
+    { cssVar: '--a63-toggle-background', tier: 'internal', value: 'var(--a63-surface-panel)' },
+    {
+      cssVar: '--a63-toggle-background',
+      tier: 'internal',
+      value: 'var(--a63-brand-500)',
+      layer: 'theme',
+    },
+    /* A token that mixes a public one in is not that token. */
+    {
+      cssVar: '--a63-text-tertiary',
+      tier: 'internal',
+      value: 'color-mix(in oklch, var(--a63-brand-500) 90%, black)',
+    },
   ]
   const publicTier = { '--a63-brand-500': { readOnly: true } }
   const tiers = tokenTiers(entries, publicTier)
@@ -296,16 +360,23 @@ describe('internal-token', () => {
     assert.deepEqual(internal(scanCss('.a { color: var(--a63-control-radius); }')), [])
   })
 
-  it('suggests the closest settable public token an internal one reads', () => {
+  it('suggests only a public token with the same value', () => {
+    const nearest = (name, options) => nearestPublicToken(name, entries, publicTier, options)
+    assert.equal(nearest('--a63-card-background:'), '--a63-surface-panel')
+    assert.equal(nearest('--a63-overlay-shadow'), '--a63-elevation-3')
+    assert.equal(nearest('--a63-control-radius'), null)
+    assert.equal(nearest('--a63-toggle-background'), null)
+    assert.equal(nearest('--a63-text-tertiary'), null)
+    assert.equal(nearest('--a63-surface-panel-x'), null)
+  })
+
+  it('never points a write at a read-only token', () => {
+    const readOnly = { ...publicTier, '--a63-elevation-3': { readOnly: true } }
+    assert.equal(nearestPublicToken('--a63-overlay-shadow', entries, readOnly), '--a63-elevation-3')
     assert.equal(
-      nearestPublicToken('--a63-card-background:', entries, publicTier),
-      '--a63-surface-panel'
+      nearestPublicToken('--a63-overlay-shadow', entries, readOnly, { forWrite: true }),
+      null
     )
-    assert.equal(
-      nearestPublicToken('--a63-control-radius', entries, publicTier),
-      '--radius-multiplier'
-    )
-    assert.equal(nearestPublicToken('--a63-surface-panel-x', entries, publicTier), null)
   })
 })
 
