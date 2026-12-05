@@ -1341,21 +1341,21 @@
       "source": "Generated/Atom63Tokens.generated.swift"
     },
     {
-      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6bouncy7SwiftUI9AnimationVvpZ",
+      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6bouncy05SwiftB09AnimationVvpZ",
       "kind": "swift.type.property",
       "path": "AtomTokens.Motion.Spring.bouncy",
       "declaration": "static let bouncy: Animation",
       "source": "Generated/Atom63Tokens.generated.swift"
     },
     {
-      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6smooth7SwiftUI9AnimationVvpZ",
+      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6smooth05SwiftB09AnimationVvpZ",
       "kind": "swift.type.property",
       "path": "AtomTokens.Motion.Spring.smooth",
       "declaration": "static let smooth: Animation",
       "source": "Generated/Atom63Tokens.generated.swift"
     },
     {
-      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6snappy7SwiftUI9AnimationVvpZ",
+      "id": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6snappy05SwiftB09AnimationVvpZ",
       "kind": "swift.type.property",
       "path": "AtomTokens.Motion.Spring.snappy",
       "declaration": "static let snappy: Animation",
@@ -6062,17 +6062,17 @@
       "kind": "memberOf"
     },
     {
-      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6bouncy7SwiftUI9AnimationVvpZ",
+      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6bouncy05SwiftB09AnimationVvpZ",
       "target": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
       "kind": "memberOf"
     },
     {
-      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6smooth7SwiftUI9AnimationVvpZ",
+      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6smooth05SwiftB09AnimationVvpZ",
       "target": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
       "kind": "memberOf"
     },
     {
-      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6snappy7SwiftUI9AnimationVvpZ",
+      "source": "s:8Atom63UI10AtomTokensO6MotionO6SpringO6snappy05SwiftB09AnimationVvpZ",
       "target": "s:8Atom63UI10AtomTokensO6MotionO6SpringO",
       "kind": "memberOf"
     },
