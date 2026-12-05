@@ -14,5 +14,6 @@ export const knownTokens = new Set(data.knownTokens)
 export const roles = data.roles
 export const tiers = new Map(Object.entries(data.tiers))
 export const nearestPublic = data.nearestPublic
+export const publicHints = data.publicHints
 export const deprecatedValues = data.deprecatedValues
 export const requiredParts = data.requiredParts

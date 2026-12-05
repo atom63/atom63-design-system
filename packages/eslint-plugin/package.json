@@ -16,6 +16,7 @@
     ".": "./src/index.mjs",
     "./core/craft": "./src/core/craft.mjs",
     "./core/escapes": "./src/core/escapes.mjs",
+    "./rule-data": "./generated/rule-data.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -40,6 +41,7 @@
     "typescript-eslint": "8.74.0"
   },
   "bin": {
+    "atom63-craft-css": "./bin/atom63-craft-css.mjs",
     "atom63-lint-baseline": "./bin/atom63-lint-baseline.mjs"
   }
 }

@@ -162,6 +162,16 @@ run('internal-token', {
       code: "export const c = 'border-(--a63-action-control-border-width)'",
       errors: [{ messageId: 'finding' }],
     },
+    {
+      code: "export const c = 'shadow-(--a63-overlay-shadow)'",
+      output: "export const c = 'shadow-(--a63-elevation-3)'",
+      errors: [{ messageId: 'finding' }],
+    },
+    {
+      /* A write is not fixed: setting the public token would reach every reader. */
+      code: "export const s = { '--a63-overlay-shadow': 'none' }",
+      errors: [{ messageId: 'finding' }],
+    },
   ],
 })
 
@@ -170,7 +180,30 @@ run('internal-primitive', {
   invalid: [
     {
       code: "export const c = 'bg-danger-500 z-(--z-layer-modal)'",
+      output: "export const c = 'bg-danger-500 z-(--a63-layer-modal)'",
       errors: [{ messageId: 'finding' }, { messageId: 'finding' }],
+    },
+    {
+      code: "export const c = 'duration-(--duration-333) z-(--z-layer-sticky) z-(--z-layer-sticky)'",
+      output:
+        "export const c = 'duration-(--duration-333) z-(--a63-layer-sticky) z-(--a63-layer-sticky)'",
+      errors: [
+        {
+          messageId: 'finding',
+          data: {
+            match: '--duration-333',
+            hint: ' The closest public choice is `--a63-motion-duration-normal`; its value differs, so check the result.',
+          },
+        },
+        {
+          messageId: 'finding',
+          data: {
+            match: '--z-layer-sticky',
+            hint: ' Use `--a63-layer-sticky`, which has the same value.',
+          },
+        },
+        { messageId: 'finding' },
+      ],
     },
   ],
 })
