@@ -1,5 +1,16 @@
 # @atom63/create
 
+## 0.1.0-beta.10
+
+### Minor Changes
+
+- [#602](https://github.com/atom63/atom63-design-system/pull/602) [`1866825`](https://github.com/atom63/atom63-design-system/commit/1866825c2ddae204aa9e8607a1a8ad1664b30fa7) Thanks [@atom63](https://github.com/atom63)! - Adds the `collections-page` page template: the phone-first index of a media library, with a large `PageTitle`, a card per collection with a four-picture mosaic cover, and each collection as an `ItemGroup variant="inset"` list of its projects (thumbnail, status line, chevron). It covers loading, empty and load-error states and lays its cards out by container width (2, 3, then 4 columns). The `reading-page` contents rail now scrolls to the heading and focuses it instead of following the `#id` fragment, so an app that routes on the hash keeps its route.
+
+### Patch Changes
+
+- Updated dependencies [[`1866825`](https://github.com/atom63/atom63-design-system/commit/1866825c2ddae204aa9e8607a1a8ad1664b30fa7)]:
+  - @atom63/cli@0.1.0-beta.19
+
 ## 0.1.0-beta.9
 
 ### Minor Changes
