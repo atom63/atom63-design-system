@@ -64,10 +64,10 @@
   ],
   "summary": {
     "sourceFiles": 59,
-    "declarations": 2359,
-    "uniqueCssVariables": 1234,
-    "figmaMappedDeclarations": 2278,
-    "publicCssVariables": 172
+    "declarations": 2361,
+    "uniqueCssVariables": 1236,
+    "figmaMappedDeclarations": 2279,
+    "publicCssVariables": 176
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -510,6 +510,11 @@
       "role": "chart-5",
       "description": "Chart series 5."
     },
+    "--a63-control-min-target": {
+      "group": "environment",
+      "description": "The smallest hit target for the current input: 24px with a pointer, 44px on touch. Read it to size a control or hit area of your own; do not override it.",
+      "readOnly": true
+    },
     "--a63-density-scale": {
       "group": "scale",
       "description": "Scales control heights and padding. Set it through the density axis."
@@ -546,6 +551,11 @@
     "--a63-font-app": {
       "group": "scale",
       "description": "The app's text font stack."
+    },
+    "--a63-layer-chrome": {
+      "group": "layers",
+      "description": "Persistent chrome that stays on screen and usable while an overlay is open: a dock, a tab bar or a player bar. Above modal, below popover, so a menu it opens still shows. Pair it with --a63-overlay-inset-bottom so overlays end above it.",
+      "readOnly": true
     },
     "--a63-layer-max": {
       "group": "layers",
@@ -838,10 +848,19 @@
       "role": "success-text",
       "description": "Success text on a plain surface; keeps AA 4.5:1 where the success accent would not."
     },
+    "--a63-text-tertiary": {
+      "group": "roles",
+      "description": "A step quieter than secondary, for text a reader can do without: timestamps, counts, hints. It clears 4.5:1 on the default page but not on every surface and theme, so anything that must be read takes secondary."
+    },
     "--a63-text-warning": {
       "group": "roles",
       "role": "warning-text",
       "description": "Warning text on a plain surface, such as a count or label; keeps AA 4.5:1 where the warning accent would not."
+    },
+    "--a63-viewport-height": {
+      "group": "environment",
+      "description": "The visible viewport height: 100dvh where the browser supports it, else 100vh, so a full-height layout does not sit under mobile browser bars.",
+      "readOnly": true
     },
     "--radius": {
       "group": "radius",
@@ -9599,8 +9618,8 @@
         "path": "control/min/target",
         "mode": "input: pointer"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":is( [data-a63-input='pointer'], [data-input='pointer'], [data-a63-input='keyboard'], [data-input='keyboard'] )"
     },
     {
@@ -9615,8 +9634,8 @@
         "path": "control/min/target",
         "mode": "input: touch"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":is([data-a63-input='touch'], [data-input='touch'])"
     },
     {
@@ -9630,8 +9649,8 @@
         "collection": "Contract",
         "path": "control/min/target"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -9646,8 +9665,8 @@
         "path": "control/min/target",
         "mode": "@media (pointer: coarse)"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root",
       "conditions": ["@media (pointer: coarse)"]
     },
@@ -11362,6 +11381,18 @@
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
       "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+    },
+    {
+      "name": "a63-layer-chrome",
+      "cssVar": "--a63-layer-chrome",
+      "type": "string",
+      "value": "var(--z-layer-chrome)",
+      "sourceFile": "packages/styles/src/tokens/layer.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--z-layer-chrome"],
+      "scope": ":root"
     },
     {
       "name": "a63-layer-max",
@@ -17490,8 +17521,8 @@
         "path": "text/tertiary",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": [
         "--a63-action-primary",
         "--a63-brand-100",
@@ -17515,8 +17546,8 @@
         "path": "text/tertiary",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])"
     },
@@ -17532,8 +17563,8 @@
         "path": "text/tertiary",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": [
         "--a63-brand-100",
         "--a63-surface-tint",
@@ -17554,8 +17585,8 @@
         "path": "text/tertiary",
         "mode": "Dark"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": [
         "--a63-brand-100",
         "--a63-surface-tint",
@@ -17576,8 +17607,8 @@
         "path": "text/tertiary",
         "mode": "Light"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": [
         "--a63-brand-800",
         "--a63-surface-tint",
@@ -17597,8 +17628,8 @@
         "collection": "Semantic",
         "path": "text/tertiary"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": [
         "--a63-brand-100",
         "--a63-brand-800",
@@ -19182,8 +19213,8 @@
         "collection": "Contract",
         "path": "viewport/height"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -19198,8 +19229,8 @@
         "path": "viewport/height",
         "mode": "@supports (height: 100dvh)"
       },
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root",
       "conditions": ["@supports (height: 100dvh)"]
     },
@@ -38626,6 +38657,21 @@
       "figma": {
         "collection": "Foundation",
         "path": "z/layer/below"
+      },
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "z-layer-chrome",
+      "cssVar": "--z-layer-chrome",
+      "type": "z-index",
+      "value": "900",
+      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
+      "layer": "foundation",
+      "figma": {
+        "collection": "Foundation",
+        "path": "z/layer/chrome"
       },
       "lifecycle": "preview",
       "tier": "internal",

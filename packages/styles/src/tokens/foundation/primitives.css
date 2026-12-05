@@ -371,6 +371,7 @@
     --spacing-3_5: 14px;
     --z-layer-base: 10;
     --z-layer-below: -1;
+    --z-layer-chrome: 900;
     --z-layer-default: 0;
     --z-layer-drawer: 90;
     --z-layer-flyout: 400;

@@ -44,7 +44,7 @@ A few components paint an animated background *behind* their own content — the
 
 ## Usage guidance
 
-Product code reads the public `--a63-layer-*` tokens. They name eight layers, lowest first, and map onto the scale above; the `--z-layer-*` primitives, including the OS63 window and shell layers, are internal and may change in any release.
+Product code reads the public `--a63-layer-*` tokens. They name nine layers, lowest first, and map onto the scale above; the `--z-layer-*` primitives, including the OS63 window and shell layers, are internal and may change in any release.
 
 | Surface | Token |
 |---------|-------|
@@ -52,12 +52,13 @@ Product code reads the public `--a63-layer-*` tokens. They name eight layers, lo
 | A header, toolbar or column pinned while content scrolls | `--a63-layer-sticky` |
 | The scrim behind a dialog, sheet or drawer | `--a63-layer-overlay` |
 | A dialog, sheet or drawer | `--a63-layer-modal` |
+| A dock, tab bar or player bar that stays usable while an overlay is open | `--a63-layer-chrome` |
 | A dropdown, select, context menu or popover | `--a63-layer-popover` |
 | A tooltip | `--a63-layer-tooltip` |
 | A toast | `--a63-layer-toast` |
 | A development overlay that must never be covered | `--a63-layer-max` |
 
-Popover and tooltip sit above modal, so a menu or a tooltip opened inside a dialog shows. In markup, write `z-(--a63-layer-modal)`; the OS63 windowing engine reads numbers from `Z_LAYERS` in `@atom63/styles/z-layers` and `OS_Z_LAYERS` in `@atom63/styles/os/z-layers`.
+Popover and tooltip sit above modal and chrome, so a menu or a tooltip opened inside a dialog or from a dock shows. Chrome that stays on screen over open overlays pairs `--a63-layer-chrome` with `--a63-overlay-inset-bottom`, so dialogs, sheets and drawers end above it. In markup, write the layer utilities, `z-raised`, `z-sticky`, `z-overlay`, `z-modal`, `z-chrome`, `z-popover`, `z-tooltip`, `z-toast` and `z-max`; the OS63 windowing engine reads numbers from `Z_LAYERS` in `@atom63/styles/z-layers` and `OS_Z_LAYERS` in `@atom63/styles/os/z-layers`.
 
 ## Anti-patterns
 
@@ -68,7 +69,7 @@ Popover and tooltip sit above modal, so a menu or a tooltip opened inside a dial
 
 ```tsx
 // Prefer: name the layer you actually mean.
-<div className="z-(--a63-layer-modal)" />
+<div className="z-modal" />
 ```
 
 Raw z-index for a new cross-surface layer in shared UI, OS63, or widgets should be treated as a review failure. The `--a63-layer-*` tokens and the `Z_LAYERS` and `OS_Z_LAYERS` constants preserve the global stacking order. Local backplates and sibling anatomy may use small values when their stacking context is deliberately isolated.

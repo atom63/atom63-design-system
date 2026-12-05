@@ -135,6 +135,8 @@ public enum AtomTokens {
         public static let widgetBorder = AtomDynamicColor(light: AtomColorComponents(red: 0.909804, green: 0.909804, blue: 0.909804, opacity: 1), dark: AtomColorComponents(red: 0.227451, green: 0.227451, blue: 0.227451, opacity: 1))
         /// --a63-widget-rim-color
         public static let widgetRim = AtomDynamicColor(light: AtomColorComponents(red: 0.909804, green: 0.909804, blue: 0.909804, opacity: 1), dark: AtomColorComponents(red: 0.227451, green: 0.227451, blue: 0.227451, opacity: 1))
+        /// --a63-text-tertiary
+        public static let textTertiary = AtomDynamicColor(light: AtomColorComponents(red: 0.428008, green: 0.428009, blue: 0.428009, opacity: 1), dark: AtomColorComponents(red: 0.547762, green: 0.547762, blue: 0.547762, opacity: 1))
         /// --a63-text-warning
         public static let textWarning = AtomDynamicColor(light: AtomColorComponents(red: 0.364706, green: 0.164706, blue: 0, opacity: 1), dark: AtomColorComponents(red: 1, green: 0.784314, blue: 0.388235, opacity: 1))
         /// --a63-text-success

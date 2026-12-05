@@ -42,6 +42,79 @@
   transition-timing-function: var(--a63-motion-ease-overlay);
 }
 
+/* Layers: the public --a63-layer-* stacking order as z-index utilities, so UI of
+   your own stacks the same way as the components (`fixed bottom-4 z-chrome`). A
+   small z-index that orders siblings inside one component (`z-1`, `z-10`) stays
+   a plain number. */
+@utility z-raised {
+  z-index: var(--a63-layer-raised);
+}
+
+@utility z-sticky {
+  z-index: var(--a63-layer-sticky);
+}
+
+@utility z-overlay {
+  z-index: var(--a63-layer-overlay);
+}
+
+@utility z-modal {
+  z-index: var(--a63-layer-modal);
+}
+
+@utility z-chrome {
+  z-index: var(--a63-layer-chrome);
+}
+
+@utility z-popover {
+  z-index: var(--a63-layer-popover);
+}
+
+@utility z-tooltip {
+  z-index: var(--a63-layer-tooltip);
+}
+
+@utility z-toast {
+  z-index: var(--a63-layer-toast);
+}
+
+@utility z-max {
+  z-index: var(--a63-layer-max);
+}
+
+/* Elevation: the public --a63-elevation-* shadows, resting (1) to lifted (4),
+   which follow the theme and mode. Use them instead of the shadow-sm … shadow-2xl
+   scale, which does not. */
+@utility shadow-elevation-1 {
+  box-shadow: var(--a63-elevation-1);
+}
+
+@utility shadow-elevation-2 {
+  box-shadow: var(--a63-elevation-2);
+}
+
+@utility shadow-elevation-3 {
+  box-shadow: var(--a63-elevation-3);
+}
+
+@utility shadow-elevation-4 {
+  box-shadow: var(--a63-elevation-4);
+}
+
+/* The floating material of menus, popovers and dialogs in one utility, for a
+   surface of your own that floats: a dock, a command bar, a widget. It paints
+   what the components paint (fill, the theme's gloss and texture, border,
+   backdrop and the floating elevation), so it follows the theme, mode and
+   brand: `fixed bottom-4 z-chrome rounded-2xl material-overlay`. */
+@utility material-overlay {
+  border: var(--a63-overlay-border-width) var(--a63-overlay-border-style) var(--a63-border-subtle);
+  background-color: var(--a63-surface-overlay);
+  background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
+  background-blend-mode: normal, var(--a63-overlay-texture-blend);
+  backdrop-filter: var(--a63-overlay-backdrop);
+  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-elevation-3);
+}
+
 @utility scroll-mask-t-from-* {
   --scroll-mask-fade-from-t: --spacing(--value(integer));
   --scroll-mask-fade-from-t: --value(percentage);

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "module": "Atom63UI",
-  "symbolCount": 719,
+  "symbolCount": 720,
   "symbols": [
     {
       "id": "s:8Atom63UI10AtomAmountV",
@@ -449,6 +449,13 @@
       "kind": "swift.type.property",
       "path": "AtomTokens.Color.surfacePanel",
       "declaration": "static let surfacePanel: AtomDynamicColor",
+      "source": "Generated/Atom63Tokens.generated.swift"
+    },
+    {
+      "id": "s:8Atom63UI10AtomTokensO5ColorO12textTertiaryAA0c7DynamicE0VvpZ",
+      "kind": "swift.type.property",
+      "path": "AtomTokens.Color.textTertiary",
+      "declaration": "static let textTertiary: AtomDynamicColor",
       "source": "Generated/Atom63Tokens.generated.swift"
     },
     {
@@ -5395,6 +5402,11 @@
     },
     {
       "source": "s:8Atom63UI10AtomTokensO5ColorO12surfacePanelAA0c7DynamicE0VvpZ",
+      "target": "s:8Atom63UI10AtomTokensO5ColorO",
+      "kind": "memberOf"
+    },
+    {
+      "source": "s:8Atom63UI10AtomTokensO5ColorO12textTertiaryAA0c7DynamicE0VvpZ",
       "target": "s:8Atom63UI10AtomTokensO5ColorO",
       "kind": "memberOf"
     },
