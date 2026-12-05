@@ -760,7 +760,7 @@
       "directory": "packages/cli",
       "manifestPath": "packages/cli/package.json",
       "name": "@atom63/cli",
-      "version": "0.1.0-beta.18",
+      "version": "0.1.0-beta.19",
       "private": false,
       "exports": {
         ".": "./src/core.mjs",
@@ -785,7 +785,7 @@
       "directory": "packages/create",
       "manifestPath": "packages/create/package.json",
       "name": "@atom63/create",
-      "version": "0.1.0-beta.9",
+      "version": "0.1.0-beta.10",
       "private": false,
       "exports": null,
       "exportKeys": [],
