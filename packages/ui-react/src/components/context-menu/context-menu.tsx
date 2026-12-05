@@ -28,8 +28,17 @@ import { usePortalContainer } from '../portal-container'
  * aria-labelledby wiring.
  */
 
+/** The trigger element, so `ContextMenuContent anchor="trigger"` can place the popup against it. */
+const ContextMenuTriggerElementContext =
+  React.createContext<React.RefObject<Element | null> | null>(null)
+
 export function ContextMenu(props: ContextMenuPrimitive.Root.Props): React.ReactElement {
-  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
+  const triggerRef = React.useRef<Element | null>(null)
+  return (
+    <ContextMenuTriggerElementContext.Provider value={triggerRef}>
+      <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
+    </ContextMenuTriggerElementContext.Provider>
+  )
 }
 
 function CheckIcon() {
@@ -62,12 +71,24 @@ function ChevronRightIcon() {
 
 export function ContextMenuTrigger({
   className,
+  ref,
   ...props
 }: ContextMenuPrimitive.Trigger.Props): React.ReactElement {
+  const triggerRef = React.useContext(ContextMenuTriggerElementContext)
+  const mergedRef = React.useCallback(
+    (element: HTMLDivElement | null) => {
+      if (triggerRef) triggerRef.current = element
+      if (typeof ref === 'function') return ref(element)
+      if (ref) ref.current = element
+      return undefined
+    },
+    [ref, triggerRef]
+  )
   return (
     <ContextMenuPrimitive.Trigger
       className={cn('a63-Menu-trigger', className)}
       data-slot="context-menu-trigger"
+      ref={mergedRef}
       {...props}
     />
   )
@@ -100,6 +121,11 @@ export function ContextMenuRadioGroup(
 }
 
 export interface ContextMenuContentProps extends ContextMenuPrimitive.Popup.Props {
+  /** Where the popup opens: at the `pointer` (default), or against the `trigger` element, like a
+   *  dock item or a toolbar button whose menu should sit beside it rather than under the cursor. */
+  anchor?: 'pointer' | 'trigger'
+  /** How the popup lines up with the trigger when `anchor="trigger"`. */
+  align?: ContextMenuPrimitive.Positioner.Props['align']
   collisionPadding?: ContextMenuPrimitive.Positioner.Props['collisionPadding']
   portalProps?: ContextMenuPrimitive.Portal.Props
   side?: ContextMenuPrimitive.Positioner.Props['side']
@@ -109,6 +135,8 @@ export interface ContextMenuContentProps extends ContextMenuPrimitive.Popup.Prop
 }
 
 export function ContextMenuContent({
+  align,
+  anchor = 'pointer',
   children,
   className,
   collisionPadding,
@@ -119,11 +147,15 @@ export function ContextMenuContent({
   ...props
 }: ContextMenuContentProps): React.ReactElement {
   const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
+  const triggerRef = React.useContext(ContextMenuTriggerElementContext)
   return (
     <ContextMenuPortal {...portalProps}>
       <ContextMenuPrimitive.Positioner
+        align={align}
+        anchor={anchor === 'trigger' ? (triggerRef ?? undefined) : undefined}
         className="a63-Menu-positioner"
         collisionPadding={collisionPadding}
+        data-anchor={anchor}
         data-slot="context-menu-positioner"
         side={side}
         sideOffset={sideOffset}

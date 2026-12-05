@@ -40,6 +40,13 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
   tone?: MediaTileTone
   /** Dims the picture, for a tile set aside (rejected, hidden) that stays pressable. */
   muted?: boolean
+  /**
+   * Makes the tile an action instead of a choice: the picture and caption become
+   * a plain button that calls this, with no pressed state. Use it for a tile that
+   * opens, applies or inserts something. Leave out `pressed`, `defaultPressed`,
+   * `onPressedChange` and `indicator` with it.
+   */
+  onActivate?: (event: React.MouseEvent<HTMLButtonElement>) => void
   /** Whether this is the chosen tile. Uncontrolled when left out. */
   pressed?: boolean
   defaultPressed?: boolean
@@ -57,13 +64,15 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
  * outside it, so each stays its own control. The tile has a muted fill and no
  * border; the chosen one gets a single neutral edge, not an accent.
  * `indicator="check"` adds an on-media check for multi-select grids, and
- * `muted` dims a tile that was set aside without disabling it.
+ * `muted` dims a tile that was set aside without disabling it. With
+ * `onActivate` the tile is a plain action button instead of a toggle.
  */
 export function MediaTile({
   media,
   label,
   description,
   actions,
+  onActivate,
   pressed,
   defaultPressed,
   onPressedChange,
@@ -79,6 +88,28 @@ export function MediaTile({
   style,
   ...props
 }: MediaTileProps): React.ReactElement {
+  const content = (
+    <>
+      <span className="a63-MediaTile-media" data-slot="media-tile-media">
+        {media}
+        {indicator === 'check' ? (
+          <span aria-hidden className="a63-MediaTile-check" data-slot="media-tile-check">
+            {checkIcon ?? <Check absoluteStrokeWidth strokeWidth={2.5} />}
+          </span>
+        ) : null}
+      </span>
+      <span className="a63-MediaTile-caption" data-slot="media-tile-caption">
+        <span className="a63-MediaTile-label" data-slot="media-tile-label">
+          {label}
+        </span>
+        {description ? (
+          <span className="a63-MediaTile-description" data-slot="media-tile-description">
+            {description}
+          </span>
+        ) : null}
+      </span>
+    </>
+  )
   return (
     <div
       className={cn('a63-MediaTile', className)}
@@ -90,33 +121,28 @@ export function MediaTile({
       style={{ '--media-tile-aspect': String(aspectRatio), ...style } as React.CSSProperties}
       {...props}
     >
-      <TogglePrimitive
-        className="a63-MediaTile-button"
-        data-slot="media-tile-button"
-        defaultPressed={defaultPressed}
-        disabled={disabled}
-        onPressedChange={onPressedChange ? next => onPressedChange(next) : undefined}
-        pressed={pressed}
-      >
-        <span className="a63-MediaTile-media" data-slot="media-tile-media">
-          {media}
-          {indicator === 'check' ? (
-            <span aria-hidden className="a63-MediaTile-check" data-slot="media-tile-check">
-              {checkIcon ?? <Check absoluteStrokeWidth strokeWidth={2.5} />}
-            </span>
-          ) : null}
-        </span>
-        <span className="a63-MediaTile-caption" data-slot="media-tile-caption">
-          <span className="a63-MediaTile-label" data-slot="media-tile-label">
-            {label}
-          </span>
-          {description ? (
-            <span className="a63-MediaTile-description" data-slot="media-tile-description">
-              {description}
-            </span>
-          ) : null}
-        </span>
-      </TogglePrimitive>
+      {onActivate ? (
+        <button
+          className="a63-MediaTile-button"
+          data-slot="media-tile-button"
+          disabled={disabled}
+          onClick={onActivate}
+          type="button"
+        >
+          {content}
+        </button>
+      ) : (
+        <TogglePrimitive
+          className="a63-MediaTile-button"
+          data-slot="media-tile-button"
+          defaultPressed={defaultPressed}
+          disabled={disabled}
+          onPressedChange={onPressedChange ? next => onPressedChange(next) : undefined}
+          pressed={pressed}
+        >
+          {content}
+        </TogglePrimitive>
+      )}
       {corner ? (
         <span className="a63-MediaTile-corner" data-slot="media-tile-corner">
           {corner}

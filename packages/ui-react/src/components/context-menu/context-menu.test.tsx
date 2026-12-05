@@ -167,3 +167,35 @@ describe('ContextMenu', () => {
     await waitFor(() => expect(menu()).toBeNull())
   })
 })
+
+describe('ContextMenuContent anchor', () => {
+  it('opens at the pointer by default and against the trigger with anchor="trigger"', () => {
+    const { rerender } = render(<Example />)
+    expect(document.querySelector('[data-slot="context-menu-positioner"]')).toHaveAttribute(
+      'data-anchor',
+      'pointer'
+    )
+    rerender(
+      <ContextMenu open>
+        <ContextMenuTrigger>Target</ContextMenuTrigger>
+        <ContextMenuContent align="center" anchor="trigger" side="top">
+          <ContextMenuItem>Open</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    )
+    expect(document.querySelector('[data-slot="context-menu-positioner"]')).toHaveAttribute(
+      'data-anchor',
+      'trigger'
+    )
+  })
+
+  it('still forwards a ref passed to the trigger', () => {
+    const ref = vi.fn()
+    render(
+      <ContextMenu>
+        <ContextMenuTrigger ref={ref}>Target</ContextMenuTrigger>
+      </ContextMenu>
+    )
+    expect(ref).toHaveBeenCalledWith(screen.getByText('Target'))
+  })
+})

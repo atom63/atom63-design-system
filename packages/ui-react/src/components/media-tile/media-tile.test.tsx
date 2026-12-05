@@ -77,4 +77,14 @@ describe('MediaTile', () => {
     expect(root).toHaveAttribute('data-muted')
     expect(screen.getByRole('button', { name: 'Take 3' })).not.toBeDisabled()
   })
+
+  it('is a plain action button with onActivate', () => {
+    const onActivate = vi.fn()
+    render(<MediaTile label="Forest" media={<span />} onActivate={onActivate} />)
+    const button = screen.getByRole('button', { name: 'Forest' })
+    expect(button).not.toHaveAttribute('aria-pressed')
+    expect(button).toHaveAttribute('type', 'button')
+    fireEvent.click(button)
+    expect(onActivate).toHaveBeenCalledTimes(1)
+  })
 })

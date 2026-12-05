@@ -1086,6 +1086,8 @@ export function ContextMenuContent(input: ContextMenuContentProps): React$1.Reac
 
 // @public (undocumented)
 export interface ContextMenuContentProps extends ContextMenu_2.Popup.Props {
+    align?: ContextMenu_2.Positioner.Props['align'];
+    anchor?: 'pointer' | 'trigger';
     // (undocumented)
     collisionPadding?: ContextMenu_2.Positioner.Props['collisionPadding'];
     // (undocumented)
@@ -2052,6 +2054,7 @@ export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'o
     checkIcon?: React$1.ReactNode;
     tone?: MediaTileTone;
     muted?: boolean;
+    onActivate?: (event: React$1.MouseEvent<HTMLButtonElement>) => void;
     pressed?: boolean;
     defaultPressed?: boolean;
     onPressedChange?: (pressed: boolean) => void;
