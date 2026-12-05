@@ -4,6 +4,7 @@
  * missing from it.
  */
 import { template as appView } from './pages/app-view/app-view'
+import { template as collectionsPage } from './pages/collections-page/collections-page'
 import { template as chatPage } from './pages/chat-page/chat-page'
 import { template as dashboardPage } from './pages/dashboard-page/dashboard-page'
 import { template as listPage } from './pages/list-page/list-page'
@@ -47,6 +48,7 @@ const storyId = (kind: 'block' | 'page', title: string) =>
 export const templateCatalog: readonly TemplateEntry[] = [
   appView,
   chatPage,
+  collectionsPage,
   dashboardPage,
   listPage,
   mediaReviewPage,

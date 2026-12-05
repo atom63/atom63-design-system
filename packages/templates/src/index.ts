@@ -82,6 +82,12 @@ export {
   type ChatPageProps,
 } from './pages/chat-page/chat-page'
 export {
+  type Collection,
+  type CollectionProject,
+  CollectionsPage,
+  type CollectionsPageProps,
+} from './pages/collections-page/collections-page'
+export {
   DashboardContent,
   type DashboardContentProps,
   DashboardPage,

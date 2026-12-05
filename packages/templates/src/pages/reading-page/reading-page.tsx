@@ -1,5 +1,6 @@
 import { Separator } from '@atom63/ui-react'
 import { Container, Page, ReaderLayout, Section } from '@atom63/ui-react/layout'
+import type { MouseEvent } from 'react'
 
 export const template = {
   id: 'reading-page',
@@ -73,6 +74,24 @@ export interface ReadingPageProps {
   sections?: readonly ReadingSection[]
 }
 
+/*
+ * The rail scrolls to the heading itself instead of following the `#id`
+ * fragment, so an app that routes on the hash (`#doc/<path>`) keeps its route.
+ * The link keeps its href for opening in a new tab, and the heading takes
+ * focus so a keyboard or screen reader carries on from there.
+ */
+function jumpTo(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return
+  }
+  const heading = document.getElementById(id)
+  if (!heading) return
+  event.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  heading.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  heading.focus({ preventScroll: true })
+}
+
 /* A sample reading page: a guide with a table-of-contents rail. */
 export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
   return (
@@ -89,6 +108,7 @@ export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
                       <a
                         className="text-muted-foreground hover:text-foreground focus-visible:outline-ring text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                         href={`#${section.id}`}
+                        onClick={event => jumpTo(event, section.id)}
                       >
                         {section.title}
                       </a>
@@ -117,6 +137,7 @@ export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
                 <h2
                   className="font-heading text-foreground scroll-mt-8 text-2xl font-semibold"
                   id={section.id}
+                  tabIndex={-1}
                 >
                   {section.title}
                 </h2>
