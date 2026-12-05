@@ -288,6 +288,25 @@ export const OS_OPTIONS: readonly [{
 // @public (undocumented)
 export type OsSystem = 'macos' | 'windows';
 
+// @public
+export function parsePersonalization(input: unknown, defaults: PersonalizationState): PersonalizationState;
+
+// @public
+export const PERSONALIZATION_AXES: Readonly<{
+    mode: readonly ("dark" | "light" | "system")[];
+    theme: readonly ("aqua" | "modern" | "retro" | "terminal")[];
+    brand: readonly ("auto" | "b1" | "b2" | "b3" | "b4" | "b5" | "b6")[];
+    surface: readonly ("n1" | "n2" | "n3" | "n4" | "n5" | "n6")[];
+    typeScale: readonly ("comfortable" | "compact" | "large" | "normal")[];
+    radius: readonly ("default" | "none" | "round" | "subtle")[];
+    font: readonly ("mono" | "pixel" | "sans" | "serif")[];
+    os: readonly ("macos" | "windows")[];
+    iconTheme: readonly ("color" | "neutral" | "primary" | "realistic")[];
+}>;
+
+// @public (undocumented)
+export type PersonalizationAxis = keyof typeof PERSONALIZATION_AXES;
+
 // @public (undocumented)
 export interface PersonalizationController {
     // (undocumented)

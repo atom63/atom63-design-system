@@ -28,6 +28,16 @@ The live registry lives in `@atom63/ui-foundation` → `personalizationAxes`. Th
 
 `UIProvider` stamps design language, mode, theme, brand, input, density, and surface when those props are supplied. `applyPersonalization` / `PersonalizationController` stamps mode, theme, brand, surface, tint, type scale, radius, font, OS, and icon theme. Together they cover every live axis; neither stamper resets dimensions it does not own. The contract is attributes (or one scalar) in, tokens out.
 
+To check a value from a URL, a cookie or a server before applying it, `PERSONALIZATION_AXES` lists every value each axis accepts, and `parsePersonalization(input, defaults)` keeps only the valid ones and takes the rest from `defaults` (a string is parsed as JSON first). The personalization controller reads its stored state through it, so a value an older or newer release saved never reaches the page.
+
+```tsx
+import { PERSONALIZATION_AXES, applyPersonalization, parsePersonalization } from '@atom63/ui-react/theme'
+
+const state = parsePersonalization(cookies.get('appearance'), defaultState)
+applyPersonalization(state, document.documentElement)
+PERSONALIZATION_AXES.theme // ['modern', 'aqua', 'retro', 'terminal']
+```
+
 Runtime availability and implementation completeness answer different questions: an axis can be stampable while one of its owned token groups is still expanding. The live registry in `packages/ui-foundation/src/axes.ts` is the source of truth for that implementation metadata; public documentation describes the stable contract rather than duplicating the internal backlog.
 
 ## Density
