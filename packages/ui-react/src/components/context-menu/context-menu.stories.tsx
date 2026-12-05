@@ -146,6 +146,52 @@ export const WithSubAndCheckables: Story = {
  * live trigger — open any one to see the overlay restyle per theme × mode
  * (bg/border/shadow/motion all resolve from --a63-* at the use-site).
  */
+/** `anchor="trigger"` opens the menu against the trigger instead of at the cursor, as a dock item or toolbar button does. */
+export const AnchoredToTrigger: Story = {
+  render: () => (
+    <div className="grid grid-cols-1 place-items-center pt-40">
+      <ContextMenu>
+        <ContextMenuTrigger>
+          <div style={{ ...triggerStyle, width: 64, height: 64 }}>App</div>
+        </ContextMenuTrigger>
+        <ContextMenuContent align="center" anchor="trigger" side="top" sideOffset={8}>
+          <ContextMenuItem>Open</ContextMenuItem>
+          <ContextMenuItem>Show in Finder</ContextMenuItem>
+          <ContextMenuSeparator />
+          <ContextMenuItem>Remove from Dock</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelector<HTMLElement>('[data-slot="context-menu-trigger"]')
+    if (!trigger) throw new Error('No trigger')
+    const box = trigger.getBoundingClientRect()
+    // Open from the trigger's bottom-right corner: the popup must still sit centred above it.
+    trigger.dispatchEvent(
+      new MouseEvent('contextmenu', {
+        bubbles: true,
+        cancelable: true,
+        clientX: box.right - 2,
+        clientY: box.bottom - 2,
+      })
+    )
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      const popup = document.querySelector<HTMLElement>('[data-slot="context-menu-content"]')
+      const rect = popup?.getBoundingClientRect()
+      if (rect && rect.width > 0) {
+        const centreGap = Math.abs(rect.left + rect.width / 2 - (box.left + box.width / 2))
+        if (rect.bottom > box.top || centreGap > 1) {
+          throw new Error(`Menu is not anchored above the trigger: ${JSON.stringify(rect)}`)
+        }
+        return
+      }
+      await new Promise(resolve => setTimeout(resolve, 20))
+    }
+    throw new Error('The menu did not open')
+  },
+}
+
 export const Themes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
