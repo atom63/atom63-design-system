@@ -46,6 +46,7 @@ export const serverSafeByPackage = {
     'src/theme/core/auto-contrast.ts',
     'src/theme/core/auto-primary.ts',
     'src/theme/core/options.ts',
+    'src/theme/core/parse-personalization.ts',
     'src/theme/providers/create-personalization-controller.tsx',
     'src/theme/providers/create-theme-provider.tsx',
   ],
