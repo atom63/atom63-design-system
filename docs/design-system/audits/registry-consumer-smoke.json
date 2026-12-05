@@ -49,7 +49,7 @@
     {
       "name": "@atom63/cli",
       "requested": "beta",
-      "resolved": "0.1.0-beta.18",
+      "resolved": "0.1.0-beta.19",
       "manifest": "node_modules/@atom63/cli/package.json"
     }
   ],
