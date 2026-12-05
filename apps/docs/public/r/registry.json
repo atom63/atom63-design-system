@@ -94,6 +94,46 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collections-page",
+      "type": "registry:page",
+      "title": "Collections page",
+      "description": "The phone-first index of a media library: a large title, a card per collection with a four-picture mosaic cover, then each collection as an inset grouped list of its projects, one row per project with a thumbnail, a status line and a chevron. Covers loading, empty and load-error states.",
+      "dependencies": [
+        "@atom63/ui-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://system.atom63.io/r/empty-state.json"
+      ],
+      "categories": [
+        "media"
+      ],
+      "meta": {
+        "readiness": "ready",
+        "tags": [
+          "collections",
+          "albums",
+          "projects",
+          "library",
+          "mosaic",
+          "cover",
+          "inset",
+          "grouped list",
+          "gallery",
+          "phone"
+        ]
+      },
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
+      "files": [
+        {
+          "path": "templates/pages/collections-page/collections-page.tsx",
+          "type": "registry:page",
+          "target": "@components/atom63/pages/collections-page/collections-page.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dashboard-page",
       "type": "registry:page",
       "title": "Dashboard page",
