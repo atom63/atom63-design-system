@@ -81,6 +81,32 @@
  *   a `md:grid-cols-*` does not cover the base, which is the phone layout. A
  *   string of one word (`layout="grid"`) or with a capital letter
  *   (`'Layout grid'`) is a value or prose, not a class list.
+ * - `raw-z-index`: elements stack on the public layers
+ *   (`--a63-layer-raised` … `--a63-layer-max`), not on numbers each app picks.
+ *   Flags a CSS `z-index` above 10 (or below -10), and the Tailwind `z-20`
+ *   and higher, `-z-20` and lower, and `z-[n]` past the same bounds. A small
+ *   z-index orders siblings inside one component's own stacking context and
+ *   passes; `z-(--a63-layer-…)` and `var(--a63-layer-…)` pass.
+ * - `raw-motion`: transitions and animations take their timing from the
+ *   public motion tokens, which follow reduced motion. Flags a time literal
+ *   (`200ms`, `.3s`; zero passes), a `cubic-bezier()` and the `ease`,
+ *   `ease-in`, `ease-out` and `ease-in-out` keywords in `transition`,
+ *   `animation` and their `-duration` and `-timing-function` longhands
+ *   outside a `var()` (an `infinite` animation, such as a spinner, keeps its
+ *   own period), and the Tailwind `duration-<n>` (`duration-0`
+ *   passes), `duration-[…]` (but not `duration-[var(…)]`), `ease-in`, `ease-out`, `ease-in-out` and
+ *   `ease-[…]` utilities, and the internal `ease-fast`, `ease-inout`,
+ *   `ease-pointtopoint`, `ease-soft` and `ease-spring`. `duration-normal`,
+ *   `ease-standard` and `ease-linear` pass.
+ * - `raw-shadow`: drop shadows are elevations (`--a63-elevation-1` … `-4`).
+ *   Flags a CSS `box-shadow` layer with a literal blur, and the Tailwind
+ *   `shadow-2xs` … `shadow-2xl` and `drop-shadow-*` scale
+ *   utilities and a `shadow-[…]` with a blur. A hairline drawn as a shadow
+ *   with no blur (`inset 0 0 0 1px`) is an edge, not an elevation, and passes.
+ * - `raw-radius`: CSS corner radii come from the radius scale, which follows
+ *   the theme's corner scale. Flags a `border-radius` (and its longhands)
+ *   with a non-zero length and no `var()`; `50%` passes, and so does
+ *   `calc(var(--radius) - 2px)`. TS/TSX is covered by `no-raw-value`.
  *
  * Some physical directions are the point: a sheet docked to the left edge, or
  * an optical nudge on a glyph that never mirrors. CSS rules scoped to
@@ -142,6 +168,43 @@ const ANY_PRIMITIVE_READ = /var\(\s*(--(?!a63-)[\w-]+)|(?<=[\w-])\((--(?!a63-)[\
 const PRIMITIVE_WRITE = /(?<![\w-])(--(?!a63-)[\w-]+)['"]?\s*:(?!:)/g
 // A numbered step of a status ramp (`bg-danger-500`), which reads `--color-danger-500`.
 // The roles (`bg-danger`, `text-success-text`) are the public surface.
+// Values for the raw-value rules, read with every `var()` taken out: what a
+// value reads from a token is not a literal.
+const VAR_CALL = /var\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g
+const withoutVars = value => value.replace(VAR_CALL, ' ')
+const LOCAL_Z_INDEX = 10
+const Z_UTILITY = /^(-?)z-(?:(\d+)|\[(-?\d+)\])$/
+const MOTION_PROPERTY = /^(?:transition|animation)(?:-duration|-timing-function)?$/
+const TIME_LITERAL = /(?<![\w.-])(\d*\.?\d+)m?s(?![\w-])/g
+const EASE_LITERAL = /cubic-bezier\(|(?<![\w-])ease(?:-in|-out|-in-out)?(?![\w-])/
+const MOTION_UTILITY =
+  /^(?:duration-(?:\d+|\[(?!var\().*\])|ease-(?:in|out|in-out|fast|inout|pointtopoint|soft|spring|\[(?!var\().*\]))$/
+const SHADOW_SCALE_UTILITY = /^(?:shadow|drop-shadow)-(?:2xs|xs|sm|md|lg|xl|2xl)$/
+const ARBITRARY_SHADOW_UTILITY = /^(?:shadow|drop-shadow)-\[(.+)\]$/
+const RADIUS_PROPERTY =
+  /^border(?:-(?:top|bottom)-(?:left|right)|-(?:start|end)-(?:start|end))?-radius$/
+const LENGTH = /(?<![\w.-])-?(\d*\.?\d+)(px|rem|em)?(?![\w%.-])/g
+
+/** A non-zero time literal or a curve outside `var()`, or null. */
+function motionLiteral(value) {
+  const bare = withoutVars(value)
+  for (const [time, amount] of bare.matchAll(TIME_LITERAL)) {
+    if (Number(amount) !== 0) return time
+  }
+  return EASE_LITERAL.exec(bare)?.[0]?.replace(/\($/, '()') ?? null
+}
+
+/** Whether a shadow value has a layer with a literal blur. */
+function hasBlur(value) {
+  return withoutVars(value)
+    .replace(/\b(?:rgba?|hsla?|oklch|oklab|color-mix)\((?:[^()]|\([^()]*\))*\)/g, ' ')
+    .split(',')
+    .some(layer => {
+      const lengths = [...layer.matchAll(LENGTH)].map(match => Number(match[1]))
+      return lengths.length >= 3 && lengths[2] !== 0
+    })
+}
+
 const STATUS_RAMP_UTILITY = new RegExp(
   `^${COLOR_UTILITY}-(?:danger|warning|success|info)-\\d{2,3}(?:\\/\\d+)?$`
 )
@@ -280,36 +343,55 @@ function internalPrimitives(src, tiers) {
   return found
 }
 
+/** The custom property a value reads when the value is nothing but `var(--x)`. */
+const SINGLE_VAR = /^var\(\s*(--[\w-]+)\s*\)$/
+
 /**
- * The public token closest to an internal one: the first public token its
- * value reads, following aliases, or null. Read-only tokens are skipped: they
- * are not something to set instead.
+ * The public token that stands in for an internal one: a token with the same
+ * value, so swapping the name changes nothing on screen, or null. Either a
+ * public token is declared as `var(<name>)` (`--a63-elevation-3` is
+ * `var(--a63-overlay-shadow)`), or the name's own value is nothing but a
+ * `var()` of a public token, following such plain aliases through internal
+ * ones. Every declaration counts, in every theme, mode and density: a name a
+ * theme sets to something else, or a value that mixes or computes another
+ * token, is not a stand-in for it.
+ * For a write (`forWrite`), read-only public tokens are skipped: they are read,
+ * not set.
  * @param {string} name
- * @param {{ cssVar: string, tier?: string, aliases?: string[] }[]} entries manifest entries
+ * @param {{ cssVar: string, tier?: string, value?: string, layer?: string }[]} entries manifest entries
  * @param {Record<string, { readOnly?: boolean }>} [publicTier] the manifest's `publicTier`
+ * @param {{ forWrite?: boolean }} [options]
  * @returns {string | null}
  */
-export function nearestPublicToken(name, entries, publicTier = {}) {
-  const byVar = new Map()
+export function nearestPublicToken(name, entries, publicTier = {}, { forWrite = false } = {}) {
+  const usable = cssVar => isPublic.has(cssVar) && !(forWrite && publicTier[cssVar]?.readOnly)
+  const isPublic = new Set(entries.filter(e => e.tier === 'public').map(e => e.cssVar))
+  /** @type {Map<string, Set<string | null>>} what each declaration of a name reads, when it reads one name */
+  const reads = new Map()
   for (const entry of entries) {
-    if (!byVar.has(entry.cssVar)) byVar.set(entry.cssVar, [])
-    byVar.get(entry.cssVar).push(entry)
+    if (!reads.has(entry.cssVar)) reads.set(entry.cssVar, new Set())
+    reads.get(entry.cssVar).add(SINGLE_VAR.exec(String(entry.value ?? '').trim())?.[1] ?? null)
+  }
+  const onlyRead = cssVar => {
+    const set = reads.get(cssVar)
+    if (!set || set.size !== 1 || set.has(null)) return null
+    return [...set][0]
+  }
+  /* A public token that is, wherever it is declared, nothing but `var(<x>)`. */
+  const standIn = new Map()
+  for (const cssVar of [...isPublic].sort()) {
+    const read = onlyRead(cssVar)
+    if (read && usable(cssVar) && !standIn.has(read)) standIn.set(read, cssVar)
   }
   const seen = new Set()
-  let frontier = [name.replace(/:$/, '')]
-  while (frontier.length > 0) {
-    const next = []
-    for (const cssVar of frontier) {
-      if (seen.has(cssVar)) continue
-      seen.add(cssVar)
-      for (const entry of byVar.get(cssVar) ?? []) {
-        for (const alias of entry.aliases ?? []) {
-          if (byVar.get(alias)?.[0]?.tier === 'public' && !publicTier[alias]?.readOnly) return alias
-          next.push(alias)
-        }
-      }
-    }
-    frontier = next
+  let current = name.replace(/:$/, '')
+  while (current && !seen.has(current)) {
+    seen.add(current)
+    if (standIn.has(current)) return standIn.get(current)
+    const next = onlyRead(current)
+    if (!next) return null
+    if (usable(next)) return next
+    current = next
   }
   return null
 }
@@ -424,6 +506,24 @@ export function scanCss(css, { knownTokens, tiers } = {}) {
       const danger = value.match(DANGER_FILL_READ)?.[1]
       if (danger) found.push({ rule: 'token-role', match: `${property}: var(${danger})`, line })
     }
+    if (property === 'z-index') {
+      const z = Number(value.replace(/\s*!important$/, ''))
+      if (Number.isFinite(z) && Math.abs(z) > LOCAL_Z_INDEX) {
+        found.push({ rule: 'raw-z-index', match: `z-index: ${z}`, line })
+      }
+    }
+    // A looping animation (a spinner, a shimmer) keeps its own period.
+    if (MOTION_PROPERTY.test(property) && !/(?<![\w-])infinite(?![\w-])/.test(value)) {
+      const literal = motionLiteral(value)
+      if (literal) found.push({ rule: 'raw-motion', match: `${property}: ${literal}`, line })
+    }
+    if (property === 'box-shadow' && hasBlur(value)) {
+      found.push({ rule: 'raw-shadow', match: `box-shadow: ${value}`, line })
+    }
+    if (RADIUS_PROPERTY.test(property) && !value.includes('var(')) {
+      const radius = [...value.matchAll(LENGTH)].find(match => Number(match[1]) !== 0 && match[2])
+      if (radius) found.push({ rule: 'raw-radius', match: `${property}: ${radius[0]}`, line })
+    }
     if (CSS_MASK_PROPERTY.test(property)) continue
     for (const color of value.match(CSS_LITERAL_COLOR) ?? []) {
       if (color === '#0000') continue
@@ -463,6 +563,20 @@ export function scanSource(source, { knownTokens, roles = {}, tiers } = {}) {
     }
     if (tiers && STATUS_RAMP_UTILITY.test(utility)) {
       found.push({ rule: 'internal-primitive', match: raw, line: line() })
+    }
+    const z = Z_UTILITY.exec(utility)
+    if (z && Math.abs(Number(z[2] ?? z[3])) > LOCAL_Z_INDEX) {
+      found.push({ rule: 'raw-z-index', match: raw, line: line() })
+    }
+    if (MOTION_UTILITY.test(utility) && utility !== 'duration-0') {
+      found.push({ rule: 'raw-motion', match: raw, line: line() })
+    }
+    const arbitraryShadow = ARBITRARY_SHADOW_UTILITY.exec(utility)
+    if (
+      SHADOW_SCALE_UTILITY.test(utility) ||
+      (arbitraryShadow && hasBlur(arbitraryShadow[1].replace(/_/g, ' ')))
+    ) {
+      found.push({ rule: 'raw-shadow', match: raw, line: line() })
     }
     if (PHYSICAL_UTILITY.test(utility) && !SAFE_AREA.test(raw)) {
       found.push({ rule: 'physical-properties', match: raw, line: line() })

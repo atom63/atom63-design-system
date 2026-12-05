@@ -36,6 +36,9 @@ const rules = {
   'internal-token': craft.internalToken,
   'internal-primitive': craft.internalPrimitive,
   'grid-columns': craft.gridColumns,
+  'raw-z-index': craft.rawZIndex,
+  'raw-motion': craft.rawMotion,
+  'raw-shadow': craft.rawShadow,
   'no-deprecated-value': noDeprecatedValue,
   'icon-button-label': labels.iconButtonLabel,
   'complete-composition': completeComposition,
@@ -68,7 +71,7 @@ const jsxRules = [
 ]
 const warningRules = ['single-primary', 'ghost-needs-tone']
 /** Source rules that warn in `recommended` while consumers migrate; errors in `strict`. */
-const sourceWarningRules = ['internal-primitive']
+const sourceWarningRules = ['internal-primitive', 'raw-z-index', 'raw-motion', 'raw-shadow']
 
 const plugin = {
   meta: { name: '@atom63/eslint-plugin', version: manifest.version },
