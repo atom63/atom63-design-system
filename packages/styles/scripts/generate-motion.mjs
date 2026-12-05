@@ -98,7 +98,7 @@ const js =
   "\n/** Springs in Motion's shape: { type: 'spring', visualDuration, bounce }. SwiftUI: AtomTokens.Motion.Spring. */\n" +
   `export const MOTION_SPRING = Object.freeze({\n${springs.map(([k, d, b, desc]) => `  /** ${desc} */\n  ${k}: Object.freeze({ type: 'spring', visualDuration: ${d}, bounce: ${b} }),`).join('\n')}\n})\n` +
   "\n/** Tween transitions in Motion's shape: duration in seconds and a cubic-bezier ease. */\n" +
-  `export const MOTION_TRANSITION = Object.freeze({\n${transitions.map(([k, d, e]) => `  ${k}: Object.freeze({ duration: ${d}, ease: MOTION_EASE.${TRANSITIONS.find(t => t[0] === k)[2]} }),`).join('\n')}\n})\n` +
+  `export const MOTION_TRANSITION = Object.freeze({\n${TRANSITIONS.map(([k, , ease]) => `  ${k}: Object.freeze({ duration: ${durationMs[k] / 1000}, ease: MOTION_EASE.${ease} }),`).join('\n')}\n})\n` +
   '\n/** The transition to use under prefers-reduced-motion: no movement. */\n' +
   'export const MOTION_REDUCED = Object.freeze({ duration: 0 })\n' +
   '\n/**\n' +
