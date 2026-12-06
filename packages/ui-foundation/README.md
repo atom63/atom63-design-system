@@ -80,4 +80,3 @@ commitment.
 
 - [Design system handbook](../../docs/design-system/README.md)
 - [Cross-renderer contracts](../../docs/design-system/cross-renderer-contracts.md)
-- [Production readiness audit](../../docs/design-system/production-readiness-audit.md)

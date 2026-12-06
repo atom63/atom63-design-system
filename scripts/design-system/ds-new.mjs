@@ -239,8 +239,6 @@ if (values.ios) run('node', ['scripts/generate-cross-renderer-contracts.mjs'])
 if (!values['no-generate']) {
   run('pnpm', ['--filter', '@atom63/ui-foundation', 'build'])
   run('pnpm', ['--filter', '@atom63/ui-react', 'build'])
-  run('pnpm', ['check:ui-react-exports', '--write'])
-  run('pnpm', ['check:ui-react-stable-actions', '--write'])
   run('pnpm', ['check:package-surface'])
   run('pnpm', ['api:report'])
   run('pnpm', ['--filter', '@atom63/ui-react', 'generate:utilities'])
@@ -264,7 +262,7 @@ Scaffolded ${pascal}. Next:
   1. Shape the contract in packages/ui-foundation/contracts/components/${slug}.json (then run
      \`pnpm --filter @atom63/ui-foundation generate:contracts\`), the component, recipe and
      stories (search for TODO(ds:new)).
-  2. Rerun \`pnpm api:report\` and \`pnpm check:ui-react-exports --write\` after the API settles.
+  2. Rerun \`pnpm api:report\` after the API settles.
   3. Push, then run the visual workflow with "update" on the branch to record baselines.
   4. Optional: a hand-written page at apps/docs/src/pages/component-${slug}.mdx.
 ${iosNext}`)

@@ -11,10 +11,8 @@ Figma variables for designers.
 
 **Documentation:** [system.atom63.io](https://system.atom63.io)
 
-> Atom63 is in public beta. APIs can change before the stable release; install from the `beta`
-> tag and read the [release notes](./docs/design-system/beta-release-notes.md) when upgrading.
-> Until the first stable release, npm's `latest` tag also points at the beta, so a plain
-> `npm install @atom63/ui-react` installs it too.
+> Atom63 is built for ATOM63's own products. It is published on npm under the `beta` tag (npm's
+> `latest` tag points at the same versions), and its APIs change when those products need them.
 
 ## Packages
 
@@ -62,8 +60,7 @@ export function App() {
 }
 ```
 
-Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `retro`, and `terminal`. The
-[quickstart](./docs/design-system/quickstart.md) covers forms, preview APIs, and verification.
+Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `retro`, and `terminal`.
 
 ## Quick start: SwiftUI
 
@@ -95,9 +92,7 @@ AtomButton("Continue", variant: .primary) {
 Bug reports, accessibility reports, and proposals are welcome. Read
 [CONTRIBUTING.md](./CONTRIBUTING.md) to set up the repository, and report security issues as
 described in [SECURITY.md](./SECURITY.md). Everyone taking part follows the
-[Code of Conduct](./CODE_OF_CONDUCT.md). The
-[support and governance policy](./docs/design-system/support-governance.md) explains what the beta
-covers.
+[Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## Acknowledgements
 

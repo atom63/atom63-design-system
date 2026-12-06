@@ -8,8 +8,7 @@
  * tarball is published with the npm CLI, which performs trusted-publisher OIDC
  * and provenance in CI. Order follows the dependency graph.
  *
- * Until the first stable release `latest` follows the beta
- * (docs/design-system/stable-release-policy.json), so once every package is
+ * `latest` follows the beta, so once every package is
  * published, each one's `latest` is moved to its current version, including
  * packages skipped in this run. Over OIDC this needs the "Allow npm dist-tag"
  * option on each package's trusted publisher and npm 11.21.0 or later.

@@ -18,9 +18,7 @@ pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 Its peer dependencies are React 19, React DOM 19 and `react-hook-form` 7. All
 three are required: `react-hook-form` is a peer even for apps without forms, so
 `Form` and the app's own `useForm` share one copy. Add React 19 and React DOM 19
-if the app does not already provide them. For the
-complete external-consumer path, start with the
-[public beta quickstart](../../docs/design-system/quickstart.md).
+if the app does not already provide them.
 
 ## Minimum setup
 
@@ -138,9 +136,5 @@ are not part of the stable root promise.
 
 ## Docs
 
-- [Public beta quickstart](../../docs/design-system/quickstart.md)
-- [Support and governance policy](../../docs/design-system/support-governance.md)
 - [Design system handbook](../../docs/design-system/README.md)
-- [Preview migration guidance](../../docs/design-system/ui-react-preview-migration.md)
 - [Component review and stability criteria](../../docs/design-system/ui-react-component-review.md)
-- [Production readiness audit](../../docs/design-system/production-readiness-audit.md)
