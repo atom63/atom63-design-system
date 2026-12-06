@@ -1,5 +1,16 @@
 # @atom63/mdx
 
+## 0.4.0-beta.26
+
+### Minor Changes
+
+- [#611](https://github.com/atom63/atom63-design-system/pull/611) [`3f936e1`](https://github.com/atom63/atom63-design-system/commit/3f936e19ced3781b3b5a2a862bc3ff3f17fb5757) Thanks [@atom63](https://github.com/atom63)! - `useActiveHeading` and `useScrollProgress` (from `@atom63/mdx/blocks`) expose the heading tracking and reading progress behind `PageTableOfContents` without its UI, for a contents rail, a current-section label or a progress bar of your own. `PageTableOfContents` now runs on them; its behaviour is unchanged.
+
+### Patch Changes
+
+- Updated dependencies [[`5183605`](https://github.com/atom63/atom63-design-system/commit/5183605d46e78d52acceb21e122ad53aaaf407f7), [`2d6e0fb`](https://github.com/atom63/atom63-design-system/commit/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d), [`d8ba794`](https://github.com/atom63/atom63-design-system/commit/d8ba7949b99c469bf27c31e9f39e2a3a5b4a31db)]:
+  - @atom63/styles@0.1.0-beta.23
+
 ## 0.4.0-beta.25
 
 ### Patch Changes
