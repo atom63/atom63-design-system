@@ -14,7 +14,6 @@ ownership.
 - `@atom63/styles` — CSS foundation (shared scales), semantics, contracts, themes, OS CSS, adapters.
 - `@atom63/ui-foundation` — typed component contracts + personalization axes SSOT.
 - `@atom63/ui-react` — React renderer, recipes, appearance UI; theme state via `/theme`.
-- `Atom63UI` (`packages/ui-ios`) — native SwiftUI renderer and generated shared tokens.
 - `@atom63/mdx` — portable MDX prose and content blocks.
 - `@atom63/brand` — brand marks and SEO helpers.
 - `@atom63/inform` — the inform pattern: message registry, arbiter and surfaces.
@@ -54,6 +53,3 @@ pnpm check:agent-index                              # the CLI's generated index 
    tests.
 5. To publish it, follow "Adding a new package" in [release-automation.md](./release-automation.md).
 6. Run the readiness checks above.
-
-For `Atom63UI`, also run `swift test` from the repository root and
-`node packages/ui-ios/Scripts/run-ios-tests.mjs`, as CI does.

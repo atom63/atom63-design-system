@@ -4,10 +4,9 @@
 [![CI](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-One token architecture for React, SwiftUI, and Figma. Atom63 defines its design tokens once, as
+One token architecture for React and Figma. Atom63 defines its design tokens once, as
 [DTCG](https://www.designtokens.org/tr/2025.10/format/) sources, and generates what every platform
-uses from them: CSS for React components on the web, Swift for SwiftUI components on iOS, and
-Figma variables for designers.
+uses from them: CSS for React components on the web, and Figma variables for designers.
 
 **Documentation:** [system.atom63.io](https://system.atom63.io)
 
@@ -25,7 +24,6 @@ Figma variables for designers.
 | [`@atom63/inform`](./packages/inform)            | Web      | Messages, onboarding and announcements: registry, arbiter, surfaces |
 | [`@atom63/agent`](./packages/agent)              | Web      | Headless agent (chat) runtime and React hooks                       |
 | [`@atom63/widgets`](./packages/widgets)          | Web      | Widget foundation: units, card, surface, states, hosted shell       |
-| [`Atom63UI`](./packages/ui-ios)                  | iOS      | SwiftUI components generated from the same tokens, via SwiftPM      |
 | [Figma plugin](./apps/figma-plugin)              | Figma    | Syncs the tokens into Figma variables, one collection per theme axis |
 
 ## Quick start: React
@@ -62,30 +60,9 @@ export function App() {
 
 Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `retro`, and `terminal`.
 
-## Quick start: SwiftUI
-
-Add the package in Xcode (**File → Add Package Dependencies**) or in `Package.swift`:
-
-```swift
-.package(url: "https://github.com/atom63/atom63-design-system", branch: "main")
-```
-
-Then depend on the `Atom63UI` product:
-
-```swift
-import Atom63UI
-
-AtomButton("Continue", variant: .primary) {
-    continueFlow()
-}
-```
-
-`Atom63UI` targets iOS 17+ and macOS 14+. See the [package guide](./packages/ui-ios/README.md).
-
 ## Examples
 
 - [`examples/vite-basic`](./examples/vite-basic): the smallest React and Vite app.
-- [`examples/ios-demo`](./examples/ios-demo): a SwiftUI demo app with UI tests.
 
 ## Contributing
 

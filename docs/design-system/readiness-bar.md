@@ -30,7 +30,7 @@ font.
 | T2 | Contrast: declared pairs pass, and no token is used outside its role | `contrast` test; the new role check | Pairs nobody declared |
 | T3 | One naming grammar, no duplicate aliases, no dead tokens | `check:token-economy` | Whether names read as one system |
 | T4 | Scales (space, type, radius, motion) keep consistent ratios, and density scales them proportionally | — | Ratios and steps |
-| T5 | CSS, Swift and Figma agree | Byte checks, `swift-parity`, `figma-parity` | — |
+| T5 | CSS and Figma agree | Byte checks, `figma-parity` | — |
 | T6 | Adding a theme or brand touches only the files it should, and the docs say how | `check:theme-authoring` | The docs |
 
 ## Layer 2: contracts

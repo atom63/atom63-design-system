@@ -479,16 +479,6 @@
       "statusCode": 301
     },
     {
-      "source": "/start/start-installation-swiftui",
-      "destination": "/docs/installation-swiftui",
-      "statusCode": 301
-    },
-    {
-      "source": "/start/start-installation-swiftui.md",
-      "destination": "/docs/installation-swiftui.md",
-      "statusCode": 301
-    },
-    {
       "source": "/start/start-installation-vite",
       "destination": "/docs/installation-vite",
       "statusCode": 301

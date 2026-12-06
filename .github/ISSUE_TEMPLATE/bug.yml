@@ -10,7 +10,6 @@ body:
         - '@atom63/ui-react'
         - '@atom63/styles'
         - '@atom63/ui-foundation'
-        - Atom63UI (SwiftUI)
         - Figma plugin
         - Documentation site
     validations:

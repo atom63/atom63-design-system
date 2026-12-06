@@ -152,7 +152,7 @@ function SwiftUIPanel({ label, platform }: { label: string; platform?: Component
     )
   }
 
-  const code = `import Atom63UI\n\n${swiftUI.usage ?? `// ${swiftUI.renderer}`}`
+  const code = `import Atom63UI\n\n// ${swiftUI.renderer}`
   return (
     <>
       <CodeBlock code={code} lang="swift" />

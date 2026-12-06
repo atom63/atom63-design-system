@@ -104,19 +104,19 @@ const gradients = [
 const displayType = [
   {
     id: 'component:amount',
-    note: 'Hero amounts (a balance, a price, the amount to send): <Amount value={13.25} currency="USD" /> draws text-display (size="lg" for text-display-large) with the cents in amount-fraction (fraction="baseline" keeps them on the baseline), tabular figures and one label. iOS: AtomAmountText(13.25, currencyCode: "USD").',
+    note: 'Hero amounts (a balance, a price, the amount to send): <Amount value={13.25} currency="USD" /> draws text-display (size="lg" for text-display-large) with the cents in amount-fraction (fraction="baseline" keeps them on the baseline), tabular figures and one label.',
   },
   {
     id: 'doc:foundation-typography',
-    note: 'Display roles text-display (40px) and text-display-large (56px) for balances, prices and hero numbers; wrap cents in amount-fraction. iOS: AtomAmountText(13.25, currencyCode: "USD") and .atomDisplayFont().',
+    note: 'Display roles text-display (40px) and text-display-large (56px) for balances, prices and hero numbers; wrap cents in amount-fraction.',
   },
   {
     id: 'token:--a63-type-display-font-size',
-    note: 'The display text role (10xl, 40px): Tailwind text-display or text-display-strong; iOS AtomDisplayRole.display.',
+    note: 'The display text role (10xl, 40px): Tailwind text-display or text-display-strong.',
   },
   {
     id: 'token:--a63-type-display-large-font-size',
-    note: 'The display-large text role (11xl, 56px): Tailwind text-display-large; iOS AtomDisplayRole.displayLarge.',
+    note: 'The display-large text role (11xl, 56px): Tailwind text-display-large.',
   },
 ]
 
@@ -128,23 +128,12 @@ const persistentSheet = [
   { id: 'component:drawer' },
 ]
 
-const iosTabBar = {
-  id: 'component:tabs',
-  note: "iOS: the native TabView, each tab's root its ScrollView or List. The floating iOS 26 bar insets that scroll view, so the last row ends above it; no bottom padding, overlay or bottom ignoresSafeArea.",
-}
-
-const iosTabs = {
-  id: 'component:tabs',
-  note: 'iOS per variant: underline and attached render as AtomTabRow (text tabs over the content, an accent bar under the selected one, an optional SF Symbol over each label; scrolls sideways when they do not fit). default renders as Picker(.segmented), for a short second-level filter. App-level sections use TabView.',
-}
-
 const tabBar = [
   { id: 'template:tab-bar' },
   {
     id: 'template:app-view',
     note: 'App view with layout="phone": edge to edge, safe-area aware, the tab bar docked at the bottom.',
   },
-  iosTabBar,
 ]
 
 const phoneApp = [
@@ -223,7 +212,7 @@ const peopleThread = [
 const storyRings = [
   {
     id: 'component:avatar',
-    note: 'Story ring: Avatar ring="unseen" or "seen"; set --a63-avatar-ring-fill to a gradient of --a63-category-* for a multicolour ring. iOS: AtomAvatar(ring:ringStyle:).',
+    note: 'Story ring: Avatar ring="unseen" or "seen"; set --a63-avatar-ring-fill to a gradient of --a63-category-* for a multicolour ring.',
   },
   { id: 'example:avatar/StoryRings' },
 ]
@@ -310,7 +299,7 @@ const darkRegion = [
 const inverseToast = [
   {
     id: 'component:toaster',
-    note: 'A compact dark toast (macOS, iOS): <Toaster variant="inverse" position="bottom-center" /> with toast.loading("Scheduling message…") draws a pill in the inverse colours with the spinner after the message.',
+    note: 'A compact dark toast: <Toaster variant="inverse" position="bottom-center" /> with toast.loading("Scheduling message…") draws a pill in the inverse colours with the spinner after the message.',
   },
   {
     id: 'example:toaster/Inverse',
@@ -343,11 +332,11 @@ const floatingButton = [
 const groupedList = [
   {
     id: 'component:item',
-    note: 'Grouped inset list (settings): web <ItemGroup variant="inset">; iOS AtomListSection(header, footer:) { AtomValueRow(…, showsDisclosure: true) }. White cards on a grey page by default; for grey cards on a white page, put the page on bg-card and pass surface="muted" (iOS surface: .muted).',
+    note: 'Grouped inset list (settings): <ItemGroup variant="inset">. White cards on a grey page by default; for grey cards on a white page, put the page on bg-card and pass surface="muted".',
   },
   {
     id: 'example:item/InsetGroup',
-    note: 'An inset group of label, bold value and chevron rows (iOS: AtomValueRow(emphasizesValue:showsDisclosure:)).',
+    note: 'An inset group of label, bold value and chevron rows.',
   },
   {
     id: 'example:item/InsetGroupMuted',
@@ -359,7 +348,7 @@ const groupedList = [
 const valueRow = [
   {
     id: 'component:item',
-    note: 'A label with a trailing value and a chevron: web Item with ItemActions; iOS AtomValueRow(_:value:emphasizesValue:showsDisclosure:).',
+    note: 'A label with a trailing value and a chevron: Item with ItemActions.',
   },
   { id: 'example:item/InsetGroup' },
 ]
@@ -367,7 +356,7 @@ const valueRow = [
 const pageDots = [
   {
     id: 'component:carousel',
-    note: 'Page dots: web <CarouselDots /> inside Carousel; iOS AtomPageDots(count:selection:) under a TabView with .page(indexDisplayMode: .never). Round dots by default; shape="pill" (iOS shape: .pill) stretches the current one, tone="accent" tints it and tone="on-media" (iOS .onMedia) draws white dots over photos.',
+    note: 'Page dots: <CarouselDots /> inside Carousel. Round dots by default; shape="pill" stretches the current one, tone="accent" tints it and tone="on-media" draws white dots over photos.',
   },
   { id: 'example:carousel/WithDots' },
   { id: 'example:carousel/DotShapes' },
@@ -377,7 +366,7 @@ const pageDots = [
 const avatarBadge = [
   {
     id: 'component:avatar',
-    note: 'A status dot or count on an avatar: web <AvatarBadge /> inside Avatar; iOS AtomAvatar(name:badge: .dot(accessibilityLabel:) or .count(_:accessibilityLabel:)).',
+    note: 'A status dot or count on an avatar: <AvatarBadge /> inside Avatar.',
   },
   { id: 'example:avatar/WithBadge' },
 ]
@@ -410,9 +399,6 @@ export const topics = {
   'bottom tabs': tabBar,
   'tab bar': tabBar,
   tabbar: tabBar,
-  tabview: [iosTabBar],
-  'ios tab bar': [iosTabBar],
-  'swiftui tab bar': [iosTabBar],
   'track list': mediaList,
   tracklist: mediaList,
   tracks: mediaList,
@@ -438,11 +424,8 @@ export const topics = {
   'map buttons': floatingButton,
   'map controls': floatingButton,
   'locate button': floatingButton,
-  'ios tabs': [iosTabs],
-  'swiftui tabs': [iosTabs],
-  'underline tabs': [iosTabs],
-  'tabs underline': [iosTabs],
-  atomtabrow: [iosTabs],
+  'underline tabs': [{ id: 'component:tabs' }],
+  'tabs underline': [{ id: 'component:tabs' }],
   'edge to edge': phoneApp,
   iphone: phoneApp,
   'mobile app': phoneApp,

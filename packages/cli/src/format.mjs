@@ -50,7 +50,6 @@ function tokenDetail(data) {
     )
   }
   if (data.figma) lines.push(`Figma: ${data.figma.collection} / ${data.figma.path}`)
-  if (data.swift) lines.push(`Swift: ${data.swift}`)
   lines.push('Values:')
   for (const { scope, value } of data.values) lines.push(`  ${scope}: ${value}`)
   return lines.join('\n')
@@ -229,24 +228,8 @@ function buildPlaybook(data) {
   ].join('\n')
 }
 
-function apiDetail({ name, ios, web }) {
+function apiDetail({ name, web }) {
   const lines = [`# ${name}`]
-  if (ios) {
-    lines.push(
-      '',
-      `SwiftUI (${ios.module}): ${ios.declaration}`,
-      `Source: ${ios.source}`,
-      ...(ios.summary ? ['', ios.summary] : []),
-      ...(ios.component
-        ? ['', `Renders the ${ios.component} contract: atom63 component ${ios.component}`]
-        : []),
-      ...(ios.members.length > 0
-        ? ['', 'Members:', ...ios.members.map(member => `  ${member.declaration}`)]
-        : []),
-      '',
-      `Guide: atom63 docs ${ios.docs}`
-    )
-  }
   for (const entry of web) {
     lines.push(
       '',

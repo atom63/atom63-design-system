@@ -99,8 +99,6 @@ pnpm --filter @atom63/styles test
 
 Deferred shared-scale debt in contracts: [foundation-value-drift.md](./foundation-value-drift.md). Do **not** mass-migrate; harden when you already touch that pocket.
 
-Web ↔ iOS component-token gap: [web-ios-token-parity.md](./web-ios-token-parity.md).
-
 ## Team norms
 
 - Prefer the smallest owner (app → package → foundation).  
@@ -118,7 +116,6 @@ Web ↔ iOS component-token gap: [web-ios-token-parity.md](./web-ios-token-parit
 | [foundation-value-drift.md](./foundation-value-drift.md) | Known contract drift backlog |
 | [attribute-runtime.md](./attribute-runtime.md) | Who stamps which attributes |
 | [cross-renderer-contracts.md](./cross-renderer-contracts.md) | React/SwiftUI parity levels and authoring flow |
-| [web-ios-token-parity.md](./web-ios-token-parity.md) | Assessment: where the iOS renderer diverges from the web component-token layer |
 | [ui-react-component-review.md](./ui-react-component-review.md) | Component PR checklist |
 | [visual-qa-matrix.json](./visual-qa-matrix.json) | Versioned visual QA route, viewport, theme, state, and reduced-motion matrix |
 | [package-governance.md](./package-governance.md) | Package boundaries |

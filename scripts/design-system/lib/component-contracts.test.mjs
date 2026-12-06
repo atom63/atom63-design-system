@@ -15,8 +15,6 @@ import {
   resolveRef,
   resolvedComponent,
   sections,
-  swiftEnumProblems,
-  swiftEnumRawValues,
 } from './component-contracts.mjs'
 import { schemaProblems } from './component-contract-schema.mjs'
 
@@ -253,10 +251,6 @@ describe('hit targets', () => {
   const manifest = JSON.parse(
     readFileSync(path.join(root, 'packages/styles/generated/atom63.tokens.json'), 'utf8')
   )
-  const swift = readFileSync(
-    path.join(root, 'packages/ui-ios/Sources/Atom63UI/Generated/Atom63Tokens.generated.swift'),
-    'utf8'
-  )
   const minimum = { web: { pointer: 24, touch: 44 }, ios: { touch: 44 } }
   const floors = value => (typeof value === 'number' ? { touch: value } : value)
 
@@ -294,7 +288,6 @@ describe('hit targets', () => {
     const webFloors = manifest.entries
       .filter(entry => entry.cssVar === '--a63-control-min-target')
       .map(entry => px(entry.value))
-    const iosFloor = Number(/minTouchTarget: Double = (\d+)/.exec(swift)[1])
     for (const item of loadContractSources(root).values()) {
       const platforms = item.doc.intent?.platforms ?? {}
       if (platforms.web?.minHitTarget) {
@@ -304,7 +297,6 @@ describe('hit targets', () => {
           item.name
         )
       }
-      if (platforms.ios?.minHitTarget) assert.equal(platforms.ios.minHitTarget, iosFloor, item.name)
     }
   })
 })
@@ -339,53 +331,6 @@ describe('schema', () => {
   it('rejects an unknown field', () => {
     assert.deepEqual(problems({ ...valid, colour: 'red' }), [
       'components/probe/: must NOT have additional properties (colour)',
-    ])
-  })
-})
-
-describe('hand-written Swift enums', () => {
-  const swift = [
-    'public enum AtomProbeVariant: String, CaseIterable, Sendable {',
-    '  /// The standard one.',
-    '  case standard = "default"',
-    '  case `filled`',
-    '  var label: String {',
-    '    switch self {',
-    '    case .standard: "Default"',
-    '    case .filled: "Filled"',
-    '    }',
-    '  }',
-    '}',
-  ].join('\n')
-
-  it('reads raw values, or case names without one, and skips switch cases', () => {
-    assert.deepEqual(swiftEnumRawValues(swift, 'AtomProbeVariant'), ['default', 'filled'])
-    assert.equal(swiftEnumRawValues(swift, 'AtomMissing'), null)
-  })
-
-  const probe = map =>
-    new Map([
-      [
-        'components/probe',
-        source('probe', {
-          intent: {
-            platforms: {
-              ios: { props: { variant: { swiftEnum: 'AtomProbeVariant', map, extensions: {} } } },
-            },
-          },
-        }),
-      ],
-    ])
-
-  it('passes when the enum has exactly the mapped values', () => {
-    const map = { default: { variant: 'default' }, filled: { variant: 'filled' } }
-    assert.deepEqual(swiftEnumProblems(probe(map), swift), [])
-  })
-
-  it('fails when the enum and the map differ', () => {
-    const map = { default: { variant: 'default' }, raised: { variant: 'raised' } }
-    assert.deepEqual(swiftEnumProblems(probe(map), swift), [
-      'components/probe intent: ios variant: AtomProbeVariant has default, filled; the contract maps default, raised',
     ])
   })
 })

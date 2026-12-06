@@ -10,7 +10,6 @@ package; older beta versions do not receive fixes.
 | `@atom63/styles`        | Latest `beta` only  |
 | `@atom63/ui-foundation` | Latest `beta` only  |
 | `@atom63/ui-react`      | Latest `beta` only  |
-| `Atom63UI` (SwiftPM)    | `main` branch only  |
 
 ## Reporting a vulnerability
 

@@ -19,17 +19,15 @@ npm, and YZ approves every release.
 | `packages/styles`        | `@atom63/styles`: CSS tokens, themes, contracts, and generated output |
 | `packages/ui-foundation` | `@atom63/ui-foundation`: platform-neutral TypeScript contracts        |
 | `packages/ui-react`      | `@atom63/ui-react`: React components                                  |
-| `packages/ui-ios`        | `Atom63UI`: SwiftUI components, shipped through the root `Package.swift` |
 | `apps/docs`              | The documentation site at [system.atom63.io](https://system.atom63.io) |
 | `apps/storybook`         | Storybook for `@atom63/ui-react`, with render and visual regression tests |
 | `apps/figma-plugin`      | The Figma plugin that syncs tokens into Figma variables               |
-| `examples/`              | Consumer examples for Vite, a product shell, and iOS                  |
+| `examples/`              | Consumer examples for Vite and a product shell                        |
 | `scripts/design-system`  | Audits and guardrails run in CI                                       |
 
 ## Setup
 
 You need Node.js 24 (see `.nvmrc`; 22 works too) and the pnpm version pinned in `package.json` (enable it with Corepack).
-Swift work also needs a current Xcode.
 
 ```bash
 corepack enable
@@ -47,7 +45,6 @@ pnpm --filter @atom63/ui-react dev             # rebuild ui-react on change
 pnpm --filter atom63-vite-basic-example dev    # run the Vite example against local packages
 pnpm --filter @atom63/ui-react test            # component tests
 pnpm --filter @atom63/storybook test           # render every story in Chromium
-swift test                                     # SwiftUI package tests
 ```
 
 ## Stories and visual tests
@@ -55,9 +52,7 @@ swift test                                     # SwiftUI package tests
 Write a story next to each component (`*.stories.tsx`) and add a `Themes` story that wraps it in
 the shared `ThemeMatrix` probe. Every story runs as a render test that also checks accessibility with axe, and CI compares every story
 against a baseline screenshot. When a change alters how something looks on purpose, update the
-baselines as described in the [Storybook README](./apps/storybook/README.md). On iOS, CI compares
-every demo catalog showcase with a baseline screenshot on a pinned simulator; record baselines
-with the **iOS snapshots** workflow, as described in the [iOS demo README](./examples/ios-demo/README.md#ios-screenshot-tests).
+baselines as described in the [Storybook README](./apps/storybook/README.md).
 
 ## Tokens and generated files
 
@@ -191,15 +186,6 @@ package exports, `recipes.css`, the visual archetype and the docs catalog. It th
 packages and rewrites the API reports and audit files. The result passes CI as it stands, apart
 from the visual baselines: run the visual workflow with **update** on the branch to record them.
 Run with `--dry-run` to see what would change.
-
-Add `--ios` for a component with a SwiftUI counterpart. The scaffold then also adds the
-cross-renderer contract and conformance evidence on both sides, then regenerates the TypeScript
-and Swift contracts. It writes `Atom<Name>.swift` and adds an iOS demo catalog entry with a
-showcase; record its screenshot baselines with the **iOS snapshots** workflow. The demo section
-defaults from `--category`; `--ios-section` and `--ios-symbol` override
-the section and the SF Symbol. The scaffolded contract carries placeholder outcomes marked
-`TODO(ds:new)`: replace them with the real shared intent, and keep both conformance entries in
-step.
 
 ### Component API conventions
 

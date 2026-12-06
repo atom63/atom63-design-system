@@ -9,10 +9,6 @@ on:
   # Lets the visual baseline job start CI for the commit it pushes: pushes made
   # with GITHUB_TOKEN do not trigger workflows, but workflow_dispatch does.
   workflow_dispatch:
-  # A push to main runs the iOS jobs only when it can affect iOS, so the nightly
-  # run checks main's iOS side in full, whatever the day's merges touched.
-  schedule:
-    - cron: '17 3 * * *'
 
 permissions:
   contents: read
@@ -27,45 +23,15 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # Decides which jobs a pull request or a push to main needs. Every other event
-  # (the nightly schedule, a manual dispatch) runs everything.
+  # Looks at what a pull request changes; today only the docs reminder below.
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs:
-      ios: ${{ steps.diff.outputs.ios }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-
-      - name: Find what the pull request changes
-        id: diff
-        run: |
-          case "${{ github.event_name }}" in
-            pull_request)
-              base="${{ github.event.pull_request.base.sha }}"
-              head="${{ github.event.pull_request.head.sha }}"
-              ;;
-            push)
-              # What this push added to main. A Version Packages commit or a
-              # web-only merge skips the iOS jobs, so the release preflight,
-              # which waits for ci-status on this commit, does not wait for them.
-              base="${{ github.event.before }}"
-              head="${{ github.sha }}"
-              ;;
-            *) base="" ;;
-          esac
-          if [ -z "$base" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
-            echo "ios=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          changed=$(git diff --name-only "$base" "$head")
-          echo "$changed"
-          # The paths that can change what the iOS jobs check are listed, and
-          # tested, in scripts/design-system/lib/ios-impact.mjs.
-          echo "$changed" | node scripts/design-system/ios-impact.mjs | tee -a "$GITHUB_OUTPUT"
 
       # Warns, never fails: a change to what the docs site describes with no
       # docs or story change. "Docs: n/a" in the PR description skips it.
@@ -165,14 +131,12 @@ jobs:
           pnpm check:contract-consistency
           pnpm check:templates
           pnpm check:registry
-          pnpm --filter @atom63/ui-foundation check:a11y-ios
-          node scripts/generate-inform-vectors.mjs --check
           pnpm check:agent-index
           pnpm check:agents-md
           pnpm --filter @atom63/cli test
           pnpm --filter @atom63/eslint-plugin test
           pnpm --filter @atom63/eslint-plugin check:data
-          pnpm ds:new scaffold-probe --dry-run --ios --archetype marker --category feedback-and-utilities \
+          pnpm ds:new scaffold-probe --dry-run --archetype marker --category feedback-and-utilities \
             --summary "Probe that the scaffold still finds every registry anchor." \
             --usage "Never written: the dry run only resolves the registry edits." \
             --related badge,kbd
@@ -497,106 +461,8 @@ jobs:
           path: apps/docs/visual/__report__
           if-no-files-found: ignore
 
-  ios:
-    needs: changes
-    if: needs.changes.outputs.ios == 'true'
-    runs-on: macos-15
-    timeout-minutes: 45
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      # The runner defaults to an older Xcode than the one the demo UI tests
-      # were written against; SwiftUI form layout differs between them.
-      - name: Select the latest stable Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: latest-stable
-
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Check generated iOS contracts and tokens
-        run: |
-          node scripts/generate-cross-renderer-contracts.mjs --check
-          node packages/ui-ios/Scripts/generate-swift-tokens.mjs --check
-
-      - name: Check iOS public API
-        working-directory: packages/ui-ios
-        run: node Scripts/check-public-api.mjs
-
-      - name: Test Swift package from the root manifest
-        run: swift test
-
-      - name: Test iOS demo app
-        working-directory: packages/ui-ios
-        run: node Scripts/run-ios-tests.mjs
-
-      - name: Upload iOS test results
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ios-test-results
-          path: ~/Library/Developer/Xcode/DerivedData/**/Logs/Test/*.xcresult
-          if-no-files-found: ignore
-
-  # The catalog snapshots run on their own runner, in parallel with the ios job's tests.
-  ios-snapshots:
-    needs: changes
-    if: needs.changes.outputs.ios == 'true'
-    runs-on: macos-15
-    timeout-minutes: 45
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      # The same Xcode as the ios job; the baselines depend on it.
-      - name: Select the latest stable Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: latest-stable
-
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-
-      # Compares every demo catalog showcase with its baseline screenshot on the simulator pinned in
-      # examples/ios-demo/snapshot-simulator.json. The iOS snapshots workflow records baselines.
-      - name: Compare iOS catalog snapshots
-        working-directory: packages/ui-ios
-        run: node Scripts/run-ios-snapshots.mjs
-
-      - name: Upload iOS snapshot results
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ios-snapshot-results
-          path: ~/Library/Developer/Xcode/DerivedData/**/Logs/Test/*.xcresult
-          if-no-files-found: ignore
-
-      # The new captures of snapshots that did not match; the xcresult above also holds the
-      # reference and difference images.
-      - name: Upload iOS snapshot failures
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ios-snapshot-failures
-          path: examples/ios-demo/snapshot-failures
-          if-no-files-found: ignore
-
   # The one check branch protection requires. It passes when every job passed or
-  # was skipped on purpose (the iOS jobs on a change that cannot affect iOS), so
+  # was skipped on purpose, so
   # adding or splitting jobs never needs a settings change.
   # What the next release would publish if this pull request merged: version
   # the pending changesets as the Version Packages pull request will, then
@@ -660,19 +526,7 @@ jobs:
 
   ci-status:
     if: always()
-    needs:
-      [
-        changes,
-        verify,
-        release-preview,
-        docs,
-        storybook,
-        cross-browser,
-        visual,
-        docs-visual,
-        ios,
-        ios-snapshots,
-      ]
+    needs: [changes, verify, release-preview, docs, storybook, cross-browser, visual, docs-visual]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

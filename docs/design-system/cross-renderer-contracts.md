@@ -68,10 +68,7 @@ pnpm --filter @atom63/ui-foundation generate:contracts
 pnpm --filter @atom63/ui-foundation check:contracts
 ```
 
-Generation writes:
-
-- `packages/ui-foundation/src/conformance/cross-renderer-contracts.generated.ts`
-- `packages/ui-ios/Sources/Atom63UI/Generated/AtomComponentContracts.generated.swift`
+Generation writes `packages/ui-foundation/src/conformance/cross-renderer-contracts.generated.ts`.
 
 The generator rejects duplicate IDs, duplicate Catalog mappings, missing intent or
 shared outcomes, missing renderer adaptation declarations, required states that are
@@ -79,8 +76,7 @@ absent from the Foundation component axis, state-tone mappings for unknown state
 tones, recipe parity without a motion contract, stale generated files, and missing
 Skeleton motion recipe wiring.
 
-React consumes the generated TypeScript registry. Atom63UI and the native Catalog
-consume the generated Swift registry. Do not edit either generated file.
+React consumes the generated TypeScript registry. Do not edit the generated file.
 
 ## Renderer evidence
 
@@ -101,10 +97,6 @@ Item/AtomListSection, and Carousel/AtomPageDots:
   `reactRendererConformance` is read from the contracts)
 - React executable harness:
   `packages/ui-react/src/conformance/renderer-conformance.test.tsx`
-- SwiftUI evidence:
-  `packages/ui-ios/Sources/Atom63UI/AtomRendererConformance.swift`
-- SwiftUI executable harness:
-  `packages/ui-ios/Tests/Atom63UITests/AtomRendererConformanceTests.swift`
 
 Evidence arrays must exactly match generated contracts. Adding a required state or
 outcome therefore fails renderer tests until the corresponding implementation and

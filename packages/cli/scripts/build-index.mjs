@@ -146,15 +146,6 @@ try {
     })
   }
 
-  // The SwiftUI package's README is its guide; `atom63 docs ios` reads it.
-  docs.push({
-    area: 'ios',
-    label: 'Atom63UI (SwiftUI)',
-    markdown: read('packages/ui-ios/README.md').trim(),
-    route: 'packages/ui-ios/README.md',
-    slug: 'ios',
-  })
-
   const web = []
   for (const dir of publishedPackageDirs) {
     const manifest = JSON.parse(read(`${dir}/package.json`))
@@ -185,7 +176,7 @@ try {
   index = {
     schemaVersion: 1,
     generatedBy: 'packages/cli/scripts/build-index.mjs',
-    api: { ios: iosApi(components), web },
+    api: { web },
     components,
     docs: docs.sort((left, right) => left.slug.localeCompare(right.slug)),
     templates: templates(components),
@@ -319,102 +310,12 @@ function templates(components) {
   return entries
 }
 
-/** The `///` comment directly above a Swift declaration, as one line. */
-function swiftDocComment(source, name) {
-  const lines = source.split('\n')
-  const at = lines.findIndex(line =>
-    new RegExp(
-      `^\\s*public\\s+(?:final\\s+)?(?:struct|enum|class|protocol|typealias)\\s+${name}\\b`
-    ).test(line)
-  )
-  const comment = []
-  for (let line = at - 1; line >= 0; line--) {
-    const text = lines[line].trim()
-    if (text.startsWith('@')) continue
-    if (!text.startsWith('///')) break
-    comment.unshift(text.replace(/^\/\/\/ ?/, ''))
-  }
-  return comment.join(' ').replace(/\s+/g, ' ').trim()
-}
-
-/**
- * The public SwiftUI API: every top-level type in the Atom63UI public API
- * manifest (packages/ui-ios/api/public-api.json, which `check:public-api`
- * keeps equal to the built module), with its doc comment, its members and the
- * component whose contract it renders.
- */
-function iosApi(components) {
-  const manifest = JSON.parse(read('packages/ui-ios/api/public-api.json'))
-  const rendererOf = new Map(
-    components.flatMap(component => {
-      const renderer = component.contract?.crossRenderer?.swiftUIRenderer
-      return renderer ? [[renderer, component.slug]] : []
-    })
-  )
-  const sourceDir = 'packages/ui-ios/Sources/Atom63UI'
-  const sourcePath = file =>
-    [`${sourceDir}/${file}`, `${sourceDir}/Generated/${file}`].find(candidate =>
-      existsSync(path.join(root, candidate))
-    )
-  const types = manifest.symbols
-    .filter(
-      symbol =>
-        !symbol.path.includes('.') &&
-        /^swift\.(struct|enum|class|protocol|typealias)$/.test(symbol.kind)
-    )
-    .sort((left, right) => left.path.localeCompare(right.path))
-    .map(symbol => {
-      const file = sourcePath(symbol.source)
-      if (!file) throw new Error(`${symbol.path}: no source file ${symbol.source} in ${sourceDir}`)
-      return {
-        name: symbol.path,
-        kind: symbol.kind.slice('swift.'.length),
-        declaration: symbol.declaration,
-        source: file,
-        summary: swiftDocComment(read(file), symbol.path),
-        component: rendererOf.get(symbol.path) ?? null,
-        members: manifest.symbols
-          .filter(member => member.path.startsWith(`${symbol.path}.`))
-          .map(member => ({
-            name: member.path.slice(symbol.path.length + 1),
-            kind: member.kind.slice('swift.'.length),
-            declaration: member.declaration,
-          })),
-      }
-    })
-  return { module: manifest.module, docs: 'ios', types }
-}
-
-/** Swift color, gradient and display role names keyed by the CSS variable they are generated from. */
-function swiftColorNames() {
-  const source = read('packages/ui-ios/Scripts/generate-swift-tokens.mjs')
-  const block = /const colors = \{([\s\S]*?)\n\}/.exec(source)
-  if (!block) throw new Error('generate-swift-tokens.mjs has no colors map')
-  const gradients = /const gradients = \{([\s\S]*?)\n\}/.exec(source)
-  if (!gradients) throw new Error('generate-swift-tokens.mjs has no gradients map')
-  const displayRoles = /const displayRoles = \{([\s\S]*?)\n\}/.exec(source)
-  if (!displayRoles) throw new Error('generate-swift-tokens.mjs has no displayRoles map')
-  return new Map([
-    ...[...block[1].matchAll(/^\s*(\w+): '(--[\w-]+)',/gm)].map(([, swift, cssVar]) => [
-      cssVar,
-      `AtomTokens.Color.${swift}`,
-    ]),
-    ...[...gradients[1].matchAll(/'(a63-[\w-]+)': \{\s*swift: '([^']+)'/g)].map(
-      ([, name, swift]) => [`--${name}`, swift]
-    ),
-    ...[...displayRoles[1].matchAll(/'(a63-[\w-]+)': \{\s*swift: '([^']+)'/g)].map(
-      ([, name, swift]) => [`--${name}`, swift]
-    ),
-  ])
-}
-
 /**
  * One record per CSS variable, with every context it is defined in (mode,
- * theme, brand scopes) and where it lives in Figma and Swift.
+ * theme, brand scopes) and where it lives in Figma.
  */
 function tokens() {
   const manifest = JSON.parse(read('packages/styles/generated/atom63.tokens.json'))
-  const swift = swiftColorNames()
   const publicTier = manifest.publicTier ?? {}
   const byVar = new Map()
   for (const entry of manifest.entries) {
@@ -423,7 +324,6 @@ function tokens() {
       cssVar: entry.cssVar,
       figma: null,
       layer: entry.layer,
-      swift: swift.get(entry.cssVar) ?? null,
       tier: entry.tier,
       lifecycle: entry.lifecycle,
       ...(tier
@@ -460,6 +360,6 @@ if (process.argv.includes('--check')) {
 } else {
   writeFileSync(indexPath, output)
   process.stdout.write(
-    `Wrote ${path.relative(root, indexPath)}: ${index.components.length} components, ${index.docs.length} docs pages, ${index.templates.length} templates, ${index.api.ios.types.length} Swift types, ${index.api.web.length} entry points, ${index.tokens.length} tokens.\n`
+    `Wrote ${path.relative(root, indexPath)}: ${index.components.length} components, ${index.docs.length} docs pages, ${index.templates.length} templates, ${index.api.web.length} entry points, ${index.tokens.length} tokens.\n`
   )
 }
