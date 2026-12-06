@@ -21,7 +21,6 @@ npm, and YZ approves every release.
 | `packages/ui-react`      | `@atom63/ui-react`: React components                                  |
 | `apps/docs`              | The documentation site at [system.atom63.io](https://system.atom63.io) |
 | `apps/storybook`         | Storybook for `@atom63/ui-react`, with render and visual regression tests |
-| `examples/`              | Consumer examples for Vite and a product shell                        |
 | `scripts/design-system`  | Audits and guardrails run in CI                                       |
 
 ## Setup
@@ -41,7 +40,6 @@ Common development commands:
 pnpm dev:docs                                  # documentation site
 pnpm --filter @atom63/storybook dev            # Storybook at http://localhost:6006
 pnpm --filter @atom63/ui-react dev             # rebuild ui-react on change
-pnpm --filter atom63-vite-basic-example dev    # run the Vite example against local packages
 pnpm --filter @atom63/ui-react test            # component tests
 pnpm --filter @atom63/storybook test           # render every story in Chromium
 ```

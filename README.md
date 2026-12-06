@@ -61,7 +61,6 @@ Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `retro`, and 
 
 ## Examples
 
-- [`examples/vite-basic`](./examples/vite-basic): the smallest React and Vite app.
 
 ## Contributing
 
