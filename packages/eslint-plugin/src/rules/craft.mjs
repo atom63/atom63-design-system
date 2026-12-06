@@ -114,7 +114,7 @@ export const internalPrimitive = defineRule({
 export const rawZIndex = defineRule({
   description: 'Stack on the public layers, not on z-index numbers.',
   message:
-    '`{{match}}` picks its own z-index, which ignores the shared stacking order. Stack on a public layer: `z-(--a63-layer-sticky)`, `--a63-layer-popover`, `--a63-layer-modal` and the rest (`atom63 token layer`). A z-index of 10 or less inside a component passes.',
+    '`{{match}}` picks its own z-index, which ignores the shared stacking order. Stack on a public layer: `z-sticky`, `z-popover`, `z-modal`, `z-chrome` and the rest, or `var(--a63-layer-sticky)` in CSS (`atom63 token layer`). A z-index of 10 or less inside a component passes.',
   find: fromCraft('raw-z-index'),
 })
 
@@ -128,7 +128,7 @@ export const rawMotion = defineRule({
 export const rawShadow = defineRule({
   description: 'Draw drop shadows with the public elevations.',
   message:
-    '`{{match}}` draws its own drop shadow, which ignores the theme and mode. Use an elevation: `shadow-(--a63-elevation-1)` up to `--a63-elevation-4` (a floating menu or dialog is 3). A hairline with no blur passes.',
+    '`{{match}}` draws its own drop shadow, which ignores the theme and mode. Use an elevation: `shadow-elevation-1` up to `shadow-elevation-4` (a floating menu or dialog is 3), or `material-overlay` for the whole floating material. A hairline with no blur passes.',
   find: fromCraft('raw-shadow'),
 })
 

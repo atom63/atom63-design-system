@@ -36,7 +36,7 @@ Outside the components, take depth from the four public elevation levels. Each o
 | `--a63-elevation-3` | Floating | Menus, popovers, dialogs, toasts |
 | `--a63-elevation-4` | Lifted while dragged | The same as 3 unless the theme lifts it |
 
-Set `box-shadow` from them (`shadow-(--a63-elevation-3)` in Tailwind). A floating surface of your own also reads the overlay material: `--a63-overlay-backdrop` for its `backdrop-filter`, `--a63-overlay-border-width` for its border, and `--a63-overlay-highlight` for the top-edge highlight glassy themes draw. For a shadow the levels do not cover, mix `--a63-shadow-color`. All of them are read-only ([Extend Atom63](/docs/theme-extending)); the `shadow-*` scale below and the `--effect-shadow-*` primitives stay internal.
+Set `box-shadow` from them (`shadow-elevation-1` to `shadow-elevation-4` in Tailwind). A floating surface of your own takes the whole overlay material from the `material-overlay` utility: the fill, the theme's gloss and texture, the border, the backdrop and elevation 3, as menus and dialogs paint them. Its parts are public too: `--a63-overlay-backdrop` for its `backdrop-filter`, `--a63-overlay-border-width` for its border, and `--a63-overlay-highlight` for the top-edge highlight glassy themes draw. For a shadow the levels do not cover, mix `--a63-shadow-color`. All of them are read-only ([Extend Atom63](/docs/theme-extending)); the `shadow-*` scale below and the `--effect-shadow-*` primitives stay internal.
 
 ### Shadows — seven steps
 
@@ -94,7 +94,7 @@ This keeps the depth model coherent: menus and dialogs can feel elevated because
 A floating panel of your own, at the components' floating depth and in the theme's material:
 
 ```tsx
-<div className="rounded-xl border-(length:--a63-overlay-border-width) bg-(--a63-surface-overlay) shadow-(--a63-elevation-3) backdrop-filter-(--a63-overlay-backdrop)">
+<div className="material-overlay rounded-xl p-inset">
   Floating panel
 </div>
 ```

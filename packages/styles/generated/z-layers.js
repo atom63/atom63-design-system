@@ -11,6 +11,7 @@ export const Z_LAYERS = Object.freeze({
   flyout: 400,
   scrim: 500,
   modal: 600,
+  chrome: 900,
   menu: 960,
   popover: 970,
   tooltip: 980,

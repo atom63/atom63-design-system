@@ -1,5 +1,5 @@
 {
-  "$description": "Layer contract.\n\nThe stacking order a product may read for its own floating and pinned UI, in\nascending order: raised, sticky, overlay (the scrim behind a modal), modal,\npopover, tooltip, toast and max. Popovers and tooltips sit above a modal so a\nmenu or a tooltip opened inside a dialog shows. The raw --z-layer-* primitives stay internal; the OS63\nwindow layers ship with the OS entry (@atom63/styles/os/layers).",
+  "$description": "Layer contract.\n\nThe stacking order a product may read for its own floating and pinned UI, in\nascending order: raised, sticky, overlay (the scrim behind a modal), modal,\nchrome (a dock or player bar that stays on screen above open overlays),\npopover, tooltip, toast and max. Popovers and tooltips sit above a modal and\nthe chrome so a menu or a tooltip opened inside either shows. The raw --z-layer-* primitives stay internal; the OS63\nwindow layers ship with the OS entry (@atom63/styles/os/layers).",
   "a63": {
     "layer": {
       "raised": {
@@ -17,6 +17,10 @@
       "modal": {
         "$type": "number",
         "$value": "{z.layer.modal}"
+      },
+      "chrome": {
+        "$type": "number",
+        "$value": "{z.layer.chrome}"
       },
       "popover": {
         "$type": "number",

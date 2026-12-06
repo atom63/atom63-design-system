@@ -30,6 +30,9 @@
           "role": "muted-foreground",
           "description": "Supporting text, descriptions and resting secondary actions."
         },
+        "--a63-text-tertiary": {
+          "description": "A step quieter than secondary, for text a reader can do without: timestamps, counts, hints. It clears 4.5:1 on the default page but not on every surface and theme, so anything that must be read takes secondary."
+        },
         "--a63-text-accent": {
           "description": "Text and icons in the brand colour, such as links and one or two accent cues; holds contrast on the page where primary as text would not."
         },
@@ -286,6 +289,14 @@
         },
         "--a63-page-gutter": {
           "description": "The inline padding between page content and the screen edge: 24px, 16px on a phone screen. Read it for a full-bleed band or a hand-built header that must line up with Container; do not override it per component."
+        },
+        "--a63-control-min-target": {
+          "description": "The smallest hit target for the current input: 24px with a pointer, 44px on touch. Read it to size a control or hit area of your own; do not override it.",
+          "readOnly": true
+        },
+        "--a63-viewport-height": {
+          "description": "The visible viewport height: 100dvh where the browser supports it, else 100vh, so a full-height layout does not sit under mobile browser bars.",
+          "readOnly": true
         }
       }
     },
@@ -344,7 +355,7 @@
     {
       "id": "layers",
       "label": "Layers",
-      "description": "The stacking order for UI of your own that floats or stays pinned, lowest first. Set z-index from them (z-(--a63-layer-modal) in Tailwind) instead of a number, so your UI stacks the same way as the components. Read them; do not override them.",
+      "description": "The stacking order for UI of your own that floats or stays pinned, lowest first. Set z-index from them (z-modal, z-chrome and the other z-* layer utilities in Tailwind) instead of a number, so your UI stacks the same way as the components. Read them; do not override them.",
       "tokens": {
         "--a63-layer-raised": {
           "description": "Lifts an element just above its siblings: a card being dragged, a focused tile.",
@@ -360,6 +371,10 @@
         },
         "--a63-layer-modal": {
           "description": "A modal dialog, sheet or drawer, above its scrim.",
+          "readOnly": true
+        },
+        "--a63-layer-chrome": {
+          "description": "Persistent chrome that stays on screen and usable while an overlay is open: a dock, a tab bar or a player bar. Above modal, below popover, so a menu it opens still shows. Pair it with --a63-overlay-inset-bottom so overlays end above it.",
           "readOnly": true
         },
         "--a63-layer-popover": {
@@ -410,7 +425,7 @@
     {
       "id": "elevation",
       "label": "Elevation",
-      "description": "Shadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set box-shadow from them (shadow-(--a63-elevation-2) in Tailwind) instead of a shadow utility. Read them; do not override them.",
+      "description": "Shadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set box-shadow from them (shadow-elevation-1 to shadow-elevation-4 in Tailwind) instead of the shadow-sm … shadow-2xl scale. Read them; do not override them.",
       "tokens": {
         "--a63-elevation-1": {
           "description": "A resting surface on the page: an outlined card or panel.",

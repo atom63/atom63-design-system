@@ -60,7 +60,7 @@ Durations and curves for a transition of your own, matching the components. `nor
 
 ### Layers
 
-The stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-(--a63-layer-modal)`) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.
+The stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-modal`, `z-chrome` and the other layer utilities) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.
 
 <PublicTokenTable group="layers" />
 
@@ -72,7 +72,7 @@ The spacing hierarchy for layouts of your own: `tight` 4, `item` 8, `group` 16, 
 
 ### Elevation
 
-Shadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-(--a63-elevation-2)`) instead of a `shadow-*` utility ([Effects](/docs/effects)). Read them; do not override them.
+Shadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-elevation-2`) instead of the `shadow-sm` … `shadow-2xl` scale, and paint a floating surface with `material-overlay` ([Effects](/docs/effects)). Read them; do not override them.
 
 <PublicTokenTable group="elevation" />
 

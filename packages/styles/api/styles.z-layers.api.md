@@ -16,6 +16,7 @@ export const Z_LAYERS: {
     readonly flyout: 400
     readonly scrim: 500
     readonly modal: 600
+    readonly chrome: 900
     readonly menu: 960
     readonly popover: 970
     readonly tooltip: 980

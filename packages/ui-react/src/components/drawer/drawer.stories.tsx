@@ -150,7 +150,7 @@ function BottomDock() {
         background: 'var(--a63-surface-overlay)',
         borderRadius: 'var(--radius-full)',
         bottom: '1.5rem',
-        boxShadow: 'var(--a63-overlay-shadow)',
+        boxShadow: 'var(--a63-elevation-3)',
         color: 'var(--a63-text-secondary)',
         fontSize: 13,
         height: '3.25rem',
@@ -160,7 +160,7 @@ function BottomDock() {
         position: 'fixed',
         textAlign: 'center',
         width: '16rem',
-        zIndex: 'calc(var(--z-layer-modal, 600) + 1)',
+        zIndex: 'var(--a63-layer-chrome)',
       }}
     >
       Persistent dock
