@@ -20,7 +20,7 @@ const cliQueries = [
   '- `atom63 api <name>`: a JavaScript export (`MediaLightbox`, `KeyIdea`) with its import line and docs, and for an MDX block its purpose, an example and its props; an entry point (`@atom63/ui-react/media`) with everything it exports.',
   '- `atom63 component <slug>`: the import line, contract (axes, defaults, slots, states, behavior), related components and examples.',
   '- `atom63 example <slug> [story]`: a known-good usage sample to start from.',
-  '- `atom63 token <name or words>`: a token with its values per theme and mode and its Figma path.',
+  '- `atom63 token <name or words>`: a token with its values per theme and mode.',
   '- `atom63 spacing <screenshot.png>`: the gaps between the ink in a screenshot, in CSS px, against the spacing ladder.',
   '- `atom63 rules`: the rules below, with their reasons.',
   '',

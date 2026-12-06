@@ -34,22 +34,6 @@ async function readPublicTier() {
   return tokens
 }
 
-const figmaOverrides = new Map([
-  ['--color-white-100', { collection: 'Foundation', path: 'color/static/white' }],
-  ['--color-black-100', { collection: 'Foundation', path: 'color/static/black' }],
-])
-
-const figmaSupportedTypes = new Set([
-  'color',
-  'dimension',
-  'radius',
-  'typography',
-  'shadow',
-  'blur',
-  'motion',
-  'z-index',
-])
-
 function toWorkspacePath(filePath) {
   return path.relative(workspaceRoot, filePath).split(path.sep).join('/')
 }
@@ -148,39 +132,6 @@ function inferType(cssVar, value) {
   return 'string'
 }
 
-function inferFigmaMode(scope, conditions) {
-  const context = [scope, ...conditions].join(' ')
-  if (/\bdark\b|a63-mode=['"]dark/.test(context)) return 'Dark'
-  if (/\blight\b|a63-mode=['"]light/.test(context)) return 'Light'
-
-  const axisMatch = context.match(/data-(?:a63-)?([a-z-]+)=['"]([^'"]+)['"]/)
-  if (axisMatch) return `${axisMatch[1]}: ${axisMatch[2]}`
-  if (conditions.length > 0) return conditions.join(' / ')
-  return undefined
-}
-
-function inferFigmaMapping(cssVar, type, layer, scope, conditions) {
-  const override = figmaOverrides.get(cssVar)
-  const mode = inferFigmaMode(scope, conditions)
-
-  if (override) return mode ? { ...override, mode } : override
-  if (!figmaSupportedTypes.has(type)) return undefined
-
-  const collection = {
-    foundation: 'Foundation',
-    semantic: 'Semantic',
-    contract: 'Contract',
-    theme: 'Theme',
-  }[layer]
-  if (!collection) return undefined
-
-  const normalizedName = cssVar.replace(/^--/, '').replace(/^a63-/, '')
-  const pathName = normalizedName.split('-').filter(Boolean).join('/')
-  if (!pathName) return undefined
-
-  return mode ? { collection, path: pathName, mode } : { collection, path: pathName }
-}
-
 function extractAliases(value) {
   return [
     ...new Set([...value.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)].map(match => match[1])),
@@ -207,7 +158,6 @@ function parseCssDeclarations(source, sourceFile, publicTier) {
     const scope = [...context].reverse().find(item => !item.startsWith('@'))
     const type = inferType(cssVar, value)
     const aliases = extractAliases(value)
-    const figma = inferFigmaMapping(cssVar, type, layer, scope ?? ':root', conditions)
 
     return {
       name: cssVar.slice(2),
@@ -216,7 +166,6 @@ function parseCssDeclarations(source, sourceFile, publicTier) {
       value,
       sourceFile,
       layer,
-      ...(figma ? { figma } : {}),
       lifecycle: publicTier.has(cssVar) ? 'stable' : 'preview',
       tier: publicTier.has(cssVar) ? 'public' : 'internal',
       ...(aliases.length > 0 ? { aliases } : {}),
@@ -260,7 +209,6 @@ export async function buildTokenManifestOutputs() {
     throw new Error(`public-tier.json lists tokens no source declares: ${undeclared.join(', ')}`)
   }
 
-  const figmaEntries = entries.filter(entry => entry.figma)
   const manifest = {
     schemaVersion: 1,
     generatedBy: generatorRelativePath,
@@ -269,7 +217,6 @@ export async function buildTokenManifestOutputs() {
       sourceFiles: sourceFiles.length,
       declarations: entries.length,
       uniqueCssVariables: new Set(entries.map(entry => entry.cssVar)).size,
-      figmaMappedDeclarations: figmaEntries.length,
       publicCssVariables: publicTier.size,
     },
     publicTier: Object.fromEntries(
@@ -309,6 +256,6 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
   const outputs = await writeTokenManifestFiles()
   const manifest = JSON.parse(outputs[manifestRelativePath])
   process.stdout.write(
-    `Generated ${manifest.summary.declarations} token declarations (${manifest.summary.uniqueCssVariables} unique CSS variables, ${manifest.summary.publicCssVariables} public; ${manifest.summary.figmaMappedDeclarations} Figma-mapped).\n`
+    `Generated ${manifest.summary.declarations} token declarations (${manifest.summary.uniqueCssVariables} unique CSS variables, ${manifest.summary.publicCssVariables} public).\n`
   )
 }

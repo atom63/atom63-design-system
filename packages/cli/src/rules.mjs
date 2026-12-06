@@ -24,7 +24,7 @@ export const rules = [
   {
     id: 'contract-values',
     rule: "Pass only the axis values a component's contract lists (sizes, variants, orientations), and rely on its defaults.",
-    why: 'Recipes and the Figma variables are built for exactly those values.',
+    why: 'Recipes are built for exactly those values.',
     unchecked:
       "each component's TypeScript props accept only the contract's values, so a type check rejects any other literal and no lint is needed.",
   },

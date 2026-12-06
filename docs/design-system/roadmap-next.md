@@ -309,7 +309,7 @@
   - B 符合草稿本的定位。在 Figma 里探索出来的东西，这样回到代码：agent 通过 MCP 读设计（只读就够），在代码里实现，再重新同步。
   - C 丢掉了快速探索的能力。
 - **推荐：B。**
-- **补充（2026-10-20）：** B 和已合并的 [Figma token 同步规范](./figma-token-sync-spec.md)（D3：agent 经 MCP 同步，插件是后备）不冲突，两者共用一份引擎 `@atom63/figma`，只是入口按使用者分工：
+- **补充（2026-10-20）：** B 和已合并的 [Figma token 同步规范](https://github.com/atom63/atom63-design-system/blob/29a91739/docs/design-system/figma-token-sync-spec.md)（D3：agent 经 MCP 同步，插件是后备）不冲突，两者共用一份引擎 `@atom63/figma`，只是入口按使用者分工：
   - 仓库和 agent 走 CLI 加 MCP（站点模板、本仓库的同步）；没有 agent 的人用插件（Create、Import）。
   - “MCP 同步停在现状”指不做只有 MCP 那边才有的功能：新能力一律先进引擎，两个入口一起得到。
   - F1c 开工前，同步规范照旧有效；F1c 要改集合名、文字样式或组件，就在它的计划里一并更新规范。

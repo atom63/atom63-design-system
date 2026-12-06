@@ -1,14 +1,14 @@
 # Agent guide: Atom63 design system
 
-This repository is the Atom63 design system: one token architecture rendered in React and
-Figma. [CONTRIBUTING.md](./CONTRIBUTING.md) is the full contributor guide; this file is the short
+This repository is the Atom63 design system: one token architecture rendered in React.
+[CONTRIBUTING.md](./CONTRIBUTING.md) is the full contributor guide; this file is the short
 version for coding agents.
 
 ## Where things live
 
 | Path | Contents |
 | --- | --- |
-| `packages/styles` | `@atom63/styles`: DTCG token sources (`src/tokens/*.json`) and the CSS, manifest and Figma model generated from them |
+| `packages/styles` | `@atom63/styles`: DTCG token sources (`src/tokens/*.json`) and the CSS and manifest generated from them |
 | `packages/ui-foundation` | `@atom63/ui-foundation`: component contracts (`contracts/components/<name>.json`, which generate `src/components/<name>/<name>-contract.ts`) and the cross-renderer contracts |
 | `packages/ui-react` | `@atom63/ui-react`: React components, recipes (`<name>.css`), stories and tests |
 | `packages/mdx` | `@atom63/mdx`: MDX prose components and blocks |
@@ -18,7 +18,7 @@ version for coding agents.
 | `packages/widgets` | `@atom63/widgets`: the widget foundation (units and scale, the widget card and surface, the loading, empty and error states, and the hosted shell) |
 | `packages/cli` | `@atom63/cli`: the `atom63` CLI and MCP server that answer questions about the system |
 | `packages/demo-recorder` | `@atom63/demo-recorder`: scripted UI demo videos for any web project (Playwright, fake cursor, one camera move, ffmpeg), its SOP and Claude skill |
-| `apps/docs`, `apps/storybook`, `apps/figma-plugin` | Docs site, Storybook with render/axe/visual tests, Figma token sync |
+| `apps/docs`, `apps/storybook` | Docs site, Storybook with render/axe/visual tests |
 | `scripts/design-system` | Audits, guardrails and the `ds:new` scaffold |
 
 ## How to work here
@@ -27,7 +27,7 @@ version for coding agents.
   reading source: `pnpm atom63 component dialog`, `pnpm atom63 token --a63-surface-page`.
 - **Add a component with `pnpm ds:new <name>`**, not by copying one. `pnpm ds:new <name> --dry-run …` shows what it would change.
 - **Change a token in its DTCG source**, then run `pnpm --filter @atom63/styles generate:tokens`.
-  Never edit the generated CSS, manifest or Figma model by hand.
+  Never edit the generated CSS or manifest by hand.
 - **Change a component contract in its JSON source**
   (`packages/ui-foundation/contracts/components/<name>.json`), then run
   `pnpm --filter @atom63/ui-foundation generate:contracts`. Never edit the generated
@@ -65,7 +65,7 @@ Ask the design system before writing UI, and start each screen with `atom63 buil
 - `atom63 api <name>`: a JavaScript export (`MediaLightbox`, `KeyIdea`) with its import line and docs, and for an MDX block its purpose, an example and its props; an entry point (`@atom63/ui-react/media`) with everything it exports.
 - `atom63 component <slug>`: the import line, contract (axes, defaults, slots, states, behavior), related components and examples.
 - `atom63 example <slug> [story]`: a known-good usage sample to start from.
-- `atom63 token <name or words>`: a token with its values per theme and mode and its Figma path.
+- `atom63 token <name or words>`: a token with its values per theme and mode.
 - `atom63 spacing <screenshot.png>`: the gaps between the ink in a screenshot, in CSS px, against the spacing ladder.
 - `atom63 rules`: the rules below, with their reasons.
 
@@ -75,7 +75,7 @@ Add `--json` for a typed `{ type, data }` envelope. `atom63 manifest` lists ever
 
 1. Query the design system before writing UI: start a screen from the closest page template, then search for components, read their contracts, and start from story examples. The templates, catalog, contracts and examples are the reviewed answers; guessing reinvents them with drift. Not checked mechanically: it is a way of working, not a property of the code it produces.
 2. Compose existing components before writing new ones. Add a component to the system with `pnpm ds:new`, not by copying another. A new component must be wired into contracts, recipes, docs and tests; the scaffold does that, a copy does not. Not checked mechanically: whether a new component was needed is a judgement; the vibe case studies report the share of elements taken from the system as a diagnostic.
-3. Pass only the axis values a component's contract lists (sizes, variants, orientations), and rely on its defaults. Recipes and the Figma variables are built for exactly those values. Not checked mechanically: each component's TypeScript props accept only the contract's values, so a type check rejects any other literal and no lint is needed.
+3. Pass only the axis values a component's contract lists (sizes, variants, orientations), and rely on its defaults. Recipes are built for exactly those values. Not checked mechanically: each component's TypeScript props accept only the contract's values, so a type check rejects any other literal and no lint is needed.
 4. Take every color, space, radius, shadow and duration from `--a63-*` tokens, and look a name up with `atom63 token` before using it. No literal colors and no Tailwind palette utilities. Paint text with `--a63-text-*` tokens and backgrounds with fill tokens, not the other way round. Outside the design-system components, read and set only public tokens (`atom63 token` says which). Tokens follow the theme, brand, mode and density; literals break all four, and a token name that does not exist resolves to nothing. Public tokens are the stable surface; internal ones are implementation details that can change in any release. In the design system repo, `check:craft` enforces it as `raw-color`, `unknown-token`, `token-role`, `internal-token` and `internal-primitive`.
 5. Use the accent for one or two cues per view; the main action may be neutral. Give a view at most one `variant="primary"` Button. Selection is neutral by default; set `tone="accent"` on a selection, Slider or Progress only when it is one of those cues. Where the product draws its main action or its links in its brand colour, keep `variant="primary"` and `variant="link"`: sparing means one or two cues, not none. An accent on every control points at nothing. Button `default` is a high-emphasis neutral solid; `primary` is for a main action in the brand colour. Taking the accent off a product whose main action is brand-coloured loses the cue the product relies on. The vibe measures warn at more than one primary Button per file, and a case study with that warning is invalid.
 6. Draw secondary actions in toolbars, list rows and card headers as `variant="ghost"` Buttons with `tone="muted"`, icon-only at `icon-sm` or `icon-xs` in dense rows. Keep the main action at full contrast. Muted ghost actions rest in the secondary text colour, with no box, and go to full contrast on hover, focus and press, so a row of actions stays calm and still answers the pointer. The vibe measures warn at a `variant="ghost"` Button with no `tone`; whether an action is secondary stays a judgement.

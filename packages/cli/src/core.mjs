@@ -348,7 +348,7 @@ export function search(index, query, { kind, limit = 10 } = {}) {
       const total =
         hit?.score ??
         score(query.replace(/^--(a63-)?/, ''), terms, {
-          names: [token.cssVar, bare, token.figma?.path ?? ''],
+          names: [token.cssVar, bare],
           keywords: [token.layer, token.type, token.tier, token.role ?? ''],
         })
       if (total > 0) {

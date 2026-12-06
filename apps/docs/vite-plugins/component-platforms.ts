@@ -3,53 +3,14 @@ import path from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 
 /**
- * Per component, the accessibility outcomes its behavior contract promises and
- * the Figma variables the web recipe reads. Read at build time from the sources those renderers are generated
- * from, so the docs page cannot drift from them, and so the large token files
- * never reach the browser.
+ * Per component, the recipe tokens a reader can inspect on a rendered part.
+ * Read at build time from the recipes and the token manifest, so the large
+ * token file never reaches the browser.
  */
 
-export type FigmaVariableRef = {
-  collection: string
-  name: string
-  token: string
-}
-
-export type ComponentBehaviorContract = {
-  /** What assistive technology must get, from the component's behavior contract. */
-  accessibilityOutcomes: string[]
-}
-
-export type ComponentPlatform = {
-  figma: {
-    /** Tokens the recipe reads that are not Figma variables (string or contextual values). */
-    unsynced: string[]
-    variables: FigmaVariableRef[]
-  }
-  contract?: ComponentBehaviorContract
-}
-
-export type ComponentPlatforms = Record<string, ComponentPlatform>
-
-type CrossRenderer = {
-  accessibilityOutcomes?: string[]
-}
-
-type ContractIndex = {
-  components: Record<string, { crossRenderer?: CrossRenderer }>
-}
-
-type FigmaSync = {
-  collections: { name: string; variables: { name: string; token: string }[] }[]
-}
-
-const VIRTUAL_ID = 'virtual:atom63-component-platforms'
-const RESOLVED_ID = `\0${VIRTUAL_ID}`
 const TOKENS_VIRTUAL_ID = 'virtual:atom63-component-tokens'
 const TOKENS_RESOLVED_ID = `\0${TOKENS_VIRTUAL_ID}`
 
-const CONTRACTS = 'packages/ui-foundation/generated/component-contracts.json'
-const FIGMA_SYNC = 'packages/styles/generated/atom63.figma-sync.json'
 const TOKEN_MANIFEST = 'packages/styles/generated/atom63.tokens.json'
 const COMPONENTS_DIR = 'packages/ui-react/src/components'
 
@@ -73,53 +34,6 @@ async function readRecipe(workspaceRoot: string, slug: string): Promise<string> 
     }
     throw error
   }
-}
-
-export async function readComponentPlatforms(workspaceRoot: string): Promise<ComponentPlatforms> {
-  const read = (file: string) => fs.readFile(path.join(workspaceRoot, file), 'utf8')
-  const [contractsSource, figmaSource, entries] = await Promise.all([
-    read(CONTRACTS),
-    read(FIGMA_SYNC),
-    fs.readdir(path.join(workspaceRoot, COMPONENTS_DIR), { withFileTypes: true }),
-  ])
-  const contracts = (JSON.parse(contractsSource) as ContractIndex).components
-  const figma = JSON.parse(figmaSource) as FigmaSync
-
-  const variables = new Map<string, FigmaVariableRef>()
-  for (const collection of figma.collections) {
-    for (const variable of collection.variables) {
-      if (!variables.has(variable.token)) {
-        variables.set(variable.token, {
-          collection: collection.name,
-          name: variable.name,
-          token: variable.token,
-        })
-      }
-    }
-  }
-
-  const slugs = entries.filter(entry => entry.isDirectory()).map(entry => entry.name)
-  const platforms = await Promise.all(
-    slugs.map(async slug => {
-      const tokens = recipeTokens(await readRecipe(workspaceRoot, slug))
-      const shared = contracts[slug]?.crossRenderer
-      const platform: ComponentPlatform = {
-        figma: {
-          unsynced: tokens.filter(token => !variables.has(token)),
-          variables: tokens.flatMap(token => {
-            const variable = variables.get(token)
-            return variable ? [variable] : []
-          }),
-        },
-      }
-      if (shared) {
-        platform.contract = { accessibilityOutcomes: shared.accessibilityOutcomes ?? [] }
-      }
-      return [slug, platform] as const
-    })
-  )
-
-  return Object.fromEntries(platforms.sort(([a], [b]) => a.localeCompare(b)))
 }
 
 /**
@@ -218,15 +132,13 @@ export async function readComponentTokens(workspaceRoot: string): Promise<Compon
 function isSource(workspaceRoot: string, file: string): boolean {
   const relative = path.relative(workspaceRoot, file).split(path.sep).join('/')
   return (
-    relative === CONTRACTS ||
-    relative === FIGMA_SYNC ||
     relative === TOKEN_MANIFEST ||
     (relative.startsWith(`${COMPONENTS_DIR}/`) && relative.endsWith('.css'))
   )
 }
 
 function invalidate(server: ViteDevServer) {
-  for (const id of [RESOLVED_ID, TOKENS_RESOLVED_ID]) {
+  for (const id of [TOKENS_RESOLVED_ID]) {
     const module = server.moduleGraph.getModuleById(id)
     if (module) {
       server.moduleGraph.invalidateModule(module)
@@ -240,15 +152,11 @@ export function componentPlatformsPlugin(workspaceRoot: string): Plugin {
     name: 'design-system-component-platforms',
 
     resolveId(id) {
-      if (id === VIRTUAL_ID) return RESOLVED_ID
       if (id === TOKENS_VIRTUAL_ID) return TOKENS_RESOLVED_ID
       return null
     },
 
     async load(id) {
-      if (id === RESOLVED_ID) {
-        return `export default ${JSON.stringify(await readComponentPlatforms(workspaceRoot))}\n`
-      }
       if (id === TOKENS_RESOLVED_ID) {
         return `export default ${JSON.stringify(await readComponentTokens(workspaceRoot))}\n`
       }

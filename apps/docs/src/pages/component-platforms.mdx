@@ -1,12 +1,9 @@
 import { ComponentPlatformMatrix } from '../components/component-platform-matrix'
 
-# Platform coverage
+# Accessibility outcomes
 
-Every component ships in React. This page shows, for each one, how much of its recipe reaches Figma as variables and what assistive technology must get. The table is read from the component contracts, the Figma variable sync and the recipes when the site is built, so it cannot drift from them.
+This page lists, for each component, what assistive technology must get. The table is read from the component contracts, so it cannot drift from them.
 
-## Reading the table
-
-- **Figma variables** counts the `--a63-*` tokens the recipe reads that exist as Figma variables, out of all the tokens it reads. The rest are string or contextual values that Figma variables cannot hold.
 - **Accessibility outcomes** are the results a component's behavior contract requires. The React conformance test fails when the renderer stops verifying one. Components without a behavior contract are held to axe and their keyboard contracts instead; see [Accessibility](/docs/accessibility).
 
 <ComponentPlatformMatrix />

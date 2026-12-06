@@ -13,12 +13,6 @@ export type Atom63TokenType =
 
 export type Atom63TokenLayer = 'foundation' | 'semantic' | 'contract' | 'theme' | 'os' | 'utility'
 
-export interface Atom63TokenFigmaMapping {
-  collection: string
-  path: string
-  mode?: string
-}
-
 export interface Atom63TokenManifestEntry {
   name: string
   cssVar: string
@@ -26,7 +20,6 @@ export interface Atom63TokenManifestEntry {
   value: string
   sourceFile: string
   layer: Atom63TokenLayer
-  figma?: Atom63TokenFigmaMapping
   lifecycle: Atom63TokenLifecycle
   description?: string
   aliases?: string[]
@@ -44,18 +37,6 @@ export interface Atom63TokenManifest {
     sourceFiles: number
     declarations: number
     uniqueCssVariables: number
-    figmaMappedDeclarations: number
   }
   entries: Atom63TokenManifestEntry[]
-}
-
-export type Atom63FigmaTokenManifestEntry = Atom63TokenManifestEntry & {
-  figma: Atom63TokenFigmaMapping
-}
-
-export interface Atom63FigmaTokenManifest {
-  schemaVersion: 1
-  generatedBy: string
-  derivedFrom: string
-  entries: Atom63FigmaTokenManifestEntry[]
 }

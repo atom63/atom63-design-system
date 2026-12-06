@@ -1,11 +1,11 @@
 import { mdxComponents } from '@atom63/mdx'
+import { CodeBlock } from '@atom63/mdx/blocks'
 import { Link } from '@tanstack/react-router'
 import { ChevronDown } from 'lucide-react'
 import uiReactCalendarSource from '../../../../packages/ui-react/src/calendar/index.ts?raw'
 import uiReactChartSource from '../../../../packages/ui-react/src/chart/index.ts?raw'
 import uiReactLayoutSource from '../../../../packages/ui-react/src/layout/index.ts?raw'
 import uiReactRootSource from '../../../../packages/ui-react/src/index.ts?raw'
-import { ComponentPlatformTabs } from './component-platform-tabs'
 import { componentDocPath, componentLabel } from '../lib/component-catalog'
 import {
   componentExportSurface,
@@ -31,11 +31,13 @@ export function ComponentReferenceUtilities({ componentSlug }: { componentSlug: 
   return (
     <>
       <H2 id="usage">Usage</H2>
-      <ComponentPlatformTabs
-        importStatement={importStatement}
-        label={doc.label}
-        slug={componentSlug}
-      />
+      <div className="not-prose my-6">
+        <CodeBlock code={importStatement} lang="tsx" />
+        <p className="mt-3 mb-0 text-sm leading-6 text-muted-foreground">
+          The Preview above shows the story code. Props accept only the values in the contract
+          below.
+        </p>
+      </div>
 
       <ApiSurfaceDisclosure exports={exports} />
 

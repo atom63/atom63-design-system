@@ -1,12 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import {
-  inspectKind,
-  readComponentPlatforms,
-  readComponentTokens,
-  recipeTokens,
-} from './component-platforms'
+import { inspectKind, readComponentTokens, recipeTokens } from './component-platforms'
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -19,27 +14,6 @@ describe('component platforms', () => {
       '--a63-space-2',
       '--a63-text-secondary',
     ])
-  })
-
-  it('gives Button its accessibility outcomes and Figma variables', async () => {
-    const platforms = await readComponentPlatforms(workspaceRoot)
-    const button = platforms.button
-    expect(button?.contract?.accessibilityOutcomes).toContain('exposes-label')
-    expect(button?.figma.variables.length).toBeGreaterThan(0)
-    for (const variable of button?.figma.variables ?? []) {
-      expect(variable.token).toMatch(/^--a63-/)
-      expect(variable.collection).not.toBe('')
-    }
-  })
-
-  it('lists accessibility outcomes for every component with a behavior contract', async () => {
-    const platforms = await readComponentPlatforms(workspaceRoot)
-    const missing = Object.entries(platforms)
-      .filter(
-        ([, platform]) => platform.contract && platform.contract.accessibilityOutcomes.length === 0
-      )
-      .map(([slug]) => slug)
-    expect(missing).toEqual([])
   })
 
   it('classifies tokens by the computed property they can be matched against', () => {

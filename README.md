@@ -4,9 +4,9 @@
 [![CI](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-One token architecture for React and Figma. Atom63 defines its design tokens once, as
-[DTCG](https://www.designtokens.org/tr/2025.10/format/) sources, and generates what every platform
-uses from them: CSS for React components on the web, and Figma variables for designers.
+One token architecture for React. Atom63 defines its design tokens once, as
+[DTCG](https://www.designtokens.org/tr/2025.10/format/) sources, and generates the CSS that its
+React components and your app read.
 
 **Documentation:** [system.atom63.io](https://system.atom63.io)
 
@@ -24,7 +24,6 @@ uses from them: CSS for React components on the web, and Figma variables for des
 | [`@atom63/inform`](./packages/inform)            | Web      | Messages, onboarding and announcements: registry, arbiter, surfaces |
 | [`@atom63/agent`](./packages/agent)              | Web      | Headless agent (chat) runtime and React hooks                       |
 | [`@atom63/widgets`](./packages/widgets)          | Web      | Widget foundation: units, card, surface, states, hosted shell       |
-| [Figma plugin](./apps/figma-plugin)              | Figma    | Syncs the tokens into Figma variables, one collection per theme axis |
 
 ## Quick start: React
 

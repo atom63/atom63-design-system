@@ -156,8 +156,8 @@ describe('component catalog inventory', () => {
     }
   })
 
-  // Components with a Figma model need a line for every modelled value: the
-  // generated spec card shows one per variant, rendered size and state.
+  // Button needs a line for every value the docs and the agent index show: one
+  // per variant, rendered size and state.
   it('gives Button a guidance line for every variant, rendered size and state', () => {
     const button = componentCatalogItems.find(item => item.slug === 'button')
     const keys = (lines: Readonly<Record<string, string>> | undefined) =>

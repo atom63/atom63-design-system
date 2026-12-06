@@ -232,50 +232,14 @@ describe('intent layer', () => {
 })
 
 /*
- * The hit target a control gets is the larger of its rendered height and the
- * platform's interaction floor (the tokens keep the two apart on purpose, so a
- * 28px web button is not raised). Checks that it meets the platform minimum at
- * every size and density (WCAG 2.5.8 with a pointer, 44 with touch), and that
- * the floors in the data match the tokens.
+ * The contracts' hit-target floors match the tokens. The browser test
+ * packages/styles/src/tokens/hit-target.browser.test.ts checks that every size
+ * meets the minimum at every density.
  */
 describe('hit targets', () => {
-  const computed = JSON.parse(
-    readFileSync(path.join(root, 'packages/styles/generated/atom63.computed-values.json'), 'utf8')
-  ).tokens
   const manifest = JSON.parse(
     readFileSync(path.join(root, 'packages/styles/generated/atom63.tokens.json'), 'utf8')
   )
-  const minimum = { web: { pointer: 24, touch: 44 } }
-  const floors = value => (typeof value === 'number' ? { touch: value } : value)
-
-  it('meets the platform minimum at every size, density and input', () => {
-    let checked = 0
-    for (const item of loadContractSources(root).values()) {
-      for (const [size, { platforms }] of Object.entries(item.doc.intent?.sizes ?? {})) {
-        for (const [platform, { visualHeight }] of Object.entries(platforms)) {
-          const heights = Object.entries(computed[visualHeight]?.values ?? {})
-            .filter(([context]) => context.includes(`design-language=${platform}`))
-            .map(([, value]) => value)
-          assert.ok(
-            heights.length > 0,
-            `${item.name} ${size} ${platform}: ${visualHeight} has no values`
-          )
-          const floor = floors(item.doc.intent.platforms[platform].minHitTarget)
-          for (const [input, required] of Object.entries(minimum[platform])) {
-            for (const height of heights) {
-              const target = Math.max(height, floor[input])
-              assert.ok(
-                target >= required,
-                `${item.name} ${size} ${platform} ${input}: ${target} < ${required}`
-              )
-              checked++
-            }
-          }
-        }
-      }
-    }
-    assert.ok(checked > 0)
-  })
 
   it('takes its floors from the tokens', () => {
     const px = value => parseFloat(value) * 16

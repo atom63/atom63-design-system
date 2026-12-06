@@ -33,7 +33,6 @@
         ".": "./src/index.css",
         "./tokens.json": "./generated/atom63.tokens.json",
         "./tokens/public-tier.json": "./src/tokens/public-tier.json",
-        "./figma-sync.json": "./generated/atom63.figma-sync.json",
         "./compat": "./src/compat/index.css",
         "./compat/a63-from-shadcn": "./src/compat/a63-from-shadcn.css",
         "./animations": "./src/animations/index.css",
@@ -134,7 +133,6 @@
         "./contracts/track",
         "./contracts/trigger",
         "./contracts/widget",
-        "./figma-sync.json",
         "./motion",
         "./os",
         "./os/layers",
@@ -184,7 +182,7 @@
         "./utils/view-transition",
         "./z-layers"
       ],
-      "files": ["generated", "!generated/atom63.computed-values.json", "src"],
+      "files": ["generated", "src"],
       "sideEffects": ["*.css"],
       "peerDependencies": {},
       "qualityScripts": {

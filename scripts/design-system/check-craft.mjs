@@ -40,7 +40,6 @@ const sourceRoots = [
   'packages/agent/src',
   'packages/widgets/src',
   'packages/templates/src',
-  'apps/figma-plugin/src',
   'examples/dashboard/src',
 ]
 // Code that ships to consumers as their own (templates copied by `atom63 copy`,

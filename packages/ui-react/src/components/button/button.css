@@ -218,11 +218,10 @@
    unavailable rather than as a paler accent. Gloss, highlight and tinted depth go
    with the fill. Ghost and link have no fill to replace, and overlay and glass sit
    over media, where theme greys mean nothing, so those fade only the label, by
-   --a63-action-disabled-opacity's 0.56 (a literal, so the Figma model reads it).
+   --a63-action-disabled-opacity's 0.56.
    Loading also disables the button but keeps its own look. Each selector names
-   its variant and state, so it outranks the variant rules below and the Figma
-   recipe reader maps it to one Variant × State; :where() keeps loading out
-   without adding specificity. */
+   its variant and state, so it outranks the variant rules below; :where() keeps
+   loading out without adding specificity. */
 .a63-Button[data-variant='default']:disabled:where(:not([data-loading])),
 .a63-Button[data-variant='default'][data-disabled]:where(:not([data-loading])),
 .a63-Button[data-variant='primary']:disabled:where(:not([data-loading])),

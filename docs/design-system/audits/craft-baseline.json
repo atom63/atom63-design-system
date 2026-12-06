@@ -1,5 +1,4 @@
 {
-  "grid-columns | apps/figma-plugin/src/app/app.module.css | display: grid": 8,
   "grid-columns | packages/ui-react/src/components/art-plate/art-plate.css | display: grid": 2,
   "grid-columns | packages/ui-react/src/components/autocomplete/autocomplete.css | display: grid": 2,
   "grid-columns | packages/ui-react/src/components/chart/chart.css | display: grid": 2,
@@ -22,9 +21,6 @@
   "physical-properties | packages/ui-react/src/components/resizable/resizable.css | left": 2,
   "physical-properties | packages/ui-react/src/components/sidebar/sidebar.css | left": 2,
   "physical-properties | packages/ui-react/src/components/tabs/tabs.css | left": 2,
-  "raw-motion | apps/figma-plugin/src/components/common/icon/cipher/AppLogo.module.css | animation-timing-function: cubic-bezier()": 5,
-  "raw-motion | apps/figma-plugin/src/components/common/icon/cipher/AppLogo.module.css | animation: 1.5s": 3,
-  "raw-motion | apps/figma-plugin/src/utils/theme.ts | ease-out": 1,
   "raw-motion | packages/mdx/src/blocks/credits-block/credits-block.tsx | before:duration-200": 1,
   "raw-motion | packages/mdx/src/blocks/credits-block/credits-block.tsx | before:ease-out": 1,
   "raw-motion | packages/mdx/src/blocks/image-compare/image-compare.tsx | duration-200": 1,

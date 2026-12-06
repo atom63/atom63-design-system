@@ -93,18 +93,13 @@ disagrees with the resolver.
    and the text to 700, as `b3` does (or only the text, as `b2`, `b4` and `b6` do).
 4. **Hand-written lists.** Add `b7` to each:
    - `packages/ui-foundation/src/axes.ts` (the brand axis `values`)
-   - `packages/styles/scripts/generate-figma-sync.mjs` (the Brand collection `modes`; its
-     `pattern` reads one digit, so a `b10` needs the pattern widened)
    - `packages/styles/src/tokens/contrast.browser.test.ts` (`brands`)
-   - `packages/styles/src/tokens/figma-parity.browser.test.ts` (the color contexts loop)
    - `apps/storybook/stories/tokens/color-primitives.stories.tsx` (`BRAND_SCALES`)
    - `apps/docs/src/foundation/token-meta.ts` (`BRAND_SCALES`, with its label) and
      `apps/docs/src/components/foundation/brand-scale-row.tsx` (`BRAND_500`)
-5. **Regenerate.** `pnpm --filter @atom63/styles generate:tokens` (brand CSS, manifest,
-   Figma model), then `pnpm --filter @atom63/ui-ios generate:swift` (the Swift token graph).
-6. **Check.** `pnpm check:theme-authoring`, `pnpm --filter @atom63/styles test` (the contrast,
-   Figma and Swift parity tests run every brand), and
-   `pnpm --filter @atom63/ui-ios check:swift-tokens`. Update the prose that names the
+5. **Regenerate.** `pnpm --filter @atom63/styles generate:tokens` (brand CSS and manifest).
+6. **Check.** `pnpm check:theme-authoring` and `pnpm --filter @atom63/styles test` (the
+   contrast test runs every brand). Update the prose that names the
    range (`b1`–`b6`) in [personalization-axes.md](./personalization-axes.md) and the docs
    pages on foundation colors and personalization.
 7. **Changeset.** A patch or minor changeset for `@atom63/styles` and

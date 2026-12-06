@@ -85,8 +85,7 @@ export const commands = [
   },
   {
     name: 'token',
-    summary:
-      'A token by CSS variable, or matching tokens by words: values per scope and Figma path.',
+    summary: 'A token by CSS variable, or matching tokens by words: values per scope.',
     args: [{ name: 'query', description: 'e.g. --a63-surface-page, surface-page or "on media".' }],
     flags: [],
     returns: ['token.detail', 'token.results'],

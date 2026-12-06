@@ -27,7 +27,7 @@ const features = [
   },
   {
     title: 'Components with contracts',
-    body: 'Sizes, variants and states are defined once and shared by React, SwiftUI and Figma.',
+    body: 'Sizes, variants and states are defined once, in the component contracts.',
   },
   {
     title: 'Content in MDX',

@@ -5,7 +5,7 @@ import { DocsSearchLauncher } from '../components/docs-search'
 
 Atom63 is an opinionated, open-source design system for building AI products, made to be used by coding agents as well as people. It works out of the box and extends through tokens and theme axes rather than new component variants.
 
-One owner controls the whole chain: DTCG tokens, component contracts, React components, and the AI-product patterns (chat, agent runtime, widgets, inform). The same tokens drive the React components and the Figma variables, so a decision made once reaches web and design files without being restated. The [decision record](/docs/adr-0009-opinionated-open-source-for-ai-products) explains the positioning.
+One owner controls the whole chain: DTCG tokens, component contracts, React components, and the AI-product patterns (chat, agent runtime, widgets, inform). The same tokens drive every React component, so a decision made once reaches every screen without being restated. The [decision record](/docs/adr-0009-opinionated-open-source-for-ai-products) explains the positioning.
 
 <DocsSearchLauncher />
 
@@ -16,7 +16,6 @@ One owner controls the whole chain: DTCG tokens, component contracts, React comp
 | `@atom63/styles` | CSS | Tokens, themes, component contracts, and the token manifest every renderer reads |
 | `@atom63/ui-foundation` | TypeScript | Platform-neutral component contracts and personalization axes |
 | `@atom63/ui-react` | React | Components, layout, media, and theme controls |
-| Figma plugin | Figma | Syncs the tokens into Figma variables, one collection per personalization axis |
 
 Install the web packages from the `beta` tag, then follow [Installation](/docs/installation) to load the stylesheet and set the theme:
 
