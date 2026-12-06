@@ -690,7 +690,6 @@ describe('token', () => {
       const { type, data } = token(index, query)
       assert.equal(type, 'token.detail')
       assert.equal(data.cssVar, '--a63-action-primary')
-      assert.equal(data.figma.path, 'action/primary')
     }
   })
 

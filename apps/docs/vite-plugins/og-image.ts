@@ -108,7 +108,7 @@ function card({ eyebrow, title, description }: OgCard): Node {
           fontSize: 24,
           color: COLORS.muted,
         },
-        [h('div', {}, 'system.atom63.io'), h('div', {}, 'React · Figma')]
+        [h('div', {}, 'system.atom63.io'), h('div', {}, 'React')]
       ),
     ]
   )

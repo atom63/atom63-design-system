@@ -24,17 +24,8 @@ export const brandLists = [
     read: text => ids(/attribute: 'data-a63-brand',\s*values: \[([^\]]*)\]/.exec(text)?.[1] ?? ''),
   },
   {
-    file: 'packages/styles/scripts/generate-figma-sync.mjs',
-    read: text =>
-      ids(/attribute: 'data-a63-brand',[^}]*?modes: \[([^\]]*)\]/.exec(text)?.[1] ?? ''),
-  },
-  {
     file: 'packages/styles/src/tokens/contrast.browser.test.ts',
     read: text => ids(/const brands = \[([^\]]*)\]/.exec(text)?.[1] ?? ''),
-  },
-  {
-    file: 'packages/styles/src/tokens/figma-parity.browser.test.ts',
-    read: text => ids(/for \(const brand of \[([^\]]*)\]\)/.exec(text)?.[1] ?? ''),
   },
   {
     file: 'apps/storybook/stories/tokens/color-primitives.stories.tsx',

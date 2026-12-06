@@ -2,7 +2,8 @@
 
 **Status:** Accepted. "Code is the source of truth" agreed 2026-09-28 (Figma token sync spec D2);
 the scratchpad role, the plan limits and one-way sync confirmed 2026-10-10 (next-phase roadmap
-premise 5, N9 and N10). The scratchpad restructure (F1c) is not built yet.
+premise 5, N9 and N10). Superseded 2026-12-06: the design system is internal and web only, and
+the Figma plugin, the `@atom63/figma` package and the Figma variable model were removed.
 
 ## Context
 
@@ -55,11 +56,11 @@ Enterprise-only.
 
 ## Evidence
 
-- [figma-token-sync-spec.md](../figma-token-sync-spec.md): decisions D2, D3; "Out of scope"
+- [figma-token-sync-spec.md](https://github.com/atom63/atom63-design-system/blob/29a91739/docs/design-system/figma-token-sync-spec.md) (removed; link to the last version): decisions D2, D3; "Out of scope"
   (extended collections).
 - [roadmap-next.md](../roadmap-next.md): premise 5, conclusion 4, N9, N10 (with the 2026-10-20
   note), decision table.
-- [figma-plugin-update-plan.md](../figma-plugin-update-plan.md): plan limits and F6 (extended
+- [figma-plugin-update-plan.md](https://github.com/atom63/atom63-design-system/blob/29a91739/docs/design-system/figma-plugin-update-plan.md) (removed): plan limits and F6 (extended
   collections).
 - [f1-plan.md](../f1-plan.md), section F1c (not yet implemented).
 - Earlier two-way sync: [#9](https://github.com/atom63/atom63-design-system/pull/9),

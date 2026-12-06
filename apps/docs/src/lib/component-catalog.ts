@@ -5,7 +5,7 @@ export type ComponentStatus = 'preview' | 'stable'
 
 /**
  * One line of guidance per contract value, keyed by the value. The docs pages,
- * the agent index and the Figma spec card all read these lines from here.
+ * and the agent index read these lines from here.
  */
 export type ComponentAxisGuidance = {
   size?: Readonly<Record<string, string>>

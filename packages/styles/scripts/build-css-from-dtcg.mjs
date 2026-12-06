@@ -32,7 +32,7 @@
  * tokens, with the same expression, so a scope that changes it recomputes them.
  *
  * A token whose value is computed in CSS keeps a plain DTCG `$value` (its main
- * input, usually an alias, which is what Figma and other readers see) and puts
+ * input, usually an alias, which is what other readers see) and puts
  * the CSS expression in `$extensions["io.atom63.derive"]`. `{token.path}`
  * placeholders in the expression become `var(--token-path)`, and each must name
  * an existing token. Example: the auto brand ramp,

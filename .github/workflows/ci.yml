@@ -206,9 +206,6 @@ jobs:
       - name: Test styles
         run: pnpm --filter @atom63/styles test
 
-      - name: Check Figma sync model
-        run: pnpm --filter @atom63/styles check:figma
-
       - name: Check control size alignment
         run: pnpm check:control-alignment
 
@@ -259,7 +256,7 @@ jobs:
           pnpm --filter @atom63/create test
           pnpm check:starter --shadcn
 
-  # Docs site and Figma plugin, in parallel with verify.
+  # Docs site, in parallel with verify.
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -293,21 +290,6 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm check:docs-routes
-
-      - name: Check Figma token sync package
-        run: |
-          pnpm --filter @atom63/figma test
-          pnpm --filter @atom63/figma check:components
-          pnpm --filter @atom63/figma typecheck
-          pnpm --filter @atom63/figma lint
-          pnpm --filter @atom63/figma build
-
-      - name: Check Figma plugin
-        run: |
-          pnpm --filter @atom63/figma-plugin typecheck
-          pnpm --filter @atom63/figma-plugin lint
-          pnpm --filter @atom63/figma-plugin test
-          pnpm --filter @atom63/figma-plugin build
 
   # Storybook render, axe, runtime craft and SSR tests. The Playwright image ships the
   # browsers, so nothing is downloaded. Keep it in step with the root

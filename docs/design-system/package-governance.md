@@ -20,7 +20,6 @@ ownership.
 - `@atom63/agent` — the headless agent (chat) runtime and its React hooks.
 - `@atom63/widgets` — the widget foundation: units, card and surface, states, hosted shell.
 - `@atom63/cli` — the `atom63` CLI and MCP server.
-- `@atom63/figma` — the Figma sync engine and CLI, used by the Figma plugin.
 - `@atom63/templates` — private page and block templates, copied into projects.
 - `@atom63/create` — the `create:app` starter scaffold.
 

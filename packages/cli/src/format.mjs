@@ -49,7 +49,6 @@ function tokenDetail(data) {
       'Internal: an implementation detail that can change in any release. Use a public token.'
     )
   }
-  if (data.figma) lines.push(`Figma: ${data.figma.collection} / ${data.figma.path}`)
   lines.push('Values:')
   for (const { scope, value } of data.values) lines.push(`  ${scope}: ${value}`)
   return lines.join('\n')

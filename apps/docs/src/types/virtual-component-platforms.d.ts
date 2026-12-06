@@ -1,23 +1,3 @@
-declare module 'virtual:atom63-component-platforms' {
-  export type FigmaVariableRef = {
-    collection: string
-    name: string
-    token: string
-  }
-
-  export type ComponentBehaviorContract = {
-    accessibilityOutcomes: string[]
-  }
-
-  export type ComponentPlatform = {
-    figma: { unsynced: string[]; variables: FigmaVariableRef[] }
-    contract?: ComponentBehaviorContract
-  }
-
-  const platforms: Record<string, ComponentPlatform>
-  export default platforms
-}
-
 declare module 'virtual:atom63-component-tokens' {
   export type InspectKind =
     | 'color'

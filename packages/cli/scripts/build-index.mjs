@@ -312,7 +312,7 @@ function templates(components) {
 
 /**
  * One record per CSS variable, with every context it is defined in (mode,
- * theme, brand scopes) and where it lives in Figma.
+ * theme, brand scopes).
  */
 function tokens() {
   const manifest = JSON.parse(read('packages/styles/generated/atom63.tokens.json'))
@@ -322,7 +322,6 @@ function tokens() {
     const tier = publicTier[entry.cssVar]
     const token = byVar.get(entry.cssVar) ?? {
       cssVar: entry.cssVar,
-      figma: null,
       layer: entry.layer,
       tier: entry.tier,
       lifecycle: entry.lifecycle,
@@ -338,9 +337,6 @@ function tokens() {
       values: [],
     }
     token.values.push({ scope: entry.scope ?? ':root', value: entry.value })
-    if (!token.figma && entry.figma) {
-      token.figma = { collection: entry.figma.collection, path: entry.figma.path }
-    }
     byVar.set(entry.cssVar, token)
   }
   return [...byVar.values()].sort((left, right) => left.cssVar.localeCompare(right.cssVar))
