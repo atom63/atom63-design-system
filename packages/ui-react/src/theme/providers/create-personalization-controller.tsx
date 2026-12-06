@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import { applyPersonalization } from '../core/apply-personalization'
+import { parsePersonalization } from '../core/parse-personalization'
 import {
   AUTO_FALLBACK_COLOR,
   applyAutoColorRamp,
@@ -51,7 +52,7 @@ function readStoredState(
     if (!stored) {
       return defaultState
     }
-    return { ...defaultState, ...JSON.parse(stored) }
+    return parsePersonalization(stored, defaultState)
   } catch {
     return defaultState
   }

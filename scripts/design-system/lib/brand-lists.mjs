@@ -29,10 +29,6 @@ export const brandLists = [
       ids(/attribute: 'data-a63-brand',[^}]*?modes: \[([^\]]*)\]/.exec(text)?.[1] ?? ''),
   },
   {
-    file: 'packages/ui-ios/Scripts/lib/theme-graph.mjs',
-    read: text => ids(/export const brands = \[([^\]]*)\]/.exec(text)?.[1] ?? ''),
-  },
-  {
     file: 'packages/styles/src/tokens/contrast.browser.test.ts',
     read: text => ids(/const brands = \[([^\]]*)\]/.exec(text)?.[1] ?? ''),
   },

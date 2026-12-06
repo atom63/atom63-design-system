@@ -7,10 +7,10 @@ fixed in parallel PRs and the next round re-checks each one.
 
 | Round | Date | Base | Scope | Subjects | Ready | P0 | P1 | P2 | P3 | Register |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 2026-11-18 | main | web, React and iOS | 222 | 15 | 2 | 67 | 416 | 141 | [readiness-r0](./readiness-r0/register.json) |
-| 1 | 2026-11-19 | main 7ab4fc97 | web and React | 249 | 15 | 0 | 25 | 303 | 110 | [readiness-r1](./readiness-r1/register.json) |
-| 2 | 2026-11-20 | main 099d1eba | web and React | 186 | 17 | 0 | 9 | 286 | 95 | [readiness-r2](./readiness-r2/register.json) |
-| 3 | 2026-11-28 | main f7e5e419 | web and React | 186 | 39 | 0 | 0 | 225 | 104 | [readiness-r3](./readiness-r3/register.json) |
+| 0 | 2026-11-18 | main | web, React and iOS | 222 | 15 | 2 | 67 | 416 | 141 | [readiness-r0](https://github.com/atom63/atom63-design-system/blob/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d/docs/design-system/audits/readiness-r0/register.json) |
+| 1 | 2026-11-19 | main 7ab4fc97 | web and React | 249 | 15 | 0 | 25 | 303 | 110 | [readiness-r1](https://github.com/atom63/atom63-design-system/blob/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d/docs/design-system/audits/readiness-r1/register.json) |
+| 2 | 2026-11-20 | main 099d1eba | web and React | 186 | 17 | 0 | 9 | 286 | 95 | [readiness-r2](https://github.com/atom63/atom63-design-system/blob/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d/docs/design-system/audits/readiness-r2/register.json) |
+| 3 | 2026-11-28 | main f7e5e419 | web and React | 186 | 39 | 0 | 0 | 225 | 104 | [readiness-r3](https://github.com/atom63/atom63-design-system/blob/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d/docs/design-system/audits/readiness-r3/register.json) |
 | 4 | 2026-11-29 | main a8fd7ff2 | 11 one-gap subjects from round 3 | 186 (11 re-checked) | 49 | 0 | 0 | 1 | 13 | [readiness-r4](./readiness-r4/register.json) |
 
 Notes:

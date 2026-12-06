@@ -23,10 +23,6 @@ so install from the explicit `beta` dist-tag:
 pnpm add @atom63/styles@beta
 ```
 
-React adopters should start with the
-[public beta quickstart](../../docs/design-system/quickstart.md), which covers
-both `@atom63/styles` and `@atom63/ui-react`.
-
 ### Minimum setup
 
 Load the default entry once. No JavaScript provider or runtime initialization is
@@ -79,11 +75,8 @@ hardening continues; do not infer stability from an export alone.
 
 ### Docs
 
-- [Public beta quickstart](../../docs/design-system/quickstart.md)
-- [Support and governance policy](../../docs/design-system/support-governance.md)
 - [Design system handbook](../../docs/design-system/README.md)
 - [Authoring surfaces](../../docs/design-system/authoring-surfaces.md)
-- [Production readiness audit](../../docs/design-system/production-readiness-audit.md)
 
 **Authoring (where to edit):** start at [`docs/design-system/README.md`](../../docs/design-system/README.md), then [`authoring-surfaces.md`](../../docs/design-system/authoring-surfaces.md) —
 foundation owns **shared** dictionaries; themes may own skin-private material

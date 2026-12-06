@@ -7,13 +7,8 @@
  *
  * Usage:
  *   pnpm ds:new <slug> --archetype <id> --category <id> --summary <text>
- *     --usage <text> --related <slug,slug> [--ios [--ios-section <id>]
- *     [--ios-symbol <sf symbol>]] [--dry-run] [--no-generate]
+ *     --usage <text> --related <slug,slug> [--dry-run] [--no-generate]
  *
- * --ios  also scaffolds the SwiftUI counterpart: a cross-renderer contract,
- *        conformance evidence on both sides, Atom<Name>.swift, and an iOS
- *        demo catalog entry with a showcase. The section defaults from
- *        --category; the symbol defaults to square.dashed.
  * --dry-run  checks the name, the options and every registry anchor, and
  *            lists what would change, without writing. CI runs it so a
  *            registry that changes shape breaks the scaffold at once.
@@ -28,12 +23,6 @@ import { fileURLToPath } from 'node:url'
 
 import { execCommandSync } from './lib/command.mjs'
 import {
-  addCrossRendererContract,
-  addCrossRendererIndex,
-  addDemoCatalogItem,
-  addDemoShowcase,
-  addReactConformance,
-  addSwiftConformance,
   addToArchetype,
   appendRecipeImport,
   archetypeIds,
@@ -44,19 +33,16 @@ import {
   componentIndexFile,
   componentNames,
   contractSource,
-  demoSections,
   foundationExportBlock,
   foundationFamily,
   insertCatalogDefinition,
   insertCatalogGroupSlug,
   insertExportBlock,
   insertRecipeExport,
-  iosSectionForCategory,
   reactExportBlock,
   reactFamily,
   recipeFile,
   storyFile,
-  swiftViewFile,
   testFile,
 } from './lib/ds-new.mjs'
 
@@ -71,9 +57,6 @@ const { values, positionals } = parseArgs({
     summary: { type: 'string' },
     usage: { type: 'string' },
     related: { type: 'string' },
-    ios: { type: 'boolean', default: false },
-    'ios-section': { type: 'string' },
-    'ios-symbol': { type: 'string', default: 'square.dashed' },
     'dry-run': { type: 'boolean', default: false },
     'no-generate': { type: 'boolean', default: false },
   },
@@ -103,12 +86,6 @@ const paths = {
   contract: `packages/ui-foundation/contracts/components/${slug}.json`,
   component: `packages/ui-react/src/components/${slug}`,
   changeset: `.changeset/add-${slug}.md`,
-  crossRenderer: 'packages/ui-foundation/contracts/cross-renderer.json',
-  reactConformance: 'packages/ui-react/src/conformance/renderer-conformance.test.tsx',
-  swiftConformance: 'packages/ui-ios/Sources/Atom63UI/AtomRendererConformance.swift',
-  swiftView: `packages/ui-ios/Sources/Atom63UI/Atom${pascal}.swift`,
-  demoCatalog: 'examples/ios-demo/Atom63Demo/CatalogRegistry.swift',
-  demoShowcases: 'examples/ios-demo/Atom63Demo/CatalogShowcases.swift',
 }
 
 const archetypes = archetypeIds(read(paths.archetypes))
@@ -138,11 +115,6 @@ for (const [option, text] of [
 if (related.length < 2) problems.push('--related needs at least two existing component slugs')
 const unknown = related.filter(item => !knownSlugs.includes(item))
 if (unknown.length > 0) problems.push(`--related names unknown slugs: ${unknown.join(', ')}`)
-const iosSections = demoSections(read(paths.demoCatalog))
-const iosSection = values['ios-section'] ?? iosSectionForCategory[values.category]
-if (values.ios && !iosSections.includes(iosSection)) {
-  problems.push(`--ios-section must be one of: ${iosSections.join(', ')}`)
-}
 if (problems.length > 0) fail(`\n  ${problems.join('\n  ')}`)
 
 /* Every edit is computed before anything is written, so a missing anchor
@@ -178,31 +150,12 @@ try {
       slug
     )
   )
-  if (values.ios) {
-    edits.set(paths.crossRenderer, addCrossRendererIndex(read(paths.crossRenderer), names))
-    edits.set(paths.reactConformance, addReactConformance(read(paths.reactConformance), names))
-    edits.set(paths.swiftConformance, addSwiftConformance(read(paths.swiftConformance), names))
-    edits.set(
-      paths.demoCatalog,
-      addDemoCatalogItem(read(paths.demoCatalog), names, {
-        section: iosSection,
-        symbol: values['ios-symbol'],
-        summary: values.summary,
-      })
-    )
-    edits.set(paths.demoShowcases, addDemoShowcase(read(paths.demoShowcases), names))
-  }
 } catch (error) {
   fail(`a registry no longer has the shape the scaffold expects: ${error.message}`)
 }
 
 const created = new Map([
-  [
-    paths.contract,
-    values.ios
-      ? addCrossRendererContract(contractSource(names, values.archetype), names, values.summary)
-      : contractSource(names, values.archetype),
-  ],
+  [paths.contract, contractSource(names, values.archetype)],
   [`${paths.component}/index.ts`, componentIndexFile(names)],
   [`${paths.component}/${slug}.tsx`, componentFile(names)],
   [`${paths.component}/${slug}.css`, recipeFile(names, values.archetype)],
@@ -210,7 +163,6 @@ const created = new Map([
   [`${paths.component}/${slug}.test.tsx`, testFile(names)],
   [paths.changeset, changesetFile(names, values.summary)],
 ])
-if (values.ios) created.set(paths.swiftView, swiftViewFile(names))
 
 if (values['dry-run']) {
   process.stdout.write(`ds:new ${slug} (dry run): every registry anchor resolved.\n`)
@@ -230,41 +182,24 @@ const run = (command, args) => {
   execCommandSync(command, args, { cwd: root, stdio: 'inherit' })
 }
 
-const formatted = [...edits.keys(), ...created.keys()].filter(file => !file.endsWith('.swift'))
-run('pnpm', ['exec', 'prettier', '--write', ...formatted])
-// The generated TypeScript and Swift contracts follow the JSON source.
+run('pnpm', ['exec', 'prettier', '--write', ...edits.keys(), ...created.keys()])
+// The generated TypeScript contracts follow the JSON source.
 run('node', ['scripts/generate-component-contracts.mjs'])
-if (values.ios) run('node', ['scripts/generate-cross-renderer-contracts.mjs'])
 
 if (!values['no-generate']) {
   run('pnpm', ['--filter', '@atom63/ui-foundation', 'build'])
   run('pnpm', ['--filter', '@atom63/ui-react', 'build'])
-  run('pnpm', ['check:ui-react-exports', '--write'])
-  run('pnpm', ['check:ui-react-stable-actions', '--write'])
   run('pnpm', ['check:package-surface'])
   run('pnpm', ['api:report'])
   run('pnpm', ['--filter', '@atom63/ui-react', 'generate:utilities'])
-  // The Swift public API report needs a Swift toolchain, so only macOS writes it.
-  if (values.ios && process.platform === 'darwin') {
-    run('node', ['packages/ui-ios/Scripts/check-public-api.mjs', '--write'])
-  }
 }
-
-const iosNext = values.ios
-  ? `  5. Fill in the TODO(ds:new) intent, outcomes and adaptations under crossRenderer in
-     packages/ui-foundation/contracts/components/${slug}.json,
-     keep both conformance entries in step, and shape Atom${pascal}.swift and its showcase.
-     Run \`pnpm --filter @atom63/ui-ios test:swift\` and \`test:app\` on a Mac.
-`
-  : `With an iOS counterpart, rerun with --ios instead of adding the Swift side by hand.
-`
 
 process.stdout.write(`
 Scaffolded ${pascal}. Next:
   1. Shape the contract in packages/ui-foundation/contracts/components/${slug}.json (then run
      \`pnpm --filter @atom63/ui-foundation generate:contracts\`), the component, recipe and
      stories (search for TODO(ds:new)).
-  2. Rerun \`pnpm api:report\` and \`pnpm check:ui-react-exports --write\` after the API settles.
+  2. Rerun \`pnpm api:report\` after the API settles.
   3. Push, then run the visual workflow with "update" on the branch to record baselines.
   4. Optional: a hand-written page at apps/docs/src/pages/component-${slug}.mdx.
-${iosNext}`)
+`)

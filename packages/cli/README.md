@@ -1,7 +1,7 @@
 # @atom63/cli
 
 Query the Atom63 design system from the command line or an MCP host: components, their contracts
-(including the shared web and iOS contract), tokens with their Figma and Swift names, story
+(including the shared web and iOS contract), tokens with their Figma names, story
 examples, docs pages and the rules for building UI with the system. The plan and its decisions
 are in [`docs/design-system/agent-interface-plan.md`](../../docs/design-system/agent-interface-plan.md).
 
@@ -24,12 +24,9 @@ Released on the `beta` tag with the other packages, starting at `0.1.0-beta.0`. 
    project, and
    `atom63 build <idea>` returns a kit: the closest pages and blocks, the components they use,
    the foundation and the rules. `search` finds templates too.
-6. **Public API.** The index lists every public SwiftUI type of `Atom63UI` (from
-   `packages/ui-ios/api/public-api.json`, with its doc comment and members) and the exports of
-   every published JavaScript entry point, each mapped to a docs page. `atom63 api <name>` answers
-   a type, an export or a whole entry point, and `search` finds them by name. The index build
-   fails on an entry point with no docs page, and a test fails on a public `Atom*` type the index
-   does not hold. `atom63 docs ios` reads the `Atom63UI` README.
+6. **Public API.** The index lists the exports of every published JavaScript entry point, each
+   mapped to a docs page. `atom63 api <name>` answers an export or a whole entry point, and
+   `search` finds them by name. The index build fails on an entry point with no docs page.
 
 ## Usage
 
@@ -82,8 +79,7 @@ claude mcp add atom63 -- node /path/to/atom63-design-system/packages/cli/src/bin
 ## Keeping the index current
 
 The index is generated from the component catalog and docs helpers in `apps/docs`, the contracts
-in `@atom63/ui-foundation`, the token manifest in `@atom63/styles`, the Swift token map and the
-co-located stories. CI fails when it is stale:
+in `@atom63/ui-foundation`, the token manifest in `@atom63/styles` and the co-located stories. CI fails when it is stale:
 
 ```bash
 pnpm --filter @atom63/cli generate:index

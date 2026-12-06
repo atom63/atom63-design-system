@@ -120,7 +120,7 @@ settled.
   components will drift when names change. The maturity label and the version stamp limit this;
   they do not remove it.
 - Bad: open-source users bring issues and support load to a one-person project. The
-  [support and governance policy](../support-governance.md) needs to say what the beta covers for
+  support and governance policy needs to say what the beta covers for
   copied source.
 - Bad: the registry must build and test component source as a second distribution path
   (`check:registry`, `check:starter --shadcn`).

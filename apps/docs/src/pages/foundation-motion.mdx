@@ -79,7 +79,7 @@ const reduce = useReducedMotion()
 | `smooth` | 0.45s | 0 | A panel, sheet or layout change, and a released drag. |
 | `bouncy` | 0.45s | 0.2 | A playful arrival that should feel physical, such as a dock item or a carousel slide. Use it sparingly. |
 
-`MOTION_TRANSITION` has `fast`, `normal` and `slow` with the matching curve, and `overlay`. `motionTransition(transition, reduce)` returns `{ duration: 0 }` when `reduce` is true. In SwiftUI the springs are `AtomTokens.Motion.Spring.snappy`, `.smooth` and `.bouncy`, built with `.spring(duration:bounce:)`, the same two numbers Motion's `visualDuration` and `bounce` take.
+`MOTION_TRANSITION` has `fast`, `normal` and `slow` with the matching curve, and `overlay`. `motionTransition(transition, reduce)` returns `{ duration: 0 }` when `reduce` is true.
 
 ### Easing curves
 

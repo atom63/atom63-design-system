@@ -3,9 +3,8 @@ import path from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 
 /**
- * Per component, what the other two renderers ship: the SwiftUI type and the
- * usage snippet the iOS catalog shows, and the Figma variables the web recipe
- * reads. Read at build time from the sources those renderers are generated
+ * Per component, what the other two renderers ship: the SwiftUI type named by
+ * the cross-renderer contract, and the Figma variables the web recipe reads. Read at build time from the sources those renderers are generated
  * from, so the docs page cannot drift from them, and so the large token files
  * never reach the browser.
  */
@@ -21,8 +20,6 @@ export type ComponentSwiftUI = {
   accessibilityOutcomes: string[]
   parity: string
   renderer: string
-  /** The iOS catalog's usage snippet, when the contract names a catalog item. */
-  usage?: string
 }
 
 export type ComponentPlatform = {
@@ -38,7 +35,6 @@ export type ComponentPlatforms = Record<string, ComponentPlatform>
 
 type CrossRenderer = {
   accessibilityOutcomes?: string[]
-  catalogItem?: string
   parity: string
   swiftUIRenderer: string
 }
@@ -59,34 +55,7 @@ const TOKENS_RESOLVED_ID = `\0${TOKENS_VIRTUAL_ID}`
 const CONTRACTS = 'packages/ui-foundation/generated/component-contracts.json'
 const FIGMA_SYNC = 'packages/styles/generated/atom63.figma-sync.json'
 const TOKEN_MANIFEST = 'packages/styles/generated/atom63.tokens.json'
-const CATALOG_REGISTRY = 'examples/ios-demo/Atom63Demo/CatalogRegistry.swift'
 const COMPONENTS_DIR = 'packages/ui-react/src/components'
-
-function unescapeSwiftString(value: string): string {
-  return value.replace(/\\(.)/g, (_match, char: string) => {
-    if (char === 'n') return '\n'
-    if (char === 't') return '\t'
-    return char
-  })
-}
-
-/** The `usage` snippets in the iOS catalog registry, keyed by catalog item. */
-export function parseCatalogUsage(source: string): Record<string, string> {
-  const start = source.indexOf('var usage: String {')
-  if (start === -1) {
-    return {}
-  }
-  const end = source.indexOf('\n  var ', start + 1)
-  const block = source.slice(start, end === -1 ? undefined : end)
-  const usage: Record<string, string> = {}
-  for (const match of block.matchAll(/case \.(\w+):\s*"((?:[^"\\]|\\.)*)"/g)) {
-    const [, item, literal] = match
-    if (item && literal !== undefined) {
-      usage[item] = unescapeSwiftString(literal)
-    }
-  }
-  return usage
-}
 
 /** The public `--a63-*` tokens a recipe reads through `var()`, in first-use order. */
 export function recipeTokens(css: string): string[] {
@@ -112,15 +81,13 @@ async function readRecipe(workspaceRoot: string, slug: string): Promise<string> 
 
 export async function readComponentPlatforms(workspaceRoot: string): Promise<ComponentPlatforms> {
   const read = (file: string) => fs.readFile(path.join(workspaceRoot, file), 'utf8')
-  const [contractsSource, figmaSource, catalogSource, entries] = await Promise.all([
+  const [contractsSource, figmaSource, entries] = await Promise.all([
     read(CONTRACTS),
     read(FIGMA_SYNC),
-    read(CATALOG_REGISTRY),
     fs.readdir(path.join(workspaceRoot, COMPONENTS_DIR), { withFileTypes: true }),
   ])
   const contracts = (JSON.parse(contractsSource) as ContractIndex).components
   const figma = JSON.parse(figmaSource) as FigmaSync
-  const usage = parseCatalogUsage(catalogSource)
 
   const variables = new Map<string, FigmaVariableRef>()
   for (const collection of figma.collections) {
@@ -150,12 +117,10 @@ export async function readComponentPlatforms(workspaceRoot: string): Promise<Com
         },
       }
       if (shared) {
-        const snippet = shared.catalogItem ? usage[shared.catalogItem] : undefined
         platform.swiftUI = {
           accessibilityOutcomes: shared.accessibilityOutcomes ?? [],
           parity: shared.parity,
           renderer: shared.swiftUIRenderer,
-          ...(snippet ? { usage: snippet } : {}),
         }
       }
       return [slug, platform] as const
@@ -263,7 +228,6 @@ function isSource(workspaceRoot: string, file: string): boolean {
   return (
     relative === CONTRACTS ||
     relative === FIGMA_SYNC ||
-    relative === CATALOG_REGISTRY ||
     relative === TOKEN_MANIFEST ||
     (relative.startsWith(`${COMPONENTS_DIR}/`) && relative.endsWith('.css'))
   )

@@ -95,7 +95,6 @@ disagrees with the resolver.
    - `packages/ui-foundation/src/axes.ts` (the brand axis `values`)
    - `packages/styles/scripts/generate-figma-sync.mjs` (the Brand collection `modes`; its
      `pattern` reads one digit, so a `b10` needs the pattern widened)
-   - `packages/ui-ios/Scripts/lib/theme-graph.mjs` (`brands`)
    - `packages/styles/src/tokens/contrast.browser.test.ts` (`brands`)
    - `packages/styles/src/tokens/figma-parity.browser.test.ts` (the color contexts loop)
    - `apps/storybook/stories/tokens/color-primitives.stories.tsx` (`BRAND_SCALES`)

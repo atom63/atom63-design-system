@@ -1,0 +1,84 @@
+import {
+  BRAND_OPTIONS,
+  FONT_OPTIONS,
+  ICON_THEME_OPTIONS,
+  MODE_OPTIONS,
+  OS_OPTIONS,
+  RADIUS_OPTIONS,
+  SURFACE_OPTIONS,
+  THEME_OPTIONS,
+  TYPE_SCALE_OPTIONS,
+} from './options'
+import type { PersonalizationState } from './types'
+
+const ids = <T extends string>(options: readonly { id: T }[]): readonly T[] =>
+  Object.freeze(options.map(option => option.id))
+
+/**
+ * Every value each personalization axis accepts, in display order. Use it to
+ * validate a value from a URL, a cookie or a server before applying it, or to
+ * build a control of your own.
+ */
+export const PERSONALIZATION_AXES = Object.freeze({
+  mode: ids(MODE_OPTIONS),
+  theme: ids(THEME_OPTIONS),
+  brand: ids(BRAND_OPTIONS),
+  surface: ids(SURFACE_OPTIONS),
+  typeScale: ids(TYPE_SCALE_OPTIONS),
+  radius: ids(RADIUS_OPTIONS),
+  font: ids(FONT_OPTIONS),
+  os: ids(OS_OPTIONS),
+  iconTheme: ids(ICON_THEME_OPTIONS),
+})
+
+export type PersonalizationAxis = keyof typeof PERSONALIZATION_AXES
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function pick<T extends string>(allowed: readonly T[], value: unknown, fallback: T): T {
+  return allowed.find(id => id === value) ?? fallback
+}
+
+/**
+ * Reads a personalization state from untrusted input (stored JSON, a parsed
+ * cookie, a query string object) and keeps only what is valid: each axis must
+ * be one of PERSONALIZATION_AXES, `surfaceTint` a number clamped to 0–100, and
+ * `wallpaper` a string or null. Anything missing or invalid takes its value
+ * from `defaults`, so a value a newer or older release wrote never reaches the
+ * page. A string is parsed as JSON first.
+ */
+export function parsePersonalization(
+  input: unknown,
+  defaults: PersonalizationState
+): PersonalizationState {
+  let value = input
+  if (typeof value === 'string') {
+    try {
+      value = JSON.parse(value) as unknown
+    } catch {
+      return defaults
+    }
+  }
+  if (!isRecord(value)) return defaults
+
+  const tint = value.surfaceTint
+  const wallpaper = value.wallpaper
+  return {
+    mode: pick(PERSONALIZATION_AXES.mode, value.mode, defaults.mode),
+    theme: pick(PERSONALIZATION_AXES.theme, value.theme, defaults.theme),
+    brand: pick(PERSONALIZATION_AXES.brand, value.brand, defaults.brand),
+    surface: pick(PERSONALIZATION_AXES.surface, value.surface, defaults.surface),
+    surfaceTint:
+      typeof tint === 'number' && Number.isFinite(tint)
+        ? Math.min(100, Math.max(0, tint))
+        : defaults.surfaceTint,
+    typeScale: pick(PERSONALIZATION_AXES.typeScale, value.typeScale, defaults.typeScale),
+    radius: pick(PERSONALIZATION_AXES.radius, value.radius, defaults.radius),
+    font: pick(PERSONALIZATION_AXES.font, value.font, defaults.font),
+    os: pick(PERSONALIZATION_AXES.os, value.os, defaults.os),
+    iconTheme: pick(PERSONALIZATION_AXES.iconTheme, value.iconTheme, defaults.iconTheme),
+    wallpaper: typeof wallpaper === 'string' || wallpaper === null ? wallpaper : defaults.wallpaper,
+  }
+}

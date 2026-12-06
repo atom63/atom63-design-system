@@ -4,7 +4,7 @@
  * consumed every changeset for the packages the release publishes, or a
  * change merged after the versions were computed would ship under a version
  * that does not describe it. Changesets for packages the release does not
- * publish (the SwiftUI package) may stay pending.
+ * publish may stay pending.
  *
  * Usage: node scripts/design-system/check-changesets-consumed.mjs
  */

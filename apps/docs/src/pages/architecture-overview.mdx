@@ -21,7 +21,6 @@ flowchart TD
   figmaModel["@atom63/styles/figma-sync.json<br/>Figma variable model"]
   foundation["@atom63/ui-foundation<br/>typed contracts · axes"]
   react["@atom63/ui-react<br/>React renderer · Base UI · recipe CSS"]
-  ios["Atom63UI<br/>SwiftUI renderer"]
   figma["Figma plugin<br/>variables and modes"]
 
   dtcg --> css
@@ -29,17 +28,14 @@ flowchart TD
   manifest --> figmaModel
   css --> react
   foundation --> react
-  foundation --> ios
-  figmaModel --> ios
   figmaModel --> figma
 ```
 
 | Layer | Owns | Does not own |
 |-------|------|--------------|
 | `@atom63/styles` | CSS variables, semantic tokens, theme value overrides, the Tailwind bridge, the token manifest, and the Figma variable model. | React behavior or product state. |
-| `@atom63/ui-foundation` | TypeScript contracts, component vocabularies, and personalization axis metadata shared by every renderer. | DOM or SwiftUI rendering. |
+| `@atom63/ui-foundation` | TypeScript contracts, component vocabularies, and personalization axis metadata shared by every renderer. | DOM rendering. |
 | `@atom63/ui-react` | React components, Base UI composition, recipe CSS, and appearance UI. | App routing, fetching, or product content. |
-| `Atom63UI` | SwiftUI components whose colors are generated from the resolved Figma variable model. | Web behavior. |
 | Figma plugin | Writing the Figma variable model into a file: one collection per personalization axis, aliases where tokens reference each other. | Deciding token values; code is the source. |
 | Consumer apps | Routes, storage choices, app chrome, data adapters, and content. | Reusable component contracts. |
 
@@ -71,7 +67,6 @@ The same axes become Figma collections: each axis varies its own tokens, so each
 | Shared control-family hooks | `@atom63/styles` contracts (growth rule) |
 | Typed axes / component vocabulary | `@atom63/ui-foundation` |
 | React behavior + recipes | `@atom63/ui-react` |
-| SwiftUI components | `packages/ui-ios` |
 
 Handbook for humans and agents: repo `docs/design-system/README.md`. Canonical where-to-edit: `docs/design-system/authoring-surfaces.md`.
 
@@ -80,7 +75,7 @@ Handbook for humans and agents: repo `docs/design-system/README.md`. Canonical w
 | Concern | Guardrail |
 |---------|-----------|
 | Token manifest and Figma model | `pnpm --filter @atom63/styles check:tokens` and `check:figma` |
-| Swift tokens and contracts | `generate-swift-tokens.mjs --check` and the cross-renderer contract check |
+| Cross-renderer contracts | `pnpm --filter @atom63/ui-foundation check:contracts` |
 | Published package shape | `pnpm check:ds-pack-smoke`: typecheck, production build, and Vite dev resolution against packed tarballs |
 | Registry installs | `pnpm check:ds-registry-smoke` |
 | Component utilities for consumers without Tailwind | `pnpm --filter @atom63/ui-react check:utilities` |

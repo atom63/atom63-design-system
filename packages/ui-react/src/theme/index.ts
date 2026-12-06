@@ -12,6 +12,11 @@ export {
 export { AppearanceSection, type AppearanceSectionProps } from './appearance/appearance-section'
 export { applyPersonalization } from './core/apply-personalization'
 export {
+  PERSONALIZATION_AXES,
+  parsePersonalization,
+  type PersonalizationAxis,
+} from './core/parse-personalization'
+export {
   AUTO_FALLBACK_COLOR,
   AUTO_PRIMARY_ID,
   applyAutoColorRamp,

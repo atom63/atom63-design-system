@@ -1,8 +1,5 @@
 # Design system handbook
 
-**Public adopters:** start with the [public beta quickstart](./quickstart.md) for
-install, CSS, theming, a first component, preview policy, and verification.
-
 **Contributors:** start here if you are joining the team, reviewing a PR, or an
 agent about to change tokens, themes, contracts, or shared UI.
 
@@ -45,14 +42,6 @@ Full policy: [authoring-surfaces.md](./authoring-surfaces.md) ← **canonical fo
 
 ## Reading order
 
-### Public adopters
-
-1. [quickstart.md](./quickstart.md) — install through first themed component
-2. [`@atom63/styles` package guide](../../packages/styles/README.md) or [`@atom63/ui-react` package guide](../../packages/ui-react/README.md) — package details
-3. [support-governance.md](./support-governance.md) — support scope, compatibility, reporting, deprecation, and approval policy
-4. [ui-react-preview-migration.md](./ui-react-preview-migration.md) and [ui-react-support-policy.json](./ui-react-support-policy.json) — beta API boundaries
-5. [beta-release-notes.md](./beta-release-notes.md) and [benchmark-parity.md](./benchmark-parity.md) — current status and stable-readiness gaps
-
 ### Humans (new teammate)
 
 1. This page
@@ -63,7 +52,7 @@ Full policy: [authoring-surfaces.md](./authoring-surfaces.md) ← **canonical fo
 6. [theme-authoring.md](./theme-authoring.md) if you touch skins
 7. [personalization-axes.md](./personalization-axes.md) if you touch `data-a63-*`
 8. [package-governance.md](./package-governance.md) + [ui-react-component-review.md](./ui-react-component-review.md) when shipping components
-9. [release-automation.md](./release-automation.md), [beta-release-notes.md](./beta-release-notes.md) and [ui-react-root-api-audit.md](./ui-react-root-api-audit.md) before a release
+9. [release-automation.md](./release-automation.md) before a release
 
 ### Agents / AI
 
@@ -110,8 +99,6 @@ pnpm --filter @atom63/styles test
 
 Deferred shared-scale debt in contracts: [foundation-value-drift.md](./foundation-value-drift.md). Do **not** mass-migrate; harden when you already touch that pocket.
 
-Web ↔ iOS component-token gap: [web-ios-token-parity.md](./web-ios-token-parity.md).
-
 ## Team norms
 
 - Prefer the smallest owner (app → package → foundation).  
@@ -123,36 +110,18 @@ Web ↔ iOS component-token gap: [web-ios-token-parity.md](./web-ios-token-parit
 
 | Doc | Use for |
 | --- | --- |
-| [quickstart.md](./quickstart.md) | Public beta install, CSS, theme/mode, first component, preview policy, and consumer verification |
-| [support-governance.md](./support-governance.md) | Public support tiers, compatibility scope, reporting routes, deprecation rules, lifecycle gates, and release authority |
 | [authoring-surfaces.md](./authoring-surfaces.md) | Where to edit / value ownership |
 | [theme-authoring.md](./theme-authoring.md) | Theme file guardrails |
 | [personalization-axes.md](./personalization-axes.md) | `data-a63-*` ownership |
 | [foundation-value-drift.md](./foundation-value-drift.md) | Known contract drift backlog |
 | [attribute-runtime.md](./attribute-runtime.md) | Who stamps which attributes |
 | [cross-renderer-contracts.md](./cross-renderer-contracts.md) | React/SwiftUI parity levels and authoring flow |
-| [web-ios-token-parity.md](./web-ios-token-parity.md) | Assessment: where the iOS renderer diverges from the web component-token layer |
 | [ui-react-component-review.md](./ui-react-component-review.md) | Component PR checklist |
 | [visual-qa-matrix.json](./visual-qa-matrix.json) | Versioned visual QA route, viewport, theme, state, and reduced-motion matrix |
 | [package-governance.md](./package-governance.md) | Package boundaries |
 | [dependency-version-policy.json](./dependency-version-policy.json) | Machine-readable React peer, runtime dependency, type-visible dependency, and stable semver policy |
-| [beta-release-notes.md](./beta-release-notes.md) | Current public beta versions, npm dist-tags, adopter evidence, and stable-readiness checklist |
-| [benchmark-parity.md](./benchmark-parity.md) | Generated benchmark-parity board for stable-readiness gates, evidence, gaps, owners, and next actions |
-| [benchmark-parity-source.json](./benchmark-parity-source.json) | Human-authored machine-readable source for the benchmark-parity board |
-| [ui-react-support-policy.json](./ui-react-support-policy.json) | Machine-readable `@atom63/ui-react` beta support tiers, symbol overrides, public subpath policy, and stable blockers |
-| [ui-react-stable-promotion-decisions.json](./ui-react-stable-promotion-decisions.json) | Human-authored stable API decision register for every P0 root/source family and P0/P1 public subpath; keeps the beta root unchanged |
-| [ui-react-stable-action-matrix.md](./ui-react-stable-action-matrix.md) | Stable/latest action matrix for broad `@atom63/ui-react` root exports and public subpaths |
-| [ui-react-monitor-evidence-matrix.md](./ui-react-monitor-evidence-matrix.md) | Stable-readiness evidence matrix for monitor/high-risk `@atom63/ui-react` families |
-| [ui-react-forms-evidence.md](./ui-react-forms-evidence.md) | Partial stable-readiness evidence packet for Autocomplete, Calendar, and InputOTP |
-| [ui-react-media-evidence.md](./ui-react-media-evidence.md) | Partial stable-readiness evidence packet for Carousel, useExtractColor, and extract-color |
-| [ui-react-portal-evidence.md](./ui-react-portal-evidence.md) | Partial stable-readiness evidence packet for PortalContainer |
-| [ui-react-preview-cleanup-plan.md](./ui-react-preview-cleanup-plan.md) | Preview-symbol cleanup plan for root exports that should move to preview/private before stable |
-| [ui-react-preview-migration.md](./ui-react-preview-migration.md) | Root-to-preview import guidance for beta adopters and stable/latest root narrowing |
 | [roadmap.md](./roadmap.md) | Direction for phases A–E, decisions D1–D5 and progress |
 | [token-single-source.md](./token-single-source.md) | Phase B design: DTCG as the only token source, CSS-native values, themes in Figma and iOS |
 | [token-optimization-plan.md](./token-optimization-plan.md) | Token architecture plan under ADR 0009: a public token tier, seed-colour brands, token slots on every contract, consumer guardrails and dogfood cleanup (T1–T6) |
-| [release-automation.md](./release-automation.md) | GitHub Actions beta release workflow, stable/latest no-publish preflight, and npm trusted publishing setup notes |
-| [stable-release-policy.json](./stable-release-policy.json) | Machine-readable stable/latest dist-tag, registry readback, and rollback policy |
-| [ui-react-root-api-audit.md](./ui-react-root-api-audit.md) | Proposed support tiers for the broad `@atom63/ui-react` root and public subpaths |
+| [release-automation.md](./release-automation.md) | GitHub Actions beta release workflow and npm trusted publishing setup notes |
 | [starter-app-plan.md](./starter-app-plan.md) | The `app` kind of `@atom63/create`: a product app built from the page templates, which replaced `examples/product-shell` |
-| [react-first-status.md](./react-first-status.md) | Historical checkpoint (not primary policy) |

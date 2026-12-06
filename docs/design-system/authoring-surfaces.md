@@ -19,7 +19,7 @@ Then:
 | Theme file guardrails | [`theme-authoring.md`](./theme-authoring.md) |
 | Layer / package map | design-system Architecture pages + `packages/styles/README.md` |
 | Live color cheat sheet | design-system → Foundation → Colors / Designing in code |
-| Historical checkpoints | [`react-first-status.md`](./react-first-status.md), [`component-theme-contract.md`](./component-theme-contract.md) (archived banner) |
+| Historical checkpoints | [`component-theme-contract.md`](./component-theme-contract.md) (archived banner) |
 
 `component-theme-contract.md` and archived package names in older notes are **not** current policy.
 
