@@ -1,5 +1,15 @@
 # @atom63/create
 
+## 0.1.0-beta.11
+
+### Patch Changes
+
+- [#607](https://github.com/atom63/atom63-design-system/pull/607) [`0714d0d`](https://github.com/atom63/atom63-design-system/commit/0714d0d28237a6f0a5bbea8585567d8f4b4c15aa) Thanks [@atom63](https://github.com/atom63)! - The portfolio starter's dock takes its layer and shadow from public tokens (`z-(--a63-layer-sticky)`, `shadow-(--a63-elevation-3)`), so it passes the new `raw-z-index` and `raw-shadow` rules.
+
+- [#616](https://github.com/atom63/atom63-design-system/pull/616) [`5183605`](https://github.com/atom63/atom63-design-system/commit/5183605d46e78d52acceb21e122ad53aaaf407f7) Thanks [@atom63](https://github.com/atom63)! - The Figma pipeline is removed. `@atom63/styles` no longer exports `./figma-sync.json`, token manifest entries no longer carry a `figma` mapping (`Atom63TokenFigmaMapping`, `Atom63FigmaTokenManifest` and `Atom63FigmaTokenManifestEntry` are removed, and so is `summary.figmaMappedDeclarations`), and the `tokens:apply` patch importer is gone. `atom63 token` no longer prints a Figma path. The site starter no longer mentions SwiftUI and Figma.
+- Updated dependencies [[`cf96660`](https://github.com/atom63/atom63-design-system/commit/cf96660b0aba3f9cb7d6e108ccda7b573c73ea77), [`29a9173`](https://github.com/atom63/atom63-design-system/commit/29a91739344a26cd9387fe99dc0a24584b141f3a), [`5183605`](https://github.com/atom63/atom63-design-system/commit/5183605d46e78d52acceb21e122ad53aaaf407f7), [`ca24668`](https://github.com/atom63/atom63-design-system/commit/ca246680f9542dc79aaf543e88bdc76f20da8eb7)]:
+  - @atom63/cli@0.1.0-beta.20
+
 ## 0.1.0-beta.10
 
 ### Minor Changes

@@ -1,5 +1,25 @@
 # @atom63/styles
 
+## 0.1.0-beta.23
+
+### Minor Changes
+
+- [#616](https://github.com/atom63/atom63-design-system/pull/616) [`5183605`](https://github.com/atom63/atom63-design-system/commit/5183605d46e78d52acceb21e122ad53aaaf407f7) Thanks [@atom63](https://github.com/atom63)! - The Figma pipeline is removed. `@atom63/styles` no longer exports `./figma-sync.json`, token manifest entries no longer carry a `figma` mapping (`Atom63TokenFigmaMapping`, `Atom63FigmaTokenManifest` and `Atom63FigmaTokenManifestEntry` are removed, and so is `summary.figmaMappedDeclarations`), and the `tokens:apply` patch importer is gone. `atom63 token` no longer prints a Figma path. The site starter no longer mentions SwiftUI and Figma.
+
+- [#609](https://github.com/atom63/atom63-design-system/pull/609) [`2d6e0fb`](https://github.com/atom63/atom63-design-system/commit/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d) Thanks [@atom63](https://github.com/atom63)! - `@atom63/styles/motion` adds springs and ready-made transitions for Motion, so an animation in JavaScript stops hand-rolling `{ type: 'spring', stiffness, damping }`:
+  
+  - `MOTION_SPRING.snappy` (0.25s, no bounce), `.smooth` (0.45s, no bounce) and `.bouncy` (0.45s, bounce 0.2), in Motion's `{ type: 'spring', visualDuration, bounce }` shape.
+  - `MOTION_TRANSITION.fast`, `.normal`, `.slow` and `.overlay`: a duration in seconds with its public curve.
+  - `motionTransition(transition, reducedMotion)` returns `MOTION_REDUCED` (`{ duration: 0 }`) under reduced motion.
+
+- [#608](https://github.com/atom63/atom63-design-system/pull/608) [`d8ba794`](https://github.com/atom63/atom63-design-system/commit/d8ba7949b99c469bf27c31e9f39e2a3a5b4a31db) Thanks [@atom63](https://github.com/atom63)! - Public entry points for the layers, elevations and overlay material, and four tokens consumers were already reading from the internal tier.
+  
+  - New public layer `--a63-layer-chrome` (900), between modal and popover, for a dock, tab bar or player bar that stays on screen and usable while a dialog, sheet or drawer is open. Pair it with `--a63-overlay-inset-bottom`. `Z_LAYERS.chrome` carries the number.
+  - Tailwind utilities for the public layers (`z-raised`, `z-sticky`, `z-overlay`, `z-modal`, `z-chrome`, `z-popover`, `z-tooltip`, `z-toast`, `z-max`) and elevations (`shadow-elevation-1` to `shadow-elevation-4`), so stacking and depth no longer need `z-(--a63-layer-…)` or fall back on `z-50` and `shadow-lg`.
+  - `material-overlay` paints the floating material of menus and dialogs in one utility: the fill, the theme's gloss and texture, the border, the backdrop and elevation 3. A dock or command bar of your own no longer reads the internal `--a63-overlay-gloss`, `--a63-overlay-texture-*` or `--a63-overlay-shadow`.
+  - `--a63-text-tertiary` joins the public roles, for text a reader can do without (timestamps, counts, hints).
+  - `--a63-control-min-target` (the smallest hit target for the current input) and `--a63-viewport-height` (100dvh where supported) join the public environment group, read-only.
+
 ## 0.1.0-beta.22
 
 ### Minor Changes
