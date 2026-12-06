@@ -30,7 +30,7 @@
     }
   },
   "intent": {
-    "description": "What a switch is, independent of any platform: its size. iOS has no size axis: AtomToggle draws the system switch at one size.",
+    "description": "What a switch is, independent of any platform: its size.",
     "axes": {
       "size": ["sm", "md"]
     },
@@ -55,11 +55,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "toggle",
     "reactRenderer": "Switch",
-    "swiftUIRenderer": "AtomToggle",
     "intent": "Change a persistent boolean setting.",
-    "parity": "platform-adaptive",
     "requiredStates": ["off", "on", "disabled"],
     "sharedOutcomes": ["value-is-boolean", "activation-toggles-value", "disabled-prevents-change"],
     "accessibilityOutcomes": [
@@ -68,8 +65,7 @@
       "preserves-native-control-role"
     ],
     "platformAdaptations": {
-      "react": ["Uses web switch semantics with pointer and focus-visible feedback."],
-      "swiftUI": ["Uses native Toggle geometry and platform interaction feedback."]
+      "react": ["Uses web switch semantics with pointer and focus-visible feedback."]
     }
   }
 }

@@ -63,7 +63,7 @@ Ask the design system before writing UI, and start each screen with `atom63 buil
 - `atom63 template <id>` and `atom63 copy <id> <dir>`: read a page or block template, then copy it and the blocks it uses into your project to adapt.
 - `atom63 search <words>`: find a component, template, docs page, story example, token or public API name (the export of a package entry point).
 - `atom63 api <name>`: a JavaScript export (`MediaLightbox`, `KeyIdea`) with its import line and docs, and for an MDX block its purpose, an example and its props; an entry point (`@atom63/ui-react/media`) with everything it exports.
-- `atom63 component <slug>`: the import line, contract (axes, defaults, slots, states, web and iOS), related components and examples.
+- `atom63 component <slug>`: the import line, contract (axes, defaults, slots, states, behavior), related components and examples.
 - `atom63 example <slug> [story]`: a known-good usage sample to start from.
 - `atom63 token <name or words>`: a token with its values per theme and mode and its Figma path.
 - `atom63 spacing <screenshot.png>`: the gaps between the ink in a screenshot, in CSS px, against the spacing ladder.

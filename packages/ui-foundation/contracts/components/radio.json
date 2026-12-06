@@ -32,7 +32,7 @@
     }
   },
   "intent": {
-    "description": "What a radio is, independent of any platform: its size and whether its indicator is drawn. iOS has neither axis: Picker(.inline) and AtomSelectionRow draw a checkmark row at one size.",
+    "description": "What a radio is, independent of any platform: its size and whether its indicator is drawn.",
     "axes": {
       "size": ["sm", "md"],
       "indicator": ["visible", "hidden"]
@@ -70,11 +70,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "radioGroup",
     "reactRenderer": "RadioGroup / Radio",
-    "swiftUIRenderer": "Picker(.inline) in a Form / AtomSelectionRow group",
     "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
-    "parity": "platform-adaptive",
     "requiredStates": ["unchecked", "checked", "disabled"],
     "sharedOutcomes": [
       "exactly-one-option-may-be-selected",
@@ -89,9 +86,6 @@
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics with circular indicators and keyboard movement."
-      ],
-      "swiftUI": [
-        "Uses an inline Picker inside a Form or List, where each option is a row with the native selected trait (outside one, iOS draws a wheel), or grouped AtomSelectionRow controls."
       ]
     }
   }

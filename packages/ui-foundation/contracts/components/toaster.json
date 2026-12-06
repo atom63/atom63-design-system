@@ -2,13 +2,15 @@
   "$schema": "../schema/component-intent.schema.json",
   "component": "toaster",
   "maturity": "stable",
-  "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message, the macOS and iOS look for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
+  "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
   "lists": {
     "variants": ["default", "inverse"],
     "states": ["visible", "dismissing", "reduced-motion"],
     "tones": {
       "values": ["neutral", "info", "success", "warning", "error", "loading"],
-      "deprecatedAliases": { "default": "neutral" }
+      "deprecatedAliases": {
+        "default": "neutral"
+      }
     },
     "slots": ["toaster", "toast", "toast-icon", "toast-message"],
     "visualArchetypes": ["surface"]
@@ -52,32 +54,13 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "variant": {
-            "swiftEnum": "AtomToastVariant",
-            "map": {
-              "default": {
-                "variant": "default"
-              },
-              "inverse": {
-                "variant": "inverse"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "toast",
     "reactRenderer": "Toaster",
-    "swiftUIRenderer": "AtomToast / atomToast(_:)",
     "intent": "Announce transient feedback without interrupting the current task.",
-    "parity": "recipe",
     "requiredStates": ["visible", "dismissing", "reduced-motion"],
     "sharedOutcomes": [
       "message-is-announced",
@@ -93,8 +76,7 @@
       "reducedMotion": "none"
     },
     "platformAdaptations": {
-      "react": ["Portal placement follows the viewport and DOM stacking context."],
-      "swiftUI": ["Overlay placement follows safe areas and native transition composition."]
+      "react": ["Portal placement follows the viewport and DOM stacking context."]
     }
   }
 }

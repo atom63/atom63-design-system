@@ -8,8 +8,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // optional meta line. When the large title scrolls under the bar, the bar collapses: it shows the
 // title in a compact size and draws its edge. display inline keeps only the bar, with the title in
 // it. The bar sticks to the top of the scrolling area and starts below the top safe-area inset when
-// nothing sits above it. In SwiftUI the same screen is a NavigationStack page with .navigationTitle
-// and .navigationBarTitleDisplayMode(.large) or (.inline), its actions in .toolbar.
+// nothing sits above it.
 
 export const pageTitleDisplays = ['large', 'inline'] as const
 export const pageTitleSlots = [

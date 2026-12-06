@@ -105,71 +105,13 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "direction": {
-            "swiftEnum": "AtomMessageDirection",
-            "map": {
-              "incoming": {
-                "direction": "incoming"
-              },
-              "outgoing": {
-                "direction": "outgoing"
-              }
-            },
-            "extensions": {}
-          },
-          "position": {
-            "swiftEnum": "AtomMessagePosition",
-            "map": {
-              "single": {
-                "position": "single"
-              },
-              "first": {
-                "position": "first"
-              },
-              "middle": {
-                "position": "middle"
-              },
-              "last": {
-                "position": "last"
-              }
-            },
-            "extensions": {}
-          },
-          "status": {
-            "swiftEnum": "AtomMessageDeliveryState",
-            "map": {
-              "sending": {
-                "deliveryState": "sending"
-              },
-              "sent": {
-                "deliveryState": "sent"
-              },
-              "delivered": {
-                "deliveryState": "delivered"
-              },
-              "read": {
-                "deliveryState": "read"
-              },
-              "failed": {
-                "deliveryState": "failed"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "message",
     "reactRenderer": "Message",
-    "swiftUIRenderer": "AtomMessage",
     "intent": "Show one message between people as a bubble on its sender's side, joined to the messages around it from the same sender, with its time and delivery status.",
-    "parity": "strict",
     "requiredStates": ["rest"],
     "sharedOutcomes": [
       "direction-sets-side-and-fill",
@@ -181,10 +123,6 @@
       "react": [
         "MessageList is a log region; Message is an article named by label (the sender), with logical corner radii so a thread mirrors in right-to-left scripts.",
         "Outgoing bubbles read --a63-message-outgoing-background and -foreground, which default to the accent; a theme or a product can set them."
-      ],
-      "swiftUI": [
-        "AtomMessage takes direction, position, time and status; AtomMessageEvent is the centred row. The bubble uses UnevenRoundedRectangle for the joined corners.",
-        "The status icon is an SF Symbol with an accessibility label; the bubble combines its children into one VoiceOver element."
       ]
     }
   }

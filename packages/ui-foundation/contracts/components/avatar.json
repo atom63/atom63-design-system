@@ -93,32 +93,13 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "ring": {
-            "swiftEnum": "AtomAvatarRing",
-            "map": {
-              "unseen": {
-                "ring": "unseen"
-              },
-              "seen": {
-                "ring": "seen"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "avatar",
     "reactRenderer": "Avatar",
-    "swiftUIRenderer": "AtomAvatar",
     "intent": "Represent a person or entity with an image and identity-preserving fallback.",
-    "parity": "strict",
     "requiredStates": ["loading", "loaded", "fallback"],
     "sharedOutcomes": [
       "accessible-name-is-preserved",
@@ -130,10 +111,6 @@
       "react": [
         "Uses browser image loading and DOM fallback composition.",
         "The square shape, the ring and the fallback hue are web-only for now."
-      ],
-      "swiftUI": [
-        "Uses native image decoding and SwiftUI loading phases.",
-        "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."
       ]
     }
   }

@@ -66,7 +66,7 @@
     }
   },
   "intent": {
-    "description": "What a toggle group is, independent of any platform: the direction its items run. The ghost group (AtomGhostToggleGroup) takes it on iOS.",
+    "description": "What a toggle group is, independent of any platform: the direction its items run.",
     "axes": {
       "orientation": ["horizontal", "vertical"]
     },
@@ -86,41 +86,18 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "orientation": {
-            "swiftEnum": "AtomToggleGroupOrientation",
-            "map": {
-              "horizontal": {
-                "orientation": "horizontal"
-              },
-              "vertical": {
-                "orientation": "vertical"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "toggleGroup",
     "reactRenderer": "ToggleGroup",
-    "swiftUIRenderer": "Picker(.segmented) / AtomGhostToggleGroup",
     "intent": "Choose one or more options from a compact peer group.",
-    "parity": "platform-adaptive",
     "requiredStates": ["rest", "selected", "disabled"],
     "sharedOutcomes": ["selection-state-is-visible", "disabled-options-cannot-change-selection"],
     "accessibilityOutcomes": ["exposes-selection", "exposes-disabled-state"],
     "platformAdaptations": {
-      "react": ["Supports segmented, pills, and ghost recipes with horizontal or vertical layout."],
-      "swiftUI": [
-        "Uses Picker with segmented style for the joined segmented variant.",
-        "Uses AtomGhostToggleGroup with AtomGhostToggleGroupItem for quiet toolbar filters; each item remains a native Button with the selected trait."
-      ]
+      "react": ["Supports segmented, pills, and ghost recipes with horizontal or vertical layout."]
     }
   }
 }

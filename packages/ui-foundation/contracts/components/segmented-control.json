@@ -41,7 +41,7 @@
     }
   },
   "intent": {
-    "description": "What a segmented control is, independent of any platform: its size, whether segments show icons or labels, and the tone of the selected segment. iOS has none of these axes: Picker(.segmented) draws at the platform size and tint, and a segment is whatever label view it is given.",
+    "description": "What a segmented control is, independent of any platform: its size, whether segments show icons or labels, and the tone of the selected segment.",
     "axes": {
       "size": ["sm", "md", "lg"],
       "content": ["icon", "label"],
@@ -95,11 +95,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "segmentedControl",
     "reactRenderer": "SegmentedControl",
-    "swiftUIRenderer": "Picker(.segmented)",
     "intent": "Switch a compact local mode or view between a small set of mutually exclusive options.",
-    "parity": "platform-adaptive",
     "requiredStates": ["rest", "selected", "disabled"],
     "sharedOutcomes": [
       "one-segment-is-selected-at-a-time",
@@ -114,9 +111,6 @@
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics on a segmented track, named by aria-label or aria-labelledby, with arrow-key selection, focus-visible feedback and an optional animated selection backplate."
-      ],
-      "swiftUI": [
-        "Uses Picker with segmented style so geometry, typography, and selection feedback remain platform-native."
       ]
     }
   }

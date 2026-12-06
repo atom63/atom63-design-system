@@ -58,9 +58,8 @@ interface Binding {
   /** The stories that exercise the pattern, with the names that pick their parts. */
   stories: { module: StoryModule; name: string; names?: Record<string, string> }[]
   /**
-   * Played on the web only, with the binding written here instead of in the
-   * component contract: a contract binding also asks the iOS demo to check the
-   * pattern on the SwiftUI renderer, which has no such check yet.
+   * Played with the binding written here instead of in the component
+   * contract.
    */
   webOnly?: true
 }

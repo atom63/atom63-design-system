@@ -22,60 +22,6 @@ export type A11yFocus = A11yTarget | {
 } | 'page-start';
 
 // @public
-export interface A11yIosCheck {
-    // (undocumented)
-    enabled?: boolean;
-    // (undocumented)
-    exists?: boolean;
-    // (undocumented)
-    labelIncludes?: string;
-    // (undocumented)
-    selected?: boolean;
-    // (undocumented)
-    target: A11yIosTarget;
-    // (undocumented)
-    value?: string;
-}
-
-// @public
-export interface A11yIosContract {
-    interactions: readonly A11yIosInteraction[];
-    parts: Readonly<Record<string, A11yIosPart>>;
-    structure: readonly A11yIosCheck[];
-}
-
-// @public
-export type A11yIosElementType = 'alert' | 'button' | 'staticText' | 'switch';
-
-// @public
-export interface A11yIosInteraction {
-    action: 'tap';
-    given?: readonly A11yIosCheck[];
-    id: string;
-    on: A11yIosTarget;
-    result: string;
-    then: readonly A11yIosCheck[];
-}
-
-// @public
-export interface A11yIosPart {
-    description: string;
-    name: 'required' | 'none';
-    scope?: 'app' | 'popup' | 'preview';
-    type: A11yIosElementType;
-}
-
-// @public
-export interface A11yIosTarget {
-    // (undocumented)
-    at?: 'first' | 'last' | number;
-    // (undocumented)
-    label?: string;
-    // (undocumented)
-    part: string;
-}
-
-// @public
 export interface A11yKeyboardInteraction {
     given: A11yKeyboardState & {
         focus: A11yFocus;
@@ -122,7 +68,6 @@ export interface A11yPatternBinding {
 // @public
 export interface A11yPatternContract {
     id: A11yPatternId;
-    ios?: A11yIosContract;
     keyboard: readonly A11yKeyboardInteraction[];
     name: string;
     opener?: {
@@ -1829,9 +1774,6 @@ export type ContextMenuVisualArchetype = (typeof contextMenuVisualArchetypes)[nu
 export const contextMenuVisualArchetypes: readonly ["menu", "overlay"];
 
 // @public (undocumented)
-export type ContractParity = 'strict' | 'recipe' | 'platform-adaptive';
-
-// @public (undocumented)
 export interface CopyButtonContract {
     // (undocumented)
     defaultIconSize: CopyButtonSize;
@@ -1931,8 +1873,6 @@ export interface CrossRendererComponentContract {
     // (undocumented)
     accessibilityOutcomes: readonly string[];
     // (undocumented)
-    catalogItem: string;
-    // (undocumented)
     foundationAxis: 'states' | 'variants';
     // (undocumented)
     foundationContract: string;
@@ -1943,8 +1883,6 @@ export interface CrossRendererComponentContract {
     // (undocumented)
     motion?: CrossRendererMotionContract;
     // (undocumented)
-    parity: ContractParity;
-    // (undocumented)
     platformAdaptations: CrossRendererPlatformAdaptations;
     // (undocumented)
     reactRenderer: string;
@@ -1954,9 +1892,6 @@ export interface CrossRendererComponentContract {
     sharedOutcomes: readonly string[];
     // (undocumented)
     stateTones?: Readonly<Record<string, CrossRendererSemanticTone>>;
-    // (undocumented)
-    swiftUIRenderer: string;
-    swiftUIRendererByVariant?: Readonly<Record<string, string>>;
 }
 
 // @public (undocumented)
@@ -1972,11 +1907,8 @@ export const crossRendererContracts: readonly [{
     readonly id: "button";
     readonly foundationContract: "button";
     readonly foundationAxis: "states";
-    readonly catalogItem: "button";
     readonly reactRenderer: "Button";
-    readonly swiftUIRenderer: "AtomButton";
     readonly intent: "Trigger a user-initiated action with explicit hierarchy and feedback.";
-    readonly parity: "recipe";
     readonly requiredStates: readonly ["rest", "pressed", "disabled", "loading"];
     readonly sharedOutcomes: readonly ["action-fires-once", "loading-blocks-repeat-activation", "disabled-prevents-activation"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "announces-loading", "disabled-while-loading"];
@@ -1989,422 +1921,313 @@ export const crossRendererContracts: readonly [{
     };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses HTML button semantics with pointer and focus-visible feedback."];
-        readonly swiftUI: readonly ["Uses SwiftUI Button with native touch and keyboard activation.", "The round shape is a capsule: a circle at the icon size, a pill with a label.", "The raised emphasis uses the panel fill and a soft shadow with no border; muted tone only quiets ghost labels."];
     };
 }, {
     readonly id: "dialog";
     readonly foundationContract: "dialog";
     readonly foundationAxis: "states";
-    readonly catalogItem: "sheet";
     readonly reactRenderer: "Dialog";
-    readonly swiftUIRenderer: "sheet(isPresented:) / presentationDetents(_:)";
     readonly intent: "Temporarily move the user into a focused modal task without losing the originating context.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["closed", "open", "focus-visible"];
     readonly sharedOutcomes: readonly ["opening-presents-a-modal-context", "background-interaction-is-blocked-while-open", "dismissal-returns-to-the-originating-context"];
     readonly accessibilityOutcomes: readonly ["exposes-modal-title", "keeps-assistive-focus-in-the-modal-context", "restores-access-to-the-originating-control"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."];
-        readonly swiftUI: readonly ["Uses the native sheet presentation, adaptive detents, swipe dismissal, and a NavigationStack for modal task hierarchy."];
     };
 }, {
     readonly id: "alert-dialog";
     readonly foundationContract: "alert-dialog";
     readonly foundationAxis: "states";
-    readonly catalogItem: "confirmationDialog";
     readonly reactRenderer: "AlertDialog";
-    readonly swiftUIRenderer: "alert(_:isPresented:actions:message:)";
     readonly intent: "Require an explicit decision before committing or abandoning a consequential action.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["closed", "open"];
     readonly sharedOutcomes: readonly ["consequential-action-requires-explicit-confirmation", "cancel-dismisses-without-performing-the-action", "confirmation-performs-the-action-once-and-dismisses"];
     readonly accessibilityOutcomes: readonly ["exposes-alert-dialog-title", "exposes-consequence-description", "identifies-cancel-and-confirm-actions"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."];
-        readonly swiftUI: readonly ["Uses a native alert or confirmationDialog with platform button roles, ordering, and compact presentation."];
     };
 }, {
     readonly id: "field";
     readonly foundationContract: "field";
     readonly foundationAxis: "states";
-    readonly catalogItem: "formField";
     readonly reactRenderer: "Field";
-    readonly swiftUIRenderer: "AtomFormField";
     readonly intent: "Associate a control with its label, supporting description, and validation feedback.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["rest", "invalid", "disabled"];
     readonly sharedOutcomes: readonly ["label-identifies-control", "description-explains-input", "invalid-state-exposes-error"];
     readonly accessibilityOutcomes: readonly ["associates-label", "associates-description", "announces-error"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses DOM label and description relationships."];
-        readonly swiftUI: readonly ["Uses native Form layout and may reflow vertically for Dynamic Type."];
     };
 }, {
     readonly id: "input";
     readonly foundationContract: "input";
     readonly foundationAxis: "states";
-    readonly catalogItem: "textField";
     readonly reactRenderer: "Input";
-    readonly swiftUIRenderer: "AtomTextField";
     readonly intent: "Capture a single-line text value with visible focus and validation state.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["value-remains-editable-when-enabled", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses HTML input behavior, browser autofill, and web focus chrome."];
-        readonly swiftUI: readonly ["Uses TextField or SecureField with the native keyboard and autofill.", "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing label, value, focus, disabled, or validation semantics.", "AtomFieldVariant.filled uses the muted fill with no resting border while preserving focus and invalid borders."];
     };
 }, {
     readonly id: "textarea";
     readonly foundationContract: "textarea";
     readonly foundationAxis: "states";
-    readonly catalogItem: "textEditor";
     readonly reactRenderer: "Textarea";
-    readonly swiftUIRenderer: "AtomTextEditor";
     readonly intent: "Capture a multi-line text value while preserving editing and validation semantics.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["multi-line-value-remains-editable", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses native browser textarea scrolling and selection."];
-        readonly swiftUI: readonly ["Uses TextEditor scrolling, selection, and keyboard behavior.", "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing editing, focus, disabled, or validation semantics."];
     };
 }, {
     readonly id: "switch";
     readonly foundationContract: "switch";
     readonly foundationAxis: "states";
-    readonly catalogItem: "toggle";
     readonly reactRenderer: "Switch";
-    readonly swiftUIRenderer: "AtomToggle";
     readonly intent: "Change a persistent boolean setting.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["off", "on", "disabled"];
     readonly sharedOutcomes: readonly ["value-is-boolean", "activation-toggles-value", "disabled-prevents-change"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-boolean-value", "preserves-native-control-role"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses web switch semantics with pointer and focus-visible feedback."];
-        readonly swiftUI: readonly ["Uses native Toggle geometry and platform interaction feedback."];
     };
 }, {
     readonly id: "select";
     readonly foundationContract: "select";
     readonly foundationAxis: "states";
-    readonly catalogItem: "picker";
     readonly reactRenderer: "Select";
-    readonly swiftUIRenderer: "Picker";
     readonly intent: "Choose one value from a finite set while keeping the current selection visible.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["closed", "open", "disabled", "selected-item", "disabled-item"];
     readonly sharedOutcomes: readonly ["current-selection-remains-visible", "activation-reveals-available-options", "choosing-an-option-updates-the-value-once", "disabled-controls-and-options-prevent-selection"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-selected-value", "preserves-single-selection-semantics"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback."];
-        readonly swiftUI: readonly ["Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control."];
     };
 }, {
     readonly id: "toggle";
     readonly foundationContract: "toggle";
     readonly foundationAxis: "states";
-    readonly catalogItem: "chip";
     readonly reactRenderer: "Toggle";
-    readonly swiftUIRenderer: "AtomChip";
     readonly intent: "Select or deselect a compact option without leaving the current context.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["off", "on", "disabled"];
     readonly sharedOutcomes: readonly ["selected-state-is-visible", "activation-toggles-selection", "disabled-prevents-change"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "announces-selected-state", "preserves-button-role"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a pressed-state web toggle with hover and focus-visible feedback.", "The subtle tone (accent color, no fill) is web-only."];
-        readonly swiftUI: readonly ["Uses a touch-sized button-backed chip for compact filter selection."];
     };
 }, {
     readonly id: "toggle-group";
     readonly foundationContract: "toggle-group";
     readonly foundationAxis: "states";
-    readonly catalogItem: "toggleGroup";
     readonly reactRenderer: "ToggleGroup";
-    readonly swiftUIRenderer: "Picker(.segmented) / AtomGhostToggleGroup";
     readonly intent: "Choose one or more options from a compact peer group.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "selected", "disabled"];
     readonly sharedOutcomes: readonly ["selection-state-is-visible", "disabled-options-cannot-change-selection"];
     readonly accessibilityOutcomes: readonly ["exposes-selection", "exposes-disabled-state"];
     readonly platformAdaptations: {
         readonly react: readonly ["Supports segmented, pills, and ghost recipes with horizontal or vertical layout."];
-        readonly swiftUI: readonly ["Uses Picker with segmented style for the joined segmented variant.", "Uses AtomGhostToggleGroup with AtomGhostToggleGroupItem for quiet toolbar filters; each item remains a native Button with the selected trait."];
     };
 }, {
     readonly id: "card";
     readonly foundationContract: "card";
     readonly foundationAxis: "states";
-    readonly catalogItem: "card";
     readonly reactRenderer: "Card";
-    readonly swiftUIRenderer: "AtomCard";
     readonly intent: "Group related content and optionally expose one primary action.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "interactive", "focus-visible"];
     readonly sharedOutcomes: readonly ["content-order-is-preserved", "static-card-does-not-imply-action", "interactive-card-has-one-primary-action"];
     readonly accessibilityOutcomes: readonly ["preserves-content-order", "does-not-imply-action-when-static"];
     readonly platformAdaptations: {
         readonly react: readonly ["Hover and focus-visible may communicate interactivity."];
-        readonly swiftUI: readonly ["Touch and keyboard feedback replace pointer-only hover affordances.", "AtomCardVariant.default uses a border, filled uses the muted fill, and elevated uses a shadow; each keeps one visual boundary."];
     };
 }, {
     readonly id: "destination-link";
     readonly foundationContract: "destination-link";
     readonly foundationAxis: "states";
-    readonly catalogItem: "destinationLink";
     readonly reactRenderer: "DestinationLink";
-    readonly swiftUIRenderer: "NavigationLink / Link";
     readonly intent: "Move to an internal destination or open an external destination while making that distinction explicit.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "focus-visible"];
     readonly sharedOutcomes: readonly ["internal-destination-preserves-application-navigation", "external-destination-uses-platform-external-navigation", "destination-kind-remains-distinguishable"];
     readonly accessibilityOutcomes: readonly ["exposes-link-label", "announces-external-destination-behavior", "preserves-native-link-semantics"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a router-provided internal link and a protected new-tab anchor for external destinations."];
-        readonly swiftUI: readonly ["Uses NavigationLink for typed in-app navigation and Link or openURL for external destinations."];
     };
 }, {
     readonly id: "badge";
     readonly foundationContract: "badge";
     readonly foundationAxis: "variants";
-    readonly catalogItem: "badge";
     readonly reactRenderer: "Badge";
-    readonly swiftUIRenderer: "AtomBadge";
     readonly intent: "Communicate a compact label or semantic status alongside primary content.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["neutral", "primary", "success", "warning", "error"];
     readonly sharedOutcomes: readonly ["label-remains-readable-without-color", "semantic-tone-retains-meaning"];
     readonly accessibilityOutcomes: readonly ["text-does-not-rely-on-color"];
     readonly platformAdaptations: {
         readonly react: readonly ["May expose palette-only decorative variants outside the shared semantic subset.", "May show a leading category dot (dot prop)."];
-        readonly swiftUI: readonly ["Uses a compact capsule that expands for Dynamic Type."];
     };
 }, {
     readonly id: "segmented-control";
     readonly foundationContract: "segmented-control";
     readonly foundationAxis: "states";
-    readonly catalogItem: "segmentedControl";
     readonly reactRenderer: "SegmentedControl";
-    readonly swiftUIRenderer: "Picker(.segmented)";
     readonly intent: "Switch a compact local mode or view between a small set of mutually exclusive options.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "selected", "disabled"];
     readonly sharedOutcomes: readonly ["one-segment-is-selected-at-a-time", "activation-updates-the-selection-once", "disabled-segment-prevents-selection"];
     readonly accessibilityOutcomes: readonly ["exposes-each-segment-label", "exposes-selected-state", "preserves-single-selection-semantics"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses radiogroup and radio semantics on a segmented track, named by aria-label or aria-labelledby, with arrow-key selection, focus-visible feedback and an optional animated selection backplate."];
-        readonly swiftUI: readonly ["Uses Picker with segmented style so geometry, typography, and selection feedback remain platform-native."];
     };
 }, {
     readonly id: "radio";
     readonly foundationContract: "radio";
     readonly foundationAxis: "states";
-    readonly catalogItem: "radioGroup";
     readonly reactRenderer: "RadioGroup / Radio";
-    readonly swiftUIRenderer: "Picker(.inline) in a Form / AtomSelectionRow group";
     readonly intent: "Choose exactly one value from a visible set of mutually exclusive options.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["unchecked", "checked", "disabled"];
     readonly sharedOutcomes: readonly ["exactly-one-option-may-be-selected", "activation-moves-selection-to-the-chosen-option", "disabled-option-prevents-selection"];
     readonly accessibilityOutcomes: readonly ["exposes-group-label", "exposes-option-labels-and-selected-state", "preserves-single-selection-semantics"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses radiogroup and radio semantics with circular indicators and keyboard movement."];
-        readonly swiftUI: readonly ["Uses an inline Picker inside a Form or List, where each option is a row with the native selected trait (outside one, iOS draws a wheel), or grouped AtomSelectionRow controls."];
     };
 }, {
     readonly id: "slider";
     readonly foundationContract: "slider";
     readonly foundationAxis: "states";
-    readonly catalogItem: "slider";
     readonly reactRenderer: "Slider";
-    readonly swiftUIRenderer: "Slider";
     readonly intent: "Adjust a bounded numeric value through direct manipulation or assistive increment and decrement actions.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "dragging", "disabled"];
     readonly sharedOutcomes: readonly ["value-remains-within-the-declared-range", "interaction-updates-value-using-the-declared-step", "disabled-control-prevents-value-change"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-current-value-and-range", "supports-adjustable-actions"];
     readonly platformAdaptations: {
         readonly react: readonly ["Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."];
-        readonly swiftUI: readonly ["Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.", "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."];
     };
 }, {
     readonly id: "dropdown-menu";
     readonly foundationContract: "dropdown-menu";
     readonly foundationAxis: "states";
-    readonly catalogItem: "menu";
     readonly reactRenderer: "DropdownMenu";
-    readonly swiftUIRenderer: "Menu";
     readonly intent: "Present a compact set of contextual actions or choices without navigating away from the current task.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["closed", "open", "disabled", "checked", "destructive"];
     readonly sharedOutcomes: readonly ["enabled-action-executes-once-and-dismisses-the-menu", "disabled-action-does-not-execute", "checked-choice-exposes-its-current-state", "destructive-action-retains-destructive-intent"];
     readonly accessibilityOutcomes: readonly ["trigger-exposes-menu-availability", "items-expose-label-role-and-disabled-state", "checked-items-expose-selected-or-checked-state"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."];
-        readonly swiftUI: readonly ["Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior."];
     };
 }, {
     readonly id: "accordion";
     readonly foundationContract: "accordion";
     readonly foundationAxis: "states";
-    readonly catalogItem: "disclosureGroup";
     readonly reactRenderer: "Accordion";
-    readonly swiftUIRenderer: "DisclosureGroup";
     readonly intent: "Reveal or hide supporting content in place while preserving the surrounding context.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["closed", "open", "disabled"];
     readonly sharedOutcomes: readonly ["activation-toggles-associated-content-visibility", "expanded-state-matches-content-visibility", "disabled-trigger-prevents-disclosure-change"];
     readonly accessibilityOutcomes: readonly ["trigger-exposes-expanded-state", "trigger-is-associated-with-disclosed-content", "disabled-trigger-exposes-disabled-state"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses button and region disclosure semantics with optional single or multiple open sections."];
-        readonly swiftUI: readonly ["Uses DisclosureGroup with native indicator geometry, animation, and list integration."];
     };
 }, {
     readonly id: "calendar";
     readonly foundationContract: "calendar";
     readonly foundationAxis: "states";
-    readonly catalogItem: "datePicker";
     readonly reactRenderer: "Calendar";
-    readonly swiftUIRenderer: "DatePicker";
     readonly intent: "Select an allowed calendar date while understanding its day, month, and current selection.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "selected", "disabled"];
     readonly sharedOutcomes: readonly ["selection-updates-to-an-allowed-date", "disabled-date-prevents-selection", "selected-date-remains-visible"];
     readonly accessibilityOutcomes: readonly ["exposes-control-label", "dates-expose-complete-date-names", "selected-date-exposes-selected-state"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a visible calendar grid and may support single, multiple, or range selection."];
-        readonly swiftUI: readonly ["Uses DatePicker with platform-owned compact, graphical, or field presentation and declared date bounds."];
     };
 }, {
     readonly id: "search-field";
     readonly foundationContract: "search-field";
     readonly foundationAxis: "states";
-    readonly catalogItem: "search";
     readonly reactRenderer: "SearchField";
-    readonly swiftUIRenderer: "searchable(text:prompt:)";
     readonly intent: "Find or filter relevant content by editing a query without leaving the current collection.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["empty", "query", "focus-visible", "disabled"];
     readonly sharedOutcomes: readonly ["editing-updates-the-query", "clear-empties-the-query-and-preserves-input-context", "submit-commits-the-current-query-once", "disabled-search-prevents-editing-and-clear"];
     readonly accessibilityOutcomes: readonly ["exposes-search-input-role-and-label", "clear-action-has-an-accessible-label", "disabled-state-is-exposed"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a labeled native search input with an explicit clear button and native form submission."];
-        readonly swiftUI: readonly ["Uses searchable so placement, cancel, clear, suggestions, keyboard, and focus presentation follow the active Apple platform."];
     };
 }, {
     readonly id: "tabs";
     readonly foundationContract: "tabs";
     readonly foundationAxis: "states";
-    readonly catalogItem: "tabs";
     readonly reactRenderer: "Tabs";
-    readonly swiftUIRenderer: "Picker(.segmented) / AtomTabRow";
-    readonly swiftUIRendererByVariant: {
-        readonly default: "Picker(.segmented)";
-        readonly underline: "AtomTabRow";
-        readonly attached: "AtomTabRow";
-    };
     readonly intent: "Switch between peer destinations or content views while keeping one selection active.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "selected"];
     readonly sharedOutcomes: readonly ["one-tab-is-selected-at-a-time", "selection-reveals-the-associated-content", "selected-tab-remains-visually-distinguishable"];
     readonly accessibilityOutcomes: readonly ["exposes-tab-labels", "exposes-selected-state", "associates-selection-with-visible-content"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator."];
-        readonly swiftUI: readonly ["The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.", "The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.", "The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.", "TabView stays the renderer for app-level sections such as a tab bar or sidebar.", "In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root."];
     };
 }, {
     readonly id: "tab-bar";
     readonly foundationContract: "tab-bar";
     readonly foundationAxis: "states";
-    readonly catalogItem: "tabBar";
     readonly reactRenderer: "TabBar";
-    readonly swiftUIRenderer: "TabView";
     readonly intent: "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "current"];
     readonly sharedOutcomes: readonly ["one-destination-is-current", "a-badge-shows-a-count-on-its-destination", "a-zero-count-draws-no-badge"];
     readonly accessibilityOutcomes: readonly ["names-each-destination", "exposes-the-current-destination", "reads-the-badge-with-its-destination"];
     readonly platformAdaptations: {
         readonly react: readonly ["A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.", "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the primary (brand) fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."];
-        readonly swiftUI: readonly ["TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.", ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. The system draws it red, not in the brand color; iOS shows the full number rather than 99+, and has no dot: pass a short string instead."];
     };
 }, {
     readonly id: "avatar";
     readonly foundationContract: "avatar";
     readonly foundationAxis: "states";
-    readonly catalogItem: "avatar";
     readonly reactRenderer: "Avatar";
-    readonly swiftUIRenderer: "AtomAvatar";
     readonly intent: "Represent a person or entity with an image and identity-preserving fallback.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["loading", "loaded", "fallback"];
     readonly sharedOutcomes: readonly ["accessible-name-is-preserved", "fallback-preserves-identity", "loading-does-not-expose-empty-image"];
     readonly accessibilityOutcomes: readonly ["exposes-accessible-name", "fallback-preserves-identity"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses browser image loading and DOM fallback composition.", "The square shape, the ring and the fallback hue are web-only for now."];
-        readonly swiftUI: readonly ["Uses native image decoding and SwiftUI loading phases.", "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."];
     };
 }, {
     readonly id: "empty";
     readonly foundationContract: "empty";
     readonly foundationAxis: "states";
-    readonly catalogItem: "contentState";
     readonly reactRenderer: "Empty";
-    readonly swiftUIRenderer: "AtomContentStateView";
     readonly intent: "Explain absent or unavailable content and provide an appropriate recovery path.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["empty", "error"];
     readonly sharedOutcomes: readonly ["heading-explains-state", "supporting-copy-provides-context", "recovery-action-remains-available"];
     readonly accessibilityOutcomes: readonly ["exposes-heading", "exposes-recovery-action", "preserves-reading-order"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses composable Empty slots for illustration, copy, and action."];
-        readonly swiftUI: readonly ["Uses ContentUnavailableView while preserving recovery intent and hierarchy."];
     };
 }, {
     readonly id: "alert";
     readonly foundationContract: "alert";
     readonly foundationAxis: "variants";
-    readonly catalogItem: "notice";
     readonly reactRenderer: "Alert";
-    readonly swiftUIRenderer: "AtomNotice";
     readonly intent: "Communicate persistent semantic feedback and an optional recovery action.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["info", "success", "warning", "error"];
     readonly sharedOutcomes: readonly ["tone-is-not-conveyed-by-color-alone", "message-remains-readable", "action-does-not-obscure-status"];
     readonly accessibilityOutcomes: readonly ["announces-semantic-tone", "text-does-not-rely-on-color"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a web status-callout surface with composable slots."];
-        readonly swiftUI: readonly ["Uses a compact native callout and avoids assertive announcements for persistent notices."];
     };
 }, {
     readonly id: "progress";
     readonly foundationContract: "progress";
     readonly foundationAxis: "states";
-    readonly catalogItem: "progress";
     readonly reactRenderer: "Progress";
-    readonly swiftUIRenderer: "AtomProgressView";
     readonly intent: "Communicate an ongoing operation or measured completion.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["indeterminate", "progressing", "complete"];
     readonly sharedOutcomes: readonly ["label-identifies-operation", "determinate-value-is-exposed", "completion-is-distinguishable"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "announces-progress-value"];
     readonly platformAdaptations: {
         readonly react: readonly ["May use a custom CSS indicator that follows web geometry."];
-        readonly swiftUI: readonly ["Uses native ProgressView styles and platform progress animation.", "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."];
     };
 }, {
     readonly id: "skeleton";
     readonly foundationContract: "skeleton";
     readonly foundationAxis: "states";
-    readonly catalogItem: "skeleton";
     readonly reactRenderer: "Skeleton";
-    readonly swiftUIRenderer: "AtomSkeletonRow / atomSkeleton(_:)";
     readonly intent: "Preserve layout while content loads without exposing placeholder content as real content.";
-    readonly parity: "recipe";
     readonly requiredStates: readonly ["loading", "reduced-motion"];
     readonly sharedOutcomes: readonly ["placeholder-is-hidden-from-assistive-technology", "interaction-is-blocked-while-loading", "reduced-motion-result-is-static"];
     readonly accessibilityOutcomes: readonly ["hidden-from-accessibility-tree", "blocks-interaction-while-active"];
@@ -2417,17 +2240,13 @@ export const crossRendererContracts: readonly [{
     };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a CSS pseudo-element shimmer and media-query motion preference."];
-        readonly swiftUI: readonly ["Uses a TimelineView gradient mask and environment motion preference."];
     };
 }, {
     readonly id: "load-more-trigger";
     readonly foundationContract: "load-more-trigger";
     readonly foundationAxis: "states";
-    readonly catalogItem: "pagination";
     readonly reactRenderer: "LoadMoreTrigger";
-    readonly swiftUIRenderer: "AtomLoadMoreView";
     readonly intent: "Load the next collection segment and communicate recovery or completion.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["rest", "loading", "failed", "exhausted"];
     readonly stateTones: {
         readonly rest: "neutral";
@@ -2439,17 +2258,13 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["announces-loading", "exposes-retry-action", "announces-exhausted"];
     readonly platformAdaptations: {
         readonly react: readonly ["IntersectionObserver may trigger loading while the explicit state renderer remains visible."];
-        readonly swiftUI: readonly ["A list sentinel, task, or explicit load-more action may trigger loading."];
     };
 }, {
     readonly id: "toaster";
     readonly foundationContract: "toaster";
     readonly foundationAxis: "states";
-    readonly catalogItem: "toast";
     readonly reactRenderer: "Toaster";
-    readonly swiftUIRenderer: "AtomToast / atomToast(_:)";
     readonly intent: "Announce transient feedback without interrupting the current task.";
-    readonly parity: "recipe";
     readonly requiredStates: readonly ["visible", "dismissing", "reduced-motion"];
     readonly sharedOutcomes: readonly ["message-is-announced", "focus-is-not-trapped", "dismissal-respects-motion-preference"];
     readonly accessibilityOutcomes: readonly ["announces-message", "does-not-trap-focus"];
@@ -2462,103 +2277,78 @@ export const crossRendererContracts: readonly [{
     };
     readonly platformAdaptations: {
         readonly react: readonly ["Portal placement follows the viewport and DOM stacking context."];
-        readonly swiftUI: readonly ["Overlay placement follows safe areas and native transition composition."];
     };
 }, {
     readonly id: "item";
     readonly foundationContract: "item";
     readonly foundationAxis: "states";
-    readonly catalogItem: "listSection";
     readonly reactRenderer: "ItemGroup";
-    readonly swiftUIRenderer: "AtomListSection";
     readonly intent: "Group related rows on one inset surface with a divider between rows, as in a grouped settings list.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest"];
     readonly sharedOutcomes: readonly ["rows-keep-reading-order", "dividers-are-decorative"];
     readonly accessibilityOutcomes: readonly ["preserves-row-order", "hides-dividers-from-assistive-technology"];
     readonly platformAdaptations: {
         readonly react: readonly ["ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.", "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."];
-        readonly swiftUI: readonly ["AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.", "AtomListSection(surface: .muted) fills the section with surfaceMuted for a surfacePanel page; the default .card fill sits on surfacePage.", "AtomListSection rows are at least 52pt tall, scaled with Dynamic Type, and the section has an 18pt continuous corner.", "AtomValueRow(_:value:emphasizesValue:showsDisclosure:) is the label, value and chevron row.", "Rows pad themselves with atomListRowInsets() inside their tap area, so a NavigationLink or Button row is tappable edge to edge; Atom63 rows do it already, and a custom row takes the modifier inside its label."];
     };
 }, {
     readonly id: "carousel";
     readonly foundationContract: "carousel";
     readonly foundationAxis: "states";
-    readonly catalogItem: "pageDots";
     readonly reactRenderer: "CarouselDots";
-    readonly swiftUIRenderer: "TabView(.page) / AtomPageDots";
     readonly intent: "Show which slide of a paged carousel is current, and go to a slide by choosing its dot.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest"];
     readonly sharedOutcomes: readonly ["one-dot-per-slide", "current-slide-is-marked", "choosing-a-dot-shows-its-slide"];
     readonly accessibilityOutcomes: readonly ["names-the-indicator", "exposes-the-current-position"];
     readonly platformAdaptations: {
         readonly react: readonly ["One button per snap point, named \"Slide 2 of 5\"; the current one carries aria-current.", "`shape` and `tone` on CarouselDots pick round dots or a pill, and neutral, accent or on-media colours."];
-        readonly swiftUI: readonly ["TabView with .page(indexDisplayMode: .never) pages the slides; AtomPageDots binds to its selection.", "VoiceOver reads the dots as one adjustable element; swiping up or down changes the slide.", "`shape:` and `tone:` on AtomPageDots take the same values; the round dots sit closer together, as UIPageControl does, because VoiceOver adjusts the indicator as one element."];
     };
 }, {
     readonly id: "message";
     readonly foundationContract: "message";
     readonly foundationAxis: "states";
-    readonly catalogItem: "message";
     readonly reactRenderer: "Message";
-    readonly swiftUIRenderer: "AtomMessage";
     readonly intent: "Show one message between people as a bubble on its sender's side, joined to the messages around it from the same sender, with its time and delivery status.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["rest"];
     readonly sharedOutcomes: readonly ["direction-sets-side-and-fill", "runs-join-at-shared-corners", "status-is-named"];
     readonly accessibilityOutcomes: readonly ["names-the-sender", "names-the-delivery-status"];
     readonly platformAdaptations: {
         readonly react: readonly ["MessageList is a log region; Message is an article named by label (the sender), with logical corner radii so a thread mirrors in right-to-left scripts.", "Outgoing bubbles read --a63-message-outgoing-background and -foreground, which default to the accent; a theme or a product can set them."];
-        readonly swiftUI: readonly ["AtomMessage takes direction, position, time and status; AtomMessageEvent is the centred row. The bubble uses UnevenRoundedRectangle for the joined corners.", "The status icon is an SF Symbol with an accessibility label; the bubble combines its children into one VoiceOver element."];
     };
 }, {
     readonly id: "amount";
     readonly foundationContract: "amount";
     readonly foundationAxis: "states";
-    readonly catalogItem: "amount";
     readonly reactRenderer: "Amount";
-    readonly swiftUIRenderer: "AtomAmountText";
     readonly intent: "Show a money amount in a display text role, formatted for the locale, with its fraction at half size, raised or on the baseline.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["rest"];
     readonly sharedOutcomes: readonly ["amount-is-formatted-for-the-locale", "fraction-is-drawn-at-half-size"];
     readonly accessibilityOutcomes: readonly ["amount-reads-as-one-label"];
     readonly platformAdaptations: {
         readonly react: readonly ["Formats with Intl.NumberFormat and draws tabular figures."];
-        readonly swiftUI: readonly ["Formats with FormatStyle.Currency, draws monospaced digits and scales with Dynamic Type."];
     };
 }, {
     readonly id: "steps";
     readonly foundationContract: "steps";
     readonly foundationAxis: "states";
-    readonly catalogItem: "steps";
     readonly reactRenderer: "Steps";
-    readonly swiftUIRenderer: "AtomSteps";
     readonly intent: "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.";
-    readonly parity: "strict";
     readonly requiredStates: readonly ["rest"];
     readonly sharedOutcomes: readonly ["content-remains-readable"];
     readonly accessibilityOutcomes: readonly ["exposes-content-as-text"];
     readonly platformAdaptations: {
         readonly react: readonly ["Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."];
-        readonly swiftUI: readonly ["Combines the steps into one accessibility element whose label names the position and whose value names the current step."];
     };
 }, {
     readonly id: "page-title";
     readonly foundationContract: "page-title";
     readonly foundationAxis: "states";
-    readonly catalogItem: "pageTitle";
     readonly reactRenderer: "PageTitle";
-    readonly swiftUIRenderer: "atomPageTitle(_:display:)";
     readonly intent: "Name the screen once, as its top-level heading, with a way back and the page actions in the bar; a large title gives way to a compact one as the page scrolls.";
-    readonly parity: "platform-adaptive";
     readonly requiredStates: readonly ["rest", "collapsed"];
     readonly sharedOutcomes: readonly ["title-is-the-page-heading", "back-returns-to-the-parent", "actions-stay-reachable-while-scrolled"];
     readonly accessibilityOutcomes: readonly ["exposes-one-page-heading", "names-the-back-control"];
     readonly platformAdaptations: {
         readonly react: readonly ["PageTitle renders the bar (back link, actions) and the large title as the page h1; it sticks to the top of the scrolling area and collapses when the large title scrolls under it.", "display=\"inline\" keeps only the bar, with the title in it, for a dense or nested screen.", "The bar and the large title are inset by --a63-page-gutter, so they line up with a Container below them."];
-        readonly swiftUI: readonly ["atomPageTitle(_:display:) sets .navigationTitle and, on iOS, .navigationBarTitleDisplayMode(.large or .inline) inside a NavigationStack; the system draws, sticks and collapses the bar.", "The back button comes from the NavigationStack; the page actions go in .toolbar.", "A meta line has no place in the system bar: put it at the top of the content, inset by atomPageGutter().", "A screen with a custom bar (over media, or with no NavigationStack) uses AtomAppBar with .atomAppBar instead."];
     };
 }];
 
@@ -2580,8 +2370,6 @@ export interface CrossRendererMotionContract {
 export interface CrossRendererPlatformAdaptations {
     // (undocumented)
     react: readonly string[];
-    // (undocumented)
-    swiftUI: readonly string[];
 }
 
 // @public (undocumented)

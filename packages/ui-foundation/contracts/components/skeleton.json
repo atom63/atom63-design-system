@@ -25,11 +25,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "skeleton",
     "reactRenderer": "Skeleton",
-    "swiftUIRenderer": "AtomSkeletonRow / atomSkeleton(_:)",
     "intent": "Preserve layout while content loads without exposing placeholder content as real content.",
-    "parity": "recipe",
     "requiredStates": ["loading", "reduced-motion"],
     "sharedOutcomes": [
       "placeholder-is-hidden-from-assistive-technology",
@@ -45,8 +42,7 @@
       "reducedMotion": "static"
     },
     "platformAdaptations": {
-      "react": ["Uses a CSS pseudo-element shimmer and media-query motion preference."],
-      "swiftUI": ["Uses a TimelineView gradient mask and environment motion preference."]
+      "react": ["Uses a CSS pseudo-element shimmer and media-query motion preference."]
     }
   }
 }

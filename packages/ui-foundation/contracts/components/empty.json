@@ -37,7 +37,7 @@
     }
   },
   "intent": {
-    "description": "What an empty state is, independent of any platform: how its media is drawn and its tone. AtomContentStateView always shows an SF Symbol, so iOS has no media axis; the web Empty has no tone, which only AtomContentStateView takes so far.",
+    "description": "What an empty state is, independent of any platform: how its media is drawn and its tone.",
     "axes": {
       "media": ["default", "icon"],
       "tone": ["neutral", "error"]
@@ -58,32 +58,13 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "tone": {
-            "swiftEnum": "AtomContentStateTone",
-            "map": {
-              "neutral": {
-                "tone": "neutral"
-              },
-              "error": {
-                "tone": "error"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "contentState",
     "reactRenderer": "Empty",
-    "swiftUIRenderer": "AtomContentStateView",
     "intent": "Explain absent or unavailable content and provide an appropriate recovery path.",
-    "parity": "platform-adaptive",
     "requiredStates": ["empty", "error"],
     "sharedOutcomes": [
       "heading-explains-state",
@@ -96,8 +77,7 @@
       "preserves-reading-order"
     ],
     "platformAdaptations": {
-      "react": ["Uses composable Empty slots for illustration, copy, and action."],
-      "swiftUI": ["Uses ContentUnavailableView while preserving recovery intent and hierarchy."]
+      "react": ["Uses composable Empty slots for illustration, copy, and action."]
     }
   }
 }

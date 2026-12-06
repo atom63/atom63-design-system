@@ -55,32 +55,13 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "tone": {
-            "swiftEnum": "AtomTrackTone",
-            "map": {
-              "accent": {
-                "tone": "accent"
-              },
-              "neutral": {
-                "tone": "neutral"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "progress",
     "reactRenderer": "Progress",
-    "swiftUIRenderer": "AtomProgressView",
     "intent": "Communicate an ongoing operation or measured completion.",
-    "parity": "platform-adaptive",
     "requiredStates": ["indeterminate", "progressing", "complete"],
     "sharedOutcomes": [
       "label-identifies-operation",
@@ -89,11 +70,7 @@
     ],
     "accessibilityOutcomes": ["exposes-label", "announces-progress-value"],
     "platformAdaptations": {
-      "react": ["May use a custom CSS indicator that follows web geometry."],
-      "swiftUI": [
-        "Uses native ProgressView styles and platform progress animation.",
-        "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."
-      ]
+      "react": ["May use a custom CSS indicator that follows web geometry."]
     }
   }
 }

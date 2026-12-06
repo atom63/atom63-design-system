@@ -54,16 +54,11 @@ function validateStringList(contractId, field, values) {
 }
 
 const ids = new Set()
-const catalogItems = new Set()
 for (const contract of source.contracts) {
   if (ids.has(contract.id)) {
     throw new Error(`Duplicate cross-renderer contract id: ${contract.id}`)
   }
-  if (catalogItems.has(contract.catalogItem)) {
-    throw new Error(`Duplicate catalog item mapping: ${contract.catalogItem}`)
-  }
   ids.add(contract.id)
-  catalogItems.add(contract.catalogItem)
 
   if (typeof contract.intent !== 'string' || contract.intent.trim() === '') {
     throw new Error(`${contract.id} must define a shared intent`)
@@ -71,14 +66,6 @@ for (const contract of source.contracts) {
   validateStringList(contract.id, 'shared outcomes', contract.sharedOutcomes)
   validateStringList(contract.id, 'accessibility outcomes', contract.accessibilityOutcomes)
   validateStringList(contract.id, 'React platform adaptations', contract.platformAdaptations?.react)
-  validateStringList(
-    contract.id,
-    'SwiftUI platform adaptations',
-    contract.platformAdaptations?.swiftUI
-  )
-  if (contract.parity === 'recipe' && !contract.motion) {
-    throw new Error(`${contract.id} recipe parity requires a motion contract`)
-  }
 
   const [main] = sections(sources.get(`components/${contract.foundationContract}`))
   const foundationValues = new Set(listValues(listInfo(main, contract.foundationAxis)))
@@ -86,15 +73,6 @@ for (const contract of source.contracts) {
     if (!foundationValues.has(state)) {
       throw new Error(
         `${contract.id} requires ${state}, which is absent from its foundation ${contract.foundationAxis}`
-      )
-    }
-  }
-  if (contract.swiftUIRendererByVariant) {
-    const variants = listValues(listInfo(main, 'variants'))
-    const mapped = Object.keys(contract.swiftUIRendererByVariant)
-    if (mapped.join() !== variants.join()) {
-      throw new Error(
-        `${contract.id} swiftUIRendererByVariant must list its variants in order (${variants.join(', ')}); it lists ${mapped.join(', ')}`
       )
     }
   }

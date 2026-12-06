@@ -1,4 +1,3 @@
-export type ContractParity = 'strict' | 'recipe' | 'platform-adaptive'
 export type CrossRendererSemanticTone = 'neutral' | 'info' | 'success' | 'warning' | 'error'
 
 export interface CrossRendererMotionContract {
@@ -11,20 +10,14 @@ export interface CrossRendererMotionContract {
 
 export interface CrossRendererPlatformAdaptations {
   react: readonly string[]
-  swiftUI: readonly string[]
 }
 
 export interface CrossRendererComponentContract {
   id: string
   foundationContract: string
   foundationAxis: 'states' | 'variants'
-  catalogItem: string
   reactRenderer: string
-  swiftUIRenderer: string
-  /** The SwiftUI renderer for each variant, when variants render differently on iOS. */
-  swiftUIRendererByVariant?: Readonly<Record<string, string>>
   intent: string
-  parity: ContractParity
   requiredStates: readonly string[]
   stateTones?: Readonly<Record<string, CrossRendererSemanticTone>>
   sharedOutcomes: readonly string[]

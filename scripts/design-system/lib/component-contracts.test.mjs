@@ -215,17 +215,12 @@ describe('intent layer', () => {
     assert.equal(problems(source).length, 3)
   })
 
-  it('reports a Swift alias that names no value, or shadows one', () => {
+  it('reports an alias that names no value, or shadows one', () => {
     const source = button()
-    source.doc.intent.platforms.ios = {
-      props: {
-        tone: {
-          swiftType: 'AtomButtonTone',
-          map: { neutral: { tone: 'neutral' } },
-          extensions: {},
-          aliases: { plain: 'neutral', missing: 'loud', neutral: 'neutral' },
-        },
-      },
+    source.doc.intent.platforms.web.props.tone = {
+      map: { neutral: { tone: 'neutral' } },
+      extensions: {},
+      aliases: { plain: 'neutral', missing: 'loud', neutral: 'neutral' },
     }
     assert.equal(problems(source).length, 2)
   })
@@ -239,10 +234,9 @@ describe('intent layer', () => {
 /*
  * The hit target a control gets is the larger of its rendered height and the
  * platform's interaction floor (the tokens keep the two apart on purpose, so a
- * 28px web button or a 48pt iOS one is not raised or capped). Checks that it
- * meets the platform minimum at every size and density (WCAG 2.5.8 on web with
- * a pointer, 44 with touch and on iOS per the Apple HIG), and that the floors
- * in the data match the tokens.
+ * 28px web button is not raised). Checks that it meets the platform minimum at
+ * every size and density (WCAG 2.5.8 with a pointer, 44 with touch), and that
+ * the floors in the data match the tokens.
  */
 describe('hit targets', () => {
   const computed = JSON.parse(
@@ -251,7 +245,7 @@ describe('hit targets', () => {
   const manifest = JSON.parse(
     readFileSync(path.join(root, 'packages/styles/generated/atom63.tokens.json'), 'utf8')
   )
-  const minimum = { web: { pointer: 24, touch: 44 }, ios: { touch: 44 } }
+  const minimum = { web: { pointer: 24, touch: 44 } }
   const floors = value => (typeof value === 'number' ? { touch: value } : value)
 
   it('meets the platform minimum at every size, density and input', () => {

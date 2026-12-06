@@ -3,17 +3,10 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { ComponentPlatform, FigmaVariableRef } from 'virtual:atom63-component-platforms'
 
-const PLATFORMS = ['react', 'swiftui', 'figma'] as const
+const PLATFORMS = ['react', 'figma'] as const
 type Platform = (typeof PLATFORMS)[number]
 
 const STORAGE_KEY = 'ds-component-platform'
-
-const PARITY_LABELS: Record<string, string> = {
-  'platform-adaptive':
-    'intent and accessibility match, while geometry and interaction follow the native convention',
-  recipe: 'states, accessibility and motion match',
-  strict: 'states, tone, accessibility and recovery match',
-}
 
 function isPlatform(value: unknown): value is Platform {
   return PLATFORMS.includes(value as Platform)
@@ -52,8 +45,8 @@ function useStoredPlatform(): [Platform, (next: Platform) => void] {
 type PlatformData = { slug: string; platform: ComponentPlatform | undefined }
 
 /**
- * The SwiftUI and Figma data covers every component and every token, so it
- * loads on its own, the first time a reader opens one of those tabs.
+ * The Figma data covers every component and every token, so it loads on its
+ * own, the first time a reader opens that tab.
  */
 function usePlatformData(slug: string, needed: boolean): PlatformData | null {
   const [data, setData] = useState<PlatformData | null>(null)
@@ -77,9 +70,8 @@ function usePlatformData(slug: string, needed: boolean): PlatformData | null {
 }
 
 /**
- * How to use one component from React, SwiftUI and Figma: the import line,
- * the native renderer with the iOS catalog's snippet, and the Figma variables
- * its recipe is drawn from.
+ * How to use one component from React and Figma: the import line, and the
+ * Figma variables its recipe is drawn from.
  */
 export function ComponentPlatformTabs({
   importStatement,
@@ -105,7 +97,6 @@ export function ComponentPlatformTabs({
     >
       <TabsList aria-label="Platform">
         <TabsTab value="react">React</TabsTab>
-        <TabsTab value="swiftui">SwiftUI</TabsTab>
         <TabsTab value="figma">Figma</TabsTab>
       </TabsList>
       <TabsPanel value="react">
@@ -114,9 +105,6 @@ export function ComponentPlatformTabs({
           The Preview above shows the story code. Props accept only the values in the contract
           below.
         </Note>
-      </TabsPanel>
-      <TabsPanel value="swiftui">
-        {data ? <SwiftUIPanel label={label} platform={data.platform} /> : <Loading />}
       </TabsPanel>
       <TabsPanel value="figma">
         {data ? <FigmaPanel label={label} platform={data.platform} /> : <Loading />}
@@ -135,34 +123,6 @@ function Loading() {
 
 function Note({ children }: { children: ReactNode }) {
   return <p className="mt-3 mb-0 text-sm leading-6 text-muted-foreground">{children}</p>
-}
-
-function Mono({ children }: { children: ReactNode }) {
-  return <code className="font-mono text-[0.9em] text-foreground">{children}</code>
-}
-
-function SwiftUIPanel({ label, platform }: { label: string; platform?: ComponentPlatform }) {
-  const swiftUI = platform?.swiftUI
-  if (!swiftUI) {
-    return (
-      <Note>
-        {label} has no SwiftUI counterpart yet. Build it from native SwiftUI with{' '}
-        <Mono>AtomTokens</Mono> and <Mono>.atomTheme(_:)</Mono>, which read the same token values.
-      </Note>
-    )
-  }
-
-  const code = `import Atom63UI\n\n// ${swiftUI.renderer}`
-  return (
-    <>
-      <CodeBlock code={code} lang="swift" />
-      <Note>
-        Rendered by <Mono>{swiftUI.renderer}</Mono> in <Mono>Atom63UI</Mono>, with{' '}
-        <Mono>{swiftUI.parity}</Mono> parity: {PARITY_LABELS[swiftUI.parity] ?? swiftUI.parity}. See
-        Web and iOS below for what differs.
-      </Note>
-    </>
-  )
 }
 
 function groupByCollection(variables: readonly FigmaVariableRef[]) {

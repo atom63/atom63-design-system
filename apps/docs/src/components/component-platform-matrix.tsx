@@ -14,29 +14,9 @@ export function outcomeLabel(outcome: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
-export type ParityCounts = Record<string, number>
-
-/** How many catalog components each SwiftUI parity level covers, and how many are web only. */
-export function parityCounts(
-  platforms: Record<string, ComponentPlatform>,
-  slugs: readonly string[]
-): { parity: ParityCounts; webOnly: number } {
-  const parity: ParityCounts = {}
-  let webOnly = 0
-  for (const slug of slugs) {
-    const swiftUI = platforms[slug]?.swiftUI
-    if (swiftUI) {
-      parity[swiftUI.parity] = (parity[swiftUI.parity] ?? 0) + 1
-    } else {
-      webOnly += 1
-    }
-  }
-  return { parity, webOnly }
-}
-
 /**
- * The SwiftUI and Figma data covers every component and every token, so it
- * loads on its own instead of riding in the page's chunk.
+ * The Figma data covers every component and every token, so it loads on its
+ * own instead of riding in the page's chunk.
  */
 function usePlatforms(): Record<string, ComponentPlatform> | null {
   const [platforms, setPlatforms] = useState<Record<string, ComponentPlatform> | null>(null)
@@ -57,9 +37,8 @@ function usePlatforms(): Record<string, ComponentPlatform> | null {
 }
 
 /**
- * One row per catalog component: whether it has a SwiftUI renderer and at
- * what parity, how many of its recipe tokens reach Figma as variables, and the
- * accessibility outcomes both renderers promise.
+ * One row per catalog component: how many of its recipe tokens reach Figma as
+ * variables, and the accessibility outcomes its behavior contract promises.
  */
 export function ComponentPlatformMatrix() {
   const platforms = usePlatforms()
@@ -72,20 +51,12 @@ export function ComponentPlatformMatrix() {
     )
   }
 
-  const { parity, webOnly } = parityCounts(
-    platforms,
-    componentCatalogItems.map(item => item.slug)
-  )
+  const contracts = componentCatalogItems.filter(item => platforms[item.slug]?.contract).length
 
   return (
     <div className="not-prose my-6 space-y-8" data-mdx-width="wide">
       <p className="m-0 text-sm text-muted-foreground tabular-nums">
-        {componentCatalogItems.length} components ·{' '}
-        {Object.entries(parity)
-          .sort(([a], [b]) => a.localeCompare(b))
-          .map(([level, count]) => `${count} ${level}`)
-          .join(' · ')}{' '}
-        · {webOnly} web only
+        {componentCatalogItems.length} components · {contracts} with a behavior contract
       </p>
       {componentCatalogGroups.map(group => (
         <section
@@ -97,17 +68,11 @@ export function ComponentPlatformMatrix() {
             {group.title}
           </h2>
           <div className="overflow-x-auto rounded-md border border-border">
-            <table className="w-full min-w-[40rem] border-collapse text-start text-sm">
+            <table className="w-full min-w-[28rem] border-collapse text-start text-sm">
               <thead className="bg-muted/50 text-xs text-muted-foreground">
                 <tr>
                   <th className="px-3 py-2 text-start font-medium" scope="col">
                     Component
-                  </th>
-                  <th className="px-3 py-2 text-start font-medium" scope="col">
-                    SwiftUI
-                  </th>
-                  <th className="px-3 py-2 text-start font-medium" scope="col">
-                    Parity
                   </th>
                   <th className="px-3 py-2 text-start font-medium" scope="col">
                     Figma variables
@@ -120,7 +85,7 @@ export function ComponentPlatformMatrix() {
               <tbody>
                 {group.items.map(item => {
                   const platform = platforms[item.slug]
-                  const swiftUI = platform?.swiftUI
+                  const contract = platform?.contract
                   const synced = platform?.figma.variables.length ?? 0
                   const total = synced + (platform?.figma.unsynced.length ?? 0)
                   return (
@@ -133,20 +98,6 @@ export function ComponentPlatformMatrix() {
                           {componentLabel(item.slug)}
                         </Link>
                       </th>
-                      <td className="px-3 py-2">
-                        {swiftUI ? (
-                          <code className="font-mono text-xs">{swiftUI.renderer}</code>
-                        ) : (
-                          <span className="text-muted-foreground">Web only</span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2">
-                        {swiftUI ? (
-                          swiftUI.parity
-                        ) : (
-                          <span className="text-muted-foreground">–</span>
-                        )}
-                      </td>
                       <td className="px-3 py-2 tabular-nums">
                         {total > 0 ? (
                           `${synced} of ${total}`
@@ -155,9 +106,9 @@ export function ComponentPlatformMatrix() {
                         )}
                       </td>
                       <td className="px-3 py-2">
-                        {swiftUI && swiftUI.accessibilityOutcomes.length > 0 ? (
+                        {contract && contract.accessibilityOutcomes.length > 0 ? (
                           <ul className="m-0 list-none space-y-0.5 p-0">
-                            {swiftUI.accessibilityOutcomes.map(outcome => (
+                            {contract.accessibilityOutcomes.map(outcome => (
                               <li key={outcome}>{outcomeLabel(outcome)}</li>
                             ))}
                           </ul>

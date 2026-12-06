@@ -68,18 +68,16 @@ Do not add wrappers only to match the diagram. Current consumers deliberately st
 
 Nested containers are valid when a region intentionally changes measure. Otherwise they usually indicate that page and component spacing have been mixed together.
 
-## Across React and SwiftUI
+## Which part for which job
 
-The same three decisions have one name on each renderer, so a web screen and its iOS screen read alike.
+| Intent | Use |
+|--------|-----|
+| A screen and its title, with a back link and actions in a bar | `Page` with [`PageTitle`](/components/page-title) (`display="large"` collapses on scroll, `inline` stays in the bar) |
+| The content's inset from the screen edge | `Container` (`--a63-page-gutter`: 24px, 16px on a phone) |
+| A titled group of rows, as in settings | `ItemGroup variant="inset"` with `ItemGroupLabel` above and `ItemGroupDescription` below |
+| A titled region of a reading or marketing page | `Section` with `SectionHeader` |
 
-| Intent | React | SwiftUI |
-|--------|-------|---------|
-| A screen and its title, with a back link and actions in a bar | `Page` with [`PageTitle`](/components/page-title) (`display="large"` collapses on scroll, `inline` stays in the bar) | `NavigationStack` with `.atomPageTitle(_:display:)` and `.toolbar`; `AtomAppBar` for a custom bar |
-| The content's inset from the screen edge | `Container` (`--a63-page-gutter`: 24px, 16px on a phone) | `.atomPageGutter()` (`AtomTokens.Layout.pageGutter`, 16pt) |
-| A titled group of rows, as in settings | `ItemGroup variant="inset"` with `ItemGroupLabel` above and `ItemGroupDescription` below | `AtomListSection(_:footer:)`, or `Section` inside a `List` |
-| A titled region of a reading or marketing page | `Section` with `SectionHeader` | `AtomSectionHeader` over a `VStack` |
-
-`PageTitle` and `ItemGroup` carry cross-renderer contracts, shown on their component pages. The web `Section` is a page region with vertical rhythm, not the grouped list section iOS calls `Section`: for rows, reach for `ItemGroup`.
+`Section` is a page region with vertical rhythm, not a grouped list section: for rows, reach for `ItemGroup`.
 
 ## Accessibility boundary
 

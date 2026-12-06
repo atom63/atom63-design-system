@@ -49,7 +49,7 @@
     }
   },
   "intent": {
-    "description": "What the page dots are, independent of any platform: their shape and their tone (CarouselDots `shape` and `tone`, AtomPageDots `shape` and `tone`).",
+    "description": "What the page dots are, independent of any platform: their shape and their tone (CarouselDots `shape` and `tone`).",
     "axes": {
       "dotShape": ["dot", "pill"],
       "dotTone": ["neutral", "accent", "on-media"]
@@ -85,47 +85,13 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "shape": {
-            "swiftEnum": "AtomPageDotsShape",
-            "map": {
-              "dot": {
-                "dotShape": "dot"
-              },
-              "pill": {
-                "dotShape": "pill"
-              }
-            },
-            "extensions": {}
-          },
-          "tone": {
-            "swiftEnum": "AtomPageDotsTone",
-            "map": {
-              "neutral": {
-                "dotTone": "neutral"
-              },
-              "accent": {
-                "dotTone": "accent"
-              },
-              "on-media": {
-                "dotTone": "on-media"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "pageDots",
     "reactRenderer": "CarouselDots",
-    "swiftUIRenderer": "TabView(.page) / AtomPageDots",
     "intent": "Show which slide of a paged carousel is current, and go to a slide by choosing its dot.",
-    "parity": "platform-adaptive",
     "requiredStates": ["rest"],
     "sharedOutcomes": [
       "one-dot-per-slide",
@@ -137,11 +103,6 @@
       "react": [
         "One button per snap point, named \"Slide 2 of 5\"; the current one carries aria-current.",
         "`shape` and `tone` on CarouselDots pick round dots or a pill, and neutral, accent or on-media colours."
-      ],
-      "swiftUI": [
-        "TabView with .page(indexDisplayMode: .never) pages the slides; AtomPageDots binds to its selection.",
-        "VoiceOver reads the dots as one adjustable element; swiping up or down changes the slide.",
-        "`shape:` and `tone:` on AtomPageDots take the same values; the round dots sit closer together, as UIPageControl does, because VoiceOver adjusts the indicator as one element."
       ]
     }
   }

@@ -29,7 +29,6 @@ export const site = {
     'design tokens',
     'component library',
     'React',
-    'SwiftUI',
   ],
 }
 

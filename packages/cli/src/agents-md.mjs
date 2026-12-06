@@ -18,7 +18,7 @@ const cliQueries = [
   '- `atom63 template <id>` and `atom63 copy <id> <dir>`: read a page or block template, then copy it and the blocks it uses into your project to adapt.',
   '- `atom63 search <words>`: find a component, template, docs page, story example, token or public API name (the export of a package entry point).',
   '- `atom63 api <name>`: a JavaScript export (`MediaLightbox`, `KeyIdea`) with its import line and docs, and for an MDX block its purpose, an example and its props; an entry point (`@atom63/ui-react/media`) with everything it exports.',
-  '- `atom63 component <slug>`: the import line, contract (axes, defaults, slots, states, web and iOS), related components and examples.',
+  '- `atom63 component <slug>`: the import line, contract (axes, defaults, slots, states, behavior), related components and examples.',
   '- `atom63 example <slug> [story]`: a known-good usage sample to start from.',
   '- `atom63 token <name or words>`: a token with its values per theme and mode and its Figma path.',
   '- `atom63 spacing <screenshot.png>`: the gaps between the ink in a screenshot, in CSS px, against the spacing ladder.',
@@ -31,7 +31,7 @@ const docsQueries = [
   'Ask the design system before writing UI. Its documentation is published for agents:',
   '',
   '- `https://system.atom63.io/llms.txt` lists every page with a one-line summary.',
-  '- Every page has a Markdown twin at its path plus `.md`, for example `https://system.atom63.io/components/dialog.md`. A component page gives the import line, the contract (axes, defaults, slots, states, web and iOS) and related components.',
+  '- Every page has a Markdown twin at its path plus `.md`, for example `https://system.atom63.io/components/dialog.md`. A component page gives the import line, the contract (axes, defaults, slots, states, behavior) and related components.',
   '- Start each screen from the closest page or block template: `https://system.atom63.io/r/registry.json` lists them with a description each, and `npx shadcn add https://system.atom63.io/r/<id>.json` installs one with the blocks it uses.',
   '- Start from a component that exists before writing markup of your own.',
 ]

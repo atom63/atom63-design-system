@@ -39,7 +39,7 @@
         ]
       },
       "intent": {
-        "description": "What an accordion is, independent of any platform: the glyph its trigger shows. iOS has no icon axis: DisclosureGroup draws the platform's disclosure chevron.",
+        "description": "What an accordion is, independent of any platform: the glyph its trigger shows.",
         "axes": { "icon": ["chevron", "plus-minus"] },
         "platforms": {
           "web": {
@@ -55,11 +55,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "disclosureGroup",
         "reactRenderer": "Accordion",
-        "swiftUIRenderer": "DisclosureGroup",
         "intent": "Reveal or hide supporting content in place while preserving the surrounding context.",
-        "parity": "platform-adaptive",
         "requiredStates": ["closed", "open", "disabled"],
         "sharedOutcomes": [
           "activation-toggles-associated-content-visibility",
@@ -74,9 +71,6 @@
         "platformAdaptations": {
           "react": [
             "Uses button and region disclosure semantics with optional single or multiple open sections."
-          ],
-          "swiftUI": [
-            "Uses DisclosureGroup with native indicator geometry, animation, and list integration."
           ]
         }
       }
@@ -129,7 +123,7 @@
         ]
       },
       "intent": {
-        "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome. iOS has none of these axes: the system alert(_:isPresented:actions:message:) draws one style, and a destructive action is a Button with role .destructive.",
+        "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome.",
         "axes": {
           "tone": ["neutral", "error", "info", "success", "warning"],
           "size": ["md", "sm"],
@@ -165,11 +159,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "confirmationDialog",
         "reactRenderer": "AlertDialog",
-        "swiftUIRenderer": "alert(_:isPresented:actions:message:)",
         "intent": "Require an explicit decision before committing or abandoning a consequential action.",
-        "parity": "platform-adaptive",
         "requiredStates": ["closed", "open"],
         "sharedOutcomes": [
           "consequential-action-requires-explicit-confirmation",
@@ -184,9 +175,6 @@
         "platformAdaptations": {
           "react": [
             "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."
-          ],
-          "swiftUI": [
-            "Uses a native alert or confirmationDialog with platform button roles, ordering, and compact presentation."
           ]
         }
       }
@@ -208,7 +196,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"],
       "intent": {
-        "description": "What an alert says, independent of any platform: its status tone. The neutral default is a web extension; AtomNotice always carries a status.",
+        "description": "What an alert says, independent of any platform: its status tone.",
         "axes": { "tone": ["info", "success", "warning", "error"] },
         "platforms": {
           "web": {
@@ -226,30 +214,13 @@
                 }
               }
             }
-          },
-          "ios": {
-            "props": {
-              "tone": {
-                "swiftEnum": "AtomNoticeTone",
-                "map": {
-                  "info": { "tone": "info" },
-                  "success": { "tone": "success" },
-                  "warning": { "tone": "warning" },
-                  "error": { "tone": "error" }
-                },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "variants",
-        "catalogItem": "notice",
         "reactRenderer": "Alert",
-        "swiftUIRenderer": "AtomNotice",
         "intent": "Communicate persistent semantic feedback and an optional recovery action.",
-        "parity": "strict",
         "requiredStates": ["info", "success", "warning", "error"],
         "sharedOutcomes": [
           "tone-is-not-conveyed-by-color-alone",
@@ -258,10 +229,7 @@
         ],
         "accessibilityOutcomes": ["announces-semantic-tone", "text-does-not-rely-on-color"],
         "platformAdaptations": {
-          "react": ["Uses a web status-callout surface with composable slots."],
-          "swiftUI": [
-            "Uses a compact native callout and avoids assertive announcements for persistent notices."
-          ]
+          "react": ["Uses a web status-callout surface with composable slots."]
         }
       }
     },
@@ -278,7 +246,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"],
       "intent": {
-        "description": "What an amount is, independent of any platform: its display size and where its fraction sits. On iOS the size is the display role (AtomDisplayRole).",
+        "description": "What an amount is, independent of any platform: its display size and where its fraction sits.",
         "axes": { "size": ["md", "lg"], "fraction": ["raised", "baseline"] },
         "platforms": {
           "web": {
@@ -297,41 +265,18 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "role": {
-                "swiftEnum": "AtomDisplayRole",
-                "map": { "display": { "size": "md" }, "displayLarge": { "size": "lg" } },
-                "extensions": {}
-              },
-              "fraction": {
-                "swiftEnum": "AtomAmountFraction",
-                "map": {
-                  "raised": { "fraction": "raised" },
-                  "baseline": { "fraction": "baseline" }
-                },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "amount",
         "reactRenderer": "Amount",
-        "swiftUIRenderer": "AtomAmountText",
         "intent": "Show a money amount in a display text role, formatted for the locale, with its fraction at half size, raised or on the baseline.",
-        "parity": "strict",
         "requiredStates": ["rest"],
         "sharedOutcomes": ["amount-is-formatted-for-the-locale", "fraction-is-drawn-at-half-size"],
         "accessibilityOutcomes": ["amount-reads-as-one-label"],
         "platformAdaptations": {
-          "react": ["Formats with Intl.NumberFormat and draws tabular figures."],
-          "swiftUI": [
-            "Formats with FormatStyle.Currency, draws monospaced digits and scales with Dynamic Type."
-          ]
+          "react": ["Formats with Intl.NumberFormat and draws tabular figures."]
         }
       }
     },
@@ -349,7 +294,7 @@
       "source": "packages/ui-foundation/contracts/components/app-view.json",
       "exportName": "appViewContract",
       "maturity": "preview",
-      "description": "The full-window frame of a product view: the bar across the top, a side panel, the main region (the only part that scrolls, unless scroll=\"document\"), content floating over it, a bar docked at the bottom and bottom navigation. layout=\"window\" draws a desktop window, layout=\"phone\" a phone app screen. The side panel is 18rem wide; panelWidth (or --a63-app-view-panel-width) changes it, and resizable lets people drag or arrow-key the panel's and the aside's edges, within bounds, optionally remembered under resizeStorageKey. A window can add a rail before the panel (an icon column, 4rem, from md up) and an aside after the main region (a thread or details pane, 22rem, from lg up); topBarSpan=\"main\" starts the top bar after the rail and panel, which then run full height. A flush view splits its top bar and docked bar from the main region with a hairline; barDividers=\"hidden\" drops both, for a screen such as onboarding whose bars sit on the page. Each safe-area inset has one owner: the top bar takes the top inset (with no top bar, the first block of the main region pads itself); the tab bar takes the bottom inset, else the docked bar, else the main region; the root takes the inline insets. On iOS the frame is native structure (NavigationStack, toolbar, safeAreaInset with AtomActionBar and AtomTabRow), not a component; the top-bar slot is the native navigation bar for a plain back-and-title screen, and AtomAppBar (placed with .atomAppBar) for a bar the native one cannot draw: icon buttons floating over media, a search field across the bar, or a compact bar. scroll=\"document\" lets the page scroll instead, for a phone web app or a PWA in a browser: the top bar sticks to the top, the docked bar and the tab bar stick to the bottom, the side columns stick under the top bar, and --a63-app-view-top-bar-size and --a63-app-view-bottom-size give the bars' heights for sticky content inside the page.",
+      "description": "The full-window frame of a product view: the bar across the top, a side panel, the main region (the only part that scrolls, unless scroll=\"document\"), content floating over it, a bar docked at the bottom and bottom navigation. layout=\"window\" draws a desktop window, layout=\"phone\" a phone app screen. The side panel is 18rem wide; panelWidth (or --a63-app-view-panel-width) changes it, and resizable lets people drag or arrow-key the panel's and the aside's edges, within bounds, optionally remembered under resizeStorageKey. A window can add a rail before the panel (an icon column, 4rem, from md up) and an aside after the main region (a thread or details pane, 22rem, from lg up); topBarSpan=\"main\" starts the top bar after the rail and panel, which then run full height. A flush view splits its top bar and docked bar from the main region with a hairline; barDividers=\"hidden\" drops both, for a screen such as onboarding whose bars sit on the page. Each safe-area inset has one owner: the top bar takes the top inset (with no top bar, the first block of the main region pads itself); the tab bar takes the bottom inset, else the docked bar, else the main region; the root takes the inline insets. scroll=\"document\" lets the page scroll instead, for a phone web app or a PWA in a browser: the top bar sticks to the top, the docked bar and the tab bar stick to the bottom, the side columns stick under the top bar, and --a63-app-view-top-bar-size and --a63-app-view-bottom-size give the bars' heights for sticky content inside the page.",
       "axes": [
         { "name": "layouts", "values": ["window", "phone"], "default": "window" },
         { "name": "chromes", "values": ["inset", "flush"], "default": "inset" },
@@ -504,25 +449,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "ring": {
-                "swiftEnum": "AtomAvatarRing",
-                "map": { "unseen": { "ring": "unseen" }, "seen": { "ring": "seen" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "avatar",
         "reactRenderer": "Avatar",
-        "swiftUIRenderer": "AtomAvatar",
         "intent": "Represent a person or entity with an image and identity-preserving fallback.",
-        "parity": "strict",
         "requiredStates": ["loading", "loaded", "fallback"],
         "sharedOutcomes": [
           "accessible-name-is-preserved",
@@ -534,10 +467,6 @@
           "react": [
             "Uses browser image loading and DOM fallback composition.",
             "The square shape, the ring and the fallback hue are web-only for now."
-          ],
-          "swiftUI": [
-            "Uses native image decoding and SwiftUI loading phases.",
-            "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."
           ]
         }
       }
@@ -641,9 +570,7 @@
                     "description": "A translucent surface with a hairline, for badges over imagery."
                   },
                   "muted": { "description": "A quieter neutral on the muted surface." },
-                  "accent": {
-                    "description": "A neutral on the control hover surface. Not the iOS `accent`, which was the earlier name of `primary`."
-                  },
+                  "accent": { "description": "A neutral on the control hover surface." },
                   "red": {
                     "description": "A palette hue for a category with no status.",
                     "group": "hue"
@@ -719,33 +646,13 @@
                 }
               }
             }
-          },
-          "ios": {
-            "props": {
-              "tone": {
-                "swiftType": "AtomBadgeTone",
-                "map": {
-                  "neutral": { "tone": "neutral", "emphasis": "soft" },
-                  "primary": { "tone": "primary", "emphasis": "solid" },
-                  "info": { "tone": "info", "emphasis": "soft" },
-                  "success": { "tone": "success", "emphasis": "soft" },
-                  "warning": { "tone": "warning", "emphasis": "soft" },
-                  "error": { "tone": "error", "emphasis": "soft" }
-                },
-                "extensions": {},
-                "aliases": { "accent": "primary", "danger": "error" }
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "variants",
-        "catalogItem": "badge",
         "reactRenderer": "Badge",
-        "swiftUIRenderer": "AtomBadge",
         "intent": "Communicate a compact label or semantic status alongside primary content.",
-        "parity": "strict",
         "requiredStates": ["neutral", "primary", "success", "warning", "error"],
         "sharedOutcomes": ["label-remains-readable-without-color", "semantic-tone-retains-meaning"],
         "accessibilityOutcomes": ["text-does-not-rely-on-color"],
@@ -753,8 +660,7 @@
           "react": [
             "May expose palette-only decorative variants outside the shared semantic subset.",
             "May show a leading category dot (dot prop)."
-          ],
-          "swiftUI": ["Uses a compact capsule that expands for Dynamic Type."]
+          ]
         }
       }
     },
@@ -880,24 +786,15 @@
         "sizes": {
           "sm": {
             "labelTypographyRole": "subhead",
-            "platforms": {
-              "web": { "visualHeight": "--a63-control-height-sm" },
-              "ios": { "visualHeight": "--a63-control-height-xs" }
-            }
+            "platforms": { "web": { "visualHeight": "--a63-control-height-sm" } }
           },
           "md": {
             "labelTypographyRole": "body",
-            "platforms": {
-              "web": { "visualHeight": "--a63-control-height-md" },
-              "ios": { "visualHeight": "--a63-control-height-md" }
-            }
+            "platforms": { "web": { "visualHeight": "--a63-control-height-md" } }
           },
           "lg": {
             "labelTypographyRole": "headline",
-            "platforms": {
-              "web": { "visualHeight": "--a63-control-height-lg" },
-              "ios": { "visualHeight": "--a63-control-height-lg" }
-            }
+            "platforms": { "web": { "visualHeight": "--a63-control-height-lg" } }
           }
         },
         "platforms": {
@@ -917,9 +814,7 @@
                   "destructive-outline": { "tone": "destructive", "emphasis": "soft" }
                 },
                 "extensions": {
-                  "link": {
-                    "description": "Drawn as an inline text link. Kept out of emphasis: the intent stays minimal and iOS has no matching style."
-                  },
+                  "link": { "description": "Drawn as an inline text link." },
                   "overlay": {
                     "description": "For controls drawn over photos or video, on the on-media tokens."
                   },
@@ -956,51 +851,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "minHitTarget": 44,
-            "enums": { "tone": "AtomButtonTone", "emphasis": "AtomButtonEmphasis" },
-            "props": {
-              "variant": {
-                "swiftType": "AtomButtonVariant",
-                "deprecated": "Use tone and emphasis.",
-                "map": {
-                  "primary": { "tone": "primary", "emphasis": "solid" },
-                  "neutral": { "tone": "neutral", "emphasis": "solid" },
-                  "secondary": { "tone": "neutral", "emphasis": "soft" },
-                  "destructive": { "tone": "destructive", "emphasis": "solid" },
-                  "outline": { "tone": "neutral", "emphasis": "outline" },
-                  "ghost": { "tone": "neutral", "emphasis": "ghost" },
-                  "raised": { "tone": "neutral", "emphasis": "raised" }
-                },
-                "extensions": {}
-              },
-              "size": {
-                "swiftType": "AtomControlSize",
-                "map": {
-                  "compact": { "size": "sm", "content": "label" },
-                  "regular": { "size": "md", "content": "label" },
-                  "large": { "size": "lg", "content": "label" },
-                  "icon": { "size": "md", "content": "icon-only" }
-                },
-                "extensions": {}
-              },
-              "shape": {
-                "swiftEnum": "AtomButtonShape",
-                "map": { "default": { "shape": "default" }, "round": { "shape": "round" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "button",
         "reactRenderer": "Button",
-        "swiftUIRenderer": "AtomButton",
         "intent": "Trigger a user-initiated action with explicit hierarchy and feedback.",
-        "parity": "recipe",
         "requiredStates": ["rest", "pressed", "disabled", "loading"],
         "sharedOutcomes": [
           "action-fires-once",
@@ -1016,12 +873,7 @@
           "reducedMotion": "none"
         },
         "platformAdaptations": {
-          "react": ["Uses HTML button semantics with pointer and focus-visible feedback."],
-          "swiftUI": [
-            "Uses SwiftUI Button with native touch and keyboard activation.",
-            "The round shape is a capsule: a circle at the icon size, a pill with a label.",
-            "The raised emphasis uses the panel fill and a soft shadow with no border; muted tone only quiets ghost labels."
-          ]
+          "react": ["Uses HTML button semantics with pointer and focus-visible feedback."]
         }
       }
     },
@@ -1064,7 +916,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface", "action", "choice"],
       "intent": {
-        "description": "What a calendar is, independent of any platform: whether it picks one date, several or a range. iOS has no Atom63UI enum for it: the mode is the choice of DatePicker or MultiDatePicker.",
+        "description": "What a calendar is, independent of any platform: whether it picks one date, several or a range.",
         "axes": { "selectionMode": ["single", "multiple", "range"] },
         "platforms": {
           "web": {
@@ -1084,11 +936,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "datePicker",
         "reactRenderer": "Calendar",
-        "swiftUIRenderer": "DatePicker",
         "intent": "Select an allowed calendar date while understanding its day, month, and current selection.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "selected", "disabled"],
         "sharedOutcomes": [
           "selection-updates-to-an-allowed-date",
@@ -1103,9 +952,6 @@
         "platformAdaptations": {
           "react": [
             "Uses a visible calendar grid and may support single, multiple, or range selection."
-          ],
-          "swiftUI": [
-            "Uses DatePicker with platform-owned compact, graphical, or field presentation and declared date bounds."
           ]
         }
       }
@@ -1175,29 +1021,13 @@
                 }
               }
             }
-          },
-          "ios": {
-            "props": {
-              "variant": {
-                "swiftEnum": "AtomCardVariant",
-                "map": {
-                  "default": { "variant": "default" },
-                  "filled": { "variant": "filled" },
-                  "elevated": { "variant": "elevated" }
-                },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "card",
         "reactRenderer": "Card",
-        "swiftUIRenderer": "AtomCard",
         "intent": "Group related content and optionally expose one primary action.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "interactive", "focus-visible"],
         "sharedOutcomes": [
           "content-order-is-preserved",
@@ -1206,11 +1036,7 @@
         ],
         "accessibilityOutcomes": ["preserves-content-order", "does-not-imply-action-when-static"],
         "platformAdaptations": {
-          "react": ["Hover and focus-visible may communicate interactivity."],
-          "swiftUI": [
-            "Touch and keyboard feedback replace pointer-only hover affordances.",
-            "AtomCardVariant.default uses a border, filled uses the muted fill, and elevated uses a shadow; each keeps one visual boundary."
-          ]
+          "react": ["Hover and focus-visible may communicate interactivity."]
         }
       }
     },
@@ -1237,7 +1063,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface", "overlay", "action"],
       "intent": {
-        "description": "What the page dots are, independent of any platform: their shape and their tone (CarouselDots `shape` and `tone`, AtomPageDots `shape` and `tone`).",
+        "description": "What the page dots are, independent of any platform: their shape and their tone (CarouselDots `shape` and `tone`).",
         "axes": { "dotShape": ["dot", "pill"], "dotTone": ["neutral", "accent", "on-media"] },
         "platforms": {
           "web": {
@@ -1257,34 +1083,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "shape": {
-                "swiftEnum": "AtomPageDotsShape",
-                "map": { "dot": { "dotShape": "dot" }, "pill": { "dotShape": "pill" } },
-                "extensions": {}
-              },
-              "tone": {
-                "swiftEnum": "AtomPageDotsTone",
-                "map": {
-                  "neutral": { "dotTone": "neutral" },
-                  "accent": { "dotTone": "accent" },
-                  "on-media": { "dotTone": "on-media" }
-                },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "pageDots",
         "reactRenderer": "CarouselDots",
-        "swiftUIRenderer": "TabView(.page) / AtomPageDots",
         "intent": "Show which slide of a paged carousel is current, and go to a slide by choosing its dot.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest"],
         "sharedOutcomes": [
           "one-dot-per-slide",
@@ -1296,11 +1101,6 @@
           "react": [
             "One button per snap point, named \"Slide 2 of 5\"; the current one carries aria-current.",
             "`shape` and `tone` on CarouselDots pick round dots or a pill, and neutral, accent or on-media colours."
-          ],
-          "swiftUI": [
-            "TabView with .page(indexDisplayMode: .never) pages the slides; AtomPageDots binds to its selection.",
-            "VoiceOver reads the dots as one adjustable element; swiping up or down changes the slide.",
-            "`shape:` and `tone:` on AtomPageDots take the same values; the round dots sit closer together, as UIPageControl does, because VoiceOver adjusts the indicator as one element."
           ]
         }
       }
@@ -1604,7 +1404,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["action"],
       "intent": {
-        "description": "Whether a link stays in the product or leaves it, and how it is presented on the web. On iOS the kind picks NavigationLink or Link.",
+        "description": "Whether a link stays in the product or leaves it, and how it is presented on the web.",
         "axes": { "kind": ["internal", "external"], "variant": ["plain", "inline"] },
         "platforms": {
           "web": {
@@ -1625,11 +1425,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "destinationLink",
         "reactRenderer": "DestinationLink",
-        "swiftUIRenderer": "NavigationLink / Link",
         "intent": "Move to an internal destination or open an external destination while making that distinction explicit.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "focus-visible"],
         "sharedOutcomes": [
           "internal-destination-preserves-application-navigation",
@@ -1644,9 +1441,6 @@
         "platformAdaptations": {
           "react": [
             "Uses a router-provided internal link and a protected new-tab anchor for external destinations."
-          ],
-          "swiftUI": [
-            "Uses NavigationLink for typed in-app navigation and Link or openURL for external destinations."
           ]
         }
       }
@@ -1693,7 +1487,7 @@
         ]
       },
       "intent": {
-        "description": "What a dialog is, independent of any platform: its width step, where it sits on a narrow screen and its footer chrome. iOS has none of these axes: the sheet's height comes from presentationDetents(_:) and its placement and footer from the platform.",
+        "description": "What a dialog is, independent of any platform: its width step, where it sits on a narrow screen and its footer chrome.",
         "axes": {
           "size": ["sm", "md", "lg"],
           "mobilePlacement": ["bottom", "center"],
@@ -1726,11 +1520,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "sheet",
         "reactRenderer": "Dialog",
-        "swiftUIRenderer": "sheet(isPresented:) / presentationDetents(_:)",
         "intent": "Temporarily move the user into a focused modal task without losing the originating context.",
-        "parity": "platform-adaptive",
         "requiredStates": ["closed", "open", "focus-visible"],
         "sharedOutcomes": [
           "opening-presents-a-modal-context",
@@ -1745,9 +1536,6 @@
         "platformAdaptations": {
           "react": [
             "Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."
-          ],
-          "swiftUI": [
-            "Uses the native sheet presentation, adaptive detents, swipe dismissal, and a NavigationStack for modal task hierarchy."
           ]
         }
       }
@@ -1839,7 +1627,7 @@
         ]
       },
       "intent": {
-        "description": "What a menu item is, independent of any platform: whether its action is destructive. iOS has no Atom63UI enum for it: Menu takes a Button with the SwiftUI role .destructive.",
+        "description": "What a menu item is, independent of any platform: whether its action is destructive.",
         "axes": { "itemTone": ["neutral", "destructive"] },
         "platforms": {
           "web": {
@@ -1858,11 +1646,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "menu",
         "reactRenderer": "DropdownMenu",
-        "swiftUIRenderer": "Menu",
         "intent": "Present a compact set of contextual actions or choices without navigating away from the current task.",
-        "parity": "platform-adaptive",
         "requiredStates": ["closed", "open", "disabled", "checked", "destructive"],
         "sharedOutcomes": [
           "enabled-action-executes-once-and-dismisses-the-menu",
@@ -1878,9 +1663,6 @@
         "platformAdaptations": {
           "react": [
             "Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."
-          ],
-          "swiftUI": [
-            "Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior."
           ]
         }
       }
@@ -1908,7 +1690,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface", "action"],
       "intent": {
-        "description": "What an empty state is, independent of any platform: how its media is drawn and its tone. AtomContentStateView always shows an SF Symbol, so iOS has no media axis; the web Empty has no tone, which only AtomContentStateView takes so far.",
+        "description": "What an empty state is, independent of any platform: how its media is drawn and its tone.",
         "axes": { "media": ["default", "icon"], "tone": ["neutral", "error"] },
         "platforms": {
           "web": {
@@ -1919,25 +1701,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "tone": {
-                "swiftEnum": "AtomContentStateTone",
-                "map": { "neutral": { "tone": "neutral" }, "error": { "tone": "error" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "contentState",
         "reactRenderer": "Empty",
-        "swiftUIRenderer": "AtomContentStateView",
         "intent": "Explain absent or unavailable content and provide an appropriate recovery path.",
-        "parity": "platform-adaptive",
         "requiredStates": ["empty", "error"],
         "sharedOutcomes": [
           "heading-explains-state",
@@ -1950,8 +1720,7 @@
           "preserves-reading-order"
         ],
         "platformAdaptations": {
-          "react": ["Uses composable Empty slots for illustration, copy, and action."],
-          "swiftUI": ["Uses ContentUnavailableView while preserving recovery intent and hierarchy."]
+          "react": ["Uses composable Empty slots for illustration, copy, and action."]
         }
       }
     },
@@ -2011,7 +1780,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["field", "choice"],
       "intent": {
-        "description": "What a form field is, independent of any platform: how its label and control are laid out, how a fieldset legend is drawn, and its chrome. iOS has no orientation or legend axis (native Form layout reflows for Dynamic Type); the web Field has no variant, which only AtomFormField takes so far.",
+        "description": "What a form field is, independent of any platform: how its label and control are laid out, how a fieldset legend is drawn, and its chrome.",
         "axes": {
           "orientation": ["vertical", "horizontal", "responsive"],
           "legend": ["legend", "label"],
@@ -2035,25 +1804,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "variant": {
-                "swiftEnum": "AtomFieldVariant",
-                "map": { "default": { "variant": "default" }, "filled": { "variant": "filled" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "formField",
         "reactRenderer": "Field",
-        "swiftUIRenderer": "AtomFormField",
         "intent": "Associate a control with its label, supporting description, and validation feedback.",
-        "parity": "strict",
         "requiredStates": ["rest", "invalid", "disabled"],
         "sharedOutcomes": [
           "label-identifies-control",
@@ -2061,10 +1818,7 @@
           "invalid-state-exposes-error"
         ],
         "accessibilityOutcomes": ["associates-label", "associates-description", "announces-error"],
-        "platformAdaptations": {
-          "react": ["Uses DOM label and description relationships."],
-          "swiftUI": ["Uses native Form layout and may reflow vertically for Dynamic Type."]
-        }
+        "platformAdaptations": { "react": ["Uses DOM label and description relationships."] }
       }
     },
     "file-dropzone": {
@@ -2175,15 +1929,10 @@
       ],
       "visualArchetypes": ["field"],
       "intent": {
-        "description": "What a text field is, independent of any platform: its size and its chrome. The plain chrome and the native character-width size are web extensions. The SwiftUI text field draws the md size only.",
+        "description": "What a text field is, independent of any platform: its size and its chrome. The plain chrome and the native character-width size are web extensions.",
         "sizes": {
           "sm": { "platforms": { "web": { "visualHeight": "--a63-control-height-sm" } } },
-          "md": {
-            "platforms": {
-              "web": { "visualHeight": "--a63-control-height-md" },
-              "ios": { "visualHeight": "--a63-control-height-md" }
-            }
-          },
+          "md": { "platforms": { "web": { "visualHeight": "--a63-control-height-md" } } },
           "lg": { "platforms": { "web": { "visualHeight": "--a63-control-height-lg" } } }
         },
         "platforms": {
@@ -2211,27 +1960,14 @@
               "nativeInput": "Renders a native input element instead of the Base UI one.",
               "size": "A number is forwarded to the native size attribute for character-width sizing."
             }
-          },
-          "ios": {
-            "minHitTarget": 44,
-            "props": {
-              "variant": {
-                "swiftEnum": "AtomFieldVariant",
-                "map": { "default": { "variant": "default" }, "filled": { "variant": "filled" } },
-                "extensions": {}
-              }
-            }
           }
         },
         "axes": { "variant": ["default", "filled"] }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "textField",
         "reactRenderer": "Input",
-        "swiftUIRenderer": "AtomTextField",
         "intent": "Capture a single-line text value with visible focus and validation state.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
         "sharedOutcomes": [
           "value-remains-editable-when-enabled",
@@ -2240,12 +1976,7 @@
         ],
         "accessibilityOutcomes": ["exposes-label", "exposes-value", "announces-invalid"],
         "platformAdaptations": {
-          "react": ["Uses HTML input behavior, browser autofill, and web focus chrome."],
-          "swiftUI": [
-            "Uses TextField or SecureField with the native keyboard and autofill.",
-            "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing label, value, focus, disabled, or validation semantics.",
-            "AtomFieldVariant.filled uses the muted fill with no resting border while preserving focus and invalid borders."
-          ]
+          "react": ["Uses HTML input behavior, browser autofill, and web focus chrome."]
         }
       }
     },
@@ -2315,7 +2046,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"],
       "intent": {
-        "description": "What an item group surface is, independent of any platform: the card or muted surface behind its rows (ItemGroup `surface`, AtomListSection `surface`).",
+        "description": "What an item group surface is, independent of any platform: the card or muted surface behind its rows (ItemGroup `surface`).",
         "axes": { "groupSurface": ["card", "muted"] },
         "platforms": {
           "web": {
@@ -2326,25 +2057,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "surface": {
-                "swiftEnum": "AtomListSectionSurface",
-                "map": { "card": { "groupSurface": "card" }, "muted": { "groupSurface": "muted" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "listSection",
         "reactRenderer": "ItemGroup",
-        "swiftUIRenderer": "AtomListSection",
         "intent": "Group related rows on one inset surface with a divider between rows, as in a grouped settings list.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest"],
         "sharedOutcomes": ["rows-keep-reading-order", "dividers-are-decorative"],
         "accessibilityOutcomes": [
@@ -2358,13 +2077,6 @@
             "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.",
             "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.",
             "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."
-          ],
-          "swiftUI": [
-            "AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.",
-            "AtomListSection(surface: .muted) fills the section with surfaceMuted for a surfacePanel page; the default .card fill sits on surfacePage.",
-            "AtomListSection rows are at least 52pt tall, scaled with Dynamic Type, and the section has an 18pt continuous corner.",
-            "AtomValueRow(_:value:emphasizesValue:showsDisclosure:) is the label, value and chevron row.",
-            "Rows pad themselves with atomListRowInsets() inside their tap area, so a NavigationLink or Button row is tappable edge to edge; Atom63 rows do it already, and a custom row takes the modifier inside its label."
           ]
         }
       }
@@ -2431,7 +2143,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface", "action"],
       "intent": {
-        "description": "What a load-more trigger is, independent of any platform: how prominently it is drawn. iOS has no variant axis: AtomLoadMoreView takes only its AtomPaginationIntent state.",
+        "description": "What a load-more trigger is, independent of any platform: how prominently it is drawn.",
         "axes": { "emphasis": ["default", "minimal", "prominent"] },
         "platforms": {
           "web": {
@@ -2451,11 +2163,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "pagination",
         "reactRenderer": "LoadMoreTrigger",
-        "swiftUIRenderer": "AtomLoadMoreView",
         "intent": "Load the next collection segment and communicate recovery or completion.",
-        "parity": "strict",
         "requiredStates": ["rest", "loading", "failed", "exhausted"],
         "stateTones": {
           "rest": "neutral",
@@ -2477,8 +2186,7 @@
         "platformAdaptations": {
           "react": [
             "IntersectionObserver may trigger loading while the explicit state renderer remains visible."
-          ],
-          "swiftUI": ["A list sentinel, task, or explicit load-more action may trigger loading."]
+          ]
         }
       }
     },
@@ -2643,49 +2351,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "direction": {
-                "swiftEnum": "AtomMessageDirection",
-                "map": {
-                  "incoming": { "direction": "incoming" },
-                  "outgoing": { "direction": "outgoing" }
-                },
-                "extensions": {}
-              },
-              "position": {
-                "swiftEnum": "AtomMessagePosition",
-                "map": {
-                  "single": { "position": "single" },
-                  "first": { "position": "first" },
-                  "middle": { "position": "middle" },
-                  "last": { "position": "last" }
-                },
-                "extensions": {}
-              },
-              "status": {
-                "swiftEnum": "AtomMessageDeliveryState",
-                "map": {
-                  "sending": { "deliveryState": "sending" },
-                  "sent": { "deliveryState": "sent" },
-                  "delivered": { "deliveryState": "delivered" },
-                  "read": { "deliveryState": "read" },
-                  "failed": { "deliveryState": "failed" }
-                },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "message",
         "reactRenderer": "Message",
-        "swiftUIRenderer": "AtomMessage",
         "intent": "Show one message between people as a bubble on its sender's side, joined to the messages around it from the same sender, with its time and delivery status.",
-        "parity": "strict",
         "requiredStates": ["rest"],
         "sharedOutcomes": [
           "direction-sets-side-and-fill",
@@ -2697,10 +2369,6 @@
           "react": [
             "MessageList is a log region; Message is an article named by label (the sender), with logical corner radii so a thread mirrors in right-to-left scripts.",
             "Outgoing bubbles read --a63-message-outgoing-background and -foreground, which default to the accent; a theme or a product can set them."
-          ],
-          "swiftUI": [
-            "AtomMessage takes direction, position, time and status; AtomMessageEvent is the centred row. The bubble uses UnevenRoundedRectangle for the joined corners.",
-            "The status icon is an SF Symbol with an accessibility label; the bubble combines its children into one VoiceOver element."
           ]
         }
       }
@@ -2742,7 +2410,7 @@
       "source": "packages/ui-foundation/contracts/components/page-title.json",
       "exportName": "pageTitleContract",
       "maturity": "preview",
-      "description": "The title of a screen, drawn the way a phone navigation bar draws it: a bar with an optional back link at the start and actions at the end, and under it a large title (the page's h1) with an optional meta line. When the large title scrolls under the bar, the bar collapses: it shows the title in a compact size and draws its edge. display inline keeps only the bar, with the title in it. The bar sticks to the top of the scrolling area and starts below the top safe-area inset when nothing sits above it. In SwiftUI the same screen is a NavigationStack page with .navigationTitle and .navigationBarTitleDisplayMode(.large) or (.inline), its actions in .toolbar.",
+      "description": "The title of a screen, drawn the way a phone navigation bar draws it: a bar with an optional back link at the start and actions at the end, and under it a large title (the page's h1) with an optional meta line. When the large title scrolls under the bar, the bar collapses: it shows the title in a compact size and draws its edge. display inline keeps only the bar, with the title in it. The bar sticks to the top of the scrolling area and starts below the top safe-area inset when nothing sits above it.",
       "axes": [{ "name": "displays", "values": ["large", "inline"], "default": "large" }],
       "slots": [
         "page-title",
@@ -2760,11 +2428,8 @@
       "visualArchetypes": ["surface"],
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "pageTitle",
         "reactRenderer": "PageTitle",
-        "swiftUIRenderer": "atomPageTitle(_:display:)",
         "intent": "Name the screen once, as its top-level heading, with a way back and the page actions in the bar; a large title gives way to a compact one as the page scrolls.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "collapsed"],
         "sharedOutcomes": [
           "title-is-the-page-heading",
@@ -2777,12 +2442,6 @@
             "PageTitle renders the bar (back link, actions) and the large title as the page h1; it sticks to the top of the scrolling area and collapses when the large title scrolls under it.",
             "display=\"inline\" keeps only the bar, with the title in it, for a dense or nested screen.",
             "The bar and the large title are inset by --a63-page-gutter, so they line up with a Container below them."
-          ],
-          "swiftUI": [
-            "atomPageTitle(_:display:) sets .navigationTitle and, on iOS, .navigationBarTitleDisplayMode(.large or .inline) inside a NavigationStack; the system draws, sticks and collapses the bar.",
-            "The back button comes from the NavigationStack; the page actions go in .toolbar.",
-            "A meta line has no place in the system bar: put it at the top of the content, inset by atomPageGutter().",
-            "A screen with a custom bar (over media, or with no NavigationStack) uses AtomAppBar with .atomAppBar instead."
           ]
         }
       }
@@ -2896,25 +2555,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "tone": {
-                "swiftEnum": "AtomTrackTone",
-                "map": { "accent": { "tone": "accent" }, "neutral": { "tone": "neutral" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "progress",
         "reactRenderer": "Progress",
-        "swiftUIRenderer": "AtomProgressView",
         "intent": "Communicate an ongoing operation or measured completion.",
-        "parity": "platform-adaptive",
         "requiredStates": ["indeterminate", "progressing", "complete"],
         "sharedOutcomes": [
           "label-identifies-operation",
@@ -2923,11 +2570,7 @@
         ],
         "accessibilityOutcomes": ["exposes-label", "announces-progress-value"],
         "platformAdaptations": {
-          "react": ["May use a custom CSS indicator that follows web geometry."],
-          "swiftUI": [
-            "Uses native ProgressView styles and platform progress animation.",
-            "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."
-          ]
+          "react": ["May use a custom CSS indicator that follows web geometry."]
         }
       }
     },
@@ -2989,7 +2632,7 @@
       "visualArchetypes": ["choice"],
       "accessibility": { "pattern": "radio" },
       "intent": {
-        "description": "What a radio is, independent of any platform: its size and whether its indicator is drawn. iOS has neither axis: Picker(.inline) and AtomSelectionRow draw a checkmark row at one size.",
+        "description": "What a radio is, independent of any platform: its size and whether its indicator is drawn.",
         "axes": { "size": ["sm", "md"], "indicator": ["visible", "hidden"] },
         "platforms": {
           "web": {
@@ -3013,11 +2656,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "radioGroup",
         "reactRenderer": "RadioGroup / Radio",
-        "swiftUIRenderer": "Picker(.inline) in a Form / AtomSelectionRow group",
         "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
-        "parity": "platform-adaptive",
         "requiredStates": ["unchecked", "checked", "disabled"],
         "sharedOutcomes": [
           "exactly-one-option-may-be-selected",
@@ -3032,9 +2672,6 @@
         "platformAdaptations": {
           "react": [
             "Uses radiogroup and radio semantics with circular indicators and keyboard movement."
-          ],
-          "swiftUI": [
-            "Uses an inline Picker inside a Form or List, where each option is a row with the native selected trait (outside one, iOS draws a wheel), or grouped AtomSelectionRow controls."
           ]
         }
       }
@@ -3128,11 +2765,8 @@
       "visualArchetypes": ["field", "action"],
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "search",
         "reactRenderer": "SearchField",
-        "swiftUIRenderer": "searchable(text:prompt:)",
         "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
-        "parity": "platform-adaptive",
         "requiredStates": ["empty", "query", "focus-visible", "disabled"],
         "sharedOutcomes": [
           "editing-updates-the-query",
@@ -3148,9 +2782,6 @@
         "platformAdaptations": {
           "react": [
             "Uses a labeled native search input with an explicit clear button and native form submission."
-          ],
-          "swiftUI": [
-            "Uses searchable so placement, cancel, clear, suggestions, keyboard, and focus presentation follow the active Apple platform."
           ]
         }
       }
@@ -3176,7 +2807,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["segment"],
       "intent": {
-        "description": "What a segmented control is, independent of any platform: its size, whether segments show icons or labels, and the tone of the selected segment. iOS has none of these axes: Picker(.segmented) draws at the platform size and tint, and a segment is whatever label view it is given.",
+        "description": "What a segmented control is, independent of any platform: its size, whether segments show icons or labels, and the tone of the selected segment.",
         "axes": {
           "size": ["sm", "md", "lg"],
           "content": ["icon", "label"],
@@ -3206,11 +2837,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "segmentedControl",
         "reactRenderer": "SegmentedControl",
-        "swiftUIRenderer": "Picker(.segmented)",
         "intent": "Switch a compact local mode or view between a small set of mutually exclusive options.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "selected", "disabled"],
         "sharedOutcomes": [
           "one-segment-is-selected-at-a-time",
@@ -3225,9 +2853,6 @@
         "platformAdaptations": {
           "react": [
             "Uses radiogroup and radio semantics on a segmented track, named by aria-label or aria-labelledby, with arrow-key selection, focus-visible feedback and an optional animated selection backplate."
-          ],
-          "swiftUI": [
-            "Uses Picker with segmented style so geometry, typography, and selection feedback remain platform-native."
           ]
         }
       }
@@ -3303,7 +2928,7 @@
         ]
       },
       "intent": {
-        "description": "What a select is, independent of any platform: its trigger size. iOS has no size axis: Picker draws at the platform size.",
+        "description": "What a select is, independent of any platform: its trigger size.",
         "axes": { "size": ["sm", "md", "lg"] },
         "platforms": {
           "web": {
@@ -3319,11 +2944,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "picker",
         "reactRenderer": "Select",
-        "swiftUIRenderer": "Picker",
         "intent": "Choose one value from a finite set while keeping the current selection visible.",
-        "parity": "platform-adaptive",
         "requiredStates": ["closed", "open", "disabled", "selected-item", "disabled-item"],
         "sharedOutcomes": [
           "current-selection-remains-visible",
@@ -3339,9 +2961,6 @@
         "platformAdaptations": {
           "react": [
             "Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback."
-          ],
-          "swiftUI": [
-            "Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control."
           ]
         }
       }
@@ -3492,11 +3111,8 @@
       "visualArchetypes": [],
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "skeleton",
         "reactRenderer": "Skeleton",
-        "swiftUIRenderer": "AtomSkeletonRow / atomSkeleton(_:)",
         "intent": "Preserve layout while content loads without exposing placeholder content as real content.",
-        "parity": "recipe",
         "requiredStates": ["loading", "reduced-motion"],
         "sharedOutcomes": [
           "placeholder-is-hidden-from-assistive-technology",
@@ -3515,8 +3131,7 @@
           "reducedMotion": "static"
         },
         "platformAdaptations": {
-          "react": ["Uses a CSS pseudo-element shimmer and media-query motion preference."],
-          "swiftUI": ["Uses a TimelineView gradient mask and environment motion preference."]
+          "react": ["Uses a CSS pseudo-element shimmer and media-query motion preference."]
         }
       }
     },
@@ -3541,7 +3156,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["range"],
       "intent": {
-        "description": "What a slider is, independent of any platform: its direction, whether it picks one value or a range, and the tone of its track. atomSliderTone(_:) takes the tone on iOS; the native Slider is horizontal and single-valued only, so iOS has no orientation or mode axis.",
+        "description": "What a slider is, independent of any platform: its direction, whether it picks one value or a range, and the tone of its track.",
         "axes": {
           "orientation": ["horizontal", "vertical"],
           "mode": ["single", "range"],
@@ -3569,25 +3184,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "tone": {
-                "swiftEnum": "AtomTrackTone",
-                "map": { "accent": { "tone": "accent" }, "neutral": { "tone": "neutral" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "slider",
         "reactRenderer": "Slider",
-        "swiftUIRenderer": "Slider",
         "intent": "Adjust a bounded numeric value through direct manipulation or assistive increment and decrement actions.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "dragging", "disabled"],
         "sharedOutcomes": [
           "value-remains-within-the-declared-range",
@@ -3602,10 +3205,6 @@
         "platformAdaptations": {
           "react": [
             "Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."
-          ],
-          "swiftUI": [
-            "Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.",
-            "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."
           ]
         }
       }
@@ -3688,20 +3287,14 @@
       "visualArchetypes": ["marker"],
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "steps",
         "reactRenderer": "Steps",
-        "swiftUIRenderer": "AtomSteps",
         "intent": "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
-        "parity": "strict",
         "requiredStates": ["rest"],
         "sharedOutcomes": ["content-remains-readable"],
         "accessibilityOutcomes": ["exposes-content-as-text"],
         "platformAdaptations": {
           "react": [
             "Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."
-          ],
-          "swiftUI": [
-            "Combines the steps into one accessibility element whose label names the position and whose value names the current step."
           ]
         }
       }
@@ -3724,7 +3317,7 @@
       "visualArchetypes": ["choice"],
       "accessibility": { "pattern": "switch" },
       "intent": {
-        "description": "What a switch is, independent of any platform: its size. iOS has no size axis: AtomToggle draws the system switch at one size.",
+        "description": "What a switch is, independent of any platform: its size.",
         "axes": { "size": ["sm", "md"] },
         "platforms": {
           "web": {
@@ -3740,11 +3333,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "toggle",
         "reactRenderer": "Switch",
-        "swiftUIRenderer": "AtomToggle",
         "intent": "Change a persistent boolean setting.",
-        "parity": "platform-adaptive",
         "requiredStates": ["off", "on", "disabled"],
         "sharedOutcomes": [
           "value-is-boolean",
@@ -3757,8 +3347,7 @@
           "preserves-native-control-role"
         ],
         "platformAdaptations": {
-          "react": ["Uses web switch semantics with pointer and focus-visible feedback."],
-          "swiftUI": ["Uses native Toggle geometry and platform interaction feedback."]
+          "react": ["Uses web switch semantics with pointer and focus-visible feedback."]
         }
       }
     },
@@ -3781,11 +3370,8 @@
       "visualArchetypes": ["segment"],
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "tabBar",
         "reactRenderer": "TabBar",
-        "swiftUIRenderer": "TabView",
         "intent": "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "current"],
         "sharedOutcomes": [
           "one-destination-is-current",
@@ -3801,10 +3387,6 @@
           "react": [
             "A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.",
             "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the primary (brand) fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."
-          ],
-          "swiftUI": [
-            "TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.",
-            ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. The system draws it red, not in the brand color; iOS shows the full number rather than 99+, and has no dot: pass a short string instead."
           ]
         }
       }
@@ -3882,7 +3464,7 @@
         ]
       },
       "intent": {
-        "description": "What a tab list is, independent of any platform: its style, size and direction. iOS has no Atom63UI enum for any of them: the style picks the renderer (swiftUIRendererByVariant: Picker(.segmented) or AtomTabRow), both draw at one size, and both run horizontally.",
+        "description": "What a tab list is, independent of any platform: its style, size and direction.",
         "axes": {
           "style": ["default", "underline", "attached"],
           "size": ["xs", "sm", "md", "lg"],
@@ -3924,16 +3506,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "tabs",
         "reactRenderer": "Tabs",
-        "swiftUIRenderer": "Picker(.segmented) / AtomTabRow",
-        "swiftUIRendererByVariant": {
-          "default": "Picker(.segmented)",
-          "underline": "AtomTabRow",
-          "attached": "AtomTabRow"
-        },
         "intent": "Switch between peer destinations or content views while keeping one selection active.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "selected"],
         "sharedOutcomes": [
           "one-tab-is-selected-at-a-time",
@@ -3948,13 +3522,6 @@
         "platformAdaptations": {
           "react": [
             "Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator."
-          ],
-          "swiftUI": [
-            "The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.",
-            "The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.",
-            "The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.",
-            "TabView stays the renderer for app-level sections such as a tab bar or sidebar.",
-            "In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root."
           ]
         }
       }
@@ -3994,7 +3561,7 @@
       ],
       "visualArchetypes": ["field"],
       "intent": {
-        "description": "What a multi-line text field is, independent of any platform: its size and its chrome. AtomTextEditor has no size axis (its height is minHeight); the web Textarea takes Input's variant axis, of which AtomTextEditor takes default and filled.",
+        "description": "What a multi-line text field is, independent of any platform: its size and its chrome.",
         "axes": { "size": ["sm", "md", "lg"], "variant": ["default", "filled"] },
         "platforms": {
           "web": {
@@ -4014,25 +3581,13 @@
                 }
               }
             }
-          },
-          "ios": {
-            "props": {
-              "variant": {
-                "swiftEnum": "AtomFieldVariant",
-                "map": { "default": { "variant": "default" }, "filled": { "variant": "filled" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "textEditor",
         "reactRenderer": "Textarea",
-        "swiftUIRenderer": "AtomTextEditor",
         "intent": "Capture a multi-line text value while preserving editing and validation semantics.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
         "sharedOutcomes": [
           "multi-line-value-remains-editable",
@@ -4041,11 +3596,7 @@
         ],
         "accessibilityOutcomes": ["exposes-label", "exposes-value", "announces-invalid"],
         "platformAdaptations": {
-          "react": ["Uses native browser textarea scrolling and selection."],
-          "swiftUI": [
-            "Uses TextEditor scrolling, selection, and keyboard behavior.",
-            "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing editing, focus, disabled, or validation semantics."
-          ]
+          "react": ["Uses native browser textarea scrolling and selection."]
         }
       }
     },
@@ -4053,7 +3604,7 @@
       "source": "packages/ui-foundation/contracts/components/toaster.json",
       "exportName": "toasterContract",
       "maturity": "stable",
-      "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message, the macOS and iOS look for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
+      "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
       "axes": [
         { "name": "variants", "values": ["default", "inverse"], "default": "default" },
         {
@@ -4078,25 +3629,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "variant": {
-                "swiftEnum": "AtomToastVariant",
-                "map": { "default": { "variant": "default" }, "inverse": { "variant": "inverse" } },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "toast",
         "reactRenderer": "Toaster",
-        "swiftUIRenderer": "AtomToast / atomToast(_:)",
         "intent": "Announce transient feedback without interrupting the current task.",
-        "parity": "recipe",
         "requiredStates": ["visible", "dismissing", "reduced-motion"],
         "sharedOutcomes": [
           "message-is-announced",
@@ -4112,8 +3651,7 @@
           "reducedMotion": "none"
         },
         "platformAdaptations": {
-          "react": ["Portal placement follows the viewport and DOM stacking context."],
-          "swiftUI": ["Overlay placement follows safe areas and native transition composition."]
+          "react": ["Portal placement follows the viewport and DOM stacking context."]
         }
       }
     },
@@ -4149,7 +3687,7 @@
       ],
       "visualArchetypes": ["toggle", "segment"],
       "intent": {
-        "description": "What a toggle group is, independent of any platform: the direction its items run. The ghost group (AtomGhostToggleGroup) takes it on iOS.",
+        "description": "What a toggle group is, independent of any platform: the direction its items run.",
         "axes": { "orientation": ["horizontal", "vertical"] },
         "platforms": {
           "web": {
@@ -4163,28 +3701,13 @@
                 "extensions": {}
               }
             }
-          },
-          "ios": {
-            "props": {
-              "orientation": {
-                "swiftEnum": "AtomToggleGroupOrientation",
-                "map": {
-                  "horizontal": { "orientation": "horizontal" },
-                  "vertical": { "orientation": "vertical" }
-                },
-                "extensions": {}
-              }
-            }
           }
         }
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "toggleGroup",
         "reactRenderer": "ToggleGroup",
-        "swiftUIRenderer": "Picker(.segmented) / AtomGhostToggleGroup",
         "intent": "Choose one or more options from a compact peer group.",
-        "parity": "platform-adaptive",
         "requiredStates": ["rest", "selected", "disabled"],
         "sharedOutcomes": [
           "selection-state-is-visible",
@@ -4194,10 +3717,6 @@
         "platformAdaptations": {
           "react": [
             "Supports segmented, pills, and ghost recipes with horizontal or vertical layout."
-          ],
-          "swiftUI": [
-            "Uses Picker with segmented style for the joined segmented variant.",
-            "Uses AtomGhostToggleGroup with AtomGhostToggleGroupItem for quiet toolbar filters; each item remains a native Button with the selected trait."
           ]
         }
       }
@@ -4230,7 +3749,7 @@
       ],
       "visualArchetypes": ["toggle"],
       "intent": {
-        "description": "What a toggle is, independent of any platform: its size and the tone of its pressed state. iOS has neither axis: AtomChip takes isSelected only, at one touch size and tint.",
+        "description": "What a toggle is, independent of any platform: its size and the tone of its pressed state.",
         "axes": { "size": ["sm", "md", "lg"], "tone": ["neutral", "accent", "subtle"] },
         "platforms": {
           "web": {
@@ -4255,11 +3774,8 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "catalogItem": "chip",
         "reactRenderer": "Toggle",
-        "swiftUIRenderer": "AtomChip",
         "intent": "Select or deselect a compact option without leaving the current context.",
-        "parity": "platform-adaptive",
         "requiredStates": ["off", "on", "disabled"],
         "sharedOutcomes": [
           "selected-state-is-visible",
@@ -4275,8 +3791,7 @@
           "react": [
             "Uses a pressed-state web toggle with hover and focus-visible feedback.",
             "The subtle tone (accent color, no fill) is web-only."
-          ],
-          "swiftUI": ["Uses a touch-sized button-backed chip for compact filter selection."]
+          ]
         }
       }
     },

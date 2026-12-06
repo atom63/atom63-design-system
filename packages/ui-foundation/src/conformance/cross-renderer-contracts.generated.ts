@@ -8,11 +8,8 @@ export const crossRendererContracts = [
     "id": "button",
     "foundationContract": "button",
     "foundationAxis": "states",
-    "catalogItem": "button",
     "reactRenderer": "Button",
-    "swiftUIRenderer": "AtomButton",
     "intent": "Trigger a user-initiated action with explicit hierarchy and feedback.",
-    "parity": "recipe",
     "requiredStates": [
       "rest",
       "pressed",
@@ -39,11 +36,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses HTML button semantics with pointer and focus-visible feedback."
-      ],
-      "swiftUI": [
-        "Uses SwiftUI Button with native touch and keyboard activation.",
-        "The round shape is a capsule: a circle at the icon size, a pill with a label.",
-        "The raised emphasis uses the panel fill and a soft shadow with no border; muted tone only quiets ghost labels."
       ]
     }
   },
@@ -51,11 +43,8 @@ export const crossRendererContracts = [
     "id": "dialog",
     "foundationContract": "dialog",
     "foundationAxis": "states",
-    "catalogItem": "sheet",
     "reactRenderer": "Dialog",
-    "swiftUIRenderer": "sheet(isPresented:) / presentationDetents(_:)",
     "intent": "Temporarily move the user into a focused modal task without losing the originating context.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "closed",
       "open",
@@ -74,9 +63,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."
-      ],
-      "swiftUI": [
-        "Uses the native sheet presentation, adaptive detents, swipe dismissal, and a NavigationStack for modal task hierarchy."
       ]
     }
   },
@@ -84,11 +70,8 @@ export const crossRendererContracts = [
     "id": "alert-dialog",
     "foundationContract": "alert-dialog",
     "foundationAxis": "states",
-    "catalogItem": "confirmationDialog",
     "reactRenderer": "AlertDialog",
-    "swiftUIRenderer": "alert(_:isPresented:actions:message:)",
     "intent": "Require an explicit decision before committing or abandoning a consequential action.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "closed",
       "open"
@@ -106,9 +89,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."
-      ],
-      "swiftUI": [
-        "Uses a native alert or confirmationDialog with platform button roles, ordering, and compact presentation."
       ]
     }
   },
@@ -116,11 +96,8 @@ export const crossRendererContracts = [
     "id": "field",
     "foundationContract": "field",
     "foundationAxis": "states",
-    "catalogItem": "formField",
     "reactRenderer": "Field",
-    "swiftUIRenderer": "AtomFormField",
     "intent": "Associate a control with its label, supporting description, and validation feedback.",
-    "parity": "strict",
     "requiredStates": [
       "rest",
       "invalid",
@@ -139,9 +116,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses DOM label and description relationships."
-      ],
-      "swiftUI": [
-        "Uses native Form layout and may reflow vertically for Dynamic Type."
       ]
     }
   },
@@ -149,11 +123,8 @@ export const crossRendererContracts = [
     "id": "input",
     "foundationContract": "input",
     "foundationAxis": "states",
-    "catalogItem": "textField",
     "reactRenderer": "Input",
-    "swiftUIRenderer": "AtomTextField",
     "intent": "Capture a single-line text value with visible focus and validation state.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "focus-visible",
@@ -173,11 +144,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses HTML input behavior, browser autofill, and web focus chrome."
-      ],
-      "swiftUI": [
-        "Uses TextField or SecureField with the native keyboard and autofill.",
-        "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing label, value, focus, disabled, or validation semantics.",
-        "AtomFieldVariant.filled uses the muted fill with no resting border while preserving focus and invalid borders."
       ]
     }
   },
@@ -185,11 +151,8 @@ export const crossRendererContracts = [
     "id": "textarea",
     "foundationContract": "textarea",
     "foundationAxis": "states",
-    "catalogItem": "textEditor",
     "reactRenderer": "Textarea",
-    "swiftUIRenderer": "AtomTextEditor",
     "intent": "Capture a multi-line text value while preserving editing and validation semantics.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "focus-visible",
@@ -209,10 +172,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses native browser textarea scrolling and selection."
-      ],
-      "swiftUI": [
-        "Uses TextEditor scrolling, selection, and keyboard behavior.",
-        "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing editing, focus, disabled, or validation semantics."
       ]
     }
   },
@@ -220,11 +179,8 @@ export const crossRendererContracts = [
     "id": "switch",
     "foundationContract": "switch",
     "foundationAxis": "states",
-    "catalogItem": "toggle",
     "reactRenderer": "Switch",
-    "swiftUIRenderer": "AtomToggle",
     "intent": "Change a persistent boolean setting.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "off",
       "on",
@@ -243,9 +199,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses web switch semantics with pointer and focus-visible feedback."
-      ],
-      "swiftUI": [
-        "Uses native Toggle geometry and platform interaction feedback."
       ]
     }
   },
@@ -253,11 +206,8 @@ export const crossRendererContracts = [
     "id": "select",
     "foundationContract": "select",
     "foundationAxis": "states",
-    "catalogItem": "picker",
     "reactRenderer": "Select",
-    "swiftUIRenderer": "Picker",
     "intent": "Choose one value from a finite set while keeping the current selection visible.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "closed",
       "open",
@@ -279,9 +229,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback."
-      ],
-      "swiftUI": [
-        "Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control."
       ]
     }
   },
@@ -289,11 +236,8 @@ export const crossRendererContracts = [
     "id": "toggle",
     "foundationContract": "toggle",
     "foundationAxis": "states",
-    "catalogItem": "chip",
     "reactRenderer": "Toggle",
-    "swiftUIRenderer": "AtomChip",
     "intent": "Select or deselect a compact option without leaving the current context.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "off",
       "on",
@@ -313,9 +257,6 @@ export const crossRendererContracts = [
       "react": [
         "Uses a pressed-state web toggle with hover and focus-visible feedback.",
         "The subtle tone (accent color, no fill) is web-only."
-      ],
-      "swiftUI": [
-        "Uses a touch-sized button-backed chip for compact filter selection."
       ]
     }
   },
@@ -323,11 +264,8 @@ export const crossRendererContracts = [
     "id": "toggle-group",
     "foundationContract": "toggle-group",
     "foundationAxis": "states",
-    "catalogItem": "toggleGroup",
     "reactRenderer": "ToggleGroup",
-    "swiftUIRenderer": "Picker(.segmented) / AtomGhostToggleGroup",
     "intent": "Choose one or more options from a compact peer group.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "selected",
@@ -344,10 +282,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Supports segmented, pills, and ghost recipes with horizontal or vertical layout."
-      ],
-      "swiftUI": [
-        "Uses Picker with segmented style for the joined segmented variant.",
-        "Uses AtomGhostToggleGroup with AtomGhostToggleGroupItem for quiet toolbar filters; each item remains a native Button with the selected trait."
       ]
     }
   },
@@ -355,11 +289,8 @@ export const crossRendererContracts = [
     "id": "card",
     "foundationContract": "card",
     "foundationAxis": "states",
-    "catalogItem": "card",
     "reactRenderer": "Card",
-    "swiftUIRenderer": "AtomCard",
     "intent": "Group related content and optionally expose one primary action.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "interactive",
@@ -377,10 +308,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Hover and focus-visible may communicate interactivity."
-      ],
-      "swiftUI": [
-        "Touch and keyboard feedback replace pointer-only hover affordances.",
-        "AtomCardVariant.default uses a border, filled uses the muted fill, and elevated uses a shadow; each keeps one visual boundary."
       ]
     }
   },
@@ -388,11 +315,8 @@ export const crossRendererContracts = [
     "id": "destination-link",
     "foundationContract": "destination-link",
     "foundationAxis": "states",
-    "catalogItem": "destinationLink",
     "reactRenderer": "DestinationLink",
-    "swiftUIRenderer": "NavigationLink / Link",
     "intent": "Move to an internal destination or open an external destination while making that distinction explicit.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "focus-visible"
@@ -410,9 +334,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses a router-provided internal link and a protected new-tab anchor for external destinations."
-      ],
-      "swiftUI": [
-        "Uses NavigationLink for typed in-app navigation and Link or openURL for external destinations."
       ]
     }
   },
@@ -420,11 +341,8 @@ export const crossRendererContracts = [
     "id": "badge",
     "foundationContract": "badge",
     "foundationAxis": "variants",
-    "catalogItem": "badge",
     "reactRenderer": "Badge",
-    "swiftUIRenderer": "AtomBadge",
     "intent": "Communicate a compact label or semantic status alongside primary content.",
-    "parity": "strict",
     "requiredStates": [
       "neutral",
       "primary",
@@ -443,9 +361,6 @@ export const crossRendererContracts = [
       "react": [
         "May expose palette-only decorative variants outside the shared semantic subset.",
         "May show a leading category dot (dot prop)."
-      ],
-      "swiftUI": [
-        "Uses a compact capsule that expands for Dynamic Type."
       ]
     }
   },
@@ -453,11 +368,8 @@ export const crossRendererContracts = [
     "id": "segmented-control",
     "foundationContract": "segmented-control",
     "foundationAxis": "states",
-    "catalogItem": "segmentedControl",
     "reactRenderer": "SegmentedControl",
-    "swiftUIRenderer": "Picker(.segmented)",
     "intent": "Switch a compact local mode or view between a small set of mutually exclusive options.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "selected",
@@ -476,9 +388,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics on a segmented track, named by aria-label or aria-labelledby, with arrow-key selection, focus-visible feedback and an optional animated selection backplate."
-      ],
-      "swiftUI": [
-        "Uses Picker with segmented style so geometry, typography, and selection feedback remain platform-native."
       ]
     }
   },
@@ -486,11 +395,8 @@ export const crossRendererContracts = [
     "id": "radio",
     "foundationContract": "radio",
     "foundationAxis": "states",
-    "catalogItem": "radioGroup",
     "reactRenderer": "RadioGroup / Radio",
-    "swiftUIRenderer": "Picker(.inline) in a Form / AtomSelectionRow group",
     "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "unchecked",
       "checked",
@@ -509,9 +415,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics with circular indicators and keyboard movement."
-      ],
-      "swiftUI": [
-        "Uses an inline Picker inside a Form or List, where each option is a row with the native selected trait (outside one, iOS draws a wheel), or grouped AtomSelectionRow controls."
       ]
     }
   },
@@ -519,11 +422,8 @@ export const crossRendererContracts = [
     "id": "slider",
     "foundationContract": "slider",
     "foundationAxis": "states",
-    "catalogItem": "slider",
     "reactRenderer": "Slider",
-    "swiftUIRenderer": "Slider",
     "intent": "Adjust a bounded numeric value through direct manipulation or assistive increment and decrement actions.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "dragging",
@@ -542,10 +442,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."
-      ],
-      "swiftUI": [
-        "Uses the native horizontal Slider with platform drag, keyboard, and accessibility-adjustable behavior.",
-        "atomSliderTone(_:) defaults to neutral (primary text), as the web does; pass .accent when the slider is one of the view's accent cues."
       ]
     }
   },
@@ -553,11 +449,8 @@ export const crossRendererContracts = [
     "id": "dropdown-menu",
     "foundationContract": "dropdown-menu",
     "foundationAxis": "states",
-    "catalogItem": "menu",
     "reactRenderer": "DropdownMenu",
-    "swiftUIRenderer": "Menu",
     "intent": "Present a compact set of contextual actions or choices without navigating away from the current task.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "closed",
       "open",
@@ -579,9 +472,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."
-      ],
-      "swiftUI": [
-        "Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior."
       ]
     }
   },
@@ -589,11 +479,8 @@ export const crossRendererContracts = [
     "id": "accordion",
     "foundationContract": "accordion",
     "foundationAxis": "states",
-    "catalogItem": "disclosureGroup",
     "reactRenderer": "Accordion",
-    "swiftUIRenderer": "DisclosureGroup",
     "intent": "Reveal or hide supporting content in place while preserving the surrounding context.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "closed",
       "open",
@@ -612,9 +499,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses button and region disclosure semantics with optional single or multiple open sections."
-      ],
-      "swiftUI": [
-        "Uses DisclosureGroup with native indicator geometry, animation, and list integration."
       ]
     }
   },
@@ -622,11 +506,8 @@ export const crossRendererContracts = [
     "id": "calendar",
     "foundationContract": "calendar",
     "foundationAxis": "states",
-    "catalogItem": "datePicker",
     "reactRenderer": "Calendar",
-    "swiftUIRenderer": "DatePicker",
     "intent": "Select an allowed calendar date while understanding its day, month, and current selection.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "selected",
@@ -645,9 +526,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses a visible calendar grid and may support single, multiple, or range selection."
-      ],
-      "swiftUI": [
-        "Uses DatePicker with platform-owned compact, graphical, or field presentation and declared date bounds."
       ]
     }
   },
@@ -655,11 +533,8 @@ export const crossRendererContracts = [
     "id": "search-field",
     "foundationContract": "search-field",
     "foundationAxis": "states",
-    "catalogItem": "search",
     "reactRenderer": "SearchField",
-    "swiftUIRenderer": "searchable(text:prompt:)",
     "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "empty",
       "query",
@@ -680,9 +555,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses a labeled native search input with an explicit clear button and native form submission."
-      ],
-      "swiftUI": [
-        "Uses searchable so placement, cancel, clear, suggestions, keyboard, and focus presentation follow the active Apple platform."
       ]
     }
   },
@@ -690,16 +562,8 @@ export const crossRendererContracts = [
     "id": "tabs",
     "foundationContract": "tabs",
     "foundationAxis": "states",
-    "catalogItem": "tabs",
     "reactRenderer": "Tabs",
-    "swiftUIRenderer": "Picker(.segmented) / AtomTabRow",
-    "swiftUIRendererByVariant": {
-      "default": "Picker(.segmented)",
-      "underline": "AtomTabRow",
-      "attached": "AtomTabRow"
-    },
     "intent": "Switch between peer destinations or content views while keeping one selection active.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "selected"
@@ -717,13 +581,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator."
-      ],
-      "swiftUI": [
-        "The default variant is a segmented Picker above the content it selects, for a short second-level filter of two to four options.",
-        "The underline variant is AtomTabRow, a row of text tabs over the content it selects: the selected tab reads text-primary over an accent bar, the others text-secondary. The row scrolls sideways when the tabs do not fit and keeps the selected tab in view. Each tab can show an SF Symbol over its label. The bar slides to the new tab, and jumps under Reduce Motion. Each tab is a named button with the selected trait inside a tab-bar container, and the row mirrors in right-to-left languages.",
-        "The attached variant also renders as AtomTabRow: folder tabs are a pointer idiom with no iOS counterpart, and the underline row already sits flush on the content it selects.",
-        "TabView stays the renderer for app-level sections such as a tab bar or sidebar.",
-        "In a TabView, each tab's root is its ScrollView or List. From iOS 26 the glass tab bar floats over it: content scrolls under the bar at rest, and TabView insets the scroll content so the last row ends above the bar. Do not pad for the bar, draw content in a ZStack or overlay over the TabView, or apply ignoresSafeArea to the bottom edge; extra bottom chrome goes in safeAreaInset(edge: .bottom) on the tab's root."
       ]
     }
   },
@@ -731,11 +588,8 @@ export const crossRendererContracts = [
     "id": "tab-bar",
     "foundationContract": "tab-bar",
     "foundationAxis": "states",
-    "catalogItem": "tabBar",
     "reactRenderer": "TabBar",
-    "swiftUIRenderer": "TabView",
     "intent": "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "current"
@@ -754,10 +608,6 @@ export const crossRendererContracts = [
       "react": [
         "A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.",
         "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the primary (brand) fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."
-      ],
-      "swiftUI": [
-        "TabView with one .tabItem per section draws the system tab bar, and from iOS 26 its floating glass bar.",
-        ".badge(_:) on a tab draws the system badge: an Int (0 draws nothing) or a short Text. VoiceOver reads it with the tab. The system draws it red, not in the brand color; iOS shows the full number rather than 99+, and has no dot: pass a short string instead."
       ]
     }
   },
@@ -765,11 +615,8 @@ export const crossRendererContracts = [
     "id": "avatar",
     "foundationContract": "avatar",
     "foundationAxis": "states",
-    "catalogItem": "avatar",
     "reactRenderer": "Avatar",
-    "swiftUIRenderer": "AtomAvatar",
     "intent": "Represent a person or entity with an image and identity-preserving fallback.",
-    "parity": "strict",
     "requiredStates": [
       "loading",
       "loaded",
@@ -788,10 +635,6 @@ export const crossRendererContracts = [
       "react": [
         "Uses browser image loading and DOM fallback composition.",
         "The square shape, the ring and the fallback hue are web-only for now."
-      ],
-      "swiftUI": [
-        "Uses native image decoding and SwiftUI loading phases.",
-        "AtomAvatar(badge:) pins a status dot (.dot) or a count (.count) to the corner, read after the name."
       ]
     }
   },
@@ -799,11 +642,8 @@ export const crossRendererContracts = [
     "id": "empty",
     "foundationContract": "empty",
     "foundationAxis": "states",
-    "catalogItem": "contentState",
     "reactRenderer": "Empty",
-    "swiftUIRenderer": "AtomContentStateView",
     "intent": "Explain absent or unavailable content and provide an appropriate recovery path.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "empty",
       "error"
@@ -821,9 +661,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses composable Empty slots for illustration, copy, and action."
-      ],
-      "swiftUI": [
-        "Uses ContentUnavailableView while preserving recovery intent and hierarchy."
       ]
     }
   },
@@ -831,11 +668,8 @@ export const crossRendererContracts = [
     "id": "alert",
     "foundationContract": "alert",
     "foundationAxis": "variants",
-    "catalogItem": "notice",
     "reactRenderer": "Alert",
-    "swiftUIRenderer": "AtomNotice",
     "intent": "Communicate persistent semantic feedback and an optional recovery action.",
-    "parity": "strict",
     "requiredStates": [
       "info",
       "success",
@@ -854,9 +688,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses a web status-callout surface with composable slots."
-      ],
-      "swiftUI": [
-        "Uses a compact native callout and avoids assertive announcements for persistent notices."
       ]
     }
   },
@@ -864,11 +695,8 @@ export const crossRendererContracts = [
     "id": "progress",
     "foundationContract": "progress",
     "foundationAxis": "states",
-    "catalogItem": "progress",
     "reactRenderer": "Progress",
-    "swiftUIRenderer": "AtomProgressView",
     "intent": "Communicate an ongoing operation or measured completion.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "indeterminate",
       "progressing",
@@ -886,10 +714,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "May use a custom CSS indicator that follows web geometry."
-      ],
-      "swiftUI": [
-        "Uses native ProgressView styles and platform progress animation.",
-        "AtomProgressView tone defaults to neutral (primary text), as the web does; pass .accent when the progress is one of the view's accent cues."
       ]
     }
   },
@@ -897,11 +721,8 @@ export const crossRendererContracts = [
     "id": "skeleton",
     "foundationContract": "skeleton",
     "foundationAxis": "states",
-    "catalogItem": "skeleton",
     "reactRenderer": "Skeleton",
-    "swiftUIRenderer": "AtomSkeletonRow / atomSkeleton(_:)",
     "intent": "Preserve layout while content loads without exposing placeholder content as real content.",
-    "parity": "recipe",
     "requiredStates": [
       "loading",
       "reduced-motion"
@@ -925,9 +746,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Uses a CSS pseudo-element shimmer and media-query motion preference."
-      ],
-      "swiftUI": [
-        "Uses a TimelineView gradient mask and environment motion preference."
       ]
     }
   },
@@ -935,11 +753,8 @@ export const crossRendererContracts = [
     "id": "load-more-trigger",
     "foundationContract": "load-more-trigger",
     "foundationAxis": "states",
-    "catalogItem": "pagination",
     "reactRenderer": "LoadMoreTrigger",
-    "swiftUIRenderer": "AtomLoadMoreView",
     "intent": "Load the next collection segment and communicate recovery or completion.",
-    "parity": "strict",
     "requiredStates": [
       "rest",
       "loading",
@@ -966,9 +781,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "IntersectionObserver may trigger loading while the explicit state renderer remains visible."
-      ],
-      "swiftUI": [
-        "A list sentinel, task, or explicit load-more action may trigger loading."
       ]
     }
   },
@@ -976,11 +788,8 @@ export const crossRendererContracts = [
     "id": "toaster",
     "foundationContract": "toaster",
     "foundationAxis": "states",
-    "catalogItem": "toast",
     "reactRenderer": "Toaster",
-    "swiftUIRenderer": "AtomToast / atomToast(_:)",
     "intent": "Announce transient feedback without interrupting the current task.",
-    "parity": "recipe",
     "requiredStates": [
       "visible",
       "dismissing",
@@ -1005,9 +814,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Portal placement follows the viewport and DOM stacking context."
-      ],
-      "swiftUI": [
-        "Overlay placement follows safe areas and native transition composition."
       ]
     }
   },
@@ -1015,11 +821,8 @@ export const crossRendererContracts = [
     "id": "item",
     "foundationContract": "item",
     "foundationAxis": "states",
-    "catalogItem": "listSection",
     "reactRenderer": "ItemGroup",
-    "swiftUIRenderer": "AtomListSection",
     "intent": "Group related rows on one inset surface with a divider between rows, as in a grouped settings list.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest"
     ],
@@ -1038,13 +841,6 @@ export const crossRendererContracts = [
         "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.",
         "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.",
         "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."
-      ],
-      "swiftUI": [
-        "AtomListSection draws the group inside a ScrollView and takes an optional header and footer; inside a List or Form, the native Section draws it.",
-        "AtomListSection(surface: .muted) fills the section with surfaceMuted for a surfacePanel page; the default .card fill sits on surfacePage.",
-        "AtomListSection rows are at least 52pt tall, scaled with Dynamic Type, and the section has an 18pt continuous corner.",
-        "AtomValueRow(_:value:emphasizesValue:showsDisclosure:) is the label, value and chevron row.",
-        "Rows pad themselves with atomListRowInsets() inside their tap area, so a NavigationLink or Button row is tappable edge to edge; Atom63 rows do it already, and a custom row takes the modifier inside its label."
       ]
     }
   },
@@ -1052,11 +848,8 @@ export const crossRendererContracts = [
     "id": "carousel",
     "foundationContract": "carousel",
     "foundationAxis": "states",
-    "catalogItem": "pageDots",
     "reactRenderer": "CarouselDots",
-    "swiftUIRenderer": "TabView(.page) / AtomPageDots",
     "intent": "Show which slide of a paged carousel is current, and go to a slide by choosing its dot.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest"
     ],
@@ -1073,11 +866,6 @@ export const crossRendererContracts = [
       "react": [
         "One button per snap point, named \"Slide 2 of 5\"; the current one carries aria-current.",
         "`shape` and `tone` on CarouselDots pick round dots or a pill, and neutral, accent or on-media colours."
-      ],
-      "swiftUI": [
-        "TabView with .page(indexDisplayMode: .never) pages the slides; AtomPageDots binds to its selection.",
-        "VoiceOver reads the dots as one adjustable element; swiping up or down changes the slide.",
-        "`shape:` and `tone:` on AtomPageDots take the same values; the round dots sit closer together, as UIPageControl does, because VoiceOver adjusts the indicator as one element."
       ]
     }
   },
@@ -1085,11 +873,8 @@ export const crossRendererContracts = [
     "id": "message",
     "foundationContract": "message",
     "foundationAxis": "states",
-    "catalogItem": "message",
     "reactRenderer": "Message",
-    "swiftUIRenderer": "AtomMessage",
     "intent": "Show one message between people as a bubble on its sender's side, joined to the messages around it from the same sender, with its time and delivery status.",
-    "parity": "strict",
     "requiredStates": [
       "rest"
     ],
@@ -1106,10 +891,6 @@ export const crossRendererContracts = [
       "react": [
         "MessageList is a log region; Message is an article named by label (the sender), with logical corner radii so a thread mirrors in right-to-left scripts.",
         "Outgoing bubbles read --a63-message-outgoing-background and -foreground, which default to the accent; a theme or a product can set them."
-      ],
-      "swiftUI": [
-        "AtomMessage takes direction, position, time and status; AtomMessageEvent is the centred row. The bubble uses UnevenRoundedRectangle for the joined corners.",
-        "The status icon is an SF Symbol with an accessibility label; the bubble combines its children into one VoiceOver element."
       ]
     }
   },
@@ -1117,11 +898,8 @@ export const crossRendererContracts = [
     "id": "amount",
     "foundationContract": "amount",
     "foundationAxis": "states",
-    "catalogItem": "amount",
     "reactRenderer": "Amount",
-    "swiftUIRenderer": "AtomAmountText",
     "intent": "Show a money amount in a display text role, formatted for the locale, with its fraction at half size, raised or on the baseline.",
-    "parity": "strict",
     "requiredStates": [
       "rest"
     ],
@@ -1135,9 +913,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Formats with Intl.NumberFormat and draws tabular figures."
-      ],
-      "swiftUI": [
-        "Formats with FormatStyle.Currency, draws monospaced digits and scales with Dynamic Type."
       ]
     }
   },
@@ -1145,11 +920,8 @@ export const crossRendererContracts = [
     "id": "steps",
     "foundationContract": "steps",
     "foundationAxis": "states",
-    "catalogItem": "steps",
     "reactRenderer": "Steps",
-    "swiftUIRenderer": "AtomSteps",
     "intent": "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
-    "parity": "strict",
     "requiredStates": [
       "rest"
     ],
@@ -1162,9 +934,6 @@ export const crossRendererContracts = [
     "platformAdaptations": {
       "react": [
         "Renders an ordered list; the current step carries aria-current=\"step\", and the segments variant names the position in a visually hidden label (\"Step 3 of 5\") taken from UIProvider labels."
-      ],
-      "swiftUI": [
-        "Combines the steps into one accessibility element whose label names the position and whose value names the current step."
       ]
     }
   },
@@ -1172,11 +941,8 @@ export const crossRendererContracts = [
     "id": "page-title",
     "foundationContract": "page-title",
     "foundationAxis": "states",
-    "catalogItem": "pageTitle",
     "reactRenderer": "PageTitle",
-    "swiftUIRenderer": "atomPageTitle(_:display:)",
     "intent": "Name the screen once, as its top-level heading, with a way back and the page actions in the bar; a large title gives way to a compact one as the page scrolls.",
-    "parity": "platform-adaptive",
     "requiredStates": [
       "rest",
       "collapsed"
@@ -1195,12 +961,6 @@ export const crossRendererContracts = [
         "PageTitle renders the bar (back link, actions) and the large title as the page h1; it sticks to the top of the scrolling area and collapses when the large title scrolls under it.",
         "display=\"inline\" keeps only the bar, with the title in it, for a dense or nested screen.",
         "The bar and the large title are inset by --a63-page-gutter, so they line up with a Container below them."
-      ],
-      "swiftUI": [
-        "atomPageTitle(_:display:) sets .navigationTitle and, on iOS, .navigationBarTitleDisplayMode(.large or .inline) inside a NavigationStack; the system draws, sticks and collapses the bar.",
-        "The back button comes from the NavigationStack; the page actions go in .toolbar.",
-        "A meta line has no place in the system bar: put it at the top of the content, inset by atomPageGutter().",
-        "A screen with a custom bar (over media, or with no NavigationStack) uses AtomAppBar with .atomAppBar instead."
       ]
     }
   }

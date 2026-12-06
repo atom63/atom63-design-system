@@ -156,7 +156,7 @@
                 "description": "A quieter neutral on the muted surface."
               },
               "accent": {
-                "description": "A neutral on the control hover surface. Not the iOS `accent`, which was the earlier name of `primary`."
+                "description": "A neutral on the control hover surface."
               },
               "red": {
                 "description": "A palette hue for a category with no status.",
@@ -233,54 +233,13 @@
             }
           }
         }
-      },
-      "ios": {
-        "props": {
-          "tone": {
-            "swiftType": "AtomBadgeTone",
-            "map": {
-              "neutral": {
-                "tone": "neutral",
-                "emphasis": "soft"
-              },
-              "primary": {
-                "tone": "primary",
-                "emphasis": "solid"
-              },
-              "info": {
-                "tone": "info",
-                "emphasis": "soft"
-              },
-              "success": {
-                "tone": "success",
-                "emphasis": "soft"
-              },
-              "warning": {
-                "tone": "warning",
-                "emphasis": "soft"
-              },
-              "error": {
-                "tone": "error",
-                "emphasis": "soft"
-              }
-            },
-            "extensions": {},
-            "aliases": {
-              "accent": "primary",
-              "danger": "error"
-            }
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "variants",
-    "catalogItem": "badge",
     "reactRenderer": "Badge",
-    "swiftUIRenderer": "AtomBadge",
     "intent": "Communicate a compact label or semantic status alongside primary content.",
-    "parity": "strict",
     "requiredStates": ["neutral", "primary", "success", "warning", "error"],
     "sharedOutcomes": ["label-remains-readable-without-color", "semantic-tone-retains-meaning"],
     "accessibilityOutcomes": ["text-does-not-rely-on-color"],
@@ -288,8 +247,7 @@
       "react": [
         "May expose palette-only decorative variants outside the shared semantic subset.",
         "May show a leading category dot (dot prop)."
-      ],
-      "swiftUI": ["Uses a compact capsule that expands for Dynamic Type."]
+      ]
     }
   }
 }

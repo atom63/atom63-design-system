@@ -1,7 +1,7 @@
 # @atom63/cli
 
 Query the Atom63 design system from the command line or an MCP host: components, their contracts
-(including the shared web and iOS contract), tokens with their Figma names, story
+(including their behavior contracts), tokens with their Figma names, story
 examples, docs pages and the rules for building UI with the system. The plan and its decisions
 are in [`docs/design-system/agent-interface-plan.md`](../../docs/design-system/agent-interface-plan.md).
 
