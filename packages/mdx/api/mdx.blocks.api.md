@@ -37,6 +37,13 @@ export namespace Accordion {
 export type AccordionProps = ComponentProps<typeof Accordion_2>;
 
 // @public (undocumented)
+export interface ActiveHeading {
+    activeId: string | null;
+    headings: ReadingHeading[];
+    setActiveId: (id: string | null) => void;
+}
+
+// @public (undocumented)
 export function Callout(input: CalloutProps): React_2.JSX.Element;
 
 // @public (undocumented)
@@ -496,6 +503,23 @@ export type PortableBlockName = (typeof portableBlockNames)[number];
 // @public
 export const portableBlockNames: readonly ["Accordion", "Callout", "CodeBlock", "ColorSwatchItem", "Compare", "ComparisonPair", "CreditsBlock", "DemoStage", "ExampleContainer", "FigureBlock", "ImageCompare", "KeyIdea", "LayerStack", "MediaCaption", "MediaPlaceholder", "MdxPageSkeleton", "MermaidDiagram", "PageMeta", "PageTableOfContents", "ResourceList", "ScrollStage", "StatCard", "StatGrid", "Steps", "Tabs", "Timeline", "VideoBlock"];
 
+// @public
+export interface ReadingHeading {
+    // (undocumented)
+    depth: 2 | 3;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    title: string;
+}
+
+// @public (undocumented)
+export interface ReadingPositionOptions {
+    activeOffset?: number;
+    containerSelector?: string;
+    headingSelector?: string;
+}
+
 // @public (undocumented)
 export type ResourceItem = {
     name: string;
@@ -627,6 +651,12 @@ export type TimelineProps = {
 };
 
 // @public
+export function useActiveHeading(input?: ReadingPositionOptions): ActiveHeading;
+
+// @public
+export function useScrollProgress(input?: Pick<ReadingPositionOptions, 'containerSelector'>): number;
+
+// @public
 export function VideoBlock(input: VideoBlockProps): React_2.JSX.Element;
 
 // Warning: (ae-forgotten-export) The symbol "VideoCaptionPolicy" needs to be exported by the entry point index.d.ts
@@ -652,12 +682,12 @@ export type VideoBlockProps = {
 
 // Warnings were encountered during analysis:
 //
-// dist/video-block-QAKvTjCX.d.ts:142:5 - (ae-forgotten-export) The symbol "CalloutType" needs to be exported by the entry point index.d.ts
-// dist/video-block-QAKvTjCX.d.ts:169:5 - (ae-forgotten-export) The symbol "aspectRatioClasses" needs to be exported by the entry point index.d.ts
-// dist/video-block-QAKvTjCX.d.ts:178:5 - (ae-forgotten-export) The symbol "MediaSpacing" needs to be exported by the entry point index.d.ts
-// dist/video-block-QAKvTjCX.d.ts:237:5 - (ae-forgotten-export) The symbol "CodeBlockVariant" needs to be exported by the entry point index.d.ts
-// dist/video-block-QAKvTjCX.d.ts:259:5 - (ae-forgotten-export) The symbol "MdxFrameItemTone" needs to be exported by the entry point index.d.ts
-// dist/video-block-QAKvTjCX.d.ts:577:5 - (ae-forgotten-export) The symbol "fitClasses" needs to be exported by the entry point index.d.ts
+// dist/video-block-ORN72fQv.d.ts:142:5 - (ae-forgotten-export) The symbol "CalloutType" needs to be exported by the entry point index.d.ts
+// dist/video-block-ORN72fQv.d.ts:169:5 - (ae-forgotten-export) The symbol "aspectRatioClasses" needs to be exported by the entry point index.d.ts
+// dist/video-block-ORN72fQv.d.ts:178:5 - (ae-forgotten-export) The symbol "MediaSpacing" needs to be exported by the entry point index.d.ts
+// dist/video-block-ORN72fQv.d.ts:237:5 - (ae-forgotten-export) The symbol "CodeBlockVariant" needs to be exported by the entry point index.d.ts
+// dist/video-block-ORN72fQv.d.ts:259:5 - (ae-forgotten-export) The symbol "MdxFrameItemTone" needs to be exported by the entry point index.d.ts
+// dist/video-block-ORN72fQv.d.ts:577:5 - (ae-forgotten-export) The symbol "fitClasses" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

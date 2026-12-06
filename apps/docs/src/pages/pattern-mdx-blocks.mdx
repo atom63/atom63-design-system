@@ -588,6 +588,15 @@ import { PageTableOfContents } from '@atom63/mdx/blocks'
 
 <MdxBlockProps name="PageTableOfContents" />
 
+For a contents rail, a "current section" label or a reading progress bar of your own, use the same tracking without the UI. `useActiveHeading` lists the headings (giving each a unique `id`) and reports the one the reader is in; `useScrollProgress` reports how far the scroll container has scrolled, from 0 to 100. Both take the same `containerSelector` as the block.
+
+```tsx
+import { useActiveHeading, useScrollProgress } from '@atom63/mdx/blocks'
+
+const { headings, activeId, setActiveId } = useActiveHeading({ activeOffset: 120 })
+const progress = useScrollProgress()
+```
+
 ### MdxPageSkeleton
 
 The loading state of an MDX page while its content loads, in the `docs` or `lesson` layout.
