@@ -42,8 +42,8 @@ function Hero() {
           The design system your agents can read
         </h1>
         <p className="max-w-2xl text-lg text-balance text-muted-foreground">
-          Tokens, components and patterns for chat, agents and everything around them, in React,
-          SwiftUI and Figma. Built for people, and for the coding agents that write UI with them.
+          Tokens, components and patterns for chat, agents and everything around them, in React and
+          Figma. Built for people, and for the coding agents that write UI with them.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
           <Button
@@ -122,10 +122,10 @@ function Pillars() {
         <Pillar
           icon={<Layers aria-hidden />}
           link={{ label: 'See the architecture', to: pathForSlug('architecture-overview') }}
-          title="One source, three renderers"
+          title="One source for code and design"
         >
-          DTCG tokens and one component contract drive React, SwiftUI and Figma variables. A
-          decision made once reaches web, iOS and design files without being restated.
+          DTCG tokens and one component contract drive React and Figma variables. A decision made
+          once reaches web and design files without being restated.
         </Pillar>
         <Pillar
           icon={<SwatchBook aria-hidden />}

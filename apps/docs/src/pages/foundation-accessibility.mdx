@@ -78,13 +78,4 @@ The components cannot know what your content means. These are the app's to get r
 
 Automated checks find about a third of real problems. Test new screens with a keyboard alone and with a screen reader (VoiceOver on macOS and iOS, NVDA on Windows) before release.
 
-## SwiftUI
-
-`Atom63UI` components keep the native accessibility of the SwiftUI views they wrap and add:
-
-- **VoiceOver.** Labels and traits for custom controls, and announcements for changes such as a toast or a loading state.
-- **Dynamic Type.** Text scales with the person's size setting. Controls whose layout would break at the largest sizes, such as a toggle row, switch to a stacked layout at accessibility sizes.
-- **Increase Contrast.** Fields and borders read `colorSchemeContrast` and draw stronger edges when it is on.
-- **Reduce Motion.** Components follow it through `.atomMotionPreference(.system)`, the default.
-
 [Platform coverage](/components/platforms) lists, per component, the accessibility outcomes its React and SwiftUI renderers must both deliver.

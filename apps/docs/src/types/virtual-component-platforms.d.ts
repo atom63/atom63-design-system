@@ -9,7 +9,6 @@ declare module 'virtual:atom63-component-platforms' {
     accessibilityOutcomes: string[]
     parity: string
     renderer: string
-    usage?: string
   }
 
   export type ComponentPlatform = {

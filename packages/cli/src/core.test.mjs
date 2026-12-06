@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 
 import {
@@ -136,13 +136,7 @@ const topicGolden = [
   ['tab bar', 'tab-bar', 1],
   ['bottom navigation', 'tab-bar', 1],
   ['bottom nav', 'tab-bar', 1],
-  ['tab bar', 'tabs', 3],
-  ['tabview', 'tabs', 1],
-  ['ios tab bar', 'tabs', 2],
-  ['swiftui tab bar', 'tabs', 2],
-  ['ios tabs underline', 'tabs', 1],
-  ['swiftui tabs', 'tabs', 1],
-  ['AtomTabRow', 'tabs', 1],
+  ['tabs underline', 'tabs', 1],
   ['phone app', 'app-view', 1],
   ['mobile app with tab bar', 'app-view', 2],
   ['edge to edge phone screen', 'app-view', 1],
@@ -156,8 +150,8 @@ const topicGolden = [
   ['floating button', 'button/FloatingOverMap', 1],
   ['map buttons', 'button', 2],
   ['buttons over map', 'button/FloatingOverMap', 4],
-  ['grouped list ios', 'item', 1],
-  ['grouped list ios', 'item/InsetGroup', 2],
+  ['grouped list', 'item', 1],
+  ['grouped list', 'item/InsetGroup', 2],
   ['inset list section', 'item', 1],
   ['value row with chevron', 'item', 1],
   ['page dots', 'carousel', 1],
@@ -301,20 +295,15 @@ describe('topics', () => {
     assert.equal(second.next, 'atom63 docs foundation-typography')
   })
 
-  it('names the iOS renderer for the list, dots and avatar badge topics', () => {
-    assert.match(search(index, 'grouped list ios').data.results[0].summary, /AtomListSection/)
-    assert.match(search(index, 'page dots').data.results[0].summary, /AtomPageDots/)
+  it('names the component for the list, dots and avatar badge topics', () => {
+    assert.match(search(index, 'grouped list').data.results[0].summary, /ItemGroup variant="inset"/)
     assert.match(search(index, 'page dots').data.results[0].summary, /shape="pill"/)
-    assert.match(search(index, 'avatar badge').data.results[0].summary, /AtomAvatar\(name:badge:/)
+    assert.match(search(index, 'avatar badge').data.results[0].summary, /AvatarBadge/)
   })
 
-  it('names the Swift display amount API', () => {
-    for (const query of ['display amount ios', 'balance']) {
-      const [first] = search(index, query).data.results
-      assert.match(first.summary, /AtomAmountText/, query)
-    }
-    const token = index.tokens.find(entry => entry.cssVar === '--a63-type-display-font-size')
-    assert.equal(token.swift, 'AtomDisplayRole.display')
+  it('points balances at the Amount component', () => {
+    const [first] = search(index, 'balance').data.results
+    assert.match(first.summary, /<Amount value=/)
   })
 
   it('respects a kind filter', () => {
@@ -701,12 +690,11 @@ describe('token', () => {
       const { type, data } = token(index, query)
       assert.equal(type, 'token.detail')
       assert.equal(data.cssVar, '--a63-action-primary')
-      assert.equal(data.swift, 'AtomTokens.Color.actionPrimary')
       assert.equal(data.figma.path, 'action/primary')
     }
   })
 
-  it('finds the gradient tokens, with the Swift that draws them', () => {
+  it('finds the gradient tokens', () => {
     const ids = token(index, 'gradient').data.results.map(result => result.id)
     for (const cssVar of [
       '--a63-gradient-brand',
@@ -718,10 +706,6 @@ describe('token', () => {
       assert.ok(ids.includes(cssVar), `token gradient → ${ids.join(', ')}`)
     }
     assert.equal(token(index, 'hero').data.results[0].id, '--a63-gradient-brand-fade')
-    assert.equal(
-      token(index, '--a63-gradient-brand-fade').data.swift,
-      'AtomThemeColors.brandFadeGradient(for:)'
-    )
   })
 
   it('ranks tokens for words that are not a variable name', () => {
@@ -767,27 +751,6 @@ describe('index', () => {
 const repoFile = relative => new URL(`../../../${relative}`, import.meta.url)
 
 describe('api', () => {
-  it('indexes every public Atom type in the SwiftUI sources', () => {
-    const dir = repoFile('packages/ui-ios/Sources/Atom63UI/')
-    const files = readdirSync(dir, { recursive: true }).filter(file => file.endsWith('.swift'))
-    const declared = new Set(
-      files.flatMap(file =>
-        [
-          ...readFileSync(new URL(file, dir), 'utf8').matchAll(
-            /^public\s+(?:final\s+)?(?:struct|enum|class|protocol|actor|typealias)\s+(Atom\w+)/gm
-          ),
-        ].map(match => match[1])
-      )
-    )
-    const indexed = new Set(index.api.ios.types.map(type => type.name))
-    assert.ok(declared.size >= 100)
-    assert.deepEqual(
-      [...declared].filter(name => !indexed.has(name)),
-      [],
-      'public Atom types missing from packages/ui-ios/api/public-api.json; run its check:public-api --write, then generate:index'
-    )
-  })
-
   it('indexes every published JavaScript entry point with a docs page', () => {
     const modules = new Set(index.api.web.map(entry => entry.module))
     for (const dir of publishedPackageDirs) {
@@ -806,26 +769,13 @@ describe('api', () => {
     }
   })
 
-  it('finds Swift types, entry point exports and entry points by name', () => {
-    assert.equal(top('AtomWidgetCard')[0], 'AtomWidgetCard')
-    assert.equal(top('AtomAppBar')[0], 'AtomAppBar')
-    assert.equal(top('atomDensity')[0], 'AtomDensity')
+  it('finds entry point exports and entry points by name', () => {
     assert.equal(top('KeyIdea')[0], 'KeyIdea')
     assert.equal(top('MediaLightbox')[0], 'MediaLightbox')
     assert.ok(top('lightbox').includes('@atom63/ui-react/media/lightbox'))
     assert.ok(top('mdx').includes('@atom63/mdx'))
-    assert.ok(top('ios').includes('Atom63UI'))
     // A component's own exports are found through the component, not again as API names.
     assert.ok(!search(index, 'Dialog').data.results.some(result => result.kind === 'api'))
-  })
-
-  it('answers a Swift type with its declaration, doc comment and members', () => {
-    const { type, data } = api(index, 'AtomWidgetCard')
-    assert.equal(type, 'api.detail')
-    assert.match(data.ios.declaration, /struct AtomWidgetCard/)
-    assert.match(data.ios.summary, /widget tile/)
-    assert.ok(data.ios.members.some(member => member.name.startsWith('init')))
-    assert.equal(api(index, 'AtomButton').data.ios.component, 'button')
   })
 
   it('answers a JavaScript export with every entry point that exports it', () => {
@@ -856,17 +806,16 @@ describe('api', () => {
     assert.match(text, /- `label`: `ReactNode` \(default `'Key idea'`\)/)
   })
 
-  it('lists an entry point and the SwiftUI module', () => {
+  it('lists an entry point', () => {
     const media = api(index, '@atom63/ui-react/media')
     assert.equal(media.type, 'api.entry')
     assert.ok(media.data.symbols.some(symbol => symbol.name === 'VideoDialog'))
-    assert.equal(api(index, 'Atom63UI').data.symbols.length, index.api.ios.types.length)
   })
 
   it('suggests close names for an unknown one', () => {
     assert.throws(
-      () => api(index, 'AtomWidgetCrad'),
-      error => error.code === 'api.not_found' && error.suggestions.includes('AtomWidgetCard')
+      () => api(index, 'MediaLightbx'),
+      error => error.code === 'api.not_found' && error.suggestions.includes('MediaLightbox')
     )
   })
 })

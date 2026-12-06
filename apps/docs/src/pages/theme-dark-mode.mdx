@@ -98,7 +98,3 @@ Most markup needs no `dark:` at all: token-backed utilities such as `bg-backgrou
 - **Never branch on the mode in component code.** A check such as `isDark ? 'bg-black' : 'bg-white'` covers one axis of four: themes and brands change the palette too. Use tokens, and let the mode resolve them. In this repository, `check:craft` reports it as `mode-branch`.
 - **Separate surfaces with borders and contrast in dark mode.** Shadows barely show on dark backgrounds; the [surface model](/docs/surface-model#dark-mode) explains what carries the work instead.
 - **Check both modes.** Review every screen in light and dark. The docs site's route check and the Storybook visual tests run in both.
-
-## SwiftUI
-
-`Atom63UI` components read SwiftUI's `colorScheme` environment, so they follow the system setting with no setup. To force a mode for a screen or a preview, use `.preferredColorScheme(.dark)`. See [SwiftUI](/docs/installation-swiftui).
