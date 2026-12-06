@@ -20,6 +20,7 @@ Public exports are re-exported from [`index.ts`](./index.ts).
 Personalization reaches the design system through **attributes and one tint token only**:
 
 - `applyPersonalization(state, root)` sets `data-a63-*` attributes and `--a63-surface-tint` on the root element.
+- `parsePersonalization(input, defaults)` validates untrusted state against `PERSONALIZATION_AXES` before it is applied.
 - CSS in `@atom63/styles` maps those attributes to semantic tokens (`--a63-brand-*`, `--a63-surface-*`, etc.).
 
 **Never** write inline `--primary`, `--surface-*`, or other semantic color vars from JS — that shadows the `data-a63-*` contract and breaks theme/brand switching.

@@ -18,13 +18,21 @@ import type { MouseEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+import {
+  DEFAULT_ACTIVE_OFFSET,
+  DEFAULT_CONTAINER_SELECTOR,
+  DEFAULT_HEADING_SELECTOR,
+  getPreferredElement,
+  type ReadingHeading,
+  useActiveHeading,
+  useScrollProgress,
+} from './reading-position'
+
+export { buildTocItems } from './reading-position'
+
 type TableOfContentsVariant = 'embedded' | 'inline' | 'menu' | 'rail'
 
-interface TocItem {
-  depth: 2 | 3
-  id: string
-  title: string
-}
+type TocItem = ReadingHeading
 
 export interface PageTableOfContentsProps {
   activeOffset?: number
@@ -41,61 +49,11 @@ export interface PageTableOfContentsProps {
   variant?: TableOfContentsVariant
 }
 
-const SLUG_CLEANUP_PATTERN = /[^a-z0-9]+/g
-const EDGE_DASH_PATTERN = /(^-|-$)/g
-const DEFAULT_ACTIVE_OFFSET = 120
-const DEFAULT_CONTAINER_SELECTOR = '[data-mdx-scroll-root], #learn-main, main'
-const DEFAULT_HEADING_SELECTOR =
-  '[data-mdx-content] h2, [data-mdx-content] h3, article h2, article h3'
 const DEFAULT_INLINE_POSITION_CLASS_NAME =
   'fixed top-[calc(--spacing(14)+--spacing(3))] right-4 z-30 xl:hidden'
 const DEFAULT_SCROLL_OFFSET = 96
 const DEFAULT_SMOOTH_SCROLL_DURATION = 420
 const activeScrollAnimations = new WeakMap<HTMLElement, number>()
-
-function slugify(value: string) {
-  return (
-    value.toLowerCase().trim().replace(SLUG_CLEANUP_PATTERN, '-').replace(EDGE_DASH_PATTERN, '') ||
-    'section'
-  )
-}
-
-function createUniqueId(baseId: string, usedIds: Set<string>) {
-  let nextId = baseId
-  let suffix = 2
-
-  while (usedIds.has(nextId)) {
-    nextId = `${baseId}-${suffix}`
-    suffix += 1
-  }
-
-  usedIds.add(nextId)
-  return nextId
-}
-
-export function buildTocItems(headings: Element[]): TocItem[] {
-  const usedIds = new Set<string>()
-  const nextItems: TocItem[] = []
-
-  for (const heading of headings) {
-    const title = heading.textContent?.trim()
-    if (!title) {
-      continue
-    }
-
-    const baseId = heading.id || slugify(title)
-    const id = createUniqueId(baseId, usedIds)
-    heading.id = id
-
-    nextItems.push({
-      depth: heading.tagName === 'H3' ? 3 : 2,
-      id,
-      title,
-    })
-  }
-
-  return nextItems
-}
 
 function getLinkClass(item: TocItem, variant: TableOfContentsVariant) {
   const compactList = variant === 'embedded' || variant === 'inline'
@@ -110,41 +68,6 @@ function getLinkClass(item: TocItem, variant: TableOfContentsVariant) {
     compactList && item.depth === 3 && 'ps-5',
     variant === 'rail' && item.depth === 3 && 'ps-3 text-xs leading-4'
   )
-}
-
-function getContentHeadings(contentRoot: Element, headingSelector: string) {
-  return Array.from(contentRoot.querySelectorAll(headingSelector)).filter(
-    heading => !heading.closest('[data-page-nav], [data-toc-exclude]')
-  )
-}
-
-function areTocItemsEqual(currentItems: TocItem[], nextItems: TocItem[]) {
-  if (currentItems.length !== nextItems.length) {
-    return false
-  }
-
-  return currentItems.every((item, index) => {
-    const nextItem = nextItems.at(index)
-    return (
-      item.depth === nextItem?.depth && item.id === nextItem.id && item.title === nextItem.title
-    )
-  })
-}
-
-function getPreferredElement(selector: string) {
-  const selectors = selector
-    .split(',')
-    .map(part => part.trim())
-    .filter(Boolean)
-
-  for (const selectorPart of selectors) {
-    const element = document.querySelector(selectorPart)
-    if (element) {
-      return element
-    }
-  }
-
-  return null
 }
 
 function easeOutCubic(progress: number) {
@@ -210,18 +133,18 @@ export function PageTableOfContents({
   smoothScrollDuration = DEFAULT_SMOOTH_SCROLL_DURATION,
   variant = 'rail',
 }: PageTableOfContentsProps) {
-  const [items, setItems] = useState<TocItem[]>([])
-  const [activeId, setActiveId] = useState<string | null>(null)
+  const {
+    activeId,
+    headings: items,
+    setActiveId,
+  } = useActiveHeading({ activeOffset, containerSelector, headingSelector })
+  const scrollProgress = useScrollProgress({ containerSelector })
   const [menuOpen, setMenuOpen] = useState(false)
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null)
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const activeIdRef = useRef<string | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
   const activeItem = items.find(item => item.id === activeId)
   const activeLabel = activeItem?.title ?? label
   const reducedMotion = useReducedMotion()
-  const itemsRef = useRef<TocItem[]>([])
-  const scrollProgressRef = useRef(0)
 
   useEffect(() => {
     onActiveLabelChange?.(activeLabel)
@@ -234,7 +157,6 @@ export function PageTableOfContents({
     }
 
     event.preventDefault()
-    activeIdRef.current = item.id
     setActiveId(item.id)
     setMenuOpen(false)
     onNavigate?.()
@@ -258,101 +180,6 @@ export function PageTableOfContents({
   useEffect(() => {
     setPortalRoot(document.body)
   }, [])
-
-  useEffect(() => {
-    const contentRoot = getPreferredElement(containerSelector)
-    if (!contentRoot) {
-      return
-    }
-
-    let headings: Element[] = []
-    let nextItems: TocItem[] = []
-    let updateFrame = 0
-
-    const updateScrollState = () => {
-      const totalScroll = contentRoot.scrollHeight - contentRoot.clientHeight
-      const progress =
-        totalScroll <= 0 ? 0 : Math.min((contentRoot.scrollTop / totalScroll) * 100, 100)
-      if (Math.abs(scrollProgressRef.current - progress) > 0.1) {
-        scrollProgressRef.current = progress
-        setScrollProgress(progress)
-      }
-
-      if (nextItems.length === 0) {
-        if (activeIdRef.current !== null) {
-          activeIdRef.current = null
-          setActiveId(null)
-        }
-
-        return
-      }
-
-      const activeLine = contentRoot.getBoundingClientRect().top + activeOffset
-      let nextActiveId = nextItems.at(0)?.id ?? null
-
-      for (const heading of headings) {
-        if (heading.getBoundingClientRect().top > activeLine) {
-          break
-        }
-
-        nextActiveId = heading.id
-      }
-
-      // The last sections of a page can be too short to scroll up to the active
-      // line. Once the reader reaches the bottom, the last heading is the one
-      // they are reading.
-      if (totalScroll > 0 && contentRoot.scrollTop >= totalScroll - 1) {
-        nextActiveId = nextItems.at(-1)?.id ?? nextActiveId
-      }
-
-      if (activeIdRef.current !== nextActiveId) {
-        activeIdRef.current = nextActiveId
-        setActiveId(nextActiveId)
-      }
-    }
-
-    const scheduleScrollStateUpdate = () => {
-      if (updateFrame) {
-        return
-      }
-
-      updateFrame = window.requestAnimationFrame(() => {
-        updateFrame = 0
-        updateScrollState()
-      })
-    }
-
-    const refreshItems = () => {
-      headings = getContentHeadings(contentRoot, headingSelector)
-      nextItems = buildTocItems(headings)
-
-      if (!areTocItemsEqual(itemsRef.current, nextItems)) {
-        itemsRef.current = nextItems
-        setItems(nextItems)
-      }
-
-      scheduleScrollStateUpdate()
-    }
-
-    const observer = new MutationObserver(refreshItems)
-
-    refreshItems()
-    observer.observe(contentRoot, { childList: true, subtree: true })
-    contentRoot.addEventListener('scroll', scheduleScrollStateUpdate, { passive: true })
-    window.addEventListener('resize', scheduleScrollStateUpdate)
-    window.addEventListener('hashchange', scheduleScrollStateUpdate)
-
-    return () => {
-      if (updateFrame) {
-        window.cancelAnimationFrame(updateFrame)
-      }
-
-      observer.disconnect()
-      contentRoot.removeEventListener('scroll', scheduleScrollStateUpdate)
-      window.removeEventListener('resize', scheduleScrollStateUpdate)
-      window.removeEventListener('hashchange', scheduleScrollStateUpdate)
-    }
-  }, [activeOffset, containerSelector, headingSelector])
 
   useEffect(() => {
     if (!menuOpen || variant !== 'inline') {

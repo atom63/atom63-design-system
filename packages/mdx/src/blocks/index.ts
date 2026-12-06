@@ -42,7 +42,15 @@ export {
   type MermaidDiagramProps,
 } from './mermaid-diagram'
 export { PageMeta, type PageMetaProps } from './page-meta'
-export { PageTableOfContents, type PageTableOfContentsProps } from './page-table-of-contents'
+export {
+  type ActiveHeading,
+  PageTableOfContents,
+  type PageTableOfContentsProps,
+  type ReadingHeading,
+  type ReadingPositionOptions,
+  useActiveHeading,
+  useScrollProgress,
+} from './page-table-of-contents'
 export { ResourceList, type ResourceItem, type ResourceListProps } from './resource-list'
 export { ScrollStage, type ScrollStageProps, type ScrollStageStepProps } from './scroll-stage'
 export { StatCard, type StatCardProps, type StatTrend } from './stat-card'
