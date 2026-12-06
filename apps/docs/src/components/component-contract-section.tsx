@@ -56,8 +56,7 @@ export function ComponentContractSection({ componentSlug }: { componentSlug: str
       <H2 id="contract">Contract</H2>
       <P>
         Read from <Code>{doc.exportName}</Code> in <Code>@atom63/ui-foundation</Code> (
-        <Code>{doc.source}</Code>), the same source the components, recipes and the SwiftUI renderer
-        follow.
+        <Code>{doc.source}</Code>), the same source the components and recipes follow.
       </P>
       {doc.axes.length > 0 ? (
         <Table>
@@ -125,30 +124,13 @@ export function ComponentContractSection({ componentSlug }: { componentSlug: str
 
       {shared ? (
         <>
-          <H3 id="web-and-ios">Web and iOS</H3>
-          <P>
-            {shared.intent} Rendered by <Code>{shared.swiftUIRenderer}</Code> in SwiftUI, with{' '}
-            <Code>{shared.parity}</Code> parity.
-          </P>
-          {shared.swiftUIRendererByVariant ? (
-            <>
-              <P>
-                <Strong>SwiftUI renderer per variant:</Strong>
-              </P>
-              <Ul>
-                {Object.entries(shared.swiftUIRendererByVariant).map(([variant, renderer]) => (
-                  <Li key={variant}>
-                    <Code>{variant}</Code>: <Code>{renderer}</Code>
-                  </Li>
-                ))}
-              </Ul>
-            </>
-          ) : null}
+          <H3 id="behavior">Behavior</H3>
+          <P>{shared.intent}</P>
           <Row label="Required states">
             <CodeList values={shared.requiredStates} />
           </Row>
           <P>
-            <Strong>Shared outcomes:</Strong>
+            <Strong>Behavior outcomes:</Strong>
           </P>
           <Ul>
             {shared.sharedOutcomes.map(outcome => (
@@ -164,14 +146,11 @@ export function ComponentContractSection({ componentSlug }: { componentSlug: str
             ))}
           </Ul>
           <P>
-            <Strong>Platform adaptations:</Strong>
+            <Strong>React:</Strong>
           </P>
           <Ul>
             {shared.platformAdaptations.react.map(item => (
-              <Li key={`react-${item}`}>React: {item}</Li>
-            ))}
-            {shared.platformAdaptations.swiftUI.map(item => (
-              <Li key={`swift-${item}`}>SwiftUI: {item}</Li>
+              <Li key={item}>{item}</Li>
             ))}
           </Ul>
         </>

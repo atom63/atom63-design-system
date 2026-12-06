@@ -21,7 +21,7 @@
     }
   },
   "intent": {
-    "description": "What an alert says, independent of any platform: its status tone. The neutral default is a web extension; AtomNotice always carries a status.",
+    "description": "What an alert says, independent of any platform: its status tone.",
     "axes": {
       "tone": ["info", "success", "warning", "error"]
     },
@@ -51,38 +51,13 @@
             }
           }
         }
-      },
-      "ios": {
-        "props": {
-          "tone": {
-            "swiftEnum": "AtomNoticeTone",
-            "map": {
-              "info": {
-                "tone": "info"
-              },
-              "success": {
-                "tone": "success"
-              },
-              "warning": {
-                "tone": "warning"
-              },
-              "error": {
-                "tone": "error"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "variants",
-    "catalogItem": "notice",
     "reactRenderer": "Alert",
-    "swiftUIRenderer": "AtomNotice",
     "intent": "Communicate persistent semantic feedback and an optional recovery action.",
-    "parity": "strict",
     "requiredStates": ["info", "success", "warning", "error"],
     "sharedOutcomes": [
       "tone-is-not-conveyed-by-color-alone",
@@ -91,10 +66,7 @@
     ],
     "accessibilityOutcomes": ["announces-semantic-tone", "text-does-not-rely-on-color"],
     "platformAdaptations": {
-      "react": ["Uses a web status-callout surface with composable slots."],
-      "swiftUI": [
-        "Uses a compact native callout and avoids assertive announcements for persistent notices."
-      ]
+      "react": ["Uses a web status-callout surface with composable slots."]
     }
   }
 }

@@ -80,7 +80,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     summary:
       'Amount draws a money amount in a display text role, with the fraction smaller and raised, as banking and pricing screens draw a balance.',
     usage:
-      'Use Amount for a balance, a price or the amount being sent: the hero number of a screen. It formats the value for the locale with Intl.NumberFormat and reads as one label. Body-size amounts in rows stay plain text with tabular-nums. iOS: AtomAmountText.',
+      'Use Amount for a balance, a price or the amount being sent: the hero number of a screen. It formats the value for the locale with Intl.NumberFormat and reads as one label. Body-size amounts in rows stay plain text with tabular-nums.',
     usageExports: ['Amount'],
   },
   'animated-check': {
@@ -514,7 +514,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     summary:
       "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
     usage:
-      'Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions match the SwiftUI navigation bar.',
+      'Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions sit in one bar.',
     usageExports: ['PageTitle', 'PageTitleBack'],
   },
   pagination: {

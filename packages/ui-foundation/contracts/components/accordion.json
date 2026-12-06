@@ -57,7 +57,7 @@
     }
   },
   "intent": {
-    "description": "What an accordion is, independent of any platform: the glyph its trigger shows. iOS has no icon axis: DisclosureGroup draws the platform's disclosure chevron.",
+    "description": "What an accordion is, independent of any platform: the glyph its trigger shows.",
     "axes": {
       "icon": ["chevron", "plus-minus"]
     },
@@ -82,11 +82,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "disclosureGroup",
     "reactRenderer": "Accordion",
-    "swiftUIRenderer": "DisclosureGroup",
     "intent": "Reveal or hide supporting content in place while preserving the surrounding context.",
-    "parity": "platform-adaptive",
     "requiredStates": ["closed", "open", "disabled"],
     "sharedOutcomes": [
       "activation-toggles-associated-content-visibility",
@@ -101,9 +98,6 @@
     "platformAdaptations": {
       "react": [
         "Uses button and region disclosure semantics with optional single or multiple open sections."
-      ],
-      "swiftUI": [
-        "Uses DisclosureGroup with native indicator geometry, animation, and list integration."
       ]
     }
   }

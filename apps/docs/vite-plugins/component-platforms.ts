@@ -3,8 +3,8 @@ import path from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 
 /**
- * Per component, what the other two renderers ship: the SwiftUI type named by
- * the cross-renderer contract, and the Figma variables the web recipe reads. Read at build time from the sources those renderers are generated
+ * Per component, the accessibility outcomes its behavior contract promises and
+ * the Figma variables the web recipe reads. Read at build time from the sources those renderers are generated
  * from, so the docs page cannot drift from them, and so the large token files
  * never reach the browser.
  */
@@ -15,11 +15,9 @@ export type FigmaVariableRef = {
   token: string
 }
 
-export type ComponentSwiftUI = {
-  /** What assistive technology must get on both platforms, from the cross-renderer contract. */
+export type ComponentBehaviorContract = {
+  /** What assistive technology must get, from the component's behavior contract. */
   accessibilityOutcomes: string[]
-  parity: string
-  renderer: string
 }
 
 export type ComponentPlatform = {
@@ -28,15 +26,13 @@ export type ComponentPlatform = {
     unsynced: string[]
     variables: FigmaVariableRef[]
   }
-  swiftUI?: ComponentSwiftUI
+  contract?: ComponentBehaviorContract
 }
 
 export type ComponentPlatforms = Record<string, ComponentPlatform>
 
 type CrossRenderer = {
   accessibilityOutcomes?: string[]
-  parity: string
-  swiftUIRenderer: string
 }
 
 type ContractIndex = {
@@ -117,11 +113,7 @@ export async function readComponentPlatforms(workspaceRoot: string): Promise<Com
         },
       }
       if (shared) {
-        platform.swiftUI = {
-          accessibilityOutcomes: shared.accessibilityOutcomes ?? [],
-          parity: shared.parity,
-          renderer: shared.swiftUIRenderer,
-        }
+        platform.contract = { accessibilityOutcomes: shared.accessibilityOutcomes ?? [] }
       }
       return [slug, platform] as const
     })

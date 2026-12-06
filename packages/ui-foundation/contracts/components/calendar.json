@@ -51,7 +51,7 @@
     }
   },
   "intent": {
-    "description": "What a calendar is, independent of any platform: whether it picks one date, several or a range. iOS has no Atom63UI enum for it: the mode is the choice of DatePicker or MultiDatePicker.",
+    "description": "What a calendar is, independent of any platform: whether it picks one date, several or a range.",
     "axes": {
       "selectionMode": ["single", "multiple", "range"]
     },
@@ -79,11 +79,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "datePicker",
     "reactRenderer": "Calendar",
-    "swiftUIRenderer": "DatePicker",
     "intent": "Select an allowed calendar date while understanding its day, month, and current selection.",
-    "parity": "platform-adaptive",
     "requiredStates": ["rest", "selected", "disabled"],
     "sharedOutcomes": [
       "selection-updates-to-an-allowed-date",
@@ -98,9 +95,6 @@
     "platformAdaptations": {
       "react": [
         "Uses a visible calendar grid and may support single, multiple, or range selection."
-      ],
-      "swiftUI": [
-        "Uses DatePicker with platform-owned compact, graphical, or field presentation and declared date bounds."
       ]
     }
   }

@@ -35,7 +35,7 @@
     }
   },
   "intent": {
-    "description": "What a load-more trigger is, independent of any platform: how prominently it is drawn. iOS has no variant axis: AtomLoadMoreView takes only its AtomPaginationIntent state.",
+    "description": "What a load-more trigger is, independent of any platform: how prominently it is drawn.",
     "axes": {
       "emphasis": ["default", "minimal", "prominent"]
     },
@@ -63,11 +63,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "pagination",
     "reactRenderer": "LoadMoreTrigger",
-    "swiftUIRenderer": "AtomLoadMoreView",
     "intent": "Load the next collection segment and communicate recovery or completion.",
-    "parity": "strict",
     "requiredStates": ["rest", "loading", "failed", "exhausted"],
     "stateTones": {
       "rest": "neutral",
@@ -85,8 +82,7 @@
     "platformAdaptations": {
       "react": [
         "IntersectionObserver may trigger loading while the explicit state renderer remains visible."
-      ],
-      "swiftUI": ["A list sentinel, task, or explicit load-more action may trigger loading."]
+      ]
     }
   }
 }

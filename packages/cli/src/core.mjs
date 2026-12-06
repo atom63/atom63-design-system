@@ -415,7 +415,7 @@ function findComponent(index, slug) {
 
 /**
  * Everything an agent needs to use a component: what it is for, how to import
- * it, its contract (and the shared web + iOS contract), related components and
+ * it, its contract (and its behavior contract), related components and
  * the names of its story examples. A hand-written docs page, when there is
  * one, comes back as `docsMarkdown`.
  */

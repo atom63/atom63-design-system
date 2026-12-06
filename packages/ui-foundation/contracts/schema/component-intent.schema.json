@@ -302,15 +302,12 @@
       }
     },
     "crossRenderer": {
-      "description": "The contract shared by the React and SwiftUI renderers. The component must also be listed in contracts/cross-renderer.json.",
+      "description": "The behavior contract the React renderer is verified against. The component must also be listed in contracts/cross-renderer.json.",
       "type": "object",
       "required": [
         "foundationAxis",
-        "catalogItem",
         "reactRenderer",
-        "swiftUIRenderer",
         "intent",
-        "parity",
         "requiredStates",
         "sharedOutcomes",
         "accessibilityOutcomes",
@@ -321,30 +318,12 @@
           "description": "The list requiredStates are taken from.",
           "$ref": "#/$defs/key"
         },
-        "catalogItem": {
-          "type": "string"
-        },
         "reactRenderer": {
           "type": "string"
-        },
-        "swiftUIRenderer": {
-          "type": "string"
-        },
-        "swiftUIRendererByVariant": {
-          "description": "The SwiftUI renderer for each value of the component's variants list, when variants render differently on iOS. Lists every variant.",
-          "type": "object",
-          "minProperties": 1,
-          "additionalProperties": {
-            "type": "string",
-            "minLength": 1
-          }
         },
         "intent": {
           "type": "string",
           "minLength": 1
-        },
-        "parity": {
-          "enum": ["strict", "recipe", "platform-adaptive"]
         },
         "requiredStates": {
           "$ref": "#/$defs/strings"
@@ -385,12 +364,9 @@
         },
         "platformAdaptations": {
           "type": "object",
-          "required": ["react", "swiftUI"],
+          "required": ["react"],
           "properties": {
             "react": {
-              "$ref": "#/$defs/strings"
-            },
-            "swiftUI": {
               "$ref": "#/$defs/strings"
             }
           },
@@ -449,7 +425,7 @@
               "platforms": {
                 "type": "object",
                 "propertyNames": {
-                  "enum": ["web", "ios"]
+                  "enum": ["web"]
                 },
                 "additionalProperties": {
                   "type": "object",
@@ -471,7 +447,7 @@
         "platforms": {
           "type": "object",
           "propertyNames": {
-            "enum": ["web", "ios"]
+            "enum": ["web"]
           },
           "additionalProperties": {
             "type": "object",
@@ -505,7 +481,7 @@
                   "required": ["map", "extensions"],
                   "properties": {
                     "list": {
-                      "description": "The list holding the prop values. Without one (a Swift enum), the values are the keys of map and extensions.",
+                      "description": "The list holding the prop values. Without one, the values are the keys of map and extensions.",
                       "$ref": "#/$defs/key"
                     },
                     "map": {
@@ -538,22 +514,12 @@
                         "additionalProperties": false
                       }
                     },
-                    "swiftEnum": {
-                      "description": "A Swift enum written by hand in Atom63UI that this prop maps. The contract check reads its raw values from the Swift source and fails unless they are exactly the keys of map and extensions.",
-                      "type": "string",
-                      "pattern": "^Atom[A-Za-z]+$"
-                    },
-                    "swiftType": {
-                      "description": "The Swift enum generated from this prop.",
-                      "type": "string",
-                      "pattern": "^Atom[A-Za-z]+$"
-                    },
                     "deprecated": {
                       "description": "Why the prop is deprecated and what replaces it.",
                       "type": "string"
                     },
                     "aliases": {
-                      "description": "Deprecated names for values, generated as deprecated static members of the Swift enum.",
+                      "description": "Deprecated names for values, mapped to the value that replaces each.",
                       "type": "object",
                       "additionalProperties": {
                         "type": "string"
@@ -568,14 +534,6 @@
                 "type": "object",
                 "additionalProperties": {
                   "type": "string"
-                }
-              },
-              "enums": {
-                "description": "Intent axes generated as Swift enums, with their type names.",
-                "type": "object",
-                "additionalProperties": {
-                  "type": "string",
-                  "pattern": "^Atom[A-Za-z]+$"
                 }
               }
             },

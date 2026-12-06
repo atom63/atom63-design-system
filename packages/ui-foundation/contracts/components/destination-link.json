@@ -37,7 +37,7 @@
     }
   },
   "intent": {
-    "description": "Whether a link stays in the product or leaves it, and how it is presented on the web. On iOS the kind picks NavigationLink or Link.",
+    "description": "Whether a link stays in the product or leaves it, and how it is presented on the web.",
     "axes": {
       "kind": ["internal", "external"],
       "variant": ["plain", "inline"]
@@ -75,11 +75,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "destinationLink",
     "reactRenderer": "DestinationLink",
-    "swiftUIRenderer": "NavigationLink / Link",
     "intent": "Move to an internal destination or open an external destination while making that distinction explicit.",
-    "parity": "platform-adaptive",
     "requiredStates": ["rest", "focus-visible"],
     "sharedOutcomes": [
       "internal-destination-preserves-application-navigation",
@@ -94,9 +91,6 @@
     "platformAdaptations": {
       "react": [
         "Uses a router-provided internal link and a protected new-tab anchor for external destinations."
-      ],
-      "swiftUI": [
-        "Uses NavigationLink for typed in-app navigation and Link or openURL for external destinations."
       ]
     }
   }

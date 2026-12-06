@@ -89,7 +89,7 @@
     }
   },
   "intent": {
-    "description": "What a select is, independent of any platform: its trigger size. iOS has no size axis: Picker draws at the platform size.",
+    "description": "What a select is, independent of any platform: its trigger size.",
     "axes": {
       "size": ["sm", "md", "lg"]
     },
@@ -117,11 +117,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "picker",
     "reactRenderer": "Select",
-    "swiftUIRenderer": "Picker",
     "intent": "Choose one value from a finite set while keeping the current selection visible.",
-    "parity": "platform-adaptive",
     "requiredStates": ["closed", "open", "disabled", "selected-item", "disabled-item"],
     "sharedOutcomes": [
       "current-selection-remains-visible",
@@ -137,9 +134,6 @@
     "platformAdaptations": {
       "react": [
         "Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback."
-      ],
-      "swiftUI": [
-        "Uses native Picker presentation and platform-selected styles such as menu, navigation link, wheel, or segmented control."
       ]
     }
   }

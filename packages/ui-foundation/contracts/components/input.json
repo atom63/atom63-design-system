@@ -80,7 +80,7 @@
     }
   },
   "intent": {
-    "description": "What a text field is, independent of any platform: its size and its chrome. The plain chrome and the native character-width size are web extensions. The SwiftUI text field draws the md size only.",
+    "description": "What a text field is, independent of any platform: its size and its chrome. The plain chrome and the native character-width size are web extensions.",
     "sizes": {
       "sm": {
         "platforms": {
@@ -92,9 +92,6 @@
       "md": {
         "platforms": {
           "web": {
-            "visualHeight": "--a63-control-height-md"
-          },
-          "ios": {
             "visualHeight": "--a63-control-height-md"
           }
         }
@@ -152,23 +149,6 @@
           "nativeInput": "Renders a native input element instead of the Base UI one.",
           "size": "A number is forwarded to the native size attribute for character-width sizing."
         }
-      },
-      "ios": {
-        "minHitTarget": 44,
-        "props": {
-          "variant": {
-            "swiftEnum": "AtomFieldVariant",
-            "map": {
-              "default": {
-                "variant": "default"
-              },
-              "filled": {
-                "variant": "filled"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     },
     "axes": {
@@ -177,11 +157,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "textField",
     "reactRenderer": "Input",
-    "swiftUIRenderer": "AtomTextField",
     "intent": "Capture a single-line text value with visible focus and validation state.",
-    "parity": "platform-adaptive",
     "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
     "sharedOutcomes": [
       "value-remains-editable-when-enabled",
@@ -190,12 +167,7 @@
     ],
     "accessibilityOutcomes": ["exposes-label", "exposes-value", "announces-invalid"],
     "platformAdaptations": {
-      "react": ["Uses HTML input behavior, browser autofill, and web focus chrome."],
-      "swiftUI": [
-        "Uses TextField or SecureField with the native keyboard and autofill.",
-        "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing label, value, focus, disabled, or validation semantics.",
-        "AtomFieldVariant.filled uses the muted fill with no resting border while preserving focus and invalid borders."
-      ]
+      "react": ["Uses HTML input behavior, browser autofill, and web focus chrome."]
     }
   }
 }

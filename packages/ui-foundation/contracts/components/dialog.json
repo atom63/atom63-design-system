@@ -64,7 +64,7 @@
     }
   },
   "intent": {
-    "description": "What a dialog is, independent of any platform: its width step, where it sits on a narrow screen and its footer chrome. iOS has none of these axes: the sheet's height comes from presentationDetents(_:) and its placement and footer from the platform.",
+    "description": "What a dialog is, independent of any platform: its width step, where it sits on a narrow screen and its footer chrome.",
     "axes": {
       "size": ["sm", "md", "lg"],
       "mobilePlacement": ["bottom", "center"],
@@ -118,11 +118,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "sheet",
     "reactRenderer": "Dialog",
-    "swiftUIRenderer": "sheet(isPresented:) / presentationDetents(_:)",
     "intent": "Temporarily move the user into a focused modal task without losing the originating context.",
-    "parity": "platform-adaptive",
     "requiredStates": ["closed", "open", "focus-visible"],
     "sharedOutcomes": [
       "opening-presents-a-modal-context",
@@ -137,9 +134,6 @@
     "platformAdaptations": {
       "react": [
         "Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."
-      ],
-      "swiftUI": [
-        "Uses the native sheet presentation, adaptive detents, swipe dismissal, and a NavigationStack for modal task hierarchy."
       ]
     }
   }

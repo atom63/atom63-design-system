@@ -5,15 +5,13 @@ declare module 'virtual:atom63-component-platforms' {
     token: string
   }
 
-  export type ComponentSwiftUI = {
+  export type ComponentBehaviorContract = {
     accessibilityOutcomes: string[]
-    parity: string
-    renderer: string
   }
 
   export type ComponentPlatform = {
     figma: { unsynced: string[]; variables: FigmaVariableRef[] }
-    swiftUI?: ComponentSwiftUI
+    contract?: ComponentBehaviorContract
   }
 
   const platforms: Record<string, ComponentPlatform>

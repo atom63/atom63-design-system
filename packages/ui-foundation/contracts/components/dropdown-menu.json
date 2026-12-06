@@ -68,7 +68,7 @@
     }
   },
   "intent": {
-    "description": "What a menu item is, independent of any platform: whether its action is destructive. iOS has no Atom63UI enum for it: Menu takes a Button with the SwiftUI role .destructive.",
+    "description": "What a menu item is, independent of any platform: whether its action is destructive.",
     "axes": {
       "itemTone": ["neutral", "destructive"]
     },
@@ -93,11 +93,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "menu",
     "reactRenderer": "DropdownMenu",
-    "swiftUIRenderer": "Menu",
     "intent": "Present a compact set of contextual actions or choices without navigating away from the current task.",
-    "parity": "platform-adaptive",
     "requiredStates": ["closed", "open", "disabled", "checked", "destructive"],
     "sharedOutcomes": [
       "enabled-action-executes-once-and-dismisses-the-menu",
@@ -113,9 +110,6 @@
     "platformAdaptations": {
       "react": [
         "Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."
-      ],
-      "swiftUI": [
-        "Uses native Menu with Button roles, Toggle or Picker choices, and platform-owned presentation and keyboard behavior."
       ]
     }
   }

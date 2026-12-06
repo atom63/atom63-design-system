@@ -31,8 +31,8 @@ export interface ContainerProps {
   maxWidth?: ContainerMaxWidth
   /**
    * Inline (and for `all`, block) padding. The inline padding is the page
-   * gutter (`--a63-page-gutter`: 24px, 16px on a phone screen), so content
-   * lines up with SwiftUI's layout margin. It does not add the safe-area
+   * gutter (`--a63-page-gutter`: 24px, 16px on a phone screen), the phone's
+   * layout margin. It does not add the safe-area
    * insets: `Page` or the app shell owns those.
    * @default 'all'
    */

@@ -46,7 +46,7 @@
     }
   },
   "intent": {
-    "description": "What a form field is, independent of any platform: how its label and control are laid out, how a fieldset legend is drawn, and its chrome. iOS has no orientation or legend axis (native Form layout reflows for Dynamic Type); the web Field has no variant, which only AtomFormField takes so far.",
+    "description": "What a form field is, independent of any platform: how its label and control are laid out, how a fieldset legend is drawn, and its chrome.",
     "axes": {
       "orientation": ["vertical", "horizontal", "responsive"],
       "legend": ["legend", "label"],
@@ -83,32 +83,13 @@
             "extensions": {}
           }
         }
-      },
-      "ios": {
-        "props": {
-          "variant": {
-            "swiftEnum": "AtomFieldVariant",
-            "map": {
-              "default": {
-                "variant": "default"
-              },
-              "filled": {
-                "variant": "filled"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "formField",
     "reactRenderer": "Field",
-    "swiftUIRenderer": "AtomFormField",
     "intent": "Associate a control with its label, supporting description, and validation feedback.",
-    "parity": "strict",
     "requiredStates": ["rest", "invalid", "disabled"],
     "sharedOutcomes": [
       "label-identifies-control",
@@ -117,8 +98,7 @@
     ],
     "accessibilityOutcomes": ["associates-label", "associates-description", "announces-error"],
     "platformAdaptations": {
-      "react": ["Uses DOM label and description relationships."],
-      "swiftUI": ["Uses native Form layout and may reflow vertically for Dynamic Type."]
+      "react": ["Uses DOM label and description relationships."]
     }
   }
 }

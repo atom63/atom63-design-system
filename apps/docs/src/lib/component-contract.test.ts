@@ -38,25 +38,13 @@ describe('component contract docs', () => {
     ])
   })
 
-  it('adds the shared web and iOS contract for every cross-renderer component', () => {
+  it('adds the behavior contract for every component that has one', () => {
     for (const shared of crossRendererContracts) {
       const doc = getComponentContractDoc(shared.id)
-      expect(doc?.crossRenderer?.swiftUIRenderer, shared.id).toBe(shared.swiftUIRenderer)
-      expect(componentContractMarkdown(shared.id)).toContain('### Web and iOS')
+      expect(doc?.crossRenderer?.intent, shared.id).toBe(shared.intent)
+      expect(componentContractMarkdown(shared.id)).toContain('### Behavior')
     }
     expect(getComponentContractDoc('kbd')?.crossRenderer).toBeUndefined()
-  })
-
-  it('lists the SwiftUI renderer of each variant when variants differ on iOS', () => {
-    expect(getComponentContractDoc('tabs')?.crossRenderer?.swiftUIRendererByVariant).toEqual({
-      default: 'Picker(.segmented)',
-      underline: 'AtomTabRow',
-      attached: 'AtomTabRow',
-    })
-    const markdown = componentContractMarkdown('tabs')
-    expect(markdown).toContain('**SwiftUI renderer per variant:**')
-    expect(markdown).toContain('- `underline`: `AtomTabRow`')
-    expect(componentContractMarkdown('button')).not.toContain('renderer per variant')
   })
 
   it('renders the contract as Markdown for agents and copy-out', () => {
@@ -64,7 +52,7 @@ describe('component contract docs', () => {
 
     expect(markdown).toContain('## Contract')
     expect(markdown).toMatch(/\| `sizes` \| .*`md`.* \| `md` \|/)
-    expect(markdown).toContain('Rendered by `AtomButton` in SwiftUI')
+    expect(markdown).toContain('### Behavior')
   })
 
   it('shows the APG pattern a contract binds to, with its options and known gaps', () => {

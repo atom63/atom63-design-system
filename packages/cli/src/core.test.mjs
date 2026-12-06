@@ -585,7 +585,7 @@ describe('component', () => {
     assert.equal(type, 'component.detail')
     assert.equal(data.import, "import { Badge } from '@atom63/ui-react'")
     assert.ok(data.contract.axes.some(axis => axis.name === 'variants'))
-    assert.equal(data.contract.crossRenderer.swiftUIRenderer, 'AtomBadge')
+    assert.ok(data.contract.crossRenderer.accessibilityOutcomes.length > 0)
     assert.ok(data.examples.includes('Playground'))
     assert.match(data.docsMarkdown, /## Contract/)
   })

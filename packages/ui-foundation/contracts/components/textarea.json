@@ -52,7 +52,7 @@
     }
   },
   "intent": {
-    "description": "What a multi-line text field is, independent of any platform: its size and its chrome. AtomTextEditor has no size axis (its height is minHeight); the web Textarea takes Input's variant axis, of which AtomTextEditor takes default and filled.",
+    "description": "What a multi-line text field is, independent of any platform: its size and its chrome.",
     "axes": {
       "size": ["sm", "md", "lg"],
       "variant": ["default", "filled"]
@@ -92,32 +92,13 @@
             }
           }
         }
-      },
-      "ios": {
-        "props": {
-          "variant": {
-            "swiftEnum": "AtomFieldVariant",
-            "map": {
-              "default": {
-                "variant": "default"
-              },
-              "filled": {
-                "variant": "filled"
-              }
-            },
-            "extensions": {}
-          }
-        }
       }
     }
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "textEditor",
     "reactRenderer": "Textarea",
-    "swiftUIRenderer": "AtomTextEditor",
     "intent": "Capture a multi-line text value while preserving editing and validation semantics.",
-    "parity": "platform-adaptive",
     "requiredStates": ["rest", "focus-visible", "disabled", "invalid"],
     "sharedOutcomes": [
       "multi-line-value-remains-editable",
@@ -126,11 +107,7 @@
     ],
     "accessibilityOutcomes": ["exposes-label", "exposes-value", "announces-invalid"],
     "platformAdaptations": {
-      "react": ["Uses native browser textarea scrolling and selection."],
-      "swiftUI": [
-        "Uses TextEditor scrolling, selection, and keyboard behavior.",
-        "Adapts visual chrome when a grouped Form or sheet container owns the row surface without changing editing, focus, disabled, or validation semantics."
-      ]
+      "react": ["Uses native browser textarea scrolling and selection."]
     }
   }
 }

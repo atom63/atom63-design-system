@@ -52,7 +52,7 @@
     }
   },
   "intent": {
-    "description": "What a toggle is, independent of any platform: its size and the tone of its pressed state. iOS has neither axis: AtomChip takes isSelected only, at one touch size and tint.",
+    "description": "What a toggle is, independent of any platform: its size and the tone of its pressed state.",
     "axes": {
       "size": ["sm", "md", "lg"],
       "tone": ["neutral", "accent", "subtle"]
@@ -96,11 +96,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "chip",
     "reactRenderer": "Toggle",
-    "swiftUIRenderer": "AtomChip",
     "intent": "Select or deselect a compact option without leaving the current context.",
-    "parity": "platform-adaptive",
     "requiredStates": ["off", "on", "disabled"],
     "sharedOutcomes": [
       "selected-state-is-visible",
@@ -112,8 +109,7 @@
       "react": [
         "Uses a pressed-state web toggle with hover and focus-visible feedback.",
         "The subtle tone (accent color, no fill) is web-only."
-      ],
-      "swiftUI": ["Uses a touch-sized button-backed chip for compact filter selection."]
+      ]
     }
   }
 }

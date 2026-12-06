@@ -70,7 +70,7 @@
     }
   },
   "intent": {
-    "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome. iOS has none of these axes: the system alert(_:isPresented:actions:message:) draws one style, and a destructive action is a Button with role .destructive.",
+    "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome.",
     "axes": {
       "tone": ["neutral", "error", "info", "success", "warning"],
       "size": ["md", "sm"],
@@ -130,11 +130,8 @@
   },
   "crossRenderer": {
     "foundationAxis": "states",
-    "catalogItem": "confirmationDialog",
     "reactRenderer": "AlertDialog",
-    "swiftUIRenderer": "alert(_:isPresented:actions:message:)",
     "intent": "Require an explicit decision before committing or abandoning a consequential action.",
-    "parity": "platform-adaptive",
     "requiredStates": ["closed", "open"],
     "sharedOutcomes": [
       "consequential-action-requires-explicit-confirmation",
@@ -149,9 +146,6 @@
     "platformAdaptations": {
       "react": [
         "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."
-      ],
-      "swiftUI": [
-        "Uses a native alert or confirmationDialog with platform button roles, ordering, and compact presentation."
       ]
     }
   }

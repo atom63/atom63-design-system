@@ -54,13 +54,9 @@ export type ComponentContractDoc = {
 export type CrossRendererDoc = {
   accessibilityOutcomes: readonly string[]
   intent: string
-  parity: string
-  platformAdaptations: { react: readonly string[]; swiftUI: readonly string[] }
+  platformAdaptations: { react: readonly string[] }
   requiredStates: readonly string[]
   sharedOutcomes: readonly string[]
-  swiftUIRenderer: string
-  /** The SwiftUI renderer per variant, when variants render differently on iOS. */
-  swiftUIRendererByVariant?: Readonly<Record<string, string>>
 }
 
 type ResolvedContract = {
@@ -119,14 +115,9 @@ export function getComponentContractDoc(slug: string): ComponentContractDoc | nu
   const crossRenderer: CrossRendererDoc | undefined = shared && {
     accessibilityOutcomes: shared.accessibilityOutcomes,
     intent: shared.intent,
-    parity: shared.parity,
     platformAdaptations: shared.platformAdaptations,
     requiredStates: shared.requiredStates,
     sharedOutcomes: shared.sharedOutcomes,
-    swiftUIRenderer: shared.swiftUIRenderer,
-    ...(shared.swiftUIRendererByVariant
-      ? { swiftUIRendererByVariant: shared.swiftUIRendererByVariant }
-      : {}),
   }
 
   const accessibility = accessibilityDoc(contract.accessibility)
@@ -225,23 +216,13 @@ export function componentContractMarkdown(slug: string): string {
   const shared = doc.crossRenderer
   if (shared) {
     lines.push(
-      '### Web and iOS',
+      '### Behavior',
       '',
-      `${shared.intent} Rendered by \`${shared.swiftUIRenderer}\` in SwiftUI, with \`${shared.parity}\` parity.`,
+      shared.intent,
       '',
-      ...(shared.swiftUIRendererByVariant
-        ? [
-            '**SwiftUI renderer per variant:**',
-            '',
-            ...Object.entries(shared.swiftUIRendererByVariant).map(
-              ([variant, renderer]) => `- \`${variant}\`: \`${renderer}\``
-            ),
-            '',
-          ]
-        : []),
       `**Required states:** ${codeList(shared.requiredStates)}`,
       '',
-      '**Shared outcomes:**',
+      '**Behavior outcomes:**',
       '',
       ...shared.sharedOutcomes.map(outcome => `- ${outcomeLabel(outcome)}`),
       '',
@@ -249,10 +230,9 @@ export function componentContractMarkdown(slug: string): string {
       '',
       ...shared.accessibilityOutcomes.map(outcome => `- ${outcomeLabel(outcome)}`),
       '',
-      '**Platform adaptations:**',
+      '**React:**',
       '',
-      ...shared.platformAdaptations.react.map(item => `- React: ${item}`),
-      ...shared.platformAdaptations.swiftUI.map(item => `- SwiftUI: ${item}`),
+      ...shared.platformAdaptations.react.map(item => `- ${item}`),
       ''
     )
   }

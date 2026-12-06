@@ -1,8 +1,8 @@
 /**
  * Reads the component contract sources in packages/ui-foundation/contracts:
  * components/<slug>.json (one per component), shared/<name>.json (lists several
- * components use) and cross-renderer.json (the components with a SwiftUI
- * renderer, in catalog order). The format is described by
+ * components use) and cross-renderer.json (the components with a behavior
+ * contract, in catalog order). The format is described by
  * contracts/schema/component-intent.schema.json.
  *
  * A source has `lists` (the value lists a contract is made of: axes, states,
@@ -281,7 +281,7 @@ export function intentProblems(sources, source) {
   for (const [platform, spec] of Object.entries(intent.platforms ?? {})) {
     for (const [prop, propSpec] of Object.entries(spec.props ?? {})) {
       const { list, map = {}, extensions = {}, aliases = {} } = propSpec
-      // A prop with no list (a Swift enum) takes its values from the map and extensions.
+      // A prop with no list takes its values from the map and extensions.
       const values = list
         ? (listValues(listInfo(main, list)) ?? [])
         : [...Object.keys(map), ...Object.keys(extensions)]
