@@ -21,7 +21,7 @@ It runs on every push to `main` and on `workflow_dispatch`:
 2. `version-pr` runs on a push with pending changesets. It runs `pnpm release:version` (`changeset version` plus the audit regenerations the version bump requires), force-pushes the result to `changeset-release/main`, and opens or updates the **chore: version packages** pull request.
 3. `preflight` runs when there are unpublished versions (or on `workflow_dispatch`): it checks prerelease mode, then waits for the `ci-status` check of the CI run on the same commit and fails unless it passed. CI runs on every push to `main`, so the release gates are exactly the CI gates.
 4. `publish` runs after a green preflight when there are unpublished versions on a push, or when `workflow_dispatch` sets `publish=true`. It uses `permissions.id-token: write`, runs in the `npm-publish` environment, and publishes with `NPM_CONFIG_PROVENANCE=true`. Before publishing it runs `pnpm check:release-set` (below), and `publish-beta.mjs` refuses to publish a package whose already-published dependency changed since its `<name>@<version>` tag. It publishes in two steps: `publish-beta.mjs --stage release-candidate` puts the new versions on the `release-candidate` dist-tag only, the job waits until they resolve on npm and runs `pnpm check:release-set` again (now every package comes from the registry), and only then does `publish-beta.mjs --promote release-candidate` move `beta` and `latest` and remove the staging tag. If the second check fails, nobody installing `beta` or `latest` gets the broken set; fix forward with new versions.
-5. `record-evidence` runs after a publish. It waits until the npm `beta` tag resolves to the published versions, regenerates `docs/design-system/audits/registry-consumer-smoke.json`, and commits it to `main`, so CI does not fail on evidence that still names the previous versions. The publish step also moves each package's `latest` to its current beta; updating `beta-release-notes.md` stays manual.
+5. `record-evidence` runs after a publish. It waits until the npm `beta` tag resolves to the published versions, regenerates `docs/design-system/audits/registry-consumer-smoke.json`, and commits it to `main`, so CI does not fail on evidence that still names the previous versions. The publish step also moves each package's `latest` to its current beta.
 
 A push publishes only from the commit that bumped the versions, the merged Version Packages pull request. `detect` fails on any other push that still finds unpublished versions, instead of publishing whatever `main` holds then; publish those with a manual run after checking `main`.
 
@@ -98,48 +98,11 @@ The workflow also references a GitHub environment named `npm-publish`. Create it
    npm view @atom63/widgets@beta name version dist-tags dependencies --json
    ```
 
-5. Check that `latest` matches `beta` (the publish step moves it) and run external/adopter smoke.
-
-## Stable/latest promotion policy
-
-Stable/latest promotion is not approved yet. The source of truth is
-[`stable-release-policy.json`](./stable-release-policy.json), and its generated
-readback lives at [`audits/stable-release-preflight.json`](./audits/stable-release-preflight.json).
-
-Run the no-publish stable preflight before discussing a stable promotion:
-
-```bash
-pnpm check:stable-release-preflight
-```
-
-The check is intentionally conservative:
-
-- until the first stable release, `latest` follows the newest beta
-  (`followsBetaBeforeStable`); a stable version may take `latest` only after all
-  stable-readiness blockers are resolved (`allowedBeforeStableReady`).
-- the preflight must remain `publishAllowed: false` until a separate human
-  approval records the stable/latest decision.
-- first-wave package versions are read from package manifests and recorded in a
-  generated audit artifact.
-- registry readback and rollback commands must stay documented before any
-  stable/latest release can proceed.
-
-Required stable registry readback after an approved promotion:
-
-```bash
-npm view @atom63/styles@latest name version dist-tags --json
-npm view @atom63/ui-foundation@latest name version dist-tags --json
-npm view @atom63/ui-react@latest name version dist-tags dependencies --json
-```
-
-Rollback is dist-tag first: move `latest` back to the previous approved stable
-version or remove the accidental `latest` tag, then rerun registry readback and
-adopter smoke. Do not unpublish unless npm support and package-policy review
-approve it.
+5. Check that `latest` matches `beta` (the publish step moves it) and run the registry smoke (`pnpm check:ds-registry-smoke`).
 
 ## Current caveats
 
-- npm always keeps a `latest` tag, so before the first stable release it points at the beta; stable/latest promotion remains not approved by policy.
+- npm always keeps a `latest` tag; the publish step keeps it on the newest beta.
 - The workflow currently uses `changeset publish` through `pnpm release`. It should publish only package versions that are not already present in npm.
 - The version pull request is created with `GITHUB_TOKEN`, so GitHub does not run CI on it. The version job regenerates every audit the checks compare, and the preflight runs again on the merge commit before anything publishes.
 - Moving `latest` over OIDC needs **Allow npm dist-tag** on each trusted publisher and npm 11.21.0 or later (the workflow pins 11.21.1).

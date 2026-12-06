@@ -1,5 +1,5 @@
 {
-  "$comment": "Support tier of every export of the published packages that have no inventory of their own (@atom63/ui-react has ui-react-support-policy.json). check:package-surface copies the tiers into audits/package-surface.json and fails when an export has no tier or a tier names no export. mdx tiers repeat the Stability table in packages/mdx/README.md.",
+  "$comment": "Support tier of every export of the published packages that have no inventory of their own. check:package-surface copies the tiers into audits/package-surface.json and fails when an export has no tier or a tier names no export. mdx tiers repeat the Stability table in packages/mdx/README.md.",
   "tierDefinitions": {
     "stable": "The package says it keeps this entry compatible; breaking changes need a major version and migration notes.",
     "beta": "Importable and supported on the beta dist-tag; the API can still change in a minor version, with a changeset that says how.",

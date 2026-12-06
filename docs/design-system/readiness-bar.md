@@ -47,7 +47,7 @@ font.
 
 | Id | Criterion | Checked by | Judged |
 | --- | --- | --- | --- |
-| K1 | API: props match the contract; composition (`render`/`asChild`) spreads props and forwards refs; controlled and uncontrolled both work; no boolean props standing in for variants | API report, `check:ui-react-exports` | API shape |
+| K1 | API: props match the contract; composition (`render`/`asChild`) spreads props and forwards refs; controlled and uncontrolled both work; no boolean props standing in for variants | API report | API shape |
 | K2 | Accessibility: the APG pattern, names and roles, the keyboard map, focus management, reduced motion, forced colors | axe on every story, `a11y` pattern tests | Keyboard and screen-reader walk-through |
 | K3 | Visual quality on the craft rubric, in 4 themes × 2 modes, with the archetype visibly expressed per theme | Visual baselines | Taste (the maintainer confirms) |
 | K4 | States: hover, focus-visible, active, disabled, loading, error, empty and selected, wherever they apply, each designed and captured | Stories and baselines | Missing states |
@@ -101,9 +101,9 @@ Subjects: the 7 page templates, the 13 blocks, AppView, and Page, Section and Re
 | --- | --- | --- |
 | A1 | Dependencies point one way (styles → foundation → react → the rest), with no cycles | `check:package-correctness` |
 | A2 | Entries tree-shake, and bundles stay within budget | `check:ui-react-size`, `check:ui-react-root-deps` |
-| A3 | The API surface is reported, inventoried and tiered honestly | `check:api-report`, `check:package-surface`, `check:ui-react-stable-actions` |
+| A3 | The API surface is reported, inventoried and tiered honestly | `check:api-report`, `check:package-surface` |
 | A4 | The dependency and peer-dependency policy holds | `check:dependency-version-policy` |
-| A5 | Release: changesets, trusted publishing, dist-tags and a registry smoke test | `check:stable-release-preflight`, `check:ds-registry-smoke` |
+| A5 | Release: changesets, trusted publishing, dist-tags and a registry smoke test | `check:ds-registry-smoke` |
 | A6 | CI health: run time and known flakes (the lightbox focus test, the webkit sign-in test) | CI history |
 
 ## Layer 6: consumer and agent experience

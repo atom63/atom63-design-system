@@ -9,7 +9,7 @@ pnpm create @atom63 my-site     # once published
 pnpm create:app my-site         # in this repo, today
 ```
 
-The generated app follows the [quickstart](../../docs/design-system/quickstart.md):
+The generated app:
 
 - **Stack:** Vite, React 19, TypeScript and TanStack Router.
 - **Styling:** `@atom63/styles`, `@atom63/ui-react` and `Atom63Theme`, with Tailwind CSS v4
