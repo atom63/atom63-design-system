@@ -29,7 +29,7 @@ manifest, which this test does not walk (see Later in the task).
 ## Pair rule
 
 - **Surfaces:** every `--a63-surface-*` token whose values are colours: page, panel, overlay,
-  muted, control, control-hover, sidebar and recessed. Border-style, gloss, highlight, backdrop and
+  muted, control, control-hover, sidebar, sidebar-selected and recessed. Border-style, gloss, highlight, backdrop and
   the texture tokens are keywords, not fills. Every surface must resolve in every context, and the
   test fails otherwise. A translucent surface (control-hover is an 80% plate) is composited over
   the page and over the panel.
@@ -56,6 +56,10 @@ manifest, which this test does not walk (see Later in the task).
   a stylesheet scan cannot know.
 - **Step:** `--a63-text-secondary`'s contrast divided by `--a63-text-tertiary`'s, on tertiary's
   surfaces.
+- **State:** a hover, highlight or selection fill against the host it sits on, as OKLab lightness:
+  the menu highlight on the popup, the sidebar selection on the sidebar, the ghost hover on the page
+  and the panel, and the outline hover over its rest fill. The fill is composited over its host
+  first.
 
 Every role is checked as measured in every context. A token that does not resolve is a recorded
 finding, not a crash.
@@ -68,6 +72,7 @@ finding, not a crash.
 | Graphic roles | 3:1 | WCAG 1.4.11 |
 | Disabled label on its fill | 2.5:1 | `contrast.browser.test.ts` |
 | Secondary over tertiary | 1.3 | the placeholder step in `contrast.browser.test.ts` |
+| State fill against its host | OKLab ΔL 0.015 | main sits at 0.017–0.021 at the default settings (sidebar, outline, menu), so 0.03 would fail the shipped look |
 
 ## Replayed fixes
 
@@ -90,6 +95,8 @@ so the rows below stay true.
 
 | # | Cause | Pairs | Contexts (largest pair) | Worst | Worst context |
 | --- | --- | --- | --- | --- | --- |
+| 12 | the neutral menu highlight on the popup in dark at a high surface tint: the popup reaches the plate's 0.32 cap, so the highlight cannot sit apart from it (a per-menu token leaks into nested themes) | 1 | 862 | ΔL 0.00 | modern/dark brand=b6 surface=n6 tint=57% |
+| 13 | the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the plate's own page tone so it stays apart from it, and the danger border falls just under 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
 | 4 | the primary text and the neutral selection on the muted, overlay and menu fills | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
 | 5 | --a63-text-danger on the muted fill | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
 | 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
@@ -99,6 +106,8 @@ so the rows below stay true.
 
 The pairs in each cause:
 
+- Cause 12: `state menu highlight on the menu popup: ΔL < 0.015`
+- Cause 13: `--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1`
 - Cause 4: `--a63-selected-foreground on --a63-selected-background < 4.5:1`, `--a63-text-primary on --a63-surface-muted < 4.5:1`, `--a63-text-primary on --a63-surface-overlay < 4.5:1`, `var(--a63-selected-foreground) on var(--a63-selected-background) < 4.5:1`, `var(--a63-text-primary) on var(--a63-menu-popup-background, var(--a63-surface-overlay)) < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-muted) < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-overlay) < 4.5:1`
 - Cause 5: `--a63-text-danger on --a63-surface-muted < 4.5:1`, `--a63-text-danger on --a63-surface-recessed < 4.5:1`, `--a63-text-danger on --a63-surface-sidebar < 4.5:1`
 - Cause 6: `--a63-text-accent on --a63-surface-muted < 4.5:1`, `--a63-text-accent on --a63-surface-recessed < 4.5:1`, `--a63-text-accent on --a63-surface-sidebar < 4.5:1`
@@ -113,7 +122,7 @@ failure came from the tint, so the default (untinted) colours move only where th
 
 | # | Pairs | Change | Defaults moved (no tint, default brand) |
 | --- | --- | --- | --- |
-| 1 | text, borders and status accents on the hover and selection plate (`--a63-surface-control-hover`) and the outline button's hover fill (`--a63-control-outline-hover-background`): 29 pairs, worst 1.48 | The plate still bends toward the brand by the tint (YZ picked "B2": the brand hue stays visible), but its OKLCH lightness is clamped: at least 0.94 in light, at most 0.32 in dark, at most 0.24 in terminal dark (its phosphor text follows the brand). The dark outline fills (rest 32%, hover 64% of the control border) cap the border colour's lightness at 0.38, so the hover stays lighter than the rest fill. 14 pairs nobody draws are no longer measured on the plate (Not on the hover plate). | Plate lightness: light 0.931 → 0.94, dark 0.348 → 0.32, terminal dark 0.313 → 0.24. Dark outline fills 0.40 → 0.38 (terminal's phosphor fill about 0.5 → 0.38). |
+| 1 | text, borders and status accents on the hover and selection plate (`--a63-surface-control-hover`) and the outline button's hover fill (`--a63-control-outline-hover-background`): 29 pairs, worst 1.48 | The plate still bends toward the brand by the tint (YZ picked "B2": the brand hue stays visible), but its OKLCH lightness is clamped: at least 0.94 in light, at most 0.32 in dark, at most 0.24 in terminal dark (its phosphor text follows the brand). The dark outline fills (rest 32%, hover 64% of the control border) cap the border colour's lightness at 0.38, so the hover stays lighter than the rest fill. 12 pairs nobody draws are no longer measured on the plate (Not on the hover plate). After review, each state fill keeps apart from its host (the state pairs): the light sidebar selection is its own token, `--a63-surface-sidebar-selected`, the muted fill 0.025 darker, or 0.025 lighter where muted is under 0.96; terminal dark's plate is the page 0.04 darker; terminal dark's outline rest fill is 16% of the border (hover stays 64%); the light outline hover is three quarters of the plate; a wallpaper plate sets its own hover plate, its page tone 0.03 darker (light) or 0.06 darker (dark). | Plate lightness: light 0.931 → 0.94, dark 0.348 → 0.32, terminal dark below its page. Dark outline fills 0.40 → 0.38; terminal's phosphor rest fill fainter (16%). Light sidebar selection lighter than muted on tinted surfaces. |
 | 2 | `--a63-border-input` on every surface | Light: tints toward brand 600 instead of 500. Dark: six parts step 9 to four parts step 10, tinting toward brand 400 instead of 500. Terminal dark: the phosphor at 60% plus a fifth of the tint. | Dark input border #6e6e6e → #737373: 2.81 → 3.03:1 on the overlay, 3.70 → 3.98 on the page. |
 | 3 | `--a63-border-danger`, `--a63-status-success`, `--a63-status-warning` on the muted fill and the page | Light danger border: step 600 at 64% (was 62%), plus 0.36 × tint, so it is opaque at full tint. Light warning: toward step 700 by 0.3 × tint. Light success: step 700 above 60% tint (a true switch, `round(up, tint - 60%, 100%)`, so no tint, whole or fractional, lands between the steps; not a blend: step 600 sits just above the lightness where its solid-fill foreground flips, and a blend would pass through it). | Light danger border alpha 62% → 64%: 3.02 → 3.11:1 on the muted fill, 3.14 → 3.24 on the page. |
 | 9 | `--a63-action-disabled-foreground` on `--a63-action-disabled-background` | Darkens toward brand 800 (light) or lightens toward brand 100 (dark) by 0.3 × tint, as the muted fill does. | None. |
@@ -121,16 +130,19 @@ failure came from the tint, so the default (untinted) colours move only where th
 
 ## Not on the hover plate
 
-YZ (2026-12-07): "c3 选 B2，那 14 组不测，outline 按钮 hover 底色一起修". The 14 pairs are `--a63-text-info`,
-`--a63-text-success`, `--a63-text-warning`, `--a63-status-info`, `--a63-status-success`, `--a63-status-warning`
+YZ (2026-12-07): "c3 选 B2，那 14 组不测，outline 按钮 hover 底色一起修". Review then found one the scan missed:
+CopyButton draws `--a63-status-success` (`copy-button.css`) on a ghost Button, whose hover is the plate. So
+`--a63-status-success` is measured again (and holds), and 12 pairs are left: `--a63-text-info`,
+`--a63-text-success`, `--a63-text-warning`, `--a63-status-info`, `--a63-status-warning`
 and `--a63-border-input` on `--a63-surface-control-hover`, each over the page and over the panel
-(`NOT_ON_HOVER_PLATE` in the test). A scan of the ui-react, inform, widgets and mdx recipes, the contracts, themes,
+(`NOT_ON_HOVER_PLATE` in the test; the same six are skipped on `--a63-surface-sidebar-selected`). A scan of the ui-react, inform, widgets and mdx recipes, the contracts, themes,
 Tailwind roles, the shadcn compat layer and the className strings in `.tsx` files found none of them on the plate or
 on the outline hover fill; the file dropzone's hover border mixes `--a63-border-input` with 18% text-primary
 (`file-dropzone.css`), which is not the token. They carried all 4 default-setting failures (dark `border-input` in
 modern, aqua and retro, about 2.6:1; aqua light `status-warning`, 2.95:1), which only a dark plate too faint to read
 as hover would hold. What is drawn on the plate, and held: text-primary, text-secondary, text-accent, text-danger,
-`--a63-border-danger`, `--a63-status-danger` and the focus ring; on the outline hover fill, text-primary.
+`--a63-border-danger`, `--a63-status-danger`, `--a63-status-success` and the focus ring; on the outline hover fill,
+text-primary.
 
 The plate's tertiary also fixed cause 10 on the page: all 30 of its contexts were under the plate, so
 that pair left the test's todo with cause 11. Cause 10 now is the muted fill only: 1 pair, 9 contexts,
@@ -164,7 +176,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 ## 配对规则
 
-- **底色**：值是颜色的每个 `--a63-surface-*` token，即 page、panel、overlay、muted、control、control-hover、sidebar、recessed。
+- **底色**：值是颜色的每个 `--a63-surface-*` token，即 page、panel、overlay、muted、control、control-hover、sidebar、sidebar-selected、recessed。
   border-style、gloss、highlight、backdrop 和 texture 类 token 的值是关键字，不是填充。每个底色必须在每个上下文里都能解析，否则测试失败。
   半透明的底色（control-hover 是 80% 不透明的底板）分别叠在 page 和 panel 上计算。
 - **文字**：每个 `--a63-text-*` token 放在每个底色上，下限 4.5:1，有一个例外。按 YZ 的决定（"tertiary 收窄规则"），
@@ -182,6 +194,8 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
   `background(-color)`，以及 `--<p>-foreground` 配 `--<p>…-background`，覆盖组件的默认、hover、active 填充，其中包括主按钮的
   hover 和消息气泡。组件自己用 color-mix 混向 transparent 的填充不测：透出来的是组件的父元素，样式表扫描无法知道。
 - **级差**：在 tertiary 的底色上，`--a63-text-secondary` 的对比度除以 `--a63-text-tertiary` 的对比度。
+- **状态**：hover、高亮或选中填充和它所在的宿主比 OKLab 明度：菜单高亮对弹层、侧栏选中对侧栏、ghost hover 对 page 和 panel、
+  outline hover 对它的静止填充。填充先叠到宿主上再量。
 
 测试会检查每个角色在每个上下文里都被测到。解析不出的 token 记成一条 finding，不会让测试崩溃。
 
@@ -193,6 +207,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | 图形角色 | 3:1 | WCAG 1.4.11 |
 | 禁用态文字对其填充 | 2.5:1 | `contrast.browser.test.ts` |
 | secondary 相对 tertiary | 1.3 | `contrast.browser.test.ts` 里的 placeholder 级差 |
+| 状态填充相对宿主 | OKLab ΔL 0.015 | main 在默认设置下就只有 0.017–0.021（侧栏、outline、菜单），0.03 会让现有外观失败 |
 
 ## 重放的修复
 
@@ -212,6 +227,8 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 | # | 成因 | 配对数 | 上下文数（最多的一对） | 最差值 | 最差的上下文 |
 | --- | --- | --- | --- | --- | --- |
+| 12 | 深色、高 tint 下中性菜单高亮放在弹层上：弹层本身到了底板的 0.32 上限，高亮分不开（单独的菜单 token 会泄漏进嵌套主题） | 1 | 862 | ΔL 0.00 | modern/dark brand=b6 surface=n6 tint=57% |
+| 13 | 壁纸 plate 下 hover 底板上的 danger 边框（浅色）：plate 的 hover 底比它自己的 page 色调暗 0.03 才分得开，danger 边框因此略低于 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
 | 4 | primary 文字和中性选中态，放在 muted、overlay 和菜单底色上 | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
 | 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
 | 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
@@ -227,7 +244,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 | # | 配对 | 改动 | 默认值变化（无 tint、默认品牌） |
 | --- | --- | --- | --- |
-| 1 | hover 和选中底板（`--a63-surface-control-hover`）以及 outline 按钮 hover 填充（`--a63-control-outline-hover-background`）上的文字、边框和状态强调色：29 对，最差 1.48 | 底板仍按 tint 偏向品牌色（YZ 选了「B2」，保留品牌色调），但它的 OKLCH 明度被夹住：浅色不低于 0.94，深色不高于 0.32，terminal 深色不高于 0.24（它的荧光文字随品牌变）。深色 outline 填充（静止 32%、hover 64% 的控件边框色）把边框色的明度上限设为 0.38，hover 仍比静止亮。没人画的 14 对不再在底板上测（见「不在 hover 底板上的配对」）。 | 底板明度：浅色 0.931 → 0.94，深色 0.348 → 0.32，terminal 深色 0.313 → 0.24。深色 outline 填充 0.40 → 0.38（terminal 的荧光填充约 0.5 → 0.38）。 |
+| 1 | hover 和选中底板（`--a63-surface-control-hover`）以及 outline 按钮 hover 填充（`--a63-control-outline-hover-background`）上的文字、边框和状态强调色：29 对，最差 1.48 | 底板仍按 tint 偏向品牌色（YZ 选了「B2」，保留品牌色调），但它的 OKLCH 明度被夹住：浅色不低于 0.94，深色不高于 0.32，terminal 深色不高于 0.24（它的荧光文字随品牌变）。深色 outline 填充（静止 32%、hover 64% 的控件边框色）把边框色的明度上限设为 0.38，hover 仍比静止亮。没人画的 12 对不再在底板上测（见「不在 hover 底板上的配对」）。评审之后，每个状态填充都和宿主分得开（状态配对）：浅色侧栏选中用自己的 token `--a63-surface-sidebar-selected`，比 muted 暗 0.025，muted 低于 0.96 时改成亮 0.025；terminal 深色底板是 page 再暗 0.04；terminal 深色 outline 静止填充是边框色的 16%（hover 仍是 64%）；浅色 outline hover 是四分之三的底板；壁纸 plate 自己设 hover 底板，比它的 page 色调暗 0.03（浅色）或 0.06（深色）。 | 底板明度：浅色 0.931 → 0.94，深色 0.348 → 0.32，terminal 深色低于它的 page。深色 outline 填充 0.40 → 0.38；terminal 荧光静止填充更淡（16%）。着色底面上浅色侧栏选中比 muted 亮。 |
 | 2 | `--a63-border-input` 在所有底色上 | 浅色：随 tint 混向 brand 600（原 500）。深色：step 9 与 step 10 六比四，随 tint 混向 brand 400（原 500）。terminal 深色：荧光色 60% 再加 tint 的五分之一。 | 深色输入框边框 #6e6e6e → #737373：overlay 上 2.81 → 3.03:1，page 上 3.70 → 3.98。 |
 | 3 | `--a63-border-danger`、`--a63-status-success`、`--a63-status-warning` 在 muted 和 page 上 | 浅色 danger 边框：step 600 取 64%（原 62%），再加 0.36 × tint，tint 满时不透明。浅色 warning：按 0.3 × tint 混向 step 700。浅色 success：tint 超过 60% 时切到 step 700（真正的阶跃，`round(up, tint - 60%, 100%)`，整数或小数 tint 都不会落在两档之间；不是渐变：step 600 的亮度刚好在实色填充前景色黑白翻转点之上，渐变会经过翻转点）。 | 浅色 danger 边框透明度 62% → 64%：muted 上 3.02 → 3.11:1，page 上 3.14 → 3.24。 |
 | 9 | `--a63-action-disabled-foreground` 在 `--a63-action-disabled-background` 上 | 按 0.3 × tint 混向 brand 800（浅色）或 brand 100（深色），与 muted 底色同步。 | 无。 |
@@ -235,14 +252,16 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 ## 不在 hover 底板上的配对
 
-YZ（2026-12-07）："c3 选 B2，那 14 组不测，outline 按钮 hover 底色一起修"。这 14 对是 `--a63-text-info`、`--a63-text-success`、
-`--a63-text-warning`、`--a63-status-info`、`--a63-status-success`、`--a63-status-warning` 和 `--a63-border-input` 放在
-`--a63-surface-control-hover` 上，各自叠在 page 和 panel 上（测试里的 `NOT_ON_HOVER_PLATE`）。扫描了 ui-react、inform、widgets、
+YZ（2026-12-07）："c3 选 B2，那 14 组不测，outline 按钮 hover 底色一起修"。评审又找到一处扫描漏掉的：CopyButton 把
+`--a63-status-success`（`copy-button.css`）画在 ghost Button 上，而它的 hover 就是底板。所以 `--a63-status-success` 恢复测量（并且达标），
+剩下 12 对：`--a63-text-info`、`--a63-text-success`、`--a63-text-warning`、`--a63-status-info`、`--a63-status-warning` 和
+`--a63-border-input` 放在 `--a63-surface-control-hover` 上，各自叠在 page 和 panel 上（测试里的 `NOT_ON_HOVER_PLATE`；
+`--a63-surface-sidebar-selected` 上也跳过这六个）。扫描了 ui-react、inform、widgets、
 mdx 的 recipe、contracts、themes、Tailwind 角色、shadcn 兼容层和 `.tsx` 里的 className，底板和 outline hover 填充上都没有它们；
 文件拖放区的 hover 边框是 `--a63-border-input` 混 18% text-primary（`file-dropzone.css`），不是这个 token。默认设置下的 4 个失败
 （modern、aqua、retro 深色的 `border-input`，约 2.6:1；aqua 浅色的 `status-warning`，2.95:1）全在这 14 对里，只有暗到看不出
 hover 的底板才能让它们达标。底板上真正画的、并且守住的：text-primary、text-secondary、text-accent、text-danger、
-`--a63-border-danger`、`--a63-status-danger` 和 focus ring；outline hover 填充上是 text-primary。
+`--a63-border-danger`、`--a63-status-danger`、`--a63-status-success` 和 focus ring；outline hover 填充上是 text-primary。
 
 plate 的 tertiary 也顺带修好了成因 10 在 page 上的部分：它的 30 个上下文全在 plate 下，所以这一对和成因 11 一起离开了测试的 todo。
 成因 10 现在只剩 muted：1 对、9 个上下文、最差 4.49（modern/light brand=b5 surface=n2 tint=2%），没变。

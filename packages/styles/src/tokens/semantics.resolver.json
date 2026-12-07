@@ -502,6 +502,14 @@
                   "$value": "{a63.surface.muted}",
                   "$description": "The sidebar surface (shadcn `sidebar`): the muted surface in light mode and\nthe page surface in dark mode."
                 },
+                "sidebar-selected": {
+                  "$type": "color",
+                  "$value": "{surface.light.4}",
+                  "$extensions": {
+                    "io.atom63.derive": "oklab(from {a63.surface.muted} calc(l - 0.025 + 0.05 * clamp(0, round(up, 0.96 - l, 1), 1)) a b)"
+                  },
+                  "$description": "The selected and hovered row in a sidebar, on the sidebar surface. Light: the muted surface 0.025 darker in OKLab lightness, or 0.025 lighter where the muted surface is below 0.96 (a strong tint), so the row stays apart from the sidebar and its text keeps 4.5:1. Dark: the hover plate."
+                },
                 "recessed": {
                   "$type": "color",
                   "$value": "{a63.surface.muted}",
@@ -612,9 +620,9 @@
                     "$type": "color",
                     "$value": "{a63.surface.control.hover}",
                     "$extensions": {
-                      "io.atom63.derive": "color-mix(in oklab, {a63.surface.control.hover} 50%, transparent)"
+                      "io.atom63.derive": "color-mix(in oklab, {a63.surface.control.hover} 75%, transparent)"
                     },
-                    "$description": "Outline controls: the fill on hover and press."
+                    "$description": "Outline controls: the fill on hover and press. Light: three quarters of the hover plate. Dark: the control border at 64%, its lightness capped at 0.38."
                   },
                   "hover-border": {
                     "$type": "color",
@@ -1139,6 +1147,13 @@
                 "sidebar": {
                   "$type": "color",
                   "$value": "{a63.surface.page}"
+                },
+                "sidebar-selected": {
+                  "$type": "color",
+                  "$value": "{surface.dark.6}",
+                  "$extensions": {
+                    "io.atom63.derive": "oklch(from color-mix( in oklab, {surface.dark.6} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ) min(l, 0.32) c h / 0.8)"
+                  }
                 },
                 "recessed": {
                   "$type": "color",

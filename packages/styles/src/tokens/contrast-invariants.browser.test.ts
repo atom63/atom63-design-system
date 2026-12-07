@@ -45,10 +45,17 @@ import { root } from '../test/apply-styles'
  *             ("hairlines between and around surfaces", public-tier.json) and
  *             --a63-border-control ("decorative edges keep --a63-border-control",
  *             semantics.css).
- *   not on the hover plate  the info, success and warning text and status
- *             accents and --a63-border-input are not measured on
- *             --a63-surface-control-hover: no component draws them there
+ *   not on the hover plate  the info, success and warning text, the info and
+ *             warning status accents and --a63-border-input are not measured
+ *             on --a63-surface-control-hover: no component draws them there
  *             (NOT_ON_HOVER_PLATE, YZ's decision).
+ *   state     a hover, highlight or selection fill stays visibly apart from
+ *             its host (STATES): the menu highlight on the popup, the sidebar
+ *             selection on the sidebar, the ghost hover on the page and the
+ *             panel, the outline hover over its rest fill. OKLab lightness
+ *             differs by FLOOR.state (0.015) or more: main already sits at
+ *             0.017-0.021 at the default settings (sidebar, outline, menu),
+ *             so a 0.03 floor would fail the shipped look.
  *   fill      every <x>-foreground token on its fill, <x> or <x>-background,
  *             and on that fill's states <x>-hover, <x>-active, <x>-pressed:
  *             4.5:1, or 2.5:1 for a disabled label. Foregrounds with no fill
@@ -79,7 +86,7 @@ import { root } from '../test/apply-styles'
  * A token that does not resolve in a context is a finding, never a crash.
  */
 
-const FLOOR = { text: 4.5, graphic: 3, disabled: 2.5, step: 1.3 } as const
+const FLOOR = { text: 4.5, graphic: 3, disabled: 2.5, step: 1.3, state: 0.015 } as const
 
 type Entry = { cssVar: string; type: string; value: string; scope?: string }
 const entries = manifest.entries as Entry[]
@@ -128,19 +135,21 @@ const TERTIARY_SURFACES = [
   '--a63-surface-muted',
 ]
 /* Roles no component draws on the hover plate, so they are not measured there, by YZ's decision
-   ("那 14 组不测", 2026-12-07): each over the page and over the panel, 14 pairs. A scan of the
-   ui-react, inform, widgets and mdx recipes, the contracts, themes, Tailwind roles and className
-   strings found none of them on --a63-surface-control-hover or on the outline hover fill
-   (--a63-control-outline-hover-background, which carries only text-primary); the file dropzone mixes
-   border-input with text-primary instead. Status text and accents sit on the plain surfaces and
-   their own washes. Evidence: docs/design-system/audits/contrast-invariants.md, "Not on the plate". */
-const HOVER_PLATE = '--a63-surface-control-hover'
+   ("那 14 组不测", 2026-12-07), less the two status-success pairs: each over the page and over the
+   panel, 12 pairs. A scan of the ui-react, inform, widgets and mdx recipes, the contracts, themes,
+   Tailwind roles and className strings found none of them on --a63-surface-control-hover or on the
+   outline hover fill (--a63-control-outline-hover-background, which carries only text-primary); the
+   file dropzone mixes border-input with text-primary instead. --a63-status-success stays measured:
+   CopyButton draws its copied check in it (copy-button.css) on a ghost Button, whose hover fill is
+   the plate (button.css), and the check shows while the pointer is still on the button; the scan
+   had missed it. Evidence: docs/design-system/audits/contrast-invariants.md, "Not on the hover plate". */
+/* The sidebar's selected row is the same role, on the sidebar's own fill. */
+const HOVER_PLATES = ['--a63-surface-control-hover', '--a63-surface-sidebar-selected']
 const NOT_ON_HOVER_PLATE = [
   '--a63-text-info',
   '--a63-text-success',
   '--a63-text-warning',
   '--a63-status-info',
-  '--a63-status-success',
   '--a63-status-warning',
   '--a63-border-input',
 ]
@@ -148,7 +157,7 @@ const surfacesFor = (fg: string) =>
   (fg === '--a63-text-tertiary'
     ? SURFACES.filter(s => TERTIARY_SURFACES.includes(s))
     : SURFACES
-  ).filter(s => !(s === HOVER_PLATE && NOT_ON_HOVER_PLATE.includes(fg)))
+  ).filter(s => !(HOVER_PLATES.includes(s) && NOT_ON_HOVER_PLATE.includes(fg)))
 
 /* Foregrounds with no fill token of their own, and where they sit instead. */
 const UNPAIRED: Record<string, string> = {
@@ -245,6 +254,56 @@ function recipePairs(): RecipePair[] {
 }
 const RECIPES = recipePairs()
 
+/* State fills: a hover, highlight or selection fill must stay visibly apart from what it rests on,
+   or the state vanishes. Each is composited over its host and compared with the host's own colour
+   (or, for the outline button, with its rest fill on the same host), in OKLab lightness. */
+interface StatePair {
+  name: string
+  fill: string
+  rest: string
+  host: string
+}
+const PLATE_FILL = 'var(--a63-surface-control-hover)'
+const MENU_POPUP = 'var(--a63-menu-popup-background, var(--a63-surface-overlay))'
+const STATES: StatePair[] = [
+  {
+    name: 'menu highlight on the menu popup',
+    fill: 'var(--a63-menu-highlight-background, var(--a63-surface-control-hover))',
+    rest: 'transparent',
+    host: MENU_POPUP,
+  },
+  {
+    name: 'sidebar selection on the sidebar',
+    fill: 'var(--a63-surface-sidebar-selected)',
+    rest: 'transparent',
+    host: 'var(--a63-surface-sidebar)',
+  },
+  {
+    name: 'ghost hover on the page',
+    fill: PLATE_FILL,
+    rest: 'transparent',
+    host: 'var(--a63-surface-page)',
+  },
+  {
+    name: 'ghost hover on the panel',
+    fill: PLATE_FILL,
+    rest: 'transparent',
+    host: 'var(--a63-surface-panel)',
+  },
+  {
+    name: 'outline hover over its rest fill, on the panel',
+    fill: 'var(--a63-control-outline-hover-background)',
+    rest: 'var(--a63-control-outline-background)',
+    host: 'var(--a63-surface-panel)',
+  },
+  {
+    name: 'outline hover over its rest fill, on the page',
+    fill: 'var(--a63-control-outline-hover-background)',
+    rest: 'var(--a63-control-outline-background)',
+    host: 'var(--a63-surface-page)',
+  },
+]
+
 /* Counterexamples, one row per cause. Each pair: the contexts it breaks in (count
    and fingerprint) and the worst ratio, measured on this commit. */
 interface Pinned {
@@ -258,6 +317,35 @@ interface Cause {
   pairs: Record<string, Pinned>
 }
 const CAUSES: Cause[] = [
+  {
+    cause:
+      'the neutral menu highlight on the popup in dark at a high surface tint: the popup itself reaches the 0.32 cap of the hover plate, so the highlight (the plate) cannot sit apart from it; a per-menu token would leak into nested themes',
+    worst: '0.00 at modern/dark brand=b6 surface=n6 tint=57%',
+    pairs: {
+      'state menu highlight on the menu popup: ΔL < 0.015': {
+        contexts: 862,
+        fingerprint: 'f57c6cc7',
+        worst: 0,
+      },
+    },
+  },
+  {
+    cause:
+      "the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the scope's own page tone, which is free, so it stays apart from the page, and the translucent danger border falls just under 3:1 on it",
+    worst: '2.95 at modern/light brand=auto surface=- tint=0% plate',
+    pairs: {
+      '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
+        contexts: 8,
+        fingerprint: 'df95d755',
+        worst: 2.95,
+      },
+      '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
+        contexts: 4,
+        fingerprint: 'a5c41acd',
+        worst: 2.98,
+      },
+    },
+  },
   {
     cause: 'the primary text and the neutral selection on the muted, overlay and menu fills',
     worst: '3.90 at terminal/dark brand=b3 surface=- tint=98%',
@@ -422,6 +510,14 @@ function contrast(fg: Rgb, bg: Rgb): number {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
 }
 const OPAQUE = 0.98
+/* OKLab lightness of an opaque colour. */
+function oklabL({ r, g, b }: Rgb): number {
+  const [lr, lg, lb] = [r, g, b].map(linear) as [number, number, number]
+  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb)
+  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb)
+  const s2 = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb)
+  return 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s2
+}
 
 // ---------------------------------------------------------------------------
 
@@ -544,7 +640,7 @@ async function load(): Promise<Loaded> {
 
 // ---------------------------------------------------------------------------
 
-type Kind = 'surface' | 'text' | 'graphic' | 'fill' | 'recipe' | 'step'
+type Kind = 'surface' | 'text' | 'graphic' | 'fill' | 'recipe' | 'step' | 'state'
 interface Finding {
   key: string
   kind: Kind
@@ -603,6 +699,7 @@ beforeAll(async () => {
     '--a63-surface-panel',
     ...FILLS.flatMap(p => [p.fg, p.bg]),
     ...RECIPES.flatMap(p => [p.fg, p.bg]),
+    ...STATES.flatMap(p => [p.fill, p.rest, p.host]),
   ])
   const probes = [...expressions].map(expr => {
     const probe = document.createElement('i')
@@ -678,6 +775,19 @@ beforeAll(async () => {
       for (const bg of surfacesFor(fg)) measure('graphic', fg, bg, FLOOR.graphic)
     for (const { fg, bg, floor } of FILLS) measure('fill', fg, bg, floor)
     for (const { fg, bg, floor } of RECIPES) measure('recipe', fg, bg, floor)
+    for (const { name, fill, rest, host } of STATES) {
+      const on = get('state', fill)
+      const off = get('state', rest)
+      const under = get('state', host)
+      if (!on || !off || !under) continue
+      const base = under.a >= OPAQUE || !page ? under : over(under, page)
+      let seen = measured.get(`state ${name}`)
+      if (!seen) measured.set(`state ${name}`, (seen = new Set()))
+      if (inDomain) seen.add(index)
+      const delta = Math.abs(oklabL(over(on, base)) - oklabL(over(off, base)))
+      if (delta < FLOOR.state)
+        note(`state ${name}: ΔL < ${FLOOR.state}`, 'state', name, index, delta, where)
+    }
 
     const secondary = get('step', '--a63-text-secondary')
     const tertiary = get('step', '--a63-text-tertiary')
@@ -779,6 +889,7 @@ describe('contrast invariants: the domain', () => {
       '--a63-surface-panel',
       '--a63-surface-recessed',
       '--a63-surface-sidebar',
+      '--a63-surface-sidebar-selected',
     ])
     const out = [...findings.values()].filter(f => f.kind === 'surface').map(describeFinding)
     expect(out, out.join('\n')).toEqual([])
@@ -790,6 +901,7 @@ describe('contrast invariants: the domain', () => {
       ...GRAPHIC.map(fg => ['graphic', fg] as [Kind, string]),
       ...FILLS.map(p => ['fill', p.fg] as [Kind, string]),
       ...RECIPES.map(p => ['recipe', p.fg] as [Kind, string]),
+      ...STATES.map(p => ['state', p.name] as [Kind, string]),
     ]
     const missing = roles
       .map(([kind, fg]) => [`${kind} ${fg}`, measured.get(`${kind} ${fg}`)?.size ?? 0] as const)
@@ -823,7 +935,7 @@ describe('contrast invariants: the domain', () => {
 })
 
 describe('contrast invariants: every role meets its floor', () => {
-  for (const kind of ['text', 'graphic', 'fill', 'recipe', 'step'] as const) {
+  for (const kind of ['text', 'graphic', 'fill', 'recipe', 'step', 'state'] as const) {
     it(`${kind} pairs hold across the domain, apart from the pinned causes`, () => {
       const out = drift(f => f.kind === kind, kind)
       expect(out, out.join('\n')).toEqual([])

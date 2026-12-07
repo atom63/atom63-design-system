@@ -26,7 +26,6 @@
       "--a63-action-control-shadow-flat",
       "--a63-action-control-text-shadow",
       "--a63-action-disabled-border",
-      "--a63-control-outline-background",
       "--a63-control-outline-hover-border",
       "--a63-control-shadow-flat",
       "--a63-elevation-4",
@@ -4387,7 +4386,11 @@
         "data-a63-surface": "n4"
       }
     ],
-    "tokens": ["--a63-segment-foreground", "--a63-surface-control-hover"]
+    "tokens": [
+      "--a63-segment-foreground",
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
+    ]
   },
   {
     "root": {
@@ -4680,7 +4683,7 @@
         "data-a63-font": "sans"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -4697,7 +4700,7 @@
         "data-a63-font": "mono"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -4741,7 +4744,8 @@
       "--a63-control-outline-hover-background",
       "--a63-surface-control-hover",
       "--a63-surface-recessed",
-      "--a63-surface-sidebar"
+      "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -4934,7 +4938,8 @@
       "--a63-control-outline-hover-background",
       "--a63-surface-control-hover",
       "--a63-surface-recessed",
-      "--a63-surface-sidebar"
+      "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -4949,7 +4954,11 @@
         "data-a63-theme": "aqua"
       }
     ],
-    "tokens": ["--a63-control-outline-hover-background", "--a63-surface-control-hover"]
+    "tokens": [
+      "--a63-control-outline-hover-background",
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
+    ]
   },
   {
     "root": {},
@@ -5152,7 +5161,7 @@
         "data-a63-surface": "n1"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -5164,7 +5173,11 @@
         "data-a63-surface": "n6"
       }
     ],
-    "tokens": ["--a63-segment-foreground", "--a63-surface-control-hover"]
+    "tokens": [
+      "--a63-segment-foreground",
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
+    ]
   },
   {
     "root": {
@@ -5180,7 +5193,8 @@
       "--a63-control-outline-hover-background",
       "--a63-surface-control-hover",
       "--a63-surface-recessed",
-      "--a63-surface-sidebar"
+      "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -5197,7 +5211,8 @@
       "--a63-control-outline-hover-background",
       "--a63-surface-control-hover",
       "--a63-surface-recessed",
-      "--a63-surface-sidebar"
+      "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -5407,7 +5422,11 @@
         "data-a63-surface": "n2"
       }
     ],
-    "tokens": ["--a63-segment-foreground", "--a63-surface-control-hover"]
+    "tokens": [
+      "--a63-segment-foreground",
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
+    ]
   },
   {
     "root": {
@@ -5431,7 +5450,11 @@
         "data-a63-theme": "aqua"
       }
     ],
-    "tokens": ["--a63-control-outline-hover-background", "--a63-surface-control-hover"]
+    "tokens": [
+      "--a63-control-outline-hover-background",
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
+    ]
   },
   {
     "root": {
@@ -5684,7 +5707,8 @@
       "--a63-segment-selected-background",
       "--a63-surface-control-hover",
       "--a63-surface-recessed",
-      "--a63-surface-sidebar"
+      "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -5758,6 +5782,7 @@
       "--a63-surface-panel",
       "--a63-surface-recessed",
       "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected",
       "--a63-weather-background-color",
       "--a63-weather-background-image",
       "--a63-weather-divider-color",
@@ -5991,7 +6016,7 @@
         "data-a63-surface": "n1"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -6005,7 +6030,7 @@
         "data-a63-surface": "n2"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -6023,7 +6048,8 @@
       "--a63-control-outline-hover-background",
       "--a63-surface-control-hover",
       "--a63-surface-recessed",
-      "--a63-surface-sidebar"
+      "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -6238,7 +6264,11 @@
         "data-a63-surface": "n3"
       }
     ],
-    "tokens": ["--a63-segment-foreground", "--a63-surface-control-hover"]
+    "tokens": [
+      "--a63-segment-foreground",
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
+    ]
   },
   {
     "root": {
@@ -6454,6 +6484,7 @@
       "--a63-surface-control-hover",
       "--a63-surface-recessed",
       "--a63-surface-sidebar",
+      "--a63-surface-sidebar-selected",
       "--a63-weather-divider-color",
       "--a63-weather-foreground",
       "--a63-weather-muted-foreground",
@@ -7788,7 +7819,7 @@
         "data-a63-brand": "auto"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -7803,7 +7834,8 @@
     "tokens": [
       "--a63-segment-background",
       "--a63-segment-track-background",
-      "--a63-surface-control-hover"
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -7912,7 +7944,7 @@
         "data-a63-brand": "auto"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {},
@@ -7927,7 +7959,7 @@
         "data-a63-brand": "b6"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -8426,7 +8458,7 @@
         "data-a63-surface": "n5"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -8477,7 +8509,7 @@
         "data-a63-surface": "n5"
       }
     ],
-    "tokens": ["--a63-surface-control-hover"]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -8492,7 +8524,11 @@
         "data-a63-surface": "n5"
       }
     ],
-    "tokens": ["--a63-segment-foreground", "--a63-surface-control-hover"]
+    "tokens": [
+      "--a63-segment-foreground",
+      "--a63-surface-control-hover",
+      "--a63-surface-sidebar-selected"
+    ]
   },
   {
     "root": {
