@@ -31,6 +31,7 @@ git add -A && git commit -qm init && git remote add origin "$tmp/remote.git" && 
 git worktree add -q -b fix-a .claude/worktrees/fix-a
 (cd .claude/worktrees/fix-a && echo a > a.txt && git add a.txt && git commit -qm "Add a")
 land=docs/harness/bin/run-land
+echo draft > notes-draft.md   # an untracked file in the main checkout must not block a land
 
 out=$(sh "$land" --finish fix-a 2>&1) && fail "--finish before a PR exists should refuse"
 out=$(sh "$land" fix-a 2>&1) || fail "land should open a PR: $out"
