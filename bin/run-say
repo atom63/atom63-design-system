@@ -1,0 +1,80 @@
+#!/bin/sh
+# Send a message to another session, as you: pick a live agent terminal from a numbered list (or name it), type
+# the message, and it's pasted there as `User: <message>` and submitted.
+# Usage: run-say [--all] [--now] [<terminal> [<message>...]]
+#   No <terminal>: lists the live agent terminals (name, agent, branch label, status); answer with a number or a
+#   terminal name. No <message>: asks for one line. Your own terminal is never listed.
+#   --all  also list plain terminals (shells, scripts), not only agents.
+#   --now  don't wait for a working session to stop first (Claude Code queues a message typed while it works).
+#   A session waiting on a dialog (a permission or trust prompt) is refused, never typed into: attach with
+#   `hc attach <terminal>` and answer it yourself.
+# For a person at the keyboard. A lead agent talks to its panes with `hc send` directly (skill/lead/SKILL.md).
+set -eu
+. "$(dirname "$0")/_lib.sh"
+need_hc
+all="" now=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --all) all=1; shift ;;
+    --now) now=1; shift ;;
+    -h|--help) sed -n '2,11s/^# \{0,1\}//p' "$0"; exit 0 ;;
+    --) shift; break ;;
+    -*) die "unknown option $1 (run-say --help)" ;;
+    *) break ;;
+  esac
+done
+tab=$(printf '\t')
+self=${HC_TERMINAL_ID:-}
+
+# Live terminals, one per line: address <tab> name <tab> agent <tab> status <tab> branch label.
+targets() {
+  ls_out=$("$HC" ls --json 2>&1) || die "hc ls failed: $ls_out"
+  printf '%s' "$ls_out" | tr '{' '\n' | grep '"state":"live"' | while IFS= read -r rec; do
+    a=$(printf '%s' "$rec" | sed -n 's/.*"address":"\([^"]*\)".*/\1/p')
+    [ -n "$a" ] && [ "$a" != "$self" ] || continue
+    s=$(printf '%s' "$rec" | sed -n 's/.*"status":"\([^"]*\)".*/\1/p')
+    [ -n "$all" ] || [ -n "$s" ] || continue
+    n=$(printf '%s' "$rec" | sed -n 's/.*"name":"\([^"]*\)".*/\1/p')
+    g=$(printf '%s' "$rec" | sed -n 's/.*"agent":"\([^"]*\)".*/\1/p')
+    b=$("$HC" get "$a" --json 2>/dev/null | sed -n 's/.*"labels":{[^}]*"branch":"\([^"]*\)".*/\1/p')
+    printf '%s\t%s\t%s\t%s\t%s\n' "$a" "${n:--}" "${g:--}" "${s:--}" "${b:--}"
+  done
+}
+
+t=${1:-}
+[ $# -gt 0 ] && shift
+if [ -z "$t" ]; then
+  list=$(targets)
+  [ -n "$list" ] || die "no other live agent terminals (run-say --all lists plain ones too)"
+  printf '%s\n' "$list" | awk -F"$tab" 'BEGIN { printf "  %-3s %-6s %-14s %-12s %-28s %s\n", "#", "TERM", "NAME", "AGENT", "BRANCH", "STATUS" }
+    { printf "  %-3s %-6s %-14s %-12s %-28s %s\n", NR, $1, $2, $3, $5, $4 }'
+  printf 'to (number or terminal): '
+  IFS= read -r pick || die "no answer"
+  case "$pick" in
+    ''|*[!0-9]*) t=$pick ;;
+    *) t=$(printf '%s\n' "$list" | sed -n "${pick}p" | cut -f1); [ -n "$t" ] || die "no row $pick" ;;
+  esac
+fi
+[ "$t" != "$self" ] || die "$t is this terminal"
+state=$(hc_state "$t") || die "can't tell whether $t is running"
+[ "$state" = live ] || die "$t isn't a live terminal ($state)"
+
+msg="$*"
+if [ -z "$msg" ]; then
+  printf 'message to %s: ' "$t"
+  IFS= read -r msg || die "no message"
+fi
+[ -n "$msg" ] || die "empty message; nothing sent"
+
+st=$(hc_status "$t")
+if [ "$st" = blocked ]; then
+  die "$t is waiting on a dialog: answer it yourself (hc attach $t, ctrl+\\ to come back); nothing sent"
+fi
+if [ "$st" = working ] && [ -z "$now" ]; then
+  say "$t is working; waiting for it to stop (ctrl+c to cancel, --now to send anyway)..."
+  "$HC" wait "$t" >/dev/null 2>&1 || true
+fi
+# hc send itself refuses to type into a dialog (no --force here) and waits for a person's unfinished draft. The
+# `User:` prefix lets a pane file it as the user steering (templates/pane-rules.md, Steers), not as the lead.
+out=$("$HC" send "$t" "User: $msg" 2>&1) || die "not sent to $t: $out"
+say "sent to $t"

@@ -1,0 +1,177 @@
+#!/bin/sh
+# End-to-end check of the mechanics in a throwaway repository (yours isn't touched): start a pane with run-pane,
+# wait for it in Herdr, read its status line, check that run-land refuses a live pane, a wrong SHA, an
+# untracked file, a failing check, a land already in progress and main moving during the check, resume a pane, find terminals on the board, land it and confirm main has its commit,
+# then land a non-pane branch (lead/x) only once no live terminal is on it. The pane runs a shell script, not
+# Claude, so it costs nothing. Usage: run-smoke
+set -eu
+. "$(dirname "$0")/_lib.sh"
+need_hc
+need_herdr_terminal
+src=$HARNESS_DIR
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/harness-smoke.XXXXXX")
+rand=$(od -An -N4 -tx4 /dev/urandom | tr -d ' \n')
+name="smoke-$rand"
+addr="" made=""
+cleanup() {
+  for a in $made; do "$HC" kill "$a" >/dev/null 2>&1 || true; "$HC" rm "$a" >/dev/null 2>&1 || true; done
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
+[ "$(hc_state "$name")" = absent ] || die "a terminal named $name already exists"
+repo="$tmp/repo"
+mkdir -p "$repo" && cd "$repo"
+git init -q -b main && git config user.email smoke@example.com && git config user.name smoke
+mkdir -p docs/runs .claude/skills && echo "pane rules" > docs/runs/_common.md
+printf '/.runs/\nTASK.md\n/.claude/worktrees/\n' > .gitignore
+# The kit may be its own checkout (it has a .git): copy its files only, or the copy becomes a nested repo.
+mkdir -p docs/harness && (cd "$src" && tar cf - --exclude=.git .) | (cd docs/harness && tar xf -)
+cp -R docs/harness/skill/lead .claude/skills/lead
+cat > .harness.conf <<CONF
+HARNESS_CHECK='! grep -q CHECK-FAIL TASK.md && { ! grep -q MOVE-MAIN TASK.md || git -C "\$(git worktree list --porcelain | sed -n "1s/^worktree //p")" -c user.email=s@example.com -c user.name=s commit -q --allow-empty -m moved; }'
+HARNESS_SETUP=""
+HARNESS_AFTER_LAND=""
+HARNESS_DEPS_PATTERN='^\$'
+HARNESS_WORKTREES=".claude/worktrees"
+HARNESS_RUNS=".runs"
+HARNESS_MODEL="none"
+HARNESS_MAIN="main"
+HARNESS_USER_FILES=""
+HARNESS_DECISIONS=""
+HARNESS_ROADMAP=""
+HARNESS_PUSH_URL="$tmp/remote.git"
+CONF
+git add -A && git commit -qm init
+# A bare repository stands in for the shared remote that a second machine also lands on.
+git init -q --bare --initial-branch=main "$tmp/remote.git" && git push -q "$tmp/remote.git" main
+mkdir -p .runs/smoke && echo "# Task: $name" > ".runs/smoke/$name.task.md"
+
+say "1/5 doctor"
+# Not this machine's Herdr app: which mods are installed here is no part of the mechanics under test.
+HERDR_APP_HOME="$tmp/no-app" docs/harness/bin/run-doctor >/dev/null || { HERDR_APP_HOME="$tmp/no-app" docs/harness/bin/run-doctor; die "doctor failed in the throwaway repo"; }
+say "2/5 run-pane"
+out=$(docs/harness/bin/run-pane smoke "$name" --cmd 'echo hello > smoke.txt && git add smoke.txt && git commit -qm smoke && echo "READY: $(git rev-parse --short HEAD)" && sleep 120')
+say "    $out"
+addr=$(printf '%s' "$out" | sed -n "s/^pane $name: \([^ ]*\).*/\1/p")
+[ -n "$addr" ] || die "run-pane gave no address"
+made="$made $addr"
+# hc wait --output can return before the line lands (seen once), so poll the screen, bounded.
+"$HC" wait "$addr" --output READY --timeout 60 >/dev/null || true
+sha=""
+for i in $(seq 1 30); do
+  sha=$("$HC" read "$addr" | grep -o 'READY: [0-9a-f]*' | tail -n 1 | sed 's/READY: //')
+  [ -n "$sha" ] && break
+  sleep 1
+done
+[ -n "$sha" ] || { "$HC" read "$addr" | tail -n 15; die "no READY line from the pane"; }
+say "    run-board: a hand-started session found by its branch= label, an unlabelled one listed as unclaimed"
+git worktree add -q ".claude/worktrees/$name-b" -b "$name-b" main
+out=$("$HC" run --bg --json --label "branch=$name-b" -- sh -c 'sleep 120'); lab=$(printf '%s' "$out" | sed -n 's/.*"address":"\([^"]*\)".*/\1/p'); made="$made $lab"
+out=$("$HC" run --bg --json -- sh -c 'sleep 120'); stray=$(printf '%s' "$out" | sed -n 's/.*"address":"\([^"]*\)".*/\1/p'); made="$made $stray"
+[ -n "$lab" ] && [ -n "$stray" ] || die "couldn't start the board's test terminals"
+board=$(HARNESS_BOARD_AGENTS="sh" docs/harness/bin/run-board)
+printf '%s\n' "$board" | grep -q "■ $name-b .*herdr: $lab live" || { printf '%s\n' "$board"; die "run-board didn't find $lab by its branch= label"; }
+printf '%s\n' "$board" | sed -n '/no worktree claims/,$p' | grep -q "^  $stray " || { printf '%s\n' "$board"; die "run-board didn't list unclaimed $stray"; }
+printf '%s\n' "$board" | sed -n '/no worktree claims/,$p' | grep -q "^  $lab " && die "run-board listed claimed $lab as unclaimed"
+"$HC" kill "$lab" >/dev/null; "$HC" kill "$stray" >/dev/null
+git worktree remove ".claude/worktrees/$name-b" && git branch -q -D "$name-b"
+say "    ok"
+out=$("$HC" run --bg --json --name "$name-say" -- sh -c 'while IFS= read -r l; do echo "got:$l"; done')
+say_t=$(printf '%s' "$out" | sed -n 's/.*"address":"\([^"]*\)".*/\1/p'); made="$made $say_t"
+printf '%s\nfrom the picker\n' "$name-say" | docs/harness/bin/run-say --all >/dev/null
+docs/harness/bin/run-say "$say_t" direct words >/dev/null
+i=0; until [ "$("$HC" read "$say_t" | grep -c '^got:User: ')" = 2 ] || [ $i -ge 20 ]; do sleep 0.5; i=$((i + 1)); done
+"$HC" read "$say_t" | grep -q '^got:User: from the picker$' && "$HC" read "$say_t" | grep -q '^got:User: direct words$' \
+  || die "run-say didn't deliver both messages: $("$HC" read "$say_t")"
+say "    run-say: picked by name and sent directly, both arrived as User: …"
+say "3/5 run-land refuses what it must"
+if docs/harness/bin/run-land "$name" "$sha" 2>/dev/null; then die "landed under a live pane"; fi
+"$HC" kill "$addr" >/dev/null
+if docs/harness/bin/run-land "$name" 0000000 2>/dev/null; then die "landed a SHA that isn't the head"; fi
+echo stray > ".claude/worktrees/$name/stray.txt"
+if docs/harness/bin/run-land "$name" "$sha" 2>/dev/null; then die "landed over an untracked file"; fi
+rm ".claude/worktrees/$name/stray.txt"
+# The check fails while the (ignored) TASK.md says CHECK-FAIL: a failure that leaves both checkouts clean, so
+# only the check can be what refuses.
+echo CHECK-FAIL >> ".claude/worktrees/$name/TASK.md"
+out=$(docs/harness/bin/run-land "$name" "$sha" 2>&1) && die "landed with a failing check"
+printf '%s' "$out" | grep -q "the check failed" || die "run-land refused for another reason: $out"
+sed -i.bak '/CHECK-FAIL/d' ".claude/worktrees/$name/TASK.md" && rm -f ".claude/worktrees/$name/TASK.md.bak"
+# A land in progress elsewhere (its pid is alive) holds the lock; a gone one's lock is cleared.
+lock="$repo/.git/run-land.lock"
+mkdir "$lock" && echo "$$ other-branch" > "$lock/owner"
+out=$(docs/harness/bin/run-land "$name" "$sha" 2>&1) && die "landed while another land held the lock"
+printf '%s' "$out" | grep -q "another run-land is landing other-branch" || die "run-land refused for another reason: $out"
+sh -c 'exit 0' & gone=$!; wait $gone
+echo "$gone other-branch" > "$lock/owner"
+echo CHECK-FAIL >> ".claude/worktrees/$name/TASK.md"
+out=$(docs/harness/bin/run-land "$name" "$sha" 2>&1) && die "landed with a failing check"
+printf '%s' "$out" | grep -q "the check failed" || die "a stale lock wasn't cleared: $out"
+[ ! -e "$lock" ] || die "run-land left its lock behind"
+sed -i.bak '/CHECK-FAIL/d' ".claude/worktrees/$name/TASK.md" && rm -f ".claude/worktrees/$name/TASK.md.bak"
+say "    live pane, wrong SHA, untracked file, failing check, another land in progress: all refused"
+out=$(docs/harness/bin/run-pane --resume smoke "$name" --cmd 'echo "RESUMED: $(git rev-parse --short HEAD)"')
+addr=$(printf '%s' "$out" | sed -n "s/^pane $name: \([^ ]*\).*/\1/p")
+[ -n "$addr" ] || die "run-pane --resume gave no address"
+made="$made $addr"
+"$HC" wait "$addr" --timeout 60 >/dev/null || true
+ok_resume=0
+for i in $(seq 1 30); do "$HC" read "$addr" | grep -q "RESUMED: $sha" && { ok_resume=1; break; }; sleep 1; done
+[ $ok_resume = 1 ] || die "--resume didn't relaunch in the same worktree"
+say "    --resume relaunched in the same worktree: ok"
+say "    another machine lands first: run-land refuses until main is pulled and the branch rebased"
+git clone -q "$tmp/remote.git" "$tmp/other"
+( cd "$tmp/other" && echo other > other.txt && git add other.txt && git -c user.email=o@example.com -c user.name=other commit -qm other && git push -q origin main )
+out=$(docs/harness/bin/run-land "$name" 2>&1) && die "landed while the remote was ahead"
+printf '%s' "$out" | grep -q "that this main lacks" || die "run-land refused for another reason: $out"
+git pull -q --ff-only "$tmp/remote.git" main
+git -C ".claude/worktrees/$name" -c user.email=smoke@example.com -c user.name=smoke rebase -q main
+sha=$(git -C ".claude/worktrees/$name" rev-parse --short HEAD)
+# Main moves while the check runs (here the check itself commits to main, standing in for another session).
+echo MOVE-MAIN >> ".claude/worktrees/$name/TASK.md"
+out=$(docs/harness/bin/run-land "$name" "$sha" 2>&1) && die "landed after main moved during the check"
+printf '%s' "$out" | grep -q "moved while the check ran" || die "run-land refused for another reason: $out"
+sed -i.bak '/MOVE-MAIN/d' ".claude/worktrees/$name/TASK.md" && rm -f ".claude/worktrees/$name/TASK.md.bak"
+git -C ".claude/worktrees/$name" -c user.email=smoke@example.com -c user.name=smoke rebase -q main
+sha=$(git -C ".claude/worktrees/$name" rev-parse --short HEAD)
+say "    main moved during the check: refused"
+say "4/5 run-land (after the pull and rebase; pushes to the remote)"
+docs/harness/bin/run-land "$name" "$sha"
+[ "$(git -C "$tmp/remote.git" rev-parse --short main)" = "$sha" ] || die "the remote's main isn't at $sha after the land"
+[ -f other.txt ] || die "the other machine's commit is missing from main"
+say "5/5 main has the pane's commit, the worktree and branch are gone"
+[ "$(git rev-parse --short HEAD)" = "$sha" ] && [ -f smoke.txt ] || die "main isn't at $sha"
+[ ! -e ".claude/worktrees/$name" ] || die "worktree still there"
+git show-ref --verify --quiet "refs/heads/$name" && die "branch still there"
+say "    a branch that isn't a pane name (lead/x): refused while a terminal on it is live, landed once it's gone"
+lb="lead/$name" lt="$name-lead"
+git worktree add -q ".claude/worktrees/$lt" -b "$lb" main
+echo lead > ".claude/worktrees/$lt/lead.txt"
+git -C ".claude/worktrees/$lt" add lead.txt
+git -C ".claude/worktrees/$lt" -c user.email=smoke@example.com -c user.name=smoke commit -q -m lead
+"$HC" run --bg --outlive-parent --name "$lt" --cwd "$repo" --label "branch=$lb" -- sleep 300 >/dev/null
+made="$made $lt"
+out=$(docs/harness/bin/run-land "$lb" 2>&1) && die "landed $lb under a live terminal"
+printf '%s' "$out" | grep -q "still live" || die "run-land refused $lb for another reason: $out"
+"$HC" kill "$lt" >/dev/null
+docs/harness/bin/run-land "$lb" >/dev/null
+[ -f lead.txt ] || die "main lacks $lb's commit"
+# The Herdr app pieces (optional): the inbox format and the patches, and the mods load. Checked from a copy, as
+# `herdr-app check` writes type files into the folder it checks.
+if command -v node >/dev/null 2>&1; then
+  node --test "$src/herdr-app/lead-inbox/inbox.test.js" "$src/herdr-app/install/patch.test.mjs" "$src/herdr-app/install/install.test.mjs" >"$tmp/node-test.log" 2>&1 \
+    || die "herdr-app tests failed: $(tail -n 20 "$tmp/node-test.log")"
+  say "    herdr-app: the inbox format, the Herdr patches and the installer pass their tests"
+  node --test "$src/hooks/guard.test.mjs" >"$tmp/guard-test.log" 2>&1 || die "guard tests failed: $(tail -n 20 "$tmp/guard-test.log")"
+  # The hook as Claude Code runs it, here: the main checkout and the worktree folder come from .harness.conf.
+  guard() { printf '{"tool_name":"Bash","tool_input":{"command":"%s"},"cwd":"%s"}' "$1" "$repo" | CLAUDE_PROJECT_DIR="$repo" docs/harness/bin/run-guard 2>/dev/null; }
+  guard 'hc wait --children any &' && die "run-guard let a backgrounded hc wait through"
+  guard 'cd .claude/worktrees/x' && die "run-guard let the lead cd into a worktree"
+  guard 'git status' || die "run-guard refused git status"
+  say "    run-guard: refuses a backgrounded hc wait and the lead's cd into a worktree, allows the rest"
+fi
+if command -v herdr-app >/dev/null 2>&1; then
+  for m in lead-inbox say; do herdr-app check "docs/harness/herdr-app/$m" >/dev/null 2>&1 || die "herdr-app check $m failed"; done
+  say "    herdr-app check: lead-inbox and say load"
+fi
+say "smoke: ok"
