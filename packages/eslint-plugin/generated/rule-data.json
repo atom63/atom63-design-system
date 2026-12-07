@@ -425,6 +425,7 @@
     "--a63-surface-recessed",
     "--a63-surface-shadow",
     "--a63-surface-sidebar",
+    "--a63-surface-sidebar-selected",
     "--a63-surface-texture-blend",
     "--a63-surface-texture-image",
     "--a63-surface-tint",
@@ -2685,6 +2686,9 @@
       "tier": "internal"
     },
     "--a63-surface-sidebar": {
+      "tier": "internal"
+    },
+    "--a63-surface-sidebar-selected": {
       "tier": "internal"
     },
     "--a63-surface-texture-blend": {
