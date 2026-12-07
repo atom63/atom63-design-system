@@ -2,9 +2,10 @@
 
 Every text and graphic role meets its contrast floor on everything it may sit on, in every
 combination of the axes that change colour. Held by
-`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07. No token
-value was changed. The counterexamples are grouped by cause; each cause is an `it.todo` in the test
-and a row below. A colour change is YZ's call.
+`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07. The
+counterexamples are grouped by cause; each cause is an `it.todo` in the test and a row below. A
+colour change is YZ's call: causes 2, 3 and 9, and cause 11 outside the plate, were fixed on
+2026-12-07 (see Fixed).
 
 ## Domain
 
@@ -87,39 +88,53 @@ so the rows below stay true.
 
 | # | Cause | Pairs | Contexts (largest pair) | Worst | Worst context |
 | --- | --- | --- | --- | --- | --- |
-| 1 | text, borders and status accents on the hover and selection plates (--a63-surface-control-hover, the outline button's hover fill) | 29 | 50373 | 1.48 | aqua/dark brand=b3 surface=n2 tint=100% |
-| 2 | --a63-border-input, which mixes toward brand 500 with the tint, under 3:1 on every surface | 7 | 9439 | 2.28 | modern/light brand=b2 surface=- tint=99% |
-| 3 | the danger border and the success and warning accents under 3:1 on the muted fill, and the danger border on the page | 10 | 19904 | 2.53 | modern/light brand=b6 surface=- tint=99% |
+| 1 | text, borders and status accents on the hover and selection plates (--a63-surface-control-hover, the outline button's hover fill) | 29 | 23661 | 1.48 | aqua/dark brand=b3 surface=n2 tint=100% |
 | 4 | the primary text and the neutral selection on the muted, overlay and menu fills | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
 | 5 | --a63-text-danger on the muted fill | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
 | 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
 | 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
 | 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
-| 9 | the disabled label on the disabled fill, under 2.5:1 | 2 | 2212 | 2.32 | modern/light brand=b6 surface=n2 tint=99% |
 | 10 | --a63-text-tertiary on the page and the muted fill, two of the surfaces its doc promises | 2 | 30 | 4.36 | modern/light brand=auto surface=- tint=0% plate |
-| 11 | text-secondary less than a 1.3 step above text-tertiary (under the plate, below it) | 4 | 6257 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
+| 11 | text-secondary less than a 1.3 step above text-tertiary, now only under the plate (below it there) | 4 | 522 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
 
 The pairs in each cause:
 
 - Cause 1: `--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-border-input on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-border-input on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-danger on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-info on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-info on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-success on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-success on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-warning on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-warning on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-text-accent on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-accent on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-danger on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-danger on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-info on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-info on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-primary on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-primary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-secondary on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-secondary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-success on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-success on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-warning on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-warning on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `var(--a63-text-primary) on var(--a63-control-outline-hover-background) over --a63-surface-panel < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-control-hover) over --a63-surface-page < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-control-hover) over --a63-surface-panel < 4.5:1`
-- Cause 2: `--a63-border-input on --a63-surface-control < 3:1`, `--a63-border-input on --a63-surface-muted < 3:1`, `--a63-border-input on --a63-surface-overlay < 3:1`, `--a63-border-input on --a63-surface-page < 3:1`, `--a63-border-input on --a63-surface-panel < 3:1`, `--a63-border-input on --a63-surface-recessed < 3:1`, `--a63-border-input on --a63-surface-sidebar < 3:1`
-- Cause 3: `--a63-border-danger on --a63-surface-muted < 3:1`, `--a63-border-danger on --a63-surface-page < 3:1`, `--a63-border-danger on --a63-surface-recessed < 3:1`, `--a63-border-danger on --a63-surface-sidebar < 3:1`, `--a63-status-success on --a63-surface-muted < 3:1`, `--a63-status-success on --a63-surface-recessed < 3:1`, `--a63-status-success on --a63-surface-sidebar < 3:1`, `--a63-status-warning on --a63-surface-muted < 3:1`, `--a63-status-warning on --a63-surface-recessed < 3:1`, `--a63-status-warning on --a63-surface-sidebar < 3:1`
 - Cause 4: `--a63-selected-foreground on --a63-selected-background < 4.5:1`, `--a63-text-primary on --a63-surface-muted < 4.5:1`, `--a63-text-primary on --a63-surface-overlay < 4.5:1`, `var(--a63-selected-foreground) on var(--a63-selected-background) < 4.5:1`, `var(--a63-text-primary) on var(--a63-menu-popup-background, var(--a63-surface-overlay)) < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-muted) < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-overlay) < 4.5:1`
 - Cause 5: `--a63-text-danger on --a63-surface-muted < 4.5:1`, `--a63-text-danger on --a63-surface-recessed < 4.5:1`, `--a63-text-danger on --a63-surface-sidebar < 4.5:1`
 - Cause 6: `--a63-text-accent on --a63-surface-muted < 4.5:1`, `--a63-text-accent on --a63-surface-recessed < 4.5:1`, `--a63-text-accent on --a63-surface-sidebar < 4.5:1`
 - Cause 7: `--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1`, `--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1`, `--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1`
 - Cause 8: `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1`, `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1`, `var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1`, `var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1`
-- Cause 9: `--a63-action-disabled-foreground on --a63-action-disabled-background < 2.5:1`, `var(--a63-action-disabled-foreground) on var(--a63-action-disabled-background) < 2.5:1`
 - Cause 10: `--a63-text-tertiary on --a63-surface-muted < 4.5:1`, `--a63-text-tertiary on --a63-surface-page < 4.5:1`
 - Cause 11: `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-control < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-muted < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-page < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-panel < 1.3`
+
+Cause 1's counts moved with the fixes below (its border-input, status and secondary pairs break in
+fewer contexts); no pair got worse.
+
+## Fixed
+
+Each fix changes a mix that applies in every context, keyed to `--a63-surface-tint` where the
+failure came from the tint, so the default (untinted) colours move only where they failed untinted.
+
+| # | Pairs | Change | Defaults moved (no tint, default brand) |
+| --- | --- | --- | --- |
+| 2 | `--a63-border-input` on every surface | Light: tints toward brand 600 instead of 500. Dark: six parts step 9 to four parts step 10, tinting toward brand 400 instead of 500. Terminal dark: the phosphor at 60% plus a fifth of the tint. | Dark input border #6e6e6e → #737373: 2.81 → 3.03:1 on the overlay, 3.70 → 3.98 on the page. |
+| 3 | `--a63-border-danger`, `--a63-status-success`, `--a63-status-warning` on the muted fill and the page | Light danger border: step 600 at 64% (was 62%), plus 0.36 × tint, so it is opaque at full tint. Light warning: toward step 700 by 0.3 × tint. Light success: step 700 above 60% tint (a switch, not a blend: step 600 sits just above the lightness where its solid-fill foreground flips, and a blend would pass through it). | Light danger border alpha 62% → 64%: 3.02 → 3.11:1 on the muted fill, 3.14 → 3.24 on the page. |
+| 9 | `--a63-action-disabled-foreground` on `--a63-action-disabled-background` | Darkens toward brand 800 (light) or lightens toward brand 100 (dark) by 0.3 × tint, as the muted fill does. | None. |
+| 11 | the secondary/tertiary step on page, panel, control and muted | Light secondary darkens toward brand 900 instead of 800. Terminal dark secondary lightens toward brand 50 by 0.3 × tint (it did not follow the tint; tertiary did). Tertiary is unchanged, so it passes wherever it passed. | None. |
+
+Still open in cause 11: under a plate, the plate scope sets `--a63-text-secondary` to a fixed colour
+pushed to 4.5:1 on the plate's page, while `--a63-text-tertiary` is the theme's, so tertiary can be as
+dark as secondary or darker (terminal light from tint 0, the other themes from tint 34). The fix is in
+the plate palette (`scripts/design-system/lib/plate-palette.mjs`), not in the theme colours.
 
 ---
 
 # 对比度不变量
 
 每个文字和图形角色，在会改变颜色的各个轴的所有组合下，对它可能坐在上面的每个底色都达到对比度下限。由
-`packages/styles/src/tokens/contrast-invariants.browser.test.ts` 守住，测量于 2026-12-07。没有改任何 token 的值。
-反例按成因分组：每个成因在测试里是一条 `it.todo`，在下表里是一行。改不改颜色由 YZ 决定。
+`packages/styles/src/tokens/contrast-invariants.browser.test.ts` 守住，测量于 2026-12-07。反例按成因分组：每个成因在测试里是
+一条 `it.todo`，在下表里是一行。改不改颜色由 YZ 决定：成因 2、3、9，以及 plate 之外的成因 11，已于 2026-12-07 修复（见「已修复」）。
 
 ## Domain
 
@@ -184,16 +199,28 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 | # | 成因 | 配对数 | 上下文数（最多的一对） | 最差值 | 最差的上下文 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | hover 和选中底板（`--a63-surface-control-hover`、outline 按钮的 hover 填充）上的文字、边框和状态强调色 | 29 | 50373 | 1.48 | aqua/dark brand=b3 surface=n2 tint=100% |
-| 2 | `--a63-border-input`（随 tint 混向 brand 500）在所有底色上低于 3:1 | 7 | 9439 | 2.28 | modern/light brand=b2 surface=- tint=99% |
-| 3 | danger 边框、success 和 warning 强调色在 muted 底色上低于 3:1，danger 边框在 page 上也是 | 10 | 19904 | 2.53 | modern/light brand=b6 surface=- tint=99% |
+| 1 | hover 和选中底板（`--a63-surface-control-hover`、outline 按钮的 hover 填充）上的文字、边框和状态强调色 | 29 | 23661 | 1.48 | aqua/dark brand=b3 surface=n2 tint=100% |
 | 4 | primary 文字和中性选中态，放在 muted、overlay 和菜单底色上 | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
 | 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
 | 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
 | 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
 | 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
-| 9 | 禁用态文字放在禁用填充上，低于 2.5:1 | 2 | 2212 | 2.32 | modern/light brand=b6 surface=n2 tint=99% |
 | 10 | `--a63-text-tertiary` 放在 page 和 muted 上（都属于文档承诺的底色） | 2 | 30 | 4.36 | modern/light brand=auto surface=- tint=0% plate |
-| 11 | text-secondary 比 text-tertiary 高出不到 1.3 的级差（plate 下甚至更浅） | 4 | 6257 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
+| 11 | text-secondary 比 text-tertiary 高出不到 1.3 的级差，现在只剩 plate 下（那里甚至更浅） | 4 | 522 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
 
-各成因包含的配对见英文部分的列表。
+各成因包含的配对见英文部分的列表。成因 1 的计数随下面的修复变化了（它的 border-input、status 和 secondary 配对失败的上下文变少），没有配对变差。
+
+## 已修复
+
+每个修复改的都是在所有上下文都生效的混合；失败来自 tint 的，就按 `--a63-surface-tint` 调整，所以默认（无 tint）颜色只在无 tint 时就失败的地方变动。
+
+| # | 配对 | 改动 | 默认值变化（无 tint、默认品牌） |
+| --- | --- | --- | --- |
+| 2 | `--a63-border-input` 在所有底色上 | 浅色：随 tint 混向 brand 600（原 500）。深色：step 9 与 step 10 六比四，随 tint 混向 brand 400（原 500）。terminal 深色：荧光色 60% 再加 tint 的五分之一。 | 深色输入框边框 #6e6e6e → #737373：overlay 上 2.81 → 3.03:1，page 上 3.70 → 3.98。 |
+| 3 | `--a63-border-danger`、`--a63-status-success`、`--a63-status-warning` 在 muted 和 page 上 | 浅色 danger 边框：step 600 取 64%（原 62%），再加 0.36 × tint，tint 满时不透明。浅色 warning：按 0.3 × tint 混向 step 700。浅色 success：tint 超过 60% 时切到 step 700（是切换而非渐变：step 600 的亮度刚好在实色填充前景色黑白翻转点之上，渐变会经过翻转点）。 | 浅色 danger 边框透明度 62% → 64%：muted 上 3.02 → 3.11:1，page 上 3.14 → 3.24。 |
+| 9 | `--a63-action-disabled-foreground` 在 `--a63-action-disabled-background` 上 | 按 0.3 × tint 混向 brand 800（浅色）或 brand 100（深色），与 muted 底色同步。 | 无。 |
+| 11 | page、panel、control、muted 上 secondary 与 tertiary 的级差 | 浅色 secondary 混向 brand 900（原 800）。terminal 深色 secondary 按 0.3 × tint 混向 brand 50（原来不随 tint 变，而 tertiary 会变）。tertiary 没动，原来达标的地方仍然达标。 | 无。 |
+
+成因 11 仍未解决的部分：在 plate 下，plate scope 把 `--a63-text-secondary` 设成一个固定色，只推到在 plate 的 page 上 4.5:1；
+而 `--a63-text-tertiary` 用的是主题自己的值，所以 tertiary 可能和 secondary 一样深甚至更深（terminal 浅色从 tint 0 起，其他主题从
+tint 34 起）。修复应在 plate 调色（`scripts/design-system/lib/plate-palette.mjs`），不在主题颜色。
