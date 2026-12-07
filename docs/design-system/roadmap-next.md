@@ -520,8 +520,12 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
 
 - 2026-12-07, run `ds-properties`: nested-scope property tests and replays of #412 and #315 (#626); exhaustive
   contrast invariants and replays of #332, #145 and #506 (#627). Each replay fails on its fix's parent.
-- Open: 11 contrast counterexample causes (`docs/design-system/audits/contrast-invariants.md`): which to fix
-  first (inbox card c1).
+- 2026-12-07, run `ds-contrast-fixes` (#629): contrast causes 2 (input border), 3 (danger border, success and
+  warning accents on muted), 9 (disabled text) and 11 (secondary/tertiary step) fixed across every tint, brand and
+  plate; cause 10 lost its page pair under the plate. At default settings only the dark input border
+  (#6e6e6e→#737373) and the light danger border (62%→64%) changed.
+- Next: cause 1 (hover plates, down to 1.48:1), a separate item: it changes how hover is drawn.
+- Open: causes 4–8 and 10 (3.9–4.47:1) stay `it.todo` in the contrast invariant test.
 - Open: 55 nested-scope counterexample shapes in `packages/styles/src/tokens/scope.property.baseline.json`; the
   largest: a nested theme switch keeps the outer theme's tokens; a nested `design-language=web` can't undo an outer
   `ios`; `--a63-type-*` and control font sizes don't recompute on a nested type scale.
