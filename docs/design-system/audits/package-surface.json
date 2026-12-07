@@ -27,7 +27,7 @@
       "directory": "packages/styles",
       "manifestPath": "packages/styles/package.json",
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.23",
+      "version": "0.1.0-beta.24",
       "private": false,
       "exports": {
         ".": "./src/index.css",
@@ -228,7 +228,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.34",
+      "version": "0.2.0-beta.35",
       "private": false,
       "exports": {
         ".": {
@@ -484,7 +484,7 @@
       "directory": "packages/mdx",
       "manifestPath": "packages/mdx/package.json",
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.26",
+      "version": "0.4.0-beta.27",
       "private": false,
       "exports": {
         ".": {
