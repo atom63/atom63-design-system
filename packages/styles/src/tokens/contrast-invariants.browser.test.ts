@@ -337,13 +337,13 @@ const CAUSES: Cause[] = [
         worst: 1.83,
       },
       '--a63-text-secondary on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 2547,
-        fingerprint: '010b3a34',
+        contexts: 2400,
+        fingerprint: 'efaebb71',
         worst: 3.56,
       },
       '--a63-text-secondary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 3673,
-        fingerprint: '8adb0a5e',
+        contexts: 3520,
+        fingerprint: 'dcde5a75',
         worst: 3.48,
       },
       '--a63-text-success on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
@@ -481,45 +481,13 @@ const CAUSES: Cause[] = [
     },
   },
   {
-    cause:
-      '--a63-text-tertiary on the page and the muted fill, two of the surfaces its doc promises',
-    worst: '4.36 at modern/light brand=auto surface=- tint=0% plate',
+    cause: '--a63-text-tertiary on the muted fill, one of the surfaces its doc promises',
+    worst: '4.49 at modern/light brand=b5 surface=n2 tint=2%',
     pairs: {
       '--a63-text-tertiary on --a63-surface-muted < 4.5:1': {
         contexts: 9,
         fingerprint: '6308ed19',
         worst: 4.49,
-      },
-      '--a63-text-tertiary on --a63-surface-page < 4.5:1': {
-        contexts: 30,
-        fingerprint: '41374825',
-        worst: 4.36,
-      },
-    },
-  },
-  {
-    cause: 'text-secondary less than a 1.3 step above text-tertiary (under the plate, below it)',
-    worst: '0.95 at terminal/light brand=auto surface=- tint=17% plate',
-    pairs: {
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-control < 1.3': {
-        contexts: 522,
-        fingerprint: '528a09fd',
-        worst: 0.95,
-      },
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-muted < 1.3': {
-        contexts: 522,
-        fingerprint: '528a09fd',
-        worst: 0.95,
-      },
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-page < 1.3': {
-        contexts: 522,
-        fingerprint: '528a09fd',
-        worst: 0.95,
-      },
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-panel < 1.3': {
-        contexts: 522,
-        fingerprint: '528a09fd',
-        worst: 0.95,
       },
     },
   },

@@ -51,6 +51,20 @@ test('the roles: page from the safe area, ink on the far side, accent most chrom
   assert.deepEqual(palette.problems, [])
 })
 
+test('tertiary text keeps AA and secondary a 1.3 step above it, on both tones', () => {
+  const { surfaces } = platePalette({
+    plate: quantize(plate, 4),
+    safeArea: quantize(repeat(SKY, 50), 1),
+  })
+  for (const [tone, secondary, tertiary] of [
+    [surfaces.light, surfaces.secondaryOnLight, surfaces.tertiaryOnLight],
+    [surfaces.dark, surfaces.secondaryOnDark, surfaces.tertiaryOnDark],
+  ]) {
+    assert.ok(contrast(tertiary, tone) >= 4.5)
+    assert.ok(contrast(secondary, tone) / contrast(tertiary, tone) >= 1.3)
+  }
+})
+
 test('a grey plate keeps the theme brand and reports it', () => {
   const grey = [...repeat([230, 230, 230], 80), ...repeat([30, 30, 30], 20)]
   const palette = platePalette({
@@ -91,5 +105,6 @@ test('the stylesheet scopes the ramp and the switched roles', () => {
     css,
     /--a63-surface-page: var\(--a63-if-light, rgb\(232 236 240\)\) var\(--a63-if-dark, rgb\(/
   )
+  assert.match(css, /--a63-text-tertiary: var\(--a63-if-light, color-mix\(in oklab, rgb\(/)
   assert.throws(() => plateScopeCss('Plate 1', palette, 'x'), /lowercase/)
 })

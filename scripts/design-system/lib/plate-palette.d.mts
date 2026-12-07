@@ -9,7 +9,14 @@ export interface Cluster {
 export interface PlatePalette {
   mode: 'light' | 'dark'
   roles: { page: Rgb; ink: Rgb; accent: Rgb | null; neutrals: Rgb[] }
-  surfaces: { light: Rgb; dark: Rgb; secondaryOnLight: Rgb; secondaryOnDark: Rgb }
+  surfaces: {
+    light: Rgb
+    dark: Rgb
+    secondaryOnLight: Rgb
+    secondaryOnDark: Rgb
+    tertiaryOnLight: Rgb
+    tertiaryOnDark: Rgb
+  }
   ramp: { step: number; rgb: Rgb }[] | null
   pairs: { pair: string; ratio: number; minimum: number }[]
   notes: string[]

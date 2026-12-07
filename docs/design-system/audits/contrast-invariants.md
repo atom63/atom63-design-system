@@ -4,7 +4,7 @@ Every text and graphic role meets its contrast floor on everything it may sit on
 combination of the axes that change colour. Held by
 `packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07. The
 counterexamples are grouped by cause; each cause is an `it.todo` in the test and a row below. A
-colour change is YZ's call: causes 2, 3 and 9, and cause 11 outside the plate, were fixed on
+colour change is YZ's call: causes 2, 3, 9 and 11, and cause 10 on the page, were fixed on
 2026-12-07 (see Fixed).
 
 ## Domain
@@ -94,8 +94,7 @@ so the rows below stay true.
 | 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
 | 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
 | 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
-| 10 | --a63-text-tertiary on the page and the muted fill, two of the surfaces its doc promises | 2 | 30 | 4.36 | modern/light brand=auto surface=- tint=0% plate |
-| 11 | text-secondary less than a 1.3 step above text-tertiary, now only under the plate (below it there) | 4 | 522 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
+| 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 9 | 4.49 | modern/light brand=b5 surface=n2 tint=2% |
 
 The pairs in each cause:
 
@@ -105,8 +104,7 @@ The pairs in each cause:
 - Cause 6: `--a63-text-accent on --a63-surface-muted < 4.5:1`, `--a63-text-accent on --a63-surface-recessed < 4.5:1`, `--a63-text-accent on --a63-surface-sidebar < 4.5:1`
 - Cause 7: `--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1`, `--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1`, `--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1`
 - Cause 8: `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1`, `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1`, `var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1`, `var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1`
-- Cause 10: `--a63-text-tertiary on --a63-surface-muted < 4.5:1`, `--a63-text-tertiary on --a63-surface-page < 4.5:1`
-- Cause 11: `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-control < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-muted < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-page < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-panel < 1.3`
+- Cause 10: `--a63-text-tertiary on --a63-surface-muted < 4.5:1`
 
 Cause 1's counts moved with the fixes below (its border-input, status and secondary pairs break in
 fewer contexts); no pair got worse.
@@ -121,12 +119,10 @@ failure came from the tint, so the default (untinted) colours move only where th
 | 2 | `--a63-border-input` on every surface | Light: tints toward brand 600 instead of 500. Dark: six parts step 9 to four parts step 10, tinting toward brand 400 instead of 500. Terminal dark: the phosphor at 60% plus a fifth of the tint. | Dark input border #6e6e6e → #737373: 2.81 → 3.03:1 on the overlay, 3.70 → 3.98 on the page. |
 | 3 | `--a63-border-danger`, `--a63-status-success`, `--a63-status-warning` on the muted fill and the page | Light danger border: step 600 at 64% (was 62%), plus 0.36 × tint, so it is opaque at full tint. Light warning: toward step 700 by 0.3 × tint. Light success: step 700 above 60% tint (a switch, not a blend: step 600 sits just above the lightness where its solid-fill foreground flips, and a blend would pass through it). | Light danger border alpha 62% → 64%: 3.02 → 3.11:1 on the muted fill, 3.14 → 3.24 on the page. |
 | 9 | `--a63-action-disabled-foreground` on `--a63-action-disabled-background` | Darkens toward brand 800 (light) or lightens toward brand 100 (dark) by 0.3 × tint, as the muted fill does. | None. |
-| 11 | the secondary/tertiary step on page, panel, control and muted | Light secondary darkens toward brand 900 instead of 800. Terminal dark secondary lightens toward brand 50 by 0.3 × tint (it did not follow the tint; tertiary did). Tertiary is unchanged, so it passes wherever it passed. | None. |
+| 11 | the secondary/tertiary step on page, panel, control and muted | Light secondary darkens toward brand 900 instead of 800. Terminal dark secondary lightens toward brand 50 by 0.3 × tint (it did not follow the tint; tertiary did). Under a plate, the plate scope (`scripts/design-system/lib/plate-palette.mjs`) now sets tertiary as well as secondary: tertiary at 5.2:1 on the plate's page tone, secondary at least 1.35 times that, both following the tint like the theme greys (secondary toward brand 900 or 50, tertiary toward brand 800 or 100). Before, the scope set only secondary, and the theme's tertiary could be as dark as it. The theme tertiaries are unchanged. | None in the themes. The test fixture's plate: light tertiary (theme's) → #5c6066, light secondary #4f555c → #474d54, dark tertiary (theme's) → #8a8f95, dark secondary unchanged (#adb1b6). |
 
-Still open in cause 11: under a plate, the plate scope sets `--a63-text-secondary` to a fixed colour
-pushed to 4.5:1 on the plate's page, while `--a63-text-tertiary` is the theme's, so tertiary can be as
-dark as secondary or darker (terminal light from tint 0, the other themes from tint 34). The fix is in
-the plate palette (`scripts/design-system/lib/plate-palette.mjs`), not in the theme colours.
+The plate's tertiary also fixed cause 10 on the page (all 30 of its contexts were under the plate);
+cause 10 on the muted fill is unchanged.
 
 ---
 
@@ -134,7 +130,7 @@ the plate palette (`scripts/design-system/lib/plate-palette.mjs`), not in the th
 
 每个文字和图形角色，在会改变颜色的各个轴的所有组合下，对它可能坐在上面的每个底色都达到对比度下限。由
 `packages/styles/src/tokens/contrast-invariants.browser.test.ts` 守住，测量于 2026-12-07。反例按成因分组：每个成因在测试里是
-一条 `it.todo`，在下表里是一行。改不改颜色由 YZ 决定：成因 2、3、9，以及 plate 之外的成因 11，已于 2026-12-07 修复（见「已修复」）。
+一条 `it.todo`，在下表里是一行。改不改颜色由 YZ 决定：成因 2、3、9、11，以及成因 10 在 page 上的部分，已于 2026-12-07 修复（见「已修复」）。
 
 ## Domain
 
@@ -205,8 +201,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
 | 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
 | 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
-| 10 | `--a63-text-tertiary` 放在 page 和 muted 上（都属于文档承诺的底色） | 2 | 30 | 4.36 | modern/light brand=auto surface=- tint=0% plate |
-| 11 | text-secondary 比 text-tertiary 高出不到 1.3 的级差，现在只剩 plate 下（那里甚至更浅） | 4 | 522 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
+| 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 9 | 4.49 | modern/light brand=b5 surface=n2 tint=2% |
 
 各成因包含的配对见英文部分的列表。成因 1 的计数随下面的修复变化了（它的 border-input、status 和 secondary 配对失败的上下文变少），没有配对变差。
 
@@ -219,8 +214,6 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | 2 | `--a63-border-input` 在所有底色上 | 浅色：随 tint 混向 brand 600（原 500）。深色：step 9 与 step 10 六比四，随 tint 混向 brand 400（原 500）。terminal 深色：荧光色 60% 再加 tint 的五分之一。 | 深色输入框边框 #6e6e6e → #737373：overlay 上 2.81 → 3.03:1，page 上 3.70 → 3.98。 |
 | 3 | `--a63-border-danger`、`--a63-status-success`、`--a63-status-warning` 在 muted 和 page 上 | 浅色 danger 边框：step 600 取 64%（原 62%），再加 0.36 × tint，tint 满时不透明。浅色 warning：按 0.3 × tint 混向 step 700。浅色 success：tint 超过 60% 时切到 step 700（是切换而非渐变：step 600 的亮度刚好在实色填充前景色黑白翻转点之上，渐变会经过翻转点）。 | 浅色 danger 边框透明度 62% → 64%：muted 上 3.02 → 3.11:1，page 上 3.14 → 3.24。 |
 | 9 | `--a63-action-disabled-foreground` 在 `--a63-action-disabled-background` 上 | 按 0.3 × tint 混向 brand 800（浅色）或 brand 100（深色），与 muted 底色同步。 | 无。 |
-| 11 | page、panel、control、muted 上 secondary 与 tertiary 的级差 | 浅色 secondary 混向 brand 900（原 800）。terminal 深色 secondary 按 0.3 × tint 混向 brand 50（原来不随 tint 变，而 tertiary 会变）。tertiary 没动，原来达标的地方仍然达标。 | 无。 |
+| 11 | page、panel、control、muted 上 secondary 与 tertiary 的级差 | 浅色 secondary 混向 brand 900（原 800）。terminal 深色 secondary 按 0.3 × tint 混向 brand 50（原来不随 tint 变，而 tertiary 会变）。plate 下，plate scope（`scripts/design-system/lib/plate-palette.mjs`）现在除了 secondary 也设置 tertiary：tertiary 在 plate 页面底色上 5.2:1，secondary 至少是它的 1.35 倍，两者都像主题灰阶一样随 tint 变化（secondary 混向 brand 900 或 50，tertiary 混向 brand 800 或 100）。以前 scope 只设 secondary，主题的 tertiary 可能和它一样深。主题的 tertiary 没动。 | 主题里无。测试用的 plate：浅色 tertiary（原为主题值）→ #5c6066，浅色 secondary #4f555c → #474d54，深色 tertiary（原为主题值）→ #8a8f95，深色 secondary 不变（#adb1b6）。 |
 
-成因 11 仍未解决的部分：在 plate 下，plate scope 把 `--a63-text-secondary` 设成一个固定色，只推到在 plate 的 page 上 4.5:1；
-而 `--a63-text-tertiary` 用的是主题自己的值，所以 tertiary 可能和 secondary 一样深甚至更深（terminal 浅色从 tint 0 起，其他主题从
-tint 34 起）。修复应在 plate 调色（`scripts/design-system/lib/plate-palette.mjs`），不在主题颜色。
+plate 的 tertiary 也顺带修好了成因 10 在 page 上的部分（它的 30 个上下文全在 plate 下）；成因 10 在 muted 上的部分没变。
