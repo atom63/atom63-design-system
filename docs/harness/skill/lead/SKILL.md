@@ -48,7 +48,9 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
    panes, unless the user asks for a small test run of the harness itself (a first run after setup).
 3. `.runs/<date>-<slug>/RUN.md` from `templates/RUN.md`. One section per pane.
 4. **Open the code for each item** and fix its owned paths from what you find, not from the plan. Name exact files
-   where two panes share a folder; for a generated file both touch, say both regenerate it on conflict.
+   where two panes share a folder; for a generated file both touch, say both regenerate it on conflict. An item
+   that changes values a person sees (tokens, colours, sizes): its paths also cover the scripts that compute or
+   check those values (palette generators, plate or theme builders), not only the sources.
 5. A decision a pane needs before it can start (taste, naming, scope): ask now, as an inbox card. Visual: render
    the options and open them for the user (the card's `detail:` names the folder); never describe a look in words
    only.
@@ -66,7 +68,10 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
    the user's decisions that bound it (quoted), done criteria, the shots that prove it.
 2. `docs/harness/bin/run-pane <run> <pane>`. It branches from main, copies the brief in as `TASK.md`, runs the
    repo's setup, and starts Claude Code in Herdr with `--outlive-parent` and your `PATH`.
-3. `hc read <pane>` after a few seconds: auto mode on, the right branch, no prompt waiting. Record the hc id in
+3. `hc read <pane>` after a few seconds: auto mode on, the right branch, no prompt waiting. An MCP server prompt
+   means nobody has answered it for this repo yet (SETUP step 4). `hc keys <pane> esc` (continue without it) is
+   safe, and Claude Code records that choice in the main checkout's `.claude/settings.local.json`, so no later
+   pane asks; enabling the server is the user's call. Record the hc id in
    `RUN.md`.
 
 ## 3. Watch
@@ -98,21 +103,27 @@ For the next `READY <sha>` in the queue:
 2. `git diff --stat main...<sha>`: all in its owned paths.
 3. Copy its before / after shots to `.runs/<run>/evidence/<pane>/`. Same file list on both sides. If bytes differ,
    measure (max per-pixel difference, share of pixels over a threshold); don't eyeball. Look at the images yourself.
-4. Independent review with `docs/harness/templates/review.md`: Codex if `command -v codex` finds it
+4. A test that replays a past fix: run it yourself on the fix's parent, never trust the pane's word (panes
+   tend to simulate the parent). A detached throwaway worktree
+   (`git worktree add --detach <scratch>/<fix>-parent <fix>^`), the repo's dependencies linked in (e.g.
+   `ln -s <main>/node_modules`, and each package's), the test file copied from the pane's branch, the repo's test
+   command on that file. It must fail on its assertions; a crash (import or module-level error) proves nothing:
+   send it back. Record each count (`#412: 6 failed`) in `RUN.md`; remove the worktree after.
+5. Independent review with `docs/harness/templates/review.md`: Codex if `command -v codex` finds it
    (`codex exec --sandbox read-only -o evidence/<pane>/review.summary.txt … < /dev/null`), else a fresh
    `general-purpose` subagent with the same prompt (its reply goes to `review.summary.txt`); Codex's full output to
    `evidence/<pane>/review.txt`. Read the summary
    file, not the transcript. Rerun the command of every
    P1 and P2 before sending it to the pane; drop what doesn't reproduce. Findings go back to the pane; re-review as `templates/review.md` says.
-5. A visual change that matters: an image-only critic subagent on the after shots.
-6. Who merges: you, only when the full check passes, no rendered output changed, and no file under
+6. A visual change that matters: an image-only critic subagent on the after shots.
+7. Who merges: you, only when the full check passes, no rendered output changed, and no file under
    `HARNESS_USER_FILES` changed (`git diff --name-only main...<sha>`; empty setting: ask the user once and offer to
    fill it in). Otherwise the user: put it under "For you" in `RUN.md` and an inbox card
    ("Land <pane>?", draft "Land <pane> at <sha>.") that asks them three
    questions, with the images opened where they look (a Finder folder): does it do what was asked; is each
    visible change one they like; are the new rules and names ones they agree with. Tell them correctness is
    covered, so they needn't read the diff. Report in the format of README §5 ("How to report to the user").
-7. Merge: check that the head is still the SHA and the pane is idle (any new commit or user steer clears `READY`). Then copy `TASK.md` to `evidence/<pane>/`,
+8. Merge: check that the head is still the SHA and the pane is idle (any new commit or user steer clears `READY`). Then copy `TASK.md` to `evidence/<pane>/`,
    `hc kill <pane>`, and `docs/harness/bin/run-land <pane> <sha>` (it checks the SHA and runs the full check in the
    worktree first). Then commit the outcome (roadmap line, decisions, Open questions it found) on main, once for
    everything landed in this batch: outcome lines added in two pane branches conflict on the second land.
@@ -121,7 +132,7 @@ For the next `READY <sha>` in the queue:
    once it merged, `docs/harness/bin/run-land --finish <pane>`. A failing check: resume the pane in its worktree
    (`run-pane --resume`) with the failing job's log lines, then `run-land` again (it updates the same PR). The
    batch's outcome commit goes in as its own pull request.
-8. `hc send` the remaining panes that main moved.
+9. `hc send` the remaining panes that main moved.
 
 ## 5. Keep going
 
