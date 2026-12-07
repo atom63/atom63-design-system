@@ -515,3 +515,13 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
 | N15b 两个脚手架 | A：统一用 `@atom63/create` | |
 | N15c GitHub Packages 包 | A：标 private | |
 | N15d OS63 别名与重复工具 | A：迁移后删除 | |
+
+## Outcomes and open questions (lead-harness runs)
+
+- 2026-12-07, run `ds-properties`: nested-scope property tests and replays of #412 and #315 (#626); exhaustive
+  contrast invariants and replays of #332, #145 and #506 (#627). Each replay fails on its fix's parent.
+- Open: 11 contrast counterexample causes (`docs/design-system/audits/contrast-invariants.md`): which to fix
+  first (inbox card c1).
+- Open: 55 nested-scope counterexample shapes in `packages/styles/src/tokens/scope.property.baseline.json`; the
+  largest: a nested theme switch keeps the outer theme's tokens; a nested `design-language=web` can't undo an outer
+  `ios`; `--a63-type-*` and control font sizes don't recompute on a nested type scale.
