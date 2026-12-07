@@ -524,7 +524,12 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
   warning accents on muted), 9 (disabled text) and 11 (secondary/tertiary step) fixed across every tint, brand and
   plate; cause 10 lost its page pair under the plate. At default settings only the dark input border
   (#6e6e6e→#737373) and the light danger border (62%→64%) changed.
-- Next: cause 1 (hover plates, down to 1.48:1), a separate item: it changes how hover is drawn.
+- 2026-12-07, run `ds-hover-plates` (#632): cause 1 fixed. The hover/selection plate keeps its brand tint with a
+  clamped lightness; a new `--a63-surface-sidebar-selected`; a state-separation invariant (OKLab ΔL ≥ 0.015
+  between a state fill and its host). Visible at defaults: the light sidebar selection is now lighter than the
+  sidebar, terminal dark highlights sit below the page. 12 pairs no component draws on the plates are unpaired.
+- Open: causes 12 (modern dark b6 n6 tint ≥ 57%: menu highlight ~1.00:1 against its popup; a dark-menu flip leaked
+  into nested themes) and 13 (light wallpaper-plate danger border 2.95:1), accepted by YZ and pinned.
 - Open: causes 4–8 and 10 (3.9–4.47:1) stay `it.todo` in the contrast invariant test.
 - Open: 55 nested-scope counterexample shapes in `packages/styles/src/tokens/scope.property.baseline.json`; the
   largest: a nested theme switch keeps the outer theme's tokens; a nested `design-language=web` can't undo an outer
