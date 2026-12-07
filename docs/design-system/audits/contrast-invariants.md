@@ -2,236 +2,198 @@
 
 Every text and graphic role meets its contrast floor on everything it may sit on, in every
 combination of the axes that change colour. Held by
-`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07. This
-report lists the domain, the pair rule, the floors and the counterexamples. No token value was
-changed: each counterexample is an `it.todo` in the test and a row below, and a colour change is
-YZ's call.
+`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07. No token
+value was changed. The counterexamples are grouped by cause; each cause is an `it.todo` in the test
+and a row below. A colour change is YZ's call.
 
 ## Domain
 
-2000 contexts:
+56416 contexts:
 
-- theme (modern, aqua, retro, terminal) × mode (light, dark) × brand (none, b1–b6) × surface
-  palette (none, n1–n6) × `--a63-surface-tint` (0, 25, 50, 75, 100%): 1960.
-- A plate scope (`data-a63-plate` with brand `auto`, the plate-scope test's fixture palette) ×
-  theme × mode × tint: 40.
+- **Grid:** theme (modern, aqua, retro, terminal) × mode (light, dark) × brand (none, b1–b6) ×
+  surface palette (none, n1–n6) × `--a63-surface-tint` at every whole percent from 0 to 100. The
+  appearance slider writes integers, and the controller clamps them to 0–100. 39592 contexts.
+- **Wallpaper ramps:** brand `auto` with no plate, using the ramp the personalization controller
+  writes from a wallpaper (`applyAutoColorRamp`): the fallback colour, grey, and 12 hues ×
+  saturation 0.45 and 0.9. × theme × mode × surface palette × tint 0–100% in steps of 10. 16016
+  contexts.
+- **Plate:** a plate scope (`data-a63-plate` with brand `auto`, the plate-scope test's fixture
+  palette) × theme × mode × every tint. 808 contexts.
 
 The colour axes are the `data-a63-*` attributes in the scopes of the manifest's colour
-declarations (theme, mode, brand, surface). The test fails when a new axis or value appears.
-Brand `auto` without a plate falls back to b1, so it is walked only inside the plate scope. The
-tint is a slider; five stops sample it. The repo has no real plate stylesheet, so the fixture is
-the only plate value. Density, radius, type scale, font, OS, input and form factor set no colour
-and are not walked.
+declarations. The test fails when a new axis or value appears. Density, radius, type scale, font,
+input and form factor set no colour roles. The OS axis sets Windows title-bar colours outside the
+manifest, which this test does not walk (see Later in the task).
 
 ## Pair rule
 
-The test derives every pair from `generated/atom63.tokens.json` and measures it in every context:
-
-- **Surfaces:** every `--a63-surface-*` colour token that paints an opaque fill in that context:
-  page, panel, overlay, muted, control, control-hover, sidebar and recessed. Gloss, highlight and
-  the texture tokens are not fills, so they drop out.
-- **Text:** every `--a63-text-*` token on every surface.
+- **Surfaces:** every `--a63-surface-*` token whose values are colours: page, panel, overlay,
+  muted, control, control-hover, sidebar and recessed. Border-style, gloss, highlight, backdrop and
+  the texture tokens are keywords, not fills. Every surface must resolve in every context, and the
+  test fails otherwise. A translucent surface (control-hover is an 80% plate) is composited over
+  the page and over the panel.
+- **Text:** every `--a63-text-*` token on every surface, at 4.5:1, with one exception.
+  `--a63-text-tertiary` is held only where its role doc promises it, by YZ's decision ("tertiary
+  收窄规则"). semantics.css says it "keeps WCAG AA 4.5:1 on the page, the panel, the field fill and
+  the muted fill of a filled field … so it keeps 4.5:1 as the surfaces tint". public-tier.json says
+  it "clears 4.5:1 on the default page but not on every surface and theme, so anything that must
+  be read takes secondary". So tertiary is measured on page, panel, control and muted only.
 - **Graphic:** every `--a63-border-*` token, `--a63-focus-ring` and every status accent
-  `--a63-status-<name>`, on every surface. Two edges are exempt as decorative, per their docs:
-  `--a63-border-subtle` ("hairlines between and around surfaces") and `--a63-border-control`
-  ("decorative edges keep `--a63-border-control`").
-- **Fill:** every `<x>-foreground` token on its fill, `<x>` or `<x>-background`. A translucent
-  fill (a wash or a selection) is composited over the page and over the panel. Foregrounds with no
-  fill token are listed in the test with where they sit: the badge foregrounds (aliases of
-  -subtle-foregrounds already paired on their washes), the incoming message, on-media, the
-  segment hover, and the weather and widget foregrounds (they sit on images). A new unpaired
-  foreground fails the test.
-- **Step:** `--a63-text-secondary`'s contrast divided by `--a63-text-tertiary`'s, on every
-  surface.
+  `--a63-status-<name>`, on every surface, at 3:1. `--a63-border-subtle` and
+  `--a63-border-control` are exempt as decorative, per their docs.
+- **Fill:** every `<x>-foreground` on its fill (`<x>` or `<x>-background`) and on that fill's
+  `-hover`, `-active` and `-pressed` states, at 4.5:1 (2.5:1 for a disabled label). Translucent
+  fills are composited over the page and over the panel. Foregrounds with no fill token are listed
+  in the test with where they sit, and a new one fails.
+- **Recipe:** every rule in the ui-react, inform, widgets and mdx stylesheets that sets a
+  foreground and a background each as one token. These are `color` with `background(-color)`, and
+  `--<p>-foreground` with `--<p>…-background`, which covers a component's base, hover and active
+  fills, the primary button's hover and the message bubbles among them. Fills a recipe mixes
+  itself toward transparent are not measured: what shows through is the component's parent, which
+  a stylesheet scan cannot know.
+- **Step:** `--a63-text-secondary`'s contrast divided by `--a63-text-tertiary`'s, on tertiary's
+  surfaces.
 
-A translucent foreground, such as a border mixed toward transparent, is composited over the
-surface it is measured on.
+Every role is checked as measured in every context. A token that does not resolve is a recorded
+finding, not a crash.
 
 ## Floors
 
 | Pair | Floor | Source |
 | --- | --- | --- |
-| Text, and foregrounds on their fills | 4.5:1 | WCAG 1.4.3 AA |
+| Text, foregrounds on fills, recipe pairs | 4.5:1 | WCAG 1.4.3 AA |
 | Graphic roles | 3:1 | WCAG 1.4.11 |
 | Disabled label on its fill | 2.5:1 | `contrast.browser.test.ts` |
 | Secondary over tertiary | 1.3 | the placeholder step in `contrast.browser.test.ts` |
 
 ## Replayed fixes
 
-Each replay is a named `describe` in the test. Each one failed when the fix's parent token
-values were set inline on the root: the focus ring at brand 500 at 30%, the text greys without
-the tint mix, and light secondary at step 11.
+| Test | Fix | Fails on | What it asserts |
+| --- | --- | --- | --- |
+| `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` | both greys measured in every context, and no failure beyond the pinned causes |
+| `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` | the focus ring measured in every context, and no failure beyond the pinned causes (none are pinned) |
+| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | the step on the untinted light page is at least 1.3 in all 196 contexts, with no exemptions; and the step elsewhere |
 
-| Test | Fix | Fails on |
-| --- | --- | --- |
-| `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` |
-| `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` |
-| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` |
+Each replay failed on its own assertion when the parent's token values were set inline on the
+root: the focus ring at 1.27:1, tertiary on the muted fill at 3.63:1, and the light page step at
+1.14. A token that is missing on a parent commit is recorded, not thrown, so the replays still run
+there.
 
 ## Counterexamples
 
-37 pairs break their floor somewhere in the domain. Each theme/mode has 250 contexts (245
-without a plate, 5 with the plate). In summary:
+A pinned pair records the contexts it breaks in (a count and a fingerprint of their indices) and
+its worst ratio. The test fails when a pair breaks anywhere else, breaks worse, or stops breaking,
+so the rows below stay true.
 
-- Almost all of them appear only at high tint (75–100%) on brands b2, b3 and b6, or under the
-  plate fixture. The existing test samples tint only on the second and third greys.
-- Muted, recessed and sidebar resolve to the same colour, so their rows repeat.
-- `--a63-border-input` falls to 2.28:1 on the muted fill at full tint. Its source comment says
-  step 10 "reaches that on every theme, brand and surface"; that holds only at tint 0.
-- `--a63-text-tertiary` on the overlay falls to 4.22:1 in dark mode on surface palettes n5 and n6.
-  The role doc already says tertiary "clears 4.5:1 on the default page but not on every surface
-  and theme". So the choice is between narrowing the rule for tertiary and changing the colour.
-- In terminal dark, secondary sits above tertiary by less than 1.3 in 145 of 250 contexts. Under
-  the plate fixture, secondary is lighter than tertiary (0.95).
+| # | Cause | Pairs | Contexts (largest pair) | Worst | Worst context |
+| --- | --- | --- | --- | --- | --- |
+| 1 | text, borders and status accents on the hover and selection plates (--a63-surface-control-hover, the outline button's hover fill) | 29 | 50373 | 1.48 | aqua/dark brand=b3 surface=n2 tint=100% |
+| 2 | --a63-border-input, which mixes toward brand 500 with the tint, under 3:1 on every surface | 7 | 9439 | 2.28 | modern/light brand=b2 surface=- tint=99% |
+| 3 | the danger border and the success and warning accents under 3:1 on the muted fill, and the danger border on the page | 10 | 19904 | 2.53 | modern/light brand=b6 surface=- tint=99% |
+| 4 | the primary text and the neutral selection on the muted, overlay and menu fills | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
+| 5 | --a63-text-danger on the muted fill | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
+| 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
+| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
+| 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
+| 9 | the disabled label on the disabled fill, under 2.5:1 | 2 | 2212 | 2.32 | modern/light brand=b6 surface=n2 tint=99% |
+| 10 | --a63-text-tertiary on the page and the muted fill, two of the surfaces its doc promises | 2 | 30 | 4.36 | modern/light brand=auto surface=- tint=0% plate |
+| 11 | text-secondary less than a 1.3 step above text-tertiary (under the plate, below it) | 4 | 6257 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
 
-| Kind | Pair | Floor | Contexts | Worst | Worst context | Contexts by theme/mode |
-| --- | --- | --- | --- | --- | --- | --- |
-| text | `--a63-text-danger on --a63-surface-muted` | 4.5:1 | 28 | 4.47 | modern/light brand=b6 surface=- tint=100% | aqua/light 7, modern/light 7, retro/light 7, terminal/light 7 |
-| text | `--a63-text-danger on --a63-surface-recessed` | 4.5:1 | 28 | 4.47 | modern/light brand=b6 surface=- tint=100% | aqua/light 7, modern/light 7, retro/light 7, terminal/light 7 |
-| text | `--a63-text-danger on --a63-surface-sidebar` | 4.5:1 | 28 | 4.47 | modern/light brand=b6 surface=- tint=100% | aqua/light 7, modern/light 7, retro/light 7, terminal/light 7 |
-| text | `--a63-text-primary on --a63-surface-muted` | 4.5:1 | 21 | 3.91 | terminal/dark brand=b3 surface=- tint=100% | terminal/dark 21 |
-| text | `--a63-text-primary on --a63-surface-overlay` | 4.5:1 | 55 | 3.91 | terminal/dark brand=b3 surface=- tint=100% | terminal/dark 55 |
-| text | `--a63-text-tertiary on --a63-surface-overlay` | 4.5:1 | 164 | 4.22 | modern/dark brand=- surface=n6 tint=0% | aqua/dark 50, modern/dark 50, retro/dark 50, terminal/dark 14 |
-| text | `--a63-text-tertiary on --a63-surface-page` | 4.5:1 | 3 | 4.36 | modern/light brand=auto surface=- tint=0% plate | aqua/light 1, modern/light 1, retro/light 1 |
-| graphic | `--a63-border-danger on --a63-surface-muted` | 3:1 | 616 | 2.61 | modern/light brand=b6 surface=- tint=100% | aqua/light 154, modern/light 154, retro/light 154, terminal/light 154 |
-| graphic | `--a63-border-danger on --a63-surface-page` | 3:1 | 104 | 2.90 | modern/light brand=b6 surface=- tint=100% | modern/light 47, retro/light 47, aqua/light 5, terminal/light 5 |
-| graphic | `--a63-border-danger on --a63-surface-recessed` | 3:1 | 616 | 2.61 | modern/light brand=b6 surface=- tint=100% | aqua/light 154, modern/light 154, retro/light 154, terminal/light 154 |
-| graphic | `--a63-border-danger on --a63-surface-sidebar` | 3:1 | 616 | 2.61 | modern/light brand=b6 surface=- tint=100% | aqua/light 154, modern/light 154, retro/light 154, terminal/light 154 |
-| graphic | `--a63-border-input on --a63-surface-control` | 3:1 | 63 | 2.72 | modern/light brand=b3 surface=- tint=100% | aqua/light 21, modern/light 21, retro/light 21 |
-| graphic | `--a63-border-input on --a63-surface-muted` | 3:1 | 343 | 2.28 | modern/light brand=b2 surface=- tint=100% | aqua/light 91, modern/light 91, retro/light 91, aqua/dark 21, modern/dark 21, retro/dark 21, terminal/dark 7 |
-| graphic | `--a63-border-input on --a63-surface-overlay` | 3:1 | 304 | 2.72 | modern/light brand=b3 surface=- tint=100% | aqua/dark 78, modern/dark 78, retro/dark 78, aqua/light 21, modern/light 21, retro/light 21, terminal/dark 7 |
-| graphic | `--a63-border-input on --a63-surface-page` | 3:1 | 105 | 2.51 | aqua/light brand=b3 surface=n4 tint=100% | aqua/light 35, modern/light 35, retro/light 35 |
-| graphic | `--a63-border-input on --a63-surface-panel` | 3:1 | 80 | 2.61 | aqua/light brand=b3 surface=- tint=100% | aqua/light 24, modern/light 21, retro/light 21, aqua/dark 14 |
-| graphic | `--a63-border-input on --a63-surface-recessed` | 3:1 | 273 | 2.28 | modern/light brand=b2 surface=- tint=100% | aqua/light 91, modern/light 91, retro/light 91 |
-| graphic | `--a63-border-input on --a63-surface-sidebar` | 3:1 | 273 | 2.28 | modern/light brand=b2 surface=- tint=100% | aqua/light 91, modern/light 91, retro/light 91 |
-| graphic | `--a63-status-success on --a63-surface-muted` | 3:1 | 172 | 2.78 | modern/light brand=b6 surface=- tint=100% | aqua/light 43, modern/light 43, retro/light 43, terminal/light 43 |
-| graphic | `--a63-status-success on --a63-surface-recessed` | 3:1 | 172 | 2.78 | modern/light brand=b6 surface=- tint=100% | aqua/light 43, modern/light 43, retro/light 43, terminal/light 43 |
-| graphic | `--a63-status-success on --a63-surface-sidebar` | 3:1 | 172 | 2.78 | modern/light brand=b6 surface=- tint=100% | aqua/light 43, modern/light 43, retro/light 43, terminal/light 43 |
-| graphic | `--a63-status-warning on --a63-surface-muted` | 3:1 | 540 | 2.53 | modern/light brand=b6 surface=- tint=100% | aqua/light 135, modern/light 135, retro/light 135, terminal/light 135 |
-| graphic | `--a63-status-warning on --a63-surface-recessed` | 3:1 | 540 | 2.53 | modern/light brand=b6 surface=- tint=100% | aqua/light 135, modern/light 135, retro/light 135, terminal/light 135 |
-| graphic | `--a63-status-warning on --a63-surface-sidebar` | 3:1 | 540 | 2.53 | modern/light brand=b6 surface=- tint=100% | aqua/light 135, modern/light 135, retro/light 135, terminal/light 135 |
-| fill | `--a63-action-disabled-foreground on --a63-action-disabled-background` | 2.5:1 | 156 | 2.32 | modern/light brand=b6 surface=n2 tint=100% | aqua/light 32, modern/light 32, retro/light 32, terminal/light 32, aqua/dark 7, modern/dark 7, retro/dark 7, terminal/dark 7 |
-| fill | `--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page` | 4.5:1 | 48 | 4.41 | modern/light brand=auto surface=- tint=0% plate | modern/light 19, retro/light 19, aqua/light 5, terminal/light 5 |
-| fill | `--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page` | 4.5:1 | 34 | 4.45 | modern/light brand=auto surface=- tint=0% plate | modern/light 12, retro/light 12, aqua/light 5, terminal/light 5 |
-| fill | `--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page` | 4.5:1 | 104 | 4.29 | modern/light brand=b6 surface=- tint=100% | modern/light 47, retro/light 47, aqua/light 5, terminal/light 5 |
-| fill | `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page` | 4.5:1 | 30 | 4.43 | modern/light brand=auto surface=- tint=0% plate | aqua/light 15, modern/light 5, retro/light 5, terminal/light 5 |
-| fill | `--a63-selected-foreground on --a63-selected-background` | 4.5:1 | 21 | 3.91 | terminal/dark brand=b3 surface=- tint=100% | terminal/dark 21 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-control` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-muted` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=75% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-overlay` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-page` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-panel` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-recessed` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=75% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-sidebar` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=75% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
+The pairs in each cause:
+
+- Cause 1: `--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-border-input on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-border-input on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-danger on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-info on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-info on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-success on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-success on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-status-warning on --a63-surface-control-hover over --a63-surface-page < 3:1`, `--a63-status-warning on --a63-surface-control-hover over --a63-surface-panel < 3:1`, `--a63-text-accent on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-accent on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-danger on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-danger on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-info on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-info on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-primary on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-primary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-secondary on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-secondary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-success on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-success on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `--a63-text-warning on --a63-surface-control-hover over --a63-surface-page < 4.5:1`, `--a63-text-warning on --a63-surface-control-hover over --a63-surface-panel < 4.5:1`, `var(--a63-text-primary) on var(--a63-control-outline-hover-background) over --a63-surface-panel < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-control-hover) over --a63-surface-page < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-control-hover) over --a63-surface-panel < 4.5:1`
+- Cause 2: `--a63-border-input on --a63-surface-control < 3:1`, `--a63-border-input on --a63-surface-muted < 3:1`, `--a63-border-input on --a63-surface-overlay < 3:1`, `--a63-border-input on --a63-surface-page < 3:1`, `--a63-border-input on --a63-surface-panel < 3:1`, `--a63-border-input on --a63-surface-recessed < 3:1`, `--a63-border-input on --a63-surface-sidebar < 3:1`
+- Cause 3: `--a63-border-danger on --a63-surface-muted < 3:1`, `--a63-border-danger on --a63-surface-page < 3:1`, `--a63-border-danger on --a63-surface-recessed < 3:1`, `--a63-border-danger on --a63-surface-sidebar < 3:1`, `--a63-status-success on --a63-surface-muted < 3:1`, `--a63-status-success on --a63-surface-recessed < 3:1`, `--a63-status-success on --a63-surface-sidebar < 3:1`, `--a63-status-warning on --a63-surface-muted < 3:1`, `--a63-status-warning on --a63-surface-recessed < 3:1`, `--a63-status-warning on --a63-surface-sidebar < 3:1`
+- Cause 4: `--a63-selected-foreground on --a63-selected-background < 4.5:1`, `--a63-text-primary on --a63-surface-muted < 4.5:1`, `--a63-text-primary on --a63-surface-overlay < 4.5:1`, `var(--a63-selected-foreground) on var(--a63-selected-background) < 4.5:1`, `var(--a63-text-primary) on var(--a63-menu-popup-background, var(--a63-surface-overlay)) < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-muted) < 4.5:1`, `var(--a63-text-primary) on var(--a63-surface-overlay) < 4.5:1`
+- Cause 5: `--a63-text-danger on --a63-surface-muted < 4.5:1`, `--a63-text-danger on --a63-surface-recessed < 4.5:1`, `--a63-text-danger on --a63-surface-sidebar < 4.5:1`
+- Cause 6: `--a63-text-accent on --a63-surface-muted < 4.5:1`, `--a63-text-accent on --a63-surface-recessed < 4.5:1`, `--a63-text-accent on --a63-surface-sidebar < 4.5:1`
+- Cause 7: `--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1`, `--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1`, `--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1`
+- Cause 8: `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1`, `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1`, `var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1`, `var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1`
+- Cause 9: `--a63-action-disabled-foreground on --a63-action-disabled-background < 2.5:1`, `var(--a63-action-disabled-foreground) on var(--a63-action-disabled-background) < 2.5:1`
+- Cause 10: `--a63-text-tertiary on --a63-surface-muted < 4.5:1`, `--a63-text-tertiary on --a63-surface-page < 4.5:1`
+- Cause 11: `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-control < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-muted < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-page < 1.3`, `step --a63-text-secondary / --a63-text-tertiary on --a63-surface-panel < 1.3`
 
 ---
 
 # 对比度不变量
 
 每个文字和图形角色，在会改变颜色的各个轴的所有组合下，对它可能坐在上面的每个底色都达到对比度下限。由
-`packages/styles/src/tokens/contrast-invariants.browser.test.ts` 守住，测量于 2026-12-07。本报告列出
-domain、配对规则、下限和反例。没有改任何 token 的值：每个反例在测试里是一条 `it.todo`，在下表里是一行；改不改颜色由
-YZ 决定。
+`packages/styles/src/tokens/contrast-invariants.browser.test.ts` 守住，测量于 2026-12-07。没有改任何 token 的值。
+反例按成因分组：每个成因在测试里是一条 `it.todo`，在下表里是一行。改不改颜色由 YZ 决定。
 
 ## Domain
 
-共 2000 个上下文：
+共 56416 个上下文：
 
-- theme（modern、aqua、retro、terminal）× mode（light、dark）× brand（无、b1–b6）× surface 调色板（无、n1–n6）×
-  `--a63-surface-tint`（0、25、50、75、100%）：1960 个。
-- 一个 plate scope（`data-a63-plate` 加 brand `auto`，用 plate-scope 测试的 fixture 调色板）× theme × mode × tint：40 个。
+- **网格**：theme（modern、aqua、retro、terminal）× mode（light、dark）× brand（无、b1–b6）× surface 调色板（无、n1–n6）×
+  `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 39592 个。
+- **壁纸色阶**：没有 plate 时的 brand `auto`，用个性化 controller 根据壁纸写入的色阶（`applyAutoColorRamp`）：回落色、灰色，
+  以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 16016 个。
+- **Plate**：一个 plate scope（`data-a63-plate` 加 brand `auto`，用 plate-scope 测试的 fixture 调色板）× theme × mode ×
+  每个 tint。共 808 个。
 
-颜色轴取自 manifest 里颜色声明的 scope 中出现的 `data-a63-*` 属性（theme、mode、brand、surface）。出现新的轴或取值时测试会失败。
-brand `auto` 在没有 plate 时回落到 b1，所以只在 plate scope 里遍历。tint 是滑杆，用五个点采样。仓库里没有真实的 plate
-样式表，所以 fixture 是唯一的 plate 取值。density、radius、type scale、font、OS、input、form factor 不改颜色，不遍历。
+颜色轴取自 manifest 里颜色声明 scope 中出现的 `data-a63-*` 属性；出现新的轴或取值时测试会失败。density、radius、type scale、
+font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标题栏颜色，但这些不在 manifest 里，本测试没有遍历（见任务里的 Later）。
 
 ## 配对规则
 
-测试从 `generated/atom63.tokens.json` 推导出所有配对，并在每个上下文里测量：
+- **底色**：值是颜色的每个 `--a63-surface-*` token，即 page、panel、overlay、muted、control、control-hover、sidebar、recessed。
+  border-style、gloss、highlight、backdrop 和 texture 类 token 的值是关键字，不是填充。每个底色必须在每个上下文里都能解析，否则测试失败。
+  半透明的底色（control-hover 是 80% 不透明的底板）分别叠在 page 和 panel 上计算。
+- **文字**：每个 `--a63-text-*` token 放在每个底色上，下限 4.5:1，有一个例外。按 YZ 的决定（"tertiary 收窄规则"），
+  `--a63-text-tertiary` 只在它的角色文档承诺的地方要求达标。semantics.css 写的是："keeps WCAG AA 4.5:1 on the page, the panel,
+  the field fill and the muted fill of a filled field … so it keeps 4.5:1 as the surfaces tint"；public-tier.json 写的是："clears
+  4.5:1 on the default page but not on every surface and theme, so anything that must be read takes secondary"。所以 tertiary
+  只在 page、panel、control、muted 上测。
+- **图形**：每个 `--a63-border-*`、`--a63-focus-ring` 和每个状态强调色 `--a63-status-<name>`，放在每个底色上，下限 3:1。
+  `--a63-border-subtle` 和 `--a63-border-control` 按其文档属于装饰，豁免。
+- **填充**：每个 `<x>-foreground` 放在它的填充色（`<x>` 或 `<x>-background`）上，也放在该填充的 `-hover`、`-active`、`-pressed`
+  状态上，下限 4.5:1（禁用态文字 2.5:1）。半透明填充分别叠在 page 和 panel 上计算。没有填充 token 的 foreground 在测试里逐个注明位置，
+  出现新的会失败。
+- **Recipe**：ui-react、inform、widgets、mdx 样式表里，前景和背景都各写成一个 token 的规则。包括 `color` 配
+  `background(-color)`，以及 `--<p>-foreground` 配 `--<p>…-background`，覆盖组件的默认、hover、active 填充，其中包括主按钮的
+  hover 和消息气泡。组件自己用 color-mix 混向 transparent 的填充不测：透出来的是组件的父元素，样式表扫描无法知道。
+- **级差**：在 tertiary 的底色上，`--a63-text-secondary` 的对比度除以 `--a63-text-tertiary` 的对比度。
 
-- **底色**：在该上下文中画出不透明底色的每个 `--a63-surface-*` 颜色 token，即 page、panel、overlay、muted、control、
-  control-hover、sidebar、recessed。gloss、highlight 和 texture 类 token 不是底色，被排除。
-- **文字**：每个 `--a63-text-*` token 对每个底色。
-- **图形**：每个 `--a63-border-*` token、`--a63-focus-ring` 和每个状态强调色 `--a63-status-<name>`，对每个底色。
-  有两条边按其文档属于装饰，豁免：`--a63-border-subtle`（"hairlines between and around surfaces"）和
-  `--a63-border-control`（"decorative edges keep `--a63-border-control`"）。
-- **填充**：每个 `<x>-foreground` token 对它的填充色 `<x>` 或 `<x>-background`。半透明填充（wash、选中态）分别叠在 page 和
-  panel 上计算。没有填充 token 的 foreground 在测试里逐个注明坐在哪里：badge 的 foreground（是 -subtle-foreground
-  的别名，已在各自的 wash 上配对）、incoming message、on-media、segment hover，以及 weather 和 widget 的
-  foreground（它们坐在图片上）。出现新的未配对 foreground 时测试会失败。
-- **级差**：在每个底色上，`--a63-text-secondary` 的对比度除以 `--a63-text-tertiary` 的对比度。
-
-半透明的前景色（比如混向 transparent 的边框）叠在被测底色上计算。
+测试会检查每个角色在每个上下文里都被测到。解析不出的 token 记成一条 finding，不会让测试崩溃。
 
 ## 下限
 
 | 配对 | 下限 | 来源 |
 | --- | --- | --- |
-| 文字，以及 foreground 对其填充色 | 4.5:1 | WCAG 1.4.3 AA |
+| 文字、foreground 对填充、recipe 配对 | 4.5:1 | WCAG 1.4.3 AA |
 | 图形角色 | 3:1 | WCAG 1.4.11 |
-| 禁用态文字对其填充色 | 2.5:1 | `contrast.browser.test.ts` |
+| 禁用态文字对其填充 | 2.5:1 | `contrast.browser.test.ts` |
 | secondary 相对 tertiary | 1.3 | `contrast.browser.test.ts` 里的 placeholder 级差 |
 
 ## 重放的修复
 
-每个重放是测试里一个具名的 `describe`。把修复前的 token 值以内联方式设到 root 上时（focus ring 用 brand 500 的
-30%、文字灰阶不随 tint 混色、浅色 secondary 用 step 11），三个重放都会失败。
+| 测试 | 修复 | 应在其上失败 | 断言内容 |
+| --- | --- | --- | --- |
+| `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` | 两级灰阶在每个上下文都被测到，且没有超出已钉住成因的失败 |
+| `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` | focus ring 在每个上下文都被测到，且没有超出已钉住成因的失败（它没有被钉住的成因） |
+| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | 未加 tint 的浅色 page 上，196 个上下文的级差全部不低于 1.3，无豁免；其他底色上的级差另行检查 |
 
-| 测试 | 修复 | 应在其上失败 |
-| --- | --- | --- |
-| `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` |
-| `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` |
-| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` |
+把各父提交的 token 值以内联方式写到 root 上时，每个重放都在自己的断言上失败：focus ring 1.27:1，tertiary 在 muted 上
+3.63:1，浅色 page 的级差 1.14。父提交上缺失的 token 会被记录，不会抛错，所以重放在那里仍能跑完。
 
 ## 反例
 
-共 37 个配对在 domain 的某处低于下限。每个 theme/mode 有 250 个上下文（无 plate 245 个，有 plate 5 个）。概要：
+每个被钉住的配对记录它失败的上下文（数量和索引指纹）以及最差比值。某个配对在别处失败、变得更差、或不再失败时，测试都会失败，
+所以下表始终是真实的。
 
-- 几乎全部只在高 tint（75–100%）且 brand 为 b2、b3、b6 时出现，或出现在 plate fixture 下。现有测试只对第二、三级灰阶采样了 tint。
-- muted、recessed、sidebar 解析出同一个颜色，所以它们的行是重复的。
-- `--a63-border-input` 在满 tint 时，对 muted 底色降到 2.28:1。它的源码注释说 step 10「在每个 theme、brand 和 surface
-  上都达标」，但这只在 tint 为 0 时成立。
-- `--a63-text-tertiary` 在 overlay 上、深色模式、surface 调色板 n5 和 n6 时降到 4.22:1。角色文档已经写明 tertiary
-  「在默认 page 上达到 4.5:1，但并非在每个底色和主题上都达标」。所以要选的是：给 tertiary 收窄规则，还是改颜色。
-- terminal 深色模式下，250 个上下文里有 145 个 secondary 比 tertiary 高出不到 1.3 的级差。在 plate fixture 下，secondary
-  甚至比 tertiary 还浅（0.95）。
+| # | 成因 | 配对数 | 上下文数（最多的一对） | 最差值 | 最差的上下文 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | hover 和选中底板（`--a63-surface-control-hover`、outline 按钮的 hover 填充）上的文字、边框和状态强调色 | 29 | 50373 | 1.48 | aqua/dark brand=b3 surface=n2 tint=100% |
+| 2 | `--a63-border-input`（随 tint 混向 brand 500）在所有底色上低于 3:1 | 7 | 9439 | 2.28 | modern/light brand=b2 surface=- tint=99% |
+| 3 | danger 边框、success 和 warning 强调色在 muted 底色上低于 3:1，danger 边框在 page 上也是 | 10 | 19904 | 2.53 | modern/light brand=b6 surface=- tint=99% |
+| 4 | primary 文字和中性选中态，放在 muted、overlay 和菜单底色上 | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
+| 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
+| 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
+| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
+| 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
+| 9 | 禁用态文字放在禁用填充上，低于 2.5:1 | 2 | 2212 | 2.32 | modern/light brand=b6 surface=n2 tint=99% |
+| 10 | `--a63-text-tertiary` 放在 page 和 muted 上（都属于文档承诺的底色） | 2 | 30 | 4.36 | modern/light brand=auto surface=- tint=0% plate |
+| 11 | text-secondary 比 text-tertiary 高出不到 1.3 的级差（plate 下甚至更浅） | 4 | 6257 | 0.95 | terminal/light brand=auto surface=- tint=17% plate |
 
-| 类别 | 配对 | 下限 | 失败上下文数 | 最差值 | 最差的上下文 | 按 theme/mode 分 |
-| --- | --- | --- | --- | --- | --- | --- |
-| text | `--a63-text-danger on --a63-surface-muted` | 4.5:1 | 28 | 4.47 | modern/light brand=b6 surface=- tint=100% | aqua/light 7, modern/light 7, retro/light 7, terminal/light 7 |
-| text | `--a63-text-danger on --a63-surface-recessed` | 4.5:1 | 28 | 4.47 | modern/light brand=b6 surface=- tint=100% | aqua/light 7, modern/light 7, retro/light 7, terminal/light 7 |
-| text | `--a63-text-danger on --a63-surface-sidebar` | 4.5:1 | 28 | 4.47 | modern/light brand=b6 surface=- tint=100% | aqua/light 7, modern/light 7, retro/light 7, terminal/light 7 |
-| text | `--a63-text-primary on --a63-surface-muted` | 4.5:1 | 21 | 3.91 | terminal/dark brand=b3 surface=- tint=100% | terminal/dark 21 |
-| text | `--a63-text-primary on --a63-surface-overlay` | 4.5:1 | 55 | 3.91 | terminal/dark brand=b3 surface=- tint=100% | terminal/dark 55 |
-| text | `--a63-text-tertiary on --a63-surface-overlay` | 4.5:1 | 164 | 4.22 | modern/dark brand=- surface=n6 tint=0% | aqua/dark 50, modern/dark 50, retro/dark 50, terminal/dark 14 |
-| text | `--a63-text-tertiary on --a63-surface-page` | 4.5:1 | 3 | 4.36 | modern/light brand=auto surface=- tint=0% plate | aqua/light 1, modern/light 1, retro/light 1 |
-| graphic | `--a63-border-danger on --a63-surface-muted` | 3:1 | 616 | 2.61 | modern/light brand=b6 surface=- tint=100% | aqua/light 154, modern/light 154, retro/light 154, terminal/light 154 |
-| graphic | `--a63-border-danger on --a63-surface-page` | 3:1 | 104 | 2.90 | modern/light brand=b6 surface=- tint=100% | modern/light 47, retro/light 47, aqua/light 5, terminal/light 5 |
-| graphic | `--a63-border-danger on --a63-surface-recessed` | 3:1 | 616 | 2.61 | modern/light brand=b6 surface=- tint=100% | aqua/light 154, modern/light 154, retro/light 154, terminal/light 154 |
-| graphic | `--a63-border-danger on --a63-surface-sidebar` | 3:1 | 616 | 2.61 | modern/light brand=b6 surface=- tint=100% | aqua/light 154, modern/light 154, retro/light 154, terminal/light 154 |
-| graphic | `--a63-border-input on --a63-surface-control` | 3:1 | 63 | 2.72 | modern/light brand=b3 surface=- tint=100% | aqua/light 21, modern/light 21, retro/light 21 |
-| graphic | `--a63-border-input on --a63-surface-muted` | 3:1 | 343 | 2.28 | modern/light brand=b2 surface=- tint=100% | aqua/light 91, modern/light 91, retro/light 91, aqua/dark 21, modern/dark 21, retro/dark 21, terminal/dark 7 |
-| graphic | `--a63-border-input on --a63-surface-overlay` | 3:1 | 304 | 2.72 | modern/light brand=b3 surface=- tint=100% | aqua/dark 78, modern/dark 78, retro/dark 78, aqua/light 21, modern/light 21, retro/light 21, terminal/dark 7 |
-| graphic | `--a63-border-input on --a63-surface-page` | 3:1 | 105 | 2.51 | aqua/light brand=b3 surface=n4 tint=100% | aqua/light 35, modern/light 35, retro/light 35 |
-| graphic | `--a63-border-input on --a63-surface-panel` | 3:1 | 80 | 2.61 | aqua/light brand=b3 surface=- tint=100% | aqua/light 24, modern/light 21, retro/light 21, aqua/dark 14 |
-| graphic | `--a63-border-input on --a63-surface-recessed` | 3:1 | 273 | 2.28 | modern/light brand=b2 surface=- tint=100% | aqua/light 91, modern/light 91, retro/light 91 |
-| graphic | `--a63-border-input on --a63-surface-sidebar` | 3:1 | 273 | 2.28 | modern/light brand=b2 surface=- tint=100% | aqua/light 91, modern/light 91, retro/light 91 |
-| graphic | `--a63-status-success on --a63-surface-muted` | 3:1 | 172 | 2.78 | modern/light brand=b6 surface=- tint=100% | aqua/light 43, modern/light 43, retro/light 43, terminal/light 43 |
-| graphic | `--a63-status-success on --a63-surface-recessed` | 3:1 | 172 | 2.78 | modern/light brand=b6 surface=- tint=100% | aqua/light 43, modern/light 43, retro/light 43, terminal/light 43 |
-| graphic | `--a63-status-success on --a63-surface-sidebar` | 3:1 | 172 | 2.78 | modern/light brand=b6 surface=- tint=100% | aqua/light 43, modern/light 43, retro/light 43, terminal/light 43 |
-| graphic | `--a63-status-warning on --a63-surface-muted` | 3:1 | 540 | 2.53 | modern/light brand=b6 surface=- tint=100% | aqua/light 135, modern/light 135, retro/light 135, terminal/light 135 |
-| graphic | `--a63-status-warning on --a63-surface-recessed` | 3:1 | 540 | 2.53 | modern/light brand=b6 surface=- tint=100% | aqua/light 135, modern/light 135, retro/light 135, terminal/light 135 |
-| graphic | `--a63-status-warning on --a63-surface-sidebar` | 3:1 | 540 | 2.53 | modern/light brand=b6 surface=- tint=100% | aqua/light 135, modern/light 135, retro/light 135, terminal/light 135 |
-| fill | `--a63-action-disabled-foreground on --a63-action-disabled-background` | 2.5:1 | 156 | 2.32 | modern/light brand=b6 surface=n2 tint=100% | aqua/light 32, modern/light 32, retro/light 32, terminal/light 32, aqua/dark 7, modern/dark 7, retro/dark 7, terminal/dark 7 |
-| fill | `--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page` | 4.5:1 | 48 | 4.41 | modern/light brand=auto surface=- tint=0% plate | modern/light 19, retro/light 19, aqua/light 5, terminal/light 5 |
-| fill | `--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page` | 4.5:1 | 34 | 4.45 | modern/light brand=auto surface=- tint=0% plate | modern/light 12, retro/light 12, aqua/light 5, terminal/light 5 |
-| fill | `--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page` | 4.5:1 | 104 | 4.29 | modern/light brand=b6 surface=- tint=100% | modern/light 47, retro/light 47, aqua/light 5, terminal/light 5 |
-| fill | `--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page` | 4.5:1 | 30 | 4.43 | modern/light brand=auto surface=- tint=0% plate | aqua/light 15, modern/light 5, retro/light 5, terminal/light 5 |
-| fill | `--a63-selected-foreground on --a63-selected-background` | 4.5:1 | 21 | 3.91 | terminal/dark brand=b3 surface=- tint=100% | terminal/dark 21 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-control` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-muted` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=75% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-overlay` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-page` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-panel` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=0% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-recessed` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=75% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
-| step | `--a63-text-secondary / --a63-text-tertiary on --a63-surface-sidebar` | 1.3 | 312 | 0.95 | terminal/light brand=auto surface=- tint=75% plate | terminal/dark 145, aqua/light 51, modern/light 51, retro/light 51, terminal/light 5, aqua/dark 3, modern/dark 3, retro/dark 3 |
+各成因包含的配对见英文部分的列表。
