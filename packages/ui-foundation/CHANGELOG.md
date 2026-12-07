@@ -1,5 +1,11 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.21
+
+### Minor Changes
+
+- [#615](https://github.com/atom63/atom63-design-system/pull/615) [`29a9173`](https://github.com/atom63/atom63-design-system/commit/29a91739344a26cd9387fe99dc0a24584b141f3a) Thanks [@atom63](https://github.com/atom63)! - Component contracts describe the web renderer only. The iOS platform, the Swift fields of the cross-renderer contract (`catalogItem`, `swiftUIRenderer`, `swiftUIRendererByVariant`, `parity`, `platformAdaptations.swiftUI`), the `ContractParity` type and the `A11yIos*` types are removed. `atom63 component` describes the behavior contract instead of a web and iOS one.
+
 ## 0.2.0-beta.20
 
 ### Minor Changes

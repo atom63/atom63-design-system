@@ -1,5 +1,20 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.34
+
+### Minor Changes
+
+- [#610](https://github.com/atom63/atom63-design-system/pull/610) [`598b148`](https://github.com/atom63/atom63-design-system/commit/598b1480b7cfa246724a0f4081782ec9f89cc0a4) Thanks [@atom63](https://github.com/atom63)! - - `ContextMenuContent` takes `anchor="trigger"` to open against the trigger element instead of at the pointer, with `align`, for a dock item or toolbar button whose menu should sit beside it. The default stays `pointer`.
+  - `MediaTile` takes `onActivate`: the picture and caption become a plain action button with no pressed state, for a tile that opens, applies or inserts something (a swatch, a template, a sticker).
+
+- [#611](https://github.com/atom63/atom63-design-system/pull/611) [`3f936e1`](https://github.com/atom63/atom63-design-system/commit/3f936e19ced3781b3b5a2a862bc3ff3f17fb5757) Thanks [@atom63](https://github.com/atom63)! - `@atom63/ui-react/theme` exports `PERSONALIZATION_AXES`, every value each personalization axis accepts, and `parsePersonalization(input, defaults)`, which keeps only valid values from untrusted input (stored JSON, a cookie, a query) and takes the rest from `defaults`. The personalization controller now reads its stored state through it, so a stale or unknown value no longer reaches `applyPersonalization`.
+
+### Patch Changes
+
+- Updated dependencies [[`29a9173`](https://github.com/atom63/atom63-design-system/commit/29a91739344a26cd9387fe99dc0a24584b141f3a), [`5183605`](https://github.com/atom63/atom63-design-system/commit/5183605d46e78d52acceb21e122ad53aaaf407f7), [`2d6e0fb`](https://github.com/atom63/atom63-design-system/commit/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d), [`d8ba794`](https://github.com/atom63/atom63-design-system/commit/d8ba7949b99c469bf27c31e9f39e2a3a5b4a31db)]:
+  - @atom63/ui-foundation@0.2.0-beta.21
+  - @atom63/styles@0.1.0-beta.23
+
 ## 0.2.0-beta.33
 
 ### Minor Changes
