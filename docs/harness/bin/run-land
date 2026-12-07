@@ -1,0 +1,143 @@
+#!/bin/sh
+# Merge a pane's branch into main, fast-forward only, then remove its worktree and branch.
+# Usage: run-land [--offline] <branch> [<reviewed-sha>]
+#        run-land --finish <branch>          (HARNESS_LAND=pr: after the pull request merged)
+#   With <reviewed-sha>, refuses unless the branch head is exactly that commit (what the lead reviewed).
+#   Refuses while a live Herdr terminal named <branch> exists: save its evidence and TASK.md, then
+#   `hc kill <branch>`. Removing the worktree deletes its ignored files (TASK.md, screenshots, node_modules).
+#   Runs HARNESS_CHECK in the branch's worktree first and refuses if it fails (a worktree without its
+#   dependencies installed fails here too), so a land never depends on someone remembering to check.
+#   With HARNESS_PUSH_URL set, refuses while that remote's main has commits this main lacks (another machine landed
+#   first: pull, rebase the branch, land again), and pushes main there after merging. --offline skips both.
+#   One land at a time per repository (a lock in the git dir): while another is landing, refuses at once, since
+#   that land moves main and this branch needs a rebase anyway. Refuses too if main moved while the check ran.
+# Run from the main checkout. Every check runs before anything changes; if a step after the merge fails, the
+# message says what's done and what's left.
+# HARNESS_LAND=pr (a main that only takes pull requests): the same checks, then instead of merging it pushes the
+# branch to HARNESS_PUSH_URL (or origin), opens a pull request (or updates the open one) and turns on auto-merge
+# (squash); the worktree stays, for fixes if CI fails. Once GitHub merged it, `run-land --finish <branch>` pulls
+# main and removes the worktree and branch.
+set -eu
+. "$(dirname "$0")/_lib.sh"
+offline=0 finish=0
+[ "${1:-}" = "--offline" ] && { offline=1; shift; }
+[ "${1:-}" = "--finish" ] && { finish=1; shift; }
+[ $# -ge 1 ] || die "usage: run-land [--offline] <branch> [<reviewed-sha>] | run-land --finish <branch>"
+branch=$1 sha=${2:-}
+pr=0; [ "${HARNESS_LAND:-local}" = pr ] && pr=1
+[ $finish = 1 ] && [ $pr = 0 ] && die "--finish is for HARNESS_LAND=pr"
+[ $offline = 1 ] && [ $pr = 1 ] && die "HARNESS_LAND=pr needs the network: no --offline"
+[ $offline = 1 ] && HARNESS_PUSH_URL=""
+remote=${HARNESS_PUSH_URL:-origin}
+main=$(main_dir)
+[ "$(git -C "$main" branch --show-current)" = "$HARNESS_MAIN" ] || die "main checkout isn't on $HARNESS_MAIN"
+[ -z "$(git -C "$main" status --porcelain)" ] || die "main checkout has uncommitted changes"
+git -C "$main" show-ref --verify --quiet "refs/heads/$branch" || die "no branch $branch"
+# The lock: a directory (mkdir is atomic) holding "<pid> <branch>". A holder that's gone left it stale.
+lock="$(cd "$main" && cd "$(git rev-parse --git-common-dir)" && pwd -P)/run-land.lock"
+if ! mkdir "$lock" 2>/dev/null; then
+  owner=$(cat "$lock/owner" 2>/dev/null || true) pid=""
+  [ -n "$owner" ] && pid=${owner%% *}
+  if [ -z "$pid" ] || kill -0 "$pid" 2>/dev/null; then
+    die "another run-land is landing ${owner#* } (pid ${pid:-unknown}): when it's done, rebase $branch on $HARNESS_MAIN and land again (if no run-land is running: rm -r \"$lock\")"
+  fi
+  rm -rf "$lock" && mkdir "$lock" || die "couldn't take the land lock $lock"
+fi
+trap 'rm -rf "$lock"' EXIT
+trap 'exit 130' HUP INT TERM
+printf '%s %s\n' "$$" "$branch" >"$lock/owner"
+wt=$(git -C "$main" worktree list --porcelain | awk -v b="refs/heads/$branch" '/^worktree /{w=substr($0,10)} $0=="branch "b{print w}')
+if [ $finish = 1 ]; then
+  st=$(cd "$main" && gh pr view "$branch" --json state --jq .state) || die "no pull request for $branch"
+  [ "$st" = MERGED ] || die "the pull request for $branch is $st, not merged yet"
+  before=$(git -C "$main" rev-parse HEAD)
+  git -C "$main" pull -q --ff-only "$remote" "$HARNESS_MAIN" || die "couldn't fast-forward $HARNESS_MAIN from $remote"
+  say "$HARNESS_MAIN is at $(git -C "$main" rev-parse --short HEAD) with $branch merged"
+  left=""
+  if [ -n "$wt" ] && ! git -C "$main" worktree remove "$wt"; then left="$left
+  git worktree remove \"$wt\"   (it refused; check what's in it first)"; fi
+  # A squash merge leaves the branch unmerged in git's eyes: delete it by force, GitHub has the result.
+  git -C "$main" branch -q -D "$branch" 2>/dev/null || left="$left
+  git branch -D $branch"
+  if [ -n "${HARNESS_AFTER_LAND:-}" ] && git -C "$main" diff --name-only "$before" HEAD | grep -Eq "$HARNESS_DEPS_PATTERN"; then
+    say "dependency files changed: $HARNESS_AFTER_LAND"
+    (cd "$main" && sh -c "$HARNESS_AFTER_LAND") || left="$left
+  $HARNESS_AFTER_LAND   (failed; run it in $main)"
+  fi
+  if [ -n "$left" ]; then die "finished $branch, but cleanup is left to do:$left"; fi
+  exit 0
+fi
+head=$(git -C "$main" rev-parse "$branch")
+if [ -n "$sha" ]; then
+  want=$(git -C "$main" rev-parse --verify --quiet "$sha^{commit}") || die "$sha isn't a commit"
+  [ "$head" = "$want" ] || die "$branch is at $(git -C "$main" rev-parse --short "$branch"), not the reviewed $sha"
+fi
+git -C "$main" merge-base --is-ancestor "$HARNESS_MAIN" "$branch" || die "$branch isn't on current $HARNESS_MAIN: rebase it first"
+if [ -n "$wt" ]; then
+  # Untracked files count: a new file the pane never committed would be lost with the worktree.
+  dirty=$(git -C "$wt" status --porcelain)
+  [ -z "$dirty" ] || die "$branch has uncommitted or untracked files in $wt:
+$dirty"
+fi
+state=$(hc_state "$branch") || die "can't tell whether pane $branch is still running; not landing"
+[ "$state" = live ] && die "Herdr terminal $branch is still live: save its evidence, then hc kill $branch"
+# Another machine may have landed: the remote's main must already be in this main (checked before the check, which
+# can take minutes, and again after it).
+remote_behind_ok() {
+  [ $pr = 0 ] && [ -n "${HARNESS_PUSH_URL:-}" ] || return 0
+  git -C "$main" fetch -q "$HARNESS_PUSH_URL" "$HARNESS_MAIN" 2>/dev/null \
+    || die "can't fetch $HARNESS_MAIN from $HARNESS_PUSH_URL to compare (offline? run-land --offline lands without it)"
+  git -C "$main" merge-base --is-ancestor FETCH_HEAD "$HARNESS_MAIN" \
+    || die "$HARNESS_PUSH_URL has commits on $HARNESS_MAIN that this main lacks (another machine landed first): git pull --ff-only $HARNESS_PUSH_URL $HARNESS_MAIN, rebase $branch on it, then land again"
+}
+remote_behind_ok
+main_at=$(git -C "$main" rev-parse HEAD)
+if [ -n "${HARNESS_CHECK:-}" ]; then
+  [ -n "$wt" ] || die "$branch has no worktree to run the check in; not landing"
+  log="${TMPDIR:-/tmp}/run-land-check.$(printf '%s' "$branch" | tr -c 'A-Za-z0-9._-' '_').log"
+  say "check in $wt: $HARNESS_CHECK"
+  (cd "$wt" && sh -c "$HARNESS_CHECK") >"$log" 2>&1 || die "the check failed in $wt (log: $log); not landing"
+fi
+# Something else (another session, a hand merge) may have moved main while the check ran.
+now_at=$(git -C "$main" rev-parse HEAD)
+[ "$now_at" = "$main_at" ] || die "$HARNESS_MAIN moved while the check ran (now $(git -C "$main" log -1 --format='%h %s' "$now_at")): rebase $branch on it, then land again"
+remote_behind_ok
+
+if [ $pr = 1 ]; then
+  # A rejected push usually means CI pushed to the branch (visual baselines): pull them into the worktree first.
+  git -C "$main" push -q "$remote" "refs/heads/$branch:refs/heads/$branch" \
+    || die "push of $branch to $remote refused: if CI pushed to it, git pull --rebase $remote $branch in $wt, then land again"
+  if url=$(cd "$main" && gh pr view "$branch" --json url,state --jq 'select(.state=="OPEN") | .url' 2>/dev/null) && [ -n "$url" ]; then
+    say "updated $url"
+  else
+    title=$(git -C "$main" log --reverse --format=%s "$HARNESS_MAIN..$branch" | head -n 1)
+    body=$(git -C "$main" log --reverse --format='%B' "$HARNESS_MAIN..$branch")
+    url=$(cd "$main" && gh pr create --base "$HARNESS_MAIN" --head "$branch" --title "$title" --body "$body") \
+      || die "pushed $branch, but gh pr create failed"
+    say "opened $url"
+  fi
+  (cd "$main" && gh pr merge "$branch" --auto --squash >/dev/null) || die "opened $url, but couldn't turn on auto-merge"
+  say "auto-merge is on. Wait for it (gh pr checks $branch --watch, in the background); once merged: run-land --finish $branch"
+  exit 0
+fi
+
+before=$(git -C "$main" rev-parse HEAD)
+git -C "$main" merge -q --ff-only "$branch"
+landed=$(git -C "$main" rev-parse --short HEAD)
+say "landed $branch on $HARNESS_MAIN ($landed)"
+left=""
+if [ -n "$wt" ] && ! git -C "$main" worktree remove "$wt"; then left="$left
+  git worktree remove \"$wt\"   (it refused; check what's in it first)"; fi
+git -C "$main" branch -q -d "$branch" 2>/dev/null || left="$left
+  git branch -d $branch"
+if [ -n "${HARNESS_AFTER_LAND:-}" ] && git -C "$main" diff --name-only "$before" HEAD | grep -Eq "$HARNESS_DEPS_PATTERN"; then
+  say "dependency files changed: $HARNESS_AFTER_LAND"
+  (cd "$main" && sh -c "$HARNESS_AFTER_LAND") || left="$left
+  $HARNESS_AFTER_LAND   (failed; run it in $main)"
+fi
+if [ -n "${HARNESS_PUSH_URL:-}" ]; then
+  if git -C "$main" push -q "$HARNESS_PUSH_URL" "$HARNESS_MAIN" 2>/dev/null; then say "pushed $HARNESS_MAIN to $HARNESS_PUSH_URL"
+  else left="$left
+  git push $HARNESS_PUSH_URL $HARNESS_MAIN   (the push failed or was refused; run it yourself)"; fi
+fi
+if [ -n "$left" ]; then die "merged as $landed, but cleanup is left to do:$left"; fi

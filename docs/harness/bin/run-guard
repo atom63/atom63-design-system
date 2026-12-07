@@ -1,0 +1,11 @@
+#!/bin/sh
+# Claude Code PreToolUse hook for the lead and its panes (SETUP.md step 6 puts it in .claude/settings.json).
+# Refuses `hc wait` / `hc events` behind a shell `&`, the lead cd-ing into a pane's worktree, and a pane's Write /
+# Edit outside its own worktree; the reasons are in hooks/guard.mjs. Reads the hook input on stdin; exit 2 blocks.
+# Needs Node. Without it, or when the settings can't be read, it allows everything: a guard, not a gate.
+command -v node >/dev/null 2>&1 || exit 0
+[ -n "${CLAUDE_PROJECT_DIR:-}" ] && cd "$CLAUDE_PROJECT_DIR" 2>/dev/null
+here=$(dirname "$0")
+settings=$( . "$here/_lib.sh" >/dev/null 2>&1 && printf '%s\n%s' "$(main_dir 2>/dev/null)" "$HARNESS_WORKTREES") || exit 0
+HARNESS_MAIN_DIR=$(printf '%s\n' "$settings" | sed -n 1p) HARNESS_WORKTREES=$(printf '%s\n' "$settings" | sed -n 2p) \
+  exec node "$here/../hooks/guard.mjs"

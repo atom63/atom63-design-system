@@ -1,0 +1,7 @@
+{
+  "place": "none",
+  "title": "Inbox",
+  "focusable": true,
+  "overlay": { "kind": "window", "key": "lead-inbox", "keep": true, "width": 440, "height": 0.75 },
+  "palette": [{ "title": "Lead inbox", "command": "mod.open", "args": { "name": "lead-inbox" }, "words": "lead inbox todo decisions cards drafts" }]
+}
