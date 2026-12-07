@@ -34,3 +34,5 @@ packages/styles/generated/
 packages/ui-react/src/styles/utilities.css
 docs/design-system/audits/
 
+# lead-harness kit, pulled with git subtree: kept as the kit ships it
+docs/harness/
