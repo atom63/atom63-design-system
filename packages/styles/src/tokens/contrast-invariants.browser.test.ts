@@ -89,6 +89,9 @@ const brands = [undefined, 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'] as const
 const surfacePalettes = [undefined, 'n1', 'n2', 'n3', 'n4', 'n5', 'n6'] as const
 const tints = Array.from({ length: 101 }, (_, i) => i)
 const autoTints = Array.from({ length: 11 }, (_, i) => i * 10)
+/* Tints between the whole steps: a custom property can carry any value, and a rule keyed to a
+   tint threshold must not leave a band between two whole steps (the success switch at 60%). */
+const fractionalTints = [0.5, 12.34, 33.33, 59.98, 60.02, 66.67, 87.65, 99.5]
 const autoColors = [
   { hue: 217, saturation: 0.9 }, // AUTO_FALLBACK_COLOR
   { hue: 0, saturation: 0 },
@@ -237,24 +240,24 @@ const CAUSES: Cause[] = [
     worst: '1.48 at aqua/dark brand=b3 surface=n2 tint=100%',
     pairs: {
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 49008,
-        fingerprint: '912127e2',
+        contexts: 22269,
+        fingerprint: '3e8c28e6',
         worst: 1.51,
       },
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 50373,
-        fingerprint: 'de90154e',
+        contexts: 23661,
+        fingerprint: '94cb41d2',
         worst: 1.48,
       },
       '--a63-border-input on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 39984,
-        fingerprint: '2dc68632',
-        worst: 1.85,
+        contexts: 6000,
+        fingerprint: '4f3c5c19',
+        worst: 2.59,
       },
       '--a63-border-input on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 39602,
-        fingerprint: 'b889541e',
-        worst: 1.82,
+        contexts: 7770,
+        fingerprint: '2f0a968f',
+        worst: 2.56,
       },
       '--a63-status-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
         contexts: 22269,
@@ -277,24 +280,24 @@ const CAUSES: Cause[] = [
         worst: 1.68,
       },
       '--a63-status-success on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 14437,
-        fingerprint: '01018801',
-        worst: 2.43,
+        contexts: 4681,
+        fingerprint: '224c3d91',
+        worst: 2.45,
       },
       '--a63-status-success on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 14253,
-        fingerprint: '72b60c59',
+        contexts: 4461,
+        fingerprint: '30235fd1',
         worst: 2.4,
       },
       '--a63-status-warning on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 26565,
-        fingerprint: '3cf90dff',
-        worst: 2.21,
+        contexts: 13490,
+        fingerprint: '8847579b',
+        worst: 2.66,
       },
       '--a63-status-warning on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 25964,
-        fingerprint: '22b39946',
-        worst: 2.25,
+        contexts: 10083,
+        fingerprint: '58e6240e',
+        worst: 2.7,
       },
       '--a63-text-accent on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
         contexts: 14547,
@@ -337,14 +340,14 @@ const CAUSES: Cause[] = [
         worst: 1.83,
       },
       '--a63-text-secondary on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 4165,
-        fingerprint: 'd5a3ea1a',
-        worst: 3.24,
+        contexts: 2400,
+        fingerprint: 'efaebb71',
+        worst: 3.56,
       },
       '--a63-text-secondary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 5398,
-        fingerprint: '7a25b74b',
-        worst: 3.18,
+        contexts: 3520,
+        fingerprint: 'dcde5a75',
+        worst: 3.48,
       },
       '--a63-text-success on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
         contexts: 626,
@@ -372,105 +375,6 @@ const CAUSES: Cause[] = [
         { contexts: 5562, fingerprint: '430d577b', worst: 1.87 },
       'var(--a63-text-primary) on var(--a63-surface-control-hover) over --a63-surface-panel < 4.5:1':
         { contexts: 5752, fingerprint: '89c7d3fd', worst: 1.83 },
-    },
-  },
-  {
-    cause:
-      '--a63-border-input, which mixes toward brand 500 with the tint, under 3:1 on every surface',
-    worst: '2.28 at modern/light brand=b2 surface=- tint=99%',
-    pairs: {
-      '--a63-border-input on --a63-surface-control < 3:1': {
-        contexts: 1161,
-        fingerprint: '0d144919',
-        worst: 2.71,
-      },
-      '--a63-border-input on --a63-surface-muted < 3:1': {
-        contexts: 9439,
-        fingerprint: 'd0b40d0c',
-        worst: 2.28,
-      },
-      '--a63-border-input on --a63-surface-overlay < 3:1': {
-        contexts: 6914,
-        fingerprint: '0f1ab210',
-        worst: 2.71,
-      },
-      '--a63-border-input on --a63-surface-page < 3:1': {
-        contexts: 2147,
-        fingerprint: '0f30a70d',
-        worst: 2.5,
-      },
-      '--a63-border-input on --a63-surface-panel < 3:1': {
-        contexts: 1486,
-        fingerprint: '5a9ae277',
-        worst: 2.61,
-      },
-      '--a63-border-input on --a63-surface-recessed < 3:1': {
-        contexts: 7980,
-        fingerprint: '12c1fee5',
-        worst: 2.28,
-      },
-      '--a63-border-input on --a63-surface-sidebar < 3:1': {
-        contexts: 7980,
-        fingerprint: '12c1fee5',
-        worst: 2.28,
-      },
-    },
-  },
-  {
-    cause:
-      'the danger border and the success and warning accents under 3:1 on the muted fill, and the danger border on the page',
-    worst: '2.53 at modern/light brand=b6 surface=- tint=99%',
-    pairs: {
-      '--a63-border-danger on --a63-surface-muted < 3:1': {
-        contexts: 19904,
-        fingerprint: '67c39285',
-        worst: 2.61,
-      },
-      '--a63-border-danger on --a63-surface-page < 3:1': {
-        contexts: 2102,
-        fingerprint: 'a4c66759',
-        worst: 2.9,
-      },
-      '--a63-border-danger on --a63-surface-recessed < 3:1': {
-        contexts: 19904,
-        fingerprint: '67c39285',
-        worst: 2.61,
-      },
-      '--a63-border-danger on --a63-surface-sidebar < 3:1': {
-        contexts: 19904,
-        fingerprint: '67c39285',
-        worst: 2.61,
-      },
-      '--a63-status-success on --a63-surface-muted < 3:1': {
-        contexts: 2628,
-        fingerprint: '14d131cd',
-        worst: 2.78,
-      },
-      '--a63-status-success on --a63-surface-recessed < 3:1': {
-        contexts: 2628,
-        fingerprint: '14d131cd',
-        worst: 2.78,
-      },
-      '--a63-status-success on --a63-surface-sidebar < 3:1': {
-        contexts: 2628,
-        fingerprint: '14d131cd',
-        worst: 2.78,
-      },
-      '--a63-status-warning on --a63-surface-muted < 3:1': {
-        contexts: 16132,
-        fingerprint: 'c67f008d',
-        worst: 2.53,
-      },
-      '--a63-status-warning on --a63-surface-recessed < 3:1': {
-        contexts: 16132,
-        fingerprint: 'c67f008d',
-        worst: 2.53,
-      },
-      '--a63-status-warning on --a63-surface-sidebar < 3:1': {
-        contexts: 16132,
-        fingerprint: 'c67f008d',
-        worst: 2.53,
-      },
     },
   },
   {
@@ -580,61 +484,13 @@ const CAUSES: Cause[] = [
     },
   },
   {
-    cause: 'the disabled label on the disabled fill, under 2.5:1',
-    worst: '2.32 at modern/light brand=b6 surface=n2 tint=99%',
-    pairs: {
-      '--a63-action-disabled-foreground on --a63-action-disabled-background < 2.5:1': {
-        contexts: 2212,
-        fingerprint: '0bc1ba8d',
-        worst: 2.32,
-      },
-      'var(--a63-action-disabled-foreground) on var(--a63-action-disabled-background) < 2.5:1': {
-        contexts: 2212,
-        fingerprint: '0bc1ba8d',
-        worst: 2.32,
-      },
-    },
-  },
-  {
-    cause:
-      '--a63-text-tertiary on the page and the muted fill, two of the surfaces its doc promises',
-    worst: '4.36 at modern/light brand=auto surface=- tint=0% plate',
+    cause: '--a63-text-tertiary on the muted fill, one of the surfaces its doc promises',
+    worst: '4.49 at modern/light brand=b5 surface=n2 tint=2%',
     pairs: {
       '--a63-text-tertiary on --a63-surface-muted < 4.5:1': {
         contexts: 9,
         fingerprint: '6308ed19',
         worst: 4.49,
-      },
-      '--a63-text-tertiary on --a63-surface-page < 4.5:1': {
-        contexts: 30,
-        fingerprint: '41374825',
-        worst: 4.36,
-      },
-    },
-  },
-  {
-    cause: 'text-secondary less than a 1.3 step above text-tertiary (under the plate, below it)',
-    worst: '0.95 at terminal/light brand=auto surface=- tint=17% plate',
-    pairs: {
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-control < 1.3': {
-        contexts: 6257,
-        fingerprint: '965ca121',
-        worst: 0.95,
-      },
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-muted < 1.3': {
-        contexts: 6257,
-        fingerprint: '965ca121',
-        worst: 0.95,
-      },
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-page < 1.3': {
-        contexts: 6257,
-        fingerprint: '965ca121',
-        worst: 0.95,
-      },
-      'step --a63-text-secondary / --a63-text-tertiary on --a63-surface-panel < 1.3': {
-        contexts: 6257,
-        fingerprint: '965ca121',
-        worst: 0.95,
       },
     },
   },
@@ -705,6 +561,10 @@ const label = (c: Context) => {
 type AutoRamp = (root: HTMLElement, color: { hue: number; saturation: number }) => void
 interface Loaded {
   plate: boolean
+  /* The plate palette's least favourable theme fills (THEME_SURFACES), where it has them. */
+  themeSurfaces?: { light: number[]; dark: number[] }
+  /* The ramp the plate palette assumes when a plate has no accent (FALLBACK_RAMP). */
+  fallbackRamp?: Array<{ step: number; rgb: number[] }>
   autoRamp?: AutoRamp
   clearRamp?: (root: HTMLElement) => void
 }
@@ -785,6 +645,8 @@ async function load(): Promise<Loaded> {
     style.textContent = lib.plateScopeCss(PLATE, palette, 'contrast-invariants fixture')
     document.head.append(style)
     loaded.plate = true
+    loaded.themeSurfaces = lib.THEME_SURFACES
+    loaded.fallbackRamp = lib.FALLBACK_RAMP
   } catch {
     // no plate palette on this commit
   }
@@ -819,11 +681,20 @@ const measured = new Map<string, Set<number>>()
 /* The step on the light page at tint 0 with a built-in brand, for #506. */
 const lightPageSteps: Array<{ where: string; step: number }> = []
 
+/* Findings at the fractional tints, kept apart: their contexts are not in the domain. */
+const fractionalFindings = new Map<string, Finding>()
+let sink = findings
+/* The least favourable theme fills, untinted: the darkest light one and the lightest dark one. */
+const themeFills: Record<'light' | 'dark', { lum: number; where: string } | undefined> = {
+  light: undefined,
+  dark: undefined,
+}
+
 function note(key: string, kind: Kind, fg: string, index: number, ratio: number, where: string) {
-  let f = findings.get(key)
+  let f = sink.get(key)
   if (!f) {
     f = { key, kind, fg, failing: [], worstRatio: ratio, worst: where }
-    findings.set(key, f)
+    sink.set(key, f)
   }
   if (f.failing.at(-1) !== index) f.failing.push(index)
   if (ratio < f.worstRatio) Object.assign(f, { worstRatio: ratio, worst: where })
@@ -860,9 +731,18 @@ beforeAll(async () => {
   })
   document.body.replaceChildren(host)
 
-  for (const [index, c] of domain(loaded).entries()) {
+  const main = domain(loaded).map((c, index) => ({ c, index, inDomain: true }))
+  const fractional: Context[] = []
+  for (const tint of fractionalTints)
+    for (const brand of brands)
+      for (const surface of surfacePalettes)
+        for (const theme of themes)
+          for (const mode of modes) fractional.push({ theme, mode, brand, surface, tint })
+  const extra = fractional.map((c, index) => ({ c, index, inDomain: false }))
+  for (const { c, index, inDomain } of [...main, ...extra]) {
     apply(c, loaded)
-    walked++
+    sink = inDomain ? findings : fractionalFindings
+    if (inDomain) walked++
     const where = label(c)
     const value = new Map<string, Rgb>()
     for (const [expr, probe] of probes) {
@@ -875,6 +755,16 @@ beforeAll(async () => {
       return rgb
     }
     for (const s of SURFACES) get('surface', s)
+    if (inDomain && c.tint === 0 && !c.auto && !c.plate)
+      for (const s of TERTIARY_SURFACES) {
+        const rgb = value.get(s)
+        if (!rgb) continue
+        const lum = luminance(rgb)
+        const m = c.mode as 'light' | 'dark'
+        const now = themeFills[m]
+        if (!now || (m === 'light' ? lum < now.lum : lum > now.lum))
+          themeFills[m] = { lum, where: `${where} ${s}` }
+      }
     const page = value.get('--a63-surface-page')
     const panel = value.get('--a63-surface-panel')
 
@@ -895,7 +785,7 @@ beforeAll(async () => {
         const id = `${kind} ${fg}`
         let seen = measured.get(id)
         if (!seen) measured.set(id, (seen = new Set()))
-        seen.add(index)
+        if (inDomain) seen.add(index)
         const ratio = contrast(ink, base)
         if (ratio < floor)
           note(`${fg} on ${bg}${suffix} < ${floor}:1`, kind, fg, index, ratio, where)
@@ -914,6 +804,7 @@ beforeAll(async () => {
       for (const [suffix, base] of bases('step', bg)) {
         const step = contrast(secondary, base) / contrast(tertiary, base)
         if (
+          inDomain &&
           bg === '--a63-surface-page' &&
           c.mode === 'light' &&
           c.tint === 0 &&
@@ -933,6 +824,7 @@ beforeAll(async () => {
       }
     }
   }
+  sink = findings
   reset(loaded)
 }, 600_000)
 
@@ -1055,6 +947,44 @@ describe('contrast invariants: every role meets its floor', () => {
       expect(out, out.join('\n')).toEqual([])
     })
   }
+
+  it('holds at tints between the whole steps, apart from the pinned causes', () => {
+    // A finding here must be a pinned pair. Between two whole steps a pinned pair may dip a
+    // little below its pinned worst (the ratio is interpolated), but not by more than 0.05.
+    const out = [...fractionalFindings.values()]
+      .filter(f => {
+        const row = pinned.get(f.key)
+        return !row || f.worstRatio < row.worst - 0.05
+      })
+      .map(describeFinding)
+    expect(out, out.join('\n')).toEqual([])
+  })
+
+  it("bounds the theme fills with the plate palette's least favourable fills", () => {
+    // The plate picks its secondary and tertiary text against THEME_SURFACES; a theme fill
+    // past them (a darker light fill, a lighter dark one) would undercut that text.
+    expect(loaded.themeSurfaces).toBeDefined()
+    const rgb = ([r = 0, g = 0, b = 0]: number[]) => ({ r, g, b, a: 1 })
+    const light = luminance(rgb(loaded.themeSurfaces!.light))
+    const dark = luminance(rgb(loaded.themeSurfaces!.dark))
+    expect(themeFills.light!.lum, themeFills.light!.where).toBeGreaterThanOrEqual(light - 1e-4)
+    expect(themeFills.dark!.lum, themeFills.dark!.where).toBeLessThanOrEqual(dark + 1e-4)
+  })
+
+  it("matches the plate palette's fallback ramp to the b1 ramp the brand falls back to", () => {
+    // A plate with no accent leaves --color-auto-* unset, so --a63-brand-* falls back to b1;
+    // the plate palette checks its text after the tint mix toward that ramp.
+    expect(loaded.fallbackRamp).toBeDefined()
+    const probe = document.createElement('i')
+    document.body.append(probe)
+    const actual = loaded.fallbackRamp!.map(({ step }) => {
+      probe.style.color = `var(--color-b1-${step})`
+      const { r, g, b } = parse(getComputedStyle(probe).color)
+      return { step, rgb: [r, g, b] }
+    })
+    probe.remove()
+    expect(actual).toEqual(loaded.fallbackRamp)
+  })
 
   for (const c of CAUSES)
     it.todo(`counterexample: ${c.cause}; worst ${c.worst} (${Object.keys(c.pairs).length} pairs)`)
