@@ -150,6 +150,8 @@
     --a63-message-incoming-foreground: var(--surface-light-12);
     /* The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on. */
     --a63-selection-track-off: var(--surface-light-10);
+    /* The outline button's rest fill in light Terminal: the panel, as in the other themes; declared here so the dark 16% share does not carry into a nested light scope. */
+    --a63-control-outline-background: var(--a63-surface-panel);
   }
 
   [data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']),
@@ -180,16 +182,9 @@
     --a63-border-subtle: color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
     --a63-surface-page: color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary));
     --a63-surface-panel: color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary));
-    /* The hover and selection plate in dark, one step darker than the other themes: the phosphor text is lighter blue than their white, and on the shared step it fell to about 4.4:1. */
-    --a63-surface-control-hover: color-mix(
-      in srgb,
-      color-mix(
-        in oklab,
-        var(--surface-dark-5) calc(100% - var(--a63-surface-tint)),
-        var(--a63-brand-600) var(--a63-surface-tint)
-      ),
-      transparent 20%
-    );
+    /* The hover and selection plate in dark: the page 0.04 darker in OKLab lightness, at 80%, so it sits below the page, the panel and the overlay alike. The phosphor text follows the brand, and a lighter plate (one at the panel's lightness) left it under 4.5:1 with a dark brand and the hover out of sight on the panel. */
+    --a63-surface-control-hover: oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8);
+    --a63-surface-sidebar-selected: oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8);
     --a63-field-background: color-mix(
       in oklab,
       var(--surface-dark-1) 90%,
@@ -228,6 +223,10 @@
     --a63-message-incoming-foreground: var(--surface-dark-12);
     /* The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on. */
     --a63-selection-track-off: var(--surface-dark-9);
+    /* The outline button's rest fill in terminal dark: half the other themes' share of the control border, so the hover fill (64%) stands clearly above it. */
+    --a63-control-outline-background: oklch(
+      from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.16)
+    );
   }
 
   [data-a63-theme='terminal'],
@@ -369,6 +368,11 @@
       var(--a63-if-dark, var(--surface-dark-12));
     --a63-selection-track-off: var(--a63-if-light, var(--surface-light-10))
       var(--a63-if-dark, var(--surface-dark-9));
+    --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
+      var(
+        --a63-if-dark,
+        oklch(from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.16))
+      );
     --a63-segment-selected-background: var(--a63-if-light, var(--a63-surface-muted))
       var(
         --a63-if-dark,

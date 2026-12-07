@@ -399,6 +399,15 @@
                   "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
                 }
               }
+            },
+            "control": {
+              "outline": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.surface.panel}",
+                  "$description": "The outline button's rest fill in light Terminal: the panel, as in the other themes; declared here so the dark 16% share does not carry into a nested light scope."
+                }
+              }
             }
           }
         }
@@ -481,11 +490,18 @@
               "control": {
                 "hover": {
                   "$type": "color",
-                  "$value": "{surface.dark.5}",
+                  "$value": "{a63.surface.page}",
                   "$extensions": {
-                    "io.atom63.derive": "color-mix( in srgb, color-mix( in oklab, {surface.dark.5} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ), transparent 20% )"
+                    "io.atom63.derive": "oklab(from {a63.surface.page} calc(l - 0.04) a b / 0.8)"
                   },
-                  "$description": "The hover and selection plate in dark, one step darker than the other themes: the phosphor text is lighter blue than their white, and on the shared step it fell to about 4.4:1."
+                  "$description": "The hover and selection plate in dark: the page 0.04 darker in OKLab lightness, at 80%, so it sits below the page, the panel and the overlay alike. The phosphor text follows the brand, and a lighter plate (one at the panel's lightness) left it under 4.5:1 with a dark brand and the hover out of sight on the panel."
+                }
+              },
+              "sidebar-selected": {
+                "$type": "color",
+                "$value": "{a63.surface.page}",
+                "$extensions": {
+                  "io.atom63.derive": "oklab(from {a63.surface.page} calc(l - 0.04) a b / 0.8)"
                 }
               }
             },
@@ -612,6 +628,18 @@
                   "$type": "color",
                   "$value": "{surface.dark.9}",
                   "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
+                }
+              }
+            },
+            "control": {
+              "outline": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.border.control}",
+                  "$extensions": {
+                    "io.atom63.derive": "oklch(from {a63.border.control} min(l, 0.38) c h / calc(alpha * 0.16))"
+                  },
+                  "$description": "The outline button's rest fill in terminal dark: half the other themes' share of the control border, so the hover fill (64%) stands clearly above it."
                 }
               }
             }

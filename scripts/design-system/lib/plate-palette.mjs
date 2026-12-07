@@ -462,6 +462,8 @@ export function plateScopeCss(id, palette, source) {
     // Secondary moves toward a further step than tertiary, so the step between them holds.
     `  --a63-text-secondary: ${switchedText(secondaryOnLight, secondaryOnDark, [900, 50], palette.textTint)};`,
     `  --a63-text-tertiary: ${switchedText(tertiaryOnLight, tertiaryOnDark, [800, 100], palette.textTint)};`,
+    // The hover plate steps off the scope's own page tone, which can sit at the theme plate's lightness.
+    `  --a63-surface-control-hover: var(--a63-if-light, oklab(from var(--a63-surface-page) calc(l - 0.03) a b / 0.8)) var(--a63-if-dark, oklab(from var(--a63-surface-page) calc(l - 0.06) a b / 0.8));`,
     '}',
     ''
   )
