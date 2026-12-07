@@ -145,6 +145,13 @@ const UNPAIRED: Record<string, string> = {
 function floorFor(text: string) {
   return /disabled/.test(text) ? FLOOR.disabled : FLOOR.text
 }
+/* A rule paints a disabled label only when every selector in its list targets the
+   disabled state; `:not([data-disabled])` excludes it, so it does not count. */
+function targetsDisabled(selectorList: string): boolean {
+  return selectorList
+    .split(',')
+    .every(selector => /disabled/.test(selector.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '')))
+}
 function fillOf(foreground: string): string | undefined {
   const base = foreground.slice(0, -'-foreground'.length)
   return [base, `${base}-background`].find(has)
@@ -196,15 +203,13 @@ function recipePairs(): RecipePair[] {
             prefix === ''
               ? bp === 'background' || bp === 'background-color'
               : bp.startsWith(prefix) && bp.endsWith('-background')
+          if (!match) continue
           const key = `${fv} on ${bv}`
-          if (!match || found.has(key)) continue
-          const where = selector!.trim().split('\n').pop()!.trim()
-          found.set(key, {
-            fg: fv,
-            bg: bv,
-            floor: Math.min(floorFor(where), floorFor(fv)),
-            source: `${file.split('/src/')[1]} ${where}`,
-          })
+          const where = selector!.trim().replace(/\s+/g, ' ')
+          const floor = targetsDisabled(where) ? FLOOR.disabled : floorFor(fv)
+          // The same pair in several rules keeps the strictest floor.
+          if ((found.get(key)?.floor ?? 0) >= floor) continue
+          found.set(key, { fg: fv, bg: bv, floor, source: `${file.split('/src/')[1]} ${where}` })
         }
       }
     }
@@ -1018,6 +1023,23 @@ describe('contrast invariants: the domain', () => {
       .map(([id, n]) => `${id}: measured in ${n} of ${walked}`)
     expect(missing, missing.join('\n')).toEqual([])
     expect(RECIPES.length).toBeGreaterThan(0)
+  })
+
+  it('gives the 2.5:1 floor only to rules that target the disabled state', () => {
+    expect(targetsDisabled('.a63-Toggle:hover:not([data-pressed]):not([data-disabled])')).toBe(
+      false
+    )
+    expect(targetsDisabled('.a63-Button:disabled, .a63-Button[data-disabled]')).toBe(true)
+    expect(targetsDisabled('.a63-Button[data-disabled], .a63-Button:hover')).toBe(false)
+    const hover = RECIPES.find(
+      p =>
+        p.fg === 'var(--a63-segment-hover-foreground, var(--a63-text-primary))' &&
+        p.bg === 'var(--a63-segment-background, var(--a63-surface-muted))'
+    )
+    expect(hover?.source).toMatch(
+      /toggle-group\.css .*:hover:not\(\[data-pressed\]\):not\(\[data-disabled\]\)/
+    )
+    expect(hover?.floor).toBe(FLOOR.text)
   })
 
   it('pairs every foreground with its fill, or says where it sits', () => {
