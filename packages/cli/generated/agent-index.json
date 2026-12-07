@@ -18123,7 +18123,7 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "color-mix( in oklab, var(--a63-border-control) 32%, transparent )"
+     "value": "oklch( from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32) )"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
@@ -18131,7 +18131,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--a63-surface-panel)) var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 32%, transparent))"
+     "value": "var(--a63-if-light, var(--a63-surface-panel)) var( --a63-if-dark, oklch(from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32)) )"
     }
    ]
   },
@@ -18144,7 +18144,7 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "color-mix( in oklab, var(--a63-border-control) 64%, transparent )"
+     "value": "oklch( from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.64) )"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
@@ -18152,7 +18152,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-surface-control-hover) 50%, transparent) ) var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 64%, transparent))"
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-surface-control-hover) 50%, transparent) ) var( --a63-if-dark, oklch(from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.64)) )"
     }
    ]
   },
@@ -21398,19 +21398,19 @@
    "values": [
     {
      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark'])",
-     "value": "color-mix( in srgb, color-mix( in oklab, var(--surface-dark-5) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ), transparent 20% )"
+     "value": "oklch( from color-mix( in oklab, var(--surface-dark-5) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ) min(l, 0.24) c h / 0.8 )"
     },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "color-mix( in srgb, color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ), transparent 20% )"
+     "value": "oklch( from color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ) min(l, 0.32) c h / 0.8 )"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "color-mix( in srgb, color-mix( in oklab, var(--surface-light-4) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) ), transparent 20% )"
+     "value": "oklch( from color-mix( in oklab, var(--surface-light-4) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) ) max(l, 0.94) c h / 0.8 )"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var( --a63-if-light, color-mix( in srgb, color-mix( in oklab, var(--surface-light-4) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) ), transparent 20% ) ) var( --a63-if-dark, color-mix( in srgb, color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ), transparent 20% ) )"
+     "value": "var( --a63-if-light, oklch( from color-mix( in oklab, var(--surface-light-4) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) ) max(l, 0.94) c h / 0.8 ) ) var( --a63-if-dark, oklch( from color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ) min(l, 0.32) c h / 0.8 ) )"
     }
    ]
   },

@@ -483,9 +483,9 @@
                   "$type": "color",
                   "$value": "{surface.dark.5}",
                   "$extensions": {
-                    "io.atom63.derive": "color-mix( in srgb, color-mix( in oklab, {surface.dark.5} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ), transparent 20% )"
+                    "io.atom63.derive": "oklch(from color-mix( in oklab, {surface.dark.5} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ) min(l, 0.24) c h / 0.8)"
                   },
-                  "$description": "The hover and selection plate in dark, one step darker than the other themes: the phosphor text is lighter blue than their white, and on the shared step it fell to about 4.4:1."
+                  "$description": "The hover and selection plate in dark, darker than the other themes (lightness capped at 0.24, not 0.32): the phosphor text follows the brand, so with a dark brand it is darker than their white and needs the darker plate for 4.5:1."
                 }
               }
             },

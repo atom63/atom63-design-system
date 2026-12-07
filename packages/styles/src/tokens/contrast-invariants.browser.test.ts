@@ -45,6 +45,10 @@ import { root } from '../test/apply-styles'
  *             ("hairlines between and around surfaces", public-tier.json) and
  *             --a63-border-control ("decorative edges keep --a63-border-control",
  *             semantics.css).
+ *   not on the hover plate  the info, success and warning text and status
+ *             accents and --a63-border-input are not measured on
+ *             --a63-surface-control-hover: no component draws them there
+ *             (NOT_ON_HOVER_PLATE, YZ's decision).
  *   fill      every <x>-foreground token on its fill, <x> or <x>-background,
  *             and on that fill's states <x>-hover, <x>-active, <x>-pressed:
  *             4.5:1, or 2.5:1 for a disabled label. Foregrounds with no fill
@@ -123,8 +127,28 @@ const TERTIARY_SURFACES = [
   '--a63-surface-control',
   '--a63-surface-muted',
 ]
+/* Roles no component draws on the hover plate, so they are not measured there, by YZ's decision
+   ("那 14 组不测", 2026-12-07): each over the page and over the panel, 14 pairs. A scan of the
+   ui-react, inform, widgets and mdx recipes, the contracts, themes, Tailwind roles and className
+   strings found none of them on --a63-surface-control-hover or on the outline hover fill
+   (--a63-control-outline-hover-background, which carries only text-primary); the file dropzone mixes
+   border-input with text-primary instead. Status text and accents sit on the plain surfaces and
+   their own washes. Evidence: docs/design-system/audits/contrast-invariants.md, "Not on the plate". */
+const HOVER_PLATE = '--a63-surface-control-hover'
+const NOT_ON_HOVER_PLATE = [
+  '--a63-text-info',
+  '--a63-text-success',
+  '--a63-text-warning',
+  '--a63-status-info',
+  '--a63-status-success',
+  '--a63-status-warning',
+  '--a63-border-input',
+]
 const surfacesFor = (fg: string) =>
-  fg === '--a63-text-tertiary' ? SURFACES.filter(s => TERTIARY_SURFACES.includes(s)) : SURFACES
+  (fg === '--a63-text-tertiary'
+    ? SURFACES.filter(s => TERTIARY_SURFACES.includes(s))
+    : SURFACES
+  ).filter(s => !(s === HOVER_PLATE && NOT_ON_HOVER_PLATE.includes(fg)))
 
 /* Foregrounds with no fill token of their own, and where they sit instead. */
 const UNPAIRED: Record<string, string> = {
@@ -234,149 +258,6 @@ interface Cause {
   pairs: Record<string, Pinned>
 }
 const CAUSES: Cause[] = [
-  {
-    cause:
-      "text, borders and status accents on the hover and selection plates (--a63-surface-control-hover, the outline button's hover fill)",
-    worst: '1.48 at aqua/dark brand=b3 surface=n2 tint=100%',
-    pairs: {
-      '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 22269,
-        fingerprint: '3e8c28e6',
-        worst: 1.51,
-      },
-      '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 23661,
-        fingerprint: '94cb41d2',
-        worst: 1.48,
-      },
-      '--a63-border-input on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 6000,
-        fingerprint: '4f3c5c19',
-        worst: 2.59,
-      },
-      '--a63-border-input on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 7770,
-        fingerprint: '2f0a968f',
-        worst: 2.56,
-      },
-      '--a63-status-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 22269,
-        fingerprint: '3e8c28e6',
-        worst: 1.51,
-      },
-      '--a63-status-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 23661,
-        fingerprint: '94cb41d2',
-        worst: 1.48,
-      },
-      '--a63-status-info on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 14821,
-        fingerprint: 'caa05f62',
-        worst: 1.71,
-      },
-      '--a63-status-info on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 16028,
-        fingerprint: '670698bd',
-        worst: 1.68,
-      },
-      '--a63-status-success on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 4681,
-        fingerprint: '224c3d91',
-        worst: 2.45,
-      },
-      '--a63-status-success on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 4461,
-        fingerprint: '30235fd1',
-        worst: 2.4,
-      },
-      '--a63-status-warning on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 13490,
-        fingerprint: '8847579b',
-        worst: 2.66,
-      },
-      '--a63-status-warning on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 10083,
-        fingerprint: '58e6240e',
-        worst: 2.7,
-      },
-      '--a63-text-accent on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 14547,
-        fingerprint: '5708c721',
-        worst: 3.29,
-      },
-      '--a63-text-accent on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 15869,
-        fingerprint: 'a940d782',
-        worst: 3.2,
-      },
-      '--a63-text-danger on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 18408,
-        fingerprint: '7a814022',
-        worst: 2.71,
-      },
-      '--a63-text-danger on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 18654,
-        fingerprint: '1887f066',
-        worst: 2.65,
-      },
-      '--a63-text-info on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 4773,
-        fingerprint: '6a8be5b2',
-        worst: 3.23,
-      },
-      '--a63-text-info on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 6133,
-        fingerprint: '493df312',
-        worst: 3.17,
-      },
-      '--a63-text-primary on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 5562,
-        fingerprint: '430d577b',
-        worst: 1.87,
-      },
-      '--a63-text-primary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 5752,
-        fingerprint: '89c7d3fd',
-        worst: 1.83,
-      },
-      '--a63-text-secondary on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 2400,
-        fingerprint: 'efaebb71',
-        worst: 3.56,
-      },
-      '--a63-text-secondary on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 3520,
-        fingerprint: 'dcde5a75',
-        worst: 3.48,
-      },
-      '--a63-text-success on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 626,
-        fingerprint: 'd7f67a0d',
-        worst: 4.05,
-      },
-      '--a63-text-success on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 633,
-        fingerprint: '81f4ec46',
-        worst: 3.97,
-      },
-      '--a63-text-warning on --a63-surface-control-hover over --a63-surface-page < 4.5:1': {
-        contexts: 514,
-        fingerprint: '3e925647',
-        worst: 3.92,
-      },
-      '--a63-text-warning on --a63-surface-control-hover over --a63-surface-panel < 4.5:1': {
-        contexts: 808,
-        fingerprint: 'fd461bc5',
-        worst: 3.84,
-      },
-      'var(--a63-text-primary) on var(--a63-control-outline-hover-background) over --a63-surface-panel < 4.5:1':
-        { contexts: 727, fingerprint: '5ea213c8', worst: 4.45 },
-      'var(--a63-text-primary) on var(--a63-surface-control-hover) over --a63-surface-page < 4.5:1':
-        { contexts: 5562, fingerprint: '430d577b', worst: 1.87 },
-      'var(--a63-text-primary) on var(--a63-surface-control-hover) over --a63-surface-panel < 4.5:1':
-        { contexts: 5752, fingerprint: '89c7d3fd', worst: 1.83 },
-    },
-  },
   {
     cause: 'the primary text and the neutral selection on the muted, overlay and menu fills',
     worst: '3.90 at terminal/dark brand=b3 surface=- tint=98%',
@@ -793,7 +674,8 @@ beforeAll(async () => {
     }
 
     for (const fg of TEXT) for (const bg of surfacesFor(fg)) measure('text', fg, bg, FLOOR.text)
-    for (const fg of GRAPHIC) for (const bg of SURFACES) measure('graphic', fg, bg, FLOOR.graphic)
+    for (const fg of GRAPHIC)
+      for (const bg of surfacesFor(fg)) measure('graphic', fg, bg, FLOOR.graphic)
     for (const { fg, bg, floor } of FILLS) measure('fill', fg, bg, floor)
     for (const { fg, bg, floor } of RECIPES) measure('recipe', fg, bg, floor)
 

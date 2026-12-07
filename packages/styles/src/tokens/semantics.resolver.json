@@ -492,9 +492,9 @@
                     "$type": "color",
                     "$value": "{surface.light.4}",
                     "$extensions": {
-                      "io.atom63.derive": "color-mix( in srgb, color-mix( in oklab, {surface.light.4} calc(100% - {a63.surface.tint}), {a63.brand.300} {a63.surface.tint} ), transparent 20% )"
+                      "io.atom63.derive": "oklch(from color-mix( in oklab, {surface.light.4} calc(100% - {a63.surface.tint}), {a63.brand.300} {a63.surface.tint} ) max(l, 0.94) c h / 0.8)"
                     },
-                    "$description": "Translucent hover plate. The BASE bends toward the brand hue by the surface\ntint (same surface-4 -> brand-300 step as --a63-border-subtle) so it stays in\nfamily on tinted themes instead of reading as a raw neutral grey; the outer\nmix keeps the 20% translucency (value-identical at tint 0)."
+                    "$description": "Translucent hover and selection plate, at 80%. It bends toward the brand hue by the surface\ntint (the same surface-4 -> brand-300 step as --a63-border-subtle), so it stays in family on\ntinted themes, but its OKLCH lightness never drops below 0.94: the text, accents and danger\nborders drawn on it keep their floors at every tint, brand and theme. Info, success and warning\ncolours and --a63-border-input are not drawn on it."
                   }
                 },
                 "sidebar": {
@@ -1131,9 +1131,9 @@
                     "$type": "color",
                     "$value": "{surface.dark.6}",
                     "$extensions": {
-                      "io.atom63.derive": "color-mix( in srgb, color-mix( in oklab, {surface.dark.6} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ), transparent 20% )"
+                      "io.atom63.derive": "oklch(from color-mix( in oklab, {surface.dark.6} calc(100% - {a63.surface.tint}), {a63.brand.600} {a63.surface.tint} ) min(l, 0.32) c h / 0.8)"
                     },
-                    "$description": "Tint-aware translucent hover plate (dark) — surface-6 -> brand-600, matching\n--a63-border-subtle; outer mix keeps the 20% translucency."
+                    "$description": "The hover and selection plate in dark: surface-6 bent toward brand-600 by the surface tint,\nat 80%, with its OKLCH lightness capped at 0.32 so light text and the danger border keep their\nfloors on it at every tint."
                   }
                 },
                 "sidebar": {
@@ -1237,14 +1237,14 @@
                     "$type": "color",
                     "$value": "{a63.border.control}",
                     "$extensions": {
-                      "io.atom63.derive": "color-mix(in oklab, {a63.border.control} 32%, transparent)"
+                      "io.atom63.derive": "oklch(from {a63.border.control} min(l, 0.38) c h / calc(alpha * 0.32))"
                     }
                   },
                   "hover-background": {
                     "$type": "color",
                     "$value": "{a63.border.control}",
                     "$extensions": {
-                      "io.atom63.derive": "color-mix(in oklab, {a63.border.control} 64%, transparent)"
+                      "io.atom63.derive": "oklch(from {a63.border.control} min(l, 0.38) c h / calc(alpha * 0.64))"
                     }
                   },
                   "hover-border": {
