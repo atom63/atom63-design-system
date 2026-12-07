@@ -128,8 +128,13 @@ folder must stay inside the repo.
 4. Trust the repo once, before the first pane. The hook in `.claude/settings.json` makes Claude Code ask "trust
    this folder?" the first time it opens the repo, and a pane waits at that prompt with nobody to answer it. Ask
    the user to run `claude` once in the main checkout and choose Yes; worktrees under it share that trust.
+   If the repo has a `.mcp.json`, the same first run asks about its servers ("New MCP server found in this
+   project"); a pane would stop at that prompt too. Answer it there, once: panes rarely need the repo's own
+   server, so "continue without" is the usual answer. Claude Code keeps the choice in the main checkout's
+   `.claude/settings.local.json` (`disabledMcpjsonServers` or `enabledMcpjsonServers`), which worktrees read, so
+   no pane asks again (checked on atom63-design-system, Claude Code 2.1.337).
 
-4. If `HARNESS_DECISIONS` or `HARNESS_ROADMAP` names a file that doesn't exist, create it with a title and one line
+5. If `HARNESS_DECISIONS` or `HARNESS_ROADMAP` names a file that doesn't exist, create it with a title and one line
    saying what goes there, and commit it with the rest.
 
 **Check:** `git -C "$repo" cat-file -e "main:docs/runs/_common.md"` (with your main branch) succeeds, and
