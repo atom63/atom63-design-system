@@ -563,6 +563,8 @@ interface Loaded {
   plate: boolean
   /* The plate palette's least favourable theme fills (THEME_SURFACES), where it has them. */
   themeSurfaces?: { light: number[]; dark: number[] }
+  /* The ramp the plate palette assumes when a plate has no accent (FALLBACK_RAMP). */
+  fallbackRamp?: Array<{ step: number; rgb: number[] }>
   autoRamp?: AutoRamp
   clearRamp?: (root: HTMLElement) => void
 }
@@ -644,6 +646,7 @@ async function load(): Promise<Loaded> {
     document.head.append(style)
     loaded.plate = true
     loaded.themeSurfaces = lib.THEME_SURFACES
+    loaded.fallbackRamp = lib.FALLBACK_RAMP
   } catch {
     // no plate palette on this commit
   }
@@ -966,6 +969,21 @@ describe('contrast invariants: every role meets its floor', () => {
     const dark = luminance(rgb(loaded.themeSurfaces!.dark))
     expect(themeFills.light!.lum, themeFills.light!.where).toBeGreaterThanOrEqual(light - 1e-4)
     expect(themeFills.dark!.lum, themeFills.dark!.where).toBeLessThanOrEqual(dark + 1e-4)
+  })
+
+  it("matches the plate palette's fallback ramp to the b1 ramp the brand falls back to", () => {
+    // A plate with no accent leaves --color-auto-* unset, so --a63-brand-* falls back to b1;
+    // the plate palette checks its text after the tint mix toward that ramp.
+    expect(loaded.fallbackRamp).toBeDefined()
+    const probe = document.createElement('i')
+    document.body.append(probe)
+    const actual = loaded.fallbackRamp!.map(({ step }) => {
+      probe.style.color = `var(--color-b1-${step})`
+      const { r, g, b } = parse(getComputedStyle(probe).color)
+      return { step, rgb: [r, g, b] }
+    })
+    probe.remove()
+    expect(actual).toEqual(loaded.fallbackRamp)
   })
 
   for (const c of CAUSES)

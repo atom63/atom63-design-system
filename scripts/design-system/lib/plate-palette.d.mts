@@ -17,6 +17,8 @@ export interface PlatePalette {
     tertiaryOnLight: Rgb
     tertiaryOnDark: Rgb
   }
+  /** The share of --a63-surface-tint the scope's secondary and tertiary text mix toward the brand. */
+  textTint: { light: number; dark: number }
   ramp: { step: number; rgb: Rgb }[] | null
   pairs: { pair: string; ratio: number; minimum: number }[]
   notes: string[]
@@ -25,6 +27,7 @@ export interface PlatePalette {
 
 export function quantize(pixels: Rgb[], k?: number, rounds?: number): Cluster[]
 export const THEME_SURFACES: { light: Rgb; dark: Rgb }
+export const FALLBACK_RAMP: { step: number; rgb: Rgb }[]
 export function platePalette(input: {
   plate: Cluster[]
   safeArea: Cluster[]
@@ -32,4 +35,5 @@ export function platePalette(input: {
 }): PlatePalette
 export function plateScopeCss(id: string, palette: PlatePalette, source: string): string
 export function contrast(first: Rgb, second: Rgb): number
+export function mixOklab(first: Rgb, second: Rgb, share: number): Rgb
 export function hex(rgb: Rgb): string

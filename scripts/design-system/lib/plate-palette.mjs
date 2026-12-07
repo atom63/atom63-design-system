@@ -199,11 +199,115 @@ const TEXT_STEP = 1.35
  */
 export const THEME_SURFACES = { light: [242, 239, 243], dark: [35, 34, 37] }
 
-/** The ground among `grounds` (all light or all dark) on which text has the least contrast. */
-const leastFavourable = grounds =>
-  [...grounds].sort((x, y) =>
-    luminance(grounds[0]) > 0.18 ? luminance(x) - luminance(y) : luminance(y) - luminance(x)
-  )[0]
+/**
+ * The ramp --a63-brand-* falls back to on a plate scope with no accent (brand-ramp.css maps an
+ * unset --color-auto-* to b1). contrast-invariants.browser.test.ts fails if b1 moves.
+ */
+export const FALLBACK_RAMP = [
+  [50, [239, 252, 255]],
+  [100, [221, 247, 255]],
+  [200, [191, 234, 255]],
+  [300, [157, 216, 255]],
+  [400, [118, 191, 255]],
+  [500, [44, 127, 255]],
+  [600, [5, 93, 210]],
+  [700, [0, 57, 158]],
+  [800, [0, 29, 111]],
+  [900, [0, 4, 64]],
+  [950, [0, 0, 30]],
+].map(([step, rgb]) => ({ step, rgb }))
+
+/**
+ * How the scope's text and the theme fills move with --a63-surface-tint, per side of the page tone.
+ * Text mixes `share` of the tint toward a brand step (secondary further than tertiary, so the step
+ * holds), as the theme greys do; the fills mix all of it toward theirs. The fill bound is the least
+ * favourable untinted fill mixed toward the least favourable target of panel, field and muted:
+ * brand 200 (the light muted fill) and brand 800 (the dark muted and overlay fills).
+ */
+const SIDES = {
+  light: { secondary: 900, tertiary: 800, fill: 200, lighter: false },
+  dark: { secondary: 50, tertiary: 100, fill: 800, lighter: true },
+}
+/** The tint mix shares tried, the theme's first. A smaller one keeps text closer to its picked colour. */
+const TEXT_TINT_SHARES = [0.3, 0.2, 0.1, 0]
+/**
+ * The tints the text is checked at. Contrast is not monotone in the tint (the text and the fill
+ * both move), so the whole range is sampled rather than its ends alone.
+ */
+const TINTS = Array.from({ length: 21 }, (_, i) => i * 5)
+
+/** Mixes `share` of `second` into `first` in OKLab, as CSS color-mix(in oklab) does. */
+export function mixOklab(first, second, share) {
+  const a = rgbToOklab(first)
+  const b = rgbToOklab(second)
+  return oklabToLinear({
+    l: a.l + (b.l - a.l) * share,
+    a: a.a + (b.a - a.a) * share,
+    b: a.b + (b.b - a.b) * share,
+  }).map(fromLinear)
+}
+
+/** Moves a colour along OKLab lightness, away from its ground, until `ok` holds; null if it never does. */
+function pushUntil(rgb, lighter, ok) {
+  const lab = rgbToOklab(rgb)
+  for (let l = lab.l; l >= -1e-9 && l <= 1 + 1e-9; l += lighter ? 0.01 : -0.01) {
+    const current = oklchToRgb(Math.min(1, Math.max(0, l)), chroma(lab), hue(lab))
+    if (ok(current)) return current
+  }
+  return null
+}
+
+/**
+ * Picks tertiary and secondary for one side of the page tone: tertiary at TERTIARY_CONTRAST and
+ * secondary at 4.5:1 and TEXT_STEP times tertiary, on the page tone and the tinted theme fill
+ * bound, at every sampled tint, after the CSS tint mix. Tries the theme's tint share first and
+ * smaller ones after; returns the worst measures of the pick.
+ */
+function pickText({ tone, ink, fill, ramp, side }) {
+  const { lighter, ...steps } = SIDES[side]
+  const brand = step => ramp.find(entry => entry.step === step).rgb
+  const groundsAt = t => [tone, mixOklab(fill, brand(steps.fill), t / 100)]
+  const at = (rgb, step, share, t) => mixOklab(rgb, brand(step), (share * t) / 100)
+  const worst = (rgb, step, share) =>
+    Math.min(...TINTS.flatMap(t => groundsAt(t).map(g => contrast(at(rgb, step, share, t), g))))
+  const stepOf = (secondary, tertiary, share) =>
+    Math.min(
+      ...TINTS.flatMap(t =>
+        groundsAt(t).map(
+          g =>
+            contrast(at(secondary, steps.secondary, share, t), g) /
+            contrast(at(tertiary, steps.tertiary, share, t), g)
+        )
+      )
+    )
+  let last
+  for (const share of TEXT_TINT_SHARES) {
+    const tertiary = pushUntil(
+      mix(ink, tone, 0.5),
+      lighter,
+      rgb => worst(rgb, steps.tertiary, share) >= TERTIARY_CONTRAST
+    )
+    const secondary =
+      tertiary &&
+      pushUntil(
+        mix(ink, tone, 0.72),
+        lighter,
+        rgb =>
+          worst(rgb, steps.secondary, share) >= 4.5 && stepOf(rgb, tertiary, share) >= TEXT_STEP
+      )
+    const pick = {
+      share,
+      tertiary: tertiary ?? ink,
+      secondary: secondary ?? ink,
+    }
+    pick.tertiaryWorst = worst(pick.tertiary, steps.tertiary, share)
+    pick.secondaryWorst = worst(pick.secondary, steps.secondary, share)
+    pick.step = stepOf(pick.secondary, pick.tertiary, share)
+    if (tertiary && secondary) return pick
+    last = pick
+  }
+  return last
+}
 
 const mix = (first, second, share) =>
   first.map((v, i) => Math.round(v * share + second[i] * (1 - share)))
@@ -239,60 +343,42 @@ export function platePalette({ plate, safeArea, surfaces = THEME_SURFACES }) {
     notes.push(`ink moved from ${hex(ink.rgb)} to ${hex(inkRgb)} to reach 7:1 on the page tone`)
   const [light, dark] =
     luminance(page.rgb) > luminance(inkRgb) ? [page.rgb, inkRgb] : [inkRgb, page.rgb]
-  // Tertiary (placeholders, meta) at WCAG AA, and secondary a clear step above it, both on the
-  // least favourable of the page tone and the theme fills of that mode. The scope sets both: the
-  // theme's tertiary could be as dark as the plate's secondary. Two text colours on one side of a
-  // ground keep the same ratio of contrasts on any ground there, so the step holds on every fill.
-  const onLight = leastFavourable([light, surfaces.light])
-  const onDark = leastFavourable([dark, surfaces.dark])
-  const tertiaryOnLight = pushToContrast(mix(dark, light, 0.5), onLight, TERTIARY_CONTRAST)
-  const tertiaryOnDark = pushToContrast(mix(light, dark, 0.5), onDark, TERTIARY_CONTRAST)
-  const secondaryOnLight = pushToContrast(
-    mix(dark, light, 0.72),
-    onLight,
-    Math.max(4.5, TEXT_STEP * contrast(tertiaryOnLight, onLight))
-  )
-  const secondaryOnDark = pushToContrast(
-    mix(light, dark, 0.72),
-    onDark,
-    Math.max(4.5, TEXT_STEP * contrast(tertiaryOnDark, onDark))
-  )
-
   const ramp = accent ? accentRamp(accent.lab) : null
+  // Tertiary (placeholders, meta) at WCAG AA, and secondary a clear step above it, on the page
+  // tone and the theme fills (the panel, field and muted fills keep the theme's), checked after
+  // the tint mix the stylesheet applies. The scope sets both: the theme's tertiary could be as
+  // dark as the plate's secondary.
+  const textRamp = ramp ?? FALLBACK_RAMP
+  const onLight = pickText({
+    tone: light,
+    ink: dark,
+    fill: surfaces.light,
+    ramp: textRamp,
+    side: 'light',
+  })
+  const onDark = pickText({
+    tone: dark,
+    ink: light,
+    fill: surfaces.dark,
+    ramp: textRamp,
+    side: 'dark',
+  })
+  const { secondary: secondaryOnLight, tertiary: tertiaryOnLight } = onLight
+  const { secondary: secondaryOnDark, tertiary: tertiaryOnDark } = onDark
+  if (onLight.share !== 0.3 || onDark.share !== 0.3)
+    notes.push(
+      `text follows ${onLight.share} (light) and ${onDark.share} (dark) of the tint, not 0.3, to keep its contrast`
+    )
   const action = ramp?.find(entry => entry.step === 600).rgb
   const pairs = [
     { pair: 'primary text on light surface', ratio: contrast(dark, light), minimum: 4.5 },
-    // Secondary and tertiary on the least favourable of the page tone and the theme fills.
-    {
-      pair: 'secondary text on light surface',
-      ratio: contrast(secondaryOnLight, onLight),
-      minimum: 4.5,
-    },
-    {
-      pair: 'secondary text on dark surface',
-      ratio: contrast(secondaryOnDark, onDark),
-      minimum: 4.5,
-    },
-    {
-      pair: 'tertiary text on light surface',
-      ratio: contrast(tertiaryOnLight, onLight),
-      minimum: 4.5,
-    },
-    {
-      pair: 'tertiary text on dark surface',
-      ratio: contrast(tertiaryOnDark, onDark),
-      minimum: 4.5,
-    },
-    {
-      pair: 'secondary over tertiary on light surface',
-      ratio: contrast(secondaryOnLight, onLight) / contrast(tertiaryOnLight, onLight),
-      minimum: 1.3,
-    },
-    {
-      pair: 'secondary over tertiary on dark surface',
-      ratio: contrast(secondaryOnDark, onDark) / contrast(tertiaryOnDark, onDark),
-      minimum: 1.3,
-    },
+    // Secondary and tertiary: the worst over every sampled tint, on the page tone and the fills.
+    { pair: 'secondary text on light surface', ratio: onLight.secondaryWorst, minimum: 4.5 },
+    { pair: 'secondary text on dark surface', ratio: onDark.secondaryWorst, minimum: 4.5 },
+    { pair: 'tertiary text on light surface', ratio: onLight.tertiaryWorst, minimum: 4.5 },
+    { pair: 'tertiary text on dark surface', ratio: onDark.tertiaryWorst, minimum: 4.5 },
+    { pair: 'secondary over tertiary on light surface', ratio: onLight.step, minimum: 1.3 },
+    { pair: 'secondary over tertiary on dark surface', ratio: onDark.step, minimum: 1.3 },
   ]
   if (action) {
     const foreground = actionForeground(action)
@@ -324,6 +410,7 @@ export function platePalette({ plate, safeArea, surfaces = THEME_SURFACES }) {
         .map(c => c.rgb),
     },
     surfaces: { light, dark, secondaryOnLight, secondaryOnDark, tertiaryOnLight, tertiaryOnDark },
+    textTint: { light: onLight.share, dark: onDark.share },
     ramp,
     pairs,
     notes,
@@ -336,10 +423,12 @@ const switched = (light, dark) =>
   `var(--a63-if-light, ${rgbCss(light)}) var(--a63-if-dark, ${rgbCss(dark)})`
 /* Text that follows --a63-surface-tint as the theme greys do: three tenths of it toward a
    brand step (darker on light, lighter on dark), so it keeps contrast as the surfaces tint. */
-const tinted = (rgb, step) =>
-  `color-mix(in oklab, ${rgbCss(rgb)} calc(100% - var(--a63-surface-tint) * 0.3), var(--a63-brand-${step}) calc(var(--a63-surface-tint) * 0.3))`
-const switchedText = (light, dark, [lightStep, darkStep]) =>
-  `var(--a63-if-light, ${tinted(light, lightStep)}) var(--a63-if-dark, ${tinted(dark, darkStep)})`
+const tinted = (rgb, step, share) =>
+  share === 0
+    ? rgbCss(rgb)
+    : `color-mix(in oklab, ${rgbCss(rgb)} calc(100% - var(--a63-surface-tint) * ${share}), var(--a63-brand-${step}) calc(var(--a63-surface-tint) * ${share}))`
+const switchedText = (light, dark, [lightStep, darkStep], shares) =>
+  `var(--a63-if-light, ${tinted(light, lightStep, shares.light)}) var(--a63-if-dark, ${tinted(dark, darkStep, shares.dark)})`
 
 /** The scoped stylesheet for `[data-a63-plate='<id>']`. */
 export function plateScopeCss(id, palette, source) {
@@ -371,8 +460,8 @@ export function plateScopeCss(id, palette, source) {
     `  --a63-surface-page: ${switched(light, dark)};`,
     `  --a63-text-primary: ${switched(dark, light)};`,
     // Secondary moves toward a further step than tertiary, so the step between them holds.
-    `  --a63-text-secondary: ${switchedText(secondaryOnLight, secondaryOnDark, [900, 50])};`,
-    `  --a63-text-tertiary: ${switchedText(tertiaryOnLight, tertiaryOnDark, [800, 100])};`,
+    `  --a63-text-secondary: ${switchedText(secondaryOnLight, secondaryOnDark, [900, 50], palette.textTint)};`,
+    `  --a63-text-tertiary: ${switchedText(tertiaryOnLight, tertiaryOnDark, [800, 100], palette.textTint)};`,
     '}',
     ''
   )

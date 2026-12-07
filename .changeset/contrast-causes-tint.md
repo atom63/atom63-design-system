@@ -13,4 +13,5 @@ brand 900 (was 800); in the terminal theme the dark `--a63-text-secondary` light
 dark `--a63-border-input` grows more opaque with it. A plate scope from
 `scripts/design-system/plate-palette.mjs` now sets `--a63-text-tertiary` too, picked with secondary on
 the least favourable of the plate's page tone and the theme fills: tertiary at 4.6:1, secondary targeted
-at 1.35 times that (the floor is 1.3); both follow the tint.
+at 1.35 times that (the floor is 1.3); both follow the tint, checked after the tint mix from 0 to 100%,
+and follow less of it where the full share would break them.
