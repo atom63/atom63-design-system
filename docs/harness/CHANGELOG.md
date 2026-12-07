@@ -4,6 +4,15 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.17.1 (2026-12-07)
+
+From the DS run `ds-hover-plates`:
+
+- Lead: an item that adds or renames a token lists, up front, every generated list and baseline that names tokens
+  (a pane stopped three times for the scope baseline, lint rule data and the sidebar file).
+- Lead: text in a pane's input box the lead didn't send may be Claude Code's suggested reply or the user's draft;
+  never send it, answer with `hc send`.
+
 ## 4.17 (2026-12-07)
 
 From the first two DS runs (`ds-properties`, `ds-contrast-fixes`):
