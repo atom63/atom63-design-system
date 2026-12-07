@@ -1,0 +1,8 @@
+#!/bin/sh
+# Install the kit's Herdr app pieces on this machine: the Inbox (lead-inbox) and Message a session (say) mods,
+# and with --panel the Inbox beside Files and Changes. Run on each machine, and again after a kit update or with
+# --panel --refresh after a Herdr update. Usage: run-herdr-ui [--panel] [--refresh] [--key <chord>] (--help)
+set -eu
+kit=$(cd "$(dirname "$0")/.." && pwd)
+command -v node >/dev/null 2>&1 || { echo "error: node isn't on PATH (the installer is a Node script)" >&2; exit 1; }
+exec node "$kit/herdr-app/install/install.mjs" "$@"
