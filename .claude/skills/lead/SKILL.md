@@ -50,7 +50,10 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
 4. **Open the code for each item** and fix its owned paths from what you find, not from the plan. Name exact files
    where two panes share a folder; for a generated file both touch, say both regenerate it on conflict. An item
    that changes values a person sees (tokens, colours, sizes): its paths also cover the scripts that compute or
-   check those values (palette generators, plate or theme builders), not only the sources.
+   check those values (palette generators, plate or theme builders), not only the sources. An item that adds or
+   renames a token also reaches every generated list and baseline that names tokens (token catalogs, lint rule
+   data, agent indexes, snapshot or nested-scope baselines): find them before the brief (`git grep -l` an existing
+   token's name outside its source) and list them too, so the pane regenerates them instead of stopping.
 5. A decision a pane needs before it can start (taste, naming, scope): ask now, as an inbox card. Visual: render
    the options and open them for the user (the card's `detail:` names the folder); never describe a look in words
    only.
@@ -93,6 +96,10 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
 - `reason: message`: the user typed to you; log it in `RUN.md` before routing it.
 
 Every message to a pane starts with `Lead:`. Log the user's words verbatim in `RUN.md` before acting on them.
+Text in a pane's input box that you didn't send is not a message to act on. It is either Claude Code's grey
+suggested reply (it stays on screen after `hc keys <pane> ctrl+u`, and `hc send` replaces it) or a draft the
+user typed there (`ctrl+u` clears it). Never send it for them: answer with your own `hc send`, and if the user
+may have typed it, ask them.
 
 ## 4. Integrate, one at a time
 
