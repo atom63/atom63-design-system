@@ -9,6 +9,7 @@ import {
   plateScopeCss,
   quantize,
   rgbToOklab,
+  THEME_SURFACES,
 } from './plate-palette.mjs'
 
 const repeat = (rgb, count) => Array.from({ length: count }, () => rgb)
@@ -63,6 +64,34 @@ test('tertiary text keeps AA and secondary a 1.3 step above it, on both tones', 
     assert.ok(contrast(tertiary, tone) >= 4.5)
     assert.ok(contrast(secondary, tone) / contrast(tertiary, tone) >= 1.3)
   }
+})
+
+test('picks the text against the theme fills too, not the plate page alone', () => {
+  // A black and white plate: in the dark band the page is black, but the panel, field and muted
+  // fills keep the theme's, which are lighter (modern dark n1/n2 muted). Tertiary picked against
+  // black alone fell to about 4:1 there.
+  const bw = [...repeat([255, 255, 255], 60), ...repeat([0, 0, 0], 40)]
+  const palette = platePalette({
+    plate: quantize(bw, 2),
+    safeArea: quantize(repeat([255, 255, 255], 10), 1),
+  })
+  const { surfaces } = palette
+  assert.ok(contrast(surfaces.tertiaryOnDark, THEME_SURFACES.dark) >= 4.5)
+  assert.ok(contrast(surfaces.secondaryOnDark, THEME_SURFACES.dark) >= 4.5)
+  assert.ok(contrast(surfaces.tertiaryOnLight, THEME_SURFACES.light) >= 4.5)
+  assert.deepEqual(palette.problems, [])
+  // A lighter dark fill passed in moves the text with it.
+  const lifted = platePalette({
+    plate: quantize(bw, 2),
+    safeArea: quantize(repeat([255, 255, 255], 10), 1),
+    surfaces: { light: THEME_SURFACES.light, dark: [60, 60, 64] },
+  })
+  assert.ok(contrast(lifted.surfaces.tertiaryOnDark, [60, 60, 64]) >= 4.5)
+  assert.ok(
+    contrast(lifted.surfaces.secondaryOnDark, [60, 60, 64]) /
+      contrast(lifted.surfaces.tertiaryOnDark, [60, 60, 64]) >=
+      1.3
+  )
 })
 
 test('a grey plate keeps the theme brand and reports it', () => {

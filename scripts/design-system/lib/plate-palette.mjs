@@ -185,11 +185,25 @@ export function pushToContrast(rgb, against, ratio) {
   return lighter ? [255, 255, 255] : [0, 0, 0]
 }
 
-/** Tertiary text on the page tone: AA with room for the theme's muted and panel fills, which
-    sit a little closer to the text than the page tone does. */
-const TERTIARY_CONTRAST = 5.2
-/** Secondary over tertiary, as contrast ratios: above the 1.3 step the themes keep. */
+/** Tertiary text on its least favourable ground: AA with a little room. */
+const TERTIARY_CONTRAST = 4.6
+/** Secondary over tertiary, as contrast ratios: the target. The floor the themes keep is 1.3. */
 const TEXT_STEP = 1.35
+
+/**
+ * The theme fills the plate's text also sits on: only the page is the plate's, while the panel,
+ * the field fill and the muted fill keep the theme's. These are the least favourable of them,
+ * untinted, across every theme, brand and surface palette of @atom63/styles: the darkest light
+ * fill and the lightest dark one (the n2 muted fill in both modes). contrast-invariants.browser.test.ts
+ * fails if a theme fill goes past them.
+ */
+export const THEME_SURFACES = { light: [242, 239, 243], dark: [35, 34, 37] }
+
+/** The ground among `grounds` (all light or all dark) on which text has the least contrast. */
+const leastFavourable = grounds =>
+  [...grounds].sort((x, y) =>
+    luminance(grounds[0]) > 0.18 ? luminance(x) - luminance(y) : luminance(y) - luminance(x)
+  )[0]
 
 const mix = (first, second, share) =>
   first.map((v, i) => Math.round(v * share + second[i] * (1 - share)))
@@ -207,7 +221,7 @@ const mix = (first, second, share) =>
  * Returns the roles, the ramp, every checked pair and the problems that make
  * the palette unusable.
  */
-export function platePalette({ plate, safeArea }) {
+export function platePalette({ plate, safeArea, surfaces = THEME_SURFACES }) {
   const page = safeArea[0]
   const mode = page.lab.l >= 0.6 ? 'light' : 'dark'
   // The ink sits on the far side of the page tone: the darkest cluster on a light
@@ -225,49 +239,58 @@ export function platePalette({ plate, safeArea }) {
     notes.push(`ink moved from ${hex(ink.rgb)} to ${hex(inkRgb)} to reach 7:1 on the page tone`)
   const [light, dark] =
     luminance(page.rgb) > luminance(inkRgb) ? [page.rgb, inkRgb] : [inkRgb, page.rgb]
-  // Tertiary (placeholders, meta) at WCAG AA on the page tone, and secondary a clear step
-  // above it. The scope sets both: the theme's tertiary could be as dark as the plate's secondary.
-  const tertiaryOnLight = pushToContrast(mix(dark, light, 0.5), light, TERTIARY_CONTRAST)
-  const tertiaryOnDark = pushToContrast(mix(light, dark, 0.5), dark, TERTIARY_CONTRAST)
+  // Tertiary (placeholders, meta) at WCAG AA, and secondary a clear step above it, both on the
+  // least favourable of the page tone and the theme fills of that mode. The scope sets both: the
+  // theme's tertiary could be as dark as the plate's secondary. Two text colours on one side of a
+  // ground keep the same ratio of contrasts on any ground there, so the step holds on every fill.
+  const onLight = leastFavourable([light, surfaces.light])
+  const onDark = leastFavourable([dark, surfaces.dark])
+  const tertiaryOnLight = pushToContrast(mix(dark, light, 0.5), onLight, TERTIARY_CONTRAST)
+  const tertiaryOnDark = pushToContrast(mix(light, dark, 0.5), onDark, TERTIARY_CONTRAST)
   const secondaryOnLight = pushToContrast(
     mix(dark, light, 0.72),
-    light,
-    Math.max(4.5, TEXT_STEP * contrast(tertiaryOnLight, light))
+    onLight,
+    Math.max(4.5, TEXT_STEP * contrast(tertiaryOnLight, onLight))
   )
   const secondaryOnDark = pushToContrast(
     mix(light, dark, 0.72),
-    dark,
-    Math.max(4.5, TEXT_STEP * contrast(tertiaryOnDark, dark))
+    onDark,
+    Math.max(4.5, TEXT_STEP * contrast(tertiaryOnDark, onDark))
   )
 
   const ramp = accent ? accentRamp(accent.lab) : null
   const action = ramp?.find(entry => entry.step === 600).rgb
   const pairs = [
     { pair: 'primary text on light surface', ratio: contrast(dark, light), minimum: 4.5 },
+    // Secondary and tertiary on the least favourable of the page tone and the theme fills.
     {
       pair: 'secondary text on light surface',
-      ratio: contrast(secondaryOnLight, light),
+      ratio: contrast(secondaryOnLight, onLight),
       minimum: 4.5,
     },
     {
       pair: 'secondary text on dark surface',
-      ratio: contrast(secondaryOnDark, dark),
+      ratio: contrast(secondaryOnDark, onDark),
       minimum: 4.5,
     },
     {
       pair: 'tertiary text on light surface',
-      ratio: contrast(tertiaryOnLight, light),
+      ratio: contrast(tertiaryOnLight, onLight),
       minimum: 4.5,
     },
-    { pair: 'tertiary text on dark surface', ratio: contrast(tertiaryOnDark, dark), minimum: 4.5 },
+    {
+      pair: 'tertiary text on dark surface',
+      ratio: contrast(tertiaryOnDark, onDark),
+      minimum: 4.5,
+    },
     {
       pair: 'secondary over tertiary on light surface',
-      ratio: contrast(secondaryOnLight, light) / contrast(tertiaryOnLight, light),
+      ratio: contrast(secondaryOnLight, onLight) / contrast(tertiaryOnLight, onLight),
       minimum: 1.3,
     },
     {
       pair: 'secondary over tertiary on dark surface',
-      ratio: contrast(secondaryOnDark, dark) / contrast(tertiaryOnDark, dark),
+      ratio: contrast(secondaryOnDark, onDark) / contrast(tertiaryOnDark, onDark),
       minimum: 1.3,
     },
   ]

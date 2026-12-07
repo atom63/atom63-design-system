@@ -7,9 +7,10 @@ Hold contrast as the surfaces tint. At the default settings (no tint) two colour
 the dark overlay), and the light `--a63-border-danger` is step 600 at 64% instead of 62% (3.02:1 to
 3.11:1 on the muted fill). With the tint, the light input border tints toward brand 600 (was 500) and
 the dark one toward brand 400 (was 500); the light danger border turns opaque; `--a63-status-warning`
-(light) moves toward step 700 and the light `--a63-status-success` switches to step 700 above 60% tint; the disabled
+(light) moves toward step 700 and the light `--a63-status-success` switches to step 700 above 60% tint, with no blended band in between; the disabled
 label darkens (light) or lightens (dark) with the tint; the light `--a63-text-secondary` darkens toward
 brand 900 (was 800); in the terminal theme the dark `--a63-text-secondary` lightens with the tint and the
 dark `--a63-border-input` grows more opaque with it. A plate scope from
-`scripts/design-system/plate-palette.mjs` now sets `--a63-text-tertiary` too (5.2:1 on the plate's page
-tone, with secondary at least 1.35 times that), and both follow the tint.
+`scripts/design-system/plate-palette.mjs` now sets `--a63-text-tertiary` too, picked with secondary on
+the least favourable of the plate's page tone and the theme fills: tertiary at 4.6:1, secondary targeted
+at 1.35 times that (the floor is 1.3); both follow the tint.

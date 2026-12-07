@@ -24,7 +24,12 @@ export interface PlatePalette {
 }
 
 export function quantize(pixels: Rgb[], k?: number, rounds?: number): Cluster[]
-export function platePalette(input: { plate: Cluster[]; safeArea: Cluster[] }): PlatePalette
+export const THEME_SURFACES: { light: Rgb; dark: Rgb }
+export function platePalette(input: {
+  plate: Cluster[]
+  safeArea: Cluster[]
+  surfaces?: { light: Rgb; dark: Rgb }
+}): PlatePalette
 export function plateScopeCss(id: string, palette: PlatePalette, source: string): string
 export function contrast(first: Rgb, second: Rgb): number
 export function hex(rgb: Rgb): string

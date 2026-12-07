@@ -89,6 +89,9 @@ const brands = [undefined, 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'] as const
 const surfacePalettes = [undefined, 'n1', 'n2', 'n3', 'n4', 'n5', 'n6'] as const
 const tints = Array.from({ length: 101 }, (_, i) => i)
 const autoTints = Array.from({ length: 11 }, (_, i) => i * 10)
+/* Tints between the whole steps: a custom property can carry any value, and a rule keyed to a
+   tint threshold must not leave a band between two whole steps (the success switch at 60%). */
+const fractionalTints = [0.5, 12.34, 33.33, 59.98, 60.02, 66.67, 87.65, 99.5]
 const autoColors = [
   { hue: 217, saturation: 0.9 }, // AUTO_FALLBACK_COLOR
   { hue: 0, saturation: 0 },
@@ -558,6 +561,8 @@ const label = (c: Context) => {
 type AutoRamp = (root: HTMLElement, color: { hue: number; saturation: number }) => void
 interface Loaded {
   plate: boolean
+  /* The plate palette's least favourable theme fills (THEME_SURFACES), where it has them. */
+  themeSurfaces?: { light: number[]; dark: number[] }
   autoRamp?: AutoRamp
   clearRamp?: (root: HTMLElement) => void
 }
@@ -638,6 +643,7 @@ async function load(): Promise<Loaded> {
     style.textContent = lib.plateScopeCss(PLATE, palette, 'contrast-invariants fixture')
     document.head.append(style)
     loaded.plate = true
+    loaded.themeSurfaces = lib.THEME_SURFACES
   } catch {
     // no plate palette on this commit
   }
@@ -672,11 +678,20 @@ const measured = new Map<string, Set<number>>()
 /* The step on the light page at tint 0 with a built-in brand, for #506. */
 const lightPageSteps: Array<{ where: string; step: number }> = []
 
+/* Findings at the fractional tints, kept apart: their contexts are not in the domain. */
+const fractionalFindings = new Map<string, Finding>()
+let sink = findings
+/* The least favourable theme fills, untinted: the darkest light one and the lightest dark one. */
+const themeFills: Record<'light' | 'dark', { lum: number; where: string } | undefined> = {
+  light: undefined,
+  dark: undefined,
+}
+
 function note(key: string, kind: Kind, fg: string, index: number, ratio: number, where: string) {
-  let f = findings.get(key)
+  let f = sink.get(key)
   if (!f) {
     f = { key, kind, fg, failing: [], worstRatio: ratio, worst: where }
-    findings.set(key, f)
+    sink.set(key, f)
   }
   if (f.failing.at(-1) !== index) f.failing.push(index)
   if (ratio < f.worstRatio) Object.assign(f, { worstRatio: ratio, worst: where })
@@ -713,9 +728,18 @@ beforeAll(async () => {
   })
   document.body.replaceChildren(host)
 
-  for (const [index, c] of domain(loaded).entries()) {
+  const main = domain(loaded).map((c, index) => ({ c, index, inDomain: true }))
+  const fractional: Context[] = []
+  for (const tint of fractionalTints)
+    for (const brand of brands)
+      for (const surface of surfacePalettes)
+        for (const theme of themes)
+          for (const mode of modes) fractional.push({ theme, mode, brand, surface, tint })
+  const extra = fractional.map((c, index) => ({ c, index, inDomain: false }))
+  for (const { c, index, inDomain } of [...main, ...extra]) {
     apply(c, loaded)
-    walked++
+    sink = inDomain ? findings : fractionalFindings
+    if (inDomain) walked++
     const where = label(c)
     const value = new Map<string, Rgb>()
     for (const [expr, probe] of probes) {
@@ -728,6 +752,16 @@ beforeAll(async () => {
       return rgb
     }
     for (const s of SURFACES) get('surface', s)
+    if (inDomain && c.tint === 0 && !c.auto && !c.plate)
+      for (const s of TERTIARY_SURFACES) {
+        const rgb = value.get(s)
+        if (!rgb) continue
+        const lum = luminance(rgb)
+        const m = c.mode as 'light' | 'dark'
+        const now = themeFills[m]
+        if (!now || (m === 'light' ? lum < now.lum : lum > now.lum))
+          themeFills[m] = { lum, where: `${where} ${s}` }
+      }
     const page = value.get('--a63-surface-page')
     const panel = value.get('--a63-surface-panel')
 
@@ -748,7 +782,7 @@ beforeAll(async () => {
         const id = `${kind} ${fg}`
         let seen = measured.get(id)
         if (!seen) measured.set(id, (seen = new Set()))
-        seen.add(index)
+        if (inDomain) seen.add(index)
         const ratio = contrast(ink, base)
         if (ratio < floor)
           note(`${fg} on ${bg}${suffix} < ${floor}:1`, kind, fg, index, ratio, where)
@@ -767,6 +801,7 @@ beforeAll(async () => {
       for (const [suffix, base] of bases('step', bg)) {
         const step = contrast(secondary, base) / contrast(tertiary, base)
         if (
+          inDomain &&
           bg === '--a63-surface-page' &&
           c.mode === 'light' &&
           c.tint === 0 &&
@@ -786,6 +821,7 @@ beforeAll(async () => {
       }
     }
   }
+  sink = findings
   reset(loaded)
 }, 600_000)
 
@@ -908,6 +944,29 @@ describe('contrast invariants: every role meets its floor', () => {
       expect(out, out.join('\n')).toEqual([])
     })
   }
+
+  it('holds at tints between the whole steps, apart from the pinned causes', () => {
+    // A finding here must be a pinned pair. Between two whole steps a pinned pair may dip a
+    // little below its pinned worst (the ratio is interpolated), but not by more than 0.05.
+    const out = [...fractionalFindings.values()]
+      .filter(f => {
+        const row = pinned.get(f.key)
+        return !row || f.worstRatio < row.worst - 0.05
+      })
+      .map(describeFinding)
+    expect(out, out.join('\n')).toEqual([])
+  })
+
+  it("bounds the theme fills with the plate palette's least favourable fills", () => {
+    // The plate picks its secondary and tertiary text against THEME_SURFACES; a theme fill
+    // past them (a darker light fill, a lighter dark one) would undercut that text.
+    expect(loaded.themeSurfaces).toBeDefined()
+    const rgb = ([r = 0, g = 0, b = 0]: number[]) => ({ r, g, b, a: 1 })
+    const light = luminance(rgb(loaded.themeSurfaces!.light))
+    const dark = luminance(rgb(loaded.themeSurfaces!.dark))
+    expect(themeFills.light!.lum, themeFills.light!.where).toBeGreaterThanOrEqual(light - 1e-4)
+    expect(themeFills.dark!.lum, themeFills.dark!.where).toBeLessThanOrEqual(dark + 1e-4)
+  })
 
   for (const c of CAUSES)
     it.todo(`counterexample: ${c.cause}; worst ${c.worst} (${Object.keys(c.pairs).length} pairs)`)

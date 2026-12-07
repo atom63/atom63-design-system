@@ -757,9 +757,9 @@
                     "$type": "color",
                     "$value": "{color.success.600}",
                     "$extensions": {
-                      "io.atom63.derive": "color-mix( in oklab, {color.success.600} calc(100% - clamp(0%, ({a63.surface.tint} - 60%) * 1000, 100%)), {color.success.700} clamp(0%, ({a63.surface.tint} - 60%) * 1000, 100%) )"
+                      "io.atom63.derive": "color-mix( in oklab, {color.success.600} calc(100% - clamp(0%, round(up, {a63.surface.tint} - 60%, 100%), 100%)), {color.success.700} clamp(0%, round(up, {a63.surface.tint} - 60%, 100%), 100%) )"
                     },
-                    "$description": "Step 600, and step 700 above 60% --a63-surface-tint, so it keeps 3:1 on the muted fill as it tints. It switches instead of blending: step 600 sits just above the lightness where its foreground flips from dark to light, and a blend would pass through it."
+                    "$description": "Step 600, and step 700 above 60% --a63-surface-tint, so it keeps 3:1 on the muted fill as it tints. It switches (round() up to a whole 100%, so no tint, whole or fractional, lands between the two) instead of blending: step 600 sits just above the lightness where its foreground flips from dark to light, and a blend would pass through it."
                   },
                   "foreground": {
                     "$type": "color",

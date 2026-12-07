@@ -117,12 +117,17 @@ failure came from the tint, so the default (untinted) colours move only where th
 | # | Pairs | Change | Defaults moved (no tint, default brand) |
 | --- | --- | --- | --- |
 | 2 | `--a63-border-input` on every surface | Light: tints toward brand 600 instead of 500. Dark: six parts step 9 to four parts step 10, tinting toward brand 400 instead of 500. Terminal dark: the phosphor at 60% plus a fifth of the tint. | Dark input border #6e6e6e → #737373: 2.81 → 3.03:1 on the overlay, 3.70 → 3.98 on the page. |
-| 3 | `--a63-border-danger`, `--a63-status-success`, `--a63-status-warning` on the muted fill and the page | Light danger border: step 600 at 64% (was 62%), plus 0.36 × tint, so it is opaque at full tint. Light warning: toward step 700 by 0.3 × tint. Light success: step 700 above 60% tint (a switch, not a blend: step 600 sits just above the lightness where its solid-fill foreground flips, and a blend would pass through it). | Light danger border alpha 62% → 64%: 3.02 → 3.11:1 on the muted fill, 3.14 → 3.24 on the page. |
+| 3 | `--a63-border-danger`, `--a63-status-success`, `--a63-status-warning` on the muted fill and the page | Light danger border: step 600 at 64% (was 62%), plus 0.36 × tint, so it is opaque at full tint. Light warning: toward step 700 by 0.3 × tint. Light success: step 700 above 60% tint (a true switch, `round(up, tint - 60%, 100%)`, so no tint, whole or fractional, lands between the steps; not a blend: step 600 sits just above the lightness where its solid-fill foreground flips, and a blend would pass through it). | Light danger border alpha 62% → 64%: 3.02 → 3.11:1 on the muted fill, 3.14 → 3.24 on the page. |
 | 9 | `--a63-action-disabled-foreground` on `--a63-action-disabled-background` | Darkens toward brand 800 (light) or lightens toward brand 100 (dark) by 0.3 × tint, as the muted fill does. | None. |
-| 11 | the secondary/tertiary step on page, panel, control and muted | Light secondary darkens toward brand 900 instead of 800. Terminal dark secondary lightens toward brand 50 by 0.3 × tint (it did not follow the tint; tertiary did). Under a plate, the plate scope (`scripts/design-system/lib/plate-palette.mjs`) now sets tertiary as well as secondary: tertiary at 5.2:1 on the plate's page tone, secondary at least 1.35 times that, both following the tint like the theme greys (secondary toward brand 900 or 50, tertiary toward brand 800 or 100). Before, the scope set only secondary, and the theme's tertiary could be as dark as it. The theme tertiaries are unchanged. | None in the themes. The test fixture's plate: light tertiary (theme's) → #5c6066, light secondary #4f555c → #474d54, dark tertiary (theme's) → #8a8f95, dark secondary unchanged (#adb1b6). |
+| 11 | the secondary/tertiary step on page, panel, control and muted | Light secondary darkens toward brand 900 instead of 800. Terminal dark secondary lightens toward brand 50 by 0.3 × tint (it did not follow the tint; tertiary did). Under a plate, the plate scope (`scripts/design-system/lib/plate-palette.mjs`) now sets tertiary as well as secondary, picked on the least favourable of the plate's page tone and the theme fills the text also sits on (panel, field and muted keep the theme's; `THEME_SURFACES` holds the darkest light one and the lightest dark one, and the test fails if a theme fill goes past them): tertiary at 4.6:1 there, secondary targeted at 1.35 times that (the floor is 1.3), both following the tint like the theme greys (secondary toward brand 900 or 50, tertiary toward brand 800 or 100). Before, the scope set only secondary, against the page tone only, and the theme's tertiary could be as dark as it. The theme tertiaries are unchanged. | None in the themes. The test fixture's plate: light tertiary (theme's) → #64696f, dark tertiary (theme's) → #878c92; secondaries unchanged (#4f555c, #adb1b6). |
 
-The plate's tertiary also fixed cause 10 on the page (all 30 of its contexts were under the plate);
-cause 10 on the muted fill is unchanged.
+The plate's tertiary also fixed cause 10 on the page: all 30 of its contexts were under the plate, so
+that pair left the test's todo with cause 11. Cause 10 now is the muted fill only: 1 pair, 9 contexts,
+worst 4.49 at modern/light brand=b5 surface=n2 tint=2%, unchanged.
+
+The test also walks tints between the whole steps (0.5, 12.34, 33.33, 59.98, 60.02, 66.67, 87.65 and
+99.5% over every theme, mode, brand and surface palette) and fails on any pair there that is not
+pinned, or more than 0.05 below its pinned worst.
 
 ---
 
@@ -212,8 +217,12 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | # | 配对 | 改动 | 默认值变化（无 tint、默认品牌） |
 | --- | --- | --- | --- |
 | 2 | `--a63-border-input` 在所有底色上 | 浅色：随 tint 混向 brand 600（原 500）。深色：step 9 与 step 10 六比四，随 tint 混向 brand 400（原 500）。terminal 深色：荧光色 60% 再加 tint 的五分之一。 | 深色输入框边框 #6e6e6e → #737373：overlay 上 2.81 → 3.03:1，page 上 3.70 → 3.98。 |
-| 3 | `--a63-border-danger`、`--a63-status-success`、`--a63-status-warning` 在 muted 和 page 上 | 浅色 danger 边框：step 600 取 64%（原 62%），再加 0.36 × tint，tint 满时不透明。浅色 warning：按 0.3 × tint 混向 step 700。浅色 success：tint 超过 60% 时切到 step 700（是切换而非渐变：step 600 的亮度刚好在实色填充前景色黑白翻转点之上，渐变会经过翻转点）。 | 浅色 danger 边框透明度 62% → 64%：muted 上 3.02 → 3.11:1，page 上 3.14 → 3.24。 |
+| 3 | `--a63-border-danger`、`--a63-status-success`、`--a63-status-warning` 在 muted 和 page 上 | 浅色 danger 边框：step 600 取 64%（原 62%），再加 0.36 × tint，tint 满时不透明。浅色 warning：按 0.3 × tint 混向 step 700。浅色 success：tint 超过 60% 时切到 step 700（真正的阶跃，`round(up, tint - 60%, 100%)`，整数或小数 tint 都不会落在两档之间；不是渐变：step 600 的亮度刚好在实色填充前景色黑白翻转点之上，渐变会经过翻转点）。 | 浅色 danger 边框透明度 62% → 64%：muted 上 3.02 → 3.11:1，page 上 3.14 → 3.24。 |
 | 9 | `--a63-action-disabled-foreground` 在 `--a63-action-disabled-background` 上 | 按 0.3 × tint 混向 brand 800（浅色）或 brand 100（深色），与 muted 底色同步。 | 无。 |
-| 11 | page、panel、control、muted 上 secondary 与 tertiary 的级差 | 浅色 secondary 混向 brand 900（原 800）。terminal 深色 secondary 按 0.3 × tint 混向 brand 50（原来不随 tint 变，而 tertiary 会变）。plate 下，plate scope（`scripts/design-system/lib/plate-palette.mjs`）现在除了 secondary 也设置 tertiary：tertiary 在 plate 页面底色上 5.2:1，secondary 至少是它的 1.35 倍，两者都像主题灰阶一样随 tint 变化（secondary 混向 brand 900 或 50，tertiary 混向 brand 800 或 100）。以前 scope 只设 secondary，主题的 tertiary 可能和它一样深。主题的 tertiary 没动。 | 主题里无。测试用的 plate：浅色 tertiary（原为主题值）→ #5c6066，浅色 secondary #4f555c → #474d54，深色 tertiary（原为主题值）→ #8a8f95，深色 secondary 不变（#adb1b6）。 |
+| 11 | page、panel、control、muted 上 secondary 与 tertiary 的级差 | 浅色 secondary 混向 brand 900（原 800）。terminal 深色 secondary 按 0.3 × tint 混向 brand 50（原来不随 tint 变，而 tertiary 会变）。plate 下，plate scope（`scripts/design-system/lib/plate-palette.mjs`）现在除了 secondary 也设置 tertiary，并且对照 plate 页面底色和文字也会坐上的主题底色中最不利的那个来选（panel、输入框、muted 仍是主题的；`THEME_SURFACES` 存最深的浅色底和最亮的深色底，主题底色超出它们时测试会失败）：tertiary 在那里 4.6:1，secondary 目标是它的 1.35 倍（下限 1.3），两者都像主题灰阶一样随 tint 变化（secondary 混向 brand 900 或 50，tertiary 混向 brand 800 或 100）。以前 scope 只设 secondary，而且只对照页面底色，主题的 tertiary 可能和它一样深。主题的 tertiary 没动。 | 主题里无。测试用的 plate：浅色 tertiary（原为主题值）→ #64696f，深色 tertiary（原为主题值）→ #878c92；secondary 不变（#4f555c、#adb1b6）。 |
 
-plate 的 tertiary 也顺带修好了成因 10 在 page 上的部分（它的 30 个上下文全在 plate 下）；成因 10 在 muted 上的部分没变。
+plate 的 tertiary 也顺带修好了成因 10 在 page 上的部分：它的 30 个上下文全在 plate 下，所以这一对和成因 11 一起离开了测试的 todo。
+成因 10 现在只剩 muted：1 对、9 个上下文、最差 4.49（modern/light brand=b5 surface=n2 tint=2%），没变。
+
+测试还会走整数之间的 tint（0.5、12.34、33.33、59.98、60.02、66.67、87.65、99.5%，覆盖所有主题、模式、品牌和 surface 调色板），
+那里出现未钉住的配对，或比钉住的最差值低 0.05 以上，测试就失败。
