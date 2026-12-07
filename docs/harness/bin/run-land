@@ -31,7 +31,8 @@ pr=0; [ "${HARNESS_LAND:-local}" = pr ] && pr=1
 remote=${HARNESS_PUSH_URL:-origin}
 main=$(main_dir)
 [ "$(git -C "$main" branch --show-current)" = "$HARNESS_MAIN" ] || die "main checkout isn't on $HARNESS_MAIN"
-[ -z "$(git -C "$main" status --porcelain)" ] || die "main checkout has uncommitted changes"
+# Untracked files in the main checkout (drafts, notes) don't block a land: a merge that would overwrite one fails on its own.
+[ -z "$(git -C "$main" status --porcelain --untracked-files=no)" ] || die "main checkout has uncommitted changes"
 git -C "$main" show-ref --verify --quiet "refs/heads/$branch" || die "no branch $branch"
 # The lock: a directory (mkdir is atomic) holding "<pid> <branch>". A holder that's gone left it stale.
 lock="$(cd "$main" && cd "$(git rev-parse --git-common-dir)" && pwd -P)/run-land.lock"

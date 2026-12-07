@@ -4,6 +4,11 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.16.1 (2026-12-07)
+
+- `run-land`: untracked files in the main checkout no longer block a land (only tracked changes do); a merge
+  that would overwrite one still fails on its own. Found on the first DS run (31 untracked drafts in main).
+
 ## 4.16 (2026-12-07)
 
 - `HARNESS_LAND=pr`, for a main that only takes pull requests (atom63-design-system): `run-land` runs the same
