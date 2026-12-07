@@ -5,9 +5,10 @@
 // The property runs on random stacks (fast-check, fixed seed, shrinking). Where it
 // does not hold today, the shrunk counterexample is recorded in
 // scope.property.baseline.json with the tokens it breaks, and shown as a
-// `test.todo`. A recorded token is excused only in a stack of the same shape as its
-// counterexample (see `matchesShape`); everywhere else it stays in the property. A
-// guard fails once a recorded token resolves, so the baseline can only shrink.
+// `test.todo`. A recorded token is excused only in a stack with the exact shape of
+// its counterexample, axis values included (see `matchesShape`); everywhere else it
+// stays in the property. The baseline's entry count and hash are pinned below, and
+// a guard fails once a recorded token resolves.
 // The replays of #412 and #315 are in scope.replays.browser.test.ts.
 import * as fc from 'fast-check'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -43,6 +44,10 @@ type Pinned = { root: Settings; levels: Settings[]; tokens: string[] }
  * counterexample and tokens are what a new entry would record.
  */
 const PINNED = baseline as Pinned[]
+/** The baseline file, pinned: any change to it must change these in the same commit.
+ * sha256 of the entries as `{root, levels, tokens (sorted)}` JSON lines, sorted. */
+const BASELINE_ENTRIES = 382
+const BASELINE_SHA256 = 'f158ce03c1bbf2b7b6b45e035d5db8ac66e3812640968a8c1639c1d87c86d81d'
 
 const TOKENS = [...new Set(manifest.entries.map(entry => entry.cssVar))].sort()
 
@@ -57,6 +62,10 @@ const ROOT_DECLARED = new Set(
     )
     .map(entry => entry.cssVar)
 )
+
+/** Declared on :root only inside `@media (pointer: coarse)`, so unset everywhere
+ * else; pinned as its own todo below rather than as a baseline entry. */
+const UNRESOLVED_EVERYWHERE = ['--a63-control-min-target-xl']
 
 function clearRoot() {
   const html = document.documentElement
@@ -119,7 +128,9 @@ function mismatches(
     const expected = want.get(token)
     if (got !== expected) return [`${token}: ${got} want ${expected}`]
     // Equal but empty: the token does not resolve on either side.
-    if (got === '' && ROOT_DECLARED.has(token)) return [`${token}: does not resolve`]
+    if (got === '' && ROOT_DECLARED.has(token) && !UNRESOLVED_EVERYWHERE.includes(token)) {
+      return [`${token}: does not resolve`]
+    }
     return []
   })
 }
@@ -134,39 +145,29 @@ const describeCase = ({ root, levels }: { root: Settings; levels: Settings[] }) 
   [`html[${label(root)}]`, ...levels.map(level => `div[${label(level)}]`)].join(' > ')
 
 /**
- * Whether the stack `[root, ...levels]` has the shape of a pinned counterexample:
- * its elements map, in order, onto elements of the stack (html onto any element,
- * each nested div onto a nested div deeper than the one before), each mapped
- * element sets at least the axes the counterexample's element sets, and an axis the
- * counterexample sets on two elements has two different values there. Values are
- * otherwise ignored, so `div[mode=dark]` also covers `div[mode=light]`. Trailing
- * empty divs are dropped from the pattern: the probe may sit at or below the last
- * scope of the counterexample.
+ * Whether the stack `[root, ...levels]` has the exact shape of a pinned
+ * counterexample: its elements map, in order, onto elements of the stack (html
+ * onto any element, each nested div onto a nested div deeper than the one before),
+ * and each mapped element carries every axis=value pair the counterexample's
+ * element does. So `html[theme=aqua] > div[theme=modern]` excuses only Aqua >
+ * Modern, never Aqua > Terminal. Trailing empty divs are dropped from the pattern:
+ * the probe may sit at or below the last scope of the counterexample.
  */
 function matchesShape(pinned: Pinned, root: Settings, levels: Settings[]): boolean {
   const pattern = [pinned.root, ...pinned.levels]
   while (pattern.length > 1 && Object.keys(pattern[pattern.length - 1]).length === 0) pattern.pop()
   const stack = [root, ...levels]
-  const search = (i: number, from: number, chosen: number[]): boolean => {
-    if (i === pattern.length) {
-      return pattern.every((element, a) =>
-        pattern
-          .slice(a + 1)
-          .every((later, offset) =>
-            (Object.keys(element) as Axis[])
-              .filter(axis => axis in later)
-              .every(axis => stack[chosen[a]][axis] !== stack[chosen[a + 1 + offset]][axis])
-          )
-      )
-    }
+  const search = (i: number, from: number): boolean => {
+    if (i === pattern.length) return true
     for (let j = i === 0 ? 0 : Math.max(from, 1); j < stack.length; j++) {
-      if ((Object.keys(pattern[i]) as Axis[]).every(axis => axis in stack[j])) {
-        if (search(i + 1, j + 1, [...chosen, j])) return true
-      }
+      const carries = (Object.entries(pattern[i]) as Array<[Axis, string]>).every(
+        ([axis, value]) => stack[j][axis] === value
+      )
+      if (carries && search(i + 1, j + 1)) return true
     }
     return false
   }
-  return search(0, 0, [])
+  return search(0, 0)
 }
 
 /** Failures on this stack that no pinned counterexample of the same shape excuses. */
@@ -239,6 +240,29 @@ describe('nested scopes resolve every manifest token like the root', () => {
     })
     expect(fixed, fixed.join('\n')).toEqual([])
   })
+
+  it('has no baseline entry without a scope', () => {
+    const empty = PINNED.filter(entry =>
+      [entry.root, ...entry.levels].every(settings => Object.keys(settings).length === 0)
+    )
+    expect(empty.map(entry => entry.tokens.join(', '))).toEqual([])
+  })
+
+  it('matches the pinned baseline (update BASELINE_ENTRIES and BASELINE_SHA256 with it)', async () => {
+    const canonical = PINNED.map(entry =>
+      JSON.stringify({ root: entry.root, levels: entry.levels, tokens: [...entry.tokens].sort() })
+    )
+      .sort()
+      .join('\n')
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical))
+    const hex = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('')
+    expect({ entries: PINNED.length, sha256: hex }).toEqual({
+      entries: BASELINE_ENTRIES,
+      sha256: BASELINE_SHA256,
+    })
+  })
+
+  it.todo(`${UNRESOLVED_EVERYWHERE.join(', ')} does not resolve outside @media (pointer: coarse)`)
 
   describe('pinned counterexamples', () => {
     for (const entry of PINNED) {

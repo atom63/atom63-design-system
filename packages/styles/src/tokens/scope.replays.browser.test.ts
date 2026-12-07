@@ -1,7 +1,8 @@
 // Replays of two fixes to nested scopes: each test is a case the fix made pass,
 // and fails on the fix's parent. It compares the value the browser uses (a
-// border-radius, a font-size, a colour) on a nested element with the same value on
-// <html> carrying that element's effective settings. This file imports nothing
+// border-radius, a font-size, a colour) and the custom property itself on a nested
+// element with the same on <html> carrying that element's effective settings; both
+// must match. This file imports nothing
 // but the styles and the manifest, so it runs on checkouts from before fast-check
 // (scope.property.browser.test.ts holds the property).
 import { afterEach, describe, expect, it } from 'vitest'
@@ -49,7 +50,15 @@ const paintedAs = (token: string) =>
         ? 'lineHeight'
         : 'color'
 
-/** Used values of `tokens` on a probe inside `parent`; an unset token reads ''. */
+/** A custom property keeps its declaration's whitespace, so the same value
+ * declared in two rules can differ in line breaks and indentation only. */
+const normalize = (value: string) =>
+  value.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').trim()
+
+/**
+ * Each token on a probe inside `parent`: its used value and its whitespace-
+ * normalised custom-property string, or '' when the token is unset.
+ */
 function used(parent: Element, tokens: readonly string[]) {
   const probe = document.createElement('div')
   parent.appendChild(probe)
@@ -60,8 +69,8 @@ function used(parent: Element, tokens: readonly string[]) {
       property.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`),
       `var(${token})`
     )
-    const raw = getComputedStyle(probe).getPropertyValue(token).trim()
-    values.set(token, raw === '' ? '' : getComputedStyle(probe)[property])
+    const raw = normalize(getComputedStyle(probe).getPropertyValue(token))
+    values.set(token, raw === '' ? '' : `${getComputedStyle(probe)[property]} (${raw})`)
     probe.removeAttribute('style')
   }
   probe.remove()
