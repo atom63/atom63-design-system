@@ -41,7 +41,7 @@ manifest, which this test does not walk (see Later in the task).
   be read takes secondary". So tertiary is measured on page, panel, control and muted only.
 - **Graphic:** every `--a63-border-*` token, `--a63-focus-ring` and every status accent
   `--a63-status-<name>`, on every surface, at 3:1. `--a63-border-subtle` and
-  `--a63-border-control` are exempt as decorative, per their docs. The info, success and warning
+  `--a63-border-control` are exempt as decorative, per their docs. The info and warning
   accents and `--a63-border-input` are not measured on the hover plate: nobody draws them there (see
   Not on the hover plate).
 - **Fill:** every `<x>-foreground` on its fill (`<x>` or `<x>-background`) and on that fill's
@@ -185,7 +185,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
   4.5:1 on the default page but not on every surface and theme, so anything that must be read takes secondary"。所以 tertiary
   只在 page、panel、control、muted 上测。
 - **图形**：每个 `--a63-border-*`、`--a63-focus-ring` 和每个状态强调色 `--a63-status-<name>`，放在每个底色上，下限 3:1。
-  `--a63-border-subtle` 和 `--a63-border-control` 按其文档属于装饰，豁免。info、success、warning 强调色和 `--a63-border-input`
+  `--a63-border-subtle` 和 `--a63-border-control` 按其文档属于装饰，豁免。info、warning 强调色和 `--a63-border-input`
   不在 hover 底板上测：没有组件把它们画在那里（见「不在 hover 底板上的配对」）。
 - **填充**：每个 `<x>-foreground` 放在它的填充色（`<x>` 或 `<x>-background`）上，也放在该填充的 `-hover`、`-active`、`-pressed`
   状态上，下限 4.5:1（禁用态文字 2.5:1）。半透明填充分别叠在 page 和 panel 上计算。没有填充 token 的 foreground 在测试里逐个注明位置，

@@ -253,6 +253,14 @@ function recipePairs(): RecipePair[] {
   return [...found.values()].sort((a, b) => (a.fg + a.bg).localeCompare(b.fg + b.bg))
 }
 const RECIPES = recipePairs()
+// Across two files, so the scan misses it: CopyButton's copied check (copy-button.css) on its
+// ghost Button's hover fill (button.css), a graphic held at 3:1.
+RECIPES.push({
+  fg: 'var(--a63-status-success)',
+  bg: 'var(--a63-surface-control-hover)',
+  floor: FLOOR.graphic,
+  source: 'copy-button.css .a63-CopyButton-check on button.css ghost hover',
+})
 
 /* State fills: a hover, highlight or selection fill must stay visibly apart from what it rests on,
    or the state vanishes. Each is composited over its host and compared with the host's own colour
