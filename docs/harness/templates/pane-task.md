@@ -29,6 +29,8 @@ briefs.>
 - <tests: which invariant a property test should hold, and over which inputs (the generator's domain); the lead's
   list is a hypothesis: if one doesn't hold on real inputs, pin the counterexample and say so in READY; a known
   gap is a test.todo naming its counterexample>
+- <a test that replays a past fix: the lead runs it on the fix's parent, where it must fail on an assertion, not
+  crash; so it imports only what the parent has (no new test library, no token the parent lacks at module level)>
 - <"nothing a person sees changes", or exactly what should change>
 
 ## Shots that prove it

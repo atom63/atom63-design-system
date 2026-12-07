@@ -4,6 +4,20 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.17 (2026-12-07)
+
+From the first two DS runs (`ds-properties`, `ds-contrast-fixes`):
+
+- SETUP step 4: a repo with a `.mcp.json` asks about its servers on the first run; answer once in the main checkout
+  (the choice lands in its `.claude/settings.local.json`, which worktrees read). The lead skill says what a pane
+  stuck at that prompt means and that Esc is safe.
+- Lead: a replay of a past fix is run by the lead on the fix's parent in a throwaway worktree, and must fail on an
+  assertion, not crash (a pane had only simulated the parents; one replay crashed). The pane brief says a replay
+  imports only what the parent has.
+- Lead: an item that changes values a person sees owns the scripts that compute or check them, not only the
+  sources (a pane stopped on the plate palette generator).
+- SETUP: the second step 4 is now step 5.
+
 ## 4.16.1 (2026-12-07)
 
 - `run-land`: untracked files in the main checkout no longer block a land (only tracked changes do); a merge
