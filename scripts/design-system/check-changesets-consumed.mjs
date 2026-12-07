@@ -8,7 +8,7 @@
  *
  * Usage: node scripts/design-system/check-changesets-consumed.mjs
  */
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
@@ -40,6 +40,16 @@ function hasRef(ref) {
 }
 if (!hasRef('refs/heads/main') && hasRef('refs/remotes/origin/main')) {
   execCommandSync('git', ['branch', 'main', 'origin/main'], { cwd: root, stdio: 'ignore' })
+}
+
+// With no changeset files at all, `changeset status` exits 1 ("no changesets were found"), and
+// there is nothing left to consume.
+const changesetFiles = readdirSync(path.join(root, '.changeset')).filter(
+  name => name.endsWith('.md') && name !== 'README.md'
+)
+if (changesetFiles.length === 0) {
+  process.stdout.write('No changesets are pending.\n')
+  process.exit(0)
 }
 
 const dir = mkdtempSync(path.join(tmpdir(), 'atom63-changeset-status-'))
