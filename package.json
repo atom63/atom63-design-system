@@ -28,6 +28,7 @@
     "check:ds-pack-smoke": "node scripts/design-system/smoke-packed-ui-react.mjs",
     "check:ds-registry-smoke": "node scripts/design-system/smoke-registry-ui-react.mjs",
     "check:package-correctness": "node scripts/design-system/check-package-correctness.mjs",
+    "check:pane": "node scripts/design-system/check-pane.mjs",
     "check:package-surface": "node scripts/design-system/audit-package-surface.mjs",
     "check:starter": "node scripts/design-system/check-starter.mjs",
     "check:theme-authoring": "node scripts/design-system/check-theme-authoring.mjs",
