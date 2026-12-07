@@ -12,7 +12,7 @@
 Read this section first; the Chinese sections below are the 2026-10 plan and its history. Where they mention
 Figma or iOS, the bullets here win.
 
-- **Goal (draft, YZ to confirm):** an opinionated, open-source design system for building AI products (ADR 0009),
+- **Goal (YZ confirmed 2026-12-07, "可"):** an opinionated, open-source design system for building AI products (ADR 0009),
   React-first: tokens, `ui-react`, the AI product patterns (agent, inform, widgets, mdx), the `atom63` CLI and
   MCP server, and the checks that stop an agent from drifting. Quality first; dogfooded by YZ's own products and
   adopted as open source.
