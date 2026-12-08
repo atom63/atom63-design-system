@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.25
+
+### Patch Changes
+
+- [#640](https://github.com/atom63/atom63-design-system/pull/640) [`e05bc72`](https://github.com/atom63/atom63-design-system/commit/e05bc72212a4f4a398a3e0c9096331be1c1f061d) Thanks [@atom63](https://github.com/atom63)! - Update development dependencies (eslint, vitest, playwright). No runtime change.
+
 ## 0.1.0-beta.24
 
 ### Patch Changes
