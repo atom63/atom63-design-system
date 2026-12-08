@@ -1,9 +1,10 @@
 # Independent review prompts
 
 Before a pane's branch merges, a reviewer that didn't write it reads the diff. Give it the diff, the files to read in
-full and the repo's rules; never the author's reasoning or the lead's opinion. Who reviews depends on the machine:
+full and the repo's rules; never the author's reasoning or the lead's opinion. `HARNESS_REVIEW` in `.harness.conf`
+picks the reviewer: `claude` (a fresh subagent), `codex`, or empty (Codex if it's installed, else a subagent).
 
-- **Codex, if it's installed** (`command -v codex`): a different model catches more of what the author's model
+- **Codex** (`codex`, or empty and `command -v codex` finds it): a different model catches more of what the author's model
   misses. Run it read-only, with stdin closed (from a tool call, `codex exec` otherwise waits on stdin and prints
   only its banner):
 
