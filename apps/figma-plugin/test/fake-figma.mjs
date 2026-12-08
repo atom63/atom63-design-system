@@ -42,6 +42,19 @@ function checkValue(type, value) {
   if (!ok()) throw new Error(`invalid ${type} value ${JSON.stringify(value)}`)
 }
 
+/**
+ * Wraps a fake Figma object so reading a property it doesn't have throws, as in the plugin
+ * sandbox ("no such property planned on variable"). Properties defined later still count.
+ */
+function strict(object, kind) {
+  return new Proxy(object, {
+    get(target, key, receiver) {
+      if (typeof key === 'symbol' || key in target) return Reflect.get(target, key, receiver)
+      throw new TypeError(`${String(key)}: no such property ${String(key)} on ${kind}`)
+    },
+  })
+}
+
 /** `fonts`: family → available styles. */
 export function fakeFigma({
   modeLimit = Infinity,
@@ -65,24 +78,27 @@ export function fakeFigma({
     text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
   const makeCollection = name => {
-    const collection = {
-      id: id('VariableCollectionId'),
-      name,
-      hiddenFromPublishing: false,
-      modes: [{ modeId: id('mode'), name: 'Mode 1' }],
-      renameMode(modeId, newName) {
-        write()
-        this.modes.find(m => m.modeId === modeId).name = newName
+    const collection = strict(
+      {
+        id: id('VariableCollectionId'),
+        name,
+        hiddenFromPublishing: false,
+        modes: [{ modeId: id('mode'), name: 'Mode 1' }],
+        renameMode(modeId, newName) {
+          write()
+          this.modes.find(m => m.modeId === modeId).name = newName
+        },
+        addMode(modeName) {
+          write()
+          if (this.modes.length >= modeLimit)
+            throw new Error(`in addMode: Limited to ${modeLimit} modes only`)
+          const modeId = id('mode')
+          this.modes.push({ modeId, name: modeName })
+          return modeId
+        },
       },
-      addMode(modeName) {
-        write()
-        if (this.modes.length >= modeLimit)
-          throw new Error(`in addMode: Limited to ${modeLimit} modes only`)
-        const modeId = id('mode')
-        this.modes.push({ modeId, name: modeName })
-        return modeId
-      },
-    }
+      'collection'
+    )
     let hidden = false
     Object.defineProperty(collection, 'hiddenFromPublishing', {
       get: () => hidden,
@@ -97,39 +113,42 @@ export function fakeFigma({
   const makeVariable = (name, collection, type) => {
     let description = ''
     let scopes = ['ALL_SCOPES']
-    const variable = {
-      id: id('VariableID'),
-      name,
-      variableCollectionId: collection.id,
-      resolvedType: type,
-      valuesByMode: {},
-      codeSyntax: {},
-      setValueForMode(modeId, value) {
-        write()
-        if (!collection.modes.some(m => m.modeId === modeId)) throw new Error('unknown mode')
-        if (value && value.type === 'VARIABLE_ALIAS') {
-          const target = variables.find(v => v.id === value.id)
-          if (!target) throw new Error('alias to a missing variable')
-          if (target.resolvedType !== type) throw new Error('alias of another type')
-        } else checkValue(type, value)
-        if (
-          type === 'STRING' &&
-          this.scopes.includes('FONT_FAMILY') &&
-          !loaded.has(`family:${value}`)
-        )
-          throw new Error(`Cannot set a font family value before loading ${value}`)
-        this.valuesByMode[modeId] =
-          value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value
+    const variable = strict(
+      {
+        id: id('VariableID'),
+        name,
+        variableCollectionId: collection.id,
+        resolvedType: type,
+        valuesByMode: {},
+        codeSyntax: {},
+        setValueForMode(modeId, value) {
+          write()
+          if (!collection.modes.some(m => m.modeId === modeId)) throw new Error('unknown mode')
+          if (value && value.type === 'VARIABLE_ALIAS') {
+            const target = variables.find(v => v.id === value.id)
+            if (!target) throw new Error('alias to a missing variable')
+            if (target.resolvedType !== type) throw new Error('alias of another type')
+          } else checkValue(type, value)
+          if (
+            type === 'STRING' &&
+            this.scopes.includes('FONT_FAMILY') &&
+            !loaded.has(`family:${value}`)
+          )
+            throw new Error(`Cannot set a font family value before loading ${value}`)
+          this.valuesByMode[modeId] =
+            value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value
+        },
+        setVariableCodeSyntax(platform, value) {
+          write()
+          this.codeSyntax = { ...this.codeSyntax, [platform]: value }
+        },
+        remove() {
+          write()
+          variables.splice(variables.indexOf(variable), 1)
+        },
       },
-      setVariableCodeSyntax(platform, value) {
-        write()
-        this.codeSyntax = { ...this.codeSyntax, [platform]: value }
-      },
-      remove() {
-        write()
-        variables.splice(variables.indexOf(variable), 1)
-      },
-    }
+      'variable'
+    )
     Object.defineProperty(variable, 'description', {
       get: () => escape(description),
       set: value => {
@@ -154,15 +173,18 @@ export function fakeFigma({
   }
 
   const makeStyle = (list, extra) => {
-    const style = {
-      id: id('S'),
-      name: '',
-      remove() {
-        write()
-        list.splice(list.indexOf(style), 1)
+    const style = strict(
+      {
+        id: id('S'),
+        name: '',
+        remove() {
+          write()
+          list.splice(list.indexOf(style), 1)
+        },
+        ...extra,
       },
-      ...extra,
-    }
+      'style'
+    )
     list.push(style)
     return style
   }

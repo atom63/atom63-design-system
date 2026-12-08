@@ -68,11 +68,16 @@ export async function sync(spec, options, figma) {
   const collections = await api.getLocalVariableCollectionsAsync()
   const localVariables = await api.getLocalVariablesAsync()
   /**
-   * CSS name → Figma variable, or { planned: true, type } for one a dry run would create. Every
+   * CSS name → Figma variable. Every
    * local variable is indexed, so a spec that is one chunk of a larger sync aliases variables an
    * earlier chunk created.
    */
   const byCss = new Map(localVariables.map(v => [v.name.split('/').join('-'), v]))
+  /**
+   * CSS names of variables a dry run would create. Kept apart from byCss: reading a property a
+   * Figma object doesn't have throws in the plugin sandbox, so never probe Figma objects.
+   */
+  const planned = new Set()
   const fonts = fontLoader(figma, warnings)
   /** Runs one write; a write Figma rejects is a warning and the sync goes on. */
   const attempt = (label, write) => {
@@ -173,7 +178,7 @@ export async function sync(spec, options, figma) {
       }
       note('variable', variable.name, 'add', undefined, specCollection.name)
       if (dryRun || !collection) {
-        byCss.set(variable.css, { planned: true, type: variable.type })
+        planned.add(variable.css)
         continue
       }
       let created
@@ -209,7 +214,7 @@ export async function sync(spec, options, figma) {
       if (!modeId) continue // the mode is missing: reported with the mode
       const want = variable.values[mode]
       const have = target.valuesByMode[modeId]
-      const result = compareValue(want, have, byCss)
+      const result = compareValue(want, have, byCss, planned)
       if (result.error) {
         warnings.push(`${variable.name} (${mode}): ${result.error}`)
         continue
@@ -264,15 +269,15 @@ export async function sync(spec, options, figma) {
 }
 
 /** Compares a spec value with what Figma holds; `write` is the value to set when they differ. */
-function compareValue(want, have, byCss) {
+function compareValue(want, have, byCss, planned) {
   if ('alias' in want) {
     const target = byCss.get(want.alias)
+    if (!target && planned.has(want.alias)) return { same: false, label: `→ ${want.alias} (new)` }
     if (!target) return { error: `alias target ${want.alias} not found` }
     if (want.opacity !== undefined) {
       // The adapter never emits one; writing it would need a composed color (see README).
       return { error: `alias opacity is not supported (${want.opacity}% of ${want.alias})` }
     }
-    if (target.planned) return { same: false, label: `→ ${want.alias} (new)` }
     const same = have && have.type === 'VARIABLE_ALIAS' && have.id === target.id
     return { same, label: `→ ${want.alias}`, write: { type: 'VARIABLE_ALIAS', id: target.id } }
   }
@@ -476,8 +481,7 @@ async function syncTextStyles(
       for (const [field, css] of bindings) {
         const target = byCss.get(css)
         const bound = existing.boundVariables && existing.boundVariables[field]
-        if (!target || target.planned || !bound || bound.id !== target.id)
-          details.push(`${field} binding`)
+        if (!target || !bound || bound.id !== target.id) details.push(`${field} binding`)
       }
       note('textStyle', style.name, details.length ? 'update' : 'same', details.join('; '))
       if (!details.length) continue
@@ -493,7 +497,7 @@ async function syncTextStyles(
       target.letterSpacing = { unit: 'PERCENT', value: style.letterSpacing || 0 }
       for (const [field, css] of bindings) {
         const variable = byCss.get(css)
-        if (variable && !variable.planned) target.setBoundVariable(field, variable)
+        if (variable) target.setBoundVariable(field, variable)
         else warnings.push(`${style.name}: ${field} variable ${css} is missing, left unbound`)
       }
     })
