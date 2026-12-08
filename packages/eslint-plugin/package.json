@@ -1,6 +1,6 @@
 {
   "name": "@atom63/eslint-plugin",
-  "version": "0.1.0-beta.6",
+  "version": "0.1.0-beta.7",
   "description": "ESLint rules that keep code on the Atom63 design system: its components, tokens and contracts. Runs in ESLint 9+ and in Oxlint as a JS plugin.",
   "license": "MIT",
   "repository": {
