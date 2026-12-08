@@ -4,7 +4,7 @@ import { resetRoot, root } from '../test/apply-styles'
 
 /*
  * An oklch color-mix() interpolates hue. When one operand is a slightly tinted
- * neutral (the n2–n6 surface palettes), engines disagree on that operand's hue:
+ * neutral (the mauve, slate, sage, olive and sand surface palettes), engines disagree on that operand's hue:
  * Chromium treats a hue this close to gray as powerless and takes the other
  * operand's hue, while Firefox and WebKit interpolate from it, so the same mix
  * renders a different color per browser (up to 170/255 apart on a theme). oklab
@@ -76,7 +76,7 @@ describe('color-mix interpolation space', () => {
   it('never mixes a tinted neutral in oklch', () => {
     const violations = new Set<string>()
     for (const theme of ['modern', 'aqua', 'retro', 'terminal'])
-      for (const surface of ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'])
+      for (const surface of ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'])
         for (const mode of ['light', 'dark']) {
           const element = root()
           element.setAttribute('data-a63-theme', theme)

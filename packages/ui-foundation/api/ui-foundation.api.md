@@ -843,11 +843,11 @@ export type BadgeVisualArchetype = (typeof badgeVisualArchetypes)[number];
 // @public (undocumented)
 export const badgeVisualArchetypes: readonly ["marker"];
 
-// @public (undocumented)
-export type Brand = (typeof brands)[number];
+// @public
+export type Brand = (typeof brands)[number] | keyof typeof personalizationAxes.brand.deprecatedValues;
 
 // @public (undocumented)
-export const brands: readonly ["auto", "b1", "b2", "b3", "b4", "b5", "b6"];
+export const brands: readonly ["auto", "blue", "orange", "green", "pink", "violet", "rose"];
 
 // @public (undocumented)
 export type BreadcrumbComposition = (typeof breadcrumbCompositions)[number];
@@ -2377,12 +2377,12 @@ export type CrossRendererSemanticTone = 'neutral' | 'info' | 'success' | 'warnin
 
 // @public (undocumented)
 export const defaultUIEnvironment: {
-    brand: "b1";
+    brand: "blue";
     density: "comfortable";
     designLanguage: "web";
     input: "pointer";
     mode: "light";
-    surface: "n1";
+    surface: "gray";
     theme: "modern";
 };
 
@@ -4195,14 +4195,22 @@ export const personalizationAxes: {
         readonly category: "appearance";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-brand";
-        readonly values: readonly ["auto", "b1", "b2", "b3", "b4", "b5", "b6"];
-        readonly default: "b1";
+        readonly values: readonly ["auto", "blue", "orange", "green", "pink", "violet", "rose"];
+        readonly default: "blue";
+        readonly deprecatedValues: {
+            readonly b1: "blue";
+            readonly b2: "orange";
+            readonly b3: "green";
+            readonly b4: "pink";
+            readonly b5: "violet";
+            readonly b6: "rose";
+        };
         readonly runtime: true;
         readonly owns: readonly [{
             readonly group: "brand ramp";
             readonly tokens: "--a63-brand-50 … --a63-brand-950";
             readonly status: "built";
-            readonly note: "`auto` falls back to b1 until the controller fills --color-auto-*";
+            readonly note: "`auto` falls back to blue until the controller fills --color-auto-*";
         }, {
             readonly group: "primary action + focus";
             readonly tokens: "--a63-action-primary, -hover, -foreground, --a63-focus-ring";
@@ -4254,8 +4262,16 @@ export const personalizationAxes: {
         readonly category: "appearance";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-surface";
-        readonly values: readonly ["n1", "n2", "n3", "n4", "n5", "n6"];
-        readonly default: "n1";
+        readonly values: readonly ["gray", "mauve", "slate", "sage", "olive", "sand"];
+        readonly default: "gray";
+        readonly deprecatedValues: {
+            readonly n1: "gray";
+            readonly n2: "mauve";
+            readonly n3: "slate";
+            readonly n4: "sage";
+            readonly n5: "olive";
+            readonly n6: "sand";
+        };
         readonly runtime: true;
         readonly owns: readonly [{
             readonly group: "surface palette";
@@ -4379,6 +4395,7 @@ export interface PersonalizationAxis {
     // (undocumented)
     category: AxisCategory;
     default: string;
+    deprecatedValues?: Readonly<Record<string, string>>;
     // (undocumented)
     description: string;
     // (undocumented)
@@ -5895,11 +5912,11 @@ export type StepsVisualArchetype = (typeof stepsVisualArchetypes)[number];
 // @public (undocumented)
 export const stepsVisualArchetypes: readonly ["marker"];
 
-// @public (undocumented)
-export type Surface = (typeof surfaces)[number];
+// @public
+export type Surface = (typeof surfaces)[number] | keyof typeof personalizationAxes.surface.deprecatedValues;
 
 // @public (undocumented)
-export const surfaces: readonly ["n1", "n2", "n3", "n4", "n5", "n6"];
+export const surfaces: readonly ["gray", "mauve", "slate", "sage", "olive", "sand"];
 
 // @public (undocumented)
 export interface SwitchContract {

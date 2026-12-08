@@ -40,28 +40,32 @@
     --a63-gradient-brand-subtle: linear-gradient(135deg, var(--a63-brand-50), var(--a63-brand-100));
   }
 
+  [data-a63-brand='green'],
   [data-a63-brand='b3'] {
-    /* Green (b3) is lighter than the other ramps: white on its 600 is about 4.2:1,
+    /* Green is lighter than the other ramps: white on its 600 is about 4.2:1,
        so its primary action steps one shade further to reach AA. */
     --a63-action-primary: var(--a63-brand-700);
     --a63-action-primary-hover: var(--a63-brand-800);
     --a63-brand-text: var(--a63-brand-700);
   }
 
+  [data-a63-brand='orange'],
   [data-a63-brand='b2'] {
-    /* Orange (b2) keeps 600 for fills (white text is about 4.7:1), but its 600 as
+    /* Orange keeps 600 for fills (white text is about 4.7:1), but its 600 as
        text on the lightly tinted Aqua page is just under 4.5:1. */
     --a63-brand-text: var(--a63-brand-700);
   }
 
+  [data-a63-brand='pink'],
   [data-a63-brand='b4'] {
-    /* Pink (b4) keeps 600 for fills, but its 600 as text on the selected wash over
+    /* Pink keeps 600 for fills, but its 600 as text on the selected wash over
        the Aqua page sits at 4.5:1 exactly. */
     --a63-brand-text: var(--a63-brand-700);
   }
 
+  [data-a63-brand='rose'],
   [data-a63-brand='b6'] {
-    /* Red (b6) keeps 600 for fills, but its 600 as text on the selected wash is
+    /* Rose keeps 600 for fills, but its 600 as text on the selected wash is
        about 4.1–4.5:1 in light mode. */
     --a63-brand-text: var(--a63-brand-700);
   }

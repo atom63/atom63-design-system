@@ -19,11 +19,32 @@ describe('personalization option catalogs', () => {
     expect(THEME_OPTIONS.some(o => (o.id as string) === 'y2k')).toBe(false)
   })
 
+  it('labels each brand and surface with its color name', () => {
+    for (const option of [...BRAND_OPTIONS, ...SURFACE_OPTIONS].filter(o => o.id !== 'auto')) {
+      expect(option.name.toLowerCase()).toBe(option.id)
+    }
+  })
+
   it('exposes the full axis value sets', () => {
     expect(MODE_OPTIONS.map(o => o.id)).toEqual(['light', 'dark', 'system'])
     expect(THEME_OPTIONS.map(o => o.id)).toEqual(['modern', 'aqua', 'retro', 'terminal'])
-    expect(BRAND_OPTIONS.map(o => o.id)).toEqual(['auto', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'])
-    expect(SURFACE_OPTIONS.map(o => o.id)).toEqual(['n1', 'n2', 'n3', 'n4', 'n5', 'n6'])
+    expect(BRAND_OPTIONS.map(o => o.id)).toEqual([
+      'auto',
+      'blue',
+      'orange',
+      'green',
+      'pink',
+      'violet',
+      'rose',
+    ])
+    expect(SURFACE_OPTIONS.map(o => o.id)).toEqual([
+      'gray',
+      'mauve',
+      'slate',
+      'sage',
+      'olive',
+      'sand',
+    ])
     expect(TYPE_SCALE_OPTIONS.map(o => o.id)).toEqual(['compact', 'normal', 'comfortable', 'large'])
     expect(RADIUS_OPTIONS.map(o => o.id)).toEqual(['none', 'subtle', 'default', 'round'])
     expect(FONT_OPTIONS.map(o => o.id)).toEqual(['sans', 'serif', 'mono', 'pixel'])

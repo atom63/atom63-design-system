@@ -21,16 +21,23 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 | Design language | `data-a63-design-language` | **web**, ios | platform | ✅ |
 | Mode | `data-a63-mode` | **light**, dark, system | appearance | ✅ |
 | Theme | `data-a63-theme` | **modern**, aqua, retro, terminal | appearance | ✅ |
-| Brand | `data-a63-brand` | auto, **b1**, b2, b3, b4, b5, b6 | appearance | ✅ |
+| Brand | `data-a63-brand` | auto, **blue**, orange, green, pink, violet, rose | appearance | ✅ |
 | Input | `data-a63-input` | touch, **pointer**, keyboard | ergonomics | ✅ |
 | Density | `data-a63-density` | compact, **comfortable** | ergonomics | ✅ |
-| Surface | `data-a63-surface` | **n1**, n2, n3, n4, n5, n6 | appearance | ✅ |
+| Surface | `data-a63-surface` | **gray**, mauve, slate, sage, olive, sand | appearance | ✅ |
 | Surface tint | `--a63-surface-tint` (scalar) | **0%** … 100% | appearance | ✅ |
 | Type scale | `data-a63-type-scale` | compact, **normal**, comfortable, large | appearance | ✅ |
 | Radius | `data-a63-radius` | none, subtle, **default**, round | appearance | ✅ |
 | Font | `data-a63-font` | **sans**, serif, mono, pixel | appearance | ✅ |
 | OS | `data-a63-os` | **macos**, windows | system | ✅ |
 | Icon theme | `data-a63-icon-theme` | **realistic**, color, neutral, primary | system | ✅ |
+
+The brand values were `b1`–`b6` and the surface values `n1`–`n6` before they took color names
+(b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage,
+n5 olive, n6 sand). The old values, and the old primitives `--color-b1-*` / `--color-n1-*` (now
+`--color-brand-blue-*` / `--color-surface-gray-*`), still
+work for one release as deprecated aliases, and stored personalization state with an old value
+loads as the new name. They are removed in the next release.
 
 *Runtime* = currently stamped by `UIProvider` and/or `PersonalizationController`
 (`applyPersonalization`). Catalog-only axes would be declared for planning but not
@@ -67,7 +74,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 - 🟡 richer per-theme semantic re-skins — aqua/terminal surface rewrites exist; deeper polish is product backlog (architecture OK). Press shadows covered on all four skins. Contract shared-scale drift: [foundation-value-drift.md](./foundation-value-drift.md).
 
 **Brand** — *primary/accent color ramp; only primary switches, status colors stay semantic.*
-- ✅ brand ramp — `--a63-brand-50 … --a63-brand-950` (`auto` falls back to b1 until wallpaper-derived `--color-auto-*` fills in)
+- ✅ brand ramp — `--a63-brand-50 … --a63-brand-950` (`auto` falls back to blue until wallpaper-derived `--color-auto-*` fills in)
 - ✅ primary action — `--a63-action-primary`, `-hover`, `-foreground`, `--a63-brand-text` (in `tokens/brand-action.css`, on `:root` and `[data-a63-brand]`)
 - ✅ brand-derived roles — `--a63-focus-ring`, `--a63-text-accent`, `--a63-selected-accent-*`, `--a63-choice-card-checked-*` and the tinted surfaces and borders (in `tokens/semantics.css`, per mode). A nested `[data-a63-brand]` or `[data-a63-surface]` scope without a mode re-declares them, keyed to the nearest mode scope through the `--a63-if-light` / `--a63-if-dark` switch, so a brand-only or surface-only `UIProvider` recolors them too.
 
@@ -79,7 +86,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 - ✅ spacing rhythm — `--a63-space-unit`, `--a63-density-scale`
 
 **Surface** — *neutral surface palette (which greys).*
-- ✅ surface palette — `tokens/surface.css` remaps `--surface-light-*` / `--surface-dark-*` per `[data-a63-surface="n1..n6"]`
+- ✅ surface palette — `tokens/surface.css` remaps `--surface-light-*` / `--surface-dark-*` per `[data-a63-surface]` value
 
 **Surface tint** — *how much brand hue bends those greys.*
 - ✅ semantic surface/border tint — `--a63-surface-tint` mixes ~6 semantic tokens toward lightness-matched `--a63-brand-*` steps

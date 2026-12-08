@@ -142,7 +142,7 @@ export function quantize(pixels, k = 6, rounds = 12) {
     .sort((x, y) => y.weight - x.weight)
 }
 
-/** The ramp steps of the auto brand (theme/core/auto-primary.ts), b1's chroma at saturation 0.9. */
+/** The ramp steps of the auto brand (theme/core/auto-primary.ts), the blue ramp's chroma at saturation 0.9. */
 export const RAMP_STEPS = [
   { step: 50, l: 0.982, c: 0.014 },
   { step: 100, l: 0.96, c: 0.029 },
@@ -157,7 +157,7 @@ export const RAMP_STEPS = [
   { step: 950, l: 0.106, c: 0.074 },
 ]
 
-/** A brand ramp at the accent's hue; chroma scales with the accent's own (b1's 500 is 0.207). */
+/** A brand ramp at the accent's hue; chroma scales with the accent's own (blue's 500 is 0.207). */
 export function accentRamp(accentLab) {
   const scale = Math.min(1.2, chroma(accentLab) / 0.207)
   const h = hue(accentLab)
@@ -194,14 +194,14 @@ const TEXT_STEP = 1.35
  * The theme fills the plate's text also sits on: only the page is the plate's, while the panel,
  * the field fill and the muted fill keep the theme's. These are the least favourable of them,
  * untinted, across every theme, brand and surface palette of @atom63/styles: the darkest light
- * fill and the lightest dark one (the n2 muted fill in both modes). contrast-invariants.browser.test.ts
+ * fill and the lightest dark one (the mauve muted fill in both modes). contrast-invariants.browser.test.ts
  * fails if a theme fill goes past them.
  */
 export const THEME_SURFACES = { light: [242, 239, 243], dark: [35, 34, 37] }
 
 /**
  * The ramp --a63-brand-* falls back to on a plate scope with no accent (brand-ramp.css maps an
- * unset --color-auto-* to b1). contrast-invariants.browser.test.ts fails if b1 moves.
+ * unset --color-auto-* to blue). contrast-invariants.browser.test.ts fails if blue moves.
  */
 export const FALLBACK_RAMP = [
   [50, [239, 252, 255]],

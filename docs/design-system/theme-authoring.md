@@ -57,7 +57,7 @@ Shared-scale / contract drift (deferred):
 - **slot-geometry-through-variables** — shared slot radii/geometry via contract vars, not hardcoded one-offs.
 - **no-new-shared-scales** — new palette/space/radius/type/blur **ladders** go in foundation; skin-private stacks in the theme are OK ([authoring-surfaces.md](./authoring-surfaces.md)).
 - **brand-tinted material** — prefer declaring `var(--a63-action-primary)` mixes on the theme scope so phosphor tracks brand.
-- **neutral mixes in oklab** — a `color-mix()` that takes a surface, text or border color (the n2–n6 neutrals are slightly tinted) mixes `in oklab`, not `in oklch`. Browsers disagree on the hue of a near-gray color, so an oklch mix renders differently in Chrome than in Safari and Firefox. `color-mix-space.browser.test.ts` fails on a tinted neutral in an oklch mix.
+- **neutral mixes in oklab** — a `color-mix()` that takes a surface, text or border color (the mauve, slate, sage, olive and sand neutrals are slightly tinted) mixes `in oklab`, not `in oklch`. Browsers disagree on the hue of a near-gray color, so an oklch mix renders differently in Chrome than in Safari and Firefox. `color-mix-space.browser.test.ts` fails on a tinted neutral in an oklch mix.
 - **Storybook coverage** — ThemeMatrix / contact sheets stamp `data-a63-theme` × mode for manual craft review (not a CI gate).
 
 Run `pnpm --filter @atom63/styles generate:tokens` and then `pnpm check:theme-authoring`
@@ -83,15 +83,15 @@ the brand list is `packages/styles/src/tokens/brand-ramp.resolver.json`. Every o
 below is written by hand, and `pnpm check:theme-authoring` fails while any of them
 disagrees with the resolver.
 
-1. **Palette.** Add `color.b7.50` … `color.b7.950` (11 steps) to
+1. **Palette.** Add `color.brand.teal.50` … `color.brand.teal.950` (11 steps; a new brand takes a color name) to
    `packages/styles/src/tokens/foundation/primitives.tokens.json`.
-2. **Ramp.** Add a `b7` context to `packages/styles/src/tokens/brand-ramp.resolver.json`
-   that maps `a63.brand.<step>` to `{color.b7.<step>}`, like `b1`.
+2. **Ramp.** Add a `teal` context to `packages/styles/src/tokens/brand-ramp.resolver.json`
+   that maps `a63.brand.<step>` to `{color.brand.teal.<step>}`, like `blue`.
 3. **Contrast exceptions.** The base set in `brand-action.resolver.json` fills the primary
    action with step 600 and draws brand text in 600. If white on the new 600 is below 4.5:1,
-   or 600 as text on the selected wash is, add a `b7` context there that moves the fill
-   and the text to 700, as `b3` does (or only the text, as `b2`, `b4` and `b6` do).
-4. **Hand-written lists.** Add `b7` to each:
+   or 600 as text on the selected wash is, add a `teal` context there that moves the fill
+   and the text to 700, as `green` does (or only the text, as `orange`, `pink` and `rose` do).
+4. **Hand-written lists.** Add `teal` to each:
    - `packages/ui-foundation/src/axes.ts` (the brand axis `values`)
    - `packages/styles/src/tokens/contrast.browser.test.ts` (`brands`)
    - `apps/storybook/stories/tokens/color-primitives.stories.tsx` (`BRAND_SCALES`)
@@ -99,8 +99,8 @@ disagrees with the resolver.
      `apps/docs/src/components/foundation/brand-scale-row.tsx` (`BRAND_500`)
 5. **Regenerate.** `pnpm --filter @atom63/styles generate:tokens` (brand CSS and manifest).
 6. **Check.** `pnpm check:theme-authoring` and `pnpm --filter @atom63/styles test` (the
-   contrast test runs every brand). Update the prose that names the
-   range (`b1`–`b6`) in [personalization-axes.md](./personalization-axes.md) and the docs
+   contrast test runs every brand). Update the prose that lists the
+   brands (blue, orange, green, pink, violet, rose) in [personalization-axes.md](./personalization-axes.md) and the docs
    pages on foundation colors and personalization.
 7. **Changeset.** A patch or minor changeset for `@atom63/styles` and
    `@atom63/ui-foundation`.

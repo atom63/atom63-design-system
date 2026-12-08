@@ -220,7 +220,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       },
       {}
     ],
@@ -442,7 +442,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -637,7 +637,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       }
     ],
     "tokens": [
@@ -692,7 +692,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       }
     ],
     "tokens": [
@@ -716,7 +716,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       }
     ],
     "tokens": [
@@ -732,7 +732,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       }
     ],
     "tokens": [
@@ -756,7 +756,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       }
     ],
     "tokens": [
@@ -881,7 +881,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -961,7 +961,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -1070,7 +1070,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {
         "data-a63-design-language": "web"
@@ -1096,7 +1096,7 @@
       },
       {
         "data-a63-theme": "modern",
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -1133,7 +1133,7 @@
       },
       {
         "data-a63-theme": "aqua",
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       }
     ],
     "tokens": [
@@ -1337,7 +1337,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       }
     ],
     "tokens": [
@@ -1376,7 +1376,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       }
     ],
     "tokens": [
@@ -1457,7 +1457,7 @@
   },
   {
     "root": {
-      "data-a63-brand": "b4"
+      "data-a63-brand": "pink"
     },
     "levels": [
       {
@@ -1476,7 +1476,7 @@
   },
   {
     "root": {
-      "data-a63-brand": "b4"
+      "data-a63-brand": "pink"
     },
     "levels": [
       {
@@ -1495,14 +1495,14 @@
   },
   {
     "root": {
-      "data-a63-brand": "b4"
+      "data-a63-brand": "pink"
     },
     "levels": [
       {
         "data-a63-brand": "auto"
       },
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -1515,14 +1515,14 @@
   {
     "root": {
       "data-a63-theme": "modern",
-      "data-a63-brand": "b4"
+      "data-a63-brand": "pink"
     },
     "levels": [
       {
         "data-a63-brand": "auto"
       },
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -1549,7 +1549,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": [
@@ -1962,7 +1962,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": [
@@ -1981,7 +1981,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": [
@@ -1998,7 +1998,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -2007,7 +2007,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-brand": "b6"
+        "data-a63-brand": "rose"
       }
     ],
     "tokens": [
@@ -2021,7 +2021,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -2035,7 +2035,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       }
     ],
     "tokens": [
@@ -2171,7 +2171,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       },
       {}
     ],
@@ -2188,7 +2188,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -2211,7 +2211,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       }
     ],
     "tokens": [
@@ -2235,7 +2235,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -2260,7 +2260,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       }
     ],
     "tokens": [
@@ -2293,7 +2293,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -2337,7 +2337,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       },
       {}
     ],
@@ -2407,7 +2407,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -2427,7 +2427,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       }
     ],
     "tokens": [
@@ -2469,7 +2469,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -2485,7 +2485,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -2605,7 +2605,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -2622,7 +2622,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -2870,7 +2870,7 @@
   },
   {
     "root": {
-      "data-a63-surface": "n1"
+      "data-a63-surface": "gray"
     },
     "levels": [
       {
@@ -2885,7 +2885,7 @@
   },
   {
     "root": {
-      "data-a63-surface": "n4"
+      "data-a63-surface": "sage"
     },
     "levels": [
       {
@@ -2981,7 +2981,7 @@
       },
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {}
     ],
@@ -3013,7 +3013,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       },
       {}
     ],
@@ -3312,7 +3312,7 @@
     "root": {},
     "levels": [
       {
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       }
     ],
     "tokens": [
@@ -3396,7 +3396,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -3415,7 +3415,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b6"
+        "data-a63-brand": "rose"
       }
     ],
     "tokens": [
@@ -3505,7 +3505,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -3526,7 +3526,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b6"
+        "data-a63-brand": "rose"
       }
     ],
     "tokens": [
@@ -3725,7 +3725,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -3741,7 +3741,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b6"
+        "data-a63-brand": "rose"
       }
     ],
     "tokens": [
@@ -3788,7 +3788,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -3800,7 +3800,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -4083,7 +4083,7 @@
   },
   {
     "root": {
-      "data-a63-brand": "b3"
+      "data-a63-brand": "green"
     },
     "levels": [
       {
@@ -4099,11 +4099,11 @@
   },
   {
     "root": {
-      "data-a63-brand": "b3"
+      "data-a63-brand": "green"
     },
     "levels": [
       {
-        "data-a63-brand": "b1"
+        "data-a63-brand": "blue"
       }
     ],
     "tokens": [
@@ -4262,7 +4262,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -4281,7 +4281,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -4301,7 +4301,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       }
     ],
     "tokens": [
@@ -4383,7 +4383,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -4398,7 +4398,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {}
     ],
@@ -4419,7 +4419,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       },
       {}
     ],
@@ -4439,7 +4439,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -4455,7 +4455,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       }
     ],
     "tokens": [
@@ -4502,7 +4502,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -4538,7 +4538,7 @@
     "levels": [
       {
         "data-a63-theme": "aqua",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -4561,7 +4561,7 @@
     "levels": [
       {
         "data-a63-theme": "aqua",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -4634,7 +4634,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       },
       {
         "data-a63-font": "sans"
@@ -4655,7 +4655,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       },
       {
         "data-a63-font": "mono"
@@ -4677,7 +4677,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       },
       {
         "data-a63-font": "sans"
@@ -4694,7 +4694,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       },
       {
         "data-a63-font": "mono"
@@ -4709,7 +4709,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": [
@@ -4811,7 +4811,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -4827,7 +4827,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       }
     ],
     "tokens": [
@@ -4874,7 +4874,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -4886,7 +4886,7 @@
     "levels": [
       {
         "data-a63-theme": "aqua",
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -4908,7 +4908,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b6"
+        "data-a63-brand": "rose"
       },
       {}
     ],
@@ -4967,7 +4967,7 @@
         "data-a63-theme": "retro"
       },
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": [
@@ -4988,7 +4988,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -5009,7 +5009,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -5049,7 +5049,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -5071,7 +5071,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n4"
+        "data-a63-surface": "sage"
       }
     ],
     "tokens": [
@@ -5141,7 +5141,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -5158,7 +5158,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
@@ -5170,7 +5170,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -5223,7 +5223,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -5236,18 +5236,18 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
   },
   {
     "root": {
-      "data-a63-surface": "n2"
+      "data-a63-surface": "mauve"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {}
     ],
@@ -5367,7 +5367,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -5384,7 +5384,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -5396,7 +5396,7 @@
     "levels": [
       {
         "data-a63-theme": "aqua",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -5419,7 +5419,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -5462,7 +5462,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       }
     ],
     "tokens": [
@@ -5483,7 +5483,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       },
       {
         "data-a63-brand": "auto"
@@ -5505,10 +5505,10 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       },
       {
-        "data-a63-brand": "b1"
+        "data-a63-brand": "blue"
       }
     ],
     "tokens": [
@@ -5527,7 +5527,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       },
       {
         "data-a63-brand": "auto"
@@ -5566,10 +5566,10 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       },
       {
-        "data-a63-brand": "b1"
+        "data-a63-brand": "blue"
       }
     ],
     "tokens": [
@@ -5924,7 +5924,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {}
     ],
@@ -5957,7 +5957,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -5977,7 +5977,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -5994,7 +5994,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -6013,7 +6013,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
@@ -6027,7 +6027,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
@@ -6062,7 +6062,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -6077,7 +6077,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -6119,7 +6119,7 @@
         "data-a63-theme": "modern"
       },
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -6133,7 +6133,7 @@
         "data-a63-theme": "aqua"
       },
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -6158,7 +6158,7 @@
         "data-a63-theme": "aqua"
       },
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -6183,7 +6183,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": ["--a63-segment-primary-shadow", "--a63-segment-selected-shadow"]
@@ -6198,7 +6198,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -6214,7 +6214,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b4"
+        "data-a63-brand": "pink"
       }
     ],
     "tokens": [
@@ -6261,7 +6261,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": [
@@ -6278,7 +6278,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -6379,7 +6379,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {
         "data-a63-type-scale": "compact"
@@ -6403,7 +6403,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {
         "data-a63-type-scale": "comfortable"
@@ -6745,7 +6745,7 @@
       },
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -6762,7 +6762,7 @@
       },
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       }
     ],
     "tokens": [
@@ -7078,7 +7078,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n2"
+        "data-a63-surface": "mauve"
       },
       {}
     ],
@@ -7114,7 +7114,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       },
       {
         "data-a63-brand": "auto"
@@ -7150,10 +7150,10 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       },
       {
-        "data-a63-brand": "b1"
+        "data-a63-brand": "blue"
       }
     ],
     "tokens": [
@@ -7186,7 +7186,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       },
       {
         "data-a63-brand": "auto"
@@ -7210,10 +7210,10 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       },
       {
-        "data-a63-brand": "b1"
+        "data-a63-brand": "blue"
       }
     ],
     "tokens": [
@@ -7234,51 +7234,10 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       },
       {
         "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": [
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-control-shadow",
-      "--a63-control-shadow-active",
-      "--a63-control-text-shadow",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-field-shadow",
-      "--a63-overlay-shadow",
-      "--a63-overlay-texture-image",
-      "--a63-segment-foreground",
-      "--a63-segment-primary-background",
-      "--a63-segment-primary-foreground",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-segment-track-border",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
-      "--a63-surface-texture-image",
-      "--a63-track-shadow",
-      "--a63-weather-border-color",
-      "--a63-widget-rim-image",
-      "--a63-widget-shadow",
-      "--terminal-overlay-glow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-font": "sans"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-brand": "b3"
-      },
-      {
-        "data-a63-brand": "b1"
       }
     ],
     "tokens": [
@@ -7311,63 +7270,15 @@
   },
   {
     "root": {
-      "data-a63-font": "pixel"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-brand": "b3"
-      },
-      {
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-background",
-      "--a63-segment-foreground",
-      "--a63-segment-primary-background",
-      "--a63-segment-primary-foreground",
-      "--a63-segment-selected-background",
-      "--a63-segment-track-background",
-      "--a63-segment-track-border",
-      "--a63-widget-rim-image"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-font": "pixel"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-brand": "b3"
-      },
-      {
-        "data-a63-brand": "b1"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-background",
-      "--a63-segment-foreground",
-      "--a63-segment-primary-background",
-      "--a63-segment-primary-foreground",
-      "--a63-segment-selected-background",
-      "--a63-segment-track-background",
-      "--a63-segment-track-border",
-      "--a63-widget-rim-image"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-font": "pixel"
+      "data-a63-font": "sans"
     },
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-brand": "b3"
+        "data-a63-brand": "green"
       },
       {
-        "data-a63-brand": "auto"
+        "data-a63-brand": "blue"
       }
     ],
     "tokens": [
@@ -7404,11 +7315,100 @@
     },
     "levels": [
       {
-        "data-a63-theme": "terminal",
-        "data-a63-brand": "b3"
+        "data-a63-theme": "modern",
+        "data-a63-brand": "green"
       },
       {
-        "data-a63-brand": "b1"
+        "data-a63-brand": "auto"
+      }
+    ],
+    "tokens": [
+      "--a63-segment-background",
+      "--a63-segment-foreground",
+      "--a63-segment-primary-background",
+      "--a63-segment-primary-foreground",
+      "--a63-segment-selected-background",
+      "--a63-segment-track-background",
+      "--a63-segment-track-border",
+      "--a63-widget-rim-image"
+    ]
+  },
+  {
+    "root": {
+      "data-a63-font": "pixel"
+    },
+    "levels": [
+      {
+        "data-a63-theme": "modern",
+        "data-a63-brand": "green"
+      },
+      {
+        "data-a63-brand": "blue"
+      }
+    ],
+    "tokens": [
+      "--a63-segment-background",
+      "--a63-segment-foreground",
+      "--a63-segment-primary-background",
+      "--a63-segment-primary-foreground",
+      "--a63-segment-selected-background",
+      "--a63-segment-track-background",
+      "--a63-segment-track-border",
+      "--a63-widget-rim-image"
+    ]
+  },
+  {
+    "root": {
+      "data-a63-font": "pixel"
+    },
+    "levels": [
+      {
+        "data-a63-theme": "terminal",
+        "data-a63-brand": "green"
+      },
+      {
+        "data-a63-brand": "auto"
+      }
+    ],
+    "tokens": [
+      "--a63-choice-box-shadow",
+      "--a63-choice-box-shadow-checked",
+      "--a63-control-shadow",
+      "--a63-control-shadow-active",
+      "--a63-control-text-shadow",
+      "--a63-elevation-1",
+      "--a63-elevation-2",
+      "--a63-elevation-3",
+      "--a63-field-shadow",
+      "--a63-overlay-shadow",
+      "--a63-overlay-texture-image",
+      "--a63-segment-foreground",
+      "--a63-segment-primary-background",
+      "--a63-segment-primary-foreground",
+      "--a63-segment-primary-shadow",
+      "--a63-segment-selected-shadow",
+      "--a63-segment-track-border",
+      "--a63-surface-raised-shadow",
+      "--a63-surface-shadow",
+      "--a63-surface-texture-image",
+      "--a63-track-shadow",
+      "--a63-weather-border-color",
+      "--a63-widget-rim-image",
+      "--a63-widget-shadow",
+      "--terminal-overlay-glow"
+    ]
+  },
+  {
+    "root": {
+      "data-a63-font": "pixel"
+    },
+    "levels": [
+      {
+        "data-a63-theme": "terminal",
+        "data-a63-brand": "green"
+      },
+      {
+        "data-a63-brand": "blue"
       }
     ],
     "tokens": [
@@ -7445,7 +7445,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       },
       {
         "data-a63-brand": "auto"
@@ -7469,10 +7469,10 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       },
       {
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       }
     ],
     "tokens": ["--a63-segment-selected-foreground"]
@@ -7484,7 +7484,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       },
       {}
     ],
@@ -7517,7 +7517,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       },
       {
         "data-a63-brand": "auto"
@@ -7539,7 +7539,7 @@
     "levels": [
       {
         "data-a63-theme": "aqua",
-        "data-a63-brand": "b5"
+        "data-a63-brand": "violet"
       },
       {
         "data-a63-brand": "auto"
@@ -7598,7 +7598,7 @@
         "data-a63-radius": "default"
       },
       {
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       }
     ],
     "tokens": ["--a63-inset-group-radius"]
@@ -7627,7 +7627,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       },
       {}
     ],
@@ -7662,7 +7662,7 @@
     "levels": [
       {
         "data-a63-theme": "retro",
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       },
       {}
     ],
@@ -7714,7 +7714,7 @@
     },
     "levels": [
       {
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -7735,7 +7735,7 @@
     "levels": [
       {
         "data-a63-theme": "modern",
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -7751,7 +7751,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n6"
+        "data-a63-surface": "sand"
       }
     ],
     "tokens": [
@@ -7828,7 +7828,7 @@
     },
     "levels": [
       {
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       }
     ],
     "tokens": [
@@ -7915,7 +7915,7 @@
         "data-a63-theme": "aqua"
       },
       {
-        "data-a63-brand": "b6"
+        "data-a63-brand": "rose"
       }
     ],
     "tokens": [
@@ -7956,7 +7956,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-brand": "b6"
+        "data-a63-brand": "rose"
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
@@ -7983,7 +7983,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {
         "data-a63-radius": "none"
@@ -8007,7 +8007,7 @@
     "levels": [
       {
         "data-a63-theme": "terminal",
-        "data-a63-surface": "n3"
+        "data-a63-surface": "slate"
       },
       {
         "data-a63-radius": "default"
@@ -8123,11 +8123,11 @@
   },
   {
     "root": {
-      "data-a63-surface": "n4"
+      "data-a63-surface": "sage"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {
         "data-a63-theme": "modern"
@@ -8142,11 +8142,11 @@
   },
   {
     "root": {
-      "data-a63-surface": "n4"
+      "data-a63-surface": "sage"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {
         "data-a63-input": "touch"
@@ -8161,11 +8161,11 @@
   },
   {
     "root": {
-      "data-a63-surface": "n4"
+      "data-a63-surface": "sage"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {
         "data-a63-input": "keyboard"
@@ -8181,11 +8181,11 @@
   {
     "root": {
       "data-a63-theme": "modern",
-      "data-a63-surface": "n4"
+      "data-a63-surface": "sage"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {
         "data-a63-input": "touch"
@@ -8204,11 +8204,11 @@
   {
     "root": {
       "data-a63-theme": "modern",
-      "data-a63-surface": "n4"
+      "data-a63-surface": "sage"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {
         "data-a63-input": "keyboard"
@@ -8226,11 +8226,11 @@
   },
   {
     "root": {
-      "data-a63-surface": "n3"
+      "data-a63-surface": "slate"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {}
     ],
@@ -8244,11 +8244,11 @@
   {
     "root": {
       "data-a63-theme": "modern",
-      "data-a63-surface": "n3"
+      "data-a63-surface": "slate"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {}
     ],
@@ -8265,11 +8265,11 @@
   {
     "root": {
       "data-a63-theme": "aqua",
-      "data-a63-surface": "n3"
+      "data-a63-surface": "slate"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       },
       {}
     ],
@@ -8294,7 +8294,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -8341,7 +8341,7 @@
         "data-a63-theme": "modern"
       },
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -8359,7 +8359,7 @@
         "data-a63-theme": "modern"
       },
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -8377,7 +8377,7 @@
         "data-a63-theme": "terminal"
       },
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -8396,7 +8396,7 @@
         "data-a63-theme": "terminal"
       },
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -8415,7 +8415,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -8435,7 +8435,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -8455,7 +8455,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
@@ -8506,7 +8506,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
@@ -8521,7 +8521,7 @@
         "data-a63-mode": "dark"
       },
       {
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": [
@@ -8541,7 +8541,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-surface": "n5"
+        "data-a63-surface": "olive"
       }
     ],
     "tokens": ["--a63-segment-selected-background"]
@@ -8629,11 +8629,11 @@
   },
   {
     "root": {
-      "data-a63-surface": "n5"
+      "data-a63-surface": "olive"
     },
     "levels": [
       {
-        "data-a63-surface": "n1"
+        "data-a63-surface": "gray"
       }
     ],
     "tokens": [
@@ -8673,7 +8673,7 @@
       },
       {
         "data-a63-theme": "retro",
-        "data-a63-brand": "b2"
+        "data-a63-brand": "orange"
       }
     ],
     "tokens": [

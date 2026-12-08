@@ -224,13 +224,13 @@ describe('os axis', () => {
 describe('auto brand ramp', () => {
   // The primary action uses step 600 of the ramp, which keeps white text at
   // WCAG AA contrast (see tokens/brand.css).
-  it('falls back to the b1 ramp when no --color-auto-* is set', () => {
+  it('falls back to the blue ramp when no --color-auto-* is set', () => {
     const el = root()
     el.setAttribute('data-a63-brand', 'auto')
-    // --a63-action-primary = --a63-brand-600 = var(--color-auto-600, var(--color-b1-600))
+    // --a63-action-primary = --a63-brand-600 = var(--color-auto-600, var(--color-brand-blue-600))
     const primary = cssVar('--a63-action-primary')
-    const b1 = getComputedStyle(el).getPropertyValue('--color-b1-600').trim()
-    expect(primary).toBe(b1)
+    const blue = getComputedStyle(el).getPropertyValue('--color-brand-blue-600').trim()
+    expect(primary).toBe(blue)
     expect(primary).not.toBe('')
   })
 

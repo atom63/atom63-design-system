@@ -1,3 +1,5 @@
+import { personalizationAxes } from '@atom63/ui-foundation'
+
 import {
   BRAND_OPTIONS,
   FONT_OPTIONS,
@@ -9,7 +11,7 @@ import {
   THEME_OPTIONS,
   TYPE_SCALE_OPTIONS,
 } from './options'
-import type { PersonalizationState } from './types'
+import type { BrandId, PersonalizationState, SurfaceId } from './types'
 
 const ids = <T extends string>(options: readonly { id: T }[]): readonly T[] =>
   Object.freeze(options.map(option => option.id))
@@ -41,6 +43,26 @@ function pick<T extends string>(allowed: readonly T[], value: unknown, fallback:
   return allowed.find(id => id === value) ?? fallback
 }
 
+/* The ids b1–b6 and n1–n6 that a release before the color names wrote. */
+const OLD_BRANDS: Readonly<Record<string, BrandId>> = personalizationAxes.brand.deprecatedValues
+const OLD_SURFACES: Readonly<Record<string, SurfaceId>> =
+  personalizationAxes.surface.deprecatedValues
+
+const renamed = (old: Readonly<Record<string, string>>, value: unknown): unknown =>
+  (typeof value === 'string' && old[value]) || value
+
+/**
+ * Maps the old brand and surface ids (`b1`–`b6`, `n1`–`n6`) in a state to the
+ * color names that replaced them, so a value stored or passed before the rename
+ * reads as the same palette. Removed with the old ids in the next release.
+ */
+export function withColorNames<T extends Partial<PersonalizationState>>(state: T): T {
+  const brand = state.brand && OLD_BRANDS[state.brand]
+  const surface = state.surface && OLD_SURFACES[state.surface]
+  if (!brand && !surface) return state
+  return { ...state, ...(brand && { brand }), ...(surface && { surface }) }
+}
+
 /**
  * Reads a personalization state from untrusted input (stored JSON, a parsed
  * cookie, a query string object) and keeps only what is valid: each axis must
@@ -63,13 +85,18 @@ export function parsePersonalization(
   }
   if (!isRecord(value)) return defaults
 
+  const named = withColorNames(defaults)
   const tint = value.surfaceTint
   const wallpaper = value.wallpaper
   return {
     mode: pick(PERSONALIZATION_AXES.mode, value.mode, defaults.mode),
     theme: pick(PERSONALIZATION_AXES.theme, value.theme, defaults.theme),
-    brand: pick(PERSONALIZATION_AXES.brand, value.brand, defaults.brand),
-    surface: pick(PERSONALIZATION_AXES.surface, value.surface, defaults.surface),
+    brand: pick(PERSONALIZATION_AXES.brand, renamed(OLD_BRANDS, value.brand), named.brand),
+    surface: pick(
+      PERSONALIZATION_AXES.surface,
+      renamed(OLD_SURFACES, value.surface),
+      named.surface
+    ),
     surfaceTint:
       typeof tint === 'number' && Number.isFinite(tint)
         ? Math.min(100, Math.max(0, tint))

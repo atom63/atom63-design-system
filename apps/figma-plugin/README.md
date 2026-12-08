@@ -41,14 +41,14 @@ code syntax, so Dev Mode shows the real name.
 
 Figma resolves modes per collection, so each axis that should switch on a frame is its own
 collection, and a semantic alias follows both: `a63/focus-ring` (semantics, Dark) →
-`a63/brand/400` (brand, b3) → `color/b3/400` (primitives). The first mode is the default. The
+`a63/brand/400` (brand, green) → `color/brand/green/400` (primitives). The first mode is the default. The
 state is what that mode is in CSS: the root element's attributes and the media queries that
 hold.
 
 | Collection | Modes | Fed by (DTCG source → set or context) | Variables | Published |
 | --- | --- | --- | --- | --- |
-| `primitives` | Value | `foundation/primitives.tokens.json` (colors, spacing, rounded, container, screen, duration, ease; not `z-layer`), `foundation/palette.tokens.json`, and the `surface-light-*` / `surface-dark-*` ramp from `surface.resolver.json` context `n1` | 625 | hidden, `scopes: []` |
-| `brand` | b1, b2, b3, b4, b5, b6 | `brand-ramp.resolver.json` contexts `b1`…`b6` (`a63-brand-50`…`950`), `brand-action.resolver.json` set `base` + contexts (`a63-action-primary*`, `a63-brand-text`); state `[data-a63-brand=bN]` | 15 | yes; the ramp has no scopes, the action colors do |
+| `primitives` | Value | `foundation/primitives.tokens.json` (colors, spacing, rounded, container, screen, duration, ease; not `z-layer`), `foundation/palette.tokens.json`, and the `surface-light-*` / `surface-dark-*` ramp from `surface.resolver.json` context `gray`; not the deprecated `color-b1-*` / `color-n1-*` aliases (`$deprecated`), which stay in CSS only | 625 | hidden, `scopes: []` |
+| `brand` | blue, orange, green, pink, violet, rose | `brand-ramp.resolver.json` contexts `blue`…`rose` (`a63-brand-50`…`950`), `brand-action.resolver.json` set `base` + contexts (`a63-action-primary*`, `a63-brand-text`); state `[data-a63-brand=<name>]` | 15 | yes; the ramp has no scopes, the action colors do |
 | `semantics` | Light, Dark | `semantics.resolver.json` set `base` + contexts `light` / `dark` (colors only); state `:root` / `[data-a63-mode=dark]` | 140 | yes, scopes by role |
 | `density` | comfortable, compact | `space.tokens.json` (`a63-space-*`, `a63-spacing-*`) under `contracts/environment.resolver.json`'s density sets, which change `--a63-space-unit`; state `[data-a63-density=…]` | 16 | yes, `GAP` |
 | `radius` | default, none, subtle, round | `foundation/radius.tokens.json` (`radius-*`, `corner-radius`, `radius-multiplier`), `radius.resolver.json` set `base` + contexts; state `[data-a63-radius=…]` | 15 | yes, `CORNER_RADIUS` |
@@ -61,13 +61,13 @@ A token whose CSS reads another spec variable is an alias. A token computed in C
 (`io.atom63.derive`: `calc()`, `color-mix()`, a relative color) is an alias when the computation
 comes to its target's value at the defaults (`color-mix(…, surface-light-2 calc(100% - 0%), …)`
 at tint 0%), and otherwise the computed value, with the formula in its description. A value
-that depends on an axis this map leaves out is written as it is at the defaults: brand b1,
-surface n1, surface tint 0%, no theme attribute (modern), font sans, type scale normal.
+that depends on an axis this map leaves out is written as it is at the defaults: brand blue,
+surface gray, surface tint 0%, no theme attribute (modern), font sans, type scale normal.
 
 ### Left out, and why
 
 - **Axes**: theme (modern / aqua / retro / terminal decide which step a component uses: the
-  component layer), surface n2–n6 and surface tint (`surface-*` is written for n1; the tint is
+  component layer), surface mauve to sand and surface tint (`surface-*` is written for gray; the tint is
   0%), font (sans), OS, icon theme, input, design language, form factor, type scale,
   reduced motion (`motion.resolver.json`'s `prefers-reduced-motion` set).
 - **Tokens Figma can't hold** (`buildSpecReport().skipped`, pinned by a test): the gradients
@@ -79,7 +79,7 @@ surface n1, surface tint 0%, no theme attribute (modern), font sans, type scale 
   dimensions of `effects.resolver.json`, `type-scale.resolver.json`, the dark shadows.
 - **Brand-dependent semantics**: `a63-choice-card-checked-*`, `a63-selected-accent-background`
   and `a63-chart-2`…`5` are computed from the primary color, which follows the brand. Figma can't
-  express brand × mode in one variable, so they hold the b1 value in both modes.
+  express brand × mode in one variable, so they hold the blue value in both modes.
 - **The viewport clamp**: `a63-type-display-hero-font-size` is
   `clamp(…, calc(1.5rem + 3.4vw), …)` in CSS; Figma holds its 72px `$value` (a `test.todo`).
 - **Alias opacity**: a color mixed with `transparent` is written as the computed color, not as an

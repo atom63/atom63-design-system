@@ -14,8 +14,8 @@ const { PersonalizationProvider, usePersonalization } = createPersonalizationCon
   defaultState: {
     mode: 'dark',
     theme: 'modern',
-    brand: 'b1',
-    surface: 'n1',
+    brand: 'blue',
+    surface: 'gray',
     surfaceTint: 0,
     typeScale: 'normal',
     radius: 'default',

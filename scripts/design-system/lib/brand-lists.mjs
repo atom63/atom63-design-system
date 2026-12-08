@@ -1,5 +1,5 @@
 /**
- * The brand ids (b1, b2, …) are listed by hand in several renderers, tests and
+ * The brand ids (blue, orange, …) are listed by hand in several renderers, tests and
  * docs. The source is the brand ramp resolver: one context per brand, plus
  * `auto`. brandListProblems() reports every list that disagrees with it, so
  * adding a brand cannot miss one (docs/design-system/theme-authoring.md,
@@ -10,14 +10,15 @@ import path from 'node:path'
 
 export const brandSource = 'packages/styles/src/tokens/brand-ramp.resolver.json'
 
-/** Quoted brand ids, such as 'b1', in a list's source text. */
-const ids = text => [...text.matchAll(/'(b\d+)'/g)].map(match => match[1])
+/** Quoted brand ids, such as 'blue', in a list's source text. */
+const ids = text =>
+  [...text.matchAll(/'([a-z]+)'/g)].map(match => match[1]).filter(id => id !== 'auto')
 
 /** Each hand-written list: the file and how to read its brand ids from the source text. */
 export const brandLists = [
   {
     file: 'packages/styles/src/tokens/foundation/primitives.tokens.json',
-    read: text => Object.keys(JSON.parse(text).color).filter(key => /^b\d+$/.test(key)),
+    read: text => Object.keys(JSON.parse(text).color.brand),
   },
   {
     file: 'packages/ui-foundation/src/axes.ts',
@@ -38,7 +39,7 @@ export const brandLists = [
   {
     file: 'apps/docs/src/components/foundation/brand-scale-row.tsx',
     read: text =>
-      [...(/BRAND_500[^{]*\{([^}]*)\}/.exec(text)?.[1] ?? '').matchAll(/(b\d+):/g)].map(
+      [...(/BRAND_500[^{]*\{([^}]*)\}/.exec(text)?.[1] ?? '').matchAll(/([a-z]+):/g)].map(
         match => match[1]
       ),
   },

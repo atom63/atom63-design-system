@@ -29,7 +29,7 @@ test('the spec has the D3 collections, with the default mode first', () => {
     spec.collections.map(c => [c.name, c.modes]),
     [
       ['primitives', ['Value']],
-      ['brand', ['b1', 'b2', 'b3', 'b4', 'b5', 'b6']],
+      ['brand', ['blue', 'orange', 'green', 'pink', 'violet', 'rose']],
       ['semantics', ['Light', 'Dark']],
       ['density', ['comfortable', 'compact']],
       ['radius', ['default', 'none', 'subtle', 'round']],
@@ -57,6 +57,20 @@ test('every variable has a value for each mode of its collection', () => {
   for (const [c, v] of variables) assert.deepEqual(Object.keys(v.values), c.modes, v.name)
 })
 
+test('primitives carry the color names, and none of the deprecated b1–b6 / n1–n6 aliases', () => {
+  const names = variables.map(([, v]) => v.name)
+  for (const brand of ['blue', 'orange', 'green', 'pink', 'violet', 'rose'])
+    assert.ok(names.includes(`color/brand/${brand}/500`), brand)
+  for (const surface of ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand']) {
+    assert.ok(names.includes(`color/surface/${surface}/light/9`), surface)
+    assert.ok(names.includes(`color/surface/${surface}/dark/9`), surface)
+  }
+  assert.deepEqual(
+    names.filter(name => /(^|\/)[bn][1-6](\/|$)/.test(name)),
+    []
+  )
+})
+
 test('aliases point at spec variables of the same type', () => {
   for (const [, v] of variables) {
     for (const value of Object.values(v.values)) {
@@ -76,7 +90,10 @@ test('aliases point at spec variables of the same type', () => {
 const STATES = {
   primitives: { Value: {} },
   brand: Object.fromEntries(
-    ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].map(b => [b, { attrs: { 'data-a63-brand': b } }])
+    ['blue', 'orange', 'green', 'pink', 'violet', 'rose'].map(b => [
+      b,
+      { attrs: { 'data-a63-brand': b } },
+    ])
   ),
   semantics: {
     Light: { attrs: { 'data-a63-mode': 'light' } },
@@ -243,5 +260,5 @@ test('semantics alias the brand and primitive tiers rather than copying their va
     Light: { alias: 'a63-brand-600' },
     Dark: { alias: 'a63-brand-400' },
   })
-  assert.deepEqual(values('a63-brand-500').b3, { alias: 'color-b3-500' })
+  assert.deepEqual(values('a63-brand-500').green, { alias: 'color-brand-green-500' })
 })

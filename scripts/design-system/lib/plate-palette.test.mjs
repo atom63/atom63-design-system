@@ -70,7 +70,7 @@ test('tertiary text keeps AA and secondary a 1.3 step above it, on both tones', 
 
 test('picks the text against the theme fills too, not the plate page alone', () => {
   // A black and white plate: in the dark band the page is black, but the panel, field and muted
-  // fills keep the theme's, which are lighter (modern dark n1/n2 muted). Tertiary picked against
+  // fills keep the theme's, which are lighter (modern dark gray/mauve muted). Tertiary picked against
   // black alone fell to about 4:1 there.
   const bw = [...repeat([255, 255, 255], 60), ...repeat([0, 0, 0], 40)]
   const palette = platePalette({

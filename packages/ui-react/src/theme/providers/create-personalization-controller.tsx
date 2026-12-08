@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import { applyPersonalization } from '../core/apply-personalization'
-import { parsePersonalization } from '../core/parse-personalization'
+import { parsePersonalization, withColorNames } from '../core/parse-personalization'
 import {
   AUTO_FALLBACK_COLOR,
   applyAutoColorRamp,
@@ -60,9 +60,10 @@ function readStoredState(
 
 export function createPersonalizationController({
   storageKey,
-  defaultState,
+  defaultState: givenDefaultState,
   resolveWallpaperSrc,
 }: CreatePersonalizationControllerOptions) {
+  const defaultState = withColorNames(givenDefaultState)
   const Context = createContext<PersonalizationController | undefined>(undefined)
 
   function PersonalizationProvider({ children }: { children: ReactNode }) {
@@ -117,7 +118,7 @@ export function createPersonalizationController({
     }, [state])
 
     const update = useCallback((partial: Partial<PersonalizationState>) => {
-      setState(current => ({ ...current, ...partial }))
+      setState(current => ({ ...current, ...withColorNames(partial) }))
     }, [])
 
     const reset = useCallback(() => setState(defaultState), [])

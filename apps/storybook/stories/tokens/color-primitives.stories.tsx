@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const BRAND_SCALES = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'] as const
-const NEUTRAL_SCALES = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'] as const
+const BRAND_SCALES = ['blue', 'orange', 'green', 'pink', 'violet', 'rose'] as const
+const NEUTRAL_SCALES = ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'] as const
 const STATUS_SCALES = ['danger', 'success', 'warning', 'info'] as const
 const BRAND_STEPS = [
   '50',
@@ -73,7 +73,7 @@ function NeutralScaleRow({ name }: { name: string }) {
           <div className="flex flex-wrap gap-1">
             {NEUTRAL_STEPS.map(step => (
               <Swatch
-                color={`var(--color-${name}-light-${step})`}
+                color={`var(--color-surface-${name}-light-${step})`}
                 key={`light-${step}`}
                 label={step}
               />
@@ -85,7 +85,7 @@ function NeutralScaleRow({ name }: { name: string }) {
           <div className="flex flex-wrap gap-1">
             {NEUTRAL_STEPS.map(step => (
               <Swatch
-                color={`var(--color-${name}-dark-${step})`}
+                color={`var(--color-surface-${name}-dark-${step})`}
                 key={`dark-${step}`}
                 label={step}
               />
@@ -103,12 +103,12 @@ function BrandColors() {
       <div>
         <h3 className="text-foreground mb-1 text-sm font-semibold">Brand scales</h3>
         <p className="text-muted-foreground mb-4 text-xs">
-          Six brand palettes (b1–b6) with 11-step lightness ramps. b1 is the system primary (blue).
-          Each theme picks one as --primary.
+          Six brand palettes (--color-brand-*) with 11-step lightness ramps. Blue is the default
+          primary; the brand axis picks one as --primary.
         </p>
       </div>
       {BRAND_SCALES.map(scale => (
-        <ScaleRow key={scale} name={scale} prefix={scale} steps={BRAND_STEPS} />
+        <ScaleRow key={scale} name={scale} prefix={`brand-${scale}`} steps={BRAND_STEPS} />
       ))}
     </div>
   )
@@ -120,9 +120,9 @@ function NeutralColors() {
       <div>
         <h3 className="text-foreground mb-1 text-sm font-semibold">Neutral families</h3>
         <p className="text-muted-foreground mb-4 text-xs">
-          Six neutral families (n1–n6) each with light and dark 12-step scales. Themes select one
-          family and bind it to --surface-light-* / --surface-dark-*. n1 = pure gray, n2 = warm
-          sand, n3 = cool slate, n4 = blue-gray, n5 = sage, n6 = stone.
+          Six neutral families (--color-surface-*) each with light and dark 12-step scales. The
+          surface axis selects one and binds it to --surface-light-* / --surface-dark-*. Gray is a
+          pure gray; mauve and slate lean cool, sage, olive and sand warm.
         </p>
       </div>
       {NEUTRAL_SCALES.map(scale => (

@@ -2,180 +2,190 @@
  * Generated from src/tokens/surface.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
- * Surface (neutral) palette axis. [data-a63-surface="n1".."n6"] remaps the neutral ramp
- * (--surface-light-* / --surface-dark-*) to one of the six neutral palettes; n1 is the default.
- * The second surface knob, --a63-surface-tint, lives with the tokens it bends in semantics.css.
+ * Surface (neutral) palette axis. [data-a63-surface="gray"|"mauve"|"slate"|"sage"|"olive"|"sand"]
+ * remaps the neutral ramp (--surface-light-* / --surface-dark-*) to one of the six neutral palettes; gray
+ * is the default. The second surface knob, --a63-surface-tint, lives with the tokens it bends in
+ * semantics.css.
+ *
+ * Deprecated: the old values n1..n6 (gray, mauve, slate, sage, olive, sand in that order) still select
+ * the same palettes through the selector lists below; they are removed in the next release.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
   :root,
+  [data-a63-surface='gray'],
   [data-a63-surface='n1'] {
-    --surface-light-1: var(--color-n1-light-1);
-    --surface-light-2: var(--color-n1-light-2);
-    --surface-light-3: var(--color-n1-light-3);
-    --surface-light-4: var(--color-n1-light-4);
-    --surface-light-5: var(--color-n1-light-5);
-    --surface-light-6: var(--color-n1-light-6);
-    --surface-light-7: var(--color-n1-light-7);
-    --surface-light-8: var(--color-n1-light-8);
-    --surface-light-9: var(--color-n1-light-9);
-    --surface-light-10: var(--color-n1-light-10);
-    --surface-light-11: var(--color-n1-light-11);
-    --surface-light-12: var(--color-n1-light-12);
-    --surface-dark-1: var(--color-n1-dark-1);
-    --surface-dark-2: var(--color-n1-dark-2);
-    --surface-dark-3: var(--color-n1-dark-3);
-    --surface-dark-4: var(--color-n1-dark-4);
-    --surface-dark-5: var(--color-n1-dark-5);
-    --surface-dark-6: var(--color-n1-dark-6);
-    --surface-dark-7: var(--color-n1-dark-7);
-    --surface-dark-8: var(--color-n1-dark-8);
-    --surface-dark-9: var(--color-n1-dark-9);
-    --surface-dark-10: var(--color-n1-dark-10);
-    --surface-dark-11: var(--color-n1-dark-11);
-    --surface-dark-12: var(--color-n1-dark-12);
+    --surface-light-1: var(--color-surface-gray-light-1);
+    --surface-light-2: var(--color-surface-gray-light-2);
+    --surface-light-3: var(--color-surface-gray-light-3);
+    --surface-light-4: var(--color-surface-gray-light-4);
+    --surface-light-5: var(--color-surface-gray-light-5);
+    --surface-light-6: var(--color-surface-gray-light-6);
+    --surface-light-7: var(--color-surface-gray-light-7);
+    --surface-light-8: var(--color-surface-gray-light-8);
+    --surface-light-9: var(--color-surface-gray-light-9);
+    --surface-light-10: var(--color-surface-gray-light-10);
+    --surface-light-11: var(--color-surface-gray-light-11);
+    --surface-light-12: var(--color-surface-gray-light-12);
+    --surface-dark-1: var(--color-surface-gray-dark-1);
+    --surface-dark-2: var(--color-surface-gray-dark-2);
+    --surface-dark-3: var(--color-surface-gray-dark-3);
+    --surface-dark-4: var(--color-surface-gray-dark-4);
+    --surface-dark-5: var(--color-surface-gray-dark-5);
+    --surface-dark-6: var(--color-surface-gray-dark-6);
+    --surface-dark-7: var(--color-surface-gray-dark-7);
+    --surface-dark-8: var(--color-surface-gray-dark-8);
+    --surface-dark-9: var(--color-surface-gray-dark-9);
+    --surface-dark-10: var(--color-surface-gray-dark-10);
+    --surface-dark-11: var(--color-surface-gray-dark-11);
+    --surface-dark-12: var(--color-surface-gray-dark-12);
     /* An opaque dark neutral for media areas (players, lightboxes, posters). It follows the
        surface palette but not the mode: media reads on dark in both. */
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  [data-a63-surface='mauve'],
   [data-a63-surface='n2'] {
-    --surface-light-1: var(--color-n2-light-1);
-    --surface-light-2: var(--color-n2-light-2);
-    --surface-light-3: var(--color-n2-light-3);
-    --surface-light-4: var(--color-n2-light-4);
-    --surface-light-5: var(--color-n2-light-5);
-    --surface-light-6: var(--color-n2-light-6);
-    --surface-light-7: var(--color-n2-light-7);
-    --surface-light-8: var(--color-n2-light-8);
-    --surface-light-9: var(--color-n2-light-9);
-    --surface-light-10: var(--color-n2-light-10);
-    --surface-light-11: var(--color-n2-light-11);
-    --surface-light-12: var(--color-n2-light-12);
-    --surface-dark-1: var(--color-n2-dark-1);
-    --surface-dark-2: var(--color-n2-dark-2);
-    --surface-dark-3: var(--color-n2-dark-3);
-    --surface-dark-4: var(--color-n2-dark-4);
-    --surface-dark-5: var(--color-n2-dark-5);
-    --surface-dark-6: var(--color-n2-dark-6);
-    --surface-dark-7: var(--color-n2-dark-7);
-    --surface-dark-8: var(--color-n2-dark-8);
-    --surface-dark-9: var(--color-n2-dark-9);
-    --surface-dark-10: var(--color-n2-dark-10);
-    --surface-dark-11: var(--color-n2-dark-11);
-    --surface-dark-12: var(--color-n2-dark-12);
+    --surface-light-1: var(--color-surface-mauve-light-1);
+    --surface-light-2: var(--color-surface-mauve-light-2);
+    --surface-light-3: var(--color-surface-mauve-light-3);
+    --surface-light-4: var(--color-surface-mauve-light-4);
+    --surface-light-5: var(--color-surface-mauve-light-5);
+    --surface-light-6: var(--color-surface-mauve-light-6);
+    --surface-light-7: var(--color-surface-mauve-light-7);
+    --surface-light-8: var(--color-surface-mauve-light-8);
+    --surface-light-9: var(--color-surface-mauve-light-9);
+    --surface-light-10: var(--color-surface-mauve-light-10);
+    --surface-light-11: var(--color-surface-mauve-light-11);
+    --surface-light-12: var(--color-surface-mauve-light-12);
+    --surface-dark-1: var(--color-surface-mauve-dark-1);
+    --surface-dark-2: var(--color-surface-mauve-dark-2);
+    --surface-dark-3: var(--color-surface-mauve-dark-3);
+    --surface-dark-4: var(--color-surface-mauve-dark-4);
+    --surface-dark-5: var(--color-surface-mauve-dark-5);
+    --surface-dark-6: var(--color-surface-mauve-dark-6);
+    --surface-dark-7: var(--color-surface-mauve-dark-7);
+    --surface-dark-8: var(--color-surface-mauve-dark-8);
+    --surface-dark-9: var(--color-surface-mauve-dark-9);
+    --surface-dark-10: var(--color-surface-mauve-dark-10);
+    --surface-dark-11: var(--color-surface-mauve-dark-11);
+    --surface-dark-12: var(--color-surface-mauve-dark-12);
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  [data-a63-surface='slate'],
   [data-a63-surface='n3'] {
-    --surface-light-1: var(--color-n3-light-1);
-    --surface-light-2: var(--color-n3-light-2);
-    --surface-light-3: var(--color-n3-light-3);
-    --surface-light-4: var(--color-n3-light-4);
-    --surface-light-5: var(--color-n3-light-5);
-    --surface-light-6: var(--color-n3-light-6);
-    --surface-light-7: var(--color-n3-light-7);
-    --surface-light-8: var(--color-n3-light-8);
-    --surface-light-9: var(--color-n3-light-9);
-    --surface-light-10: var(--color-n3-light-10);
-    --surface-light-11: var(--color-n3-light-11);
-    --surface-light-12: var(--color-n3-light-12);
-    --surface-dark-1: var(--color-n3-dark-1);
-    --surface-dark-2: var(--color-n3-dark-2);
-    --surface-dark-3: var(--color-n3-dark-3);
-    --surface-dark-4: var(--color-n3-dark-4);
-    --surface-dark-5: var(--color-n3-dark-5);
-    --surface-dark-6: var(--color-n3-dark-6);
-    --surface-dark-7: var(--color-n3-dark-7);
-    --surface-dark-8: var(--color-n3-dark-8);
-    --surface-dark-9: var(--color-n3-dark-9);
-    --surface-dark-10: var(--color-n3-dark-10);
-    --surface-dark-11: var(--color-n3-dark-11);
-    --surface-dark-12: var(--color-n3-dark-12);
+    --surface-light-1: var(--color-surface-slate-light-1);
+    --surface-light-2: var(--color-surface-slate-light-2);
+    --surface-light-3: var(--color-surface-slate-light-3);
+    --surface-light-4: var(--color-surface-slate-light-4);
+    --surface-light-5: var(--color-surface-slate-light-5);
+    --surface-light-6: var(--color-surface-slate-light-6);
+    --surface-light-7: var(--color-surface-slate-light-7);
+    --surface-light-8: var(--color-surface-slate-light-8);
+    --surface-light-9: var(--color-surface-slate-light-9);
+    --surface-light-10: var(--color-surface-slate-light-10);
+    --surface-light-11: var(--color-surface-slate-light-11);
+    --surface-light-12: var(--color-surface-slate-light-12);
+    --surface-dark-1: var(--color-surface-slate-dark-1);
+    --surface-dark-2: var(--color-surface-slate-dark-2);
+    --surface-dark-3: var(--color-surface-slate-dark-3);
+    --surface-dark-4: var(--color-surface-slate-dark-4);
+    --surface-dark-5: var(--color-surface-slate-dark-5);
+    --surface-dark-6: var(--color-surface-slate-dark-6);
+    --surface-dark-7: var(--color-surface-slate-dark-7);
+    --surface-dark-8: var(--color-surface-slate-dark-8);
+    --surface-dark-9: var(--color-surface-slate-dark-9);
+    --surface-dark-10: var(--color-surface-slate-dark-10);
+    --surface-dark-11: var(--color-surface-slate-dark-11);
+    --surface-dark-12: var(--color-surface-slate-dark-12);
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  [data-a63-surface='sage'],
   [data-a63-surface='n4'] {
-    --surface-light-1: var(--color-n4-light-1);
-    --surface-light-2: var(--color-n4-light-2);
-    --surface-light-3: var(--color-n4-light-3);
-    --surface-light-4: var(--color-n4-light-4);
-    --surface-light-5: var(--color-n4-light-5);
-    --surface-light-6: var(--color-n4-light-6);
-    --surface-light-7: var(--color-n4-light-7);
-    --surface-light-8: var(--color-n4-light-8);
-    --surface-light-9: var(--color-n4-light-9);
-    --surface-light-10: var(--color-n4-light-10);
-    --surface-light-11: var(--color-n4-light-11);
-    --surface-light-12: var(--color-n4-light-12);
-    --surface-dark-1: var(--color-n4-dark-1);
-    --surface-dark-2: var(--color-n4-dark-2);
-    --surface-dark-3: var(--color-n4-dark-3);
-    --surface-dark-4: var(--color-n4-dark-4);
-    --surface-dark-5: var(--color-n4-dark-5);
-    --surface-dark-6: var(--color-n4-dark-6);
-    --surface-dark-7: var(--color-n4-dark-7);
-    --surface-dark-8: var(--color-n4-dark-8);
-    --surface-dark-9: var(--color-n4-dark-9);
-    --surface-dark-10: var(--color-n4-dark-10);
-    --surface-dark-11: var(--color-n4-dark-11);
-    --surface-dark-12: var(--color-n4-dark-12);
+    --surface-light-1: var(--color-surface-sage-light-1);
+    --surface-light-2: var(--color-surface-sage-light-2);
+    --surface-light-3: var(--color-surface-sage-light-3);
+    --surface-light-4: var(--color-surface-sage-light-4);
+    --surface-light-5: var(--color-surface-sage-light-5);
+    --surface-light-6: var(--color-surface-sage-light-6);
+    --surface-light-7: var(--color-surface-sage-light-7);
+    --surface-light-8: var(--color-surface-sage-light-8);
+    --surface-light-9: var(--color-surface-sage-light-9);
+    --surface-light-10: var(--color-surface-sage-light-10);
+    --surface-light-11: var(--color-surface-sage-light-11);
+    --surface-light-12: var(--color-surface-sage-light-12);
+    --surface-dark-1: var(--color-surface-sage-dark-1);
+    --surface-dark-2: var(--color-surface-sage-dark-2);
+    --surface-dark-3: var(--color-surface-sage-dark-3);
+    --surface-dark-4: var(--color-surface-sage-dark-4);
+    --surface-dark-5: var(--color-surface-sage-dark-5);
+    --surface-dark-6: var(--color-surface-sage-dark-6);
+    --surface-dark-7: var(--color-surface-sage-dark-7);
+    --surface-dark-8: var(--color-surface-sage-dark-8);
+    --surface-dark-9: var(--color-surface-sage-dark-9);
+    --surface-dark-10: var(--color-surface-sage-dark-10);
+    --surface-dark-11: var(--color-surface-sage-dark-11);
+    --surface-dark-12: var(--color-surface-sage-dark-12);
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  [data-a63-surface='olive'],
   [data-a63-surface='n5'] {
-    --surface-light-1: var(--color-n5-light-1);
-    --surface-light-2: var(--color-n5-light-2);
-    --surface-light-3: var(--color-n5-light-3);
-    --surface-light-4: var(--color-n5-light-4);
-    --surface-light-5: var(--color-n5-light-5);
-    --surface-light-6: var(--color-n5-light-6);
-    --surface-light-7: var(--color-n5-light-7);
-    --surface-light-8: var(--color-n5-light-8);
-    --surface-light-9: var(--color-n5-light-9);
-    --surface-light-10: var(--color-n5-light-10);
-    --surface-light-11: var(--color-n5-light-11);
-    --surface-light-12: var(--color-n5-light-12);
-    --surface-dark-1: var(--color-n5-dark-1);
-    --surface-dark-2: var(--color-n5-dark-2);
-    --surface-dark-3: var(--color-n5-dark-3);
-    --surface-dark-4: var(--color-n5-dark-4);
-    --surface-dark-5: var(--color-n5-dark-5);
-    --surface-dark-6: var(--color-n5-dark-6);
-    --surface-dark-7: var(--color-n5-dark-7);
-    --surface-dark-8: var(--color-n5-dark-8);
-    --surface-dark-9: var(--color-n5-dark-9);
-    --surface-dark-10: var(--color-n5-dark-10);
-    --surface-dark-11: var(--color-n5-dark-11);
-    --surface-dark-12: var(--color-n5-dark-12);
+    --surface-light-1: var(--color-surface-olive-light-1);
+    --surface-light-2: var(--color-surface-olive-light-2);
+    --surface-light-3: var(--color-surface-olive-light-3);
+    --surface-light-4: var(--color-surface-olive-light-4);
+    --surface-light-5: var(--color-surface-olive-light-5);
+    --surface-light-6: var(--color-surface-olive-light-6);
+    --surface-light-7: var(--color-surface-olive-light-7);
+    --surface-light-8: var(--color-surface-olive-light-8);
+    --surface-light-9: var(--color-surface-olive-light-9);
+    --surface-light-10: var(--color-surface-olive-light-10);
+    --surface-light-11: var(--color-surface-olive-light-11);
+    --surface-light-12: var(--color-surface-olive-light-12);
+    --surface-dark-1: var(--color-surface-olive-dark-1);
+    --surface-dark-2: var(--color-surface-olive-dark-2);
+    --surface-dark-3: var(--color-surface-olive-dark-3);
+    --surface-dark-4: var(--color-surface-olive-dark-4);
+    --surface-dark-5: var(--color-surface-olive-dark-5);
+    --surface-dark-6: var(--color-surface-olive-dark-6);
+    --surface-dark-7: var(--color-surface-olive-dark-7);
+    --surface-dark-8: var(--color-surface-olive-dark-8);
+    --surface-dark-9: var(--color-surface-olive-dark-9);
+    --surface-dark-10: var(--color-surface-olive-dark-10);
+    --surface-dark-11: var(--color-surface-olive-dark-11);
+    --surface-dark-12: var(--color-surface-olive-dark-12);
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  [data-a63-surface='sand'],
   [data-a63-surface='n6'] {
-    --surface-light-1: var(--color-n6-light-1);
-    --surface-light-2: var(--color-n6-light-2);
-    --surface-light-3: var(--color-n6-light-3);
-    --surface-light-4: var(--color-n6-light-4);
-    --surface-light-5: var(--color-n6-light-5);
-    --surface-light-6: var(--color-n6-light-6);
-    --surface-light-7: var(--color-n6-light-7);
-    --surface-light-8: var(--color-n6-light-8);
-    --surface-light-9: var(--color-n6-light-9);
-    --surface-light-10: var(--color-n6-light-10);
-    --surface-light-11: var(--color-n6-light-11);
-    --surface-light-12: var(--color-n6-light-12);
-    --surface-dark-1: var(--color-n6-dark-1);
-    --surface-dark-2: var(--color-n6-dark-2);
-    --surface-dark-3: var(--color-n6-dark-3);
-    --surface-dark-4: var(--color-n6-dark-4);
-    --surface-dark-5: var(--color-n6-dark-5);
-    --surface-dark-6: var(--color-n6-dark-6);
-    --surface-dark-7: var(--color-n6-dark-7);
-    --surface-dark-8: var(--color-n6-dark-8);
-    --surface-dark-9: var(--color-n6-dark-9);
-    --surface-dark-10: var(--color-n6-dark-10);
-    --surface-dark-11: var(--color-n6-dark-11);
-    --surface-dark-12: var(--color-n6-dark-12);
+    --surface-light-1: var(--color-surface-sand-light-1);
+    --surface-light-2: var(--color-surface-sand-light-2);
+    --surface-light-3: var(--color-surface-sand-light-3);
+    --surface-light-4: var(--color-surface-sand-light-4);
+    --surface-light-5: var(--color-surface-sand-light-5);
+    --surface-light-6: var(--color-surface-sand-light-6);
+    --surface-light-7: var(--color-surface-sand-light-7);
+    --surface-light-8: var(--color-surface-sand-light-8);
+    --surface-light-9: var(--color-surface-sand-light-9);
+    --surface-light-10: var(--color-surface-sand-light-10);
+    --surface-light-11: var(--color-surface-sand-light-11);
+    --surface-light-12: var(--color-surface-sand-light-12);
+    --surface-dark-1: var(--color-surface-sand-dark-1);
+    --surface-dark-2: var(--color-surface-sand-dark-2);
+    --surface-dark-3: var(--color-surface-sand-dark-3);
+    --surface-dark-4: var(--color-surface-sand-dark-4);
+    --surface-dark-5: var(--color-surface-sand-dark-5);
+    --surface-dark-6: var(--color-surface-sand-dark-6);
+    --surface-dark-7: var(--color-surface-sand-dark-7);
+    --surface-dark-8: var(--color-surface-sand-dark-8);
+    --surface-dark-9: var(--color-surface-sand-dark-9);
+    --surface-dark-10: var(--color-surface-sand-dark-10);
+    --surface-dark-11: var(--color-surface-sand-dark-11);
+    --surface-dark-12: var(--color-surface-sand-dark-12);
     --a63-media-surface: var(--surface-dark-2);
   }
 }

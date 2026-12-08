@@ -36,7 +36,7 @@
  * the CSS expression in `$extensions["io.atom63.derive"]`. `{token.path}`
  * placeholders in the expression become `var(--token-path)`, and each must name
  * an existing token. Example: the auto brand ramp,
- * `"var(--color-auto-50, {color.b1.50})"` over `$value` `"{color.b1.50}"`.
+ * `"var(--color-auto-50, {color.brand.blue.50})"` over `$value` `"{color.brand.blue.50}"`.
  *
  * Values with no DTCG type (transforms, `env()`, composite shadows…) live in
  * hand-written `*.native.css` files. Every declaration there must be listed with a

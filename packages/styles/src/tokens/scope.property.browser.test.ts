@@ -23,8 +23,8 @@ import baseline from './scope.property.baseline.json'
 const AXES = {
   'data-a63-theme': ['modern', 'aqua', 'retro', 'terminal'],
   'data-a63-mode': ['light', 'dark'],
-  'data-a63-brand': ['auto', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'],
-  'data-a63-surface': ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'],
+  'data-a63-brand': ['auto', 'blue', 'orange', 'green', 'pink', 'violet', 'rose'],
+  'data-a63-surface': ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'],
   'data-a63-radius': ['none', 'subtle', 'default', 'round'],
   'data-a63-type-scale': ['compact', 'normal', 'comfortable', 'large'],
   'data-a63-density': ['compact', 'comfortable'],
@@ -47,7 +47,7 @@ const PINNED = baseline as Pinned[]
 /** The baseline file, pinned: any change to it must change these in the same commit.
  * sha256 of the entries as `{root, levels, tokens (sorted)}` JSON lines, sorted. */
 const BASELINE_ENTRIES = 382
-const BASELINE_SHA256 = 'adce6c55df7bd8e81963e8d59559120491e938c12c78b906ec65f9d933f68551'
+const BASELINE_SHA256 = '7f092ef3ac962d0916cade18c94750b6c2003ee2f54564582470b92f15e947f8'
 
 const TOKENS = [...new Set(manifest.entries.map(entry => entry.cssVar))].sort()
 

@@ -25,7 +25,7 @@ sketch in Tailwind / shadcn roles
 |-------|------------|-----|
 | App / page / layout JSX | `bg-background`, `text-foreground`, `border-border` | Fast, familiar, already aliased onto `--a63-*` |
 | Shared component recipe (`ui-react`) | `--a63-surface-*`, `--a63-action-*`, `--a63-control-*` | Themes and axes can re-skin without rewriting anatomy |
-| Choosing / changing a **shared** value | foundation (`b1-500`, `surface-light-3`, radius/space/blur scales) | Foundation owns shared dictionaries |
+| Choosing / changing a **shared** value | foundation (`brand-blue-500`, `surface-light-3`, radius/space/blur scales) | Foundation owns shared dictionaries |
 | Theme character | Assign contracts under `[data-a63-theme]` (gel/bevel/CRT OK inline) | Skin is scoped context — promote only when shared |
 
 <Callout type="info">
@@ -81,8 +81,8 @@ I kept shadcn vocabulary (`background`, `primary`, `muted-foreground`) as the da
 
 ### Recipes speak a63
 
-Once a control is shared and themeable, recipes must read `--a63-*` (and contract handles), not `--background` or a hardcoded `b1-500`. Otherwise aqua/retro/terminal cannot change material without forking the component.
+Once a control is shared and themeable, recipes must read `--a63-*` (and contract handles), not `--background` or a hardcoded `brand-blue-500`. Otherwise aqua/retro/terminal cannot change material without forking the component.
 
 ### Primitives are for paint decisions, not product defaults
 
-Reach for `b1-500` or `surface-light-4` when you are choosing a chart series, a one-off illustration tint, or auditing contrast — and when **adding or changing** a core value, edit `tokens/foundation/*`. Do not bake primitives into shared component defaults — that freezes a mood the axes are supposed to move. Themes and contracts should remap foundation, not invent parallel ramps (`docs/design-system/authoring-surfaces.md`).
+Reach for `brand-blue-500` or `surface-light-4` when you are choosing a chart series, a one-off illustration tint, or auditing contrast — and when **adding or changing** a core value, edit `tokens/foundation/*`. Do not bake primitives into shared component defaults — that freezes a mood the axes are supposed to move. Themes and contracts should remap foundation, not invent parallel ramps (`docs/design-system/authoring-surfaces.md`).

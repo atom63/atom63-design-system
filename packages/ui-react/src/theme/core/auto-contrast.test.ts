@@ -18,12 +18,12 @@ describe('auto-contrast', () => {
     expect(relativeLuminance(202, 144, 61)).toBeGreaterThan(0.3)
   })
 
-  it('picks light fg for the default b1 primary fill (600)', () => {
+  it('picks light fg for the default blue primary fill (600)', () => {
     expect(shouldUseLightForeground(5, 93, 210)).toBe(true)
   })
 
   it('picks dark fg for a mid-lightness fill where white is below 4.5:1', () => {
-    // rgb(44, 127, 255) — b1 500; white on it is about 3.9:1
+    // rgb(44, 127, 255) — blue 500; white on it is about 3.9:1
     expect(shouldUseLightForeground(44, 127, 255)).toBe(false)
   })
 })

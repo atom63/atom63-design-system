@@ -50,10 +50,10 @@ export const portfolio = {
    * yours.
    */
   appearance: {
-    /** Accent ramp: 'auto' or 'b1' to 'b6'. */
-    brand: 'b3',
-    /** Neutral family: 'n1' to 'n6'. */
-    surface: 'n6',
+    /** Accent ramp: 'auto', 'blue', 'orange', 'green', 'pink', 'violet' or 'rose'. */
+    brand: 'green',
+    /** Neutral family: 'gray', 'mauve', 'slate', 'sage', 'olive' or 'sand'. */
+    surface: 'sand',
     /** Corner scale: 'none', 'subtle', 'default' or 'round'. */
     radius: 'default',
     /** Type personality: 'sans', 'serif', 'mono' or 'pixel'. */

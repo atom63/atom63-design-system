@@ -115,27 +115,27 @@ export const BRAND_OPTIONS: readonly [{
     readonly id: "auto";
     readonly name: "Auto";
 }, {
-    readonly id: "b1";
+    readonly id: "blue";
     readonly name: "Blue";
 }, {
-    readonly id: "b2";
+    readonly id: "orange";
     readonly name: "Orange";
 }, {
-    readonly id: "b3";
+    readonly id: "green";
     readonly name: "Green";
 }, {
-    readonly id: "b4";
+    readonly id: "pink";
     readonly name: "Pink";
 }, {
-    readonly id: "b5";
+    readonly id: "violet";
     readonly name: "Violet";
 }, {
-    readonly id: "b6";
-    readonly name: "Red";
+    readonly id: "rose";
+    readonly name: "Rose";
 }];
 
-// @public (undocumented)
-export type BrandId = 'auto' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6';
+// @public
+export type BrandId = 'auto' | 'blue' | 'orange' | 'green' | 'pink' | 'violet' | 'rose' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6';
 
 // @public (undocumented)
 export function clearAutoColorRamp(root: HTMLElement): void;
@@ -295,8 +295,8 @@ export function parsePersonalization(input: unknown, defaults: PersonalizationSt
 export const PERSONALIZATION_AXES: Readonly<{
     mode: readonly ("dark" | "light" | "system")[];
     theme: readonly ("aqua" | "modern" | "retro" | "terminal")[];
-    brand: readonly ("auto" | "b1" | "b2" | "b3" | "b4" | "b5" | "b6")[];
-    surface: readonly ("n1" | "n2" | "n3" | "n4" | "n5" | "n6")[];
+    brand: readonly ("auto" | "blue" | "green" | "orange" | "pink" | "rose" | "violet")[];
+    surface: readonly ("gray" | "mauve" | "olive" | "sage" | "sand" | "slate")[];
     typeScale: readonly ("comfortable" | "compact" | "large" | "normal")[];
     radius: readonly ("default" | "none" | "round" | "subtle")[];
     font: readonly ("mono" | "pixel" | "sans" | "serif")[];
@@ -425,27 +425,27 @@ export interface SegmentedTokenControlProps<T extends string> {
 
 // @public (undocumented)
 export const SURFACE_OPTIONS: readonly [{
-    readonly id: "n1";
+    readonly id: "gray";
     readonly name: "Gray";
 }, {
-    readonly id: "n2";
+    readonly id: "mauve";
     readonly name: "Mauve";
 }, {
-    readonly id: "n3";
+    readonly id: "slate";
     readonly name: "Slate";
 }, {
-    readonly id: "n4";
+    readonly id: "sage";
     readonly name: "Sage";
 }, {
-    readonly id: "n5";
+    readonly id: "olive";
     readonly name: "Olive";
 }, {
-    readonly id: "n6";
+    readonly id: "sand";
     readonly name: "Sand";
 }];
 
-// @public (undocumented)
-export type SurfaceId = 'n1' | 'n2' | 'n3' | 'n4' | 'n5' | 'n6';
+// @public
+export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand' | 'n1' | 'n2' | 'n3' | 'n4' | 'n5' | 'n6';
 
 // @public (undocumented)
 export function SwatchTokenControl<T extends string>(input: SwatchTokenControlProps<T>): React_2.ReactElement;
@@ -547,6 +547,9 @@ export interface VisualChoiceOption<T extends string> {
     // (undocumented)
     renderVisual: (selected: boolean) => React_2.ReactNode;
 }
+
+// @public
+export function withColorNames<T extends Partial<PersonalizationState>>(state: T): T;
 
 // (No @packageDocumentation comment for this package)
 

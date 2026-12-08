@@ -28,8 +28,18 @@ export type Mode = (typeof modes)[number]
 export type Theme = (typeof themes)[number]
 export type PointerInput = (typeof inputs)[number]
 export type Density = (typeof densities)[number]
-export type Brand = (typeof brands)[number]
-export type Surface = (typeof surfaces)[number]
+/**
+ * A brand value. The old values `b1`–`b6` still type-check and render for one
+ * release (see `personalizationAxes.brand.deprecatedValues`); use the color names.
+ */
+export type Brand =
+  (typeof brands)[number] | keyof typeof personalizationAxes.brand.deprecatedValues
+/**
+ * A surface value. The old values `n1`–`n6` still type-check and render for one
+ * release (see `personalizationAxes.surface.deprecatedValues`); use the color names.
+ */
+export type Surface =
+  (typeof surfaces)[number] | keyof typeof personalizationAxes.surface.deprecatedValues
 export type TypeScale = (typeof typeScales)[number]
 export type RadiusScale = (typeof radii)[number]
 export type FontFamily = (typeof fonts)[number]

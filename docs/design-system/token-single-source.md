@@ -37,7 +37,7 @@ designers.
    the variable as derived (read-only in the plugin), and records its inputs, so a designer knows to
    edit the input instead.
 4. **Runtime values stay runtime.** The `auto` brand ramp is written by JavaScript at runtime, and the
-   CSS keeps its fallback (`var(--color-auto-50, var(--color-b1-50))`). This is written as a
+   CSS keeps its fallback (`var(--color-auto-50, var(--color-brand-blue-50))`). This is written as a
    `io.atom63.derive` expression over the fallback alias, and Figma sees the fallback.
 
 ## Generator changes
@@ -45,7 +45,7 @@ designers.
 `scripts/build-css-from-dtcg.mjs` today handles `*.tokens.json` (one `:root` block) and a
 `*.resolver.json` with one modifier and inline contexts (`surface.resolver.json`). It needs:
 
-- **Several resolver files, each with its own axis.** Examples: `brand.resolver.json` (b1–b6, auto) and
+- **Several resolver files, each with its own axis.** Examples: `brand.resolver.json` (the six brands, auto) and
   `mode.resolver.json` (light, dark).
 - **Per-context selectors.** Selectors are declared in `$extensions["io.atom63.css"]` on the context,
   for example `":root, .light, [data-a63-mode='light']"` and `":is(.dark, [data-a63-mode='dark'])"`.
@@ -69,8 +69,8 @@ slice.
 
 | # | Slice | Source → DTCG | Proof | Status |
 |---|---|---|---|---|
-| B1 | Brand ramp | `brand.css` ramp blocks (b1–b6, auto) → `tokens/brand-ramp.resolver.json` | manifest + Figma model unchanged | shipped (#25) |
-| B2 | Brand action block | primary action, hover, `brand-text`, foreground formula, focus ring, per-brand overrides (b3, b2) → `tokens/brand-action.resolver.json`, base group + context overrides | same | shipped (#26) |
+| B1 | Brand ramp | `brand.css` ramp blocks (the six brands, auto) → `tokens/brand-ramp.resolver.json` | manifest + Figma model unchanged | shipped (#25) |
+| B2 | Brand action block | primary action, hover, `brand-text`, foreground formula, focus ring, per-brand overrides (green, orange) → `tokens/brand-action.resolver.json`, base group + context overrides | same | shipped (#26) |
 | B3 | Mode semantics | `semantics.css` light/dark blocks → `tokens/semantics.resolver.json`; tint `color-mix()` formulas as derive expressions | same, plus visual baselines | shipped (#27) |
 | B4 | Figma write-back | `token-patch.mjs` applies multi-mode collections by writing into resolver contexts; aliases and derived tokens are rejected with a reason that names the input to edit | round-trip test with the fake Figma API | shipped (#28) |
 | B5 | Remove duplicates | delete the 24 `--surface-*` entries that `aliases.css` repeats from the surface resolver | manifest loses exactly those 24 entries; the Figma model is unchanged (it already listed them once, in Surface) | shipped (#29) |
@@ -137,16 +137,16 @@ Figma nor iOS sees them. Measured on the current sources:
 ## Mixing neutrals in oklab (decided 2026-09-25)
 
 A cross-axis check of the Figma model against the browser found that `color-mix(in oklch, …)`
-with a slightly tinted neutral renders differently per engine. The n2–n6 surface palettes have a
+with a slightly tinted neutral renders differently per engine. The mauve to sand surface palettes have a
 chroma around 0.003. CSS Color 4 makes an oklch hue powerless only at C <= 0.000004, so the
 neutral keeps its hue: Firefox and WebKit interpolate from it, while Chromium treats the hue as
 powerless and takes the other operand's hue, which is a Chromium bug. A 0% tint therefore
-turned n2–n6 surfaces toward the brand hue in Chrome only, and the aqua, terminal and retro theme
+turned those surfaces toward the brand hue in Chrome only, and the aqua, terminal and retro theme
 mixes rendered up to 170/255 apart between Chrome and Safari.
 
 oklab has no hue, so every engine agrees. Forty declarations that mix a tinted neutral now use
 oklab: the tint mixes in `semantics.resolver.json` and the neutral mixes in the aqua, terminal,
-retro and modern themes and the widget contract. On an exact gray (n1) oklch and oklab give the
+retro and modern themes and the widget contract. On an exact gray (the gray palette) oklch and oklab give the
 same result, so the default appearance does not change; mixes of two chromatic colors keep oklch.
 `color-mix-space.browser.test.ts` fails when an oklch mix takes an operand whose chroma is low but
 not zero in any theme, surface or mode.

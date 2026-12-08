@@ -12,13 +12,13 @@ it('every hand-written brand list matches the brand ramp resolver', () => {
 
 it('reports a list that misses a brand the resolver adds', () => {
   const read = readRepoText(root)
-  const withB7 = file => {
+  const withTeal = file => {
     if (file !== brandSource) return read(file)
     const resolver = JSON.parse(read(file))
-    resolver.modifiers.brand.contexts.b7 = []
+    resolver.modifiers.brand.contexts.teal = []
     return JSON.stringify(resolver)
   }
-  const problems = brandListProblems(withB7)
+  const problems = brandListProblems(withTeal)
   assert.deepEqual(
     problems.map(problem => problem.split(':')[0]),
     brandLists.map(list => list.file)

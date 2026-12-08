@@ -101,21 +101,21 @@ export const SEMANTIC_COLORS = [
 export const SURFACE_STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
 
 export const BRAND_SCALES = [
-  { id: 'b1', label: 'Blue (primary)' },
-  { id: 'b2', label: 'Orange' },
-  { id: 'b3', label: 'Green' },
-  { id: 'b4', label: 'Pink' },
-  { id: 'b5', label: 'Purple' },
-  { id: 'b6', label: 'Red' },
+  { id: 'blue', label: 'Blue (primary)' },
+  { id: 'orange', label: 'Orange' },
+  { id: 'green', label: 'Green' },
+  { id: 'pink', label: 'Pink' },
+  { id: 'violet', label: 'Violet' },
+  { id: 'rose', label: 'Rose' },
 ] as const
 
 export const NEUTRAL_SCALES = [
-  { id: 'n1', label: 'Gray (default surface)' },
-  { id: 'n2', label: 'Sand' },
-  { id: 'n3', label: 'Slate' },
-  { id: 'n4', label: 'Blue gray' },
-  { id: 'n5', label: 'Sage' },
-  { id: 'n6', label: 'Stone' },
+  { id: 'gray', label: 'Gray (default surface)' },
+  { id: 'mauve', label: 'Mauve' },
+  { id: 'slate', label: 'Slate' },
+  { id: 'sage', label: 'Sage' },
+  { id: 'olive', label: 'Olive' },
+  { id: 'sand', label: 'Sand' },
 ] as const
 
 export const STATUS_PRIMITIVES = [

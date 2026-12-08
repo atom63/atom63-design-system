@@ -6,12 +6,12 @@ Personalization state, apply logic, React providers, and Appearance UI for Atom6
 
 ## Folder map
 
-| Folder | Change here when… |
-|--------|-------------------|
-| **`core/`** | Adding or renaming personalization axes, option lists, types, `applyPersonalization`, auto brand ramp extraction (`auto-primary.ts`), or auto-contrast JS helpers (`auto-contrast.ts`). |
-| **`providers/`** | Wiring React context: `createThemeProvider` (light/dark/system) or `createPersonalizationController` (full axis state + apply + optional `auto` brand from wallpaper). |
-| **`appearance/`** | Appearance UI: `AppearanceMenu`, `AppearancePanel`, sections, previews, keyboard shortcut, reset. |
-| **`controls/`** | Reusable token pickers used by Appearance (`SegmentedTokenControl`, `SwatchTokenControl`, `RangeTokenControl`, `VisualChoiceControl`). |
+| Folder            | Change here when…                                                                                                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`core/`**       | Adding or renaming personalization axes, option lists, types, `applyPersonalization`, auto brand ramp extraction (`auto-primary.ts`), or auto-contrast JS helpers (`auto-contrast.ts`). |
+| **`providers/`**  | Wiring React context: `createThemeProvider` (light/dark/system) or `createPersonalizationController` (full axis state + apply + optional `auto` brand from wallpaper).                  |
+| **`appearance/`** | Appearance UI: `AppearanceMenu`, `AppearancePanel`, sections, previews, keyboard shortcut, reset.                                                                                       |
+| **`controls/`**   | Reusable token pickers used by Appearance (`SegmentedTokenControl`, `SwatchTokenControl`, `RangeTokenControl`, `VisualChoiceControl`).                                                  |
 
 Public exports are re-exported from [`index.ts`](./index.ts).
 
@@ -48,12 +48,12 @@ Primary-on-fill text and icons use **`--a63-action-primary-foreground`** (define
 
 Keep JS and CSS thresholds aligned when tuning:
 
-| Layer | Location | Threshold |
-|-------|----------|-----------|
-| JS (WCAG relative luminance **Y**) | `core/auto-contrast.ts` → `AUTO_CONTRAST_WCAG_Y_THRESHOLD` | **0.18** — light foreground only when Y is below this (evaluated on the 600 step, the primary fill) |
-| CSS (oklch **l** step) | `packages/styles/src/tokens/brand.css` → `--a63-action-primary-foreground` clamp | **0.57** — `(0.57 - l) * 1000` step between near-black and near-white |
+| Layer                              | Location                                                                         | Threshold                                                                                           |
+| ---------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| JS (WCAG relative luminance **Y**) | `core/auto-contrast.ts` → `AUTO_CONTRAST_WCAG_Y_THRESHOLD`                       | **0.18** — light foreground only when Y is below this (evaluated on the 600 step, the primary fill) |
+| CSS (oklch **l** step)             | `packages/styles/src/tokens/brand.css` → `--a63-action-primary-foreground` clamp | **0.57** — `(0.57 - l) * 1000` step between near-black and near-white                               |
 
-Both values sit where near-white and near-black give about the same contrast, so each fill gets the more readable one. Mustard/gold brand picks (~L 0.69, Y ≈ 0.33) must render **dark text** on the primary fill. If mid-golds look washed out, check both values before changing either alone. Regression cases live in [`core/auto-contrast.test.ts`](./core/auto-contrast.test.ts) (mustard/gold + b1 blue).
+Both values sit where near-white and near-black give about the same contrast, so each fill gets the more readable one. Mustard/gold brand picks (~L 0.69, Y ≈ 0.33) must render **dark text** on the primary fill. If mid-golds look washed out, check both values before changing either alone. Regression cases live in [`core/auto-contrast.test.ts`](./core/auto-contrast.test.ts) (mustard/gold + the blue brand).
 
 ## Related
 

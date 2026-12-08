@@ -15,12 +15,12 @@ describe('SwatchTokenControl', () => {
         onChange={onChange}
         options={BRAND_OPTIONS}
         swatch={brandSwatch}
-        value="b1"
+        value="blue"
       />
     )
     // The accessible name is the option name (Orange), though the visible content is a swatch
     expect(screen.getByRole('radio', { name: 'Blue' })).toBeChecked()
     fireEvent.click(screen.getByRole('radio', { name: 'Orange' }))
-    expect(onChange).toHaveBeenCalledWith('b2')
+    expect(onChange).toHaveBeenCalledWith('orange')
   })
 })

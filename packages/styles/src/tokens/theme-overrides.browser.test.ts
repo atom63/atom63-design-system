@@ -127,13 +127,13 @@ describe('theme-private material under data-a63-theme', () => {
 
   it('terminal CRT glows track brand on the theme scope', () => {
     root().setAttribute('data-a63-theme', 'terminal')
-    root().setAttribute('data-a63-brand', 'b1')
+    root().setAttribute('data-a63-brand', 'blue')
     const b1Control = cssVar('--a63-control-shadow')
     expect(b1Control).toContain('inset')
     expect(cssVar('--a63-field-shadow')).toContain('inset')
     expect(cssVar('--a63-widget-shadow')).toContain('20px')
 
-    root().setAttribute('data-a63-brand', 'b3')
+    root().setAttribute('data-a63-brand', 'green')
     const b3Control = cssVar('--a63-control-shadow')
     expect(b3Control).not.toBe(b1Control)
   })

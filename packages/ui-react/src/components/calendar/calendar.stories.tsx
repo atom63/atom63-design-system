@@ -121,7 +121,7 @@ export const Endpoints: Story = {
             density: 'compact',
             designLanguage: 'web',
             input: 'pointer',
-            surface: 'n2',
+            surface: 'mauve',
           } as const,
         },
       ].map(endpoint => (

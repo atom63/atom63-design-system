@@ -43,7 +43,7 @@ export function applyPersonalization(
   // bare base (--a63-control-shadow: none). Every theme is an attribute value.
   root.setAttribute('data-a63-theme', state.theme)
 
-  // Brand — including `auto` (the Phase-1 CSS falls back to b1; the controller
+  // Brand — including `auto` (the Phase-1 CSS falls back to blue; the controller
   // fills --color-auto-* asynchronously when brand === 'auto').
   root.setAttribute('data-a63-brand', state.brand)
 

@@ -52,7 +52,7 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
 }
 
 /*
- * Ramp steps as OKLCH targets. Lightness and chroma copy the built-in b1 ramp,
+ * Ramp steps as OKLCH targets. Lightness and chroma copy the built-in blue ramp,
  * so a custom brand reads like the built-in ones and meets the same contrast
  * (white on 600, 600 as text on a light page, 400 as text on a dark page). OKLCH
  * lightness is perceptual, so every hue lands at the same lightness per step,
@@ -72,7 +72,7 @@ const RAMP_STEPS = [
   { step: 950, l: 0.106, c: 0.074 },
 ] as const
 
-/* The saturation that reproduces the b1 chroma values above. */
+/* The saturation that reproduces the blue chroma values above. */
 const REFERENCE_SATURATION = 0.9
 
 function linearToSrgb(c: number): number {
@@ -132,7 +132,7 @@ function oklchHue(hslHue: number): number {
   return ((Math.atan2(bb, a) * 180) / Math.PI + 360) % 360
 }
 
-// b1 blue as fallback when no wallpaper or extraction fails
+// The blue brand as fallback when no wallpaper or extraction fails
 export const AUTO_FALLBACK_COLOR: ExtractedColor = { hue: 217, saturation: 0.9 }
 
 export function applyAutoColorRamp(root: HTMLElement, color: ExtractedColor) {

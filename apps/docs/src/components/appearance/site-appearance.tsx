@@ -2,6 +2,7 @@ import {
   type PersonalizationController,
   type PersonalizationState,
   applyPersonalization,
+  withColorNames,
 } from '@atom63/ui-react/theme'
 import {
   createContext,
@@ -21,8 +22,8 @@ export type SiteAppearance = Omit<PersonalizationState, 'mode'>
 
 export const DEFAULT_SITE_APPEARANCE: SiteAppearance = {
   theme: 'modern',
-  brand: 'b1',
-  surface: 'n1',
+  brand: 'blue',
+  surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
   radius: 'default',
@@ -32,7 +33,7 @@ export const DEFAULT_SITE_APPEARANCE: SiteAppearance = {
   wallpaper: null,
 }
 
-function readStoredAppearance(): SiteAppearance {
+export function readStoredAppearance(): SiteAppearance {
   if (typeof window === 'undefined') {
     return DEFAULT_SITE_APPEARANCE
   }
@@ -41,7 +42,11 @@ function readStoredAppearance(): SiteAppearance {
     if (!stored) {
       return DEFAULT_SITE_APPEARANCE
     }
-    const appearance = { ...DEFAULT_SITE_APPEARANCE, ...JSON.parse(stored) } as SiteAppearance
+    // withColorNames reads an old brand or surface id (b2, n3) as its color name.
+    const appearance = withColorNames({
+      ...DEFAULT_SITE_APPEARANCE,
+      ...JSON.parse(stored),
+    } as SiteAppearance)
     // The docs site has no wallpaper, so it does not offer the Auto primary; an
     // Auto saved by an older visit falls back to the default brand.
     return appearance.brand === 'auto'
@@ -85,7 +90,7 @@ export function SiteAppearanceProvider({ children }: { children: ReactNode }) {
   }, [appearance, state])
 
   const patch = useCallback((next: Partial<SiteAppearance>) => {
-    setAppearance(current => ({ ...current, ...next }))
+    setAppearance(current => ({ ...current, ...withColorNames(next) }))
   }, [])
 
   const controller = useMemo<PersonalizationController>(
