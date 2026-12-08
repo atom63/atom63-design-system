@@ -7,6 +7,25 @@
 >
 > **2026-11-24 更新（[ADR 0009](adr/0009-opinionated-open-source-for-ai-products.md)，2026-11-25 YZ 确认）：** 定位改为“为做 AI 产品而生、opinionated、开源的设计系统”。开源采用从“有更好”升为目标之一，和自有产品 dogfood 并行；F5 开源分发提前到和 F1 并行。改动处都标了“2026-11-24”。
 
+## Current state (2026-12-07)
+
+Read this section first; the Chinese sections below are the 2026-10 plan and its history. Where they mention
+Figma or iOS, the bullets here win.
+
+- **Goal (YZ confirmed 2026-12-07, "可"):** an opinionated, open-source design system for building AI products (ADR 0009),
+  React-first: tokens, `ui-react`, the AI product patterns (agent, inform, widgets, mdx), the `atom63` CLI and
+  MCP server, and the checks that stop an agent from drifting. Quality first; dogfooded by YZ's own products and
+  adopted as open source.
+- **Out of the repo:** Figma (removed 2026-12-05) and `ui-ios` (removed 2026-12-06, #614). iOS stays a later
+  roadmap item (DECISIONS.md, 2026-12-07); the iOS CI path filter and nightly run went with it.
+- **Done:** the 26-item plan (2026-12-05); the round-2 consumer-gap plan, #607–#611 (2026-12-06): A lint
+  (`nearestPublic` fix, raw z/motion/shadow/radius rules, the `atom63-craft-css` bin, autofix), B public layers
+  and utilities (`z-*`, `shadow-elevation-*`, `surface-overlay`, `layer-chrome`, `MOTION_SPRING` /
+  `MOTION_TRANSITION`, public `control-min-target`, `viewport-height`, `text-tertiary`), C components
+  (ContextMenu `anchor="trigger"`, MediaTile action mode, `useActiveHeading`, `useScrollProgress`).
+- **Released:** Version Packages #622 merged 2026-12-07.
+- **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
+
 ## 已确认的前提
 
 1. **目标排序（2026-11-24 按 ADR 0009 修改）：**
@@ -515,3 +534,22 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
 | N15b 两个脚手架 | A：统一用 `@atom63/create` | |
 | N15c GitHub Packages 包 | A：标 private | |
 | N15d OS63 别名与重复工具 | A：迁移后删除 | |
+
+## Outcomes and open questions (lead-harness runs)
+
+- 2026-12-07, run `ds-properties`: nested-scope property tests and replays of #412 and #315 (#626); exhaustive
+  contrast invariants and replays of #332, #145 and #506 (#627). Each replay fails on its fix's parent.
+- 2026-12-07, run `ds-contrast-fixes` (#629): contrast causes 2 (input border), 3 (danger border, success and
+  warning accents on muted), 9 (disabled text) and 11 (secondary/tertiary step) fixed across every tint, brand and
+  plate; cause 10 lost its page pair under the plate. At default settings only the dark input border
+  (#6e6e6e→#737373) and the light danger border (62%→64%) changed.
+- 2026-12-07, run `ds-hover-plates` (#632): cause 1 fixed. The hover/selection plate keeps its brand tint with a
+  clamped lightness; a new `--a63-surface-sidebar-selected`; a state-separation invariant (OKLab ΔL ≥ 0.015
+  between a state fill and its host). Visible at defaults: the light sidebar selection is now lighter than the
+  sidebar, terminal dark highlights sit below the page. 12 pairs no component draws on the plates are unpaired.
+- Open: causes 12 (modern dark b6 n6 tint ≥ 57%: menu highlight ~1.00:1 against its popup; a dark-menu flip leaked
+  into nested themes) and 13 (light wallpaper-plate danger border 2.95:1), accepted by YZ and pinned.
+- Open: causes 4–8 and 10 (3.9–4.47:1) stay `it.todo` in the contrast invariant test.
+- Open: 55 nested-scope counterexample shapes in `packages/styles/src/tokens/scope.property.baseline.json`; the
+  largest: a nested theme switch keeps the outer theme's tokens; a nested `design-language=web` can't undo an outer
+  `ios`; `--a63-type-*` and control font sizes don't recompute on a nested type scale.

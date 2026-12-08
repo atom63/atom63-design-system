@@ -6,12 +6,12 @@ import { describe, expect, it } from 'vitest'
 
 /*
  * Page guard. `cn` is tailwind-merge, so a `px-*`, `ps-*` or `pe-*` class on
- * Page replaces its inline safe-area inset. The templates, examples and docs a
- * product copies must put content padding inside Page (a Container) instead.
+ * Page replaces its inline safe-area inset. The templates and docs a product
+ * copies must put content padding inside Page (a Container) instead.
  */
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
-const roots = ['packages/templates/src', 'examples', 'apps/docs/src']
+const roots = ['packages/templates/src', 'apps/docs/src']
 
 const sources = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -25,7 +25,7 @@ const sources = (dir: string): string[] =>
 const inlinePadding = /<Page\b[^>]*?className=["'{`][^"'}`]*?(?<=[\s"'{`:])(p[xse]-[^\s"'}`]+)/g
 
 describe('Page inline padding', () => {
-  it('is never set through className in the templates, examples or docs', () => {
+  it('is never set through className in the templates or docs', () => {
     const found = roots
       .map(root => join(repoRoot, root))
       .filter(existsSync)

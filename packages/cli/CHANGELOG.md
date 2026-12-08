@@ -1,5 +1,19 @@
 # @atom63/cli
 
+## 0.1.0-beta.20
+
+### Minor Changes
+
+- [#614](https://github.com/atom63/atom63-design-system/pull/614) [`ca24668`](https://github.com/atom63/atom63-design-system/commit/ca246680f9542dc79aaf543e88bdc76f20da8eb7) Thanks [@atom63](https://github.com/atom63)! - The SwiftUI package is gone, so the agent index no longer holds it: `atom63 api` answers JavaScript exports and entry points only, `atom63 docs ios` is removed, tokens carry no Swift name, and the search notes drop their iOS hints.
+
+### Patch Changes
+
+- [#613](https://github.com/atom63/atom63-design-system/pull/613) [`cf96660`](https://github.com/atom63/atom63-design-system/commit/cf96660b0aba3f9cb7d6e108ccda7b573c73ea77) Thanks [@atom63](https://github.com/atom63)! - The agent index no longer links the removed support and governance policy from ADR 0009.
+
+- [#615](https://github.com/atom63/atom63-design-system/pull/615) [`29a9173`](https://github.com/atom63/atom63-design-system/commit/29a91739344a26cd9387fe99dc0a24584b141f3a) Thanks [@atom63](https://github.com/atom63)! - Component contracts describe the web renderer only. The iOS platform, the Swift fields of the cross-renderer contract (`catalogItem`, `swiftUIRenderer`, `swiftUIRendererByVariant`, `parity`, `platformAdaptations.swiftUI`), the `ContractParity` type and the `A11yIos*` types are removed. `atom63 component` describes the behavior contract instead of a web and iOS one.
+
+- [#616](https://github.com/atom63/atom63-design-system/pull/616) [`5183605`](https://github.com/atom63/atom63-design-system/commit/5183605d46e78d52acceb21e122ad53aaaf407f7) Thanks [@atom63](https://github.com/atom63)! - The Figma pipeline is removed. `@atom63/styles` no longer exports `./figma-sync.json`, token manifest entries no longer carry a `figma` mapping (`Atom63TokenFigmaMapping`, `Atom63FigmaTokenManifest` and `Atom63FigmaTokenManifestEntry` are removed, and so is `summary.figmaMappedDeclarations`), and the `tokens:apply` patch importer is gone. `atom63 token` no longer prints a Figma path. The site starter no longer mentions SwiftUI and Figma.
+
 ## 0.1.0-beta.19
 
 ### Patch Changes

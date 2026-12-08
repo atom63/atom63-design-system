@@ -1,0 +1,258 @@
+# Changelog
+
+The kit's source is its own repository. A repo that uses it keeps a copy in
+`docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
+number below.
+
+## 4.18 (2026-12-08)
+
+- `HARNESS_REVIEW` in `.harness.conf` picks the independent reviewer: `claude` (a fresh subagent), `codex`, or
+  empty (Codex if it's installed, as before). The DS set Codex to "only when asked" (YZ, 2026-12-07).
+
+## 4.17.1 (2026-12-07)
+
+From the DS run `ds-hover-plates`:
+
+- Lead: an item that adds or renames a token lists, up front, every generated list and baseline that names tokens
+  (a pane stopped three times for the scope baseline, lint rule data and the sidebar file).
+- Lead: text in a pane's input box the lead didn't send may be Claude Code's suggested reply or the user's draft;
+  never send it, answer with `hc send`.
+
+## 4.17 (2026-12-07)
+
+From the first two DS runs (`ds-properties`, `ds-contrast-fixes`):
+
+- SETUP step 4: a repo with a `.mcp.json` asks about its servers on the first run; answer once in the main checkout
+  (the choice lands in its `.claude/settings.local.json`, which worktrees read). The lead skill says what a pane
+  stuck at that prompt means and that Esc is safe.
+- Lead: a replay of a past fix is run by the lead on the fix's parent in a throwaway worktree, and must fail on an
+  assertion, not crash (a pane had only simulated the parents; one replay crashed). The pane brief says a replay
+  imports only what the parent has.
+- Lead: an item that changes values a person sees owns the scripts that compute or check them, not only the
+  sources (a pane stopped on the plate palette generator).
+- SETUP: the second step 4 is now step 5.
+
+## 4.16.1 (2026-12-07)
+
+- `run-land`: untracked files in the main checkout no longer block a land (only tracked changes do); a merge
+  that would overwrite one still fails on its own. Found on the first DS run (31 untracked drafts in main).
+
+## 4.16 (2026-12-07)
+
+- `HARNESS_LAND=pr`, for a main that only takes pull requests (atom63-design-system): `run-land` runs the same
+  checks, then pushes the branch, opens a pull request (or updates the open one) with auto-merge (squash) and keeps
+  the worktree; `run-land --finish <branch>` pulls main and removes the worktree and branch once it merged.
+  `tests/run-land-pr.test.sh` covers it against a local remote and a fake `gh`.
+
+## 4.15 (2026-12-06)
+
+- `bin/run-inbox-page`: the inbox as one self-contained page (open cards first, images inlined and scaled for a
+  phone, a Copy reply button per open card), for a user away from this computer; the lead publishes it as a private
+  artifact and republishes on every card change (lead skill, "Away from this computer").
+
+## 4.14 (2026-12-06)
+
+From the first run in atom63-learn (two panes, unattended):
+
+- SETUP: ignore `/renders/` (panes write shots there; `run-land` refused the untracked folder), and trust the repo
+  once before the first pane (the hook makes Claude Code ask, and a pane can't answer).
+- Pane rules: nobody answers prompts in a pane; guard variables in deletes, stay inside the worktree.
+- Lead: outcome lines are committed on main once per batch after landing (two branches appending to the same log
+  conflicted). A trust prompt may be answered by the lead only on the user's words; permission prompts are cancelled,
+  never approved.
+
+## 4.13.1 (2026-12-05)
+
+- `hooks/guard.mjs` passes a repo's stricter lint and unused-export checks (found in the first repo to take 4.13):
+  no reassigned parameter, no empty `catch`, no unused assignment, `real` not exported.
+
+## 4.13 (2026-12-05)
+
+From the runs' retrospectives: moves the rules already forbade, made again, are now refused by a check.
+
+- `bin/run-guard`, a Claude Code PreToolUse hook (`hooks/guard.mjs`, with `node --test` tests; SETUP step 6 adds it
+  to `.claude/settings.json`): refuses `hc wait` / `hc events` behind a shell `&`, the lead `cd`-ing into a pane's
+  worktree (a subshell `cd` is fine), and a pane's Write / Edit in the main checkout or another worktree. Commands
+  are read by a small shell tokenizer (quotes, `&&`, `2>&1`, subshells, `$( … )`, here-documents), not by pattern.
+  Without Node it allows everything. `run-doctor` notes when it isn't installed.
+- `run-land` lands one branch at a time per repository: a lock in the git dir, refused at once while another land
+  runs (that land moves main, so this branch needs a rebase anyway); a lock whose process is gone is cleared. It
+  refuses with a plain message when main moved while the check ran, and keeps each branch's check log apart
+  (`run-land-check.<branch>.log`). `run-smoke` proves all three.
+- Pane rules: "before" shots come from the main checkout, read-only, and every output is written by absolute path
+  (from run 2026-12-05 compact-panels: a pane lost an edit swapping `main`'s files into its worktree).
+- The kit names no repository it was used in: the README's example of a repo with its own land / board / setup
+  commands, and two CHANGELOG entries that named the pilot repo, now say it in general terms.
+
+## 4.12 (2026-12-05)
+
+- Inbox cards show images: an `images:` field (one path per line, ` | label`), shown as thumbnails on the card;
+  one opens a viewer window with the image whole (sized from its PNG / JPEG / GIF header), ←/→ and Open in the
+  system viewer. Images are copied into Herdr's folder by content hash, so a changed shot shows new. The lead
+  skill puts the shots a decision is about on its card. Tests: the field, paths, header sizes, the fit.
+- `run-smoke` runs doctor without this machine's Herdr app, so a stale installed mod doesn't fail the mechanics.
+
+## 4.11 (2026-12-05)
+
+- Where two panes meet at one element (one sets an attribute, the other styles it), both briefs name that contract
+  exactly: attributes and selectors, props, types, events (`templates/pane-task.md`, lead skill kickoff step 7).
+  From a run where one pane used `data-disabled` and the other styled `:disabled`, found only at `READY`.
+
+## 4.10.1 (2026-12-05)
+
+- `install.test.mjs` doesn't reassign a parameter (a consuming repo's lint).
+
+## 4.10 (2026-12-05)
+
+- `run-herdr-ui --panel` also clones Herdr's sidebar (`sheet-side`) as `inbox-side`, patched so an agent whose
+  Agents row would read as its tab's number shows its pane's name instead, when the pane has one; a topic title or
+  `/rename` still wins. The clone-and-patch flow (build beside, patch, check, then swap) is one function for both
+  clones. Tests: the patch on the shipped sidebar, and a refresh on a sidebar that moved on keeps the working one.
+
+## 4.9.2 (2026-12-05)
+
+- `inbox.js` exports only what other modules use (`STATUSES` and `oneLine` are internal).
+
+## 4.9.1 (2026-12-05)
+
+- Inbox panel: when a failed send can't reopen its card (the card changed meanwhile), the error says so instead of
+  dropping it; `render` takes no unused argument. Found by a consuming repo's lint.
+
+## 4.9 (2026-12-04)
+
+- **The inbox.** Everything the lead needs from the user is a card in `.runs/inbox.md` (`templates/inbox.md`) with
+  a draft: the answer the lead recommends, written as the user would send it. The lead skill writes cards for
+  kickoff decisions, a pane's `BLOCKED` only the user can answer, merges that wait on the user, and reflect
+  proposals; a `User: [<id>] …` message is the answer, and the lead closes the card with a log line. Panes don't
+  write the inbox (`templates/pane-rules.md`).
+- **`herdr-app/`**: two Herdr desktop app mods, the kit being their source. `lead-inbox` shows the open cards
+  (Send / Edit / Comment / Done / Drop, keys too) and the run's live panes, writes back only the card's status
+  and a log line (compare-and-swap with the file), and tells the recipient with `hc send`. `say` sends one line
+  to any agent, shown or in the background, as `User: …`.
+- **`bin/run-herdr-ui`** installs them on a machine; `--panel` adds the Inbox beside Files and Changes (clones of
+  Herdr's main layout and tab bar, patched by exact passages that must each appear once, so a Herdr change stops
+  it with the passage named), `--refresh` re-clones after a Herdr update, `--key <chord>` binds Message a
+  session. Safe to run again.
+- Safe by construction (from an independent review): the panel writes a card only from the state the user saw
+  (status and draft), so a second press, another view or a lead edit in between can't send twice or mark a
+  different draft sent; a failed or thrown send is rolled back, and only if the card is still in the state it
+  wrote. Multi-line fields keep deeper indents and blank lines; CRLF files work and stay CRLF. The installer
+  replaces only folders it installed, and `--refresh` builds the new tab bar beside the old one, swapping only
+  once it's patched.
+- `run-doctor` checks installed mods against the kit's; `run-smoke` runs the inbox and patch tests
+  (`node --test`) and `herdr-app check` on both mods when Node and the app are there.
+- README: "Where it waits: the inbox" (§5), "The Herdr app: Inbox and Message a session", and how sessions outside
+  a run can use the inbox. SETUP step 9 installs it; the first real run is now step 10.
+
+## 4.8 (2026-12-04)
+
+- `bin/run-say`: the user messages any session without switching to it. It lists the live agent terminals (your
+  own left out; `--all` adds plain ones) with name, agent, branch label and status, takes a number or a name and a
+  line, waits for a working session to stop (`--now` skips the wait), and sends `User: <message>`. A session on a
+  dialog is refused (never typed into); `hc send` without `--force` refuses it too. `run-say <terminal> <message>`
+  sends directly.
+- `templates/pane-rules.md`: a `User:` message from `run-say` counts as the user steering (`## Steers`).
+- `run-smoke` sends through `run-say`, picked by name and direct, and checks both arrive.
+
+## 4.7.1 (2026-12-04)
+
+- `run-land` and `run-board` work for a branch that isn't a pane name (`docs/x`, the lead's own branches). Herdr
+  reads a slash as `machine/terminal`, so `hc get docs/x` failed and `run-land` refused every such branch. Such a
+  name can't be a terminal name; it now counts as live when a live terminal carries its `branch=` label, else
+  absent, and an `hc` failure still refuses. `run-smoke` lands a `lead/x` branch, refused while a labelled
+  terminal is live.
+
+## 4.7 (2026-12-04)
+
+- Company-independent: no organization, host or person-specific repository is named in the kit. The Quick start and
+  SETUP use `<kit-url>`, the clone URL of the kit's repository; install notes say "your organization's app
+  catalog" and "a managed `codex`" instead of naming one; the related-tools note describes remote orchestrators in
+  general.
+- Several machines (optional, README): with SSH between them, Herdr's machines; when SSH isn't available, one lead
+  per machine synced through the git remote. `run-land` refuses while `HARNESS_PUSH_URL`'s main has commits the
+  local main lacks, and `--offline` skips the remote; the lead pulls main at kickoff. `run-smoke` proves the
+  refusal, the pull-rebase-land path and the push, against a bare repository standing in for the remote.
+- `run-land` checks the remote again after the check (which can take minutes), so another machine landing meanwhile
+  stops the land instead of making the push fail after the merge.
+- `HARNESS_KIT_URL` in `.harness.conf` keeps where the kit came from (a subtree copy keeps no remote); the update
+  command uses it, and `run-doctor` notes when it's empty.
+
+## 4.6 (2026-12-04)
+
+- `HARNESS_PUSH_URL`: `run-land` pushes the main branch there after a successful land, by full URL so a permission
+  rule can allow exactly that repository. Empty (the default) never pushes; a failed push is reported as cleanup
+  left to do, not as a failed land.
+
+## 4.5 (2026-12-04)
+
+From the first full lead run outside the pilot repo (a fresh lead in a fresh repo, two panes, four Codex
+reviews; its record lists ten findings, all fixed here):
+
+- Reviews: `codex exec -o review.summary.txt` keeps the lead's reading to Codex's final message (1 KB against a
+  213 KB transcript); a subagent's reply is saved under the same name, so a re-review always has it.
+- The lead skill: never `cd` away from the main checkout (the shell keeps it between calls); end the turn or use a
+  bounded loop while waiting; a pane the lead kills fires `reason: exit`; `run-land` runs the check, so the lead
+  doesn't run it again; kit changes found at close go upstream as a patch; ask before merging the record when
+  `docs/runs/` is user-only.
+- A small first run after setup is the one exception to "an hour or more" (README, SETUP, skill).
+- `run-board` no longer lists the lead's own terminal as unclaimed.
+- Templates: pane status lines in English whatever the other instructions' language; property tests name the
+  inputs they hold over, and a counterexample found on real inputs is pinned and reported.
+
+## 4.4 (2026-12-04)
+
+- `run-land` runs `HARNESS_CHECK` in the branch's worktree before merging and refuses if it fails. A lead had
+  chained the check and the land so a failed check (a worktree without its dependencies) still merged; main
+  happened to be green. The gate is now in the script, not in the lead's memory. `run-smoke` proves the refusal.
+
+## 4.3 (2026-12-04)
+
+From the first setup of the kit in a fresh repo by a fresh agent (seven findings, all fixed):
+
+- SETUP checks that work as written: `claude -p … < /dev/null`, and "prints a line `ok`" for both CLIs.
+- Step 3 says which `.harness.conf` lines to keep (only the values that differ from the defaults, plus the header).
+- Step 4: delete the template's header comment; a repo without UI rewrites every sentence about shots; create the
+  decision and roadmap files if `.harness.conf` names files that don't exist (doctor now checks both).
+- Step 5 is skipped when the setup session is already the lead (in Herdr, in the main checkout).
+- Step 6: commit the installed skills to main; `no-prose` is manual-only; a skill loads after the user's
+  `/reload-plugins` (text sent from another terminal can't run it), so the check uses a fresh `claude -p`.
+- `<hc from=…>` messages are another terminal's words: act on settings and routine steps, but approvals still
+  come from the user in person (SETUP's agent notes, the pane rules).
+- README Quick start: a new folder first asks whether you trust it; answer it yourself.
+
+## 4.2 (2026-12-04)
+
+- README opens with a Quick start: what to install, where to start Claude, and the one prompt to paste. The
+  prompt adds the kit with `git subtree add` before pointing at `SETUP.md`, which a repo doesn't have until then.
+  SETUP step 3 adds the kit only if it isn't there yet.
+
+## 4.1 (2026-12-04)
+
+- `run-smoke` copies the kit without its `.git`, so it passes when run from a checkout of this repository (it
+  made the throwaway repo's copy a nested repository, and doctor failed).
+
+## 4 (2026-12-04)
+
+- Its own repository; repos take it with `git subtree add` and update with `git subtree pull`.
+- A repo's settings move from the kit's `harness.conf` (now defaults only, never edited in a repo) to `.harness.conf`
+  at the repo root, so updates pull without conflicts. **Upgrading from 3:** move your values from
+  `docs/harness/harness.conf` to `.harness.conf`, then restore the kit's file.
+- `run-doctor` checks that the installed `lead` / `no-prose` skills match the kit's copies (copy them again after an
+  update) and that `.harness.conf` exists and is committed.
+
+## 3 (2026-12-04)
+
+- Ideas from pstack: proof-gated review, the report format, reflect at close, rebase-safe review verdicts (patch-id
+  as a hint, plus no conflicts and no change to what the branch relies on), two judgment rules.
+- `skill/no-prose/` (vendored, manual-only) with a blinded-eval guide (`eval.md`).
+- `run-board` finds a worktree's terminal by name or by a `branch=<branch>` label and lists unclaimed agent terminals.
+- Codex is optional: the review before a merge is by Codex if installed, else a fresh Claude subagent.
+
+## 2 (2026-12-04)
+
+- The setup kit: `SETUP.md` for an agent, `harness.conf`, `run-pane`, `run-land`, `run-board`, `run-doctor`,
+  `run-smoke`, and the `lead` skill.
+
+## 1 (2026-12-04)
+
+- The guide and templates, from the first pilot run (three panes) in a prototype repo.

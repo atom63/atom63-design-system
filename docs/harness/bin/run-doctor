@@ -1,0 +1,81 @@
+#!/bin/sh
+# Check that this machine and repo can run the harness. Prints ok / note lines, or PROBLEM with its FIX;
+# ends with "doctor: ok" and exits 0 only when there's no problem. Usage: run-doctor [--run-check]
+#   --run-check  also runs HARNESS_CHECK once in the main checkout, to prove it passes today.
+set -u
+. "$(dirname "$0")/_lib.sh"
+bad=0
+ok() { say "ok       $1"; }
+problem() { say "PROBLEM  $1"; say "  FIX    $2"; bad=1; }
+note() { say "note     $1"; }
+
+if command -v git >/dev/null; then ok "git $(git --version | cut -d' ' -f3)"; else problem "git not found" "install git"; fi
+if [ -z "${HC:-}" ]; then problem "Herdr Core's hc not found" "install Herdr (SETUP.md step 1)"
+elif v=$("$HC" --version 2>/dev/null); then ok "Herdr Core: $v  ($HC)"
+else problem "$HC doesn't run" "reinstall Herdr (SETUP.md step 1)"; fi
+if [ -n "${HC_TERMINAL_ID:-}" ]; then ok "running inside Herdr terminal $HC_TERMINAL_ID"
+else problem "not inside a Herdr terminal (HC_TERMINAL_ID unset)" "start the lead from a Herdr terminal (SETUP.md step 5)"; fi
+if command -v claude >/dev/null; then ok "claude: $(command -v claude)"; else problem "claude not found" "install Claude Code"; fi
+if [ "${HARNESS_REVIEW:-}" = claude ]; then note "HARNESS_REVIEW=claude: the independent review uses a fresh Claude subagent"
+elif command -v codex >/dev/null; then note "codex: $(command -v codex): the independent review uses it"
+else note "no codex: the independent review uses a fresh Claude subagent (fine; Codex is optional)"; fi
+
+main=$(main_dir 2>/dev/null || true)
+if [ -n "$HARNESS_REPO_CONF" ]; then ok "repo settings: $HARNESS_REPO_CONF"
+else problem "no .harness.conf at the repo root" "cp docs/harness/harness.conf .harness.conf and fill it in (SETUP.md step 3)"; fi
+if [ -z "$main" ]; then problem "not in a git repository" "cd into the repo's main checkout"; else
+  ok "main checkout: $main"
+  if git -C "$main" show-ref --verify --quiet "refs/heads/$HARNESS_MAIN"; then ok "main branch: $HARNESS_MAIN"
+  else problem "no branch $HARNESS_MAIN" "set HARNESS_MAIN in harness.conf"; fi
+  if git -C "$main" check-ignore -q "$HARNESS_RUNS/x/RUN.md"; then ok "$HARNESS_RUNS/ is gitignored"
+  else problem "$HARNESS_RUNS/ isn't gitignored" "add /$HARNESS_RUNS/ to .gitignore"; fi
+  if git -C "$main" check-ignore -q "TASK.md"; then ok "TASK.md is gitignored (checked at the repo root)"
+  else problem "TASK.md isn't gitignored" "add TASK.md to .gitignore"; fi
+  if git -C "$main" check-ignore -q "$HARNESS_WORKTREES/x"; then ok "$HARNESS_WORKTREES/ is gitignored"
+  else problem "$HARNESS_WORKTREES/ isn't gitignored" "add /$HARNESS_WORKTREES/ to .gitignore"; fi
+  # Panes branch from main, so the rules and the kit must be committed there, not just present here.
+  for f in docs/runs/_common.md docs/harness/bin/run-pane docs/harness/harness.conf .harness.conf; do
+    if git -C "$main" cat-file -e "$HARNESS_MAIN:$f" 2>/dev/null; then ok "on $HARNESS_MAIN: $f"
+    else problem "$f isn't committed on $HARNESS_MAIN" "commit it to $HARNESS_MAIN (SETUP.md step 4)"; fi
+  done
+  # Installed skills are copies of the kit's: after an update they must be copied again.
+  for sk in lead no-prose; do
+    [ -d "$HARNESS_DIR/skill/$sk" ] || continue
+    if [ ! -f "$main/.claude/skills/$sk/SKILL.md" ]; then
+      [ $sk = lead ] && problem "no lead skill at .claude/skills/lead" "SETUP.md step 6" || note "$sk not installed (optional, SETUP.md step 6)"
+    elif diff -rq "$HARNESS_DIR/skill/$sk" "$main/.claude/skills/$sk" >/dev/null 2>&1; then ok "$sk skill installed, same as the kit's"
+    else problem "$sk skill differs from the kit's copy" "cp -R docs/harness/skill/$sk/. .claude/skills/$sk/ (after an update)"; fi
+  done
+  # The guard hook (bin/run-guard): committed, so panes get it too.
+  if git -C "$main" show "$HARNESS_MAIN:.claude/settings.json" 2>/dev/null | grep -qF 'docs/harness/bin/run-guard'; then
+    if command -v node >/dev/null 2>&1; then ok "guard hook in .claude/settings.json on $HARNESS_MAIN"
+    else note "guard hook installed, but no node on PATH: it allows everything"; fi
+  else note "no guard hook in .claude/settings.json on $HARNESS_MAIN (recommended, SETUP.md step 6)"; fi
+fi
+if [ -n "${HARNESS_CHECK:-}" ]; then
+  ok "check: $HARNESS_CHECK"
+  if [ "${1:-}" = "--run-check" ] && [ -n "$main" ]; then
+    if (cd "$main" && sh -c "$HARNESS_CHECK") >/dev/null 2>&1; then ok "check passes on $HARNESS_MAIN"
+    else problem "the check fails on $HARNESS_MAIN (or doesn't run)" "run it by hand in $main; fix main first, panes start from it"; fi
+  else note "check not run (add --run-check to prove it passes)"; fi
+else problem "HARNESS_CHECK is empty" "set the repo's full check in .harness.conf"; fi
+if [ -n "${HARNESS_KIT_URL:-}" ]; then ok "kit comes from: $HARNESS_KIT_URL"; else note "HARNESS_KIT_URL is empty: an update has to ask where the kit lives (SETUP.md step 3)"; fi
+if [ -n "${HARNESS_SETUP:-}" ]; then ok "setup: $HARNESS_SETUP"; else note "HARNESS_SETUP is empty: fresh worktrees get no setup"; fi
+if [ -n "${HARNESS_USER_FILES:-}" ]; then ok "user-only files: $HARNESS_USER_FILES"; else note "HARNESS_USER_FILES is empty: the lead may merge any branch with no visible change"; fi
+for kv in "DECISIONS:${HARNESS_DECISIONS:-}" "ROADMAP:${HARNESS_ROADMAP:-}"; do
+  k=${kv%%:*} f=${kv#*:}
+  if [ -z "$f" ]; then note "HARNESS_$k is empty: the lead asks where to record these"
+  elif [ -n "$main" ] && [ -f "$main/$f" ]; then ok "HARNESS_$k: $f"
+  else problem "HARNESS_$k names $f, which doesn't exist" "create it with a title and a line saying what goes there, and commit it"; fi
+done
+# The Herdr app's mods are copies of the kit's (bin/run-herdr-ui): after a kit update, install them again.
+app=${HERDR_APP_HOME:-$HOME/.config/herdr-app}
+if command -v herdr-app >/dev/null 2>&1 && [ -d "$app/mods" ]; then
+  for m in lead-inbox say; do
+    if [ ! -d "$app/mods/$m" ]; then note "Herdr app mod $m not installed (optional: docs/harness/bin/run-herdr-ui, SETUP.md step 9)"
+    elif diff -rq -x '*.test.js' -x '*.test.mjs' -x gpui-kit.d.ts -x jsconfig.json -x .DS_Store "$HARNESS_DIR/herdr-app/$m" "$app/mods/$m" >/dev/null 2>&1; then ok "Herdr app mod $m installed, same as the kit's"
+    else problem "Herdr app mod $m differs from the kit's" "docs/harness/bin/run-herdr-ui (after a kit update)"; fi
+  done
+fi
+if [ $bad = 0 ]; then say "doctor: ok"; else say "doctor: problems above"; fi
+exit $bad

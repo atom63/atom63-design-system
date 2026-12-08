@@ -34,5 +34,5 @@ packages/styles/generated/
 packages/ui-react/src/styles/utilities.css
 docs/design-system/audits/
 
-# Copied unchanged from the Stageshow skill (benjitaylor/skills); kept in its own format so a refresh is a plain copy.
-examples/stageshow-atom63/stageshow/
+# lead-harness kit, pulled with git subtree: kept as the kit ships it
+docs/harness/

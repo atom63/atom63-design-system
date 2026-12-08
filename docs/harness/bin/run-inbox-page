@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+// The inbox as one self-contained web page, for a user who is away from this computer (a phone, or Herdr on
+// another machine, where the Inbox panel can't read this repo's files). Open cards first, each with its detail,
+// its draft (a Copy button: paste it into the lead's terminal) and its images inlined, scaled for a phone.
+// The lead publishes the page (a private claude.ai artifact) and republishes it whenever a card changes.
+// Usage: run-inbox-page        writes <runs>/inbox-page/index.html and prints its path
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir, homedir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const { parse, imagePath } = await import(join(here, "../herdr-app/lead-inbox/inbox.js"));
+
+const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).trim();
+const main = /^worktree (.+)$/m.exec(git("worktree", "list", "--porcelain"))[1];
+const conf = existsSync(join(main, ".harness.conf")) ? readFileSync(join(main, ".harness.conf"), "utf8") : "";
+const runsSetting = /^HARNESS_RUNS=["']?([^"'\n]+)["']?\s*$/m.exec(conf)?.[1] ?? ".runs";
+const runs = runsSetting.startsWith("/") ? runsSetting : join(main, runsSetting);
+const inboxFile = join(runs, "inbox.md");
+if (!existsSync(inboxFile)) { console.error(`run-inbox-page: no ${inboxFile}`); process.exit(1); }
+const inbox = parse(readFileSync(inboxFile, "utf8"));
+const repo = main.split("/").pop();
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const tmp = mkdtempSync(join(tmpdir(), "inbox-page-"));
+
+// One image as a data: URI, at most 900px wide (JPEG through sips on macOS; the original bytes elsewhere).
+let n = 0;
+function inline(path) {
+  const abs = imagePath(path, main, homedir());
+  if (!existsSync(abs)) return null;
+  if (process.platform === "darwin") {
+    try {
+      const out = join(tmp, `${n++}.jpg`);
+      const w = Number(/pixelWidth: (\d+)/.exec(execFileSync("sips", ["-g", "pixelWidth", abs], { encoding: "utf8" }))?.[1] ?? 0);
+      const args = ["-s", "format", "jpeg", "-s", "formatOptions", "82"];
+      if (w > 900) args.push("--resampleWidth", "900");
+      execFileSync("sips", [...args, abs, "--out", out], { stdio: "ignore" });
+      return `data:image/jpeg;base64,${readFileSync(out).toString("base64")}`;
+    } catch { /* fall through to the original bytes */ }
+  }
+  const ext = abs.split(".").pop().toLowerCase();
+  const type = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp" }[ext];
+  return type ? `data:${type};base64,${readFileSync(abs).toString("base64")}` : null;
+}
+
+function card(c) {
+  const f = c.fields;
+  const images = (f.images ?? "").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+    const [p, label] = l.split("|").map((s) => s.trim());
+    return { src: inline(p), label: label || p.split("/").pop(), path: p };
+  });
+  const reply = `[${c.id}] ${(f.draft ?? "").trim()}`;
+  const shots = images.length
+    ? `<div class="shots">${images.map((im) => im.src
+        ? `<figure><button class="shot" aria-label="Open ${esc(im.label)}"><img src="${im.src}" alt="${esc(im.label)}" loading="lazy"></button><figcaption>${esc(im.label)}</figcaption></figure>`
+        : `<figure class="missing"><figcaption>Missing: ${esc(im.path)}</figcaption></figure>`).join("")}</div>`
+    : "";
+  const open = f.status === "open" || f.status === "revise";
+  const body = `
+    <p class="detail">${esc(f.detail)}</p>
+    ${shots}
+    ${f.draft ? `<div class="draft"><div class="dl">Suggested reply</div><p>${esc(f.draft)}</p>
+      ${open ? `<button class="copy" data-reply="${esc(reply)}">Copy reply</button>` : ""}</div>` : ""}
+    ${c.log.length ? `<details class="log"><summary>Log</summary><ul>${c.log.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details>` : ""}`;
+  const head = `<span class="id">${esc(c.id)}</span><span class="t">${esc(c.title)}</span><span class="st ${esc(f.status)}">${esc(f.status)}</span>`;
+  return open
+    ? `<article class="card open"><h2>${head}</h2>${body}</article>`
+    : `<details class="card"><summary><h2>${head}</h2></summary>${body}</details>`;
+}
+
+const order = (c) => (["open", "revise"].includes(c.fields.status) ? 0 : 1);
+const cards = [...inbox.cards].reverse().sort((a, b) => order(a) - order(b));
+const openCount = cards.filter((c) => order(c) === 0).length;
+const stamp = new Date().toLocaleString("sv-SE", { hour12: false }).slice(0, 16);
+
+const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(repo)} inbox</title>
+<style>
+/* VOICE: a calm work queue, read on a phone between other things.
+   IDEA: a stack of decision slips; each slip says what to judge and what to send back.
+   PICTURE: the before/after shots themselves, large, tap to see whole.
+   COLOUR and TYPE: white or near-black ground, ink, one green accent for open; Inter.
+   LAYOUT: one column to 760px; shots two-up when wide, one-up on a phone. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#121314);--ink:light-dark(#16181b,#ecedee);--mute:light-dark(#5d636b,#a2a8b0);--line:light-dark(#e3e4e6,#2a2c30);--card:light-dark(#fff,#1a1c1f);--acc:light-dark(#0b7a43,#3ddc84);--accbg:light-dark(#e6f4ec,#173324)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 64px}
+header h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 24px;color:var(--mute);font-size:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;padding:16px}
+.card.open{border-color:var(--acc)}
+details.card>summary{list-style:none;cursor:pointer}details.card>summary::-webkit-details-marker{display:none}
+h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:17px;line-height:1.3;margin:0}
+.id{font-size:13px;color:var(--mute)}.t{flex:1 1 14em}
+.st{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mute)}
+.st.open,.st.revise{background:var(--accbg);color:var(--acc)}
+.detail{margin:12px 0;color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in;max-height:420px}
+.shot img{display:block;width:100%;height:auto}
+.missing figcaption{color:#c1121f}
+.draft{background:var(--bg);border-radius:10px;padding:12px;margin-top:12px}
+.dl{font-size:13px;color:var(--mute)}.draft p{margin:4px 0 10px;font-weight:600}
+.copy{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:light-dark(#fff,#0b1a12);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.copy:focus-visible,.shot:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.log{margin-top:10px;font-size:13px;color:var(--mute)}.log ul{padding-left:18px;margin:6px 0}
+#view{position:fixed;inset:0;background:rgb(0 0 0/.88);display:none;overflow:auto;z-index:9;padding:12px}
+#view.on{display:block}#view img{display:block;max-width:100%;margin:0 auto}
+#view button{position:sticky;top:0;float:right;min-height:44px;padding:0 16px;border-radius:10px;border:0;font:600 16px system-ui}
+</style></head><body><main>
+<header><h1>${openCount ? `${openCount} waiting for you` : "Nothing waiting"}</h1>
+<p>${esc(repo)} · updated ${esc(stamp)} · copy a reply, paste it into the lead's terminal</p></header>
+${cards.map(card).join("\n")}
+</main>
+<div id="view" role="dialog" aria-label="Image"><button id="close">Close</button><img id="big" alt=""></div>
+<script>{
+const v=document.getElementById('view'),big=document.getElementById('big');
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.shot');if(s){big.src=s.querySelector('img').src;v.classList.add('on');v.scrollTop=0;return}
+  if(e.target.id==='close'||e.target===v){v.classList.remove('on');return}
+  const c=e.target.closest('.copy');if(c){navigator.clipboard.writeText(c.dataset.reply).then(()=>{c.textContent='Copied'},()=>{c.textContent='Copy failed: select the text above'})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')v.classList.remove('on')});
+}</script></body></html>
+`;
+
+const outDir = join(runs, "inbox-page");
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "index.html"), html);
+rmSync(tmp, { recursive: true, force: true });
+console.log(join(outDir, "index.html"));

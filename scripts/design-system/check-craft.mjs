@@ -40,13 +40,12 @@ const sourceRoots = [
   'packages/agent/src',
   'packages/widgets/src',
   'packages/templates/src',
-  'examples/dashboard/src',
 ]
 // Code that ships to consumers as their own (templates copied by `atom63 copy`,
 // the example apps) is held to the public token tier, like a consumer's app.
 // The component packages' recipes are the tokens' implementation and may read
 // internal tokens.
-const consumerRoots = ['packages/templates/src', 'examples/dashboard/src']
+const consumerRoots = ['packages/templates/src']
 // Generated from the recipes, so its literals are the recipes' literals.
 const generated = new Set(['packages/ui-react/src/styles/utilities.css'])
 

@@ -81,3 +81,9 @@ apps/storybook/a11y/__screenshots__/
 
 # Third-party reference screenshots for research; never committed
 docs/research/art-landing/shots/
+
+# lead / pane harness (docs/harness/)
+/.runs/
+TASK.md
+/.claude/worktrees/
+/renders/

@@ -1,5 +1,47 @@
 # @atom63/styles
 
+## 0.1.0-beta.24
+
+### Patch Changes
+
+- [#629](https://github.com/atom63/atom63-design-system/pull/629) [`ce9395e`](https://github.com/atom63/atom63-design-system/commit/ce9395e6e1a0723db0babc423e63587f4811651f) Thanks [@atom63](https://github.com/atom63)! - Hold contrast as the surfaces tint. At the default settings (no tint) two colours move: the dark
+  `--a63-border-input` is six parts step 9 to four parts step 10 (#6e6e6e to [#737373](https://github.com/ATOM63/atom63-design-system/issues/737373), 2.81:1 to 3.03:1 on
+  the dark overlay), and the light `--a63-border-danger` is step 600 at 64% instead of 62% (3.02:1 to
+  3.11:1 on the muted fill). With the tint, the light input border tints toward brand 600 (was 500) and
+  the dark one toward brand 400 (was 500); the light danger border turns opaque; `--a63-status-warning`
+  (light) moves toward step 700 and the light `--a63-status-success` switches to step 700 above 60% tint, with no blended band in between; the disabled
+  label darkens (light) or lightens (dark) with the tint; the light `--a63-text-secondary` darkens toward
+  brand 900 (was 800); in the terminal theme the dark `--a63-text-secondary` lightens with the tint and the
+  dark `--a63-border-input` grows more opaque with it. A plate scope from
+  `scripts/design-system/plate-palette.mjs` now sets `--a63-text-tertiary` too, picked with secondary on
+  the least favourable of the plate's page tone and the theme fills: tertiary at 4.6:1, secondary targeted
+  at 1.35 times that (the floor is 1.3); both follow the tint, checked after the tint mix from 0 to 100%,
+  and follow less of it where the full share would break them.
+
+- [#632](https://github.com/atom63/atom63-design-system/pull/632) [`ec76cd7`](https://github.com/atom63/atom63-design-system/commit/ec76cd707644a3919d9deee968b2082d1b78340d) Thanks [@atom63](https://github.com/atom63)! - The hover and selection plate (`--a63-surface-control-hover`) keeps its tint toward the brand, but its lightness is now clamped: at least 0.94 in light mode and at most 0.32 in dark mode. On tinted surfaces and strong brands the plate is lighter (light) or darker (dark) than before, so text, accents and the focus ring drawn on menu, command, toggle and ghost-button highlights keep their contrast. In terminal dark the plate, and with it menu highlights and sidebar selections, sits 0.04 below the page, darker than its host. Under a wallpaper plate (`data-a63-plate`) the hover plate follows the plate's own page tone: 0.03 darker in light mode, 0.06 darker in dark mode. A new token, `--a63-surface-sidebar-selected`, draws the sidebar's selected row: in light mode the muted fill 0.025 darker, or 0.025 lighter where muted is below 0.96 — which includes the default settings, so the light selected row now reads lighter than the sidebar rather than darker; in dark mode it is the plate. The dark outline button's fills cap the control border's lightness at 0.38, so its label keeps 4.5:1; terminal dark's outline rest fill is fainter (16%), so its hover stands out; the light outline hover is three quarters of the plate.
+  
+  Two narrow cases got worse and are pinned in the contrast invariants test: in modern dark with brand b6, surface n6 and a surface tint of 57% or more, the neutral menu highlight is about 1.00:1 against its popup (cause 12); under a light wallpaper plate, the danger border on the hover plate drops to 2.95:1 (was 3.02).
+
+## 0.1.0-beta.23
+
+### Minor Changes
+
+- [#616](https://github.com/atom63/atom63-design-system/pull/616) [`5183605`](https://github.com/atom63/atom63-design-system/commit/5183605d46e78d52acceb21e122ad53aaaf407f7) Thanks [@atom63](https://github.com/atom63)! - The Figma pipeline is removed. `@atom63/styles` no longer exports `./figma-sync.json`, token manifest entries no longer carry a `figma` mapping (`Atom63TokenFigmaMapping`, `Atom63FigmaTokenManifest` and `Atom63FigmaTokenManifestEntry` are removed, and so is `summary.figmaMappedDeclarations`), and the `tokens:apply` patch importer is gone. `atom63 token` no longer prints a Figma path. The site starter no longer mentions SwiftUI and Figma.
+
+- [#609](https://github.com/atom63/atom63-design-system/pull/609) [`2d6e0fb`](https://github.com/atom63/atom63-design-system/commit/2d6e0fbcf2fa5d415a83c817ee7baf42ac99328d) Thanks [@atom63](https://github.com/atom63)! - `@atom63/styles/motion` adds springs and ready-made transitions for Motion, so an animation in JavaScript stops hand-rolling `{ type: 'spring', stiffness, damping }`:
+  
+  - `MOTION_SPRING.snappy` (0.25s, no bounce), `.smooth` (0.45s, no bounce) and `.bouncy` (0.45s, bounce 0.2), in Motion's `{ type: 'spring', visualDuration, bounce }` shape.
+  - `MOTION_TRANSITION.fast`, `.normal`, `.slow` and `.overlay`: a duration in seconds with its public curve.
+  - `motionTransition(transition, reducedMotion)` returns `MOTION_REDUCED` (`{ duration: 0 }`) under reduced motion.
+
+- [#608](https://github.com/atom63/atom63-design-system/pull/608) [`d8ba794`](https://github.com/atom63/atom63-design-system/commit/d8ba7949b99c469bf27c31e9f39e2a3a5b4a31db) Thanks [@atom63](https://github.com/atom63)! - Public entry points for the layers, elevations and overlay material, and four tokens consumers were already reading from the internal tier.
+  
+  - New public layer `--a63-layer-chrome` (900), between modal and popover, for a dock, tab bar or player bar that stays on screen and usable while a dialog, sheet or drawer is open. Pair it with `--a63-overlay-inset-bottom`. `Z_LAYERS.chrome` carries the number.
+  - Tailwind utilities for the public layers (`z-raised`, `z-sticky`, `z-overlay`, `z-modal`, `z-chrome`, `z-popover`, `z-tooltip`, `z-toast`, `z-max`) and elevations (`shadow-elevation-1` to `shadow-elevation-4`), so stacking and depth no longer need `z-(--a63-layer-…)` or fall back on `z-50` and `shadow-lg`.
+  - `material-overlay` paints the floating material of menus and dialogs in one utility: the fill, the theme's gloss and texture, the border, the backdrop and elevation 3. A dock or command bar of your own no longer reads the internal `--a63-overlay-gloss`, `--a63-overlay-texture-*` or `--a63-overlay-shadow`.
+  - `--a63-text-tertiary` joins the public roles, for text a reader can do without (timestamps, counts, hints).
+  - `--a63-control-min-target` (the smallest hit target for the current input) and `--a63-viewport-height` (100dvh where supported) join the public environment group, read-only.
+
 ## 0.1.0-beta.22
 
 ### Minor Changes

@@ -27,7 +27,7 @@
 .a63-Sidebar-wrapper :is(.a63-UIProvider, .a63-Atom63Theme) {
   --sidebar-bg: var(--a63-surface-sidebar);
   --sidebar-fg: var(--a63-text-primary);
-  --sidebar-accent: var(--a63-surface-control-hover);
+  --sidebar-accent: var(--a63-surface-sidebar-selected, var(--a63-surface-control-hover));
   --sidebar-accent-fg: var(--a63-text-primary);
   --sidebar-border: var(--a63-border-subtle);
   --sidebar-ring: var(--a63-focus-ring);
@@ -80,7 +80,7 @@
 .a63-Sidebar-mobile {
   --sidebar-bg: var(--a63-surface-sidebar);
   --sidebar-fg: var(--a63-text-primary);
-  --sidebar-accent: var(--a63-surface-control-hover);
+  --sidebar-accent: var(--a63-surface-sidebar-selected, var(--a63-surface-control-hover));
   --sidebar-accent-fg: var(--a63-text-primary);
   --sidebar-border: var(--a63-border-subtle);
   --sidebar-ring: var(--a63-focus-ring);

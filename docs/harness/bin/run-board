@@ -1,0 +1,53 @@
+#!/bin/sh
+# Every checkout at a glance: branch, commits ahead / behind main, the Herdr terminal working on it, TASK.md's
+# first lines, changed files; then files changed on more than one branch (likely conflicts); then live agent
+# terminals no worktree claims, so nothing working is invisible.
+# A worktree's terminal is the one named after its branch (run-pane names it) or labelled branch=<branch>
+# (run-pane sets it; label a session started by hand with `hc label <terminal> branch=<branch>`).
+# Usage: run-board      (HARNESS_BOARD_AGENTS: which hc agents count, default "claude claude-code")
+set -eu
+. "$(dirname "$0")/_lib.sh"
+main=$(main_dir)
+tab=$(printf '\t')
+tmp=$(mktemp); trap 'rm -f "$tmp" "$tmp.list" "$tmp.seen"' EXIT
+: > "$tmp.seen"
+git -C "$main" worktree list --porcelain | awk '/^worktree /{w=substr($0,10)} /^branch /{print w "\t" substr($0,19)}' > "$tmp.list"
+while IFS="$tab" read -r dir branch; do
+  if [ "$branch" = "$HARNESS_MAIN" ]; then say "■ $branch (main checkout)"; continue; fi
+  ab=$(git -C "$main" rev-list --left-right --count "$HARNESS_MAIN...$branch" | awk '{print "+" $2 " / -" $1}')
+  herdr=""
+  if [ -n "${HC:-}" ]; then
+    t=$(hc_branch_terminal "$branch")
+    if [ -n "$t" ]; then
+      printf '%s\n' "$t" >> "$tmp.seen"
+      st=$(hc_status "$t"); herdr="$t live${st:+, $st}"
+    else herdr=$(hc_state "$branch" 2>/dev/null || echo "unknown"); fi
+  fi
+  say "■ $branch  $ab vs $HARNESS_MAIN${herdr:+  herdr: $herdr}"
+  say "  $dir"
+  if [ -f "$dir/TASK.md" ]; then sed -n '1,10p' "$dir/TASK.md" | grep -E '^- ' | sed 's/^/  /' || true; fi
+  # Raw paths from all three sources (status --porcelain would quote some), so overlaps compare like with like.
+  { git -C "$main" -c core.quotePath=false diff --name-only "$HARNESS_MAIN...$branch"
+    git -C "$dir" -c core.quotePath=false diff --name-only HEAD
+    git -C "$dir" -c core.quotePath=false ls-files --others --exclude-standard; } |
+    sort -u | while IFS= read -r f; do [ -n "$f" ] && say "    $f" && printf '%s\t%s\n' "$branch" "$f" >> "$tmp"; done
+done < "$tmp.list"
+over=$(cut -f2 "$tmp" | sort | uniq -d)
+say ""
+if [ -z "$over" ]; then say "No overlapping files."; else
+say "Files changed on more than one branch:"
+printf '%s\n' "$over" | while IFS= read -r f; do
+  say "  $f: $(awk -F'\t' -v f="$f" '$2==f{printf "%s ", $1}' "$tmp")"
+done
+fi
+
+# Live agent terminals no worktree claimed: other sessions, or panes whose label is missing. The caller's own
+# terminal (the lead) is not listed.
+agents=${HARNESS_BOARD_AGENTS:-claude claude-code}
+unclaimed=$(hc_live | while IFS="$tab" read -r a g st; do
+  case " $agents " in (*" $g "*) [ "$a" = "${HC_TERMINAL_ID:-}" ] || grep -qx "$a" "$tmp.seen" || printf '  %s  %s%s\n' "$a" "$g" "${st:+, $st}" ;; esac
+done)
+if [ -n "$unclaimed" ]; then
+  say ""; say "Live agent terminals no worktree claims (hc label <terminal> branch=<branch> to attach one):"
+  printf '%s\n' "$unclaimed"
+fi

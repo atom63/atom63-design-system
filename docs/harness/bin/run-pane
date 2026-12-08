@@ -1,0 +1,59 @@
+#!/bin/sh
+# Start a pane: a worktree and branch from main, its TASK.md, and a Claude Code session in Herdr.
+# Usage: run-pane <run> <pane> [--cmd '<command>']
+#        run-pane --resume <run> <pane> [--cmd '<command>']
+#   <run>     the run's folder name under $HARNESS_RUNS (e.g. 2026-12-03-website-next)
+#   <pane>    the pane's name: also its branch, worktree folder and Herdr terminal name (a-z 0-9 - _, 1-32)
+#   A new pane needs its brief first: $HARNESS_RUNS/<run>/<pane>.task.md (from templates/pane-task.md); it's
+#   copied into the worktree as TASK.md.
+#   --resume  relaunch a pane whose session ended, in its existing worktree and branch, keeping TASK.md (its
+#             Handoff is where the new session starts). Refuses while a terminal of that name is live.
+#   --cmd     replaces the Claude command (the smoke test uses it).
+# Run from the main checkout, inside a Herdr terminal (so the pane is this terminal's child).
+set -eu
+. "$(dirname "$0")/_lib.sh"
+need_hc
+need_herdr_terminal
+resume=0
+[ "${1:-}" = "--resume" ] && { resume=1; shift; }
+[ $# -ge 2 ] || die "usage: run-pane [--resume] <run> <pane> [--cmd '<command>']"
+run=$1 pane=$2; shift 2
+cmd=""
+if [ "${1:-}" = "--cmd" ]; then [ $# -ge 2 ] || die "--cmd needs a command"; cmd=$2; fi
+is_pane_name "$pane" || die "pane name must be 1-32 of a-z 0-9 - _"
+in_main_checkout || die "run from the main checkout ($(main_dir))"
+main=$(main_dir)
+wt="$main/$HARNESS_WORKTREES/$pane"
+git -C "$main" check-ignore -q "$HARNESS_RUNS/$run/x" || die "$HARNESS_RUNS/ isn't gitignored (SETUP.md step 4)"
+state=$(hc_state "$pane") || die "can't tell whether a terminal named $pane is running"
+[ "$state" = live ] && die "a live Herdr terminal is already named $pane"
+
+if [ $resume = 0 ]; then
+  brief="$main/$HARNESS_RUNS/$run/$pane.task.md"
+  [ -f "$brief" ] || die "no brief at $brief (write it from templates/pane-task.md first)"
+  [ -e "$wt" ] && die "$wt already exists (a pane whose session ended: run-pane --resume $run $pane)"
+  git -C "$main" show-ref --verify --quiet "refs/heads/$pane" && die "branch $pane already exists"
+  # Always from main, explicitly: a branch made from another worktree would inherit its commits.
+  git -C "$main" worktree add -q "$wt" -b "$pane" "$HARNESS_MAIN"
+  cp "$brief" "$wt/TASK.md"
+  git -C "$wt" check-ignore -q TASK.md || die "TASK.md isn't gitignored in this repo (SETUP.md step 4); worktree left at $wt"
+  if [ -n "${HARNESS_SETUP:-}" ]; then
+    (cd "$wt" && sh -c "$HARNESS_SETUP") || die "setup failed; fix it, then: run-pane --resume $run $pane"
+  fi
+else
+  [ -d "$wt" ] || die "no worktree at $wt to resume"
+  [ "$(git -C "$wt" branch --show-current)" = "$pane" ] || die "$wt isn't on branch $pane"
+  [ -f "$wt/TASK.md" ] || die "no TASK.md in $wt"
+fi
+
+# The pane inherits this shell's PATH: Herdr's server environment may not have the repo's tools on it.
+if [ -z "$cmd" ]; then
+  prompt="Read TASK.md in this directory and follow it, starting with the pane rules and the RUN.md it points to."
+  [ $resume = 1 ] && prompt="You are resuming this pane. Read TASK.md (its Handoff first), check git log and git status, then carry on."
+  cmd="claude --permission-mode auto --model '$HARNESS_MODEL' '$prompt'"
+fi
+out=$("$HC" run --bg --outlive-parent --json --name "$pane" --cwd "$wt" --label "run=$run" --label "branch=$pane" -- \
+  env PATH="$PATH" sh -c "$cmd") || die "hc run failed: $out"
+addr=$(printf '%s' "$out" | sed -n 's/.*"address":"\([^"]*\)".*/\1/p')
+[ -n "$addr" ] || die "hc run gave no address: $out"
+say "pane $pane: $addr  branch $pane  worktree $wt"

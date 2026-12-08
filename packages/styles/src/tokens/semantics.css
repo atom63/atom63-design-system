@@ -138,22 +138,27 @@
       var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-50) var(--a63-surface-tint)
     );
-    /* Translucent hover plate. The BASE bends toward the brand hue by the surface
-       tint (same surface-4 -> brand-300 step as --a63-border-subtle) so it stays in
-       family on tinted themes instead of reading as a raw neutral grey; the outer
-       mix keeps the 20% translucency (value-identical at tint 0). */
-    --a63-surface-control-hover: color-mix(
-      in srgb,
-      color-mix(
-        in oklab,
-        var(--surface-light-4) calc(100% - var(--a63-surface-tint)),
-        var(--a63-brand-300) var(--a63-surface-tint)
-      ),
-      transparent 20%
+    /* Translucent hover and selection plate, at 80%. It bends toward the brand hue by the surface
+       tint (the same surface-4 -> brand-300 step as --a63-border-subtle), so it stays in family on
+       tinted themes, but its OKLCH lightness never drops below 0.94: the text, accents and danger
+       borders drawn on it keep their floors at every tint, brand and theme. Info, success and warning
+       colours and --a63-border-input are not drawn on it. */
+    --a63-surface-control-hover: oklch(
+      from
+        color-mix(
+          in oklab,
+          var(--surface-light-4) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-300) var(--a63-surface-tint)
+        )
+        max(l, 0.94) c h / 0.8
     );
     /* The sidebar surface (shadcn `sidebar`): the muted surface in light mode and
        the page surface in dark mode. */
     --a63-surface-sidebar: var(--a63-surface-muted);
+    /* The selected and hovered row in a sidebar, on the sidebar surface. Light: the muted surface 0.025 darker in OKLab lightness, or 0.025 lighter where the muted surface is below 0.96 (a strong tint), so the row stays apart from the sidebar and its text keeps 4.5:1. Dark: the hover plate. */
+    --a63-surface-sidebar-selected: oklab(
+      from var(--a63-surface-muted) calc(l - 0.025 + 0.05 * clamp(0, round(up, 0.96 - l, 1), 1)) a b
+    );
     /* A panel set back from the page, such as the command palette's list: the muted surface in light mode and the page surface in dark mode. */
     --a63-surface-recessed: var(--a63-surface-muted);
     /* A hero that fades from the brand into the page: brand 800 at the top, brand 700 at the end of the dark zone (--a63-gradient-brand-fade-dark-zone), then the page color at the bottom. Overlay buttons and on-media labels go in the dark zone only; content over the faded part uses the page tokens. */
@@ -167,14 +172,15 @@
     --a63-text-primary: var(--surface-light-12);
     /* The second text grey. Eight parts step 11 to two parts step 12, so it reads at about 7:1
        on the page and keeps a clear step above tertiary (about 4.9:1); step 11 alone sat at 5.6:1,
-       too close to tertiary to read as a separate level. It darkens toward brand 800 by three
+       too close to tertiary to read as a separate level. It darkens toward brand 900 by three
        tenths of --a63-surface-tint, so it keeps WCAG AA 4.5:1 on the page, the panel and the muted
-       fill as they tint toward the brand. */
+       fill as they tint toward the brand, and stays a 1.3 step above tertiary, which darkens toward
+       brand 800. */
     --a63-text-secondary: color-mix(
       in oklab,
       color-mix(in oklab, var(--surface-light-11) 80%, var(--surface-light-12))
         calc(100% - var(--a63-surface-tint) * 0.3),
-      var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
     );
     /* The third text grey, lighter than secondary: placeholders, meta and timestamps.
        Seven parts step 11 to three parts step 10, so it keeps WCAG AA 4.5:1 on the page,
@@ -216,25 +222,30 @@
     );
     /* The border of a form control a person has to find: text fields, selects,
        checkboxes, radios, switches and slider thumbs. WCAG 1.4.11 needs 3:1 against
-       the page, the panel and the field fill; step 10 reaches that on every theme,
-       brand and surface (step 9 falls to about 2.97:1). Decorative edges keep
-       --a63-border-control. */
+       every surface; step 10 reaches that on every theme, brand and surface (step 9 falls to
+       about 2.97:1). It tints toward brand 600, which keeps 3:1 on the muted fill as it tints
+       toward brand 200. Decorative edges keep --a63-border-control. */
     --a63-border-input: color-mix(
       in oklab,
       var(--surface-light-10) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-500) var(--a63-surface-tint)
+      var(--a63-brand-600) var(--a63-surface-tint)
     );
     /* The border of an invalid form control (aria-invalid or data-invalid). WCAG 1.4.11 needs
-       3:1 against the page, the panel and the field fill: step 600 at 62% reaches about 3.1:1
-       on light surfaces. Mixed toward transparent so the red keeps its hue. A focused
+       3:1 against every surface: step 600 at 64% reaches about 3.1:1 on the muted fill and 3.2:1
+       on the page, and it turns opaque with --a63-surface-tint, so it keeps 3:1 as the surfaces
+       tint. Mixed toward transparent so the red keeps its hue. A focused
        invalid control draws its border and ring in --a63-status-danger. */
-    --a63-border-danger: color-mix(in oklch, var(--color-danger-600) 62%, transparent);
+    --a63-border-danger: color-mix(
+      in oklch,
+      var(--color-danger-600) calc(64% + var(--a63-surface-tint) * 0.36),
+      transparent
+    );
     /* Outline controls (the outline Button and the button-group ConnectedPanel): the fill at rest. Dark mode tints it from the control border instead of the panel. */
     --a63-control-outline-background: var(--a63-surface-panel);
-    /* Outline controls: the fill on hover and press. */
+    /* Outline controls: the fill on hover and press. Light: three quarters of the hover plate. Dark: the control border at 64%, its lightness capped at 0.38. */
     --a63-control-outline-hover-background: color-mix(
       in oklab,
-      var(--a63-surface-control-hover) 50%,
+      var(--a63-surface-control-hover) 75%,
       transparent
     );
     /* Outline controls: the border on hover and press. */
@@ -270,8 +281,12 @@
     --a63-action-danger-subtle-foreground: var(--color-danger-700);
     /* A disabled solid or outline action (Button): a neutral fill, so it reads as unavailable rather than as a paler accent. */
     --a63-action-disabled-background: var(--a63-surface-muted);
-    /* A disabled action's label and icon: muted text. It stays legible (about 3:1 on the disabled fill) but is exempt from WCAG's 4.5:1. */
-    --a63-action-disabled-foreground: var(--surface-light-9);
+    /* A disabled action's label and icon: muted text. It stays legible (about 3:1 on the disabled fill, at least 2.5:1 at any tint, as it darkens toward brand 800 by three tenths of --a63-surface-tint) but is exempt from WCAG's 4.5:1. */
+    --a63-action-disabled-foreground: color-mix(
+      in oklab,
+      var(--surface-light-9) calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+    );
     /* A disabled action's border. */
     --a63-action-disabled-border: var(--a63-border-subtle);
     /* Status (info, success, warning and danger). The base is
@@ -288,7 +303,13 @@
     );
     --a63-status-info-subtle: color-mix(in oklab, var(--a63-status-info) 14%, transparent);
     --a63-status-info-subtle-foreground: var(--color-info-700);
-    --a63-status-success: var(--color-success-600);
+    /* Step 600, and step 700 above 60% --a63-surface-tint, so it keeps 3:1 on the muted fill as it tints. It switches (round() up to a whole 100%, so no tint, whole or fractional, lands between the two) instead of blending: step 600 sits just above the lightness where its foreground flips from dark to light, and a blend would pass through it. */
+    --a63-status-success: color-mix(
+      in oklab,
+      var(--color-success-600)
+        calc(100% - clamp(0%, round(up, var(--a63-surface-tint) - 60%, 100%), 100%)),
+      var(--color-success-700) clamp(0%, round(up, var(--a63-surface-tint) - 60%, 100%), 100%)
+    );
     /* Text and icons on a solid fill of this status. Same auto-contrast step as
        the primary foreground: near-black on bright fills, near-white on dark ones. */
     --a63-status-success-foreground: oklch(
@@ -296,7 +317,12 @@
     );
     --a63-status-success-subtle: color-mix(in oklab, var(--a63-status-success) 14%, transparent);
     --a63-status-success-subtle-foreground: var(--color-success-700);
-    --a63-status-warning: var(--color-warning-600);
+    /* Step 600, moving toward step 700 by three tenths of --a63-surface-tint, so it keeps 3:1 on the muted fill as it tints and its dark foreground keeps 4.5:1. */
+    --a63-status-warning: color-mix(
+      in oklab,
+      var(--color-warning-600) calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--color-warning-700) calc(var(--a63-surface-tint) * 0.3)
+    );
     /* Text and icons on a solid fill of this status. Same auto-contrast step as
        the primary foreground: near-black on bright fills, near-white on dark ones. */
     --a63-status-warning-foreground: oklch(
@@ -392,18 +418,28 @@
       var(--surface-dark-1) calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-950) var(--a63-surface-tint)
     );
-    /* Tint-aware translucent hover plate (dark) — surface-6 -> brand-600, matching
-       --a63-border-subtle; outer mix keeps the 20% translucency. */
-    --a63-surface-control-hover: color-mix(
-      in srgb,
-      color-mix(
-        in oklab,
-        var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
-        var(--a63-brand-600) var(--a63-surface-tint)
-      ),
-      transparent 20%
+    /* The hover and selection plate in dark: surface-6 bent toward brand-600 by the surface tint,
+       at 80%, with its OKLCH lightness capped at 0.32 so light text and the danger border keep their
+       floors on it at every tint. */
+    --a63-surface-control-hover: oklch(
+      from
+        color-mix(
+          in oklab,
+          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-600) var(--a63-surface-tint)
+        )
+        min(l, 0.32) c h / 0.8
     );
     --a63-surface-sidebar: var(--a63-surface-page);
+    --a63-surface-sidebar-selected: oklch(
+      from
+        color-mix(
+          in oklab,
+          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-600) var(--a63-surface-tint)
+        )
+        min(l, 0.32) c h / 0.8
+    );
     --a63-surface-recessed: var(--a63-surface-page);
     /* A hero that fades from the brand into the page: brand 800 at the top, brand 700 at the end of the dark zone (--a63-gradient-brand-fade-dark-zone), then the page color at the bottom. Overlay buttons and on-media labels go in the dark zone only; content over the faded part uses the page tokens. */
     --a63-gradient-brand-fade: linear-gradient(
@@ -448,23 +484,20 @@
       var(--surface-dark-7) calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-500) var(--a63-surface-tint)
     );
-    /* Step 9 on dark surfaces reaches 3:1 against the page, the panel and the field fill. */
+    /* Six parts step 9 to four parts step 10 reaches 3:1 on every dark surface, the overlay included (step 9 alone was about 2.8:1 there). It tints toward brand 400, which keeps 3:1 on the overlay and the muted fill as they tint toward brand 800. */
     --a63-border-input: color-mix(
       in oklab,
-      var(--surface-dark-9) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-500) var(--a63-surface-tint)
+      color-mix(in oklab, var(--surface-dark-9) 60%, var(--surface-dark-10))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-400) var(--a63-surface-tint)
     );
     /* Step 500, opaque, on dark surfaces: about 4.2:1 on the panel (step 600 at 62% was about 1.7:1). */
     --a63-border-danger: var(--color-danger-500);
-    --a63-control-outline-background: color-mix(
-      in oklab,
-      var(--a63-border-control) 32%,
-      transparent
+    --a63-control-outline-background: oklch(
+      from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32)
     );
-    --a63-control-outline-hover-background: color-mix(
-      in oklab,
-      var(--a63-border-control) 64%,
-      transparent
+    --a63-control-outline-hover-background: oklch(
+      from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.64)
     );
     --a63-control-outline-hover-border: var(--a63-border-control);
     --a63-alert-background: color-mix(in oklab, var(--a63-surface-control) 32%, transparent);
@@ -486,7 +519,11 @@
     --a63-action-danger-subtle: color-mix(in oklab, var(--a63-action-danger) 14%, transparent);
     --a63-action-danger-subtle-foreground: var(--color-danger-400);
     --a63-action-disabled-background: var(--a63-surface-muted);
-    --a63-action-disabled-foreground: var(--surface-dark-9);
+    --a63-action-disabled-foreground: color-mix(
+      in oklab,
+      var(--surface-dark-9) calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+    );
     --a63-action-disabled-border: var(--a63-border-subtle);
     --a63-status-info: var(--color-info-500);
     --a63-status-info-subtle: color-mix(in oklab, var(--a63-status-info) 14%, transparent);
@@ -626,30 +663,49 @@
       );
     --a63-surface-control-hover: var(
         --a63-if-light,
-        color-mix(
-          in srgb,
-          color-mix(
-            in oklab,
-            var(--surface-light-4) calc(100% - var(--a63-surface-tint)),
-            var(--a63-brand-300) var(--a63-surface-tint)
-          ),
-          transparent 20%
+        oklch(
+          from
+            color-mix(
+              in oklab,
+              var(--surface-light-4) calc(100% - var(--a63-surface-tint)),
+              var(--a63-brand-300) var(--a63-surface-tint)
+            )
+            max(l, 0.94) c h / 0.8
         )
       )
       var(
         --a63-if-dark,
-        color-mix(
-          in srgb,
-          color-mix(
-            in oklab,
-            var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
-            var(--a63-brand-600) var(--a63-surface-tint)
-          ),
-          transparent 20%
+        oklch(
+          from
+            color-mix(
+              in oklab,
+              var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+              var(--a63-brand-600) var(--a63-surface-tint)
+            )
+            min(l, 0.32) c h / 0.8
         )
       );
     --a63-surface-sidebar: var(--a63-if-light, var(--a63-surface-muted))
       var(--a63-if-dark, var(--a63-surface-page));
+    --a63-surface-sidebar-selected: var(
+        --a63-if-light,
+        oklab(
+          from var(--a63-surface-muted) calc(l - 0.025 + 0.05 * clamp(0, round(up, 0.96 - l, 1), 1))
+            a b
+        )
+      )
+      var(
+        --a63-if-dark,
+        oklch(
+          from
+            color-mix(
+              in oklab,
+              var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+              var(--a63-brand-600) var(--a63-surface-tint)
+            )
+            min(l, 0.32) c h / 0.8
+        )
+      );
     --a63-surface-recessed: var(--a63-if-light, var(--a63-surface-muted))
       var(--a63-if-dark, var(--a63-surface-page));
     --a63-gradient-brand-fade: linear-gradient(
@@ -666,7 +722,7 @@
           in oklab,
           color-mix(in oklab, var(--surface-light-11) 80%, var(--surface-light-12))
             calc(100% - var(--a63-surface-tint) * 0.3),
-          var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
         )
       )
       var(
@@ -742,29 +798,40 @@
         color-mix(
           in oklab,
           var(--surface-light-10) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-500) var(--a63-surface-tint)
+          var(--a63-brand-600) var(--a63-surface-tint)
         )
       )
       var(
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-9) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-500) var(--a63-surface-tint)
+          color-mix(in oklab, var(--surface-dark-9) 60%, var(--surface-dark-10))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-400) var(--a63-surface-tint)
         )
       );
     --a63-border-danger: var(
         --a63-if-light,
-        color-mix(in oklch, var(--color-danger-600) 62%, transparent)
+        color-mix(
+          in oklch,
+          var(--color-danger-600) calc(64% + var(--a63-surface-tint) * 0.36),
+          transparent
+        )
       )
       var(--a63-if-dark, var(--color-danger-500));
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 32%, transparent));
+      var(
+        --a63-if-dark,
+        oklch(from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32))
+      );
     --a63-control-outline-hover-background: var(
         --a63-if-light,
-        color-mix(in oklab, var(--a63-surface-control-hover) 50%, transparent)
+        color-mix(in oklab, var(--a63-surface-control-hover) 75%, transparent)
       )
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 64%, transparent));
+      var(
+        --a63-if-dark,
+        oklch(from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.64))
+      );
     --a63-control-outline-hover-border: var(--a63-if-light, var(--a63-border-subtle))
       var(--a63-if-dark, var(--a63-border-control));
     --a63-alert-background: var(--a63-if-light, transparent)
@@ -796,8 +863,22 @@
     --a63-action-danger-subtle-foreground: var(--a63-if-light, var(--color-danger-700))
       var(--a63-if-dark, var(--color-danger-400));
     --a63-action-disabled-background: var(--a63-surface-muted);
-    --a63-action-disabled-foreground: var(--a63-if-light, var(--surface-light-9))
-      var(--a63-if-dark, var(--surface-dark-9));
+    --a63-action-disabled-foreground: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--surface-light-9) calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-9) calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+        )
+      );
     --a63-action-disabled-border: var(--a63-border-subtle);
     --a63-status-info: var(--a63-if-light, var(--color-info-600))
       var(--a63-if-dark, var(--color-info-500));
@@ -807,7 +888,15 @@
     --a63-status-info-subtle: color-mix(in oklab, var(--a63-status-info) 14%, transparent);
     --a63-status-info-subtle-foreground: var(--a63-if-light, var(--color-info-700))
       var(--a63-if-dark, var(--color-info-400));
-    --a63-status-success: var(--a63-if-light, var(--color-success-600))
+    --a63-status-success: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--color-success-600)
+            calc(100% - clamp(0%, round(up, var(--a63-surface-tint) - 60%, 100%), 100%)),
+          var(--color-success-700) clamp(0%, round(up, var(--a63-surface-tint) - 60%, 100%), 100%)
+        )
+      )
       var(--a63-if-dark, var(--color-success-500));
     --a63-status-success-foreground: oklch(
       from var(--a63-status-success) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
@@ -815,7 +904,14 @@
     --a63-status-success-subtle: color-mix(in oklab, var(--a63-status-success) 14%, transparent);
     --a63-status-success-subtle-foreground: var(--a63-if-light, var(--color-success-700))
       var(--a63-if-dark, var(--color-success-400));
-    --a63-status-warning: var(--a63-if-light, var(--color-warning-600))
+    --a63-status-warning: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--color-warning-600) calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--color-warning-700) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
       var(--a63-if-dark, var(--color-warning-500));
     --a63-status-warning-foreground: oklch(
       from var(--a63-status-warning) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h

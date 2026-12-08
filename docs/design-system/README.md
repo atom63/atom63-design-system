@@ -4,7 +4,6 @@
 agent about to change tokens, themes, contracts, or shared UI.
 
 Executable styles package: [`packages/styles/README.md`](../../packages/styles/README.md).
-Runnable adopter example: [`examples/vite-basic`](../../examples/vite-basic).
 Current direction and progress: [roadmap.md](./roadmap.md) (phases A–E, done),
 [roadmap-next.md](./roadmap-next.md) (next phase, draft) and
 [token-single-source.md](./token-single-source.md) (DTCG as the only token source).
@@ -117,7 +116,6 @@ Deferred shared-scale debt in contracts: [foundation-value-drift.md](./foundatio
 | [attribute-runtime.md](./attribute-runtime.md) | Who stamps which attributes |
 | [cross-renderer-contracts.md](./cross-renderer-contracts.md) | React/SwiftUI parity levels and authoring flow |
 | [ui-react-component-review.md](./ui-react-component-review.md) | Component PR checklist |
-| [visual-qa-matrix.json](./visual-qa-matrix.json) | Versioned visual QA route, viewport, theme, state, and reduced-motion matrix |
 | [package-governance.md](./package-governance.md) | Package boundaries |
 | [dependency-version-policy.json](./dependency-version-policy.json) | Machine-readable React peer, runtime dependency, type-visible dependency, and stable semver policy |
 | [roadmap.md](./roadmap.md) | Direction for phases A–E, decisions D1–D5 and progress |
