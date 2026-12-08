@@ -116,7 +116,8 @@ For the next `READY <sha>` in the queue:
    `ln -s <main>/node_modules`, and each package's), the test file copied from the pane's branch, the repo's test
    command on that file. It must fail on its assertions; a crash (import or module-level error) proves nothing:
    send it back. Record each count (`#412: 6 failed`) in `RUN.md`; remove the worktree after.
-5. Independent review with `docs/harness/templates/review.md`: Codex if `command -v codex` finds it
+5. Independent review with `docs/harness/templates/review.md`, by the reviewer `HARNESS_REVIEW` names: `claude`
+   means a fresh subagent; `codex`, or empty when `command -v codex` finds it, means Codex
    (`codex exec --sandbox read-only -o evidence/<pane>/review.summary.txt … < /dev/null`), else a fresh
    `general-purpose` subagent with the same prompt (its reply goes to `review.summary.txt`); Codex's full output to
    `evidence/<pane>/review.txt`. Read the summary

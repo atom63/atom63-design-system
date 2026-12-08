@@ -87,7 +87,8 @@ the work is mostly taste (the user's attention, not agent time, is the limit).
 - **Subagent**: short jobs through the Agent tool (lookups, code search, an image-only design critic). Never a long
   build.
 - **Reviewer**: reads a pane's diff before it merges, read-only, given the diff and the files to check, never the
-  author's reasoning. Codex when the machine has it (a second model), otherwise a fresh Claude subagent.
+  author's reasoning. `HARNESS_REVIEW` picks it: Codex when the machine has it (a second model, the default), or a
+  fresh Claude subagent.
 
 ## Files
 
@@ -175,8 +176,8 @@ A pane's `READY <sha>` puts it in the queue. Take them one by one:
    If bytes differ, measure, don't eyeball: per image, the maximum per-pixel difference and the share of pixels
    above a threshold (ffmpeg `blend=difference` + `signalstats`). In the pilot, 13 of 132 "changed" shots were
    1/255 antialiasing and a video frame, which only a measurement could show.
-4. **Independent review** with the strict prompt ([template](templates/review.md)): Codex if it's installed, else a
-   fresh Claude subagent with the same prompt (a different model catches more; a fresh context still helps). Always for a branch the
+4. **Independent review** with the strict prompt ([template](templates/review.md)): the reviewer `HARNESS_REVIEW`
+   names; by default Codex if it's installed, else a fresh Claude subagent with the same prompt (a different model catches more; a fresh context still helps). Always for a branch the
    lead will merge itself; for others when it's more than a few lines of code. After fixes, re-review as
    `templates/review.md` says (at most one re-review per item).
 5. **Visual critique** (an image-only subagent) when the change is visual and important.

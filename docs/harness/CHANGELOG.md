@@ -4,6 +4,11 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.18 (2026-12-08)
+
+- `HARNESS_REVIEW` in `.harness.conf` picks the independent reviewer: `claude` (a fresh subagent), `codex`, or
+  empty (Codex if it's installed, as before). The DS set Codex to "only when asked" (YZ, 2026-12-07).
+
 ## 4.17.1 (2026-12-07)
 
 From the DS run `ds-hover-plates`:
