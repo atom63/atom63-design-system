@@ -7,15 +7,11 @@
  * components work with no [data-a63-brand] set. `auto` maps the ramp onto --color-auto-50..950, which the
  * personalization controller writes from the wallpaper at runtime, with a blue fallback.
  * The primary action derived from the ramp lives in brand.css.
- *
- * Deprecated: the old values b1..b6 (blue, orange, green, pink, violet, rose in that order) still select
- * the same ramps through the selector lists below; they are removed in the next release.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
   :root,
-  [data-a63-brand='blue'],
-  [data-a63-brand='b1'] {
+  [data-a63-brand='blue'] {
     --a63-brand-50: var(--color-brand-blue-50);
     --a63-brand-100: var(--color-brand-blue-100);
     --a63-brand-200: var(--color-brand-blue-200);
@@ -29,8 +25,7 @@
     --a63-brand-950: var(--color-brand-blue-950);
   }
 
-  [data-a63-brand='orange'],
-  [data-a63-brand='b2'] {
+  [data-a63-brand='orange'] {
     --a63-brand-50: var(--color-brand-orange-50);
     --a63-brand-100: var(--color-brand-orange-100);
     --a63-brand-200: var(--color-brand-orange-200);
@@ -44,8 +39,7 @@
     --a63-brand-950: var(--color-brand-orange-950);
   }
 
-  [data-a63-brand='green'],
-  [data-a63-brand='b3'] {
+  [data-a63-brand='green'] {
     --a63-brand-50: var(--color-brand-green-50);
     --a63-brand-100: var(--color-brand-green-100);
     --a63-brand-200: var(--color-brand-green-200);
@@ -59,8 +53,7 @@
     --a63-brand-950: var(--color-brand-green-950);
   }
 
-  [data-a63-brand='pink'],
-  [data-a63-brand='b4'] {
+  [data-a63-brand='pink'] {
     --a63-brand-50: var(--color-brand-pink-50);
     --a63-brand-100: var(--color-brand-pink-100);
     --a63-brand-200: var(--color-brand-pink-200);
@@ -74,8 +67,7 @@
     --a63-brand-950: var(--color-brand-pink-950);
   }
 
-  [data-a63-brand='violet'],
-  [data-a63-brand='b5'] {
+  [data-a63-brand='violet'] {
     --a63-brand-50: var(--color-brand-violet-50);
     --a63-brand-100: var(--color-brand-violet-100);
     --a63-brand-200: var(--color-brand-violet-200);
@@ -89,8 +81,7 @@
     --a63-brand-950: var(--color-brand-violet-950);
   }
 
-  [data-a63-brand='rose'],
-  [data-a63-brand='b6'] {
+  [data-a63-brand='rose'] {
     --a63-brand-50: var(--color-brand-rose-50);
     --a63-brand-100: var(--color-brand-rose-100);
     --a63-brand-200: var(--color-brand-rose-200);

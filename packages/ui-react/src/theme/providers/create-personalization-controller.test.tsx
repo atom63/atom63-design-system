@@ -109,27 +109,6 @@ describe('createPersonalizationController', () => {
     expect([stored.brand, stored.surface]).toEqual(['orange', 'slate'])
   })
 
-  it('reads old ids in the default state and the setters as the color names', async () => {
-    let controller: ReturnType<typeof usePersonalization> | undefined
-    const { PersonalizationProvider, usePersonalization } = createPersonalizationController({
-      storageKey: STORAGE_KEY,
-      defaultState: { ...DEFAULT_STATE, brand: 'b5', surface: 'n4' },
-    })
-    function Probe() {
-      controller = usePersonalization()
-      return null
-    }
-    render(
-      <PersonalizationProvider>
-        <Probe />
-      </PersonalizationProvider>
-    )
-    expect([controller?.state.brand, controller?.state.surface]).toEqual(['violet', 'sage'])
-    act(() => controller?.setBrand('b6'))
-    act(() => controller?.setSurface('n1'))
-    expect([controller?.state.brand, controller?.state.surface]).toEqual(['rose', 'gray'])
-  })
-
   it('setters update state, attributes, and storage', async () => {
     let controller: ReturnType<typeof usePersonalization> | undefined
     const { PersonalizationProvider, usePersonalization } = createPersonalizationController({

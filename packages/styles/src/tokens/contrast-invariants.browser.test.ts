@@ -872,8 +872,7 @@ describe('contrast invariants: the domain', () => {
       for (const [, axis, value] of (e.scope ?? '').matchAll(
         /data-a63-([a-z-]+)(?:=["']?([a-z0-9-]+))?/g
       ))
-        // The deprecated b1–b6 / n1–n6 selectors alias the color names one for one.
-        if (!/^[bn][1-6]$/.test(value ?? '')) (axes[axis!] ??= new Set()).add(value ?? '')
+        (axes[axis!] ??= new Set()).add(value ?? '')
     const declared = Object.fromEntries(
       Object.entries(axes).map(([axis, values]) => [axis, [...values].filter(Boolean).sort()])
     )

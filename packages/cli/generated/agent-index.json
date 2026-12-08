@@ -12694,7 +12694,7 @@
   {
    "area": "docs",
    "label": "Personalization",
-   "markdown": "# Personalization\n\nPersonalization is not a theme picker bolted onto the UI. It is the shape of the foundation: independent axes stamped as `data-a63-*` attributes (plus one scalar tint token), resolving through one semantic `--a63-*` layer.\n\n## Axes, not presets\n\nPresets demo well and compose badly. The moment someone wants Aqua material with a different neutral family and sharper radius, a preset model becomes a matrix of one-offs.\n\nATOM63 uses axes instead. Each axis owns a distinct slice of the system. CSS-backed component recipes inherit the resolved tokens instead of branching on axis values; `iconTheme` is the explicit React-consumed exception.\n\nThe live registry lives in `@atom63/ui-foundation` → `personalizationAxes`. The table below mirrors it:\n\n| Axis | Values | Applied as | Owns |\n|------|--------|------------|------|\n| Design language | `web` · `ios` | `data-a63-design-language` | Control proportions and interaction feedback. |\n| Mode | `light` · `dark` · `system` | `.light` / `.dark` + `data-a63-mode` | Light/dark semantic color resolution. |\n| Theme | `modern` · `aqua` · `retro` · `terminal` | `data-a63-theme` | Material values: gloss, shadow, bevel, texture, blur. |\n| Brand | `auto` · `blue` · `orange` · `green` · `pink` · `violet` · `rose` | `data-a63-brand` | Primary tonal ramp and focus color. |\n| Surface | `gray` · `mauve` · `slate` · `sage` · `olive` · `sand` | `data-a63-surface` | Neutral surface palette. |\n| Surface tint | `0%`–`100%` | `--a63-surface-tint` | Continuous brand bend on semantic surfaces. |\n| Type scale | `compact` · `normal` · `comfortable` · `large` | `data-a63-type-scale` | Global typographic scale. |\n| Radius | `none` · `subtle` · `default` · `round` | `data-a63-radius` | Corner multiplier across the radius ramp. |\n| Font | `sans` · `serif` · `mono` · `pixel` | `data-a63-font` | Active type personality. |\n| Input | `touch` · `pointer` · `keyboard` | `data-a63-input` | Hit target ergonomics. |\n| Density | `compact` · `comfortable` | `data-a63-density` | Spacing rhythm and proportional control sizing. |\n| OS | `macos` · `windows` | `data-a63-os` | Shell chrome and platform framing. |\n| Icon theme | `realistic` · `color` · `neutral` · `primary` | `data-a63-icon-theme` | Icon rendering style (React-consumed). |\n\nBrand and surface took color names in place of `b1`–`b6` and `n1`–`n6` (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage, n5 olive, n6 sand). The old values and the old primitives (`--color-b1-500`, `--color-n1-light-3`) are deprecated aliases for one release, and a stored state with an old value loads as the new name; they are removed in the next release.\n\n`UIProvider` stamps design language, mode, theme, brand, input, density, and surface when those props are supplied. `applyPersonalization` / `PersonalizationController` stamps mode, theme, brand, surface, tint, type scale, radius, font, OS, and icon theme. Together they cover every live axis; neither stamper resets dimensions it does not own. The contract is attributes (or one scalar) in, tokens out.\n\nTo check a value from a URL, a cookie or a server before applying it, `PERSONALIZATION_AXES` lists every value each axis accepts, and `parsePersonalization(input, defaults)` keeps only the valid ones and takes the rest from `defaults` (a string is parsed as JSON first). The personalization controller reads its stored state through it, so a value an older or newer release saved never reaches the page.\n\n```tsx\nimport { PERSONALIZATION_AXES, applyPersonalization, parsePersonalization } from '@atom63/ui-react/theme'\n\nconst state = parsePersonalization(cookies.get('appearance'), defaultState)\napplyPersonalization(state, document.documentElement)\nPERSONALIZATION_AXES.theme // ['modern', 'aqua', 'retro', 'terminal']\n```\n\nRuntime availability and implementation completeness answer different questions: an axis can be stampable while one of its owned token groups is still expanding. The live registry in `packages/ui-foundation/src/axes.ts` is the source of truth for that implementation metadata; public documentation describes the stable contract rather than duplicating the internal backlog.\n\n## Density\n\nDensity sets one number, the space unit (`--a63-space-unit`): 4px when comfortable, 3.5px when compact. The space steps, gaps, paddings, row padding and control heights are all built on it, so compact scales them once, by 0.875: a 32px control becomes 28px and a 16px gap 14px. Control heights and row padding round to whole pixels, so a 36px control becomes 32px rather than 31.5px. Text keeps its size; the type scale axis owns that.\n\nIt works the same on `<html>` and on a nested scope. Every token built on the unit is declared again on `[data-a63-density]`, so `<UIProvider density=\"compact\">` around one region recomputes them there, and a design-language or phone scope keeps its own height ramp at the compact unit.\n\nDensity is also a product choice, not only a user preference. Use compact for dense product screens, where rows of data are scanned and acted on: tables, inboxes, issue trackers, admin dashboards and file lists.\n\n```tsx\nimport { UIProvider } from '@atom63/ui-react'\n\n<UIProvider density=\"compact\">\n  {/* the table, inbox or list */}\n</UIProvider>\n```\n\nFor a whole app, set `data-a63-density=\"compact\"` on `<html>`. `atom63 build` suggests it for these screens.\n\n## One semantic layer\n\nThe rule is deliberately small:\n\n> Axes set attributes. The cascade resolves `--a63-*`. Components read `--a63-*`.\n\nThat means no component writes `--primary`, `--background`, or raw `--surface-*` values inline to express personalization. Those names are either compatibility aliases or palette primitives; writing them directly freezes a value at the wrong layer.\n\n## Why surface tint is continuous\n\nBrand and surface are separate axes because color personality has two jobs: accent and neutrality. `data-a63-brand` chooses the accent ramp. `data-a63-surface` chooses the neutral family. `--a63-surface-tint` bends the semantic surfaces toward the brand hue without generating a bespoke palette for every tint value.\n\nThe implementation mixes a small set of semantic surface and border roles rather than every raw ramp stop. That is the practical tradeoff: fewer computed colors, more predictable UI, and enough expressiveness for product-level personalization.\n\n## Plate scopes: a palette from a picture\n\nAn art landing page or a portfolio project takes its palette from its main picture, the plate. `pnpm plate:palette <image> --id <plate-id> --out <file.css>` reads the plate in headless Chromium, picks three roles (the page tone from the calm area where the headline sits, `--safe-area top` by default; the deep ink on the far side of it; the most chromatic cluster as the accent), checks WCAG AA, and writes one stylesheet for `[data-a63-plate='<plate-id>']`. It moves the ink and the secondary text along lightness until they pass, and refuses, writing nothing, when the primary action on the page tone or the text on that action fails.\n\n```html\n<link rel=\"stylesheet\" href=\"/plates/plate-01.css\" />\n<main data-a63-plate=\"plate-01\" data-a63-brand=\"auto\">\n  …\n  <section data-a63-mode=\"dark\">the dark band: page tone and ink swap</section>\n</main>\n```\n\nThe stylesheet stays inside the semantic layer. It writes the accent's ramp to `--color-auto-50…950`, which `data-a63-brand=\"auto\"` maps onto the brand ramp, so the primary action and every role derived from the ramp recompute on the scope like any nested `[data-a63-brand]`. It overrides only `--a63-surface-page`, `--a63-text-primary` and `--a63-text-secondary`, keyed to the `--a63-if-light` / `--a63-if-dark` switch of the nearest mode scope, so a nested `[data-a63-mode=\"dark\"]` section takes the ink as its surface and the page tone as its text. Everything else (panels, borders, status colours) stays on the theme's neutrals. Set the mode the script suggests on the scope or an ancestor. A plate with no chromatic cluster keeps the theme brand; drop `data-a63-brand=\"auto\"` then.\n\n## OS is not a theme\n\nTheme is material character. OS is platform structure. I split them because \"Windows\" should not imply one permanent visual skin, and \"Terminal\" should not dictate where caption controls live.\n\nThis lets OS63 compose coordinates such as `theme=terminal` with `os=macos`, or `theme=aqua` with `os=windows`, without inventing new theme names.\n\nRadius, type scale, and font are also **not** theme — they are independent appearance axes so you can keep Aqua material while sharpening corners or enlarging type.\n\n## What this enables\n\n- A subtree can override one axis without resetting the others.\n- Theme work can happen in CSS without React conditionals.\n- Agents can reason from the axis table instead of guessing local conventions.\n- Public docs can explain the architecture at the same level the code enforces it.",
+   "markdown": "# Personalization\n\nPersonalization is not a theme picker bolted onto the UI. It is the shape of the foundation: independent axes stamped as `data-a63-*` attributes (plus one scalar tint token), resolving through one semantic `--a63-*` layer.\n\n## Axes, not presets\n\nPresets demo well and compose badly. The moment someone wants Aqua material with a different neutral family and sharper radius, a preset model becomes a matrix of one-offs.\n\nATOM63 uses axes instead. Each axis owns a distinct slice of the system. CSS-backed component recipes inherit the resolved tokens instead of branching on axis values; `iconTheme` is the explicit React-consumed exception.\n\nThe live registry lives in `@atom63/ui-foundation` → `personalizationAxes`. The table below mirrors it:\n\n| Axis | Values | Applied as | Owns |\n|------|--------|------------|------|\n| Design language | `web` · `ios` | `data-a63-design-language` | Control proportions and interaction feedback. |\n| Mode | `light` · `dark` · `system` | `.light` / `.dark` + `data-a63-mode` | Light/dark semantic color resolution. |\n| Theme | `modern` · `aqua` · `retro` · `terminal` | `data-a63-theme` | Material values: gloss, shadow, bevel, texture, blur. |\n| Brand | `auto` · `blue` · `orange` · `green` · `pink` · `violet` · `rose` | `data-a63-brand` | Primary tonal ramp and focus color. |\n| Surface | `gray` · `mauve` · `slate` · `sage` · `olive` · `sand` | `data-a63-surface` | Neutral surface palette. |\n| Surface tint | `0%`–`100%` | `--a63-surface-tint` | Continuous brand bend on semantic surfaces. |\n| Type scale | `compact` · `normal` · `comfortable` · `large` | `data-a63-type-scale` | Global typographic scale. |\n| Radius | `none` · `subtle` · `default` · `round` | `data-a63-radius` | Corner multiplier across the radius ramp. |\n| Font | `sans` · `serif` · `mono` · `pixel` | `data-a63-font` | Active type personality. |\n| Input | `touch` · `pointer` · `keyboard` | `data-a63-input` | Hit target ergonomics. |\n| Density | `compact` · `comfortable` | `data-a63-density` | Spacing rhythm and proportional control sizing. |\n| OS | `macos` · `windows` | `data-a63-os` | Shell chrome and platform framing. |\n| Icon theme | `realistic` · `color` · `neutral` · `primary` | `data-a63-icon-theme` | Icon rendering style (React-consumed). |\n\nBrand and surface took color names in place of `b1`–`b6` and `n1`–`n6` (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage, n5 olive, n6 sand). The old values and the old primitives (`--color-b1-500`, `--color-n1-light-3`) are removed. A stored state with an old value still loads as the new name: `parsePersonalization` maps it, and `withColorNames` does the same for a state you read yourself.\n\n`UIProvider` stamps design language, mode, theme, brand, input, density, and surface when those props are supplied. `applyPersonalization` / `PersonalizationController` stamps mode, theme, brand, surface, tint, type scale, radius, font, OS, and icon theme. Together they cover every live axis; neither stamper resets dimensions it does not own. The contract is attributes (or one scalar) in, tokens out.\n\nTo check a value from a URL, a cookie or a server before applying it, `PERSONALIZATION_AXES` lists every value each axis accepts, and `parsePersonalization(input, defaults)` keeps only the valid ones and takes the rest from `defaults` (a string is parsed as JSON first). The personalization controller reads its stored state through it, so a value an older or newer release saved never reaches the page.\n\n```tsx\nimport { PERSONALIZATION_AXES, applyPersonalization, parsePersonalization } from '@atom63/ui-react/theme'\n\nconst state = parsePersonalization(cookies.get('appearance'), defaultState)\napplyPersonalization(state, document.documentElement)\nPERSONALIZATION_AXES.theme // ['modern', 'aqua', 'retro', 'terminal']\n```\n\nRuntime availability and implementation completeness answer different questions: an axis can be stampable while one of its owned token groups is still expanding. The live registry in `packages/ui-foundation/src/axes.ts` is the source of truth for that implementation metadata; public documentation describes the stable contract rather than duplicating the internal backlog.\n\n## Density\n\nDensity sets one number, the space unit (`--a63-space-unit`): 4px when comfortable, 3.5px when compact. The space steps, gaps, paddings, row padding and control heights are all built on it, so compact scales them once, by 0.875: a 32px control becomes 28px and a 16px gap 14px. Control heights and row padding round to whole pixels, so a 36px control becomes 32px rather than 31.5px. Text keeps its size; the type scale axis owns that.\n\nIt works the same on `<html>` and on a nested scope. Every token built on the unit is declared again on `[data-a63-density]`, so `<UIProvider density=\"compact\">` around one region recomputes them there, and a design-language or phone scope keeps its own height ramp at the compact unit.\n\nDensity is also a product choice, not only a user preference. Use compact for dense product screens, where rows of data are scanned and acted on: tables, inboxes, issue trackers, admin dashboards and file lists.\n\n```tsx\nimport { UIProvider } from '@atom63/ui-react'\n\n<UIProvider density=\"compact\">\n  {/* the table, inbox or list */}\n</UIProvider>\n```\n\nFor a whole app, set `data-a63-density=\"compact\"` on `<html>`. `atom63 build` suggests it for these screens.\n\n## One semantic layer\n\nThe rule is deliberately small:\n\n> Axes set attributes. The cascade resolves `--a63-*`. Components read `--a63-*`.\n\nThat means no component writes `--primary`, `--background`, or raw `--surface-*` values inline to express personalization. Those names are either compatibility aliases or palette primitives; writing them directly freezes a value at the wrong layer.\n\n## Why surface tint is continuous\n\nBrand and surface are separate axes because color personality has two jobs: accent and neutrality. `data-a63-brand` chooses the accent ramp. `data-a63-surface` chooses the neutral family. `--a63-surface-tint` bends the semantic surfaces toward the brand hue without generating a bespoke palette for every tint value.\n\nThe implementation mixes a small set of semantic surface and border roles rather than every raw ramp stop. That is the practical tradeoff: fewer computed colors, more predictable UI, and enough expressiveness for product-level personalization.\n\n## Plate scopes: a palette from a picture\n\nAn art landing page or a portfolio project takes its palette from its main picture, the plate. `pnpm plate:palette <image> --id <plate-id> --out <file.css>` reads the plate in headless Chromium, picks three roles (the page tone from the calm area where the headline sits, `--safe-area top` by default; the deep ink on the far side of it; the most chromatic cluster as the accent), checks WCAG AA, and writes one stylesheet for `[data-a63-plate='<plate-id>']`. It moves the ink and the secondary text along lightness until they pass, and refuses, writing nothing, when the primary action on the page tone or the text on that action fails.\n\n```html\n<link rel=\"stylesheet\" href=\"/plates/plate-01.css\" />\n<main data-a63-plate=\"plate-01\" data-a63-brand=\"auto\">\n  …\n  <section data-a63-mode=\"dark\">the dark band: page tone and ink swap</section>\n</main>\n```\n\nThe stylesheet stays inside the semantic layer. It writes the accent's ramp to `--color-auto-50…950`, which `data-a63-brand=\"auto\"` maps onto the brand ramp, so the primary action and every role derived from the ramp recompute on the scope like any nested `[data-a63-brand]`. It overrides only `--a63-surface-page`, `--a63-text-primary` and `--a63-text-secondary`, keyed to the `--a63-if-light` / `--a63-if-dark` switch of the nearest mode scope, so a nested `[data-a63-mode=\"dark\"]` section takes the ink as its surface and the page tone as its text. Everything else (panels, borders, status colours) stays on the theme's neutrals. Set the mode the script suggests on the scope or an ancestor. A plate with no chromatic cluster keeps the theme brand; drop `data-a63-brand=\"auto\"` then.\n\n## OS is not a theme\n\nTheme is material character. OS is platform structure. I split them because \"Windows\" should not imply one permanent visual skin, and \"Terminal\" should not dictate where caption controls live.\n\nThis lets OS63 compose coordinates such as `theme=terminal` with `os=macos`, or `theme=aqua` with `os=windows`, without inventing new theme names.\n\nRadius, type scale, and font are also **not** theme — they are independent appearance axes so you can keep Aqua material while sharpening corners or enlarging type.\n\n## What this enables\n\n- A subtree can override one axis without resetting the others.\n- Theme work can happen in CSS without React conditionals.\n- Agents can reason from the axis table instead of guessing local conventions.\n- Public docs can explain the architecture at the same level the code enforces it.",
    "route": "/docs/personalization",
    "slug": "foundation-personalization"
   },
@@ -14279,7 +14279,7 @@
      "value": "var(--a63-brand-600)"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--a63-brand-700)"
     }
    ]
@@ -14312,7 +14312,7 @@
      "value": "var(--a63-brand-700)"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--a63-brand-800)"
     }
    ]
@@ -15357,7 +15357,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-100)"
     },
     {
@@ -15365,23 +15365,23 @@
      "value": "var(--color-auto-100, var(--color-brand-blue-100))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-100)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-100)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-100)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-100)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-100)"
     }
    ]
@@ -15397,7 +15397,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-200)"
     },
     {
@@ -15405,23 +15405,23 @@
      "value": "var(--color-auto-200, var(--color-brand-blue-200))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-200)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-200)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-200)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-200)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-200)"
     }
    ]
@@ -15437,7 +15437,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-300)"
     },
     {
@@ -15445,23 +15445,23 @@
      "value": "var(--color-auto-300, var(--color-brand-blue-300))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-300)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-300)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-300)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-300)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-300)"
     }
    ]
@@ -15477,7 +15477,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-400)"
     },
     {
@@ -15485,23 +15485,23 @@
      "value": "var(--color-auto-400, var(--color-brand-blue-400))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-400)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-400)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-400)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-400)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-400)"
     }
    ]
@@ -15517,7 +15517,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-50)"
     },
     {
@@ -15525,23 +15525,23 @@
      "value": "var(--color-auto-50, var(--color-brand-blue-50))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-50)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-50)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-50)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-50)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-50)"
     }
    ]
@@ -15557,7 +15557,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-500)"
     },
     {
@@ -15565,23 +15565,23 @@
      "value": "var(--color-auto-500, var(--color-brand-blue-500))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-500)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-500)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-500)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-500)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-500)"
     }
    ]
@@ -15597,7 +15597,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-600)"
     },
     {
@@ -15605,23 +15605,23 @@
      "value": "var(--color-auto-600, var(--color-brand-blue-600))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-600)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-600)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-600)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-600)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-600)"
     }
    ]
@@ -15637,7 +15637,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-700)"
     },
     {
@@ -15645,23 +15645,23 @@
      "value": "var(--color-auto-700, var(--color-brand-blue-700))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-700)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-700)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-700)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-700)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-700)"
     }
    ]
@@ -15677,7 +15677,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-800)"
     },
     {
@@ -15685,23 +15685,23 @@
      "value": "var(--color-auto-800, var(--color-brand-blue-800))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-800)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-800)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-800)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-800)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-800)"
     }
    ]
@@ -15717,7 +15717,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-900)"
     },
     {
@@ -15725,23 +15725,23 @@
      "value": "var(--color-auto-900, var(--color-brand-blue-900))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-900)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-900)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-900)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-900)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-900)"
     }
    ]
@@ -15757,7 +15757,7 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']",
+     "scope": ":root, [data-a63-brand='blue']",
      "value": "var(--color-brand-blue-950)"
     },
     {
@@ -15765,23 +15765,23 @@
      "value": "var(--color-auto-950, var(--color-brand-blue-950))"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--color-brand-green-950)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--color-brand-orange-950)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--color-brand-pink-950)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--color-brand-rose-950)"
     },
     {
-     "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']",
+     "scope": "[data-a63-brand='violet']",
      "value": "var(--color-brand-violet-950)"
     }
    ]
@@ -15798,19 +15798,19 @@
      "value": "var(--a63-brand-600)"
     },
     {
-     "scope": "[data-a63-brand='green'], [data-a63-brand='b3']",
+     "scope": "[data-a63-brand='green']",
      "value": "var(--a63-brand-700)"
     },
     {
-     "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']",
+     "scope": "[data-a63-brand='orange']",
      "value": "var(--a63-brand-700)"
     },
     {
-     "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']",
+     "scope": "[data-a63-brand='pink']",
      "value": "var(--a63-brand-700)"
     },
     {
-     "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']",
+     "scope": "[data-a63-brand='rose']",
      "value": "var(--a63-brand-700)"
     }
    ]
@@ -19073,27 +19073,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--surface-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--surface-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--surface-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--surface-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--surface-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--surface-dark-2)"
     }
    ]
@@ -24156,864 +24156,6 @@
    ]
   },
   {
-   "cssVar": "--color-b1-100",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-100)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-200",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-200)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-300",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-300)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-400",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-400)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-50",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-50)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-500",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-500)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-600",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-600)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-700",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-700)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-800",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-800)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-900",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-900)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b1-950",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-blue-950)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-100",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-100)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-200",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-200)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-300",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-300)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-400",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-400)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-50",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-50)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-500",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-500)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-600",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-600)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-700",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-700)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-800",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-800)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-900",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-900)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b2-950",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-orange-950)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-100",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-100)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-200",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-200)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-300",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-300)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-400",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-400)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-50",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-50)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-500",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-500)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-600",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-600)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-700",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-700)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-800",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-800)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-900",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-900)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b3-950",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-green-950)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-100",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-100)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-200",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-200)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-300",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-300)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-400",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-400)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-50",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-50)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-500",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-500)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-600",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-600)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-700",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-700)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-800",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-800)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-900",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-900)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b4-950",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-pink-950)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-100",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-100)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-200",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-200)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-300",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-300)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-400",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-400)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-50",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-50)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-500",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-500)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-600",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-600)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-700",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-700)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-800",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-800)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-900",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-900)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b5-950",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-violet-950)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-100",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-100)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-200",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-200)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-300",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-300)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-400",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-400)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-50",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-50)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-500",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-500)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-600",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-600)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-700",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-700)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-800",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-800)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-900",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-900)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-b6-950",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-brand-rose-950)"
-    }
-   ]
-  },
-  {
    "cssVar": "--color-black-0",
    "layer": "foundation",
    "tier": "internal",
@@ -27454,1878 +26596,6 @@
     {
      "scope": ":root",
      "value": "oklch(0.274 0.072 132.109)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-dark-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-dark-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n1-light-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-gray-light-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-dark-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-dark-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n2-light-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-mauve-light-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-dark-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-dark-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n3-light-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-slate-light-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-dark-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-dark-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n4-light-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sage-light-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-dark-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-dark-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n5-light-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-olive-light-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-dark-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-dark-9)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-1",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-1)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-10",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-10)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-11",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-11)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-12",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-12)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-2",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-2)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-3",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-3)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-4",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-4)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-5",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-5)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-6",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-6)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-7",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-7)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-8",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-8)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--color-n6-light-9",
-   "layer": "foundation",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "color",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--color-surface-sand-light-9)"
     }
    ]
   },
@@ -35194,27 +32464,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-1)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-1)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-1)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-1)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-1)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-1)"
     }
    ]
@@ -35227,27 +32497,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-10)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-10)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-10)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-10)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-10)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-10)"
     }
    ]
@@ -35260,27 +32530,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-11)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-11)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-11)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-11)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-11)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-11)"
     }
    ]
@@ -35293,27 +32563,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-12)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-12)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-12)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-12)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-12)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-12)"
     }
    ]
@@ -35326,27 +32596,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-2)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-2)"
     }
    ]
@@ -35359,27 +32629,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-3)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-3)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-3)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-3)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-3)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-3)"
     }
    ]
@@ -35392,27 +32662,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-4)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-4)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-4)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-4)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-4)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-4)"
     }
    ]
@@ -35425,27 +32695,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-5)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-5)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-5)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-5)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-5)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-5)"
     }
    ]
@@ -35458,27 +32728,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-6)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-6)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-6)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-6)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-6)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-6)"
     }
    ]
@@ -35491,27 +32761,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-7)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-7)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-7)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-7)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-7)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-7)"
     }
    ]
@@ -35524,27 +32794,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-8)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-8)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-8)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-8)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-8)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-8)"
     }
    ]
@@ -35557,27 +32827,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-dark-9)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-dark-9)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-dark-9)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-dark-9)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-dark-9)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-dark-9)"
     }
    ]
@@ -35590,27 +32860,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-1)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-1)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-1)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-1)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-1)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-1)"
     }
    ]
@@ -35623,27 +32893,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-10)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-10)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-10)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-10)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-10)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-10)"
     }
    ]
@@ -35656,27 +32926,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-11)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-11)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-11)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-11)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-11)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-11)"
     }
    ]
@@ -35689,27 +32959,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-12)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-12)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-12)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-12)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-12)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-12)"
     }
    ]
@@ -35722,27 +32992,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-2)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-2)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-2)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-2)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-2)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-2)"
     }
    ]
@@ -35755,27 +33025,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-3)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-3)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-3)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-3)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-3)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-3)"
     }
    ]
@@ -35788,27 +33058,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-4)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-4)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-4)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-4)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-4)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-4)"
     }
    ]
@@ -35821,27 +33091,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-5)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-5)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-5)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-5)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-5)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-5)"
     }
    ]
@@ -35854,27 +33124,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-6)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-6)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-6)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-6)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-6)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-6)"
     }
    ]
@@ -35887,27 +33157,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-7)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-7)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-7)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-7)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-7)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-7)"
     }
    ]
@@ -35920,27 +33190,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-8)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-8)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-8)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-8)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-8)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-8)"
     }
    ]
@@ -35953,27 +33223,27 @@
    "type": "color",
    "values": [
     {
-     "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']",
+     "scope": ":root, [data-a63-surface='gray']",
      "value": "var(--color-surface-gray-light-9)"
     },
     {
-     "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']",
+     "scope": "[data-a63-surface='mauve']",
      "value": "var(--color-surface-mauve-light-9)"
     },
     {
-     "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']",
+     "scope": "[data-a63-surface='olive']",
      "value": "var(--color-surface-olive-light-9)"
     },
     {
-     "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']",
+     "scope": "[data-a63-surface='sage']",
      "value": "var(--color-surface-sage-light-9)"
     },
     {
-     "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']",
+     "scope": "[data-a63-surface='sand']",
      "value": "var(--color-surface-sand-light-9)"
     },
     {
-     "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']",
+     "scope": "[data-a63-surface='slate']",
      "value": "var(--color-surface-slate-light-9)"
     }
    ]

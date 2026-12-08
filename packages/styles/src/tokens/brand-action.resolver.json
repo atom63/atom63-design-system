@@ -151,10 +151,10 @@
     "io.atom63.css": {
       "attribute": "data-a63-brand",
       "selectors": {
-        "green": "[data-a63-brand='green'],\n[data-a63-brand='b3']",
-        "orange": "[data-a63-brand='orange'],\n[data-a63-brand='b2']",
-        "pink": "[data-a63-brand='pink'],\n[data-a63-brand='b4']",
-        "rose": "[data-a63-brand='rose'],\n[data-a63-brand='b6']"
+        "green": "[data-a63-brand='green']",
+        "orange": "[data-a63-brand='orange']",
+        "pink": "[data-a63-brand='pink']",
+        "rose": "[data-a63-brand='rose']"
       }
     }
   }

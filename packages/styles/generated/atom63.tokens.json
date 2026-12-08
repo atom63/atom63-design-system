@@ -64,8 +64,8 @@
   ],
   "summary": {
     "sourceFiles": 59,
-    "declarations": 2578,
-    "uniqueCssVariables": 1447,
+    "declarations": 2368,
+    "uniqueCssVariables": 1237,
     "publicCssVariables": 176
   },
   "publicTier": {
@@ -1558,7 +1558,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--a63-brand-700"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-action-primary-foreground",
@@ -1594,7 +1594,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-brand-800"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-action-primary-text-shadow",
@@ -3438,7 +3438,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-100"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-100",
@@ -3462,7 +3462,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-100"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-100",
@@ -3474,7 +3474,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-100"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-100",
@@ -3486,7 +3486,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-100"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-100",
@@ -3498,7 +3498,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-100"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-100",
@@ -3510,7 +3510,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-100"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-200",
@@ -3522,7 +3522,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-200"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-200",
@@ -3546,7 +3546,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-200"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-200",
@@ -3558,7 +3558,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-200"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-200",
@@ -3570,7 +3570,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-200"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-200",
@@ -3582,7 +3582,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-200"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-200",
@@ -3594,7 +3594,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-200"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-300",
@@ -3606,7 +3606,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-300"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-300",
@@ -3630,7 +3630,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-300"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-300",
@@ -3642,7 +3642,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-300"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-300",
@@ -3654,7 +3654,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-300"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-300",
@@ -3666,7 +3666,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-300"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-300",
@@ -3678,7 +3678,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-300"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-400",
@@ -3690,7 +3690,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-400"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-400",
@@ -3714,7 +3714,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-400"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-400",
@@ -3726,7 +3726,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-400"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-400",
@@ -3738,7 +3738,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-400"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-400",
@@ -3750,7 +3750,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-400"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-400",
@@ -3762,7 +3762,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-400"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-50",
@@ -3774,7 +3774,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-50"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-50",
@@ -3798,7 +3798,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-50"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-50",
@@ -3810,7 +3810,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-50"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-50",
@@ -3822,7 +3822,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-50"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-50",
@@ -3834,7 +3834,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-50"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-50",
@@ -3846,7 +3846,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-50"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-500",
@@ -3858,7 +3858,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-500"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-500",
@@ -3882,7 +3882,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-500"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-500",
@@ -3894,7 +3894,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-500"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-500",
@@ -3906,7 +3906,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-500"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-500",
@@ -3918,7 +3918,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-500"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-500",
@@ -3930,7 +3930,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-500"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-600",
@@ -3942,7 +3942,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-600"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-600",
@@ -3966,7 +3966,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-600"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-600",
@@ -3978,7 +3978,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-600"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-600",
@@ -3990,7 +3990,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-600"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-600",
@@ -4002,7 +4002,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-600"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-600",
@@ -4014,7 +4014,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-600"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-700",
@@ -4026,7 +4026,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-700"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-700",
@@ -4050,7 +4050,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-700"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-700",
@@ -4062,7 +4062,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-700"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-700",
@@ -4074,7 +4074,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-700"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-700",
@@ -4086,7 +4086,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-700"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-700",
@@ -4098,7 +4098,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-700"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-800",
@@ -4110,7 +4110,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-800"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-800",
@@ -4134,7 +4134,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-800"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-800",
@@ -4146,7 +4146,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-800"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-800",
@@ -4158,7 +4158,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-800"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-800",
@@ -4170,7 +4170,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-800"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-800",
@@ -4182,7 +4182,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-800"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-900",
@@ -4194,7 +4194,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-900"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-900",
@@ -4218,7 +4218,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-900"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-900",
@@ -4230,7 +4230,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-900"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-900",
@@ -4242,7 +4242,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-900"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-900",
@@ -4254,7 +4254,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-900"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-900",
@@ -4266,7 +4266,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-900"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-950",
@@ -4278,7 +4278,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-blue-950"],
-      "scope": ":root, [data-a63-brand='blue'], [data-a63-brand='b1']"
+      "scope": ":root, [data-a63-brand='blue']"
     },
     {
       "name": "a63-brand-950",
@@ -4302,7 +4302,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-green-950"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-950",
@@ -4314,7 +4314,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-orange-950"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-950",
@@ -4326,7 +4326,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-pink-950"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-950",
@@ -4338,7 +4338,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-rose-950"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-brand-950",
@@ -4350,7 +4350,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--color-brand-violet-950"],
-      "scope": "[data-a63-brand='violet'], [data-a63-brand='b5']"
+      "scope": "[data-a63-brand='violet']"
     },
     {
       "name": "a63-brand-text",
@@ -4374,7 +4374,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-brand-700"],
-      "scope": "[data-a63-brand='green'], [data-a63-brand='b3']"
+      "scope": "[data-a63-brand='green']"
     },
     {
       "name": "a63-brand-text",
@@ -4386,7 +4386,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-brand-700"],
-      "scope": "[data-a63-brand='orange'], [data-a63-brand='b2']"
+      "scope": "[data-a63-brand='orange']"
     },
     {
       "name": "a63-brand-text",
@@ -4398,7 +4398,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-brand-700"],
-      "scope": "[data-a63-brand='pink'], [data-a63-brand='b4']"
+      "scope": "[data-a63-brand='pink']"
     },
     {
       "name": "a63-brand-text",
@@ -4410,7 +4410,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-brand-700"],
-      "scope": "[data-a63-brand='rose'], [data-a63-brand='b6']"
+      "scope": "[data-a63-brand='rose']"
     },
     {
       "name": "a63-category-amber",
@@ -8773,7 +8773,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--surface-dark-2"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "a63-media-surface",
@@ -8785,7 +8785,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--surface-dark-2"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "a63-media-surface",
@@ -8797,7 +8797,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--surface-dark-2"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "a63-media-surface",
@@ -8809,7 +8809,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--surface-dark-2"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "a63-media-surface",
@@ -8821,7 +8821,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--surface-dark-2"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "a63-media-surface",
@@ -8833,7 +8833,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--surface-dark-2"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "a63-menu-disabled-opacity",
@@ -16053,798 +16053,6 @@
       "scope": ":root"
     },
     {
-      "name": "color-b1-100",
-      "cssVar": "--color-b1-100",
-      "type": "color",
-      "value": "var(--color-brand-blue-100)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-100"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-200",
-      "cssVar": "--color-b1-200",
-      "type": "color",
-      "value": "var(--color-brand-blue-200)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-200"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-300",
-      "cssVar": "--color-b1-300",
-      "type": "color",
-      "value": "var(--color-brand-blue-300)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-300"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-400",
-      "cssVar": "--color-b1-400",
-      "type": "color",
-      "value": "var(--color-brand-blue-400)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-400"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-50",
-      "cssVar": "--color-b1-50",
-      "type": "color",
-      "value": "var(--color-brand-blue-50)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-50"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-500",
-      "cssVar": "--color-b1-500",
-      "type": "color",
-      "value": "var(--color-brand-blue-500)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-500"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-600",
-      "cssVar": "--color-b1-600",
-      "type": "color",
-      "value": "var(--color-brand-blue-600)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-600"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-700",
-      "cssVar": "--color-b1-700",
-      "type": "color",
-      "value": "var(--color-brand-blue-700)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-700"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-800",
-      "cssVar": "--color-b1-800",
-      "type": "color",
-      "value": "var(--color-brand-blue-800)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-800"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-900",
-      "cssVar": "--color-b1-900",
-      "type": "color",
-      "value": "var(--color-brand-blue-900)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-900"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b1-950",
-      "cssVar": "--color-b1-950",
-      "type": "color",
-      "value": "var(--color-brand-blue-950)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-blue-950"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-100",
-      "cssVar": "--color-b2-100",
-      "type": "color",
-      "value": "var(--color-brand-orange-100)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-100"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-200",
-      "cssVar": "--color-b2-200",
-      "type": "color",
-      "value": "var(--color-brand-orange-200)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-200"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-300",
-      "cssVar": "--color-b2-300",
-      "type": "color",
-      "value": "var(--color-brand-orange-300)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-300"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-400",
-      "cssVar": "--color-b2-400",
-      "type": "color",
-      "value": "var(--color-brand-orange-400)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-400"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-50",
-      "cssVar": "--color-b2-50",
-      "type": "color",
-      "value": "var(--color-brand-orange-50)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-50"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-500",
-      "cssVar": "--color-b2-500",
-      "type": "color",
-      "value": "var(--color-brand-orange-500)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-500"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-600",
-      "cssVar": "--color-b2-600",
-      "type": "color",
-      "value": "var(--color-brand-orange-600)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-600"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-700",
-      "cssVar": "--color-b2-700",
-      "type": "color",
-      "value": "var(--color-brand-orange-700)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-700"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-800",
-      "cssVar": "--color-b2-800",
-      "type": "color",
-      "value": "var(--color-brand-orange-800)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-800"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-900",
-      "cssVar": "--color-b2-900",
-      "type": "color",
-      "value": "var(--color-brand-orange-900)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-900"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b2-950",
-      "cssVar": "--color-b2-950",
-      "type": "color",
-      "value": "var(--color-brand-orange-950)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-orange-950"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-100",
-      "cssVar": "--color-b3-100",
-      "type": "color",
-      "value": "var(--color-brand-green-100)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-100"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-200",
-      "cssVar": "--color-b3-200",
-      "type": "color",
-      "value": "var(--color-brand-green-200)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-200"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-300",
-      "cssVar": "--color-b3-300",
-      "type": "color",
-      "value": "var(--color-brand-green-300)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-300"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-400",
-      "cssVar": "--color-b3-400",
-      "type": "color",
-      "value": "var(--color-brand-green-400)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-400"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-50",
-      "cssVar": "--color-b3-50",
-      "type": "color",
-      "value": "var(--color-brand-green-50)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-50"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-500",
-      "cssVar": "--color-b3-500",
-      "type": "color",
-      "value": "var(--color-brand-green-500)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-500"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-600",
-      "cssVar": "--color-b3-600",
-      "type": "color",
-      "value": "var(--color-brand-green-600)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-600"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-700",
-      "cssVar": "--color-b3-700",
-      "type": "color",
-      "value": "var(--color-brand-green-700)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-700"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-800",
-      "cssVar": "--color-b3-800",
-      "type": "color",
-      "value": "var(--color-brand-green-800)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-800"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-900",
-      "cssVar": "--color-b3-900",
-      "type": "color",
-      "value": "var(--color-brand-green-900)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-900"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b3-950",
-      "cssVar": "--color-b3-950",
-      "type": "color",
-      "value": "var(--color-brand-green-950)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-green-950"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-100",
-      "cssVar": "--color-b4-100",
-      "type": "color",
-      "value": "var(--color-brand-pink-100)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-100"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-200",
-      "cssVar": "--color-b4-200",
-      "type": "color",
-      "value": "var(--color-brand-pink-200)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-200"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-300",
-      "cssVar": "--color-b4-300",
-      "type": "color",
-      "value": "var(--color-brand-pink-300)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-300"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-400",
-      "cssVar": "--color-b4-400",
-      "type": "color",
-      "value": "var(--color-brand-pink-400)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-400"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-50",
-      "cssVar": "--color-b4-50",
-      "type": "color",
-      "value": "var(--color-brand-pink-50)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-50"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-500",
-      "cssVar": "--color-b4-500",
-      "type": "color",
-      "value": "var(--color-brand-pink-500)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-500"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-600",
-      "cssVar": "--color-b4-600",
-      "type": "color",
-      "value": "var(--color-brand-pink-600)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-600"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-700",
-      "cssVar": "--color-b4-700",
-      "type": "color",
-      "value": "var(--color-brand-pink-700)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-700"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-800",
-      "cssVar": "--color-b4-800",
-      "type": "color",
-      "value": "var(--color-brand-pink-800)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-800"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-900",
-      "cssVar": "--color-b4-900",
-      "type": "color",
-      "value": "var(--color-brand-pink-900)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-900"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b4-950",
-      "cssVar": "--color-b4-950",
-      "type": "color",
-      "value": "var(--color-brand-pink-950)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-pink-950"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-100",
-      "cssVar": "--color-b5-100",
-      "type": "color",
-      "value": "var(--color-brand-violet-100)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-100"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-200",
-      "cssVar": "--color-b5-200",
-      "type": "color",
-      "value": "var(--color-brand-violet-200)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-200"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-300",
-      "cssVar": "--color-b5-300",
-      "type": "color",
-      "value": "var(--color-brand-violet-300)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-300"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-400",
-      "cssVar": "--color-b5-400",
-      "type": "color",
-      "value": "var(--color-brand-violet-400)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-400"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-50",
-      "cssVar": "--color-b5-50",
-      "type": "color",
-      "value": "var(--color-brand-violet-50)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-50"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-500",
-      "cssVar": "--color-b5-500",
-      "type": "color",
-      "value": "var(--color-brand-violet-500)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-500"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-600",
-      "cssVar": "--color-b5-600",
-      "type": "color",
-      "value": "var(--color-brand-violet-600)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-600"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-700",
-      "cssVar": "--color-b5-700",
-      "type": "color",
-      "value": "var(--color-brand-violet-700)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-700"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-800",
-      "cssVar": "--color-b5-800",
-      "type": "color",
-      "value": "var(--color-brand-violet-800)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-800"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-900",
-      "cssVar": "--color-b5-900",
-      "type": "color",
-      "value": "var(--color-brand-violet-900)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-900"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b5-950",
-      "cssVar": "--color-b5-950",
-      "type": "color",
-      "value": "var(--color-brand-violet-950)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-violet-950"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-100",
-      "cssVar": "--color-b6-100",
-      "type": "color",
-      "value": "var(--color-brand-rose-100)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-100"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-200",
-      "cssVar": "--color-b6-200",
-      "type": "color",
-      "value": "var(--color-brand-rose-200)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-200"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-300",
-      "cssVar": "--color-b6-300",
-      "type": "color",
-      "value": "var(--color-brand-rose-300)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-300"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-400",
-      "cssVar": "--color-b6-400",
-      "type": "color",
-      "value": "var(--color-brand-rose-400)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-400"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-50",
-      "cssVar": "--color-b6-50",
-      "type": "color",
-      "value": "var(--color-brand-rose-50)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-50"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-500",
-      "cssVar": "--color-b6-500",
-      "type": "color",
-      "value": "var(--color-brand-rose-500)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-500"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-600",
-      "cssVar": "--color-b6-600",
-      "type": "color",
-      "value": "var(--color-brand-rose-600)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-600"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-700",
-      "cssVar": "--color-b6-700",
-      "type": "color",
-      "value": "var(--color-brand-rose-700)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-700"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-800",
-      "cssVar": "--color-b6-800",
-      "type": "color",
-      "value": "var(--color-brand-rose-800)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-800"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-900",
-      "cssVar": "--color-b6-900",
-      "type": "color",
-      "value": "var(--color-brand-rose-900)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-900"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-b6-950",
-      "cssVar": "--color-b6-950",
-      "type": "color",
-      "value": "var(--color-brand-rose-950)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-brand-rose-950"],
-      "scope": ":root"
-    },
-    {
       "name": "color-black-0",
       "cssVar": "--color-black-0",
       "type": "color",
@@ -18910,1734 +18118,6 @@
       "layer": "foundation",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-1",
-      "cssVar": "--color-n1-dark-1",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-10",
-      "cssVar": "--color-n1-dark-10",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-11",
-      "cssVar": "--color-n1-dark-11",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-12",
-      "cssVar": "--color-n1-dark-12",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-2",
-      "cssVar": "--color-n1-dark-2",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-3",
-      "cssVar": "--color-n1-dark-3",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-4",
-      "cssVar": "--color-n1-dark-4",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-5",
-      "cssVar": "--color-n1-dark-5",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-6",
-      "cssVar": "--color-n1-dark-6",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-7",
-      "cssVar": "--color-n1-dark-7",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-8",
-      "cssVar": "--color-n1-dark-8",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-dark-9",
-      "cssVar": "--color-n1-dark-9",
-      "type": "color",
-      "value": "var(--color-surface-gray-dark-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-dark-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-1",
-      "cssVar": "--color-n1-light-1",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-10",
-      "cssVar": "--color-n1-light-10",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-11",
-      "cssVar": "--color-n1-light-11",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-12",
-      "cssVar": "--color-n1-light-12",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-2",
-      "cssVar": "--color-n1-light-2",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-3",
-      "cssVar": "--color-n1-light-3",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-4",
-      "cssVar": "--color-n1-light-4",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-5",
-      "cssVar": "--color-n1-light-5",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-6",
-      "cssVar": "--color-n1-light-6",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-7",
-      "cssVar": "--color-n1-light-7",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-8",
-      "cssVar": "--color-n1-light-8",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n1-light-9",
-      "cssVar": "--color-n1-light-9",
-      "type": "color",
-      "value": "var(--color-surface-gray-light-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-gray-light-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-1",
-      "cssVar": "--color-n2-dark-1",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-10",
-      "cssVar": "--color-n2-dark-10",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-11",
-      "cssVar": "--color-n2-dark-11",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-12",
-      "cssVar": "--color-n2-dark-12",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-2",
-      "cssVar": "--color-n2-dark-2",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-3",
-      "cssVar": "--color-n2-dark-3",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-4",
-      "cssVar": "--color-n2-dark-4",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-5",
-      "cssVar": "--color-n2-dark-5",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-6",
-      "cssVar": "--color-n2-dark-6",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-7",
-      "cssVar": "--color-n2-dark-7",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-8",
-      "cssVar": "--color-n2-dark-8",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-dark-9",
-      "cssVar": "--color-n2-dark-9",
-      "type": "color",
-      "value": "var(--color-surface-mauve-dark-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-dark-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-1",
-      "cssVar": "--color-n2-light-1",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-10",
-      "cssVar": "--color-n2-light-10",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-11",
-      "cssVar": "--color-n2-light-11",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-12",
-      "cssVar": "--color-n2-light-12",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-2",
-      "cssVar": "--color-n2-light-2",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-3",
-      "cssVar": "--color-n2-light-3",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-4",
-      "cssVar": "--color-n2-light-4",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-5",
-      "cssVar": "--color-n2-light-5",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-6",
-      "cssVar": "--color-n2-light-6",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-7",
-      "cssVar": "--color-n2-light-7",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-8",
-      "cssVar": "--color-n2-light-8",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n2-light-9",
-      "cssVar": "--color-n2-light-9",
-      "type": "color",
-      "value": "var(--color-surface-mauve-light-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-mauve-light-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-1",
-      "cssVar": "--color-n3-dark-1",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-10",
-      "cssVar": "--color-n3-dark-10",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-11",
-      "cssVar": "--color-n3-dark-11",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-12",
-      "cssVar": "--color-n3-dark-12",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-2",
-      "cssVar": "--color-n3-dark-2",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-3",
-      "cssVar": "--color-n3-dark-3",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-4",
-      "cssVar": "--color-n3-dark-4",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-5",
-      "cssVar": "--color-n3-dark-5",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-6",
-      "cssVar": "--color-n3-dark-6",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-7",
-      "cssVar": "--color-n3-dark-7",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-8",
-      "cssVar": "--color-n3-dark-8",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-dark-9",
-      "cssVar": "--color-n3-dark-9",
-      "type": "color",
-      "value": "var(--color-surface-slate-dark-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-dark-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-1",
-      "cssVar": "--color-n3-light-1",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-10",
-      "cssVar": "--color-n3-light-10",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-11",
-      "cssVar": "--color-n3-light-11",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-12",
-      "cssVar": "--color-n3-light-12",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-2",
-      "cssVar": "--color-n3-light-2",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-3",
-      "cssVar": "--color-n3-light-3",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-4",
-      "cssVar": "--color-n3-light-4",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-5",
-      "cssVar": "--color-n3-light-5",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-6",
-      "cssVar": "--color-n3-light-6",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-7",
-      "cssVar": "--color-n3-light-7",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-8",
-      "cssVar": "--color-n3-light-8",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n3-light-9",
-      "cssVar": "--color-n3-light-9",
-      "type": "color",
-      "value": "var(--color-surface-slate-light-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-slate-light-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-1",
-      "cssVar": "--color-n4-dark-1",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-10",
-      "cssVar": "--color-n4-dark-10",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-11",
-      "cssVar": "--color-n4-dark-11",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-12",
-      "cssVar": "--color-n4-dark-12",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-2",
-      "cssVar": "--color-n4-dark-2",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-3",
-      "cssVar": "--color-n4-dark-3",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-4",
-      "cssVar": "--color-n4-dark-4",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-5",
-      "cssVar": "--color-n4-dark-5",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-6",
-      "cssVar": "--color-n4-dark-6",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-7",
-      "cssVar": "--color-n4-dark-7",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-8",
-      "cssVar": "--color-n4-dark-8",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-dark-9",
-      "cssVar": "--color-n4-dark-9",
-      "type": "color",
-      "value": "var(--color-surface-sage-dark-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-dark-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-1",
-      "cssVar": "--color-n4-light-1",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-10",
-      "cssVar": "--color-n4-light-10",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-11",
-      "cssVar": "--color-n4-light-11",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-12",
-      "cssVar": "--color-n4-light-12",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-2",
-      "cssVar": "--color-n4-light-2",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-3",
-      "cssVar": "--color-n4-light-3",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-4",
-      "cssVar": "--color-n4-light-4",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-5",
-      "cssVar": "--color-n4-light-5",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-6",
-      "cssVar": "--color-n4-light-6",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-7",
-      "cssVar": "--color-n4-light-7",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-8",
-      "cssVar": "--color-n4-light-8",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n4-light-9",
-      "cssVar": "--color-n4-light-9",
-      "type": "color",
-      "value": "var(--color-surface-sage-light-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sage-light-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-1",
-      "cssVar": "--color-n5-dark-1",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-10",
-      "cssVar": "--color-n5-dark-10",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-11",
-      "cssVar": "--color-n5-dark-11",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-12",
-      "cssVar": "--color-n5-dark-12",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-2",
-      "cssVar": "--color-n5-dark-2",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-3",
-      "cssVar": "--color-n5-dark-3",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-4",
-      "cssVar": "--color-n5-dark-4",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-5",
-      "cssVar": "--color-n5-dark-5",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-6",
-      "cssVar": "--color-n5-dark-6",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-7",
-      "cssVar": "--color-n5-dark-7",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-8",
-      "cssVar": "--color-n5-dark-8",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-dark-9",
-      "cssVar": "--color-n5-dark-9",
-      "type": "color",
-      "value": "var(--color-surface-olive-dark-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-dark-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-1",
-      "cssVar": "--color-n5-light-1",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-10",
-      "cssVar": "--color-n5-light-10",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-11",
-      "cssVar": "--color-n5-light-11",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-12",
-      "cssVar": "--color-n5-light-12",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-2",
-      "cssVar": "--color-n5-light-2",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-3",
-      "cssVar": "--color-n5-light-3",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-4",
-      "cssVar": "--color-n5-light-4",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-5",
-      "cssVar": "--color-n5-light-5",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-6",
-      "cssVar": "--color-n5-light-6",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-7",
-      "cssVar": "--color-n5-light-7",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-8",
-      "cssVar": "--color-n5-light-8",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n5-light-9",
-      "cssVar": "--color-n5-light-9",
-      "type": "color",
-      "value": "var(--color-surface-olive-light-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-olive-light-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-1",
-      "cssVar": "--color-n6-dark-1",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-10",
-      "cssVar": "--color-n6-dark-10",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-11",
-      "cssVar": "--color-n6-dark-11",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-12",
-      "cssVar": "--color-n6-dark-12",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-2",
-      "cssVar": "--color-n6-dark-2",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-3",
-      "cssVar": "--color-n6-dark-3",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-4",
-      "cssVar": "--color-n6-dark-4",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-5",
-      "cssVar": "--color-n6-dark-5",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-6",
-      "cssVar": "--color-n6-dark-6",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-7",
-      "cssVar": "--color-n6-dark-7",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-8",
-      "cssVar": "--color-n6-dark-8",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-dark-9",
-      "cssVar": "--color-n6-dark-9",
-      "type": "color",
-      "value": "var(--color-surface-sand-dark-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-dark-9"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-1",
-      "cssVar": "--color-n6-light-1",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-1)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-1"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-10",
-      "cssVar": "--color-n6-light-10",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-10)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-10"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-11",
-      "cssVar": "--color-n6-light-11",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-11)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-11"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-12",
-      "cssVar": "--color-n6-light-12",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-12)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-12"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-2",
-      "cssVar": "--color-n6-light-2",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-2)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-2"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-3",
-      "cssVar": "--color-n6-light-3",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-3)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-3"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-4",
-      "cssVar": "--color-n6-light-4",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-4)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-4"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-5",
-      "cssVar": "--color-n6-light-5",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-5)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-5"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-6",
-      "cssVar": "--color-n6-light-6",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-6)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-6"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-7",
-      "cssVar": "--color-n6-light-7",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-7)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-7"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-8",
-      "cssVar": "--color-n6-light-8",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-8)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-8"],
-      "scope": ":root"
-    },
-    {
-      "name": "color-n6-light-9",
-      "cssVar": "--color-n6-light-9",
-      "type": "color",
-      "value": "var(--color-surface-sand-light-9)",
-      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
-      "layer": "foundation",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--color-surface-sand-light-9"],
       "scope": ":root"
     },
     {
@@ -25717,7 +23197,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-1"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-1",
@@ -25729,7 +23209,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-1"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-1",
@@ -25741,7 +23221,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-1"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-1",
@@ -25753,7 +23233,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-1"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-1",
@@ -25765,7 +23245,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-1"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-1",
@@ -25777,7 +23257,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-1"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-10",
@@ -25789,7 +23269,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-10"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-10",
@@ -25801,7 +23281,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-10"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-10",
@@ -25813,7 +23293,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-10"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-10",
@@ -25825,7 +23305,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-10"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-10",
@@ -25837,7 +23317,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-10"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-10",
@@ -25849,7 +23329,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-10"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-11",
@@ -25861,7 +23341,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-11"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-11",
@@ -25873,7 +23353,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-11"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-11",
@@ -25885,7 +23365,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-11"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-11",
@@ -25897,7 +23377,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-11"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-11",
@@ -25909,7 +23389,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-11"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-11",
@@ -25921,7 +23401,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-11"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-12",
@@ -25933,7 +23413,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-12"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-12",
@@ -25945,7 +23425,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-12"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-12",
@@ -25957,7 +23437,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-12"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-12",
@@ -25969,7 +23449,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-12"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-12",
@@ -25981,7 +23461,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-12"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-12",
@@ -25993,7 +23473,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-12"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-2",
@@ -26005,7 +23485,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-2"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-2",
@@ -26017,7 +23497,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-2"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-2",
@@ -26029,7 +23509,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-2"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-2",
@@ -26041,7 +23521,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-2"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-2",
@@ -26053,7 +23533,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-2"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-2",
@@ -26065,7 +23545,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-2"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-3",
@@ -26077,7 +23557,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-3"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-3",
@@ -26089,7 +23569,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-3"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-3",
@@ -26101,7 +23581,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-3"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-3",
@@ -26113,7 +23593,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-3"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-3",
@@ -26125,7 +23605,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-3"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-3",
@@ -26137,7 +23617,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-3"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-4",
@@ -26149,7 +23629,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-4"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-4",
@@ -26161,7 +23641,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-4"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-4",
@@ -26173,7 +23653,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-4"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-4",
@@ -26185,7 +23665,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-4"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-4",
@@ -26197,7 +23677,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-4"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-4",
@@ -26209,7 +23689,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-4"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-5",
@@ -26221,7 +23701,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-5"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-5",
@@ -26233,7 +23713,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-5"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-5",
@@ -26245,7 +23725,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-5"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-5",
@@ -26257,7 +23737,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-5"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-5",
@@ -26269,7 +23749,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-5"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-5",
@@ -26281,7 +23761,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-5"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-6",
@@ -26293,7 +23773,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-6"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-6",
@@ -26305,7 +23785,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-6"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-6",
@@ -26317,7 +23797,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-6"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-6",
@@ -26329,7 +23809,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-6"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-6",
@@ -26341,7 +23821,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-6"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-6",
@@ -26353,7 +23833,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-6"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-7",
@@ -26365,7 +23845,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-7"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-7",
@@ -26377,7 +23857,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-7"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-7",
@@ -26389,7 +23869,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-7"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-7",
@@ -26401,7 +23881,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-7"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-7",
@@ -26413,7 +23893,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-7"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-7",
@@ -26425,7 +23905,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-7"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-8",
@@ -26437,7 +23917,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-8"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-8",
@@ -26449,7 +23929,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-8"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-8",
@@ -26461,7 +23941,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-8"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-8",
@@ -26473,7 +23953,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-8"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-8",
@@ -26485,7 +23965,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-8"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-8",
@@ -26497,7 +23977,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-8"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-dark-9",
@@ -26509,7 +23989,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-dark-9"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-dark-9",
@@ -26521,7 +24001,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-dark-9"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-dark-9",
@@ -26533,7 +24013,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-dark-9"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-dark-9",
@@ -26545,7 +24025,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-dark-9"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-dark-9",
@@ -26557,7 +24037,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-dark-9"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-dark-9",
@@ -26569,7 +24049,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-dark-9"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-1",
@@ -26581,7 +24061,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-1"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-1",
@@ -26593,7 +24073,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-1"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-1",
@@ -26605,7 +24085,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-1"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-1",
@@ -26617,7 +24097,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-1"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-1",
@@ -26629,7 +24109,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-1"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-1",
@@ -26641,7 +24121,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-1"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-10",
@@ -26653,7 +24133,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-10"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-10",
@@ -26665,7 +24145,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-10"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-10",
@@ -26677,7 +24157,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-10"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-10",
@@ -26689,7 +24169,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-10"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-10",
@@ -26701,7 +24181,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-10"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-10",
@@ -26713,7 +24193,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-10"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-11",
@@ -26725,7 +24205,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-11"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-11",
@@ -26737,7 +24217,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-11"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-11",
@@ -26749,7 +24229,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-11"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-11",
@@ -26761,7 +24241,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-11"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-11",
@@ -26773,7 +24253,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-11"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-11",
@@ -26785,7 +24265,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-11"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-12",
@@ -26797,7 +24277,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-12"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-12",
@@ -26809,7 +24289,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-12"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-12",
@@ -26821,7 +24301,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-12"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-12",
@@ -26833,7 +24313,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-12"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-12",
@@ -26845,7 +24325,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-12"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-12",
@@ -26857,7 +24337,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-12"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-2",
@@ -26869,7 +24349,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-2"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-2",
@@ -26881,7 +24361,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-2"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-2",
@@ -26893,7 +24373,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-2"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-2",
@@ -26905,7 +24385,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-2"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-2",
@@ -26917,7 +24397,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-2"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-2",
@@ -26929,7 +24409,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-2"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-3",
@@ -26941,7 +24421,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-3"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-3",
@@ -26953,7 +24433,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-3"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-3",
@@ -26965,7 +24445,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-3"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-3",
@@ -26977,7 +24457,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-3"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-3",
@@ -26989,7 +24469,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-3"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-3",
@@ -27001,7 +24481,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-3"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-4",
@@ -27013,7 +24493,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-4"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-4",
@@ -27025,7 +24505,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-4"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-4",
@@ -27037,7 +24517,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-4"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-4",
@@ -27049,7 +24529,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-4"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-4",
@@ -27061,7 +24541,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-4"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-4",
@@ -27073,7 +24553,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-4"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-5",
@@ -27085,7 +24565,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-5"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-5",
@@ -27097,7 +24577,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-5"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-5",
@@ -27109,7 +24589,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-5"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-5",
@@ -27121,7 +24601,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-5"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-5",
@@ -27133,7 +24613,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-5"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-5",
@@ -27145,7 +24625,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-5"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-6",
@@ -27157,7 +24637,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-6"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-6",
@@ -27169,7 +24649,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-6"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-6",
@@ -27181,7 +24661,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-6"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-6",
@@ -27193,7 +24673,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-6"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-6",
@@ -27205,7 +24685,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-6"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-6",
@@ -27217,7 +24697,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-6"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-7",
@@ -27229,7 +24709,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-7"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-7",
@@ -27241,7 +24721,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-7"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-7",
@@ -27253,7 +24733,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-7"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-7",
@@ -27265,7 +24745,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-7"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-7",
@@ -27277,7 +24757,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-7"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-7",
@@ -27289,7 +24769,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-7"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-8",
@@ -27301,7 +24781,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-8"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-8",
@@ -27313,7 +24793,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-8"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-8",
@@ -27325,7 +24805,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-8"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-8",
@@ -27337,7 +24817,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-8"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-8",
@@ -27349,7 +24829,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-8"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-8",
@@ -27361,7 +24841,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-8"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "surface-light-9",
@@ -27373,7 +24853,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-gray-light-9"],
-      "scope": ":root, [data-a63-surface='gray'], [data-a63-surface='n1']"
+      "scope": ":root, [data-a63-surface='gray']"
     },
     {
       "name": "surface-light-9",
@@ -27385,7 +24865,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-mauve-light-9"],
-      "scope": "[data-a63-surface='mauve'], [data-a63-surface='n2']"
+      "scope": "[data-a63-surface='mauve']"
     },
     {
       "name": "surface-light-9",
@@ -27397,7 +24877,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-olive-light-9"],
-      "scope": "[data-a63-surface='olive'], [data-a63-surface='n5']"
+      "scope": "[data-a63-surface='olive']"
     },
     {
       "name": "surface-light-9",
@@ -27409,7 +24889,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sage-light-9"],
-      "scope": "[data-a63-surface='sage'], [data-a63-surface='n4']"
+      "scope": "[data-a63-surface='sage']"
     },
     {
       "name": "surface-light-9",
@@ -27421,7 +24901,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-sand-light-9"],
-      "scope": "[data-a63-surface='sand'], [data-a63-surface='n6']"
+      "scope": "[data-a63-surface='sand']"
     },
     {
       "name": "surface-light-9",
@@ -27433,7 +24913,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--color-surface-slate-light-9"],
-      "scope": "[data-a63-surface='slate'], [data-a63-surface='n3']"
+      "scope": "[data-a63-surface='slate']"
     },
     {
       "name": "terminal-overlay-glow",

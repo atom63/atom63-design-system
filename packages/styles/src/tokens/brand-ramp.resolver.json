@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Brand personalization axis. [data-a63-brand=\"blue\"|\"orange\"|\"green\"|\"pink\"|\"violet\"|\"rose\"] remaps\nthe whole brand ramp (--a63-brand-50..950) to one of the six brand palettes; blue is the default, so\ncomponents work with no [data-a63-brand] set. `auto` maps the ramp onto --color-auto-50..950, which the\npersonalization controller writes from the wallpaper at runtime, with a blue fallback.\nThe primary action derived from the ramp lives in brand.css.\n\nDeprecated: the old values b1..b6 (blue, orange, green, pink, violet, rose in that order) still select\nthe same ramps through the selector lists below; they are removed in the next release.",
+  "description": "Brand personalization axis. [data-a63-brand=\"blue\"|\"orange\"|\"green\"|\"pink\"|\"violet\"|\"rose\"] remaps\nthe whole brand ramp (--a63-brand-50..950) to one of the six brand palettes; blue is the default, so\ncomponents work with no [data-a63-brand] set. `auto` maps the ramp onto --color-auto-50..950, which the\npersonalization controller writes from the wallpaper at runtime, with a blue fallback.\nThe primary action derived from the ramp lives in brand.css.",
   "resolutionOrder": [
     {
       "$ref": "#/modifiers/brand"
@@ -414,12 +414,12 @@
     "io.atom63.css": {
       "attribute": "data-a63-brand",
       "selectors": {
-        "blue": ":root,\n[data-a63-brand='blue'],\n[data-a63-brand='b1']",
-        "orange": "[data-a63-brand='orange'],\n[data-a63-brand='b2']",
-        "green": "[data-a63-brand='green'],\n[data-a63-brand='b3']",
-        "pink": "[data-a63-brand='pink'],\n[data-a63-brand='b4']",
-        "violet": "[data-a63-brand='violet'],\n[data-a63-brand='b5']",
-        "rose": "[data-a63-brand='rose'],\n[data-a63-brand='b6']"
+        "blue": ":root,\n[data-a63-brand='blue']",
+        "orange": "[data-a63-brand='orange']",
+        "green": "[data-a63-brand='green']",
+        "pink": "[data-a63-brand='pink']",
+        "violet": "[data-a63-brand='violet']",
+        "rose": "[data-a63-brand='rose']"
       }
     }
   }

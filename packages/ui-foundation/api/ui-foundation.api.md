@@ -843,8 +843,8 @@ export type BadgeVisualArchetype = (typeof badgeVisualArchetypes)[number];
 // @public (undocumented)
 export const badgeVisualArchetypes: readonly ["marker"];
 
-// @public
-export type Brand = (typeof brands)[number] | keyof typeof personalizationAxes.brand.deprecatedValues;
+// @public (undocumented)
+export type Brand = (typeof brands)[number];
 
 // @public (undocumented)
 export const brands: readonly ["auto", "blue", "orange", "green", "pink", "violet", "rose"];
@@ -4197,14 +4197,6 @@ export const personalizationAxes: {
         readonly attribute: "data-a63-brand";
         readonly values: readonly ["auto", "blue", "orange", "green", "pink", "violet", "rose"];
         readonly default: "blue";
-        readonly deprecatedValues: {
-            readonly b1: "blue";
-            readonly b2: "orange";
-            readonly b3: "green";
-            readonly b4: "pink";
-            readonly b5: "violet";
-            readonly b6: "rose";
-        };
         readonly runtime: true;
         readonly owns: readonly [{
             readonly group: "brand ramp";
@@ -4264,14 +4256,6 @@ export const personalizationAxes: {
         readonly attribute: "data-a63-surface";
         readonly values: readonly ["gray", "mauve", "slate", "sage", "olive", "sand"];
         readonly default: "gray";
-        readonly deprecatedValues: {
-            readonly n1: "gray";
-            readonly n2: "mauve";
-            readonly n3: "slate";
-            readonly n4: "sage";
-            readonly n5: "olive";
-            readonly n6: "sand";
-        };
         readonly runtime: true;
         readonly owns: readonly [{
             readonly group: "surface palette";
@@ -4395,7 +4379,6 @@ export interface PersonalizationAxis {
     // (undocumented)
     category: AxisCategory;
     default: string;
-    deprecatedValues?: Readonly<Record<string, string>>;
     // (undocumented)
     description: string;
     // (undocumented)
@@ -5912,8 +5895,8 @@ export type StepsVisualArchetype = (typeof stepsVisualArchetypes)[number];
 // @public (undocumented)
 export const stepsVisualArchetypes: readonly ["marker"];
 
-// @public
-export type Surface = (typeof surfaces)[number] | keyof typeof personalizationAxes.surface.deprecatedValues;
+// @public (undocumented)
+export type Surface = (typeof surfaces)[number];
 
 // @public (undocumented)
 export const surfaces: readonly ["gray", "mauve", "slate", "sage", "olive", "sand"];
