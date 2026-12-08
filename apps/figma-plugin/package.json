@@ -1,0 +1,11 @@
+{
+  "name": "@atom63/figma-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "One-way sync of the Atom63 tokens to Figma local variables and styles, run through the Figma MCP's use_figma",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
