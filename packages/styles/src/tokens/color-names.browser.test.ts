@@ -2,7 +2,7 @@
 // old names, kept as deprecated aliases for one release, are gone: the old CSS variables
 // (--color-b1-500, --color-n2-light-9) resolve to nothing, and the old attribute values
 // (data-a63-brand="b2", data-a63-surface="n3") select no ramp, so the element keeps the
-// default one. The new names keep the values the ramps had before the rename.
+// ramp it inherits (the default when no ancestor sets one). The new names keep the values the ramps had before the rename.
 import { afterEach, describe, expect, it } from 'vitest'
 import { cssVar } from '../test/apply-styles'
 
