@@ -1,5 +1,11 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.36
+
+### Patch Changes
+
+- [#618](https://github.com/atom63/atom63-design-system/pull/618) [`6406a2a`](https://github.com/atom63/atom63-design-system/commit/6406a2ab3368bd9f232bfa354aa0c2eae59383b6) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update runtime dependencies: `lucide-react` 1.87, `react-resizable-panels` 4.27 and `tailwind-merge` 3.7.3.
+
 ## 0.2.0-beta.35
 
 ### Patch Changes
