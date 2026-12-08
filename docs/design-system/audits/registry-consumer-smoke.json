@@ -7,7 +7,7 @@
     {
       "name": "@atom63/styles",
       "requested": "beta",
-      "resolved": "0.1.0-beta.23",
+      "resolved": "0.1.0-beta.24",
       "manifest": "node_modules/@atom63/styles/package.json"
     },
     {
@@ -19,13 +19,13 @@
     {
       "name": "@atom63/ui-react",
       "requested": "beta",
-      "resolved": "0.2.0-beta.34",
+      "resolved": "0.2.0-beta.35",
       "manifest": "node_modules/@atom63/ui-react/package.json"
     },
     {
       "name": "@atom63/mdx",
       "requested": "beta",
-      "resolved": "0.4.0-beta.26",
+      "resolved": "0.4.0-beta.27",
       "manifest": "node_modules/@atom63/mdx/package.json"
     },
     {
