@@ -134,8 +134,8 @@ export const BRAND_OPTIONS: readonly [{
     readonly name: "Rose";
 }];
 
-// @public
-export type BrandId = 'auto' | 'blue' | 'orange' | 'green' | 'pink' | 'violet' | 'rose' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6';
+// @public (undocumented)
+export type BrandId = 'auto' | 'blue' | 'orange' | 'green' | 'pink' | 'violet' | 'rose';
 
 // @public (undocumented)
 export function clearAutoColorRamp(root: HTMLElement): void;
@@ -444,8 +444,8 @@ export const SURFACE_OPTIONS: readonly [{
     readonly name: "Sand";
 }];
 
-// @public
-export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand' | 'n1' | 'n2' | 'n3' | 'n4' | 'n5' | 'n6';
+// @public (undocumented)
+export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand';
 
 // @public (undocumented)
 export function SwatchTokenControl<T extends string>(input: SwatchTokenControlProps<T>): React_2.ReactElement;
@@ -549,7 +549,10 @@ export interface VisualChoiceOption<T extends string> {
 }
 
 // @public
-export function withColorNames<T extends Partial<PersonalizationState>>(state: T): T;
+export function withColorNames<T extends {
+    brand?: string;
+    surface?: string;
+}>(state: T): T;
 
 // (No @packageDocumentation comment for this package)
 

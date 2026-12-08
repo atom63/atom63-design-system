@@ -6,15 +6,11 @@
  * remaps the neutral ramp (--surface-light-* / --surface-dark-*) to one of the six neutral palettes; gray
  * is the default. The second surface knob, --a63-surface-tint, lives with the tokens it bends in
  * semantics.css.
- *
- * Deprecated: the old values n1..n6 (gray, mauve, slate, sage, olive, sand in that order) still select
- * the same palettes through the selector lists below; they are removed in the next release.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
   :root,
-  [data-a63-surface='gray'],
-  [data-a63-surface='n1'] {
+  [data-a63-surface='gray'] {
     --surface-light-1: var(--color-surface-gray-light-1);
     --surface-light-2: var(--color-surface-gray-light-2);
     --surface-light-3: var(--color-surface-gray-light-3);
@@ -44,8 +40,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
-  [data-a63-surface='mauve'],
-  [data-a63-surface='n2'] {
+  [data-a63-surface='mauve'] {
     --surface-light-1: var(--color-surface-mauve-light-1);
     --surface-light-2: var(--color-surface-mauve-light-2);
     --surface-light-3: var(--color-surface-mauve-light-3);
@@ -73,8 +68,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
-  [data-a63-surface='slate'],
-  [data-a63-surface='n3'] {
+  [data-a63-surface='slate'] {
     --surface-light-1: var(--color-surface-slate-light-1);
     --surface-light-2: var(--color-surface-slate-light-2);
     --surface-light-3: var(--color-surface-slate-light-3);
@@ -102,8 +96,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
-  [data-a63-surface='sage'],
-  [data-a63-surface='n4'] {
+  [data-a63-surface='sage'] {
     --surface-light-1: var(--color-surface-sage-light-1);
     --surface-light-2: var(--color-surface-sage-light-2);
     --surface-light-3: var(--color-surface-sage-light-3);
@@ -131,8 +124,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
-  [data-a63-surface='olive'],
-  [data-a63-surface='n5'] {
+  [data-a63-surface='olive'] {
     --surface-light-1: var(--color-surface-olive-light-1);
     --surface-light-2: var(--color-surface-olive-light-2);
     --surface-light-3: var(--color-surface-olive-light-3);
@@ -160,8 +152,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
-  [data-a63-surface='sand'],
-  [data-a63-surface='n6'] {
+  [data-a63-surface='sand'] {
     --surface-light-1: var(--color-surface-sand-light-1);
     --surface-light-2: var(--color-surface-sand-light-2);
     --surface-light-3: var(--color-surface-sand-light-3);

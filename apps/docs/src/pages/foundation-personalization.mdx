@@ -26,7 +26,7 @@ The live registry lives in `@atom63/ui-foundation` → `personalizationAxes`. Th
 | OS | `macos` · `windows` | `data-a63-os` | Shell chrome and platform framing. |
 | Icon theme | `realistic` · `color` · `neutral` · `primary` | `data-a63-icon-theme` | Icon rendering style (React-consumed). |
 
-Brand and surface took color names in place of `b1`–`b6` and `n1`–`n6` (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage, n5 olive, n6 sand). The old values and the old primitives (`--color-b1-500`, `--color-n1-light-3`) are deprecated aliases for one release, and a stored state with an old value loads as the new name; they are removed in the next release.
+Brand and surface took color names in place of `b1`–`b6` and `n1`–`n6` (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage, n5 olive, n6 sand). The old values and the old primitives (`--color-b1-500`, `--color-n1-light-3`) are removed. A stored state with an old value still loads as the new name: `parsePersonalization` maps it, and `withColorNames` does the same for a state you read yourself.
 
 `UIProvider` stamps design language, mode, theme, brand, input, density, and surface when those props are supplied. `applyPersonalization` / `PersonalizationController` stamps mode, theme, brand, surface, tint, type scale, radius, font, OS, and icon theme. Together they cover every live axis; neither stamper resets dimensions it does not own. The contract is attributes (or one scalar) in, tokens out.
 

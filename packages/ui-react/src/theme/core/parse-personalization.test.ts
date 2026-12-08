@@ -59,13 +59,6 @@ describe('parsePersonalization', () => {
       expect(parsePersonalization({ surface: id }, defaults).surface).toBe(name)
     }
   })
-
-  it('reads old ids in the defaults as the color names', () => {
-    expect(parsePersonalization('{}', { ...defaults, brand: 'b4', surface: 'n6' })).toMatchObject({
-      brand: 'pink',
-      surface: 'sand',
-    })
-  })
 })
 
 describe('withColorNames', () => {

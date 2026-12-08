@@ -90,7 +90,7 @@ export function SiteAppearanceProvider({ children }: { children: ReactNode }) {
   }, [appearance, state])
 
   const patch = useCallback((next: Partial<SiteAppearance>) => {
-    setAppearance(current => ({ ...current, ...withColorNames(next) }))
+    setAppearance(current => ({ ...current, ...next }))
   }, [])
 
   const controller = useMemo<PersonalizationController>(

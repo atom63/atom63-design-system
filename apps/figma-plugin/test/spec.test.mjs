@@ -57,7 +57,7 @@ test('every variable has a value for each mode of its collection', () => {
   for (const [c, v] of variables) assert.deepEqual(Object.keys(v.values), c.modes, v.name)
 })
 
-test('primitives carry the color names, and none of the deprecated b1–b6 / n1–n6 aliases', () => {
+test('primitives carry the color names, and none of the old b1–b6 / n1–n6 names', () => {
   const names = variables.map(([, v]) => v.name)
   for (const brand of ['blue', 'orange', 'green', 'pink', 'violet', 'rose'])
     assert.ok(names.includes(`color/brand/${brand}/500`), brand)

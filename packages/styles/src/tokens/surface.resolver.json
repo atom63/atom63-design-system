@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Surface (neutral) palette axis. [data-a63-surface=\"gray\"|\"mauve\"|\"slate\"|\"sage\"|\"olive\"|\"sand\"]\nremaps the neutral ramp (--surface-light-* / --surface-dark-*) to one of the six neutral palettes; gray\nis the default. The second surface knob, --a63-surface-tint, lives with the tokens it bends in\nsemantics.css.\n\nDeprecated: the old values n1..n6 (gray, mauve, slate, sage, olive, sand in that order) still select\nthe same palettes through the selector lists below; they are removed in the next release.",
+  "description": "Surface (neutral) palette axis. [data-a63-surface=\"gray\"|\"mauve\"|\"slate\"|\"sage\"|\"olive\"|\"sand\"]\nremaps the neutral ramp (--surface-light-* / --surface-dark-*) to one of the six neutral palettes; gray\nis the default. The second surface knob, --a63-surface-tint, lives with the tokens it bends in\nsemantics.css.",
   "modifiers": {
     "surface": {
       "contexts": {
@@ -702,12 +702,12 @@
     "io.atom63.css": {
       "attribute": "data-a63-surface",
       "selectors": {
-        "gray": ":root,\n[data-a63-surface='gray'],\n[data-a63-surface='n1']",
-        "mauve": "[data-a63-surface='mauve'],\n[data-a63-surface='n2']",
-        "slate": "[data-a63-surface='slate'],\n[data-a63-surface='n3']",
-        "sage": "[data-a63-surface='sage'],\n[data-a63-surface='n4']",
-        "olive": "[data-a63-surface='olive'],\n[data-a63-surface='n5']",
-        "sand": "[data-a63-surface='sand'],\n[data-a63-surface='n6']"
+        "gray": ":root,\n[data-a63-surface='gray']",
+        "mauve": "[data-a63-surface='mauve']",
+        "slate": "[data-a63-surface='slate']",
+        "sage": "[data-a63-surface='sage']",
+        "olive": "[data-a63-surface='olive']",
+        "sand": "[data-a63-surface='sand']"
       }
     }
   }

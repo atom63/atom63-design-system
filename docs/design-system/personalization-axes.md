@@ -35,9 +35,8 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 The brand values were `b1`–`b6` and the surface values `n1`–`n6` before they took color names
 (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage,
 n5 olive, n6 sand). The old values, and the old primitives `--color-b1-*` / `--color-n1-*` (now
-`--color-brand-blue-*` / `--color-surface-gray-*`), still
-work for one release as deprecated aliases, and stored personalization state with an old value
-loads as the new name. They are removed in the next release.
+`--color-brand-blue-*` / `--color-surface-gray-*`), are removed. Stored personalization state
+with an old value still loads as the new name (`parsePersonalization`, `withColorNames`).
 
 *Runtime* = currently stamped by `UIProvider` and/or `PersonalizationController`
 (`applyPersonalization`). Catalog-only axes would be declared for planning but not

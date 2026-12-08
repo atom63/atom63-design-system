@@ -92,12 +92,11 @@ function formatDerive(expression, plain) {
 }
 
 /**
- * Walks a DTCG group, inheriting `$type` and `$deprecated`; yields one token per leaf:
- * { name (CSS name without --), path (group keys), type, value, derive, description, deprecated }.
+ * Walks a DTCG group, inheriting `$type`; yields one token per leaf:
+ * { name (CSS name without --), path (group keys), type, value, derive, description }.
  */
-export function* walk(group, trail = [], inheritedType, inheritedDeprecated) {
+export function* walk(group, trail = [], inheritedType) {
   const type = group.$type || inheritedType
-  const deprecated = Boolean(group.$deprecated) || Boolean(inheritedDeprecated)
   for (const key of Object.keys(group)) {
     if (key.charAt(0) === '$' && key !== '$root') continue
     const node = group[key]
@@ -110,9 +109,8 @@ export function* walk(group, trail = [], inheritedType, inheritedDeprecated) {
         value: node.$value,
         derive: node.$extensions ? node.$extensions['io.atom63.derive'] : undefined,
         description: node.$description,
-        deprecated: deprecated || Boolean(node.$deprecated),
       }
-    } else yield* walk(node, path, type, deprecated)
+    } else yield* walk(node, path, type)
   }
 }
 
@@ -129,7 +127,6 @@ function declaration(token) {
       alias: alias ? aliasTarget(alias[1]) : undefined,
       derive: token.derive,
       description: token.description,
-      deprecated: token.deprecated,
     },
   }
 }

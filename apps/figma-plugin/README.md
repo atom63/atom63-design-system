@@ -47,7 +47,7 @@ hold.
 
 | Collection | Modes | Fed by (DTCG source → set or context) | Variables | Published |
 | --- | --- | --- | --- | --- |
-| `primitives` | Value | `foundation/primitives.tokens.json` (colors, spacing, rounded, container, screen, duration, ease; not `z-layer`), `foundation/palette.tokens.json`, and the `surface-light-*` / `surface-dark-*` ramp from `surface.resolver.json` context `gray`; not the deprecated `color-b1-*` / `color-n1-*` aliases (`$deprecated`), which stay in CSS only | 625 | hidden, `scopes: []` |
+| `primitives` | Value | `foundation/primitives.tokens.json` (colors, spacing, rounded, container, screen, duration, ease; not `z-layer`), `foundation/palette.tokens.json`, and the `surface-light-*` / `surface-dark-*` ramp from `surface.resolver.json` context `gray` | 625 | hidden, `scopes: []` |
 | `brand` | blue, orange, green, pink, violet, rose | `brand-ramp.resolver.json` contexts `blue`…`rose` (`a63-brand-50`…`950`), `brand-action.resolver.json` set `base` + contexts (`a63-action-primary*`, `a63-brand-text`); state `[data-a63-brand=<name>]` | 15 | yes; the ramp has no scopes, the action colors do |
 | `semantics` | Light, Dark | `semantics.resolver.json` set `base` + contexts `light` / `dark` (colors only); state `:root` / `[data-a63-mode=dark]` | 140 | yes, scopes by role |
 | `density` | comfortable, compact | `space.tokens.json` (`a63-space-*`, `a63-spacing-*`) under `contracts/environment.resolver.json`'s density sets, which change `--a63-space-unit`; state `[data-a63-density=…]` | 16 | yes, `GAP` |

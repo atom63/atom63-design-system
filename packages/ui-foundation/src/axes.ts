@@ -46,11 +46,6 @@ export interface PersonalizationAxis {
   /** Default value. */
   default: string
   /**
-   * Old values the axis still accepts for one release, each mapped to the value
-   * that replaced it. The CSS answers to both; readers of stored state map them.
-   */
-  deprecatedValues?: Readonly<Record<string, string>>
-  /**
    * Whether a live runtime currently stamps this axis
    * (`UIProvider` and/or `PersonalizationController` / `applyPersonalization`).
    */
@@ -160,15 +155,6 @@ export const personalizationAxes = {
     attribute: 'data-a63-brand',
     values: ['auto', 'blue', 'orange', 'green', 'pink', 'violet', 'rose'],
     default: 'blue',
-    // b1–b6 are removed in the next release.
-    deprecatedValues: {
-      b1: 'blue',
-      b2: 'orange',
-      b3: 'green',
-      b4: 'pink',
-      b5: 'violet',
-      b6: 'rose',
-    },
     runtime: true,
     owns: [
       {
@@ -233,15 +219,6 @@ export const personalizationAxes = {
     attribute: 'data-a63-surface',
     values: ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'],
     default: 'gray',
-    // n1–n6 are removed in the next release.
-    deprecatedValues: {
-      n1: 'gray',
-      n2: 'mauve',
-      n3: 'slate',
-      n4: 'sage',
-      n5: 'olive',
-      n6: 'sand',
-    },
     runtime: true,
     owns: [
       {

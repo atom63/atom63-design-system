@@ -558,6 +558,12 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
   `a63-chart-2`…`5`) hold the b1 value; typography's default mode is xs (the CSS default), not desktop; theme and
   reduced motion have no modes; extending an existing collection doesn't move its default mode; effect shadows and
   text-style letter spacing aren't compared with CSS; no plugin window yet.
+- 2026-12-08, run `ds-color-names` (#649): brand ramps b1–b6 → blue, orange, green, pink, violet, rose; neutral
+  ramps n1–n6 → gray, mauve, slate, sage, olive, sand; primitives `--color-brand-<name>-*` and
+  `--color-surface-<name>-*`. Values unchanged. Stored settings map old ids through `withColorNames`. vite (#574),
+  learn (#40), tools and creative moved; the Figma file renamed its variables in place (ids kept).
+- 2026-12-08, run `ds-color-aliases`: the one-release aliases (old attribute values, primitives and utilities)
+  removed; `withColorNames` stays for stored settings.
 - Open: causes 4–8 and 10 (3.9–4.47:1) stay `it.todo` in the contrast invariant test.
 - Open: 55 nested-scope counterexample shapes in `packages/styles/src/tokens/scope.property.baseline.json`; the
   largest: a nested theme switch keeps the outer theme's tokens; a nested `design-language=web` can't undo an outer

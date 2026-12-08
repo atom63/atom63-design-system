@@ -183,8 +183,7 @@ export function buildSpecReport() {
     for (const [source, keep] of collection.from) {
       for (const rule of rulesOf(source, bySource.get(source))) {
         for (const [name, meta] of rule.meta) {
-          // A deprecated token (the b1–b6 / n1–n6 aliases) stays in CSS only: Figma gets the new names.
-          if (list.has(name) || meta.deprecated || (keep && !keep(name, meta.type))) continue
+          if (list.has(name) || (keep && !keep(name, meta.type))) continue
           if (!FIGMA_TYPE[meta.type]) {
             skipped.push({
               name,

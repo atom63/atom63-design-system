@@ -1,8 +1,8 @@
-// The brand ramps b1–b6 and the neutral surface ramps n1–n6 took color names. For one
-// release the old names stay as deprecated aliases: the old CSS variables
-// (--color-b1-500, --color-n2-light-9) and the old attribute values
-// (data-a63-brand="b2", data-a63-surface="n3"). These tests hold both aliases to
-// exactly what the new names give.
+// The brand ramps b1–b6 and the neutral surface ramps n1–n6 took color names, and the
+// old names, kept as deprecated aliases for one release, are gone: the old CSS variables
+// (--color-b1-500, --color-n2-light-9) resolve to nothing, and the old attribute values
+// (data-a63-brand="b2", data-a63-surface="n3") select no ramp, so the element keeps the
+// ramp it inherits (the default when no ancestor sets one). The new names keep the values the ramps had before the rename.
 import { afterEach, describe, expect, it } from 'vitest'
 import { cssVar } from '../test/apply-styles'
 
@@ -57,28 +57,35 @@ function scoped(attrs: Record<string, string>): HTMLElement {
   return scope
 }
 
+/** Custom property values, whitespace collapsed: an inherited value keeps its source's indentation. */
 const read = (el: HTMLElement, names: readonly string[]) =>
-  Object.fromEntries(names.map(name => [name, getComputedStyle(el).getPropertyValue(name).trim()]))
+  Object.fromEntries(
+    names.map(name => [
+      name,
+      getComputedStyle(el).getPropertyValue(name).trim().replace(/\s+/g, ' '),
+    ])
+  )
 
-describe('deprecated primitive variables', () => {
-  it('resolve each brand ramp step to the value of its color name', () => {
+describe('primitive variables', () => {
+  it('give each brand ramp step under its color name only', () => {
     for (const [old, name] of Object.entries(BRANDS)) {
       for (const step of BRAND_STEPS) {
-        const value = cssVar(`--color-brand-${name}-${step}`)
-        expect(value, `--color-brand-${name}-${step}`).toMatch(/^rgba\(/)
-        expect(cssVar(`--color-${old}-${step}`), `--color-${old}-${step}`).toBe(value)
+        expect(cssVar(`--color-brand-${name}-${step}`), `--color-brand-${name}-${step}`).toMatch(
+          /^rgba\(/
+        )
+        expect(cssVar(`--color-${old}-${step}`), `--color-${old}-${step}`).toBe('')
       }
     }
   })
 
-  it('resolve each surface ramp step, light and dark, to the value of its color name', () => {
+  it('give each surface ramp step, light and dark, under its color name only', () => {
     for (const [old, name] of Object.entries(SURFACES)) {
       for (const mode of ['light', 'dark']) {
         for (const step of SURFACE_STEPS) {
-          const value = cssVar(`--color-surface-${name}-${mode}-${step}`)
-          expect(value, `--color-surface-${name}-${mode}-${step}`).toMatch(/^rgba\(/)
+          const variable = `--color-surface-${name}-${mode}-${step}`
+          expect(cssVar(variable), variable).toMatch(/^rgba\(/)
           expect(cssVar(`--color-${old}-${mode}-${step}`), `--color-${old}-${mode}-${step}`).toBe(
-            value
+            ''
           )
         }
       }
@@ -92,31 +99,26 @@ describe('deprecated primitive variables', () => {
   })
 })
 
-describe('deprecated attribute values', () => {
+describe('old attribute values', () => {
   for (const mode of ['light', 'dark']) {
-    it(`give each old brand the tokens of its color name (${mode})`, () => {
+    it(`select no brand ramp, so an old brand keeps the default's tokens (${mode})`, () => {
+      const fallback = read(scoped({ 'data-a63-mode': mode }), SEMANTIC)
       for (const [old, name] of Object.entries(BRANDS)) {
-        const want = read(scoped({ 'data-a63-mode': mode, 'data-a63-brand': name }), SEMANTIC)
+        const named = read(scoped({ 'data-a63-mode': mode, 'data-a63-brand': name }), SEMANTIC)
         const got = read(scoped({ 'data-a63-mode': mode, 'data-a63-brand': old }), SEMANTIC)
-        expect(got, `data-a63-brand="${old}"`).toEqual(want)
+        expect(got, `data-a63-brand="${old}"`).toEqual(fallback)
+        if (name !== 'blue') expect(got, `data-a63-brand="${old}"`).not.toEqual(named)
       }
     })
 
-    it(`give each old surface the tokens of its color name (${mode})`, () => {
+    it(`select no surface palette, so an old surface keeps the default's tokens (${mode})`, () => {
+      const fallback = read(scoped({ 'data-a63-mode': mode }), SEMANTIC)
       for (const [old, name] of Object.entries(SURFACES)) {
-        const want = read(scoped({ 'data-a63-mode': mode, 'data-a63-surface': name }), SEMANTIC)
+        const named = read(scoped({ 'data-a63-mode': mode, 'data-a63-surface': name }), SEMANTIC)
         const got = read(scoped({ 'data-a63-mode': mode, 'data-a63-surface': old }), SEMANTIC)
-        expect(got, `data-a63-surface="${old}"`).toEqual(want)
+        expect(got, `data-a63-surface="${old}"`).toEqual(fallback)
+        if (name !== 'gray') expect(got, `data-a63-surface="${old}"`).not.toEqual(named)
       }
     })
   }
-
-  it('select different ramps, so the comparison above has teeth', () => {
-    const blue = read(scoped({ 'data-a63-brand': 'b1' }), ['--a63-action-primary'])
-    const rose = read(scoped({ 'data-a63-brand': 'b6' }), ['--a63-action-primary'])
-    expect(blue).not.toEqual(rose)
-    const gray = read(scoped({ 'data-a63-surface': 'n1' }), ['--a63-surface-page'])
-    const sand = read(scoped({ 'data-a63-surface': 'n6' }), ['--a63-surface-page'])
-    expect(gray).not.toEqual(sand)
-  })
 })
