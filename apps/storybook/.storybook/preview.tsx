@@ -7,6 +7,7 @@ import {
   SURFACE_OPTIONS,
   THEME_OPTIONS,
   TYPE_SCALE_OPTIONS,
+  withColorNames,
 } from '@atom63/ui-react/theme'
 import type { Decorator, Preview } from '@storybook/react-vite'
 import { useEffect, type ReactNode } from 'react'
@@ -100,11 +101,13 @@ function PersonalizationShell({ axes, children }: { axes: Axes; children: ReactN
 }
 
 const withPersonalization: Decorator = (Story, { globals }) => {
+  // A URL or saved global from before the color names (brand:b2, surface:n3) reads as the new name.
+  const named = withColorNames({ brand: globals.brand, surface: globals.surface })
   const axes: Axes = {
     mode: pick(MODE_OPTIONS, globals.mode, 'light'),
     theme: pick(THEME_OPTIONS, globals.theme, 'modern'),
-    brand: pick(BRAND_OPTIONS, globals.brand, BRAND_OPTIONS[0].id),
-    surface: pick(SURFACE_OPTIONS, globals.surface, SURFACE_OPTIONS[0].id),
+    brand: pick(BRAND_OPTIONS, named.brand, BRAND_OPTIONS[0].id),
+    surface: pick(SURFACE_OPTIONS, named.surface, SURFACE_OPTIONS[0].id),
     surfaceTint: Number(pick(TINT_OPTIONS, globals.surfaceTint, '0')),
     radius: pick(RADIUS_OPTIONS, globals.radius, 'default'),
     typeScale: pick(TYPE_SCALE_OPTIONS, globals.typeScale, 'normal'),

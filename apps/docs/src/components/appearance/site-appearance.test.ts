@@ -1,0 +1,16 @@
+import { afterEach, describe, expect, it } from 'vitest'
+
+import { DEFAULT_SITE_APPEARANCE, readStoredAppearance } from './site-appearance'
+
+afterEach(() => window.localStorage.clear())
+
+describe('readStoredAppearance', () => {
+  it('reads the old brand and surface ids a visit before the color names stored', () => {
+    window.localStorage.setItem('ds-appearance', JSON.stringify({ brand: 'b2', surface: 'n3' }))
+    expect(readStoredAppearance()).toEqual({
+      ...DEFAULT_SITE_APPEARANCE,
+      brand: 'orange',
+      surface: 'slate',
+    })
+  })
+})

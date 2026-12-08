@@ -19,6 +19,12 @@ describe('personalization option catalogs', () => {
     expect(THEME_OPTIONS.some(o => (o.id as string) === 'y2k')).toBe(false)
   })
 
+  it('labels each brand and surface with its color name', () => {
+    for (const option of [...BRAND_OPTIONS, ...SURFACE_OPTIONS].filter(o => o.id !== 'auto')) {
+      expect(option.name.toLowerCase()).toBe(option.id)
+    }
+  })
+
   it('exposes the full axis value sets', () => {
     expect(MODE_OPTIONS.map(o => o.id)).toEqual(['light', 'dark', 'system'])
     expect(THEME_OPTIONS.map(o => o.id)).toEqual(['modern', 'aqua', 'retro', 'terminal'])

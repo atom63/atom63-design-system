@@ -31,7 +31,7 @@ export const BRAND_OPTIONS = [
   { id: 'green', name: 'Green' },
   { id: 'pink', name: 'Pink' },
   { id: 'violet', name: 'Violet' },
-  { id: 'rose', name: 'Red' },
+  { id: 'rose', name: 'Rose' },
 ] as const satisfies readonly PersonalizationOption<BrandId>[]
 
 export const SURFACE_OPTIONS = [

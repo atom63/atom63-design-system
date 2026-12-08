@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { MODE_OPTIONS } from './options'
-import { PERSONALIZATION_AXES, parsePersonalization } from './parse-personalization'
+import { PERSONALIZATION_AXES, parsePersonalization, withColorNames } from './parse-personalization'
 import type { PersonalizationState } from './types'
 
 const defaults: PersonalizationState = {
@@ -65,5 +65,17 @@ describe('parsePersonalization', () => {
       brand: 'pink',
       surface: 'sand',
     })
+  })
+})
+
+describe('withColorNames', () => {
+  it('maps old ids in a partial state and leaves everything else alone', () => {
+    expect(withColorNames({ brand: 'b3', theme: 'aqua' })).toEqual({
+      brand: 'green',
+      theme: 'aqua',
+    })
+    expect(withColorNames({ surface: 'n5' })).toEqual({ surface: 'olive' })
+    const current = { brand: 'rose', surface: 'sand' } as const
+    expect(withColorNames(current)).toBe(current)
   })
 })

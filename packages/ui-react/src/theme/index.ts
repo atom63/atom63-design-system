@@ -14,6 +14,7 @@ export { applyPersonalization } from './core/apply-personalization'
 export {
   PERSONALIZATION_AXES,
   parsePersonalization,
+  withColorNames,
   type PersonalizationAxis,
 } from './core/parse-personalization'
 export {

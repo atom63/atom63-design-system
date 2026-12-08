@@ -131,7 +131,7 @@ export const BRAND_OPTIONS: readonly [{
     readonly name: "Violet";
 }, {
     readonly id: "rose";
-    readonly name: "Red";
+    readonly name: "Rose";
 }];
 
 // @public
@@ -547,6 +547,9 @@ export interface VisualChoiceOption<T extends string> {
     // (undocumented)
     renderVisual: (selected: boolean) => React_2.ReactNode;
 }
+
+// @public
+export function withColorNames<T extends Partial<PersonalizationState>>(state: T): T;
 
 // (No @packageDocumentation comment for this package)
 

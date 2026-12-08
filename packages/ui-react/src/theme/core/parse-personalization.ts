@@ -1,3 +1,5 @@
+import { personalizationAxes } from '@atom63/ui-foundation'
+
 import {
   BRAND_OPTIONS,
   FONT_OPTIONS,
@@ -42,22 +44,9 @@ function pick<T extends string>(allowed: readonly T[], value: unknown, fallback:
 }
 
 /* The ids b1–b6 and n1–n6 that a release before the color names wrote. */
-const OLD_BRANDS: Readonly<Record<string, BrandId>> = {
-  b1: 'blue',
-  b2: 'orange',
-  b3: 'green',
-  b4: 'pink',
-  b5: 'violet',
-  b6: 'rose',
-}
-const OLD_SURFACES: Readonly<Record<string, SurfaceId>> = {
-  n1: 'gray',
-  n2: 'mauve',
-  n3: 'slate',
-  n4: 'sage',
-  n5: 'olive',
-  n6: 'sand',
-}
+const OLD_BRANDS: Readonly<Record<string, BrandId>> = personalizationAxes.brand.deprecatedValues
+const OLD_SURFACES: Readonly<Record<string, SurfaceId>> =
+  personalizationAxes.surface.deprecatedValues
 
 const renamed = (old: Readonly<Record<string, string>>, value: unknown): unknown =>
   (typeof value === 'string' && old[value]) || value
