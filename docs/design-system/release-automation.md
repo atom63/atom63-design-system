@@ -25,6 +25,14 @@ It runs on every push to `main` and on `workflow_dispatch`:
 
 A push publishes only from the commit that bumped the versions, the merged Version Packages pull request. `detect` fails on any other push that still finds unpublished versions, instead of publishing whatever `main` holds then; publish those with a manual run after checking `main`.
 
+When the publish job refused the versions (the guard above, or a failed check) and the fix needs new versions, a manual run can't help: `main` still holds the refused versions, so `detect` fails on every push and the bot never opens the next Version Packages pull request. Recover by doing what the bot does, from current `main` with the fixing changesets merged:
+
+1. `GITHUB_TOKEN=$(gh auth token) pnpm release:version` (the changelog needs a token), then commit every change, including the changesets moved into `.changeset/pre/`.
+2. Push that commit to `changeset-release/main` and open the pull request from there. CI recognizes the Version Packages pull request by that branch name: it skips the changeset check and runs `check:release-set` and `check:changesets-consumed`.
+3. Merging it publishes as usual. (2026-12-08: #636's versions were refused because #618 changed `styles` and `ui-foundation` dev dependencies without a changeset; #640 added them and #642 recovered.)
+
+A dependency update that touches a published package's `package.json`, dev dependencies included, needs a changeset for that package; otherwise the guard refuses its dependents.
+
 `workflow_dispatch` with `publish=false` remains a dry run of the preflight: it reports whether CI passed on the dispatched commit.
 
 ## Release set check
