@@ -1,6 +1,6 @@
 {
   "name": "@atom63/create",
-  "version": "0.1.0-beta.12",
+  "version": "0.1.0-beta.13",
   "description": "Create a new project on the Atom63 design system: a site, docs or a product app, with React and Tailwind CSS wired to the tokens",
   "license": "MIT",
   "repository": {
