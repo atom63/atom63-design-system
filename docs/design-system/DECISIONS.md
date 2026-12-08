@@ -14,3 +14,4 @@ YZ's decisions on this repo, newest last, one line each: date, the question, the
 - 2026-12-07 · Language of commits, pull requests and docs? · "给我沟通中文，落地文档英文就可以 不需要双语": English only in the repo, no Chinese block; Chinese when talking to YZ.
 - 2026-12-07 · Is iOS still in scope after `ui-ios` left the repo (#614)? · "ios还是一个roadmap item，但是后面再说": yes, as a later roadmap item; no iOS work now.
 - 2026-12-08 · Re-record visual baselines after a color change, even when the check passes? · "规则也写进 DS": yes; the rule is in `AGENTS.md`.
+- 2026-12-08 · Bring back a Figma sync after the 12-06 removal? · "重新做一个figma" and, on the plan, "keyi 去plan然后执行": yes, tokens only, one way (code → Figma local variables and styles), no Figma components, a private app in this repo (`apps/figma-plugin`), first slice the `use_figma` scripts without a plugin window.
