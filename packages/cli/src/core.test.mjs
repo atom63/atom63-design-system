@@ -184,16 +184,16 @@ const topicGolden = [
 ]
 
 /**
- * Ideas that name a warm paper or document product get the warm n6 neutral and
+ * Ideas that name a warm paper or document product get the warm sand neutral and
  * a near-white page in their build kit; other ideas get no ground.
  */
 const groundGolden = [
-  ['Notion-like docs page', 'n6'],
-  ['notes app with a sidebar', 'n6'],
-  ['markdown editor', 'n6'],
-  ['writing app', 'n6'],
-  ['team wiki', 'n6'],
-  ['knowledge base article', 'n6'],
+  ['Notion-like docs page', 'sand'],
+  ['notes app with a sidebar', 'sand'],
+  ['markdown editor', 'sand'],
+  ['writing app', 'sand'],
+  ['team wiki', 'sand'],
+  ['knowledge base article', 'sand'],
   ['billing settings page', undefined],
   ['analytics dashboard', undefined],
   ['music player', undefined],
@@ -208,7 +208,7 @@ describe('build ground', () => {
         assert.equal(kit.ground.page, '--a63-surface-panel')
         assert.match(
           formatEnvelope(build(index, idea)),
-          /## Ground\n- Neutral n6, page --a63-surface-panel/
+          /## Ground\n- Neutral sand, page --a63-surface-panel/
         )
       }
     })

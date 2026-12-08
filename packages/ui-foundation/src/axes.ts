@@ -46,6 +46,11 @@ export interface PersonalizationAxis {
   /** Default value. */
   default: string
   /**
+   * Old values the axis still accepts for one release, each mapped to the value
+   * that replaced it. The CSS answers to both; readers of stored state map them.
+   */
+  deprecatedValues?: Readonly<Record<string, string>>
+  /**
    * Whether a live runtime currently stamps this axis
    * (`UIProvider` and/or `PersonalizationController` / `applyPersonalization`).
    */
@@ -153,15 +158,24 @@ export const personalizationAxes = {
     category: 'appearance',
     mechanism: 'attribute',
     attribute: 'data-a63-brand',
-    values: ['auto', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'],
-    default: 'b1',
+    values: ['auto', 'blue', 'orange', 'green', 'pink', 'violet', 'rose'],
+    default: 'blue',
+    // b1–b6 are removed in the next release.
+    deprecatedValues: {
+      b1: 'blue',
+      b2: 'orange',
+      b3: 'green',
+      b4: 'pink',
+      b5: 'violet',
+      b6: 'rose',
+    },
     runtime: true,
     owns: [
       {
         group: 'brand ramp',
         tokens: '--a63-brand-50 … --a63-brand-950',
         status: 'built',
-        note: '`auto` falls back to b1 until the controller fills --color-auto-*',
+        note: '`auto` falls back to blue until the controller fills --color-auto-*',
       },
       {
         group: 'primary action + focus',
@@ -217,8 +231,17 @@ export const personalizationAxes = {
     category: 'appearance',
     mechanism: 'attribute',
     attribute: 'data-a63-surface',
-    values: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'],
-    default: 'n1',
+    values: ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'],
+    default: 'gray',
+    // n1–n6 are removed in the next release.
+    deprecatedValues: {
+      n1: 'gray',
+      n2: 'mauve',
+      n3: 'slate',
+      n4: 'sage',
+      n5: 'olive',
+      n6: 'sand',
+    },
     runtime: true,
     owns: [
       {

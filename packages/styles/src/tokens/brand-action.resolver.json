@@ -69,10 +69,10 @@
   },
   "modifiers": {
     "brand": {
-      "default": "b1",
+      "default": "blue",
       "contexts": {
-        "b1": [],
-        "b3": [
+        "blue": [],
+        "green": [
           {
             "a63": {
               "action": {
@@ -80,7 +80,7 @@
                   "$root": {
                     "$type": "color",
                     "$value": "{a63.brand.700}",
-                    "$description": "Green (b3) is lighter than the other ramps: white on its 600 is about 4.2:1,\nso its primary action steps one shade further to reach AA."
+                    "$description": "Green is lighter than the other ramps: white on its 600 is about 4.2:1,\nso its primary action steps one shade further to reach AA."
                   },
                   "hover": {
                     "$type": "color",
@@ -97,40 +97,40 @@
             }
           }
         ],
-        "b2": [
+        "orange": [
           {
             "a63": {
               "brand": {
                 "text": {
                   "$type": "color",
                   "$value": "{a63.brand.700}",
-                  "$description": "Orange (b2) keeps 600 for fills (white text is about 4.7:1), but its 600 as\ntext on the lightly tinted Aqua page is just under 4.5:1."
+                  "$description": "Orange keeps 600 for fills (white text is about 4.7:1), but its 600 as\ntext on the lightly tinted Aqua page is just under 4.5:1."
                 }
               }
             }
           }
         ],
-        "b4": [
+        "pink": [
           {
             "a63": {
               "brand": {
                 "text": {
                   "$type": "color",
                   "$value": "{a63.brand.700}",
-                  "$description": "Pink (b4) keeps 600 for fills, but its 600 as text on the selected wash over\nthe Aqua page sits at 4.5:1 exactly."
+                  "$description": "Pink keeps 600 for fills, but its 600 as text on the selected wash over\nthe Aqua page sits at 4.5:1 exactly."
                 }
               }
             }
           }
         ],
-        "b6": [
+        "rose": [
           {
             "a63": {
               "brand": {
                 "text": {
                   "$type": "color",
                   "$value": "{a63.brand.700}",
-                  "$description": "Red (b6) keeps 600 for fills, but its 600 as text on the selected wash is\nabout 4.1–4.5:1 in light mode."
+                  "$description": "Rose keeps 600 for fills, but its 600 as text on the selected wash is\nabout 4.1–4.5:1 in light mode."
                 }
               }
             }
@@ -149,7 +149,13 @@
   ],
   "$extensions": {
     "io.atom63.css": {
-      "attribute": "data-a63-brand"
+      "attribute": "data-a63-brand",
+      "selectors": {
+        "green": "[data-a63-brand='green'],\n[data-a63-brand='b3']",
+        "orange": "[data-a63-brand='orange'],\n[data-a63-brand='b2']",
+        "pink": "[data-a63-brand='pink'],\n[data-a63-brand='b4']",
+        "rose": "[data-a63-brand='rose'],\n[data-a63-brand='b6']"
+      }
     }
   }
 }

@@ -26,21 +26,21 @@ export const THEME_OPTIONS = [
 
 export const BRAND_OPTIONS = [
   { id: 'auto', name: 'Auto' },
-  { id: 'b1', name: 'Blue' },
-  { id: 'b2', name: 'Orange' },
-  { id: 'b3', name: 'Green' },
-  { id: 'b4', name: 'Pink' },
-  { id: 'b5', name: 'Violet' },
-  { id: 'b6', name: 'Red' },
+  { id: 'blue', name: 'Blue' },
+  { id: 'orange', name: 'Orange' },
+  { id: 'green', name: 'Green' },
+  { id: 'pink', name: 'Pink' },
+  { id: 'violet', name: 'Violet' },
+  { id: 'rose', name: 'Red' },
 ] as const satisfies readonly PersonalizationOption<BrandId>[]
 
 export const SURFACE_OPTIONS = [
-  { id: 'n1', name: 'Gray' },
-  { id: 'n2', name: 'Mauve' },
-  { id: 'n3', name: 'Slate' },
-  { id: 'n4', name: 'Sage' },
-  { id: 'n5', name: 'Olive' },
-  { id: 'n6', name: 'Sand' },
+  { id: 'gray', name: 'Gray' },
+  { id: 'mauve', name: 'Mauve' },
+  { id: 'slate', name: 'Slate' },
+  { id: 'sage', name: 'Sage' },
+  { id: 'olive', name: 'Olive' },
+  { id: 'sand', name: 'Sand' },
 ] as const satisfies readonly PersonalizationOption<SurfaceId>[]
 
 export const TYPE_SCALE_OPTIONS = [

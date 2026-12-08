@@ -24,8 +24,8 @@ const SECTIONS: readonly AppearanceSectionId[] = [
 const DEFAULT_STATE: PersonalizationState = {
   mode: 'system',
   theme: 'modern',
-  brand: 'b1',
-  surface: 'n1',
+  brand: 'blue',
+  surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
   radius: 'default',

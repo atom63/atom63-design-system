@@ -659,6 +659,72 @@
     "--color-blue-800",
     "--color-blue-900",
     "--color-blue-950",
+    "--color-brand-blue-100",
+    "--color-brand-blue-200",
+    "--color-brand-blue-300",
+    "--color-brand-blue-400",
+    "--color-brand-blue-50",
+    "--color-brand-blue-500",
+    "--color-brand-blue-600",
+    "--color-brand-blue-700",
+    "--color-brand-blue-800",
+    "--color-brand-blue-900",
+    "--color-brand-blue-950",
+    "--color-brand-green-100",
+    "--color-brand-green-200",
+    "--color-brand-green-300",
+    "--color-brand-green-400",
+    "--color-brand-green-50",
+    "--color-brand-green-500",
+    "--color-brand-green-600",
+    "--color-brand-green-700",
+    "--color-brand-green-800",
+    "--color-brand-green-900",
+    "--color-brand-green-950",
+    "--color-brand-orange-100",
+    "--color-brand-orange-200",
+    "--color-brand-orange-300",
+    "--color-brand-orange-400",
+    "--color-brand-orange-50",
+    "--color-brand-orange-500",
+    "--color-brand-orange-600",
+    "--color-brand-orange-700",
+    "--color-brand-orange-800",
+    "--color-brand-orange-900",
+    "--color-brand-orange-950",
+    "--color-brand-pink-100",
+    "--color-brand-pink-200",
+    "--color-brand-pink-300",
+    "--color-brand-pink-400",
+    "--color-brand-pink-50",
+    "--color-brand-pink-500",
+    "--color-brand-pink-600",
+    "--color-brand-pink-700",
+    "--color-brand-pink-800",
+    "--color-brand-pink-900",
+    "--color-brand-pink-950",
+    "--color-brand-rose-100",
+    "--color-brand-rose-200",
+    "--color-brand-rose-300",
+    "--color-brand-rose-400",
+    "--color-brand-rose-50",
+    "--color-brand-rose-500",
+    "--color-brand-rose-600",
+    "--color-brand-rose-700",
+    "--color-brand-rose-800",
+    "--color-brand-rose-900",
+    "--color-brand-rose-950",
+    "--color-brand-violet-100",
+    "--color-brand-violet-200",
+    "--color-brand-violet-300",
+    "--color-brand-violet-400",
+    "--color-brand-violet-50",
+    "--color-brand-violet-500",
+    "--color-brand-violet-600",
+    "--color-brand-violet-700",
+    "--color-brand-violet-800",
+    "--color-brand-violet-900",
+    "--color-brand-violet-950",
     "--color-cyan-100",
     "--color-cyan-200",
     "--color-cyan-300",
@@ -1012,6 +1078,150 @@
     "--color-success-800",
     "--color-success-900",
     "--color-success-950",
+    "--color-surface-gray-dark-1",
+    "--color-surface-gray-dark-10",
+    "--color-surface-gray-dark-11",
+    "--color-surface-gray-dark-12",
+    "--color-surface-gray-dark-2",
+    "--color-surface-gray-dark-3",
+    "--color-surface-gray-dark-4",
+    "--color-surface-gray-dark-5",
+    "--color-surface-gray-dark-6",
+    "--color-surface-gray-dark-7",
+    "--color-surface-gray-dark-8",
+    "--color-surface-gray-dark-9",
+    "--color-surface-gray-light-1",
+    "--color-surface-gray-light-10",
+    "--color-surface-gray-light-11",
+    "--color-surface-gray-light-12",
+    "--color-surface-gray-light-2",
+    "--color-surface-gray-light-3",
+    "--color-surface-gray-light-4",
+    "--color-surface-gray-light-5",
+    "--color-surface-gray-light-6",
+    "--color-surface-gray-light-7",
+    "--color-surface-gray-light-8",
+    "--color-surface-gray-light-9",
+    "--color-surface-mauve-dark-1",
+    "--color-surface-mauve-dark-10",
+    "--color-surface-mauve-dark-11",
+    "--color-surface-mauve-dark-12",
+    "--color-surface-mauve-dark-2",
+    "--color-surface-mauve-dark-3",
+    "--color-surface-mauve-dark-4",
+    "--color-surface-mauve-dark-5",
+    "--color-surface-mauve-dark-6",
+    "--color-surface-mauve-dark-7",
+    "--color-surface-mauve-dark-8",
+    "--color-surface-mauve-dark-9",
+    "--color-surface-mauve-light-1",
+    "--color-surface-mauve-light-10",
+    "--color-surface-mauve-light-11",
+    "--color-surface-mauve-light-12",
+    "--color-surface-mauve-light-2",
+    "--color-surface-mauve-light-3",
+    "--color-surface-mauve-light-4",
+    "--color-surface-mauve-light-5",
+    "--color-surface-mauve-light-6",
+    "--color-surface-mauve-light-7",
+    "--color-surface-mauve-light-8",
+    "--color-surface-mauve-light-9",
+    "--color-surface-olive-dark-1",
+    "--color-surface-olive-dark-10",
+    "--color-surface-olive-dark-11",
+    "--color-surface-olive-dark-12",
+    "--color-surface-olive-dark-2",
+    "--color-surface-olive-dark-3",
+    "--color-surface-olive-dark-4",
+    "--color-surface-olive-dark-5",
+    "--color-surface-olive-dark-6",
+    "--color-surface-olive-dark-7",
+    "--color-surface-olive-dark-8",
+    "--color-surface-olive-dark-9",
+    "--color-surface-olive-light-1",
+    "--color-surface-olive-light-10",
+    "--color-surface-olive-light-11",
+    "--color-surface-olive-light-12",
+    "--color-surface-olive-light-2",
+    "--color-surface-olive-light-3",
+    "--color-surface-olive-light-4",
+    "--color-surface-olive-light-5",
+    "--color-surface-olive-light-6",
+    "--color-surface-olive-light-7",
+    "--color-surface-olive-light-8",
+    "--color-surface-olive-light-9",
+    "--color-surface-sage-dark-1",
+    "--color-surface-sage-dark-10",
+    "--color-surface-sage-dark-11",
+    "--color-surface-sage-dark-12",
+    "--color-surface-sage-dark-2",
+    "--color-surface-sage-dark-3",
+    "--color-surface-sage-dark-4",
+    "--color-surface-sage-dark-5",
+    "--color-surface-sage-dark-6",
+    "--color-surface-sage-dark-7",
+    "--color-surface-sage-dark-8",
+    "--color-surface-sage-dark-9",
+    "--color-surface-sage-light-1",
+    "--color-surface-sage-light-10",
+    "--color-surface-sage-light-11",
+    "--color-surface-sage-light-12",
+    "--color-surface-sage-light-2",
+    "--color-surface-sage-light-3",
+    "--color-surface-sage-light-4",
+    "--color-surface-sage-light-5",
+    "--color-surface-sage-light-6",
+    "--color-surface-sage-light-7",
+    "--color-surface-sage-light-8",
+    "--color-surface-sage-light-9",
+    "--color-surface-sand-dark-1",
+    "--color-surface-sand-dark-10",
+    "--color-surface-sand-dark-11",
+    "--color-surface-sand-dark-12",
+    "--color-surface-sand-dark-2",
+    "--color-surface-sand-dark-3",
+    "--color-surface-sand-dark-4",
+    "--color-surface-sand-dark-5",
+    "--color-surface-sand-dark-6",
+    "--color-surface-sand-dark-7",
+    "--color-surface-sand-dark-8",
+    "--color-surface-sand-dark-9",
+    "--color-surface-sand-light-1",
+    "--color-surface-sand-light-10",
+    "--color-surface-sand-light-11",
+    "--color-surface-sand-light-12",
+    "--color-surface-sand-light-2",
+    "--color-surface-sand-light-3",
+    "--color-surface-sand-light-4",
+    "--color-surface-sand-light-5",
+    "--color-surface-sand-light-6",
+    "--color-surface-sand-light-7",
+    "--color-surface-sand-light-8",
+    "--color-surface-sand-light-9",
+    "--color-surface-slate-dark-1",
+    "--color-surface-slate-dark-10",
+    "--color-surface-slate-dark-11",
+    "--color-surface-slate-dark-12",
+    "--color-surface-slate-dark-2",
+    "--color-surface-slate-dark-3",
+    "--color-surface-slate-dark-4",
+    "--color-surface-slate-dark-5",
+    "--color-surface-slate-dark-6",
+    "--color-surface-slate-dark-7",
+    "--color-surface-slate-dark-8",
+    "--color-surface-slate-dark-9",
+    "--color-surface-slate-light-1",
+    "--color-surface-slate-light-10",
+    "--color-surface-slate-light-11",
+    "--color-surface-slate-light-12",
+    "--color-surface-slate-light-2",
+    "--color-surface-slate-light-3",
+    "--color-surface-slate-light-4",
+    "--color-surface-slate-light-5",
+    "--color-surface-slate-light-6",
+    "--color-surface-slate-light-7",
+    "--color-surface-slate-light-8",
+    "--color-surface-slate-light-9",
     "--color-teal-100",
     "--color-teal-200",
     "--color-teal-300",
@@ -3388,6 +3598,204 @@
     "--color-blue-950": {
       "tier": "internal"
     },
+    "--color-brand-blue-100": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-200": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-300": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-400": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-50": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-500": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-600": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-700": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-800": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-900": {
+      "tier": "internal"
+    },
+    "--color-brand-blue-950": {
+      "tier": "internal"
+    },
+    "--color-brand-green-100": {
+      "tier": "internal"
+    },
+    "--color-brand-green-200": {
+      "tier": "internal"
+    },
+    "--color-brand-green-300": {
+      "tier": "internal"
+    },
+    "--color-brand-green-400": {
+      "tier": "internal"
+    },
+    "--color-brand-green-50": {
+      "tier": "internal"
+    },
+    "--color-brand-green-500": {
+      "tier": "internal"
+    },
+    "--color-brand-green-600": {
+      "tier": "internal"
+    },
+    "--color-brand-green-700": {
+      "tier": "internal"
+    },
+    "--color-brand-green-800": {
+      "tier": "internal"
+    },
+    "--color-brand-green-900": {
+      "tier": "internal"
+    },
+    "--color-brand-green-950": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-100": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-200": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-300": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-400": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-50": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-500": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-600": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-700": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-800": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-900": {
+      "tier": "internal"
+    },
+    "--color-brand-orange-950": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-100": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-200": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-300": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-400": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-50": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-500": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-600": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-700": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-800": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-900": {
+      "tier": "internal"
+    },
+    "--color-brand-pink-950": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-100": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-200": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-300": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-400": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-50": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-500": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-600": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-700": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-800": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-900": {
+      "tier": "internal"
+    },
+    "--color-brand-rose-950": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-100": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-200": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-300": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-400": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-50": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-500": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-600": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-700": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-800": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-900": {
+      "tier": "internal"
+    },
+    "--color-brand-violet-950": {
+      "tier": "internal"
+    },
     "--color-cyan-100": {
       "tier": "internal"
     },
@@ -4445,6 +4853,438 @@
       "tier": "internal"
     },
     "--color-success-950": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-1": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-10": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-11": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-12": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-2": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-3": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-4": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-5": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-6": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-7": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-8": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-dark-9": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-1": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-10": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-11": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-12": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-2": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-3": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-4": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-5": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-6": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-7": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-8": {
+      "tier": "internal"
+    },
+    "--color-surface-gray-light-9": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-1": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-10": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-11": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-12": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-2": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-3": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-4": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-5": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-6": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-7": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-8": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-dark-9": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-1": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-10": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-11": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-12": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-2": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-3": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-4": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-5": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-6": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-7": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-8": {
+      "tier": "internal"
+    },
+    "--color-surface-mauve-light-9": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-1": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-10": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-11": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-12": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-2": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-3": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-4": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-5": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-6": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-7": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-8": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-dark-9": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-1": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-10": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-11": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-12": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-2": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-3": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-4": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-5": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-6": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-7": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-8": {
+      "tier": "internal"
+    },
+    "--color-surface-olive-light-9": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-1": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-10": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-11": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-12": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-2": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-3": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-4": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-5": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-6": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-7": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-8": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-dark-9": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-1": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-10": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-11": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-12": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-2": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-3": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-4": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-5": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-6": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-7": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-8": {
+      "tier": "internal"
+    },
+    "--color-surface-sage-light-9": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-1": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-10": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-11": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-12": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-2": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-3": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-4": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-5": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-6": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-7": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-8": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-dark-9": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-1": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-10": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-11": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-12": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-2": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-3": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-4": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-5": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-6": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-7": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-8": {
+      "tier": "internal"
+    },
+    "--color-surface-sand-light-9": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-1": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-10": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-11": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-12": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-2": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-3": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-4": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-5": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-6": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-7": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-8": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-dark-9": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-1": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-10": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-11": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-12": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-2": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-3": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-4": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-5": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-6": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-7": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-8": {
+      "tier": "internal"
+    },
+    "--color-surface-slate-light-9": {
       "tier": "internal"
     },
     "--color-teal-100": {

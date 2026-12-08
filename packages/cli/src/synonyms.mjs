@@ -152,9 +152,9 @@ const phoneApp = [
  * The golden queries in core.test.mjs cover them.
  */
 const warmPaper = {
-  surface: 'n6',
+  surface: 'sand',
   page: '--a63-surface-panel',
-  note: 'A warm paper product: set the warm n6 neutral (<UIProvider surface="n6">, data-a63-surface="n6") and draw the page on --a63-surface-panel (bg-card), the near-white surface, instead of the grey --a63-surface-page. Use --a63-text-tertiary for meta and timestamps.',
+  note: 'A warm paper product: set the warm sand neutral (<UIProvider surface="sand">, data-a63-surface="sand") and draw the page on --a63-surface-panel (bg-card), the near-white surface, instead of the grey --a63-surface-page. Use --a63-text-tertiary for meta and timestamps.',
 }
 
 const warmPaperKeys = [
@@ -178,7 +178,7 @@ export const grounds = warmPaperKeys.map(key => ({ key, ...warmPaper }))
 const warmPaperTopic = [
   {
     id: 'doc:foundation-colors',
-    note: 'Colors page: for a warm paper product use the n6 neutral and a near-white page (--a63-surface-panel); three text greys.',
+    note: 'Colors page: for a warm paper product use the sand neutral and a near-white page (--a63-surface-panel); three text greys.',
   },
 ]
 

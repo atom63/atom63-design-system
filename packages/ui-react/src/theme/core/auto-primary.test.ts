@@ -16,7 +16,7 @@ describe('auto-primary', () => {
   it('identifies the auto brand id', () => {
     expect(AUTO_PRIMARY_ID).toBe('auto')
     expect(isAutoPrimary('auto')).toBe(true)
-    expect(isAutoPrimary('b2')).toBe(false)
+    expect(isAutoPrimary('orange')).toBe(false)
   })
 
   it('writes the full --color-auto-* ramp + foreground', () => {
@@ -48,7 +48,7 @@ describe('auto-primary', () => {
     }
     const luminance = (c: [number, number, number]) => relativeLuminance(...c)
     const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
-    // The light and dark page surfaces (--color-n1-light-2, --color-n1-dark-1).
+    // The light and dark page surfaces (--color-surface-gray-light-2, --color-surface-gray-dark-1).
     const lightPage = luminance([249, 249, 249])
     const darkPage = luminance([17, 17, 17])
     const failures: string[] = []

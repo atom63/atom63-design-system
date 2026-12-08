@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Brand personalization axis. [data-a63-brand=\"b1\"..\"b6\"] remaps the whole brand ramp\n(--a63-brand-50..950) to one of the six brand palettes; b1 is the default, so components work\nwith no [data-a63-brand] set. `auto` maps the ramp onto --color-auto-50..950, which the\npersonalization controller writes from the wallpaper at runtime, with a b1 fallback.\nThe primary action derived from the ramp lives in brand.css.",
+  "description": "Brand personalization axis. [data-a63-brand=\"blue\"|\"orange\"|\"green\"|\"pink\"|\"violet\"|\"rose\"] remaps\nthe whole brand ramp (--a63-brand-50..950) to one of the six brand palettes; blue is the default, so\ncomponents work with no [data-a63-brand] set. `auto` maps the ramp onto --color-auto-50..950, which the\npersonalization controller writes from the wallpaper at runtime, with a blue fallback.\nThe primary action derived from the ramp lives in brand.css.\n\nDeprecated: the old values b1..b6 (blue, orange, green, pink, violet, rose in that order) still select\nthe same ramps through the selector lists below; they are removed in the next release.",
   "resolutionOrder": [
     {
       "$ref": "#/modifiers/brand"
@@ -8,315 +8,315 @@
   ],
   "modifiers": {
     "brand": {
-      "default": "b1",
+      "default": "blue",
       "contexts": {
-        "b1": [
+        "blue": [
           {
             "a63": {
               "brand": {
                 "50": {
                   "$type": "color",
-                  "$value": "{color.b1.50}"
+                  "$value": "{color.brand.blue.50}"
                 },
                 "100": {
                   "$type": "color",
-                  "$value": "{color.b1.100}"
+                  "$value": "{color.brand.blue.100}"
                 },
                 "200": {
                   "$type": "color",
-                  "$value": "{color.b1.200}"
+                  "$value": "{color.brand.blue.200}"
                 },
                 "300": {
                   "$type": "color",
-                  "$value": "{color.b1.300}"
+                  "$value": "{color.brand.blue.300}"
                 },
                 "400": {
                   "$type": "color",
-                  "$value": "{color.b1.400}"
+                  "$value": "{color.brand.blue.400}"
                 },
                 "500": {
                   "$type": "color",
-                  "$value": "{color.b1.500}"
+                  "$value": "{color.brand.blue.500}"
                 },
                 "600": {
                   "$type": "color",
-                  "$value": "{color.b1.600}"
+                  "$value": "{color.brand.blue.600}"
                 },
                 "700": {
                   "$type": "color",
-                  "$value": "{color.b1.700}"
+                  "$value": "{color.brand.blue.700}"
                 },
                 "800": {
                   "$type": "color",
-                  "$value": "{color.b1.800}"
+                  "$value": "{color.brand.blue.800}"
                 },
                 "900": {
                   "$type": "color",
-                  "$value": "{color.b1.900}"
+                  "$value": "{color.brand.blue.900}"
                 },
                 "950": {
                   "$type": "color",
-                  "$value": "{color.b1.950}"
+                  "$value": "{color.brand.blue.950}"
                 }
               }
             }
           }
         ],
-        "b2": [
+        "orange": [
           {
             "a63": {
               "brand": {
                 "50": {
                   "$type": "color",
-                  "$value": "{color.b2.50}"
+                  "$value": "{color.brand.orange.50}"
                 },
                 "100": {
                   "$type": "color",
-                  "$value": "{color.b2.100}"
+                  "$value": "{color.brand.orange.100}"
                 },
                 "200": {
                   "$type": "color",
-                  "$value": "{color.b2.200}"
+                  "$value": "{color.brand.orange.200}"
                 },
                 "300": {
                   "$type": "color",
-                  "$value": "{color.b2.300}"
+                  "$value": "{color.brand.orange.300}"
                 },
                 "400": {
                   "$type": "color",
-                  "$value": "{color.b2.400}"
+                  "$value": "{color.brand.orange.400}"
                 },
                 "500": {
                   "$type": "color",
-                  "$value": "{color.b2.500}"
+                  "$value": "{color.brand.orange.500}"
                 },
                 "600": {
                   "$type": "color",
-                  "$value": "{color.b2.600}"
+                  "$value": "{color.brand.orange.600}"
                 },
                 "700": {
                   "$type": "color",
-                  "$value": "{color.b2.700}"
+                  "$value": "{color.brand.orange.700}"
                 },
                 "800": {
                   "$type": "color",
-                  "$value": "{color.b2.800}"
+                  "$value": "{color.brand.orange.800}"
                 },
                 "900": {
                   "$type": "color",
-                  "$value": "{color.b2.900}"
+                  "$value": "{color.brand.orange.900}"
                 },
                 "950": {
                   "$type": "color",
-                  "$value": "{color.b2.950}"
+                  "$value": "{color.brand.orange.950}"
                 }
               }
             }
           }
         ],
-        "b3": [
+        "green": [
           {
             "a63": {
               "brand": {
                 "50": {
                   "$type": "color",
-                  "$value": "{color.b3.50}"
+                  "$value": "{color.brand.green.50}"
                 },
                 "100": {
                   "$type": "color",
-                  "$value": "{color.b3.100}"
+                  "$value": "{color.brand.green.100}"
                 },
                 "200": {
                   "$type": "color",
-                  "$value": "{color.b3.200}"
+                  "$value": "{color.brand.green.200}"
                 },
                 "300": {
                   "$type": "color",
-                  "$value": "{color.b3.300}"
+                  "$value": "{color.brand.green.300}"
                 },
                 "400": {
                   "$type": "color",
-                  "$value": "{color.b3.400}"
+                  "$value": "{color.brand.green.400}"
                 },
                 "500": {
                   "$type": "color",
-                  "$value": "{color.b3.500}"
+                  "$value": "{color.brand.green.500}"
                 },
                 "600": {
                   "$type": "color",
-                  "$value": "{color.b3.600}"
+                  "$value": "{color.brand.green.600}"
                 },
                 "700": {
                   "$type": "color",
-                  "$value": "{color.b3.700}"
+                  "$value": "{color.brand.green.700}"
                 },
                 "800": {
                   "$type": "color",
-                  "$value": "{color.b3.800}"
+                  "$value": "{color.brand.green.800}"
                 },
                 "900": {
                   "$type": "color",
-                  "$value": "{color.b3.900}"
+                  "$value": "{color.brand.green.900}"
                 },
                 "950": {
                   "$type": "color",
-                  "$value": "{color.b3.950}"
+                  "$value": "{color.brand.green.950}"
                 }
               }
             }
           }
         ],
-        "b4": [
+        "pink": [
           {
             "a63": {
               "brand": {
                 "50": {
                   "$type": "color",
-                  "$value": "{color.b4.50}"
+                  "$value": "{color.brand.pink.50}"
                 },
                 "100": {
                   "$type": "color",
-                  "$value": "{color.b4.100}"
+                  "$value": "{color.brand.pink.100}"
                 },
                 "200": {
                   "$type": "color",
-                  "$value": "{color.b4.200}"
+                  "$value": "{color.brand.pink.200}"
                 },
                 "300": {
                   "$type": "color",
-                  "$value": "{color.b4.300}"
+                  "$value": "{color.brand.pink.300}"
                 },
                 "400": {
                   "$type": "color",
-                  "$value": "{color.b4.400}"
+                  "$value": "{color.brand.pink.400}"
                 },
                 "500": {
                   "$type": "color",
-                  "$value": "{color.b4.500}"
+                  "$value": "{color.brand.pink.500}"
                 },
                 "600": {
                   "$type": "color",
-                  "$value": "{color.b4.600}"
+                  "$value": "{color.brand.pink.600}"
                 },
                 "700": {
                   "$type": "color",
-                  "$value": "{color.b4.700}"
+                  "$value": "{color.brand.pink.700}"
                 },
                 "800": {
                   "$type": "color",
-                  "$value": "{color.b4.800}"
+                  "$value": "{color.brand.pink.800}"
                 },
                 "900": {
                   "$type": "color",
-                  "$value": "{color.b4.900}"
+                  "$value": "{color.brand.pink.900}"
                 },
                 "950": {
                   "$type": "color",
-                  "$value": "{color.b4.950}"
+                  "$value": "{color.brand.pink.950}"
                 }
               }
             }
           }
         ],
-        "b5": [
+        "violet": [
           {
             "a63": {
               "brand": {
                 "50": {
                   "$type": "color",
-                  "$value": "{color.b5.50}"
+                  "$value": "{color.brand.violet.50}"
                 },
                 "100": {
                   "$type": "color",
-                  "$value": "{color.b5.100}"
+                  "$value": "{color.brand.violet.100}"
                 },
                 "200": {
                   "$type": "color",
-                  "$value": "{color.b5.200}"
+                  "$value": "{color.brand.violet.200}"
                 },
                 "300": {
                   "$type": "color",
-                  "$value": "{color.b5.300}"
+                  "$value": "{color.brand.violet.300}"
                 },
                 "400": {
                   "$type": "color",
-                  "$value": "{color.b5.400}"
+                  "$value": "{color.brand.violet.400}"
                 },
                 "500": {
                   "$type": "color",
-                  "$value": "{color.b5.500}"
+                  "$value": "{color.brand.violet.500}"
                 },
                 "600": {
                   "$type": "color",
-                  "$value": "{color.b5.600}"
+                  "$value": "{color.brand.violet.600}"
                 },
                 "700": {
                   "$type": "color",
-                  "$value": "{color.b5.700}"
+                  "$value": "{color.brand.violet.700}"
                 },
                 "800": {
                   "$type": "color",
-                  "$value": "{color.b5.800}"
+                  "$value": "{color.brand.violet.800}"
                 },
                 "900": {
                   "$type": "color",
-                  "$value": "{color.b5.900}"
+                  "$value": "{color.brand.violet.900}"
                 },
                 "950": {
                   "$type": "color",
-                  "$value": "{color.b5.950}"
+                  "$value": "{color.brand.violet.950}"
                 }
               }
             }
           }
         ],
-        "b6": [
+        "rose": [
           {
             "a63": {
               "brand": {
                 "50": {
                   "$type": "color",
-                  "$value": "{color.b6.50}"
+                  "$value": "{color.brand.rose.50}"
                 },
                 "100": {
                   "$type": "color",
-                  "$value": "{color.b6.100}"
+                  "$value": "{color.brand.rose.100}"
                 },
                 "200": {
                   "$type": "color",
-                  "$value": "{color.b6.200}"
+                  "$value": "{color.brand.rose.200}"
                 },
                 "300": {
                   "$type": "color",
-                  "$value": "{color.b6.300}"
+                  "$value": "{color.brand.rose.300}"
                 },
                 "400": {
                   "$type": "color",
-                  "$value": "{color.b6.400}"
+                  "$value": "{color.brand.rose.400}"
                 },
                 "500": {
                   "$type": "color",
-                  "$value": "{color.b6.500}"
+                  "$value": "{color.brand.rose.500}"
                 },
                 "600": {
                   "$type": "color",
-                  "$value": "{color.b6.600}"
+                  "$value": "{color.brand.rose.600}"
                 },
                 "700": {
                   "$type": "color",
-                  "$value": "{color.b6.700}"
+                  "$value": "{color.brand.rose.700}"
                 },
                 "800": {
                   "$type": "color",
-                  "$value": "{color.b6.800}"
+                  "$value": "{color.brand.rose.800}"
                 },
                 "900": {
                   "$type": "color",
-                  "$value": "{color.b6.900}"
+                  "$value": "{color.brand.rose.900}"
                 },
                 "950": {
                   "$type": "color",
-                  "$value": "{color.b6.950}"
+                  "$value": "{color.brand.rose.950}"
                 }
               }
             }
@@ -328,79 +328,79 @@
               "brand": {
                 "50": {
                   "$type": "color",
-                  "$value": "{color.b1.50}",
+                  "$value": "{color.brand.blue.50}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-50, {color.b1.50})"
+                    "io.atom63.derive": "var(--color-auto-50, {color.brand.blue.50})"
                   }
                 },
                 "100": {
                   "$type": "color",
-                  "$value": "{color.b1.100}",
+                  "$value": "{color.brand.blue.100}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-100, {color.b1.100})"
+                    "io.atom63.derive": "var(--color-auto-100, {color.brand.blue.100})"
                   }
                 },
                 "200": {
                   "$type": "color",
-                  "$value": "{color.b1.200}",
+                  "$value": "{color.brand.blue.200}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-200, {color.b1.200})"
+                    "io.atom63.derive": "var(--color-auto-200, {color.brand.blue.200})"
                   }
                 },
                 "300": {
                   "$type": "color",
-                  "$value": "{color.b1.300}",
+                  "$value": "{color.brand.blue.300}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-300, {color.b1.300})"
+                    "io.atom63.derive": "var(--color-auto-300, {color.brand.blue.300})"
                   }
                 },
                 "400": {
                   "$type": "color",
-                  "$value": "{color.b1.400}",
+                  "$value": "{color.brand.blue.400}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-400, {color.b1.400})"
+                    "io.atom63.derive": "var(--color-auto-400, {color.brand.blue.400})"
                   }
                 },
                 "500": {
                   "$type": "color",
-                  "$value": "{color.b1.500}",
+                  "$value": "{color.brand.blue.500}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-500, {color.b1.500})"
+                    "io.atom63.derive": "var(--color-auto-500, {color.brand.blue.500})"
                   }
                 },
                 "600": {
                   "$type": "color",
-                  "$value": "{color.b1.600}",
+                  "$value": "{color.brand.blue.600}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-600, {color.b1.600})"
+                    "io.atom63.derive": "var(--color-auto-600, {color.brand.blue.600})"
                   }
                 },
                 "700": {
                   "$type": "color",
-                  "$value": "{color.b1.700}",
+                  "$value": "{color.brand.blue.700}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-700, {color.b1.700})"
+                    "io.atom63.derive": "var(--color-auto-700, {color.brand.blue.700})"
                   }
                 },
                 "800": {
                   "$type": "color",
-                  "$value": "{color.b1.800}",
+                  "$value": "{color.brand.blue.800}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-800, {color.b1.800})"
+                    "io.atom63.derive": "var(--color-auto-800, {color.brand.blue.800})"
                   }
                 },
                 "900": {
                   "$type": "color",
-                  "$value": "{color.b1.900}",
+                  "$value": "{color.brand.blue.900}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-900, {color.b1.900})"
+                    "io.atom63.derive": "var(--color-auto-900, {color.brand.blue.900})"
                   }
                 },
                 "950": {
                   "$type": "color",
-                  "$value": "{color.b1.950}",
+                  "$value": "{color.brand.blue.950}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-950, {color.b1.950})"
+                    "io.atom63.derive": "var(--color-auto-950, {color.brand.blue.950})"
                   }
                 }
               }
@@ -412,7 +412,15 @@
   },
   "$extensions": {
     "io.atom63.css": {
-      "attribute": "data-a63-brand"
+      "attribute": "data-a63-brand",
+      "selectors": {
+        "blue": ":root,\n[data-a63-brand='blue'],\n[data-a63-brand='b1']",
+        "orange": "[data-a63-brand='orange'],\n[data-a63-brand='b2']",
+        "green": "[data-a63-brand='green'],\n[data-a63-brand='b3']",
+        "pink": "[data-a63-brand='pink'],\n[data-a63-brand='b4']",
+        "violet": "[data-a63-brand='violet'],\n[data-a63-brand='b5']",
+        "rose": "[data-a63-brand='rose'],\n[data-a63-brand='b6']"
+      }
     }
   }
 }

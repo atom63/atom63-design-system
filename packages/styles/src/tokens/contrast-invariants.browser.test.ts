@@ -12,7 +12,7 @@ import { root } from '../test/apply-styles'
  *
  * Domain (DOMAIN_SIZE contexts, asserted by the first test):
  *   grid   theme (modern, aqua, retro, terminal) x mode (light, dark)
- *          x brand (none, b1-b6) x surface palette (none, n1-n6)
+ *          x brand (none, blue … rose) x surface palette (none, gray … sand)
  *          x --a63-surface-tint 0-100% in whole steps (the appearance slider
  *          writes integers; the controller clamps to 0-100)          = 39592
  *   auto   brand `auto` with no plate: the ramp the personalization controller
@@ -96,8 +96,8 @@ const has = (name: string) => colorVars.includes(name)
 
 const themes = ['modern', 'aqua', 'retro', 'terminal'] as const
 const modes = ['light', 'dark'] as const
-const brands = [undefined, 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'] as const
-const surfacePalettes = [undefined, 'n1', 'n2', 'n3', 'n4', 'n5', 'n6'] as const
+const brands = [undefined, 'blue', 'orange', 'green', 'pink', 'violet', 'rose'] as const
+const surfacePalettes = [undefined, 'gray', 'mauve', 'slate', 'sage', 'olive', 'sand'] as const
 const tints = Array.from({ length: 101 }, (_, i) => i)
 const autoTints = Array.from({ length: 11 }, (_, i) => i * 10)
 /* Tints between the whole steps: a custom property can carry any value, and a rule keyed to a
@@ -328,7 +328,7 @@ const CAUSES: Cause[] = [
   {
     cause:
       'the neutral menu highlight on the popup in dark at a high surface tint: the popup itself reaches the 0.32 cap of the hover plate, so the highlight (the plate) cannot sit apart from it; a per-menu token would leak into nested themes',
-    worst: '0.00 at modern/dark brand=b6 surface=n6 tint=57%',
+    worst: '0.00 at modern/dark brand=rose surface=sand tint=57%',
     pairs: {
       'state menu highlight on the menu popup: ΔL < 0.015': {
         contexts: 862,
@@ -356,7 +356,7 @@ const CAUSES: Cause[] = [
   },
   {
     cause: 'the primary text and the neutral selection on the muted, overlay and menu fills',
-    worst: '3.90 at terminal/dark brand=b3 surface=- tint=98%',
+    worst: '3.90 at terminal/dark brand=green surface=- tint=98%',
     pairs: {
       '--a63-selected-foreground on --a63-selected-background < 4.5:1': {
         contexts: 403,
@@ -394,7 +394,7 @@ const CAUSES: Cause[] = [
   },
   {
     cause: '--a63-text-danger on the muted fill',
-    worst: '4.47 at modern/light brand=b6 surface=- tint=99%',
+    worst: '4.47 at modern/light brand=rose surface=- tint=99%',
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
         contexts: 132,
@@ -436,7 +436,7 @@ const CAUSES: Cause[] = [
   },
   {
     cause: 'the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page',
-    worst: '4.29 at modern/light brand=b6 surface=- tint=98%',
+    worst: '4.29 at modern/light brand=rose surface=- tint=98%',
     pairs: {
       '--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1':
         { contexts: 766, fingerprint: '6b7f16f9', worst: 4.41 },
@@ -448,7 +448,7 @@ const CAUSES: Cause[] = [
   },
   {
     cause: 'the accent selection: its foreground on its wash, with a wallpaper ramp or the plate',
-    worst: '4.08 at aqua/light brand=auto(h120 s0.9) surface=n4 tint=0%',
+    worst: '4.08 at aqua/light brand=auto(h120 s0.9) surface=sage tint=0%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
         { contexts: 3229, fingerprint: '9f2ac87d', worst: 4.08 },
@@ -462,7 +462,7 @@ const CAUSES: Cause[] = [
   },
   {
     cause: '--a63-text-tertiary on the muted fill, one of the surfaces its doc promises',
-    worst: '4.49 at modern/light brand=b5 surface=n2 tint=2%',
+    worst: '4.49 at modern/light brand=violet surface=mauve tint=2%',
     pairs: {
       '--a63-text-tertiary on --a63-surface-muted < 4.5:1': {
         contexts: 9,
@@ -872,7 +872,8 @@ describe('contrast invariants: the domain', () => {
       for (const [, axis, value] of (e.scope ?? '').matchAll(
         /data-a63-([a-z-]+)(?:=["']?([a-z0-9-]+))?/g
       ))
-        (axes[axis!] ??= new Set()).add(value ?? '')
+        // The deprecated b1–b6 / n1–n6 selectors alias the color names one for one.
+        if (!/^[bn][1-6]$/.test(value ?? '')) (axes[axis!] ??= new Set()).add(value ?? '')
     const declared = Object.fromEntries(
       Object.entries(axes).map(([axis, values]) => [axis, [...values].filter(Boolean).sort()])
     )
@@ -973,14 +974,14 @@ describe('contrast invariants: every role meets its floor', () => {
     expect(themeFills.dark!.lum, themeFills.dark!.where).toBeLessThanOrEqual(dark + 1e-4)
   })
 
-  it("matches the plate palette's fallback ramp to the b1 ramp the brand falls back to", () => {
-    // A plate with no accent leaves --color-auto-* unset, so --a63-brand-* falls back to b1;
+  it("matches the plate palette's fallback ramp to the blue ramp the brand falls back to", () => {
+    // A plate with no accent leaves --color-auto-* unset, so --a63-brand-* falls back to blue;
     // the plate palette checks its text after the tint mix toward that ramp.
     expect(loaded.fallbackRamp).toBeDefined()
     const probe = document.createElement('i')
     document.body.append(probe)
     const actual = loaded.fallbackRamp!.map(({ step }) => {
-      probe.style.color = `var(--color-b1-${step})`
+      probe.style.color = `var(--color-brand-blue-${step})`
       const { r, g, b } = parse(getComputedStyle(probe).color)
       return { step, rgb: [r, g, b] }
     })

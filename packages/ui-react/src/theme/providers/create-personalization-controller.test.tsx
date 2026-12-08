@@ -17,8 +17,8 @@ import type { PersonalizationState } from '../core/types'
 const DEFAULT_STATE: PersonalizationState = {
   mode: 'dark',
   theme: 'modern',
-  brand: 'b1',
-  surface: 'n1',
+  brand: 'blue',
+  surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
   radius: 'default',
@@ -85,10 +85,49 @@ describe('createPersonalizationController', () => {
     })
     render(<PersonalizationProvider>hi</PersonalizationProvider>)
     await waitFor(() => {
-      expect(document.documentElement.getAttribute('data-a63-brand')).toBe('b1')
+      expect(document.documentElement.getAttribute('data-a63-brand')).toBe('blue')
     })
     expect(document.documentElement.getAttribute('data-a63-mode')).toBe('dark')
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').brand).toBe('b1')
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').brand).toBe('blue')
+  })
+
+  it('loads a state stored with the old ids as the color names', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_STATE, brand: 'b2', surface: 'n3' })
+    )
+    const { PersonalizationProvider } = createPersonalizationController({
+      storageKey: STORAGE_KEY,
+      defaultState: DEFAULT_STATE,
+    })
+    render(<PersonalizationProvider>hi</PersonalizationProvider>)
+    await waitFor(() => {
+      expect(document.documentElement.getAttribute('data-a63-brand')).toBe('orange')
+    })
+    expect(document.documentElement.getAttribute('data-a63-surface')).toBe('slate')
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect([stored.brand, stored.surface]).toEqual(['orange', 'slate'])
+  })
+
+  it('reads old ids in the default state and the setters as the color names', async () => {
+    let controller: ReturnType<typeof usePersonalization> | undefined
+    const { PersonalizationProvider, usePersonalization } = createPersonalizationController({
+      storageKey: STORAGE_KEY,
+      defaultState: { ...DEFAULT_STATE, brand: 'b5', surface: 'n4' },
+    })
+    function Probe() {
+      controller = usePersonalization()
+      return null
+    }
+    render(
+      <PersonalizationProvider>
+        <Probe />
+      </PersonalizationProvider>
+    )
+    expect([controller?.state.brand, controller?.state.surface]).toEqual(['violet', 'sage'])
+    act(() => controller?.setBrand('b6'))
+    act(() => controller?.setSurface('n1'))
+    expect([controller?.state.brand, controller?.state.surface]).toEqual(['rose', 'gray'])
   })
 
   it('setters update state, attributes, and storage', async () => {
@@ -132,7 +171,7 @@ describe('createPersonalizationController', () => {
   it('clears the --color-auto ramp when brand is not auto', async () => {
     const { PersonalizationProvider } = createPersonalizationController({
       storageKey: STORAGE_KEY,
-      defaultState: { ...DEFAULT_STATE, brand: 'b3' },
+      defaultState: { ...DEFAULT_STATE, brand: 'green' },
     })
     document.documentElement.style.setProperty('--color-auto-500', 'rgb(1,2,3)')
     render(<PersonalizationProvider>hi</PersonalizationProvider>)

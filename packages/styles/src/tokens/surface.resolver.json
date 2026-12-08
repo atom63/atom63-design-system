@@ -1,110 +1,110 @@
 {
   "version": "2025.10",
-  "description": "Surface (neutral) palette axis. [data-a63-surface=\"n1\"..\"n6\"] remaps the neutral ramp\n(--surface-light-* / --surface-dark-*) to one of the six neutral palettes; n1 is the default.\nThe second surface knob, --a63-surface-tint, lives with the tokens it bends in semantics.css.",
+  "description": "Surface (neutral) palette axis. [data-a63-surface=\"gray\"|\"mauve\"|\"slate\"|\"sage\"|\"olive\"|\"sand\"]\nremaps the neutral ramp (--surface-light-* / --surface-dark-*) to one of the six neutral palettes; gray\nis the default. The second surface knob, --a63-surface-tint, lives with the tokens it bends in\nsemantics.css.\n\nDeprecated: the old values n1..n6 (gray, mauve, slate, sage, olive, sand in that order) still select\nthe same palettes through the selector lists below; they are removed in the next release.",
   "modifiers": {
     "surface": {
       "contexts": {
-        "n1": [
+        "gray": [
           {
             "surface": {
               "light": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n1.light.1}"
+                  "$value": "{color.surface.gray.light.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n1.light.2}"
+                  "$value": "{color.surface.gray.light.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n1.light.3}"
+                  "$value": "{color.surface.gray.light.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n1.light.4}"
+                  "$value": "{color.surface.gray.light.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n1.light.5}"
+                  "$value": "{color.surface.gray.light.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n1.light.6}"
+                  "$value": "{color.surface.gray.light.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n1.light.7}"
+                  "$value": "{color.surface.gray.light.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n1.light.8}"
+                  "$value": "{color.surface.gray.light.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n1.light.9}"
+                  "$value": "{color.surface.gray.light.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n1.light.10}"
+                  "$value": "{color.surface.gray.light.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n1.light.11}"
+                  "$value": "{color.surface.gray.light.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n1.light.12}"
+                  "$value": "{color.surface.gray.light.12}"
                 }
               },
               "dark": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.1}"
+                  "$value": "{color.surface.gray.dark.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.2}"
+                  "$value": "{color.surface.gray.dark.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.3}"
+                  "$value": "{color.surface.gray.dark.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.4}"
+                  "$value": "{color.surface.gray.dark.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.5}"
+                  "$value": "{color.surface.gray.dark.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.6}"
+                  "$value": "{color.surface.gray.dark.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.7}"
+                  "$value": "{color.surface.gray.dark.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.8}"
+                  "$value": "{color.surface.gray.dark.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.9}"
+                  "$value": "{color.surface.gray.dark.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.10}"
+                  "$value": "{color.surface.gray.dark.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.11}"
+                  "$value": "{color.surface.gray.dark.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n1.dark.12}"
+                  "$value": "{color.surface.gray.dark.12}"
                 }
               }
             },
@@ -119,107 +119,107 @@
             }
           }
         ],
-        "n2": [
+        "mauve": [
           {
             "surface": {
               "light": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n2.light.1}"
+                  "$value": "{color.surface.mauve.light.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n2.light.2}"
+                  "$value": "{color.surface.mauve.light.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n2.light.3}"
+                  "$value": "{color.surface.mauve.light.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n2.light.4}"
+                  "$value": "{color.surface.mauve.light.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n2.light.5}"
+                  "$value": "{color.surface.mauve.light.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n2.light.6}"
+                  "$value": "{color.surface.mauve.light.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n2.light.7}"
+                  "$value": "{color.surface.mauve.light.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n2.light.8}"
+                  "$value": "{color.surface.mauve.light.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n2.light.9}"
+                  "$value": "{color.surface.mauve.light.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n2.light.10}"
+                  "$value": "{color.surface.mauve.light.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n2.light.11}"
+                  "$value": "{color.surface.mauve.light.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n2.light.12}"
+                  "$value": "{color.surface.mauve.light.12}"
                 }
               },
               "dark": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.1}"
+                  "$value": "{color.surface.mauve.dark.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.2}"
+                  "$value": "{color.surface.mauve.dark.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.3}"
+                  "$value": "{color.surface.mauve.dark.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.4}"
+                  "$value": "{color.surface.mauve.dark.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.5}"
+                  "$value": "{color.surface.mauve.dark.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.6}"
+                  "$value": "{color.surface.mauve.dark.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.7}"
+                  "$value": "{color.surface.mauve.dark.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.8}"
+                  "$value": "{color.surface.mauve.dark.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.9}"
+                  "$value": "{color.surface.mauve.dark.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.10}"
+                  "$value": "{color.surface.mauve.dark.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.11}"
+                  "$value": "{color.surface.mauve.dark.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n2.dark.12}"
+                  "$value": "{color.surface.mauve.dark.12}"
                 }
               }
             },
@@ -233,107 +233,107 @@
             }
           }
         ],
-        "n3": [
+        "slate": [
           {
             "surface": {
               "light": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n3.light.1}"
+                  "$value": "{color.surface.slate.light.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n3.light.2}"
+                  "$value": "{color.surface.slate.light.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n3.light.3}"
+                  "$value": "{color.surface.slate.light.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n3.light.4}"
+                  "$value": "{color.surface.slate.light.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n3.light.5}"
+                  "$value": "{color.surface.slate.light.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n3.light.6}"
+                  "$value": "{color.surface.slate.light.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n3.light.7}"
+                  "$value": "{color.surface.slate.light.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n3.light.8}"
+                  "$value": "{color.surface.slate.light.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n3.light.9}"
+                  "$value": "{color.surface.slate.light.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n3.light.10}"
+                  "$value": "{color.surface.slate.light.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n3.light.11}"
+                  "$value": "{color.surface.slate.light.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n3.light.12}"
+                  "$value": "{color.surface.slate.light.12}"
                 }
               },
               "dark": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.1}"
+                  "$value": "{color.surface.slate.dark.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.2}"
+                  "$value": "{color.surface.slate.dark.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.3}"
+                  "$value": "{color.surface.slate.dark.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.4}"
+                  "$value": "{color.surface.slate.dark.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.5}"
+                  "$value": "{color.surface.slate.dark.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.6}"
+                  "$value": "{color.surface.slate.dark.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.7}"
+                  "$value": "{color.surface.slate.dark.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.8}"
+                  "$value": "{color.surface.slate.dark.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.9}"
+                  "$value": "{color.surface.slate.dark.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.10}"
+                  "$value": "{color.surface.slate.dark.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.11}"
+                  "$value": "{color.surface.slate.dark.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n3.dark.12}"
+                  "$value": "{color.surface.slate.dark.12}"
                 }
               }
             },
@@ -347,107 +347,107 @@
             }
           }
         ],
-        "n4": [
+        "sage": [
           {
             "surface": {
               "light": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n4.light.1}"
+                  "$value": "{color.surface.sage.light.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n4.light.2}"
+                  "$value": "{color.surface.sage.light.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n4.light.3}"
+                  "$value": "{color.surface.sage.light.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n4.light.4}"
+                  "$value": "{color.surface.sage.light.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n4.light.5}"
+                  "$value": "{color.surface.sage.light.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n4.light.6}"
+                  "$value": "{color.surface.sage.light.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n4.light.7}"
+                  "$value": "{color.surface.sage.light.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n4.light.8}"
+                  "$value": "{color.surface.sage.light.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n4.light.9}"
+                  "$value": "{color.surface.sage.light.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n4.light.10}"
+                  "$value": "{color.surface.sage.light.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n4.light.11}"
+                  "$value": "{color.surface.sage.light.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n4.light.12}"
+                  "$value": "{color.surface.sage.light.12}"
                 }
               },
               "dark": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.1}"
+                  "$value": "{color.surface.sage.dark.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.2}"
+                  "$value": "{color.surface.sage.dark.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.3}"
+                  "$value": "{color.surface.sage.dark.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.4}"
+                  "$value": "{color.surface.sage.dark.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.5}"
+                  "$value": "{color.surface.sage.dark.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.6}"
+                  "$value": "{color.surface.sage.dark.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.7}"
+                  "$value": "{color.surface.sage.dark.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.8}"
+                  "$value": "{color.surface.sage.dark.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.9}"
+                  "$value": "{color.surface.sage.dark.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.10}"
+                  "$value": "{color.surface.sage.dark.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.11}"
+                  "$value": "{color.surface.sage.dark.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n4.dark.12}"
+                  "$value": "{color.surface.sage.dark.12}"
                 }
               }
             },
@@ -461,107 +461,107 @@
             }
           }
         ],
-        "n5": [
+        "olive": [
           {
             "surface": {
               "light": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n5.light.1}"
+                  "$value": "{color.surface.olive.light.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n5.light.2}"
+                  "$value": "{color.surface.olive.light.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n5.light.3}"
+                  "$value": "{color.surface.olive.light.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n5.light.4}"
+                  "$value": "{color.surface.olive.light.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n5.light.5}"
+                  "$value": "{color.surface.olive.light.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n5.light.6}"
+                  "$value": "{color.surface.olive.light.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n5.light.7}"
+                  "$value": "{color.surface.olive.light.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n5.light.8}"
+                  "$value": "{color.surface.olive.light.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n5.light.9}"
+                  "$value": "{color.surface.olive.light.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n5.light.10}"
+                  "$value": "{color.surface.olive.light.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n5.light.11}"
+                  "$value": "{color.surface.olive.light.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n5.light.12}"
+                  "$value": "{color.surface.olive.light.12}"
                 }
               },
               "dark": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.1}"
+                  "$value": "{color.surface.olive.dark.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.2}"
+                  "$value": "{color.surface.olive.dark.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.3}"
+                  "$value": "{color.surface.olive.dark.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.4}"
+                  "$value": "{color.surface.olive.dark.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.5}"
+                  "$value": "{color.surface.olive.dark.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.6}"
+                  "$value": "{color.surface.olive.dark.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.7}"
+                  "$value": "{color.surface.olive.dark.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.8}"
+                  "$value": "{color.surface.olive.dark.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.9}"
+                  "$value": "{color.surface.olive.dark.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.10}"
+                  "$value": "{color.surface.olive.dark.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.11}"
+                  "$value": "{color.surface.olive.dark.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n5.dark.12}"
+                  "$value": "{color.surface.olive.dark.12}"
                 }
               }
             },
@@ -575,107 +575,107 @@
             }
           }
         ],
-        "n6": [
+        "sand": [
           {
             "surface": {
               "light": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n6.light.1}"
+                  "$value": "{color.surface.sand.light.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n6.light.2}"
+                  "$value": "{color.surface.sand.light.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n6.light.3}"
+                  "$value": "{color.surface.sand.light.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n6.light.4}"
+                  "$value": "{color.surface.sand.light.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n6.light.5}"
+                  "$value": "{color.surface.sand.light.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n6.light.6}"
+                  "$value": "{color.surface.sand.light.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n6.light.7}"
+                  "$value": "{color.surface.sand.light.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n6.light.8}"
+                  "$value": "{color.surface.sand.light.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n6.light.9}"
+                  "$value": "{color.surface.sand.light.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n6.light.10}"
+                  "$value": "{color.surface.sand.light.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n6.light.11}"
+                  "$value": "{color.surface.sand.light.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n6.light.12}"
+                  "$value": "{color.surface.sand.light.12}"
                 }
               },
               "dark": {
                 "1": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.1}"
+                  "$value": "{color.surface.sand.dark.1}"
                 },
                 "2": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.2}"
+                  "$value": "{color.surface.sand.dark.2}"
                 },
                 "3": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.3}"
+                  "$value": "{color.surface.sand.dark.3}"
                 },
                 "4": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.4}"
+                  "$value": "{color.surface.sand.dark.4}"
                 },
                 "5": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.5}"
+                  "$value": "{color.surface.sand.dark.5}"
                 },
                 "6": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.6}"
+                  "$value": "{color.surface.sand.dark.6}"
                 },
                 "7": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.7}"
+                  "$value": "{color.surface.sand.dark.7}"
                 },
                 "8": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.8}"
+                  "$value": "{color.surface.sand.dark.8}"
                 },
                 "9": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.9}"
+                  "$value": "{color.surface.sand.dark.9}"
                 },
                 "10": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.10}"
+                  "$value": "{color.surface.sand.dark.10}"
                 },
                 "11": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.11}"
+                  "$value": "{color.surface.sand.dark.11}"
                 },
                 "12": {
                   "$type": "color",
-                  "$value": "{color.n6.dark.12}"
+                  "$value": "{color.surface.sand.dark.12}"
                 }
               }
             },
@@ -690,7 +690,7 @@
           }
         ]
       },
-      "default": "n1"
+      "default": "gray"
     }
   },
   "resolutionOrder": [
@@ -700,7 +700,15 @@
   ],
   "$extensions": {
     "io.atom63.css": {
-      "attribute": "data-a63-surface"
+      "attribute": "data-a63-surface",
+      "selectors": {
+        "gray": ":root,\n[data-a63-surface='gray'],\n[data-a63-surface='n1']",
+        "mauve": "[data-a63-surface='mauve'],\n[data-a63-surface='n2']",
+        "slate": "[data-a63-surface='slate'],\n[data-a63-surface='n3']",
+        "sage": "[data-a63-surface='sage'],\n[data-a63-surface='n4']",
+        "olive": "[data-a63-surface='olive'],\n[data-a63-surface='n5']",
+        "sand": "[data-a63-surface='sand'],\n[data-a63-surface='n6']"
+      }
     }
   }
 }

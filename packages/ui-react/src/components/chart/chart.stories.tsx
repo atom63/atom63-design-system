@@ -128,11 +128,11 @@ export const DataTable: Story = {
 }
 
 /* Five series on each brand: series 2 to 5 turn from the brand's hue, so none
-   of them lands on it, the violet brand (b5) included. */
+   of them lands on it, the violet brand included. */
 export const Brands: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
-      {(['b1', 'b2', 'b3', 'b4', 'b5', 'b6'] as const).map(brand => (
+      {(['blue', 'orange', 'green', 'pink', 'violet', 'rose'] as const).map(brand => (
         <UIProvider brand={brand} key={brand}>
           <div style={{ background: 'var(--a63-surface-panel)', padding: '0.75rem' }}>
             <Chart

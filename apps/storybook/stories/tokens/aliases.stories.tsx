@@ -18,8 +18,9 @@ function SurfaceAliases() {
         <h3 className="text-foreground mb-1 text-sm font-semibold">Surface aliases</h3>
         <p className="text-muted-foreground mb-4 text-xs">
           --surface-light-* and --surface-dark-* are aliases that point to whichever neutral family
-          (n1–n6) the active theme selects. Components never reference n1/n2 directly — they
-          reference surfaces, so swapping a theme file re-skins everything.
+          (gray, mauve, slate, sage, olive, sand) the surface axis selects. Components never
+          reference a family directly — they reference surfaces, so swapping a theme file re-skins
+          everything.
         </p>
       </div>
       <div className="flex flex-col gap-4">

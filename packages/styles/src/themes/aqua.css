@@ -8,7 +8,7 @@
  * aqua gel with a handful of levers: rounder controls, a glossy top-half sheen
  * (--a63-control-gloss, the shared capability) + specular rim + soft colored drop
  * shadow, a wide focus halo, and a faint blue surface tint. The blue tint is
- * inherent to aqua (fixed b1), independent of the brand accent.
+ * inherent to aqua (fixed to the blue ramp), independent of the brand accent.
  *
  * Gel material is theme-private under this selector. Shared blur ladder stops
  * (--blur-lg) come from foundation; the 20px gel blur is skin-only.
@@ -112,8 +112,16 @@
   }
 
   [data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light']) {
-    --a63-surface-page: color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500));
-    --a63-surface-panel: color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500));
+    --a63-surface-page: color-mix(
+      in oklab,
+      var(--surface-light-2) 95%,
+      var(--color-brand-blue-500)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      var(--surface-light-1) 96%,
+      var(--color-brand-blue-500)
+    );
     --a63-weather-border-color: color-mix(in oklch, var(--a63-action-primary) 32%, transparent);
     --a63-weather-background-image:
       radial-gradient(
@@ -129,13 +137,17 @@
       linear-gradient(
         135deg,
         color-mix(in oklch, var(--a63-action-primary) 78%, white 10%),
-        color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-b1-900) 30%)
+        color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-brand-blue-900) 30%)
       );
   }
 
   [data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark']) {
-    --a63-surface-page: color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-b1-500));
-    --a63-surface-panel: color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-b1-500));
+    --a63-surface-page: color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-brand-blue-500));
+    --a63-surface-panel: color-mix(
+      in oklab,
+      var(--surface-dark-2) 94%,
+      var(--color-brand-blue-500)
+    );
     /* Lift neutral menu rows above the striped gray backplate without turning the
           hover state into the stronger primary-selection treatment. */
     --a63-menu-highlight-background: color-mix(in oklch, white 12%, transparent);
@@ -183,14 +195,20 @@
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
     --a63-surface-page: var(
         --a63-if-light,
-        color-mix(in oklab, var(--surface-light-2) 95%, var(--color-b1-500))
+        color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500))
       )
-      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-b1-500)));
+      var(
+        --a63-if-dark,
+        color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-brand-blue-500))
+      );
     --a63-surface-panel: var(
         --a63-if-light,
-        color-mix(in oklab, var(--surface-light-1) 96%, var(--color-b1-500))
+        color-mix(in oklab, var(--surface-light-1) 96%, var(--color-brand-blue-500))
       )
-      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-b1-500)));
+      var(
+        --a63-if-dark,
+        color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-brand-blue-500))
+      );
     --a63-weather-border-color: var(
         --a63-if-light,
         color-mix(in oklch, var(--a63-action-primary) 32%, transparent)
@@ -211,7 +229,7 @@
         linear-gradient(
           135deg,
           color-mix(in oklch, var(--a63-action-primary) 78%, white 10%),
-          color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-b1-900) 30%)
+          color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-brand-blue-900) 30%)
         )
       )
       var(

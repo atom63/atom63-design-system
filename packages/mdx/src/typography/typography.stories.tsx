@@ -242,7 +242,7 @@ function TableShowcase() {
               <Code>--primary</Code>
             </Td>
             <Td>Primary actions and focus rings</Td>
-            <Td>b1-500 (blue)</Td>
+            <Td>brand-blue-500 (blue)</Td>
           </Tr>
           <Tr>
             <Td>
@@ -337,7 +337,7 @@ function KitchenSink() {
 
       <H3>Code</H3>
       <Pre>
-        <Code>{`const tokens = { primary: 'var(--color-b1-500)' }`}</Code>
+        <Code>{`const tokens = { primary: 'var(--color-brand-blue-500)' }`}</Code>
       </Pre>
 
       <H3>Inline semantics</H3>

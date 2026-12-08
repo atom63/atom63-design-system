@@ -8,8 +8,32 @@
 
 export type ColorMode = 'light' | 'dark' | 'system'
 export type ThemeId = 'modern' | 'aqua' | 'retro' | 'terminal'
-export type BrandId = 'auto' | 'b1' | 'b2' | 'b3' | 'b4' | 'b5' | 'b6'
-export type SurfaceId = 'n1' | 'n2' | 'n3' | 'n4' | 'n5' | 'n6'
+/**
+ * A brand. The old ids `b1`–`b6` are accepted for one release and read as the
+ * color names (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose); use
+ * the names.
+ */
+export type BrandId =
+  | 'auto'
+  | 'blue'
+  | 'orange'
+  | 'green'
+  | 'pink'
+  | 'violet'
+  | 'rose'
+  | 'b1'
+  | 'b2'
+  | 'b3'
+  | 'b4'
+  | 'b5'
+  | 'b6'
+/**
+ * A surface palette. The old ids `n1`–`n6` are accepted for one release and
+ * read as the color names (n1 gray, n2 mauve, n3 slate, n4 sage, n5 olive,
+ * n6 sand); use the names.
+ */
+export type SurfaceId =
+  'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand' | 'n1' | 'n2' | 'n3' | 'n4' | 'n5' | 'n6'
 export type TypeScale = 'compact' | 'normal' | 'comfortable' | 'large'
 export type RadiusScale = 'none' | 'subtle' | 'default' | 'round'
 export type FontFamily = 'sans' | 'serif' | 'mono' | 'pixel'

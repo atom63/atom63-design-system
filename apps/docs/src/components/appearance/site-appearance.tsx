@@ -21,8 +21,8 @@ export type SiteAppearance = Omit<PersonalizationState, 'mode'>
 
 export const DEFAULT_SITE_APPEARANCE: SiteAppearance = {
   theme: 'modern',
-  brand: 'b1',
-  surface: 'n1',
+  brand: 'blue',
+  surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
   radius: 'default',

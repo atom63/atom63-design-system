@@ -50,7 +50,7 @@ const FIGMA_TYPE = {
   cubicBezier: 'EASING',
 }
 
-const brands = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6']
+const brands = ['blue', 'orange', 'green', 'pink', 'violet', 'rose']
 
 /**
  * The collections: their modes (name → the root-element state that mode is in CSS), which
@@ -124,7 +124,7 @@ export const COLLECTIONS = [
 ]
 
 /** Values that hold for every collection's default mode, named in descriptions. */
-const DEFAULTS = 'brand b1, surface n1, surface tint 0%, the default theme, font and type scale'
+const DEFAULTS = 'brand blue, surface gray, surface tint 0%, the default theme, font and type scale'
 
 /** Scopes by where a variable lives and what its name says it is. */
 export function scopesFor(collection, name, type) {
@@ -183,7 +183,8 @@ export function buildSpecReport() {
     for (const [source, keep] of collection.from) {
       for (const rule of rulesOf(source, bySource.get(source))) {
         for (const [name, meta] of rule.meta) {
-          if (list.has(name) || (keep && !keep(name, meta.type))) continue
+          // A deprecated token (the b1–b6 / n1–n6 aliases) stays in CSS only: Figma gets the new names.
+          if (list.has(name) || meta.deprecated || (keep && !keep(name, meta.type))) continue
           if (!FIGMA_TYPE[meta.type]) {
             skipped.push({
               name,

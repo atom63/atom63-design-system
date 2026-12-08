@@ -96,8 +96,8 @@ mode and focus rings keep working.
 
 | Key | Values | What it changes |
 | --- | --- | --- |
-| `brand` | `auto`, `b1` to `b6` | The accent ramp: primary buttons, links, focus rings |
-| `surface` | `n1` to `n6` | The neutral family: page, cards, borders |
+| `brand` | `auto`, `blue`, `orange`, `green`, `pink`, `violet`, `rose` | The accent ramp: primary buttons, links, focus rings |
+| `surface` | `gray`, `mauve`, `slate`, `sage`, `olive`, `sand` | The neutral family: page, cards, borders |
 | `radius` | `none`, `subtle`, `default`, `round` | Every corner, from buttons to the hero plate |
 | `font` | `sans`, `serif`, `mono`, `pixel` | The type personality |
 

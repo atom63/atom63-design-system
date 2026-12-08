@@ -53,8 +53,8 @@ const demoController: PersonalizationController = {
   state: {
     mode: 'dark',
     theme: 'modern',
-    brand: 'b1',
-    surface: 'n1',
+    brand: 'blue',
+    surface: 'gray',
     surfaceTint: 12,
     typeScale: 'normal',
     radius: 'default',

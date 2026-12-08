@@ -228,8 +228,8 @@ describe('replays #412 (fa6e1a94): radius, type scale and theme mode on nested s
 
 describe('replays #315 (a63a96a1): brand and surface roles on nested scopes', () => {
   for (const [axis, value] of [
-    ['data-a63-brand', 'b3'],
-    ['data-a63-surface', 'n3'],
+    ['data-a63-brand', 'green'],
+    ['data-a63-surface', 'slate'],
   ] as const) {
     it(`a ${axis.replace('data-a63-', '')}-only scope under every theme and mode`, () => {
       expectSameAsRoot(

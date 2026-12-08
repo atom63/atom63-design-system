@@ -5,8 +5,8 @@ import type { PersonalizationState } from './types'
 const FULL: PersonalizationState = {
   mode: 'dark',
   theme: 'aqua',
-  brand: 'b2',
-  surface: 'n3',
+  brand: 'orange',
+  surface: 'slate',
   surfaceTint: 40,
   typeScale: 'comfortable',
   radius: 'round',
@@ -42,8 +42,8 @@ describe('applyPersonalization', () => {
     expect(el.getAttribute('data-a63-mode')).toBe('dark')
     expect(el.classList.contains('dark')).toBe(true)
     expect(el.getAttribute('data-a63-theme')).toBe('aqua')
-    expect(el.getAttribute('data-a63-brand')).toBe('b2')
-    expect(el.getAttribute('data-a63-surface')).toBe('n3')
+    expect(el.getAttribute('data-a63-brand')).toBe('orange')
+    expect(el.getAttribute('data-a63-surface')).toBe('slate')
     expect(el.style.getPropertyValue('--a63-surface-tint')).toBe('40%')
     expect(el.getAttribute('data-a63-type-scale')).toBe('comfortable')
     expect(el.getAttribute('data-a63-radius')).toBe('round')

@@ -28,7 +28,7 @@ const autoRamps: Record<string, Record<number, string>> = {
 }
 
 const brands: { label: string; brand: string; ramp?: Record<number, string> }[] = [
-  ...['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].map(brand => ({ label: brand, brand })),
+  ...['blue', 'orange', 'green', 'pink', 'violet', 'rose'].map(brand => ({ label: brand, brand })),
   ...Object.entries(autoRamps).map(([label, ramp]) => ({ label, brand: 'auto', ramp })),
 ]
 
@@ -163,7 +163,7 @@ describe('chart palette', () => {
      series must turn from that nested brand, not the root's. */
   it('turns from a brand set on a nested scope', () => {
     const scope = document.createElement('div')
-    scope.setAttribute('data-a63-brand', 'b5')
+    scope.setAttribute('data-a63-brand', 'violet')
     document.body.appendChild(scope)
     const read = (name: string) => {
       const probe = document.createElement('div')

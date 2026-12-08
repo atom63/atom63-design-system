@@ -44,7 +44,7 @@ Each layer answers a different question:
 
 | Layer | Question | Example |
 |-------|----------|---------|
-| Foundation | What raw color exists? | `--color-b1-500`, `--color-n1-light-3` |
+| Foundation | What raw color exists? | `--color-brand-blue-500`, `--color-surface-gray-light-3` |
 | Alias | Which palette family does this mood use? | brand and surface aliases |
 | Semantic | What UI job does this color perform? | `--a63-surface-panel`, `--a63-action-primary`, `--a63-border-control` |
 | Component | How does the role appear in context? | button fill, input border, dialog surface |
@@ -61,7 +61,7 @@ Components use the `--a63-*` semantic layer. These variables are the design-syst
 
 ### Surface scale
 
-12-step neutral ramps (`surface-light-*` / `surface-dark-*`) form the backbone of the UI. Semantic tokens like `--a63-surface-page`, `--a63-surface-panel`, and `--a63-border-subtle` reference the appropriate steps. The default surface family is `n1`, a true neutral gray with no color cast.
+12-step neutral ramps (`surface-light-*` / `surface-dark-*`) form the backbone of the UI. Semantic tokens like `--a63-surface-page`, `--a63-surface-panel`, and `--a63-border-subtle` reference the appropriate steps. The default surface family is `gray`, a true neutral gray with no color cast.
 
 <SurfaceScale mode="light" />
 
@@ -69,13 +69,13 @@ Components use the `--a63-*` semantic layer. These variables are the design-syst
 
 ### Brand primitives
 
-Six brand hues (`b1`–`b6`), each with steps `50`–`950`, provide enough range for product accents, visualization, and expressive surfaces. The default primary action resolves through the brand alias layer rather than hardcoding a primitive in a component.
+Six brand hues (`blue`, `orange`, `green`, `pink`, `violet`, `rose`), each with steps `50`–`950`, provide enough range for product accents, visualization, and expressive surfaces. The default primary action resolves through the brand alias layer rather than hardcoding a primitive in a component.
 
 <BrandScaleRow />
 
 ### Neutral families
 
-Six neutral palettes (`n1`–`n6`) give the system different neutral personalities without creating one-off product palettes. The `data-a63-surface` axis remaps the aliases; components keep consuming the same semantic roles. Themes may separately re-skin semantic surfaces when material character requires it.
+Six neutral palettes (`gray`, `mauve`, `slate`, `sage`, `olive`, `sand`) give the system different neutral personalities without creating one-off product palettes. The `data-a63-surface` axis remaps the aliases; components keep consuming the same semantic roles. Themes may separately re-skin semantic surfaces when material character requires it.
 
 <NeutralScaleRow />
 
@@ -131,7 +131,7 @@ Canonical design-system contract for shared UI is `--a63-*`. Tailwind/shadcn nam
 
 ### Semantic-first, not palette-first
 
-Shared components never use primitive color values directly. Not `--color-b1-500`, not `--color-n1-light-3`, and not one-off hex values. Shared UI consumes semantic roles such as `--a63-action-primary`, `--a63-text-primary`, `--a63-border-subtle`, and `--a63-surface-panel`. App JSX may use the equivalent Tailwind role utilities.
+Shared components never use primitive color values directly. Not `--color-brand-blue-500`, not `--color-surface-gray-light-3`, and not one-off hex values. Shared UI consumes semantic roles such as `--a63-action-primary`, `--a63-text-primary`, `--a63-border-subtle`, and `--a63-surface-panel`. App JSX may use the equivalent Tailwind role utilities.
 
 The exception is deliberate brand or visualization work that needs a fixed hue regardless of theme. Those cases should be explicit and rare. **Adding** a new hue step still happens in foundation.
 
@@ -158,20 +158,20 @@ The palette can be expressive, but role comes first. A primary button is primary
 | Status text on a plain surface | `text-warning-text`, `text-success-text`, `text-info-text`, `text-destructive-text` | `--a63-text-warning`, `--a63-text-success`, `--a63-text-info`, `--a63-text-danger` |
 | Status dots, bars, borders and icons | `bg-warning`, `text-warning` on an icon, `border-success` | `--a63-status-*` |
 | Danger fills | `bg-destructive` | `--a63-action-danger` |
-| Brand moments (fixed hue) | `bg-b1-500`, … | foundation `--color-b*` only when intentional |
+| Brand moments (fixed hue) | `bg-brand-blue-500`, … | foundation `--color-brand-*` only when intentional |
 | Hero fading into the page | `bg-(image:--a63-gradient-brand-fade)` | `--a63-gradient-brand-fade`, controls in its dark zone |
 
 There are three text greys. `--a63-text-primary` is for content, `--a63-text-secondary` for supporting text that is still content (descriptions, labels), and `--a63-text-tertiary` for placeholders, meta and timestamps. Tertiary keeps WCAG AA 4.5:1 on the page, the panel, the field fill and the muted fill in every theme and mode; every field placeholder uses it.
 
 Status colours come in two strengths. `--a63-status-*` (`text-warning`, `bg-success`) is the accent: it reaches 3:1, which is enough for a dot, a bar, a border, an icon or large text, but not for body text (the warning accent is about 3.5:1 on the light page). For a status label or count in running text, such as "1 waiting" or "12 days", use the text role `--a63-text-*` (`text-warning-text`), which keeps WCAG AA 4.5:1 on the page, a card and the muted fill in every theme and mode. Text on a status tint uses `--a63-status-*-subtle-foreground`.
 
-For a warm paper or document product (docs, notes, an editor), pick the warm `n6` neutral (`data-a63-surface="n6"`) and put the content on a white page (`--a63-surface-panel` as the page ground) instead of the default grey `--a63-surface-page`.
+For a warm paper or document product (docs, notes, an editor), pick the warm `sand` neutral (`data-a63-surface="sand"`) and put the content on a white page (`--a63-surface-panel` as the page ground) instead of the default grey `--a63-surface-page`.
 
 ## Anti-patterns
 
 ```tsx
 // Avoid: component owns a palette decision.
-<Button style={{ backgroundColor: 'var(--color-b1-500)' }} />
+<Button style={{ backgroundColor: 'var(--color-brand-blue-500)' }} />
 ```
 
 The button now depends on one theme's brand hue and one foreground assumption.

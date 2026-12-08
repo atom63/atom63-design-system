@@ -11,8 +11,8 @@ colour change is YZ's call: causes 1, 2, 3, 9 and 11, and cause 10 on the page, 
 
 56416 contexts:
 
-- **Grid:** theme (modern, aqua, retro, terminal) × mode (light, dark) × brand (none, b1–b6) ×
-  surface palette (none, n1–n6) × `--a63-surface-tint` at every whole percent from 0 to 100. The
+- **Grid:** theme (modern, aqua, retro, terminal) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
+  surface palette (none, gray, mauve, slate, sage, olive, sand) × `--a63-surface-tint` at every whole percent from 0 to 100. The
   appearance slider writes integers, and the controller clamps them to 0–100. 39592 contexts.
 - **Wallpaper ramps:** brand `auto` with no plate, using the ramp the personalization controller
   writes from a wallpaper (`applyAutoColorRamp`): the fallback colour, grey, and 12 hues ×
@@ -95,14 +95,14 @@ so the rows below stay true.
 
 | # | Cause | Pairs | Contexts (largest pair) | Worst | Worst context |
 | --- | --- | --- | --- | --- | --- |
-| 12 | the neutral menu highlight on the popup in dark at a high surface tint: the popup reaches the plate's 0.32 cap, so the highlight cannot sit apart from it (a per-menu token leaks into nested themes) | 1 | 862 | ΔL 0.00 | modern/dark brand=b6 surface=n6 tint=57% |
+| 12 | the neutral menu highlight on the popup in dark at a high surface tint: the popup reaches the plate's 0.32 cap, so the highlight cannot sit apart from it (a per-menu token leaks into nested themes) | 1 | 862 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
 | 13 | the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the plate's own page tone so it stays apart from it, and the danger border falls just under 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
-| 4 | the primary text and the neutral selection on the muted, overlay and menu fills | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
-| 5 | --a63-text-danger on the muted fill | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
+| 4 | the primary text and the neutral selection on the muted, overlay and menu fills | 7 | 1086 | 3.90 | terminal/dark brand=green surface=- tint=98% |
+| 5 | --a63-text-danger on the muted fill | 3 | 132 | 4.47 | modern/light brand=rose surface=- tint=99% |
 | 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
-| 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
-| 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 9 | 4.49 | modern/light brand=b5 surface=n2 tint=2% |
+| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 2126 | 4.29 | modern/light brand=rose surface=- tint=98% |
+| 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
+| 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 9 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
 
 The pairs in each cause:
 
@@ -126,7 +126,7 @@ failure came from the tint, so the default (untinted) colours move only where th
 | 2 | `--a63-border-input` on every surface | Light: tints toward brand 600 instead of 500. Dark: six parts step 9 to four parts step 10, tinting toward brand 400 instead of 500. Terminal dark: the phosphor at 60% plus a fifth of the tint. | Dark input border #6e6e6e → #737373: 2.81 → 3.03:1 on the overlay, 3.70 → 3.98 on the page. |
 | 3 | `--a63-border-danger`, `--a63-status-success`, `--a63-status-warning` on the muted fill and the page | Light danger border: step 600 at 64% (was 62%), plus 0.36 × tint, so it is opaque at full tint. Light warning: toward step 700 by 0.3 × tint. Light success: step 700 above 60% tint (a true switch, `round(up, tint - 60%, 100%)`, so no tint, whole or fractional, lands between the steps; not a blend: step 600 sits just above the lightness where its solid-fill foreground flips, and a blend would pass through it). | Light danger border alpha 62% → 64%: 3.02 → 3.11:1 on the muted fill, 3.14 → 3.24 on the page. |
 | 9 | `--a63-action-disabled-foreground` on `--a63-action-disabled-background` | Darkens toward brand 800 (light) or lightens toward brand 100 (dark) by 0.3 × tint, as the muted fill does. | None. |
-| 11 | the secondary/tertiary step on page, panel, control and muted | Light secondary darkens toward brand 900 instead of 800. Terminal dark secondary lightens toward brand 50 by 0.3 × tint (it did not follow the tint; tertiary did). Under a plate, the plate scope (`scripts/design-system/lib/plate-palette.mjs`) now sets tertiary as well as secondary, picked on the least favourable of the plate's page tone and the theme fills the text also sits on (panel, field and muted keep the theme's; `THEME_SURFACES` holds the darkest light one and the lightest dark one, and the test fails if a theme fill goes past them): tertiary at 4.6:1 there, secondary targeted at 1.35 times that (the floor is 1.3), both following the tint like the theme greys (secondary toward brand 900 or 50, tertiary toward brand 800 or 100). The picks are checked after that mix, at every 5% of tint from 0 to 100 (contrast is not monotone in the tint, as the text and the fills both move), against the page tone and the least favourable theme fill tinted toward brand 200 (light) or 800 (dark); where 0.3 of the tint would break them, the text follows less of it (0.2, 0.1 or none). With no accent the ramp is b1, which `--a63-brand-*` falls back to (`FALLBACK_RAMP`, also guarded by the test). Before, the scope set only secondary, against the page tone only, and the theme's tertiary could be as dark as it. The theme tertiaries are unchanged. | None in the themes. The test fixture's plate: light tertiary (theme's) → #64696f, dark tertiary (theme's) → #878c92; secondaries unchanged (#4f555c, #adb1b6). |
+| 11 | the secondary/tertiary step on page, panel, control and muted | Light secondary darkens toward brand 900 instead of 800. Terminal dark secondary lightens toward brand 50 by 0.3 × tint (it did not follow the tint; tertiary did). Under a plate, the plate scope (`scripts/design-system/lib/plate-palette.mjs`) now sets tertiary as well as secondary, picked on the least favourable of the plate's page tone and the theme fills the text also sits on (panel, field and muted keep the theme's; `THEME_SURFACES` holds the darkest light one and the lightest dark one, and the test fails if a theme fill goes past them): tertiary at 4.6:1 there, secondary targeted at 1.35 times that (the floor is 1.3), both following the tint like the theme greys (secondary toward brand 900 or 50, tertiary toward brand 800 or 100). The picks are checked after that mix, at every 5% of tint from 0 to 100 (contrast is not monotone in the tint, as the text and the fills both move), against the page tone and the least favourable theme fill tinted toward brand 200 (light) or 800 (dark); where 0.3 of the tint would break them, the text follows less of it (0.2, 0.1 or none). With no accent the ramp is blue, which `--a63-brand-*` falls back to (`FALLBACK_RAMP`, also guarded by the test). Before, the scope set only secondary, against the page tone only, and the theme's tertiary could be as dark as it. The theme tertiaries are unchanged. | None in the themes. The test fixture's plate: light tertiary (theme's) → #64696f, dark tertiary (theme's) → #878c92; secondaries unchanged (#4f555c, #adb1b6). |
 
 ## Not on the hover plate
 
@@ -146,7 +146,7 @@ text-primary.
 
 The plate's tertiary also fixed cause 10 on the page: all 30 of its contexts were under the plate, so
 that pair left the test's todo with cause 11. Cause 10 now is the muted fill only: 1 pair, 9 contexts,
-worst 4.49 at modern/light brand=b5 surface=n2 tint=2%, unchanged.
+worst 4.49 at modern/light brand=violet surface=mauve tint=2%, unchanged.
 
 The test also walks tints between the whole steps (0.5, 12.34, 33.33, 59.98, 60.02, 66.67, 87.65 and
 99.5% over every theme, mode, brand and surface palette) and fails on any pair there that is not
@@ -164,7 +164,7 @@ pinned, or more than 0.05 below its pinned worst.
 
 共 56416 个上下文：
 
-- **网格**：theme（modern、aqua、retro、terminal）× mode（light、dark）× brand（无、b1–b6）× surface 调色板（无、n1–n6）×
+- **网格**：theme（modern、aqua、retro、terminal）× mode（light、dark）× brand（无、blue、orange、green、pink、violet、rose）× surface 调色板（无、gray、mauve、slate、sage、olive、sand）×
   `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 39592 个。
 - **壁纸色阶**：没有 plate 时的 brand `auto`，用个性化 controller 根据壁纸写入的色阶（`applyAutoColorRamp`）：回落色、灰色，
   以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 16016 个。
@@ -227,14 +227,14 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 | # | 成因 | 配对数 | 上下文数（最多的一对） | 最差值 | 最差的上下文 |
 | --- | --- | --- | --- | --- | --- |
-| 12 | 深色、高 tint 下中性菜单高亮放在弹层上：弹层本身到了底板的 0.32 上限，高亮分不开（单独的菜单 token 会泄漏进嵌套主题） | 1 | 862 | ΔL 0.00 | modern/dark brand=b6 surface=n6 tint=57% |
+| 12 | 深色、高 tint 下中性菜单高亮放在弹层上：弹层本身到了底板的 0.32 上限，高亮分不开（单独的菜单 token 会泄漏进嵌套主题） | 1 | 862 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
 | 13 | 壁纸 plate 下 hover 底板上的 danger 边框（浅色）：plate 的 hover 底比它自己的 page 色调暗 0.03 才分得开，danger 边框因此略低于 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
-| 4 | primary 文字和中性选中态，放在 muted、overlay 和菜单底色上 | 7 | 1086 | 3.90 | terminal/dark brand=b3 surface=- tint=98% |
-| 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 132 | 4.47 | modern/light brand=b6 surface=- tint=99% |
+| 4 | primary 文字和中性选中态，放在 muted、overlay 和菜单底色上 | 7 | 1086 | 3.90 | terminal/dark brand=green surface=- tint=98% |
+| 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 132 | 4.47 | modern/light brand=rose surface=- tint=99% |
 | 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 2126 | 4.29 | modern/light brand=b6 surface=- tint=98% |
-| 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=n4 tint=0% |
-| 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 9 | 4.49 | modern/light brand=b5 surface=n2 tint=2% |
+| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 2126 | 4.29 | modern/light brand=rose surface=- tint=98% |
+| 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
+| 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 9 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
 
 各成因包含的配对见英文部分的列表。
 
@@ -248,7 +248,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | 2 | `--a63-border-input` 在所有底色上 | 浅色：随 tint 混向 brand 600（原 500）。深色：step 9 与 step 10 六比四，随 tint 混向 brand 400（原 500）。terminal 深色：荧光色 60% 再加 tint 的五分之一。 | 深色输入框边框 #6e6e6e → #737373：overlay 上 2.81 → 3.03:1，page 上 3.70 → 3.98。 |
 | 3 | `--a63-border-danger`、`--a63-status-success`、`--a63-status-warning` 在 muted 和 page 上 | 浅色 danger 边框：step 600 取 64%（原 62%），再加 0.36 × tint，tint 满时不透明。浅色 warning：按 0.3 × tint 混向 step 700。浅色 success：tint 超过 60% 时切到 step 700（真正的阶跃，`round(up, tint - 60%, 100%)`，整数或小数 tint 都不会落在两档之间；不是渐变：step 600 的亮度刚好在实色填充前景色黑白翻转点之上，渐变会经过翻转点）。 | 浅色 danger 边框透明度 62% → 64%：muted 上 3.02 → 3.11:1，page 上 3.14 → 3.24。 |
 | 9 | `--a63-action-disabled-foreground` 在 `--a63-action-disabled-background` 上 | 按 0.3 × tint 混向 brand 800（浅色）或 brand 100（深色），与 muted 底色同步。 | 无。 |
-| 11 | page、panel、control、muted 上 secondary 与 tertiary 的级差 | 浅色 secondary 混向 brand 900（原 800）。terminal 深色 secondary 按 0.3 × tint 混向 brand 50（原来不随 tint 变，而 tertiary 会变）。plate 下，plate scope（`scripts/design-system/lib/plate-palette.mjs`）现在除了 secondary 也设置 tertiary，并且对照 plate 页面底色和文字也会坐上的主题底色中最不利的那个来选（panel、输入框、muted 仍是主题的；`THEME_SURFACES` 存最深的浅色底和最亮的深色底，主题底色超出它们时测试会失败）：tertiary 在那里 4.6:1，secondary 目标是它的 1.35 倍（下限 1.3），两者都像主题灰阶一样随 tint 变化（secondary 混向 brand 900 或 50，tertiary 混向 brand 800 或 100）。选色在这个混合之后校验：tint 从 0 到 100 每 5% 一次（文字和底色同时移动，对比度不随 tint 单调变化），对照页面底色和朝 brand 200（浅色）或 800（深色）混合后最不利的主题底色；混 0.3 的 tint 会不达标时，文字少跟一些（0.2、0.1 或不跟）。没有 accent 时 ramp 用 b1，即 `--a63-brand-*` 的回落值（`FALLBACK_RAMP`，同样由测试守住）。以前 scope 只设 secondary，而且只对照页面底色，主题的 tertiary 可能和它一样深。主题的 tertiary 没动。 | 主题里无。测试用的 plate：浅色 tertiary（原为主题值）→ #64696f，深色 tertiary（原为主题值）→ #878c92；secondary 不变（#4f555c、#adb1b6）。 |
+| 11 | page、panel、control、muted 上 secondary 与 tertiary 的级差 | 浅色 secondary 混向 brand 900（原 800）。terminal 深色 secondary 按 0.3 × tint 混向 brand 50（原来不随 tint 变，而 tertiary 会变）。plate 下，plate scope（`scripts/design-system/lib/plate-palette.mjs`）现在除了 secondary 也设置 tertiary，并且对照 plate 页面底色和文字也会坐上的主题底色中最不利的那个来选（panel、输入框、muted 仍是主题的；`THEME_SURFACES` 存最深的浅色底和最亮的深色底，主题底色超出它们时测试会失败）：tertiary 在那里 4.6:1，secondary 目标是它的 1.35 倍（下限 1.3），两者都像主题灰阶一样随 tint 变化（secondary 混向 brand 900 或 50，tertiary 混向 brand 800 或 100）。选色在这个混合之后校验：tint 从 0 到 100 每 5% 一次（文字和底色同时移动，对比度不随 tint 单调变化），对照页面底色和朝 brand 200（浅色）或 800（深色）混合后最不利的主题底色；混 0.3 的 tint 会不达标时，文字少跟一些（0.2、0.1 或不跟）。没有 accent 时 ramp 用 blue，即 `--a63-brand-*` 的回落值（`FALLBACK_RAMP`，同样由测试守住）。以前 scope 只设 secondary，而且只对照页面底色，主题的 tertiary 可能和它一样深。主题的 tertiary 没动。 | 主题里无。测试用的 plate：浅色 tertiary（原为主题值）→ #64696f，深色 tertiary（原为主题值）→ #878c92；secondary 不变（#4f555c、#adb1b6）。 |
 
 ## 不在 hover 底板上的配对
 
@@ -264,7 +264,7 @@ hover 的底板才能让它们达标。底板上真正画的、并且守住的�
 `--a63-border-danger`、`--a63-status-danger`、`--a63-status-success` 和 focus ring；outline hover 填充上是 text-primary。
 
 plate 的 tertiary 也顺带修好了成因 10 在 page 上的部分：它的 30 个上下文全在 plate 下，所以这一对和成因 11 一起离开了测试的 todo。
-成因 10 现在只剩 muted：1 对、9 个上下文、最差 4.49（modern/light brand=b5 surface=n2 tint=2%），没变。
+成因 10 现在只剩 muted：1 对、9 个上下文、最差 4.49（modern/light brand=violet surface=mauve tint=2%），没变。
 
 测试还会走整数之间的 tint（0.5、12.34、33.33、59.98、60.02、66.67、87.65、99.5%，覆盖所有主题、模式、品牌和 surface 调色板），
 那里出现未钉住的配对，或比钉住的最差值低 0.05 以上，测试就失败。

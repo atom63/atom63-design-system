@@ -238,7 +238,7 @@ describe('core semantic contrast (WCAG AA)', () => {
   })
 })
 
-const brands = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'] as const
+const brands = ['blue', 'orange', 'green', 'pink', 'violet', 'rose'] as const
 const brandPairs = [
   { fg: '--a63-action-primary-foreground', bg: '--a63-action-primary', min: AA_TEXT },
   // On-media labels in the dark zone of --a63-gradient-brand-fade: its lightest
@@ -341,8 +341,8 @@ const scopedRoles = [
   '--a63-border-input',
 ] as const
 const nestedAxes = [
-  ['data-a63-brand', 'b3'],
-  ['data-a63-surface', 'n3'],
+  ['data-a63-brand', 'green'],
+  ['data-a63-surface', 'slate'],
 ] as const
 
 describe('nested brand-only and surface-only scopes', () => {

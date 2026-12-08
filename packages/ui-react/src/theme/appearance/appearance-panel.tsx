@@ -53,10 +53,10 @@ const DEFAULT_SECTIONS: readonly AppearanceSectionId[] = [
 
 const brandSwatch = (id: BrandId): string =>
   id === 'auto'
-    ? 'linear-gradient(135deg, var(--color-b1-500), var(--color-b4-500), var(--color-b2-500))'
-    : `var(--color-${id}-500)`
+    ? 'linear-gradient(135deg, var(--color-brand-blue-500), var(--color-brand-pink-500), var(--color-brand-orange-500))'
+    : `var(--color-brand-${id}-500)`
 
-const surfaceSwatch = (id: SurfaceId): string => `var(--color-${id}-light-11)`
+const surfaceSwatch = (id: SurfaceId): string => `var(--color-surface-${id}-light-11)`
 
 /*
  * A surface dot is split in two: the page as that neutral would tint it (some of its solid
@@ -64,10 +64,10 @@ const surfaceSwatch = (id: SurfaceId): string => `var(--color-${id}-light-11)`
  * the neutrals carry the most of their hue.
  */
 const surfaceDot = (id: SurfaceId): string =>
-  `linear-gradient(135deg, color-mix(in oklch, var(--color-${id}-light-9) 28%, var(--a63-surface-page)) 50%, var(--color-${id}-light-9) 50%)`
+  `linear-gradient(135deg, color-mix(in oklch, var(--color-surface-${id}-light-9) 28%, var(--a63-surface-page)) 50%, var(--color-surface-${id}-light-9) 50%)`
 
 /* The surface dots run cool to warm: Mauve and Slate, then Gray, then Sage, Olive and Sand. */
-const COOL_TO_WARM: readonly SurfaceId[] = ['n2', 'n3', 'n1', 'n4', 'n5', 'n6']
+const COOL_TO_WARM: readonly SurfaceId[] = ['mauve', 'slate', 'gray', 'sage', 'olive', 'sand']
 const SURFACE_COOL_TO_WARM = [...SURFACE_OPTIONS].sort(
   (a, b) => COOL_TO_WARM.indexOf(a.id) - COOL_TO_WARM.indexOf(b.id)
 )
