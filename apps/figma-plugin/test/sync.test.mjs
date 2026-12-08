@@ -92,7 +92,7 @@ function smallSpec() {
         name: 'a63/type/body',
         css: 'a63-type-body',
         family: 'Geist',
-        style: 'Regular',
+        weight: 400,
         fontSize: 16,
         lineHeight: 24,
         bind: { fontFamily: 'a63-font', fontSize: 'a63-size', lineHeight: 'a63-size' },
@@ -255,10 +255,10 @@ test('a dry run writes nothing and plans aliases to variables it would create', 
 })
 
 test('a missing font skips text styles with a warning', async () => {
-  const { figma, textStyles } = fakeFigma({ fonts: [] })
+  const { figma, textStyles } = fakeFigma({ fonts: {} })
   const report = await sync(smallSpec(), { dryRun: false }, figma)
   assert.equal(textStyles.length, 0)
-  assert.match(report.warnings.join('\n'), /Font Geist Regular is not available/)
+  assert.match(report.warnings.join('\n'), /font Geist has no style for weight 400/)
 })
 
 test('the real spec syncs, then compares all same', async () => {
@@ -274,4 +274,48 @@ test('the real spec syncs, then compares all same', async () => {
     []
   )
   assert.equal(state.writes, writes, 'a second sync writes nothing')
+})
+
+test('text styles find the family’s own name for a weight', async () => {
+  const { figma, textStyles } = fakeFigma({ fonts: { Inter: ['Regular', 'Semi Bold'] } })
+  const spec = smallSpec()
+  spec.collections[1].variables[2].values = {
+    Light: { string: 'Inter' },
+    Dark: { string: 'Inter' },
+  }
+  spec.textStyles[0] = { ...spec.textStyles[0], family: 'Inter', weight: 600 }
+  const report = await sync(spec, { dryRun: false }, figma)
+  assert.deepEqual(report.warnings, [])
+  assert.deepEqual(textStyles[0].fontName, { family: 'Inter', style: 'Semi Bold' })
+})
+
+test('a write Figma rejects is a warning and the sync goes on', async () => {
+  const { figma, variables } = fakeFigma()
+  const create = figma.variables.createVariable
+  figma.variables.createVariable = (name, ...rest) => {
+    if (name === 'color/gray/900') throw new Error('name conflicts with a group')
+    return create(name, ...rest)
+  }
+  const report = await sync(smallSpec(), { dryRun: false }, figma)
+  assert.match(report.warnings.join('\n'), /create color\/gray\/900: name conflicts with a group/)
+  assert.match(report.warnings.join('\n'), /alias target color-gray-900 not found/)
+  assert.ok(
+    variables.some(v => v.name === 'a63/size'),
+    'later variables are still written'
+  )
+})
+
+test('aliases reach variables an earlier chunk created', async () => {
+  const { figma } = fakeFigma()
+  const spec = smallSpec()
+  const first = { ...spec, collections: [spec.collections[0]], effectStyles: [], textStyles: [] }
+  const second = { ...spec, collections: [spec.collections[1]] }
+  await sync(first, { dryRun: false }, figma)
+  const report = await sync(second, { dryRun: false }, figma)
+  assert.deepEqual(report.warnings, [])
+  const again = await sync(spec, { dryRun: true }, figma)
+  assert.deepEqual(
+    again.changes.filter(c => c.status !== 'same'),
+    []
+  )
 })

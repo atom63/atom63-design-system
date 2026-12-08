@@ -67,8 +67,23 @@ export async function sync(spec, options, figma) {
   const api = figma.variables
   const collections = await api.getLocalVariableCollectionsAsync()
   const localVariables = await api.getLocalVariablesAsync()
-  /** CSS name → Figma variable, or { planned: true, type } for one a dry run would create. */
-  const byCss = new Map()
+  /**
+   * CSS name → Figma variable, or { planned: true, type } for one a dry run would create. Every
+   * local variable is indexed, so a spec that is one chunk of a larger sync aliases variables an
+   * earlier chunk created.
+   */
+  const byCss = new Map(localVariables.map(v => [v.name.split('/').join('-'), v]))
+  const fonts = fontLoader(figma, warnings)
+  /** Runs one write; a write Figma rejects is a warning and the sync goes on. */
+  const attempt = (label, write) => {
+    try {
+      write()
+      return true
+    } catch (error) {
+      warnings.push(`${label}: ${error && error.message ? error.message : String(error)}`)
+      return false
+    }
+  }
   /** [specVariable, figmaVariable, modeIds, isNew] for pass 2. */
   const targets = []
 
@@ -161,15 +176,27 @@ export async function sync(spec, options, figma) {
         byCss.set(variable.css, { planned: true, type: variable.type })
         continue
       }
-      const created = api.createVariable(variable.name, collection, variable.type)
+      let created
+      if (
+        !attempt(
+          `create ${variable.name}`,
+          () => (created = api.createVariable(variable.name, collection, variable.type))
+        )
+      )
+        continue
       byCss.set(variable.css, created)
       targets.push([variable, created, modeIds, true, specCollection.name])
     }
-    const specNames = new Set(specCollection.variables.map(v => v.name))
-    for (const variable of inCollection) {
+    // A collection split over several chunks reports extras in the chunk that lists all its names.
+    const specNames = specCollection.allNames
+      ? new Set(specCollection.allNames)
+      : specCollection.partial
+        ? null
+        : new Set(specCollection.variables.map(v => v.name))
+    for (const variable of specNames ? inCollection : []) {
       if (specNames.has(variable.name)) continue
       note('variable', variable.name, 'extra', prune ? 'removed' : undefined, specCollection.name)
-      if (prune && !dryRun) variable.remove()
+      if (prune && !dryRun) attempt(`remove ${variable.name}`, () => variable.remove())
     }
   }
 
@@ -189,23 +216,32 @@ export async function sync(spec, options, figma) {
       }
       if (result.same) continue
       details.push(`${mode}: ${describe(have, byCss)} → ${result.label}`)
-      if (!dryRun && result.write !== undefined) target.setValueForMode(modeId, result.write)
+      if (dryRun || result.write === undefined) continue
+      // A font family value needs its font loaded first.
+      if (
+        'string' in want &&
+        variable.scopes.includes('FONT_FAMILY') &&
+        !(await fonts.loadFamily(want.string))
+      )
+        continue
+      attempt(`${variable.name} (${mode})`, () => target.setValueForMode(modeId, result.write))
     }
     if (variable.type !== 'TIMING' && variable.type !== 'EASING') {
       if (sortedJoin(target.scopes || []) !== sortedJoin(variable.scopes)) {
         details.push('scopes')
-        if (!dryRun) target.scopes = variable.scopes
+        if (!dryRun) attempt(`${variable.name} scopes`, () => (target.scopes = variable.scopes))
       }
     }
     const web = `var(--${variable.css})`
     if (!target.codeSyntax || target.codeSyntax.WEB !== web) {
       details.push('code syntax')
-      if (!dryRun) target.setVariableCodeSyntax('WEB', web)
+      if (!dryRun)
+        attempt(`${variable.name} code syntax`, () => target.setVariableCodeSyntax('WEB', web))
     }
     const description = variable.description || ''
     if (unescapeHtml(target.description) !== description) {
       details.push('description')
-      if (!dryRun) target.description = description
+      if (!dryRun) attempt(`${variable.name} description`, () => (target.description = description))
     }
     if (isNew) continue // reported as "add" in pass 1
     note(
@@ -219,7 +255,7 @@ export async function sync(spec, options, figma) {
 
   if (styles) {
     await syncEffectStyles(spec, figma, { dryRun, prune, note })
-    await syncTextStyles(spec, figma, { dryRun, prune, note, warnings, byCss })
+    await syncTextStyles(spec, figma, { dryRun, prune, note, warnings, byCss, fonts, attempt })
   }
 
   const counts = { add: 0, update: 0, same: 0, extra: 0, conflict: 0 }
@@ -232,12 +268,12 @@ function compareValue(want, have, byCss) {
   if ('alias' in want) {
     const target = byCss.get(want.alias)
     if (!target) return { error: `alias target ${want.alias} not found` }
-    if (target.planned) return { same: false, label: `→ ${want.alias} (new)` }
-    const same = have && have.type === 'VARIABLE_ALIAS' && have.id === target.id
     if (want.opacity !== undefined) {
-      // Figma aliases carry no opacity; the adapter never emits one (see README).
+      // The adapter never emits one; writing it would need a composed color (see README).
       return { error: `alias opacity is not supported (${want.opacity}% of ${want.alias})` }
     }
+    if (target.planned) return { same: false, label: `→ ${want.alias} (new)` }
+    const same = have && have.type === 'VARIABLE_ALIAS' && have.id === target.id
     return { same, label: `→ ${want.alias}`, write: { type: 'VARIABLE_ALIAS', id: target.id } }
   }
   if ('color' in want) {
@@ -335,28 +371,80 @@ async function syncEffectStyles(spec, figma, { dryRun, prune, note }) {
   }
 }
 
-async function syncTextStyles(spec, figma, { dryRun, prune, note, warnings, byCss }) {
-  const local = await figma.getLocalTextStylesAsync()
-  const byName = new Map(local.map(s => [s.name, s]))
-  /** "family|style" → loaded? */
-  const fonts = new Map()
+/** Style names a weight goes by, normalized (lower case, no spaces or hyphens). */
+const WEIGHT_NAMES = {
+  100: ['thin', 'hairline'],
+  200: ['extralight', 'ultralight'],
+  300: ['light'],
+  400: ['regular', 'normal', 'book', 'roman'],
+  500: ['medium'],
+  600: ['semibold', 'demibold'],
+  700: ['bold'],
+  800: ['extrabold', 'ultrabold'],
+  900: ['black', 'heavy'],
+}
+const normalize = text => text.toLowerCase().replace(/[\s-]/g, '')
+
+/** Font lookups and loads, each done once per family or font. Failures are warnings. */
+function fontLoader(figma, warnings) {
+  let available
+  const loaded = new Map()
+  const stylesOf = async family => {
+    if (!available) available = await figma.listAvailableFontsAsync()
+    return available.filter(f => f.fontName.family === family).map(f => f.fontName.style)
+  }
   const load = async fontName => {
     const key = `${fontName.family}|${fontName.style}`
-    if (!fonts.has(key)) {
+    if (!loaded.has(key)) {
       try {
         await figma.loadFontAsync(fontName)
-        fonts.set(key, true)
+        loaded.set(key, true)
       } catch (error) {
         warnings.push(
-          `Font ${fontName.family} ${fontName.style} is not available: text styles using it were skipped.`
+          `Font ${fontName.family} ${fontName.style} could not be loaded: ${error && error.message}`
         )
-        fonts.set(key, false)
+        loaded.set(key, false)
       }
     }
-    return fonts.get(key)
+    return loaded.get(key)
   }
+  return {
+    load,
+    /** The family's style for a weight (`Semi Bold` in Inter, `SemiBold` in Geist), or null. */
+    async styleFor(family, weight) {
+      const styles = await stylesOf(family)
+      const names = WEIGHT_NAMES[weight] || WEIGHT_NAMES[400]
+      return styles.find(style => names.includes(normalize(style))) || null
+    },
+    /** Loads some style of a family, before a font family variable gets it as a value. */
+    async loadFamily(family) {
+      const styles = await stylesOf(family)
+      if (!styles.length) {
+        warnings.push(`Font family ${family} is not available: its variable value was not set.`)
+        return false
+      }
+      const regular = styles.find(style => WEIGHT_NAMES[400].includes(normalize(style)))
+      return load({ family, style: regular || styles[0] })
+    },
+  }
+}
+
+async function syncTextStyles(
+  spec,
+  figma,
+  { dryRun, prune, note, warnings, byCss, fonts, attempt }
+) {
+  const local = await figma.getLocalTextStylesAsync()
+  const byName = new Map(local.map(s => [s.name, s]))
   for (const style of spec.textStyles) {
-    const fontName = { family: style.family, style: style.style }
+    const resolved = await fonts.styleFor(style.family, style.weight)
+    if (!resolved) {
+      warnings.push(
+        `${style.name}: font ${style.family} has no style for weight ${style.weight}: skipped.`
+      )
+      continue
+    }
+    const fontName = { family: style.family, style: resolved }
     const existing = byName.get(style.name)
     const bindings = [
       ['fontFamily', style.bind.fontFamily],
@@ -395,18 +483,20 @@ async function syncTextStyles(spec, figma, { dryRun, prune, note, warnings, byCs
       if (!details.length) continue
     } else note('textStyle', style.name, 'add')
     if (dryRun) continue
-    if (!(await load(fontName))) continue
-    const target = existing || figma.createTextStyle()
-    if (!existing) target.name = style.name
-    target.fontName = fontName
-    target.fontSize = style.fontSize
-    target.lineHeight = { unit: 'PIXELS', value: style.lineHeight }
-    target.letterSpacing = { unit: 'PERCENT', value: style.letterSpacing || 0 }
-    for (const [field, css] of bindings) {
-      const variable = byCss.get(css)
-      if (variable && !variable.planned) target.setBoundVariable(field, variable)
-      else warnings.push(`${style.name}: ${field} variable ${css} is missing, left unbound`)
-    }
+    if (!(await fonts.load(fontName))) continue
+    attempt(style.name, () => {
+      const target = existing || figma.createTextStyle()
+      if (!existing) target.name = style.name
+      target.fontName = fontName
+      target.fontSize = style.fontSize
+      target.lineHeight = { unit: 'PIXELS', value: style.lineHeight }
+      target.letterSpacing = { unit: 'PERCENT', value: style.letterSpacing || 0 }
+      for (const [field, css] of bindings) {
+        const variable = byCss.get(css)
+        if (variable && !variable.planned) target.setBoundVariable(field, variable)
+        else warnings.push(`${style.name}: ${field} variable ${css} is missing, left unbound`)
+      }
+    })
   }
   const names = new Set(spec.textStyles.map(s => s.name))
   const prefixes = prefixesOf([...names])

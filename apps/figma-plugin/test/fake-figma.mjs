@@ -4,7 +4,54 @@
  * a mode limit, descriptions read back HTML-escaped, scopes can't be set on TIMING / EASING,
  * text style writes need the font loaded. `writes` counts every mutating call.
  */
-export function fakeFigma({ modeLimit = Infinity, fonts = ['Geist'] } = {}) {
+/** Scopes Figma accepts per type (ALL_SCOPES aside). */
+const SCOPES = {
+  COLOR: ['ALL_FILLS', 'FRAME_FILL', 'SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'EFFECT_COLOR'],
+  FLOAT: [
+    'TEXT_CONTENT',
+    'CORNER_RADIUS',
+    'WIDTH_HEIGHT',
+    'GAP',
+    'STROKE_FLOAT',
+    'EFFECT_FLOAT',
+    'OPACITY',
+    'FONT_WEIGHT',
+    'FONT_SIZE',
+    'LINE_HEIGHT',
+    'LETTER_SPACING',
+    'PARAGRAPH_SPACING',
+    'PARAGRAPH_INDENT',
+  ],
+  STRING: ['TEXT_CONTENT', 'FONT_FAMILY', 'FONT_STYLE'],
+}
+
+/** Checks a raw value against a variable type, as Figma does. */
+function checkValue(type, value) {
+  const unit = v => typeof v === 'number' && v >= 0 && v <= 1
+  const ok = {
+    COLOR: () => value && ['r', 'g', 'b', 'a'].every(k => unit(value[k])),
+    FLOAT: () => typeof value === 'number' && Number.isFinite(value),
+    TIMING: () => typeof value === 'number' && value >= 0,
+    STRING: () => typeof value === 'string',
+    EASING: () =>
+      value &&
+      value.type === 'CUSTOM_CUBIC_BEZIER' &&
+      value.easingFunctionCubicBezier &&
+      ['x1', 'y1', 'x2', 'y2'].every(k => typeof value.easingFunctionCubicBezier[k] === 'number'),
+  }[type]
+  if (!ok()) throw new Error(`invalid ${type} value ${JSON.stringify(value)}`)
+}
+
+/** `fonts`: family → available styles. */
+export function fakeFigma({
+  modeLimit = Infinity,
+  fonts = {
+    Geist: ['Regular', 'Medium', 'SemiBold', 'Bold'],
+    'Geist Mono': ['Regular'],
+    Brawler: ['Regular'],
+    Doto: ['Regular'],
+  },
+} = {}) {
   let nextId = 1
   const id = prefix => `${prefix}:${nextId++}`
   const collections = []
@@ -64,7 +111,13 @@ export function fakeFigma({ modeLimit = Infinity, fonts = ['Geist'] } = {}) {
           const target = variables.find(v => v.id === value.id)
           if (!target) throw new Error('alias to a missing variable')
           if (target.resolvedType !== type) throw new Error('alias of another type')
-        }
+        } else checkValue(type, value)
+        if (
+          type === 'STRING' &&
+          this.scopes.includes('FONT_FAMILY') &&
+          !loaded.has(`family:${value}`)
+        )
+          throw new Error(`Cannot set a font family value before loading ${value}`)
         this.valuesByMode[modeId] =
           value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value
       },
@@ -90,6 +143,9 @@ export function fakeFigma({ modeLimit = Infinity, fonts = ['Geist'] } = {}) {
         write()
         if (type === 'TIMING' || type === 'EASING')
           throw new Error(`Cannot set scopes on a ${type} variable`)
+        for (const scope of value)
+          if (scope !== 'ALL_SCOPES' && !SCOPES[type].includes(scope))
+            throw new Error(`scope ${scope} on ${type}`)
         scopes = value.slice()
       },
     })
@@ -196,8 +252,15 @@ export function fakeFigma({ modeLimit = Infinity, fonts = ['Geist'] } = {}) {
       return style
     },
     async loadFontAsync(fontName) {
-      if (!fonts.includes(fontName.family)) throw new Error(`font ${fontName.family} not found`)
+      if (!(fonts[fontName.family] || []).includes(fontName.style))
+        throw new Error(`font ${fontName.family} ${fontName.style} not found`)
       loaded.add(`${fontName.family}|${fontName.style}`)
+      loaded.add(`family:${fontName.family}`)
+    },
+    async listAvailableFontsAsync() {
+      return Object.keys(fonts).flatMap(family =>
+        fonts[family].map(style => ({ fontName: { family, style } }))
+      )
     },
   }
   return { figma, state, collections, variables, effectStyles, textStyles }

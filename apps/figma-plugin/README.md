@@ -8,15 +8,21 @@ This first slice is the script an agent runs through the Figma MCP's `use_figma`
 plugin window yet.
 
 ```sh
-pnpm --filter @atom63/figma-plugin build   # dist/mcp-compare.js and dist/mcp-sync.js
+pnpm --filter @atom63/figma-plugin build   # dist/chunk-NN-compare.js and dist/chunk-NN-sync.js
 pnpm --filter @atom63/figma-plugin test    # also part of `pnpm test:scripts`
 ```
 
-Paste `dist/mcp-compare.js` into `use_figma` to see what a sync would change (it writes
-nothing), and `dist/mcp-sync.js` to write it. Each returns counts, the changes that are not
-"same" (at most 150, with `notListed` for the rest) and warnings; the sync then compares again
-and returns what still differs as `after`, which should be empty. Neither deletes anything
-(`prune: false`).
+`use_figma` takes at most 50000 characters per call, so the build computes the spec in Node and
+splits it into chunks: each script is the engine (about 10k characters minified) plus one chunk, primitives
+first and styles last. Run the chunks in order: `chunk-NN-compare.js` to see what a sync would
+change (it writes nothing), `chunk-NN-sync.js` to write it. Later chunks alias variables earlier
+ones created, because the engine indexes every local variable of the file by CSS name, so
+compare all chunks before syncing, or a compare of a later chunk lists aliases to variables
+that don't exist yet as warnings. Each script returns counts, the changes that are not "same"
+(at most 150, with `notListed` for the rest) and warnings; a sync then compares again and
+returns what still differs as `after`, which should be empty. Nothing is deleted
+(`prune: false`). A write Figma rejects (a name it won't take, a font it can't load) is a
+warning; the rest of the chunk still syncs.
 
 ## How it works
 
@@ -25,7 +31,7 @@ and returns what still differs as `after`, which should be empty. Neither delete
 | Adapter | `src/spec.mjs` (`buildSpec()`) | Reads the DTCG sources of `@atom63/styles` (bundled at build time, `src/sources.mjs`) and returns a `Spec`: collections, modes, variables, effect and text styles. No Figma API; runs in Node. |
 | Evaluator | `src/css.mjs`, `src/dtcg.mjs` | Turns the sources into the CSS rules the build writes and computes a custom property on a root element in a given state (selectors, media, layers, `var()`, `calc()`, `color-mix()`, relative colors). |
 | Engine | `src/sync.mjs` (`sync(spec, { dryRun, prune, styles }, figma)`) | Compares the spec with the file's local variables and styles by name and writes the difference. A dry run is the same function with every write skipped. |
-| Surface | `scripts/mcp-entry.mjs`, `scripts/build.mjs` | Bundles the three above into one `use_figma` script (`esbuild`, `iife`, `es2017`) with the options baked in. |
+| Surface | `scripts/mcp-entry.mjs`, `scripts/build.mjs` | Computes the spec, splits it into chunks under 50000 characters and bundles each with the engine (`esbuild`, `iife`, `es2017`), options baked in. |
 
 A Figma variable path with `/` turned into `-` is the custom property without `--`
 (`a63/text/primary` ↔ `--a63-text-primary`), and every variable carries `var(--…)` as its WEB
@@ -49,7 +55,7 @@ hold.
 | `typography` | xs, sm, md | `foundation/typography.resolver.json` (`typography-*` sizes and line heights; viewport contexts: xs is `:root`, sm `@media (min-width: 40rem)`, md `(min-width: 48rem)`), `type-roles.resolver.json` (`a63-type-<role>-*`), `foundation/fonts.tokens.json`, `font.resolver.json` set `base` | 95 | yes, `FONT_*`, `LINE_HEIGHT` |
 | `motion` | Value | `foundation/motion.tokens.json`, `motion.resolver.json` set `01-root` (TIMING in seconds, EASING) | 23 | yes, no scopes (Figma rejects them on TIMING / EASING) |
 | effect styles | — | `foundation/effects.resolver.json` `effect-shadow-*` (light; styles can't vary by mode) | 7 | |
-| text styles | — | one per type role, `a63/type/<role>`, bound to its `font-size`, `line-height` and `a63-font-app` variables | 14 | |
+| text styles | — | one per type role, `a63/type/<role>`, bound to its `font-size`, `line-height` and `a63-font-app` variables; the font style is the family's own name for the role's weight (`listAvailableFontsAsync`) | 14 | |
 
 A token whose CSS reads another spec variable is an alias. A token computed in CSS
 (`io.atom63.derive`: `calc()`, `color-mix()`, a relative color) is an alias when the computation
@@ -76,8 +82,8 @@ surface n1, surface tint 0%, no theme attribute (modern), font sans, type scale 
   express brand × mode in one variable, so they hold the b1 value in both modes.
 - **The viewport clamp**: `a63-type-display-hero-font-size` is
   `clamp(…, calc(1.5rem + 3.4vw), …)` in CSS; Figma holds its 72px `$value` (a `test.todo`).
-- **Alias opacity**: Figma aliases carry no opacity, so a color mixed with `transparent` is the
-  computed color, not an alias at an opacity.
+- **Alias opacity**: a color mixed with `transparent` is written as the computed color, not as an
+  alias at an opacity (Figma's composed colors could hold one; not built).
 
 ## Tests
 

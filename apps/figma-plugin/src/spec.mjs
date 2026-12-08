@@ -13,10 +13,10 @@
  * @typedef {{ name: string, modes: string[], variables: VariableSpec[],
  *   hiddenFromPublishing: boolean }} CollectionSpec
  * @typedef {{ x: number, y: number, blur: number, spread: number, color: Rgba, inset: boolean }} Shadow
- * @typedef {{ name: string, css: string, family: string, style: string, fontSize: number,
+ * @typedef {{ name: string, css: string, family: string, weight: number, fontSize: number,
  *   lineHeight: number, letterSpacing?: number,
  *   bind: { fontFamily: string, fontSize: string, lineHeight: string } }} TextStyleSpec
- *   `style` is the Figma font style (Regular, SemiBold…); letterSpacing is in percent.
+ *   `weight` is the CSS font weight (the engine finds the family's style for it); letterSpacing is in percent.
  * @typedef {{ collections: CollectionSpec[],
  *   effectStyles: { name: string, css: string, shadows: Shadow[] }[],
  *   textStyles: TextStyleSpec[] }} Spec
@@ -148,18 +148,6 @@ export function scopesFor(collection, name, type) {
   if (collection === 'density') return ['GAP']
   if (collection === 'radius') return /multiplier$/.test(name) ? [] : ['CORNER_RADIUS']
   return []
-}
-
-const WEIGHT_STYLE = {
-  100: 'Thin',
-  200: 'ExtraLight',
-  300: 'Light',
-  400: 'Regular',
-  500: 'Medium',
-  600: 'SemiBold',
-  700: 'Bold',
-  800: 'ExtraBold',
-  900: 'Black',
 }
 
 const round = (v, digits = 6) => Number(v.toFixed(digits))
@@ -316,7 +304,9 @@ function valueOf(css, type, R, typeOf, notes) {
         if (!(error instanceof Unevaluable)) throw error
       }
     }
-    notes.add(`CSS computes ${meta.derive}; Figma holds the value at the defaults (${DEFAULTS}).`)
+    notes.add(
+      `CSS computes ${meta.derive}; Figma holds the computed value for each mode, with ${DEFAULTS}.`
+    )
   }
   return toSpecValue(type, value)
 }
@@ -409,7 +399,7 @@ function textStyles(collections, R) {
         name: `a63/type/${role}`,
         css,
         family: read('a63-font-app').string,
-        style: WEIGHT_STYLE[weight] || 'Regular',
+        weight,
         fontSize: read(`${css}-font-size`).number,
         lineHeight: read(`${css}-line-height`).number,
         ...letterSpacing(R, `${css}-letter-spacing`),
