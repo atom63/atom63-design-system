@@ -1,0 +1,247 @@
+import assert from 'node:assert/strict'
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
+import { test } from 'node:test'
+import { createCascade, evalAs, resolverFor, rootState, toRgba, Unevaluable } from '../src/css.mjs'
+import { buildSpecReport, cssName, resolveSpecValue } from '../src/spec.mjs'
+import { sources } from '../src/sources.mjs'
+import { readGeneratedCss, stylesRoot } from './generated-css.mjs'
+
+const { spec, skipped } = buildSpecReport()
+const generated = readGeneratedCss()
+const variables = spec.collections.flatMap(c => c.variables.map(v => [c, v]))
+const byCss = new Map(variables.map(([c, v]) => [v.css, [c, v]]))
+
+test('the bundled source list is every DTCG source the CSS build reads, in its order', () => {
+  const find = dir =>
+    readdirSync(path.join(stylesRoot, 'src', dir), { recursive: true })
+      .map(file => `${dir}/${file.split(path.sep).join('/')}`)
+      .filter(file => /\.(tokens|resolver)\.json$/.test(file))
+      .sort()
+  assert.deepEqual(
+    sources.map(([file]) => file),
+    ['tokens', 'contracts', 'themes'].flatMap(find)
+  )
+})
+
+test('the spec has the D3 collections, with the default mode first', () => {
+  assert.deepEqual(
+    spec.collections.map(c => [c.name, c.modes]),
+    [
+      ['primitives', ['Value']],
+      ['brand', ['b1', 'b2', 'b3', 'b4', 'b5', 'b6']],
+      ['semantics', ['Light', 'Dark']],
+      ['density', ['comfortable', 'compact']],
+      ['radius', ['default', 'none', 'subtle', 'round']],
+      ['typography', ['xs', 'sm', 'md']],
+      ['motion', ['Value']],
+    ]
+  )
+})
+
+test('every variable is a custom property the generated CSS defines', () => {
+  const missing = variables.map(([, v]) => v.css).filter(css => !generated.declared.has(css))
+  assert.deepEqual(missing, [])
+})
+
+test('cssName(name) is the variable’s CSS name', () => {
+  for (const [, v] of variables) assert.equal(cssName(v.name), v.css, v.name)
+})
+
+test('CSS names are unique and Figma names use only [\\w/-]', () => {
+  assert.equal(byCss.size, variables.length)
+  for (const [, v] of variables) assert.match(v.name, /^[\w/-]+$/)
+})
+
+test('every variable has a value for each mode of its collection', () => {
+  for (const [c, v] of variables) assert.deepEqual(Object.keys(v.values), c.modes, v.name)
+})
+
+test('aliases point at spec variables of the same type', () => {
+  for (const [, v] of variables) {
+    for (const value of Object.values(v.values)) {
+      if (!('alias' in value)) continue
+      const target = byCss.get(value.alias)
+      assert.ok(target, `${v.name} → ${value.alias}`)
+      assert.equal(target[1].type, v.type, `${v.name} → ${value.alias}`)
+    }
+  }
+})
+
+/**
+ * What each mode is in CSS: the root element's classes, attributes (packages/ui-foundation/src/axes.ts)
+ * and the media queries that hold. Written out here rather than read from the adapter, so a
+ * wrong mode map fails the comparison below.
+ */
+const STATES = {
+  primitives: { Value: {} },
+  brand: Object.fromEntries(
+    ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].map(b => [b, { attrs: { 'data-a63-brand': b } }])
+  ),
+  semantics: {
+    Light: { attrs: { 'data-a63-mode': 'light' } },
+    Dark: { attrs: { 'data-a63-mode': 'dark' } },
+  },
+  density: {
+    comfortable: { attrs: { 'data-a63-density': 'comfortable' } },
+    compact: { attrs: { 'data-a63-density': 'compact' } },
+  },
+  radius: Object.fromEntries(
+    ['default', 'none', 'subtle', 'round'].map(r => [r, { attrs: { 'data-a63-radius': r } }])
+  ),
+  typography: {
+    xs: {},
+    sm: { media: ['(min-width: 40rem)'] },
+    md: { media: ['(min-width: 40rem)', '(min-width: 48rem)'] },
+  },
+  motion: { Value: {} },
+}
+
+/**
+ * Every variable, in every mode of its collection, resolved the way Figma resolves it (aliases
+ * across collections, a collection without that mode in its first mode), against the value the
+ * generated CSS gives that custom property on a root element in that mode's state.
+ */
+const cascade = createCascade(generated.rules, generated.layerOrder)
+const unevaluable = []
+const mismatches = []
+for (const collection of spec.collections) {
+  for (const mode of collection.modes) {
+    const R = resolverFor(cascade(rootState(STATES[collection.name][mode])))
+    for (const v of collection.variables) {
+      let expected
+      try {
+        expected = evalAs(v.type, R.text(v.css))
+      } catch (error) {
+        if (!(error instanceof Unevaluable)) throw error
+        unevaluable.push(`${collection.name}/${mode} ${v.css}`)
+        continue
+      }
+      const { value, opacity } = resolveSpecValue(spec.collections, v.css, name =>
+        name === collection.name ? mode : undefined
+      )
+      let same
+      if ('color' in value) {
+        const want = toRgba(expected)
+        const got = { ...value.color, a: value.color.a * opacity }
+        same = ['r', 'g', 'b', 'a'].every(k => Math.abs(got[k] - want[k]) <= 0.5 / 255)
+      } else if ('easing' in value)
+        same = value.easing.every((x, i) => Math.abs(x - expected.v[i]) <= 1e-4)
+      else if ('string' in value) same = value.string === expected.v
+      else same = Math.abs(value.number - expected.v) <= 1e-6
+      if (!same)
+        mismatches.push(
+          `${collection.name}/${mode} ${v.css}: spec ${JSON.stringify(value)}, CSS ${R.text(v.css)}`
+        )
+    }
+  }
+}
+
+test('every variable resolves to the generated CSS value in every mode', () => {
+  assert.deepEqual(mismatches, [])
+})
+
+test('only the display-hero size, which CSS clamps to the viewport width, has no CSS value to compare', () => {
+  assert.deepEqual(unevaluable, [
+    'typography/xs a63-type-display-hero-font-size',
+    'typography/xs a63-type-display-hero-line-height',
+    'typography/sm a63-type-display-hero-font-size',
+    'typography/sm a63-type-display-hero-line-height',
+    'typography/md a63-type-display-hero-font-size',
+    'typography/md a63-type-display-hero-line-height',
+  ])
+})
+
+test.todo(
+  'a63-type-display-hero-font-size follows the viewport (clamp(…, calc(1.5rem + 3.4vw), …)); Figma holds its 72px $value'
+)
+
+test('the tokens left out are the ones Figma cannot hold', () => {
+  assert.deepEqual(
+    skipped.map(s => s.name),
+    [
+      'a63-action-primary-text-shadow',
+      'a63-gradient-brand',
+      'a63-gradient-brand-subtle',
+      'a63-gradient-scrim',
+      'a63-gradient-brand-fade',
+      'a63-avatar-radius',
+      'a63-type-display-hero-letter-spacing',
+      'a63-type-display-large-letter-spacing',
+      'a63-type-display-letter-spacing',
+    ]
+  )
+})
+
+test('text style bindings point at spec variables of the right type, and the literals match them', () => {
+  assert.ok(spec.textStyles.length > 0)
+  for (const style of spec.textStyles) {
+    const [, family] = byCss.get(style.bind.fontFamily)
+    assert.equal(family.type, 'STRING')
+    for (const field of ['fontSize', 'lineHeight']) {
+      const [, variable] = byCss.get(style.bind[field])
+      assert.equal(variable.type, 'FLOAT', `${style.name} ${field}`)
+      assert.equal(resolveSpecValue(spec.collections, style.bind[field]).value.number, style[field])
+    }
+    assert.equal(
+      resolveSpecValue(spec.collections, style.bind.fontFamily).value.string,
+      style.family
+    )
+  }
+})
+
+test('effect styles are the light shadows, as layers', () => {
+  assert.deepEqual(
+    spec.effectStyles.map(s => s.name),
+    ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'].map(size => `effect/shadow/${size}`)
+  )
+  for (const style of spec.effectStyles) assert.ok(generated.declared.has(style.css), style.css)
+})
+
+test('only the collections designers pick from give colors scopes', () => {
+  const scoped = new Set(
+    variables.filter(([, v]) => v.type === 'COLOR' && v.scopes.length > 0).map(([c]) => c.name)
+  )
+  assert.deepEqual([...scoped].sort(), ['brand', 'semantics'])
+  for (const [c, v] of variables) {
+    if (c.name === 'primitives') assert.deepEqual(v.scopes, [], v.name)
+    if (v.type === 'TIMING' || v.type === 'EASING') assert.deepEqual(v.scopes, [], v.name)
+  }
+})
+
+test('only primitives are hidden from publishing', () => {
+  assert.deepEqual(
+    spec.collections.filter(c => c.hiddenFromPublishing).map(c => c.name),
+    ['primitives']
+  )
+})
+
+test('durations are in seconds', () => {
+  const timing = variables.filter(([, v]) => v.type === 'TIMING')
+  assert.ok(timing.length > 0)
+  assert.deepEqual(resolveSpecValue(spec.collections, 'duration-150').value, { number: 0.15 })
+  assert.deepEqual(resolveSpecValue(spec.collections, 'a63-motion-duration-normal').value, {
+    number: 0.25,
+  })
+  for (const [, v] of timing) {
+    const { value } = resolveSpecValue(spec.collections, v.css)
+    assert.ok(value.number >= 0 && value.number <= 5, `${v.css}: ${value.number}`)
+  }
+})
+
+test('semantics alias the brand and primitive tiers rather than copying their values', () => {
+  const values = name => byCss.get(name)[1].values
+  assert.deepEqual(values('a63-text-primary'), {
+    Light: { alias: 'surface-light-12' },
+    Dark: { alias: 'surface-dark-12' },
+  })
+  assert.deepEqual(values('a63-surface-page'), {
+    Light: { alias: 'surface-light-2' },
+    Dark: { alias: 'surface-dark-1' },
+  })
+  assert.deepEqual(values('a63-focus-ring'), {
+    Light: { alias: 'a63-brand-600' },
+    Dark: { alias: 'a63-brand-400' },
+  })
+  assert.deepEqual(values('a63-brand-500').b3, { alias: 'color-b3-500' })
+})
