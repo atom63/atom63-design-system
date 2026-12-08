@@ -3,7 +3,8 @@
 **Status:** Accepted. "Code is the source of truth" agreed 2026-09-28 (Figma token sync spec D2);
 the scratchpad role, the plan limits and one-way sync confirmed 2026-10-10 (next-phase roadmap
 premise 5, N9 and N10). Superseded 2026-12-06: the design system is internal and web only, and
-the Figma plugin, the `@atom63/figma` package and the Figma variable model were removed.
+the Figma plugin, the `@atom63/figma` package and the Figma variable model were removed. Partly restored 2026-12-08: a tokens-only, one-way sync to Figma local variables
+(`apps/figma-plugin`, see DECISIONS.md); code stays the source and Figma holds no components.
 
 ## Context
 

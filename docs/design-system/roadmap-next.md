@@ -549,6 +549,15 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
   sidebar, terminal dark highlights sit below the page. 12 pairs no component draws on the plates are unpaired.
 - Open: causes 12 (modern dark b6 n6 tint ≥ 57%: menu highlight ~1.00:1 against its popup; a dark-menu flip leaked
   into nested themes) and 13 (light wallpaper-plate danger border 2.95:1), accepted by YZ and pinned.
+- 2026-12-08, run `ds-figma-tokens` (#645): `apps/figma-plugin`, a one-way sync of the tokens to Figma local
+  variables and styles through `use_figma`, in seven scripts under the 50000-character limit. Seven collections
+  (primitives 625, brand 15 × 6 modes, semantics 140 × Light/Dark, density 16, radius 15 × 4, typography 95 × 3,
+  motion 23), 7 effect styles, 14 text styles. Run in a Professional scratch file: sync, then compare all same; one
+  changed primitive shows as exactly one update.
+- Open (Figma): 9 brand-dependent semantics (`a63-choice-card-checked-*`, `a63-selected-accent-background`,
+  `a63-chart-2`…`5`) hold the b1 value; typography's default mode is xs (the CSS default), not desktop; theme and
+  reduced motion have no modes; extending an existing collection doesn't move its default mode; effect shadows and
+  text-style letter spacing aren't compared with CSS; no plugin window yet.
 - Open: causes 4–8 and 10 (3.9–4.47:1) stay `it.todo` in the contrast invariant test.
 - Open: 55 nested-scope counterexample shapes in `packages/styles/src/tokens/scope.property.baseline.json`; the
   largest: a nested theme switch keeps the outer theme's tokens; a nested `design-language=web` can't undo an outer
