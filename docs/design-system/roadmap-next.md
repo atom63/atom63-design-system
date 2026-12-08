@@ -7,6 +7,25 @@
 >
 > **2026-11-24 更新（[ADR 0009](adr/0009-opinionated-open-source-for-ai-products.md)，2026-11-25 YZ 确认）：** 定位改为“为做 AI 产品而生、opinionated、开源的设计系统”。开源采用从“有更好”升为目标之一，和自有产品 dogfood 并行；F5 开源分发提前到和 F1 并行。改动处都标了“2026-11-24”。
 
+## Current state (2026-12-07)
+
+Read this section first; the Chinese sections below are the 2026-10 plan and its history. Where they mention
+Figma or iOS, the bullets here win.
+
+- **Goal (YZ confirmed 2026-12-07, "可"):** an opinionated, open-source design system for building AI products (ADR 0009),
+  React-first: tokens, `ui-react`, the AI product patterns (agent, inform, widgets, mdx), the `atom63` CLI and
+  MCP server, and the checks that stop an agent from drifting. Quality first; dogfooded by YZ's own products and
+  adopted as open source.
+- **Out of the repo:** Figma (removed 2026-12-05) and `ui-ios` (removed 2026-12-06, #614). iOS stays a later
+  roadmap item (DECISIONS.md, 2026-12-07); the iOS CI path filter and nightly run went with it.
+- **Done:** the 26-item plan (2026-12-05); the round-2 consumer-gap plan, #607–#611 (2026-12-06): A lint
+  (`nearestPublic` fix, raw z/motion/shadow/radius rules, the `atom63-craft-css` bin, autofix), B public layers
+  and utilities (`z-*`, `shadow-elevation-*`, `surface-overlay`, `layer-chrome`, `MOTION_SPRING` /
+  `MOTION_TRANSITION`, public `control-min-target`, `viewport-height`, `text-tertiary`), C components
+  (ContextMenu `anchor="trigger"`, MediaTile action mode, `useActiveHeading`, `useScrollProgress`).
+- **Released:** Version Packages #622 merged 2026-12-07.
+- **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
+
 ## 已确认的前提
 
 1. **目标排序（2026-11-24 按 ADR 0009 修改）：**

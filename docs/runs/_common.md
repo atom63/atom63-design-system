@@ -75,3 +75,12 @@ take `main`'s version and regenerate it (`pnpm api:report` for API reports, `pnp
 - A change to a published package (`@atom63/*` under `packages/`) needs a changeset (`pnpm changeset`); tests,
   tooling and docs need `pnpm changeset --empty`. `pnpm check:pane` fails without one.
 - Nothing you merge reaches npm: the Version Packages pull request is the release, and it is the user's call.
+
+## Regenerate before a merge
+
+After `main` moves, a branch's generated files can be stale. Merge `main` in, then run what applies:
+`pnpm --filter @atom63/styles generate:tokens`, `pnpm --filter @atom63/ui-foundation generate:contracts`,
+`pnpm --filter @atom63/ui-react generate:utilities`, `pnpm --filter @atom63/cli generate:index`,
+`pnpm --filter @atom63/cli sync:agents-md`, `pnpm api:report`, `pnpm build:registry` (after `generate:index`),
+and `pnpm check:<audit> --write` for each baseline a check reports as stale. Visual baselines: the `visual.yml`
+workflow only.
