@@ -228,7 +228,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.35",
+      "version": "0.2.0-beta.36",
       "private": false,
       "exports": {
         ".": {
@@ -484,7 +484,7 @@
       "directory": "packages/mdx",
       "manifestPath": "packages/mdx/package.json",
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.27",
+      "version": "0.4.0-beta.28",
       "private": false,
       "exports": {
         ".": {
@@ -690,7 +690,7 @@
       "directory": "packages/widgets",
       "manifestPath": "packages/widgets/package.json",
       "name": "@atom63/widgets",
-      "version": "0.1.0-beta.19",
+      "version": "0.1.0-beta.20",
       "private": false,
       "exports": {
         ".": {
