@@ -55,6 +55,9 @@ version for coding agents.
   has not moved. In a conflict on a generated file, take either side and regenerate.
 - **Visual baselines come only from the `visual.yml` workflow** (a bot commit to the branch). Never record them
   by hand, and don't push to the branch while it runs. A `ready` template needs its baselines that way too.
+  A change to a token or color re-records the baselines of the stories it shows in, even when `visual` passes:
+  pixelmatch's threshold lets a small color shift through, so the stored shots drift from what `main` renders
+  (#632's sidebar selection stayed out of its baselines until #618 re-recorded them).
 - **Check a premise before calling something unused or wrong.** "No `var()` reference in web code" is not
   "unused": grep the tests, the token's `$description`, the compat files and the published consumers first.
 - **Known traps:** a `ui-react` module that ends up in a `'use client'` chunk must be listed as server-safe in
