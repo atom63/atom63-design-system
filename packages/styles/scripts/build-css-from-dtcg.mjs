@@ -742,7 +742,12 @@ function fillScopes(sources) {
   const kindOf = (selector, atRule) => {
     if (atRule) return 'other'
     const normalized = selector.replace(/\s+/g, ' ').trim()
-    if (normalized === ':root') return 'root'
+    // `:root, [data-a63-theme]` (elevation) already declares again what the theme scope would.
+    if (
+      normalized.split(/\s*,\s*/).every(branch => [':root', '[data-a63-theme]'].includes(branch))
+    ) {
+      return 'root'
+    }
     return scoped.test(normalized) || normalized.includes(':root') ? 'other' : 'element'
   }
 
@@ -807,8 +812,13 @@ function fillScopes(sources) {
       }
       const inPair = pair.includes(rule)
       const color = colorKeyed.test(rule.selector)
+      // A token only the base set of a mode pair declares is a plain declaration on its selector.
+      const switches = rescope
+        ? new Set([...tokensOf([rescope.light]), ...tokensOf([rescope.dark])].map(([name]) => name))
+        : new Set()
       for (const [name, css] of expressionsOf(rule)) {
-        declare(name, { kind: inPair ? 'mode' : kindOf(rule.selector, rule.atRule), css, color })
+        const paired = inPair && (rule !== rescope.base || switches.has(name))
+        declare(name, { kind: paired ? 'mode' : kindOf(rule.selector, rule.atRule), css, color })
       }
     }
   }
