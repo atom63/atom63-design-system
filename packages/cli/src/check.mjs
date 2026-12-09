@@ -185,8 +185,8 @@ export function replayCommands(markdown, known) {
   while ((block = code.exec(markdown))) {
     const text = block[1] ?? block[2]
     const start = block.index + block[0].indexOf(text)
-    // `pnpm create atom63 <dir>` runs the create package, not this CLI.
-    const call = /(?:^|[\s(;&|$])(?<!create[ \t]+)atom63[ \t]+([a-z][\w-]*)([^\n;&|)]*)/g
+    // `pnpm create atom63 <dir>` and `npm init atom63 <dir>` run the create package, not this CLI.
+    const call = /(?:^|[\s(;&|$])(?<!(?:create|init)[ \t]+)atom63[ \t]+([a-z][\w-]*)([^\n;&|)]*)/g
     let found
     while ((found = call.exec(text))) {
       const [, name, rest] = found
@@ -243,20 +243,31 @@ export async function check({
   // relative to the project rather than climbing out of it.
   cwd = realpathSync(cwd)
   const explicit = [paths].flat().filter(Boolean)
-  if (!changed && !staged) {
+  const fromGit = changed || staged
+  const outside = file => path.relative(cwd, file).startsWith('..')
+  if (!fromGit) {
     const absent = explicit.filter(file => !existsSync(path.resolve(cwd, file)))
     if (absent.length > 0) {
       throw new AtomError('check.path_not_found', `No such file or directory: ${absent.join(', ')}`)
     }
+    const away = explicit.filter(file => outside(realpathSync(path.resolve(cwd, file))))
+    if (away.length > 0) {
+      throw new AtomError(
+        'check.path_outside_project',
+        `Outside the project at ${cwd}: ${away.join(', ')}. Run atom63 check from that file's project.`
+      )
+    }
   }
   const selected = selectFiles({ cwd, paths: explicit, changed, staged })
-  // A changed or staged file git still lists can be gone from disk (deleted, unstaged): skip it.
-  // So is anything outside the project or in a folder the whole-project walk skips
-  // (node_modules, dist, dot folders), which git can list when it is not ignored.
-  const inProject = file => {
-    const relative = path.relative(cwd, file)
-    return !relative.startsWith('..') && !relative.split(path.sep).some(part => SKIP.test(part))
-  }
+  // A path named on the command line is always checked, in a dot folder too. A file git lists
+  // can be gone from disk (deleted, unstaged), outside the project, or in a folder the
+  // whole-project walk skips (node_modules, dist, dot folders) when it is not ignored: skip it.
+  const skipped = file =>
+    outside(file) ||
+    path
+      .relative(cwd, file)
+      .split(path.sep)
+      .some(part => SKIP.test(part))
   const files = selected
     ? [
         ...new Set(
@@ -264,7 +275,7 @@ export async function check({
             const target = path.resolve(cwd, file)
             if (!existsSync(target)) return []
             const real = realpathSync(target)
-            return inProject(real) ? walk(real) : []
+            return fromGit && skipped(real) ? [] : walk(real)
           })
         ),
       ]

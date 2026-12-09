@@ -114,6 +114,7 @@ A failed query returns an envelope of type `error`, with a code, a message and, 
 | `api.not_found` | No export, type or entry point has that name. |
 | `check.no_git` | `check --changed` or `--staged` ran outside a git repository. |
 | `check.path_not_found` | A path given to `check` does not exist. |
+| `check.path_outside_project` | A path given to `check` is outside the project it runs in. |
 | `check.missing_dependency` | `check` needs ESLint or `@atom63/eslint-plugin` in the project to check its scripts or stylesheets; the message says what to install. |
 | `check.lint_failed` | The project's ESLint could not run, for example with no `eslint.config.js`. |
 
@@ -129,7 +130,7 @@ pnpm exec atom63 check src/app.css     # these files
 pnpm exec atom63 check --staged --json # git's staged files, as one envelope
 ```
 
-Each finding names its file, line, rule and what to use instead. A lint rule that `recommended` makes a warning is a warning; anything else is an error, and an error exits `1`. A part of the check that cannot run fails it with an error code rather than being skipped.
+Each finding names its file, line, rule and what to use instead. A lint rule that `recommended` makes a warning is a warning; anything else is an error, and an error exits `1`. A part of the check that cannot run fails it with an error code rather than being skipped. A file you name is always checked, in a dot folder too; the whole-project walk and `--changed` / `--staged` leave `node_modules`, `dist` and dot folders alone.
 
 ## MCP server
 

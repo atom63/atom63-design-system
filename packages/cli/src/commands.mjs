@@ -223,6 +223,7 @@ export const errorCodes = [
   'check.path_not_found',
   'check.missing_dependency',
   'check.lint_failed',
+  'check.path_outside_project',
 ]
 
 /** The self-describing manifest an agent reads once to learn the interface. */

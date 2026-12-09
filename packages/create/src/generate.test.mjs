@@ -229,14 +229,20 @@ describe('writeProject', () => {
     const husky = at(path.join(directory, 'husky'))
     husky.git('init', '-q')
     husky.git('config', 'core.hooksPath', '.husky')
-    assert.match(husky.prepare(), /already \.husky; .*\.githooks\/pre-commit/)
+    assert.match(
+      husky.prepare(),
+      /already \.husky; .*: pnpm exec atom63 check --staged && pnpm typecheck$/m
+    )
     assert.equal(husky.git('config', '--get', 'core.hooksPath'), '.husky')
 
     const parent = path.join(directory, 'monorepo')
     mkdirSync(parent)
     execFileSync('git', ['init', '-q'], { cwd: parent, env })
     const nested = at(path.join(parent, 'apps/web'))
-    assert.match(nested.prepare(), /inside the git repository at .*monorepo/)
+    assert.match(
+      nested.prepare(),
+      /inside the git repository at .*monorepo; .*: cd apps\/web && pnpm exec atom63 check --staged/
+    )
     assert.throws(() => nested.git('config', '--get', 'core.hooksPath'))
   })
 

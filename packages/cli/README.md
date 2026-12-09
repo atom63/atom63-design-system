@@ -90,7 +90,8 @@ with one exit code (`check.report`; exit 1 when anything is an error). It runs:
 
 With no paths it checks the whole project; `--changed` checks git's changed and untracked files
 and `--staged` its staged ones (read with `-z`, so non-ASCII names work). A path that does not
-exist fails with `check.path_not_found`. ESLint and the plugin are resolved from the project, so
+exist fails with `check.path_not_found`, one outside the project with `check.path_outside_project`;
+a named file is checked even in a dot folder, which the whole-project walk and git modes skip. ESLint and the plugin are resolved from the project, so
 the check agrees with its `pnpm lint`; one it needs and cannot find fails the check with
 `check.missing_dependency`, naming what to install. It never fixes.
 

@@ -7,6 +7,7 @@
  */
 import { execFileSync } from 'node:child_process'
 import { realpathSync } from 'node:fs'
+import path from 'node:path'
 
 const git = args => {
   try {
@@ -21,8 +22,10 @@ const git = args => {
 
 const root = git(['rev-parse', '--show-toplevel'])
 const hooksPath = git(['config', '--get', 'core.hooksPath'])
-const byHand =
-  'to run atom63 check before each commit, call .githooks/pre-commit from your own pre-commit hook.'
+// Git runs hooks at the repository root, so the hand-wired command first moves into this project.
+const project = root === null ? '.' : path.relative(realpathSync(root), realpathSync(process.cwd()))
+const command = `${project ? `cd ${project} && ` : ''}pnpm exec atom63 check --staged && pnpm typecheck`
+const byHand = `to run atom63 check before each commit, add this to your own pre-commit hook: ${command}`
 
 if (root === null) {
   console.log(

@@ -163,6 +163,37 @@ describe('atom63 check', () => {
     }
   })
 
+  it('checks a named file in a dot folder, and refuses one outside the project', () => {
+    const dir = project('clean')
+    mkdirSync(path.join(dir, '.storybook'))
+    cpSync(
+      path.join(here, '../test/fixtures/check/bad/src/bad.css'),
+      path.join(dir, '.storybook/theme.css')
+    )
+    const run = cli(['.storybook/theme.css'], dir)
+    assert.equal(run.status, 1)
+    assert.match(run.stderr, /^\.storybook\/theme\.css:2 {2}error {2}raw-color/m)
+    // The whole-project walk still leaves dot folders alone.
+    assert.equal(cli([], dir).status, 0)
+
+    const elsewhere = path.join(temporary('atom63-elsewhere-'), 'x.css')
+    writeFileSync(elsewhere, '.x { color: red; }\n')
+    const away = JSON.parse(cli([elsewhere, '--json'], dir).stdout)
+    assert.equal(away.data.code, 'check.path_outside_project')
+
+    const hookRun = file =>
+      spawnSync(process.execPath, [bin, 'hook', 'claude'], {
+        cwd: dir,
+        input: JSON.stringify({ tool_input: { file_path: file } }),
+        encoding: 'utf8',
+      })
+    const dotted = hookRun(path.join(dir, '.storybook/theme.css'))
+    assert.equal(dotted.status, 2)
+    assert.match(dotted.stderr, /\.storybook\/theme\.css:2/)
+    // An edit outside the project is not the project's to check.
+    assert.equal(hookRun(elsewhere).status, 0)
+  })
+
   it('fails with check.path_not_found for a path that does not exist', () => {
     const run = cli(['does-not-exist.css', '--json'], project('clean'))
     assert.equal(run.status, 1)
@@ -197,7 +228,7 @@ describe('atom63 check', () => {
     const found = replayCommands(
       [
         'The atom63 CLI and `@atom63/cli` and `atom63-craft-css src` are not commands.',
-        'Neither is `pnpm create atom63 my-site --kind app` nor `npm create atom63 docs`.',
+        'Neither is `pnpm create atom63 my-site --kind app`, `npm create atom63 docs` nor `npm init atom63 web`.',
         '`atom63 token --a63-surface-page --json` and `pnpm exec atom63 search x --limit 2`',
         '```sh',
         'npx atom63 serch dialog',

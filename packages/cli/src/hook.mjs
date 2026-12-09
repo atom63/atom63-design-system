@@ -18,12 +18,12 @@
  *   depends on the Cursor version; `pnpm check` and the pre-commit hook still
  *   catch what it misses.
  *
- * A payload it cannot read, or one that names no file on disk, passes: a hook
+ * A payload it cannot read, or one that names no file on disk in the project, passes: a hook
  * must not stop an agent over its own plumbing. A check that cannot run (no
  * ESLint, no plugin) is handed back like a finding, so it is not mistaken for
  * a pass.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 
 import { check } from './check.mjs'
@@ -71,7 +71,12 @@ export async function runHook(tool, stdin, { cwd = process.cwd(), commands }) {
   } catch {
     return pass
   }
-  const paths = editedFiles(tool, payload ?? {}).filter(file => existsSync(path.resolve(cwd, file)))
+  // An agent may also edit files outside the project (notes, other repositories): not ours to check.
+  const root = realpathSync(cwd)
+  const paths = editedFiles(tool, payload ?? {}).filter(file => {
+    const target = path.resolve(cwd, file)
+    return existsSync(target) && !path.relative(root, realpathSync(target)).startsWith('..')
+  })
   if (paths.length === 0) return pass
   let text
   try {
