@@ -209,6 +209,16 @@
       "statusCode": 301
     },
     {
+      "source": "/architecture/decision-adr-0010-one-code-source-design-point-of-view",
+      "destination": "/docs/adr-0010-one-code-source-design-point-of-view",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0010-one-code-source-design-point-of-view.md",
+      "destination": "/docs/adr-0010-one-code-source-design-point-of-view.md",
+      "statusCode": 301
+    },
+    {
       "source": "/architecture/decision-adrs",
       "destination": "/docs/decisions",
       "statusCode": 301
