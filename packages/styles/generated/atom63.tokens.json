@@ -16331,7 +16331,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-body-font-weight",
@@ -16342,7 +16342,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-body-font-weight-strong",
@@ -16353,7 +16353,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-body-line-height",
@@ -16365,7 +16365,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-callout-font-size",
@@ -16377,7 +16377,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-callout-font-weight",
@@ -16388,7 +16388,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-callout-font-weight-strong",
@@ -16399,7 +16399,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-callout-line-height",
@@ -16411,7 +16411,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-1-font-size",
@@ -16423,7 +16423,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-1-font-weight",
@@ -16434,7 +16434,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-1-font-weight-strong",
@@ -16445,7 +16445,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-1-line-height",
@@ -16457,7 +16457,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-2-font-size",
@@ -16469,7 +16469,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-2xs-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-2-font-weight",
@@ -16480,7 +16480,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-2-font-weight-strong",
@@ -16491,7 +16491,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-caption-2-line-height",
@@ -16503,7 +16503,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-2xs-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-font-size",
@@ -16515,7 +16515,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-10xl-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-font-weight",
@@ -16526,7 +16526,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-font-weight-strong",
@@ -16537,7 +16537,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-hero-font-size",
@@ -16549,7 +16549,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-10xl-font-size", "--typography-scale"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-hero-font-weight",
@@ -16560,7 +16560,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-hero-font-weight-strong",
@@ -16571,7 +16571,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-hero-letter-spacing",
@@ -16582,7 +16582,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-hero-line-height",
@@ -16594,7 +16594,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-type-display-hero-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-large-font-size",
@@ -16606,7 +16606,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-11xl-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-large-font-weight",
@@ -16617,7 +16617,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-large-font-weight-strong",
@@ -16628,7 +16628,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-large-letter-spacing",
@@ -16639,7 +16639,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-large-line-height",
@@ -16651,7 +16651,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-11xl-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-letter-spacing",
@@ -16662,7 +16662,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-display-line-height",
@@ -16674,7 +16674,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-10xl-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-footnote-font-size",
@@ -16686,7 +16686,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-footnote-font-weight",
@@ -16697,7 +16697,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-footnote-font-weight-strong",
@@ -16708,7 +16708,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-footnote-line-height",
@@ -16720,7 +16720,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-headline-font-size",
@@ -16732,7 +16732,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-headline-font-weight",
@@ -16743,7 +16743,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-headline-font-weight-strong",
@@ -16754,7 +16754,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-headline-line-height",
@@ -16766,7 +16766,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-large-title-font-size",
@@ -16778,7 +16778,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-6xl-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-large-title-font-weight",
@@ -16789,7 +16789,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-large-title-font-weight-strong",
@@ -16800,7 +16800,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-large-title-line-height",
@@ -16812,7 +16812,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-6xl-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-subhead-font-size",
@@ -16824,7 +16824,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-sm-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-subhead-font-weight",
@@ -16835,7 +16835,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-subhead-font-weight-strong",
@@ -16846,7 +16846,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-subhead-line-height",
@@ -16858,7 +16858,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-sm-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-1-font-size",
@@ -16870,7 +16870,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-5xl-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-1-font-weight",
@@ -16881,7 +16881,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-1-font-weight-strong",
@@ -16892,7 +16892,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-1-line-height",
@@ -16904,7 +16904,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-5xl-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-2-font-size",
@@ -16916,7 +16916,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-3xl-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-2-font-weight",
@@ -16927,7 +16927,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-2-font-weight-strong",
@@ -16938,7 +16938,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-2-line-height",
@@ -16950,7 +16950,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-3xl-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-3-font-size",
@@ -16962,7 +16962,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-2xl-font-size"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-3-font-weight",
@@ -16973,7 +16973,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-3-font-weight-strong",
@@ -16984,7 +16984,7 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-type-title-3-line-height",
@@ -16996,7 +16996,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-2xl-line-height"],
-      "scope": ":root, [data-window-size], [data-a63-form-factor]"
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
       "name": "a63-viewport-height",
