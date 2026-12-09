@@ -33,6 +33,7 @@ const samples = {
     '2',
   ],
   agents: ['agents'],
+  check: ['check', 'README.md'],
   manifest: ['manifest'],
 }
 
@@ -48,13 +49,16 @@ describe('atom63 CLI', () => {
   })
 
   for (const command of commands) {
-    it(`answers \`${command.name}\` with a declared type, as JSON and as text`, () => {
+    it(`answers \`${command.name}\` with a declared type, as JSON and as text`, async () => {
       const argv = samples[command.name]
       assert.ok(argv, `add a sample invocation for ${command.name}`)
-      const { exitCode, envelope } = json(argv)
+      // `check` answers with a promise; awaiting the others changes nothing.
+      const result = await runCli([...argv, '--json'])
+      const { exitCode } = result
+      const envelope = JSON.parse(result.output)
       assert.equal(exitCode, 0)
       assert.ok(command.returns.includes(envelope.type), envelope.type)
-      const text = runCli(argv)
+      const text = await runCli(argv)
       assert.equal(text.exitCode, 0)
       assert.ok(text.output.trim().length > 0)
     })

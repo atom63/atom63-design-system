@@ -47,6 +47,7 @@ export function main(argv) {
         '',
         'Next:',
         `  cd ${relative}`,
+        '  git init',
         '  pnpm install',
         '  pnpm dev',
       ].join('\n'),

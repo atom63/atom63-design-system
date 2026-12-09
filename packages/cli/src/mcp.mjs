@@ -21,7 +21,9 @@ const packageVersion = '0.0.0'
 export function inputSchema(command) {
   const shape = {}
   for (const arg of command.args) {
-    const field = z.string().min(1).describe(arg.description)
+    const field = (arg.variadic ? z.array(z.string().min(1)) : z.string().min(1)).describe(
+      arg.description
+    )
     shape[arg.name] = arg.optional ? field.optional() : field
   }
   for (const flag of command.flags) {
@@ -58,7 +60,7 @@ export function createAtomServer(index = loadIndex(), { tools } = {}) {
       },
       async input => {
         try {
-          return result(command.run(index, input ?? {}))
+          return result(await command.run(index, input ?? {}))
         } catch (error) {
           if (error instanceof AtomError) return result(error.toEnvelope(), true)
           throw error

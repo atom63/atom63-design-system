@@ -1,7 +1,8 @@
 /**
  * Proves the project starter works: for every kind, generate an app, install
  * it against freshly packed design system tarballs, typecheck, lint and build it,
- * hold its source to the craft rules, and open every route of an app kind
+ * hold its source to the craft rules, prove its agent and git hooks run
+ * `atom63 check` (a known-bad edit fails it, finding by finding), and open every route of an app kind
  * (lib/route-check.mjs), again with every optional module on for a kind
  * that has them. With --shadcn it also adds a shadcn
  * component to the first kind's app (the Tailwind + shadcn path the starter
@@ -13,7 +14,7 @@
  *
  * Usage: node scripts/design-system/check-starter.mjs [--kind <kind>] [--shadcn] [--keep]
  */
-import { createReadStream, existsSync } from 'node:fs'
+import { appendFileSync, copyFileSync, createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -22,7 +23,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { kinds, planProject, writeProject } from '../../packages/create/src/generate.mjs'
-import { execCommandSync, spawnCommand } from './lib/command.mjs'
+import { execCommandSync, spawnCommand, spawnCommandSync } from './lib/command.mjs'
 import { scanCss, scanSource } from '../../packages/eslint-plugin/src/core/craft.mjs'
 import { pnpmOverridesYaml } from './lib/pnpm-overrides.mjs'
 import { checkRoutes } from './lib/route-check.mjs'
@@ -36,6 +37,7 @@ const packages = {
   '@atom63/agent': 'packages/agent',
   '@atom63/widgets': 'packages/widgets',
   '@atom63/eslint-plugin': 'packages/eslint-plugin',
+  '@atom63/cli': 'packages/cli',
 }
 /* Routes each kind's route check opens; keep them in step with its router. */
 const kindRoutes = {
@@ -109,6 +111,100 @@ const runAsync = (command, args, cwd) =>
     )
   })
 
+/* Known-bad input for `atom63 check`, shared with its unit tests. */
+const badFixture = path.join(root, 'packages/cli/test/fixtures/check/bad')
+
+/**
+ * The starter hands `atom63 check` to the agents and to git: the three agent
+ * hook files are there and call it, a known-bad edit fails it with each
+ * finding named (through `atom63 check`, the Claude Code hook and the git
+ * pre-commit hook), and the app is clean again afterwards.
+ */
+function checkHooks(app, kind) {
+  for (const [file, tool] of [
+    ['.claude/settings.json', 'claude'],
+    ['.codex/hooks.json', 'codex'],
+    ['.cursor/hooks.json', 'cursor'],
+  ]) {
+    const text = readFileSync(path.join(app, file), 'utf8')
+    if (!text.includes(`atom63 hook ${tool}`)) {
+      throw new Error(`The ${kind} starter's ${file} does not run atom63 hook ${tool}`)
+    }
+  }
+  const preCommit = path.join(app, '.githooks/pre-commit')
+  if (!(statSync(preCommit).mode & 0o100)) {
+    throw new Error(`The ${kind} starter's .githooks/pre-commit is not executable`)
+  }
+
+  const capture = (command, args, input) => {
+    const result = spawnCommandSync(command, args, {
+      cwd: app,
+      input,
+      encoding: 'utf8',
+      env: { ...process.env, CI: 'true' },
+    })
+    return { status: result.status, output: `${result.stdout}${result.stderr}` }
+  }
+  const expectFindings = (label, { status, output }, expectedStatus, rules) => {
+    process.stdout.write(`\n$ ${label} (expect exit ${expectedStatus})\n${output}`)
+    if (status !== expectedStatus) {
+      throw new Error(`${label} exited ${status} in the ${kind} starter, not ${expectedStatus}`)
+    }
+    const missing = rules.filter(rule => !output.includes(rule))
+    if (missing.length > 0) {
+      throw new Error(`${label} in the ${kind} starter did not name ${missing.join(', ')}`)
+    }
+  }
+
+  const agents = path.join(app, 'AGENTS.md')
+  const agentsText = readFileSync(agents, 'utf8')
+  const bad = ['src/bad.css', 'src/bad.js'].map(file => path.join(app, file))
+  copyFileSync(path.join(badFixture, 'src/bad.css'), bad[0])
+  copyFileSync(path.join(badFixture, 'src/bad.js'), bad[1])
+  appendFileSync(agents, '\nShip it with `pnpm exec atom63 deploy`.\n')
+  try {
+    expectFindings('pnpm exec atom63 check', capture('pnpm', ['exec', 'atom63', 'check']), 1, [
+      'raw-color',
+      'unknown-token  --a63-not-a-token',
+      'atom63/unknown-token',
+      'atom63 deploy is not a command',
+    ])
+    const payload = JSON.stringify({ tool_name: 'Write', tool_input: { file_path: bad[0] } })
+    expectFindings(
+      'pnpm exec atom63 hook claude',
+      capture('pnpm', ['exec', 'atom63', 'hook', 'claude'], payload),
+      2,
+      ['raw-color', 'unknown-token']
+    )
+
+    // The pre-commit hook: `pnpm install` ran outside a repository, so set the hooks path the
+    // way `prepare` does once there is one.
+    run('git', ['init', '-q'], app)
+    run('pnpm', ['run', 'prepare'], app)
+    run('git', ['add', 'src/bad.css'], app)
+    expectFindings(
+      'git commit',
+      capture('git', [
+        '-c',
+        'user.name=starter',
+        '-c',
+        'user.email=starter@example.com',
+        'commit',
+        '-m',
+        'bad',
+      ]),
+      1,
+      ['raw-color', 'unknown-token']
+    )
+  } finally {
+    for (const file of bad) rmSync(file, { force: true })
+    writeFileSync(agents, agentsText)
+    rmSync(path.join(app, '.git'), { recursive: true, force: true })
+  }
+  run('pnpm', ['check'], app)
+  process.stdout.write(`\nThe ${kind} starter hands atom63 check to its agent and git hooks.\n`)
+}
+
 let failed = false
 try {
   for (const [name, directory] of Object.entries(packages)) {
@@ -152,6 +248,8 @@ try {
     run('pnpm', ['install', '--no-frozen-lockfile'], app)
     run('pnpm', ['typecheck'], app)
     run('pnpm', ['lint'], app)
+    run('pnpm', ['check'], app)
+    checkHooks(app, kind)
     run('pnpm', ['build'], app)
 
     const violations = []

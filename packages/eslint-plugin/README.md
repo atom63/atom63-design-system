@@ -90,6 +90,8 @@ atom63-craft-css src --baseline atom63-css-baseline.json
 atom63-craft-css src --fix                         # swap internal reads for same-value public tokens
 ```
 
+`atom63 check` (`@atom63/cli`) runs this scan and the project's ESLint together, in one report.
+
 The baseline has the `atom63-lint-baseline` shape, per rule and file. `--fix` rewrites only reads,
 and only where a public token has the same value (`var(--a63-space-2)` → `var(--a63-spacing-item)`);
 other findings name the closest public choice. A name the scanned files declare (`--app-gap: …`) is

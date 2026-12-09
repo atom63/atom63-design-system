@@ -1,0 +1,4 @@
+#!/bin/sh
+# The Atom63 rules on the staged files, then the type check. `pnpm install`
+# points git here (the `prepare` script sets core.hooksPath to .githooks).
+pnpm exec atom63 check --staged && pnpm typecheck

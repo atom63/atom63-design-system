@@ -27,6 +27,7 @@ const samples = {
     scale: 2,
   },
   agents: {},
+  check: { paths: ['README.md'] },
   manifest: {},
 }
 
@@ -71,13 +72,13 @@ describe('atom63 MCP server', () => {
 
       const argv = [
         command.name,
-        ...command.args.flatMap(arg => (input[arg.name] ? [input[arg.name]] : [])),
+        ...command.args.flatMap(arg => (input[arg.name] ? [input[arg.name]].flat() : [])),
         ...command.flags.flatMap(flag =>
           input[flag.name] === undefined ? [] : [`--${flag.name}`, String(input[flag.name])]
         ),
         '--json',
       ]
-      assert.deepEqual(result.structuredContent, JSON.parse(runCli(argv).output))
+      assert.deepEqual(result.structuredContent, JSON.parse((await runCli(argv)).output))
     })
   }
 

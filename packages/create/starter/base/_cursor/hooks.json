@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [{ "matcher": "Write", "command": "pnpm exec atom63 hook cursor" }]
+  }
+}

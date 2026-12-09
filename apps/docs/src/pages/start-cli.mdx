@@ -32,8 +32,10 @@ npx -y @atom63/cli@beta component button
 | `atom63 docs <slug>` | A page of this site as Markdown. |
 | `atom63 rules` | The rules for building UI with the system, each with its reason. |
 | `atom63 agents` | The section for a project's `AGENTS.md`: how to query the system and the rules, between markers so it can be regenerated. |
+| `atom63 check [paths…]` | Checks a project on Atom63 in one report: its ESLint with the Atom63 rules on scripts, the craft rules on stylesheets (undefined `--a63-*` tokens included), and every `atom63` command in its Markdown against the manifest. The whole project with no paths. Reports only; it never fixes. |
 | `atom63 manifest` | Every command with its arguments, flags and response types. |
 | `atom63 mcp` | Starts the MCP server on stdio. |
+| `atom63 hook <tool>` | A coding agent's after-edit hook (`claude`, `codex` or `cursor`): reads the agent's hook payload on stdin, checks the files it edited and hands the report back to the agent. |
 
 ### Flags
 
@@ -44,6 +46,8 @@ npx -y @atom63/cli@beta component button
 | `--limit` | `search` | The most results to return. |
 | `--kind` | `template` | Only `page` or `block` templates. |
 | `--force` | `copy` | Overwrite files that already exist. |
+| `--changed` | `check` | Check git's changed and untracked files. |
+| `--staged` | `check` | Check git's staged files, for a pre-commit hook. |
 | `--variant` | `agents` | `cli` (the default) points agents at the CLI and MCP server; `docs` points them at this site, for projects that cannot run the CLI. |
 
 ## JSON output
@@ -90,7 +94,7 @@ A failed query returns an envelope of type `error`, with a code, a message and, 
 | Exit code | Means |
 | --- | --- |
 | `0` | An answer. |
-| `1` | The query found nothing, such as an unknown component or token. |
+| `1` | The query found nothing, such as an unknown component or token, or `check` found an error. |
 | `2` | The command line is wrong: an unknown command, a missing argument or a bad flag. |
 
 | Error code | Raised when |
@@ -108,8 +112,21 @@ A failed query returns an envelope of type `error`, with a code, a message and, 
 | `docs.not_found` | No page has that slug. |
 | `template.not_found` | No template has that id. |
 | `api.not_found` | No export, type or entry point has that name. |
+| `check.no_git` | `check --changed` or `--staged` ran outside a git repository. |
 
 Text output goes to stdout on success and stderr on failure. JSON output always goes to stdout.
+
+## Checking a project
+
+`atom63 check` runs in a project that builds on Atom63, with the project's own ESLint and `@atom63/eslint-plugin`, so it agrees with `pnpm lint`. A project made with `@atom63/create` runs it as `pnpm check`, after every file an agent edits (Claude Code, Codex and Cursor hooks in `.claude`, `.codex` and `.cursor`) and before every commit (`.githooks/pre-commit`, which `pnpm install` turns on).
+
+```bash
+pnpm exec atom63 check                 # the whole project
+pnpm exec atom63 check src/app.css     # these files
+pnpm exec atom63 check --staged --json # git's staged files, as one envelope
+```
+
+Each finding names its file, line, rule and what to use instead. A lint rule that `recommended` makes a warning is a warning; anything else is an error, and an error exits `1`.
 
 ## MCP server
 

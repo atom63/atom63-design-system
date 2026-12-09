@@ -76,6 +76,29 @@ asks. In another project, add it by hand, for example:
 claude mcp add atom63 -- node /path/to/atom63-design-system/packages/cli/src/bin.mjs mcp
 ```
 
+## Checking a project
+
+`atom63 check [paths…]` holds a project that builds on Atom63 to the system's rules, in one report
+with one exit code (`check.report`; exit 1 when anything is an error). It runs:
+
+- the project's own ESLint with its own config on scripts (the `@atom63/eslint-plugin` rules,
+  `unknown-token` included);
+- the plugin's craft scanner on stylesheets, the scan `atom63-craft-css` runs, with undefined
+  `--a63-*` names reported as `unknown-token`;
+- command replay: every `atom63 <command>` in a code span or block of the project's Markdown must
+  be a command in the manifest, with flags it takes.
+
+With no paths it checks the whole project; `--changed` checks git's changed and untracked files
+and `--staged` its staged ones. ESLint and the plugin are resolved from the project, so the check
+agrees with its `pnpm lint`; one that is missing is reported as skipped. It never fixes.
+
+`atom63 hook <claude|codex|cursor>` is the after-edit hook for a coding agent: it reads the agent's
+hook payload on stdin, checks the files the edit touched and hands the report back the way that
+agent reads it (Claude Code: exit 2 with the report on stderr; Codex: `{ decision: "block",
+reason }`; Cursor: `{ additional_context }`). The `@atom63/create` starter wires all three and a
+git pre-commit hook. `src/check.mjs` and `src/hook.mjs` hold the logic; `test/fixtures/check` holds
+the clean and known-bad projects their tests run on.
+
 ## Keeping the index current
 
 The index is generated from the component catalog and docs helpers in `apps/docs`, the contracts

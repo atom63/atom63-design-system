@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, describe, it } from 'node:test'
@@ -158,6 +158,22 @@ describe('planProject', () => {
     assert.match(portfolio.get('README.md'), /## The creative layer/)
   })
 
+  it('hands atom63 check to the agents and to git', () => {
+    assert.equal(manifest.scripts.check, 'atom63 check')
+    assert.match(manifest.scripts.prepare, /core\.hooksPath \.githooks/)
+    assert.equal(manifest.devDependencies['@atom63/cli'], resolveVersions()['@atom63/cli'])
+    const hooks = {
+      '.claude/settings.json': json => json.hooks.PostToolUse[0].hooks[0].command,
+      '.codex/hooks.json': json => json.hooks.PostToolUse[0].hooks[0].command,
+      '.cursor/hooks.json': json => json.hooks.postToolUse[0].command,
+    }
+    for (const [file, command] of Object.entries(hooks)) {
+      assert.match(command(JSON.parse(files.get(file))), /atom63 hook (claude|codex|cursor)$/, file)
+    }
+    assert.match(files.get('.githooks/pre-commit'), /atom63 check --staged && pnpm typecheck/)
+    assert.match(files.get('AGENTS.md'), /`pnpm check` and `pnpm build` must pass/)
+  })
+
   it('refuses an unknown kind', () => {
     assert.throws(() => planProject({ name: 'x', kind: 'shop' }), /Unknown kind "shop"/)
   })
@@ -180,5 +196,11 @@ describe('writeProject', () => {
     assert.equal(readFileSync(path.join(target, 'src/a.txt'), 'utf8'), 'a')
     writeFileSync(path.join(directory, 'taken.txt'), 'x')
     assert.throws(() => writeProject(directory, new Map([['b.txt', 'b']])), /not empty/)
+  })
+
+  it('makes the git hooks executable', () => {
+    const target = path.join(directory, 'hooks')
+    writeProject(target, new Map([['.githooks/pre-commit', '#!/bin/sh\n']]))
+    assert.equal(statSync(path.join(target, '.githooks/pre-commit')).mode & 0o111, 0o111)
   })
 })
