@@ -220,8 +220,8 @@ colours, so `bg-red-500`, `text-white` and the primitive ramps (`bg-brand-blue-5
 - `@atom63/styles/tailwind` — Tailwind v4 `@theme` adapter (opt-in), semantic roles only.
 - `@atom63/styles/tailwind/open` — the escape hatch: import it instead of
   `@atom63/styles/tailwind` to get the full Tailwind palette and the primitive ramps back as
-  variables and utilities, on purpose, for a prototype. See the docs page "Colors", section
-  "Primitives".
+  variables and utilities, on purpose, for a prototype. Never import both. See the docs page
+  "Colors", section "Primitives".
 - `@atom63/styles/compat/shadcn` — shadcn variable names from `--a63-*` (Atom63 apps).
 - `@atom63/styles/compat/a63-from-shadcn` — `--a63-*` from shadcn (external hosts only; do not combine with `compat/shadcn`).
 - `@atom63/styles/compat/mdx` — `@atom63/mdx` motion names (opt-in).

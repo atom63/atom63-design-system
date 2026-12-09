@@ -12,6 +12,21 @@ import { generates, loadTailwind } from './tailwind-theme.mjs'
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const locked = await loadTailwind(['@atom63/styles', '@atom63/styles/tailwind'])
 const open = await loadTailwind(['@atom63/styles', '@atom63/styles/tailwind/open'])
+const tailwindDefault = await loadTailwind([])
+
+/** The theme's `--color-*` keys and values. */
+const colourKeys = ({ design }) =>
+  new Map(
+    [...design.theme.entries()]
+      .filter(([key]) => key.startsWith('--color-'))
+      .map(([key, { value }]) => [key, String(value)])
+  )
+/** `oklch(63.7% 0.237 25.331)` and `oklch(0.637 0.237 25.331)` as one form; hue `none` is 0. */
+function oklch(value) {
+  const [l, c, h] = /oklch\(([^)]+)\)/.exec(value)[1].trim().split(/\s+/)
+  const lightness = l.endsWith('%') ? Number.parseFloat(l) / 100 : Number(l)
+  return [Number(lightness.toFixed(4)), Number(c), h === 'none' ? 0 : Number(h)].join(' ')
+}
 
 /* Known-bad fixture: one class per kind of primitive the lock removes. */
 const PRIMITIVES = [
@@ -85,6 +100,39 @@ describe('open Tailwind entry', () => {
     }
   })
 
+  it("restores every one of Tailwind's default colours, with Tailwind's values", () => {
+    const restored = colourKeys(open)
+    const defaults = colourKeys(tailwindDefault)
+    assert.ok(defaults.size > 250, `only ${defaults.size} default colours`)
+    assert.deepEqual(
+      [...defaults.keys()].filter(key => !restored.has(key)),
+      []
+    )
+    const palette = new Map(
+      [
+        ...readFileSync(
+          path.join(packageRoot, 'src/tokens/foundation/palette.css'),
+          'utf8'
+        ).matchAll(/(--color-[\w-]+):\s*([^;]+);/g),
+      ].map(([, key, value]) => [key, value])
+    )
+    for (const [key, value] of defaults) {
+      if (!value.startsWith('oklch(')) continue // white and black: checked by name above
+      assert.equal(restored.get(key), `var(${key})`, key)
+      assert.equal(oklch(palette.get(key)), oklch(value), key)
+    }
+  })
+
+  it('loses the primitives when the locked entry is imported after it', async () => {
+    // Documents the rule in open.css: open replaces `@atom63/styles/tailwind`, never both.
+    const both = await loadTailwind([
+      '@atom63/styles',
+      '@atom63/styles/tailwind/open',
+      '@atom63/styles/tailwind',
+    ])
+    assert.equal(generates(both, 'bg-red-500'), false)
+  })
+
   it('declares the palette the utilities read', () => {
     const css = open.compiler.build(['bg-red-500'])
     assert.match(css, /\.bg-red-500 \{\s*background-color: var\(--color-red-500\)/)
@@ -93,6 +141,18 @@ describe('open Tailwind entry', () => {
 })
 
 describe('lint on a removed class', () => {
+  it('still points each palette hue at its category token', () => {
+    const { nearestPublic } = JSON.parse(
+      readFileSync(path.join(packageRoot, '../eslint-plugin/generated/rule-data.json'), 'utf8')
+    )
+    assert.equal(nearestPublic['--color-red-500'], '--a63-category-red')
+    // The 21 palette hues behind a category token, and the warning ramp behind amber.
+    const hues = Object.entries(nearestPublic).filter(
+      ([from, to]) => /^--color-[a-z]+-500$/.test(from) && /^--a63-category-[a-z]+$/.test(to)
+    )
+    assert.equal(hues.length, 22, hues.map(([from, to]) => `${from} -> ${to}`).join(', '))
+  })
+
   it('reports palette and status-ramp utilities', () => {
     const manifest = JSON.parse(
       readFileSync(path.join(packageRoot, 'generated/atom63.tokens.json'), 'utf8')

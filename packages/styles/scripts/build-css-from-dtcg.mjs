@@ -600,7 +600,8 @@ for (const [sourcePath, document] of sources) {
     if (derive !== undefined || (typeof value === 'string' && ALIAS.test(value))) {
       throw new Error(`${sourcePath}: ${name}: an inlined file holds literal values only`)
     }
-    inlinedValues.set(name, formatValue(type, value, name, new Set()))
+    // The comment names the token the value came from; the manifest keeps it as an alias.
+    inlinedValues.set(name, `${formatValue(type, value, name, new Set())} /* --${name} */`)
   }
 }
 

@@ -69,7 +69,7 @@ The ramps below are foundation primitives: they do not follow the theme, brand o
 @import '@atom63/styles/tailwind/open';
 ```
 
-It loads the full Tailwind palette (`--color-<hue>-<stop>`) and brings back those utilities. Move to a semantic role before the screen ships.
+It loads the full Tailwind palette (`--color-<hue>-<stop>`) and brings back those utilities. It replaces `@atom63/styles/tailwind`: import one or the other, since the locked entry imported after it removes the utilities again. Move to a semantic role before the screen ships.
 
 ### Surface scale
 

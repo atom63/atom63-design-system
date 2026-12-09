@@ -36,10 +36,17 @@ for (const file of walk(path.join(repo, 'packages/styles/src')).filter(f => f.en
 const tiers = Object.fromEntries(
   [...tokenTiers(manifest.entries, manifest.publicTier)].sort(([a], [b]) => a.localeCompare(b))
 )
+// A value written in from the inlined Tailwind palette keeps its source as its one
+// alias; read it as that alias, so the palette still points at the public token.
+const aliasEntries = manifest.entries.map(entry =>
+  entry.aliases?.length === 1 && !entry.value.includes('var(')
+    ? { ...entry, value: `var(${entry.aliases[0]})` }
+    : entry
+)
 const nearestPublic = {}
 for (const [name, { tier }] of Object.entries(tiers)) {
   if (tier !== 'internal') continue
-  const nearest = nearestPublicToken(name, manifest.entries, manifest.publicTier)
+  const nearest = nearestPublicToken(name, aliasEntries, manifest.publicTier)
   if (nearest) nearestPublic[name] = nearest
 }
 const hints = publicHints(

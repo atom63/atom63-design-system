@@ -65,8 +65,8 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2681,
-    "uniqueCssVariables": 1269,
+    "declarations": 2725,
+    "uniqueCssVariables": 1313,
     "publicCssVariables": 176
   },
   "publicTier": {
@@ -5298,6 +5298,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-blue-500"],
       "scope": ":root"
     },
     {
@@ -5321,6 +5322,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-blue-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5332,18 +5334,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-blue-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-blue-subtle-foreground",
       "cssVar": "--a63-category-blue-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.488 0.243 264.376)) var(--a63-if-dark, oklch(0.707 0.165 254.624))",
+      "value": "var( --a63-if-light, oklch(0.488 0.243 264.376) ) var(--a63-if-dark, oklch(0.707 0.165 254.624))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-blue-400", "--color-blue-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5355,6 +5358,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-cyan-500"],
       "scope": ":root"
     },
     {
@@ -5378,6 +5382,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-cyan-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5389,18 +5394,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-cyan-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-cyan-subtle-foreground",
       "cssVar": "--a63-category-cyan-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.45 0.085 224.283)) var(--a63-if-dark, oklch(0.789 0.154 211.53))",
+      "value": "var( --a63-if-light, oklch(0.45 0.085 224.283) ) var(--a63-if-dark, oklch(0.789 0.154 211.53))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-cyan-400", "--color-cyan-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5412,6 +5418,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-emerald-500"],
       "scope": ":root"
     },
     {
@@ -5435,6 +5442,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-emerald-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5446,18 +5454,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-emerald-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-emerald-subtle-foreground",
       "cssVar": "--a63-category-emerald-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.432 0.095 166.913)) var(--a63-if-dark, oklch(0.765 0.177 163.223))",
+      "value": "var( --a63-if-light, oklch(0.432 0.095 166.913) ) var(--a63-if-dark, oklch(0.765 0.177 163.223))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-emerald-400", "--color-emerald-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5469,6 +5478,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-fuchsia-500"],
       "scope": ":root"
     },
     {
@@ -5492,6 +5502,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-fuchsia-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5503,18 +5514,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-fuchsia-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-fuchsia-subtle-foreground",
       "cssVar": "--a63-category-fuchsia-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.518 0.253 323.949)) var(--a63-if-dark, oklch(0.74 0.238 322.16))",
+      "value": "var( --a63-if-light, oklch(0.518 0.253 323.949) ) var(--a63-if-dark, oklch(0.74 0.238 322.16))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-fuchsia-400", "--color-fuchsia-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5526,6 +5538,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-gray-500"],
       "scope": ":root"
     },
     {
@@ -5549,6 +5562,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-gray-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5560,18 +5574,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-gray-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-gray-subtle-foreground",
       "cssVar": "--a63-category-gray-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.373 0.034 259.733)) var(--a63-if-dark, oklch(0.707 0.022 261.325))",
+      "value": "var( --a63-if-light, oklch(0.373 0.034 259.733) ) var(--a63-if-dark, oklch(0.707 0.022 261.325))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-gray-400", "--color-gray-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5583,6 +5598,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-green-500"],
       "scope": ":root"
     },
     {
@@ -5606,6 +5622,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-green-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5617,18 +5634,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-green-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-green-subtle-foreground",
       "cssVar": "--a63-category-green-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.448 0.119 151.328)) var(--a63-if-dark, oklch(0.792 0.209 151.711))",
+      "value": "var( --a63-if-light, oklch(0.448 0.119 151.328) ) var(--a63-if-dark, oklch(0.792 0.209 151.711))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-green-400", "--color-green-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5640,6 +5658,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-indigo-500"],
       "scope": ":root"
     },
     {
@@ -5663,6 +5682,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-indigo-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5674,18 +5694,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-indigo-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-indigo-subtle-foreground",
       "cssVar": "--a63-category-indigo-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.457 0.24 277.023)) var(--a63-if-dark, oklch(0.673 0.182 276.935))",
+      "value": "var( --a63-if-light, oklch(0.457 0.24 277.023) ) var(--a63-if-dark, oklch(0.673 0.182 276.935))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-indigo-400", "--color-indigo-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5697,6 +5718,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-lime-500"],
       "scope": ":root"
     },
     {
@@ -5720,6 +5742,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-lime-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5731,18 +5754,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-lime-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-lime-subtle-foreground",
       "cssVar": "--a63-category-lime-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.453 0.124 130.933)) var(--a63-if-dark, oklch(0.841 0.238 128.85))",
+      "value": "var( --a63-if-light, oklch(0.453 0.124 130.933) ) var(--a63-if-dark, oklch(0.841 0.238 128.85))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-lime-400", "--color-lime-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5754,6 +5778,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-neutral-500"],
       "scope": ":root"
     },
     {
@@ -5777,6 +5802,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-neutral-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5788,18 +5814,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-neutral-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-neutral-subtle-foreground",
       "cssVar": "--a63-category-neutral-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.371 0 0)) var(--a63-if-dark, oklch(0.708 0 0))",
+      "value": "var( --a63-if-light, oklch(0.371 0 0) ) var(--a63-if-dark, oklch(0.708 0 0))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-neutral-400", "--color-neutral-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5811,6 +5838,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-orange-500"],
       "scope": ":root"
     },
     {
@@ -5834,6 +5862,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-orange-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5845,18 +5874,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-orange-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-orange-subtle-foreground",
       "cssVar": "--a63-category-orange-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.47 0.157 37.304)) var(--a63-if-dark, oklch(0.75 0.183 55.934))",
+      "value": "var( --a63-if-light, oklch(0.47 0.157 37.304) ) var(--a63-if-dark, oklch(0.75 0.183 55.934))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-orange-400", "--color-orange-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5868,6 +5898,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-pink-500"],
       "scope": ":root"
     },
     {
@@ -5891,6 +5922,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-pink-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5902,18 +5934,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-pink-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-pink-subtle-foreground",
       "cssVar": "--a63-category-pink-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.459 0.187 3.815)) var(--a63-if-dark, oklch(0.718 0.202 349.761))",
+      "value": "var( --a63-if-light, oklch(0.459 0.187 3.815) ) var(--a63-if-dark, oklch(0.718 0.202 349.761))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-pink-400", "--color-pink-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5925,6 +5958,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-purple-500"],
       "scope": ":root"
     },
     {
@@ -5948,6 +5982,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-purple-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -5959,18 +5994,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-purple-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-purple-subtle-foreground",
       "cssVar": "--a63-category-purple-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.496 0.265 301.924)) var(--a63-if-dark, oklch(0.714 0.203 305.504))",
+      "value": "var( --a63-if-light, oklch(0.496 0.265 301.924) ) var(--a63-if-dark, oklch(0.714 0.203 305.504))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-purple-400", "--color-purple-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -5982,6 +6018,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-red-500"],
       "scope": ":root"
     },
     {
@@ -6005,6 +6042,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-red-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6016,18 +6054,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-red-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-red-subtle-foreground",
       "cssVar": "--a63-category-red-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.505 0.213 27.518)) var(--a63-if-dark, oklch(0.704 0.191 22.216))",
+      "value": "var( --a63-if-light, oklch(0.505 0.213 27.518) ) var(--a63-if-dark, oklch(0.704 0.191 22.216))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-red-400", "--color-red-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6039,6 +6078,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-rose-500"],
       "scope": ":root"
     },
     {
@@ -6062,6 +6102,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-rose-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6073,18 +6114,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-rose-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-rose-subtle-foreground",
       "cssVar": "--a63-category-rose-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.455 0.188 13.697)) var(--a63-if-dark, oklch(0.712 0.194 13.428))",
+      "value": "var( --a63-if-light, oklch(0.455 0.188 13.697) ) var(--a63-if-dark, oklch(0.712 0.194 13.428))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-rose-400", "--color-rose-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6096,6 +6138,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-sky-500"],
       "scope": ":root"
     },
     {
@@ -6119,6 +6162,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-sky-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6130,18 +6174,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-sky-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-sky-subtle-foreground",
       "cssVar": "--a63-category-sky-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.5 0.134 242.749)) var(--a63-if-dark, oklch(0.746 0.16 232.661))",
+      "value": "var( --a63-if-light, oklch(0.5 0.134 242.749) ) var(--a63-if-dark, oklch(0.746 0.16 232.661))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-sky-400", "--color-sky-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6153,6 +6198,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-slate-500"],
       "scope": ":root"
     },
     {
@@ -6176,6 +6222,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-slate-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6187,18 +6234,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-slate-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-slate-subtle-foreground",
       "cssVar": "--a63-category-slate-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.372 0.044 257.287)) var(--a63-if-dark, oklch(0.704 0.04 256.788))",
+      "value": "var( --a63-if-light, oklch(0.372 0.044 257.287) ) var(--a63-if-dark, oklch(0.704 0.04 256.788))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-slate-400", "--color-slate-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6210,6 +6258,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-stone-500"],
       "scope": ":root"
     },
     {
@@ -6233,6 +6282,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-stone-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6244,18 +6294,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-stone-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-stone-subtle-foreground",
       "cssVar": "--a63-category-stone-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.374 0.01 67.558)) var(--a63-if-dark, oklch(0.709 0.01 56.259))",
+      "value": "var( --a63-if-light, oklch(0.374 0.01 67.558) ) var(--a63-if-dark, oklch(0.709 0.01 56.259))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-stone-400", "--color-stone-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6267,6 +6318,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-teal-500"],
       "scope": ":root"
     },
     {
@@ -6290,6 +6342,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-teal-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6301,18 +6354,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-teal-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-teal-subtle-foreground",
       "cssVar": "--a63-category-teal-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.437 0.078 188.216)) var(--a63-if-dark, oklch(0.777 0.152 181.912))",
+      "value": "var( --a63-if-light, oklch(0.437 0.078 188.216) ) var(--a63-if-dark, oklch(0.777 0.152 181.912))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-teal-400", "--color-teal-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6324,6 +6378,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-violet-500"],
       "scope": ":root"
     },
     {
@@ -6347,6 +6402,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-violet-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6358,18 +6414,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-violet-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-violet-subtle-foreground",
       "cssVar": "--a63-category-violet-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.491 0.27 292.581)) var(--a63-if-dark, oklch(0.702 0.183 293.541))",
+      "value": "var( --a63-if-light, oklch(0.491 0.27 292.581) ) var(--a63-if-dark, oklch(0.702 0.183 293.541))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-violet-400", "--color-violet-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6381,6 +6438,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-yellow-500"],
       "scope": ":root"
     },
     {
@@ -6404,6 +6462,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-yellow-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6415,18 +6474,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-yellow-800"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-yellow-subtle-foreground",
       "cssVar": "--a63-category-yellow-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.476 0.114 61.907)) var(--a63-if-dark, oklch(0.852 0.199 91.936))",
+      "value": "var( --a63-if-light, oklch(0.476 0.114 61.907) ) var(--a63-if-dark, oklch(0.852 0.199 91.936))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-yellow-400", "--color-yellow-800"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -6438,6 +6498,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-zinc-500"],
       "scope": ":root"
     },
     {
@@ -6461,6 +6522,7 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-zinc-400"],
       "scope": ":is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -6472,18 +6534,19 @@
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-zinc-700"],
       "scope": ":root, .light, [data-a63-mode='light']"
     },
     {
       "name": "a63-category-zinc-subtle-foreground",
       "cssVar": "--a63-category-zinc-subtle-foreground",
       "type": "color",
-      "value": "var(--a63-if-light, oklch(0.37 0.013 285.805)) var(--a63-if-dark, oklch(0.705 0.015 286.067))",
+      "value": "var( --a63-if-light, oklch(0.37 0.013 285.805) ) var(--a63-if-dark, oklch(0.705 0.015 286.067))",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--color-zinc-400", "--color-zinc-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
@@ -18708,6 +18771,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-blue-500"],
       "scope": "[data-weather-tone='clear-day']"
     },
     {
@@ -18719,6 +18783,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-800"],
       "scope": "[data-weather-tone='clear-night']"
     },
     {
@@ -18730,6 +18795,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-gray-500"],
       "scope": "[data-weather-tone='fog']"
     },
     {
@@ -18741,6 +18807,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-500"],
       "scope": "[data-weather-tone='overcast']"
     },
     {
@@ -18752,6 +18819,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-blue-400"],
       "scope": "[data-weather-tone='partly-cloudy-day']"
     },
     {
@@ -18763,6 +18831,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-700"],
       "scope": "[data-weather-tone='partly-cloudy-night']"
     },
     {
@@ -18774,6 +18843,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-blue-600"],
       "scope": "[data-weather-tone='rain']"
     },
     {
@@ -18785,6 +18855,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-blue-300"],
       "scope": "[data-weather-tone='snow']"
     },
     {
@@ -18796,6 +18867,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-800"],
       "scope": "[data-weather-tone='storm']"
     },
     {
@@ -18840,6 +18912,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-sky-400"],
       "scope": "[data-weather-tone='clear-day']"
     },
     {
@@ -18851,6 +18924,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-indigo-800"],
       "scope": "[data-weather-tone='clear-night']"
     },
     {
@@ -18862,6 +18936,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-gray-400"],
       "scope": "[data-weather-tone='fog']"
     },
     {
@@ -18873,6 +18948,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-400"],
       "scope": "[data-weather-tone='overcast']"
     },
     {
@@ -18884,6 +18960,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-sky-300"],
       "scope": "[data-weather-tone='partly-cloudy-day']"
     },
     {
@@ -18895,6 +18972,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-indigo-700"],
       "scope": "[data-weather-tone='partly-cloudy-night']"
     },
     {
@@ -18906,6 +18984,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-500"],
       "scope": "[data-weather-tone='rain']"
     },
     {
@@ -18917,6 +18996,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-300"],
       "scope": "[data-weather-tone='snow']"
     },
     {
@@ -18928,6 +19008,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--color-slate-600"],
       "scope": "[data-weather-tone='storm']"
     },
     {
@@ -22475,6 +22556,248 @@
       "scope": ":root"
     },
     {
+      "name": "color-mauve-100",
+      "cssVar": "--color-mauve-100",
+      "type": "color",
+      "value": "oklch(0.96 0.003 325.6)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-200",
+      "cssVar": "--color-mauve-200",
+      "type": "color",
+      "value": "oklch(0.922 0.005 325.62)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-300",
+      "cssVar": "--color-mauve-300",
+      "type": "color",
+      "value": "oklch(0.865 0.012 325.68)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-400",
+      "cssVar": "--color-mauve-400",
+      "type": "color",
+      "value": "oklch(0.711 0.019 323.02)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-50",
+      "cssVar": "--color-mauve-50",
+      "type": "color",
+      "value": "oklch(0.985 0 0)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-500",
+      "cssVar": "--color-mauve-500",
+      "type": "color",
+      "value": "oklch(0.542 0.034 322.5)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-600",
+      "cssVar": "--color-mauve-600",
+      "type": "color",
+      "value": "oklch(0.435 0.029 321.78)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-700",
+      "cssVar": "--color-mauve-700",
+      "type": "color",
+      "value": "oklch(0.364 0.029 323.89)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-800",
+      "cssVar": "--color-mauve-800",
+      "type": "color",
+      "value": "oklch(0.263 0.024 320.12)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-900",
+      "cssVar": "--color-mauve-900",
+      "type": "color",
+      "value": "oklch(0.212 0.019 322.12)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mauve-950",
+      "cssVar": "--color-mauve-950",
+      "type": "color",
+      "value": "oklch(0.145 0.008 326)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-100",
+      "cssVar": "--color-mist-100",
+      "type": "color",
+      "value": "oklch(0.963 0.002 197.1)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-200",
+      "cssVar": "--color-mist-200",
+      "type": "color",
+      "value": "oklch(0.925 0.005 214.3)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-300",
+      "cssVar": "--color-mist-300",
+      "type": "color",
+      "value": "oklch(0.872 0.007 219.6)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-400",
+      "cssVar": "--color-mist-400",
+      "type": "color",
+      "value": "oklch(0.723 0.014 214.4)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-50",
+      "cssVar": "--color-mist-50",
+      "type": "color",
+      "value": "oklch(0.987 0.002 197.1)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-500",
+      "cssVar": "--color-mist-500",
+      "type": "color",
+      "value": "oklch(0.56 0.021 213.5)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-600",
+      "cssVar": "--color-mist-600",
+      "type": "color",
+      "value": "oklch(0.45 0.017 213.2)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-700",
+      "cssVar": "--color-mist-700",
+      "type": "color",
+      "value": "oklch(0.378 0.015 216)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-800",
+      "cssVar": "--color-mist-800",
+      "type": "color",
+      "value": "oklch(0.275 0.011 216.9)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-900",
+      "cssVar": "--color-mist-900",
+      "type": "color",
+      "value": "oklch(0.218 0.008 223.9)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-mist-950",
+      "cssVar": "--color-mist-950",
+      "type": "color",
+      "value": "oklch(0.148 0.004 228.8)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
       "name": "color-neutral-100",
       "cssVar": "--color-neutral-100",
       "type": "color",
@@ -22589,6 +22912,127 @@
       "cssVar": "--color-neutral-950",
       "type": "color",
       "value": "oklch(0.145 0 0)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-100",
+      "cssVar": "--color-olive-100",
+      "type": "color",
+      "value": "oklch(0.966 0.005 106.5)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-200",
+      "cssVar": "--color-olive-200",
+      "type": "color",
+      "value": "oklch(0.93 0.007 106.5)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-300",
+      "cssVar": "--color-olive-300",
+      "type": "color",
+      "value": "oklch(0.88 0.011 106.6)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-400",
+      "cssVar": "--color-olive-400",
+      "type": "color",
+      "value": "oklch(0.737 0.021 106.9)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-50",
+      "cssVar": "--color-olive-50",
+      "type": "color",
+      "value": "oklch(0.988 0.003 106.5)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-500",
+      "cssVar": "--color-olive-500",
+      "type": "color",
+      "value": "oklch(0.58 0.031 107.3)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-600",
+      "cssVar": "--color-olive-600",
+      "type": "color",
+      "value": "oklch(0.466 0.025 107.3)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-700",
+      "cssVar": "--color-olive-700",
+      "type": "color",
+      "value": "oklch(0.394 0.023 107.4)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-800",
+      "cssVar": "--color-olive-800",
+      "type": "color",
+      "value": "oklch(0.286 0.016 107.4)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-900",
+      "cssVar": "--color-olive-900",
+      "type": "color",
+      "value": "oklch(0.228 0.013 107.4)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-olive-950",
+      "cssVar": "--color-olive-950",
+      "type": "color",
+      "value": "oklch(0.153 0.006 107.1)",
       "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
       "layer": "foundation",
       "lifecycle": "preview",
@@ -25263,6 +25707,127 @@
       "type": "color",
       "value": "rgba(139, 141, 152, 1)",
       "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-100",
+      "cssVar": "--color-taupe-100",
+      "type": "color",
+      "value": "oklch(0.96 0.002 17.2)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-200",
+      "cssVar": "--color-taupe-200",
+      "type": "color",
+      "value": "oklch(0.922 0.005 34.3)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-300",
+      "cssVar": "--color-taupe-300",
+      "type": "color",
+      "value": "oklch(0.868 0.007 39.5)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-400",
+      "cssVar": "--color-taupe-400",
+      "type": "color",
+      "value": "oklch(0.714 0.014 41.2)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-50",
+      "cssVar": "--color-taupe-50",
+      "type": "color",
+      "value": "oklch(0.986 0.002 67.8)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-500",
+      "cssVar": "--color-taupe-500",
+      "type": "color",
+      "value": "oklch(0.547 0.021 43.1)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-600",
+      "cssVar": "--color-taupe-600",
+      "type": "color",
+      "value": "oklch(0.438 0.017 39.3)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-700",
+      "cssVar": "--color-taupe-700",
+      "type": "color",
+      "value": "oklch(0.367 0.016 35.7)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-800",
+      "cssVar": "--color-taupe-800",
+      "type": "color",
+      "value": "oklch(0.268 0.011 36.5)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-900",
+      "cssVar": "--color-taupe-900",
+      "type": "color",
+      "value": "oklch(0.214 0.009 43.1)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "color-taupe-950",
+      "cssVar": "--color-taupe-950",
+      "type": "color",
+      "value": "oklch(0.147 0.004 49.3)",
+      "sourceFile": "packages/styles/src/tokens/foundation/palette.css",
       "layer": "foundation",
       "lifecycle": "preview",
       "tier": "internal",

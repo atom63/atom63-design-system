@@ -12645,7 +12645,7 @@
   {
    "area": "docs",
    "label": "Colors",
-   "markdown": "# Colors\n\nThe color system is built around executable indirection. **Foundation** owns the literal palette (`tokens/foundation/*`). **Semantics** (`--a63-*`) name UI jobs. **App JSX** may sketch with Tailwind/shadcn role utilities (`bg-background`, `text-muted-foreground`) because those adapters re-reference `--a63-*`. **Shared package recipes** consume `--a63-*` (and family contracts), not primitives and not raw shadcn CSS variables.\n\nAuthoring lanes: `docs/design-system/authoring-surfaces.md`.\n\nThe goal is simple: components describe the job a color performs, while `@atom63/styles` owns how that job resolves across mode, brand, neutral-surface, surface-tint, and theme axes.\n\n## Design intent\n\nThe Atom63-specific palette has six brand hues, six neutral families, and four status families. Foundation also carries the Tailwind named palette for fixed-hue cases, loaded only with the opt-in open entry (see Primitives below). Both sit behind enough structure that changing an appearance axis does not require auditing every component:\n\n- **Foundation primitives** define stable palette material (the only place for new color dictionaries).\n- **Aliases** (brand / surface axes) select which primitive families a mood uses.\n- **Semantic roles** expose stable UI decisions through `--a63-*` variables.\n- **Themes** remap material/role resolution; they do not invent new palette ramps.\n- **Component recipes** consume those roles in React and CSS.\n\n## Layer stack\n\nImported in order from `@atom63/styles`:\n\n## Mental model\n\nColor moves from stable to contextual:\n\n```txt\nfoundation palette -> brand/surface alias -> a63 semantic role -> component recipe\n     (values)              (which family)         (UI job)              (wiring)\n```\n\nProduct theme skins (`modern` / `aqua` / …) sit beside this chain: they remap contract/semantic knobs, they are not a second palette dictionary.\n\nEach layer answers a different question:\n\n| Layer | Question | Example |\n|-------|----------|---------|\n| Foundation | What raw color exists? | `--color-brand-blue-500`, `--color-surface-gray-light-3` |\n| Alias | Which palette family does this mood use? | brand and surface aliases |\n| Semantic | What UI job does this color perform? | `--a63-surface-panel`, `--a63-action-primary`, `--a63-border-control` |\n| Component | How does the role appear in context? | button fill, input border, dialog surface |\n\nThis is the reason component code should feel boring. A component should say \"I need the primary action color\" or \"I need the subtle border color\", not \"I need this exact blue.\"\n\n## How the scale works\n\n### Semantic roles\n\nComponents use the `--a63-*` semantic layer. These variables are the design-system API for product UI.\n\n### Primitives\n\nThe ramps below are foundation primitives: they do not follow the theme, brand or mode on their own. The Tailwind theme (`@atom63/styles/tailwind`) exposes only the semantic roles, so `bg-brand-blue-500`, `bg-surface-gray-light-3`, `bg-success-500`, and Tailwind's own `bg-red-500` and `text-white`, generate nothing. A prototype that needs them imports the open entry instead, on purpose:\n\n```css\n@import 'tailwindcss';\n@import '@atom63/styles';\n@import '@atom63/styles/tailwind/open';\n```\n\nIt loads the full Tailwind palette (`--color-<hue>-<stop>`) and brings back those utilities. Move to a semantic role before the screen ships.\n\n### Surface scale\n\n12-step neutral ramps (`surface-light-*` / `surface-dark-*`) form the backbone of the UI. Semantic tokens like `--a63-surface-page`, `--a63-surface-panel`, and `--a63-border-subtle` reference the appropriate steps. The default surface family is `gray`, a true neutral gray with no color cast.\n\n### Brand primitives\n\nSix brand hues (`blue`, `orange`, `green`, `pink`, `violet`, `rose`), each with steps `50`–`950`, provide enough range for product accents, visualization, and expressive surfaces. The default primary action resolves through the brand alias layer rather than hardcoding a primitive in a component.\n\n### Neutral families\n\nSix neutral palettes (`gray`, `mauve`, `slate`, `sage`, `olive`, `sand`) give the system different neutral personalities without creating one-off product palettes. The `data-a63-surface` axis remaps the aliases; components keep consuming the same semantic roles. Themes may separately re-skin semantic surfaces when material character requires it.\n\n### Status primitives\n\n`danger`, `success`, `warning`, and `info` carry fixed meaning. They can be tuned for contrast across modes, but they should not be repurposed as decorative brand colors.\n\n  {STATUS_PRIMITIVES.map(({ id, variable }) => (\n  ))}\n\n### Chart series\n\n`--a63-chart-1` to `--a63-chart-5` colour the series of a chart (the `Chart` component reads them in order). Series 1 is the brand: the primary on light surfaces, the brand's 400 step on dark ones. Series 2 to 5 turn the brand's hue by fixed steps at a set lightness and chroma, so none of them lands on the brand whatever it is, a violet brand or a wallpaper (`auto`) brand included. Each series reaches 3:1 against the page and the panel in every theme and mode; `chart-palette.browser.test.ts` checks that, and that every pair of series and every series and the brand stay apart, across brands × themes × modes.\n\n### Gradients\n\nFour gradient tokens follow the theme, brand and mode, so a hero or banner never needs a hand-written gradient:\n\n| Token | Draws | Use |\n|-------|-------|-----|\n| `--a63-gradient-brand` | Brand 500 to 700 at 135° | A saturated brand banner or card |\n| `--a63-gradient-brand-subtle` | Brand 50 to 100 at 135° | A quiet illustration or card background |\n| `--a63-gradient-brand-fade` | Brand 800 at the top, brand 700 at the end of the dark zone, then `--a63-surface-page` at the bottom | A hero that runs into the page, such as a banking home or a shop header |\n| `--a63-gradient-scrim` | Transparent to 60% black, top to bottom | Text laid over the foot of a photo |\n\n`--a63-gradient-brand-fade` has a **dark zone**: the top `--a63-gradient-brand-fade-dark-zone` (50%) of the hero, which stays at brand 700 or darker. White on-media text and overlay controls reach WCAG AA there on every brand, so the balance, its label and the row of round `overlay` buttons with their labels go in that zone. Below it the hero fades into the page: content there uses the page tokens (`--a63-text-primary`, `--a63-surface-panel`) and the default button variants, on its own `--a63-surface-panel` card while the fade is still running, since text straight on the mid-fade has neither the page's contrast nor the dark zone's. An `overlay` button or `--a63-on-media-foreground` label on the faded part becomes white on near white and disappears. Size the hero with a definite height so the zone lines up with its content, for example a grid with `grid-template-rows: var(--a63-gradient-brand-fade-dark-zone) 1fr`. The Button story `RoundOnBrandFade` shows the pattern. On iOS, `AtomThemeColors.brandFadeGradient(for:)` draws the same gradient and `AtomTokens.Gradient.brandFadeDarkZone` holds the zone.\n\nOverlay and on-media controls belong over dark or busy media (photos, video, `--a63-gradient-brand`, the dark zone of the fade), never over a light or faded background.\n\nThe gradient tokens hold whole `linear-gradient()` values, so they go in `background-image`\n(`bg-(image:--a63-gradient-brand)` in Tailwind), never in `background-color`. Text over a photo with\nthe scrim takes `--a63-on-media-foreground`. For a large amount on a hero, pair a gradient with the\ndisplay text roles on the Typography page.\n\n## Compatibility\n\nThe shadcn vocabulary (`background`, `primary`, `muted-foreground`, …) is an **opt-in adapter** (`@atom63/styles/compat/shadcn` + Tailwind theme keys). It re-references `--a63-*`; it does not own values (mirror rule).\n\nBoth the Tailwind theme keys and the compat variables are generated from one role table, `packages/styles/src/tailwind/roles.json` (`pnpm --filter @atom63/styles generate:roles`). Beyond the shadcn defaults it adds `destructive-foreground`, `info`/`success`/`warning` with `-foreground`, `surface-sunken`, `selected` with `-foreground` (the neutral selection) and `selected-accent` with `-foreground` (the opt-in accent selection), and `chart-1`–`chart-5`. Tinted chips use the `-subtle` pairs: `destructive-subtle`, `info-subtle`, `success-subtle` and `warning-subtle`, each with `-subtle-foreground`, and `category-<hue>` with `-subtle` and `-subtle-foreground` for the 22 palette hues (amber shares the warning ramp). Every tint is the same 14% wash. Media chrome uses `media-stage`, `media-surface` (an opaque dark neutral that does not follow the mode), `media-scrim` and the `on-media-*` roles, so controls over images need no arbitrary `bg-(--…)` classes. `accent` is the neutral hover and highlight plate, not the brand color; use `primary` for the brand.\n\n| Surface | Prefer | Avoid |\n|---------|--------|-------|\n| App / page JSX | Tailwind utilities: `bg-background`, `text-foreground`, `bg-primary`, … | Hardcoded hex; reaching into `--a63-control-*` for sketching |\n| Shared package recipes (`ui-react`, widgets, …) | `--a63-*` roles (+ family contracts) | Baking `var(--background)` / `var(--primary)` into package CSS |\n| Third-party / copy-pasted shadcn CSS | Compat aliases OK at the consumer boundary | Treating `--primary` as the system SSOT |\n\nCanonical design-system contract for shared UI is `--a63-*`. Tailwind/shadcn names are the **human design dialect** for product screens — not “legacy only.” See Designing in code and `docs/design-system/authoring-surfaces.md`.\n\n## Decisions worth knowing\n\n### Semantic-first, not palette-first\n\nShared components never use primitive color values directly. Not `--color-brand-blue-500`, not `--color-surface-gray-light-3`, and not one-off hex values. Shared UI consumes semantic roles such as `--a63-action-primary`, `--a63-text-primary`, `--a63-border-subtle`, and `--a63-surface-panel`. App JSX may use the equivalent Tailwind role utilities.\n\nThe exception is deliberate brand or visualization work that needs a fixed hue regardless of theme. Those cases should be explicit and rare. **Adding** a new hue step still happens in foundation.\n\n### Six neutrals, not one\n\nMost systems ship one neutral ramp. Atom63 has six because portfolio, docs, OS, and learning surfaces can need different neutral personalities. Having six families pre-built makes theme creation alias reassignment rather than palette generation.\n\n### Contrast as a contract\n\nEvery semantic foreground/background pair is designed together. `--a63-action-primary` and `--a63-action-primary-foreground` are a pair. Text roles and surface roles are reviewed together. If a component introduces a new semantic pair, the pair needs contrast review before it becomes part of the shared system.\n\n### Color should express role before personality\n\nThe palette can be expressive, but role comes first. A primary button is primary because it is the main action, not because blue looks good in that location. A muted panel is muted because it is secondary to the current task, not because the screen needs another shade.\n\n## Usage guidance\n\n| Need | In app JSX | In package recipes |\n|------|------------|--------------------|\n| App surfaces | `bg-background`, `bg-card`, `bg-muted` | `--a63-surface-page`, `--a63-surface-panel`, `--a63-surface-muted` |\n| Text | `text-foreground`, `text-muted-foreground`, `text-(--a63-text-tertiary)` | `--a63-text-primary`, `--a63-text-secondary`, `--a63-text-tertiary` |\n| Borders | `border-border` | `--a63-border-subtle`, `--a63-border-control` |\n| Primary actions | `bg-primary`, `text-primary-foreground` | `--a63-action-primary`, `--a63-action-primary-foreground` |\n| Status text on a plain surface | `text-warning-text`, `text-success-text`, `text-info-text`, `text-destructive-text` | `--a63-text-warning`, `--a63-text-success`, `--a63-text-info`, `--a63-text-danger` |\n| Status dots, bars, borders and icons | `bg-warning`, `text-warning` on an icon, `border-success` | `--a63-status-*` |\n| Danger fills | `bg-destructive` | `--a63-action-danger` |\n| Brand moments (fixed hue) | `bg-brand-blue-500`, … with the open entry only | foundation `--color-brand-*` only when intentional |\n| Hero fading into the page | `bg-(image:--a63-gradient-brand-fade)` | `--a63-gradient-brand-fade`, controls in its dark zone |\n\nThere are three text greys. `--a63-text-primary` is for content, `--a63-text-secondary` for supporting text that is still content (descriptions, labels), and `--a63-text-tertiary` for placeholders, meta and timestamps. Tertiary keeps WCAG AA 4.5:1 on the page, the panel, the field fill and the muted fill in every theme and mode; every field placeholder uses it.\n\nStatus colours come in two strengths. `--a63-status-*` (`text-warning`, `bg-success`) is the accent: it reaches 3:1, which is enough for a dot, a bar, a border, an icon or large text, but not for body text (the warning accent is about 3.5:1 on the light page). For a status label or count in running text, such as \"1 waiting\" or \"12 days\", use the text role `--a63-text-*` (`text-warning-text`), which keeps WCAG AA 4.5:1 on the page, a card and the muted fill in every theme and mode. Text on a status tint uses `--a63-status-*-subtle-foreground`.\n\nFor a warm paper or document product (docs, notes, an editor), pick the warm `sand` neutral (`data-a63-surface=\"sand\"`) and put the content on a white page (`--a63-surface-panel` as the page ground) instead of the default grey `--a63-surface-page`.\n\n## Anti-patterns\n\n```tsx\n// Avoid: component owns a palette decision.\n<Button style={{ backgroundColor: 'var(--color-brand-blue-500)' }} />\n```\n\nThe button now depends on one theme's brand hue and one foreground assumption.\n\n```tsx\n// Prefer: component owns a semantic role.\n<Button style={{ backgroundColor: 'var(--a63-action-primary)', color: 'var(--a63-action-primary-foreground)' }} />\n```\n\nThe component can survive theme changes because the semantic pair owns contrast.\n\n## Review checklist\n\nWhen reviewing color usage, ask:\n\n1. Is this a semantic role (Tailwind/shadcn utility or `--a63-*`), or a foundation palette value?\n2. If adding a new literal color, does it live in `tokens/foundation/*`?\n3. Does the foreground/background pair have a contrast contract?\n4. Would this still work if the brand hue changed?\n5. Is a status color being used for real status meaning?\n6. Is color the only cue for the state?",
+   "markdown": "# Colors\n\nThe color system is built around executable indirection. **Foundation** owns the literal palette (`tokens/foundation/*`). **Semantics** (`--a63-*`) name UI jobs. **App JSX** may sketch with Tailwind/shadcn role utilities (`bg-background`, `text-muted-foreground`) because those adapters re-reference `--a63-*`. **Shared package recipes** consume `--a63-*` (and family contracts), not primitives and not raw shadcn CSS variables.\n\nAuthoring lanes: `docs/design-system/authoring-surfaces.md`.\n\nThe goal is simple: components describe the job a color performs, while `@atom63/styles` owns how that job resolves across mode, brand, neutral-surface, surface-tint, and theme axes.\n\n## Design intent\n\nThe Atom63-specific palette has six brand hues, six neutral families, and four status families. Foundation also carries the Tailwind named palette for fixed-hue cases, loaded only with the opt-in open entry (see Primitives below). Both sit behind enough structure that changing an appearance axis does not require auditing every component:\n\n- **Foundation primitives** define stable palette material (the only place for new color dictionaries).\n- **Aliases** (brand / surface axes) select which primitive families a mood uses.\n- **Semantic roles** expose stable UI decisions through `--a63-*` variables.\n- **Themes** remap material/role resolution; they do not invent new palette ramps.\n- **Component recipes** consume those roles in React and CSS.\n\n## Layer stack\n\nImported in order from `@atom63/styles`:\n\n## Mental model\n\nColor moves from stable to contextual:\n\n```txt\nfoundation palette -> brand/surface alias -> a63 semantic role -> component recipe\n     (values)              (which family)         (UI job)              (wiring)\n```\n\nProduct theme skins (`modern` / `aqua` / …) sit beside this chain: they remap contract/semantic knobs, they are not a second palette dictionary.\n\nEach layer answers a different question:\n\n| Layer | Question | Example |\n|-------|----------|---------|\n| Foundation | What raw color exists? | `--color-brand-blue-500`, `--color-surface-gray-light-3` |\n| Alias | Which palette family does this mood use? | brand and surface aliases |\n| Semantic | What UI job does this color perform? | `--a63-surface-panel`, `--a63-action-primary`, `--a63-border-control` |\n| Component | How does the role appear in context? | button fill, input border, dialog surface |\n\nThis is the reason component code should feel boring. A component should say \"I need the primary action color\" or \"I need the subtle border color\", not \"I need this exact blue.\"\n\n## How the scale works\n\n### Semantic roles\n\nComponents use the `--a63-*` semantic layer. These variables are the design-system API for product UI.\n\n### Primitives\n\nThe ramps below are foundation primitives: they do not follow the theme, brand or mode on their own. The Tailwind theme (`@atom63/styles/tailwind`) exposes only the semantic roles, so `bg-brand-blue-500`, `bg-surface-gray-light-3`, `bg-success-500`, and Tailwind's own `bg-red-500` and `text-white`, generate nothing. A prototype that needs them imports the open entry instead, on purpose:\n\n```css\n@import 'tailwindcss';\n@import '@atom63/styles';\n@import '@atom63/styles/tailwind/open';\n```\n\nIt loads the full Tailwind palette (`--color-<hue>-<stop>`) and brings back those utilities. It replaces `@atom63/styles/tailwind`: import one or the other, since the locked entry imported after it removes the utilities again. Move to a semantic role before the screen ships.\n\n### Surface scale\n\n12-step neutral ramps (`surface-light-*` / `surface-dark-*`) form the backbone of the UI. Semantic tokens like `--a63-surface-page`, `--a63-surface-panel`, and `--a63-border-subtle` reference the appropriate steps. The default surface family is `gray`, a true neutral gray with no color cast.\n\n### Brand primitives\n\nSix brand hues (`blue`, `orange`, `green`, `pink`, `violet`, `rose`), each with steps `50`–`950`, provide enough range for product accents, visualization, and expressive surfaces. The default primary action resolves through the brand alias layer rather than hardcoding a primitive in a component.\n\n### Neutral families\n\nSix neutral palettes (`gray`, `mauve`, `slate`, `sage`, `olive`, `sand`) give the system different neutral personalities without creating one-off product palettes. The `data-a63-surface` axis remaps the aliases; components keep consuming the same semantic roles. Themes may separately re-skin semantic surfaces when material character requires it.\n\n### Status primitives\n\n`danger`, `success`, `warning`, and `info` carry fixed meaning. They can be tuned for contrast across modes, but they should not be repurposed as decorative brand colors.\n\n  {STATUS_PRIMITIVES.map(({ id, variable }) => (\n  ))}\n\n### Chart series\n\n`--a63-chart-1` to `--a63-chart-5` colour the series of a chart (the `Chart` component reads them in order). Series 1 is the brand: the primary on light surfaces, the brand's 400 step on dark ones. Series 2 to 5 turn the brand's hue by fixed steps at a set lightness and chroma, so none of them lands on the brand whatever it is, a violet brand or a wallpaper (`auto`) brand included. Each series reaches 3:1 against the page and the panel in every theme and mode; `chart-palette.browser.test.ts` checks that, and that every pair of series and every series and the brand stay apart, across brands × themes × modes.\n\n### Gradients\n\nFour gradient tokens follow the theme, brand and mode, so a hero or banner never needs a hand-written gradient:\n\n| Token | Draws | Use |\n|-------|-------|-----|\n| `--a63-gradient-brand` | Brand 500 to 700 at 135° | A saturated brand banner or card |\n| `--a63-gradient-brand-subtle` | Brand 50 to 100 at 135° | A quiet illustration or card background |\n| `--a63-gradient-brand-fade` | Brand 800 at the top, brand 700 at the end of the dark zone, then `--a63-surface-page` at the bottom | A hero that runs into the page, such as a banking home or a shop header |\n| `--a63-gradient-scrim` | Transparent to 60% black, top to bottom | Text laid over the foot of a photo |\n\n`--a63-gradient-brand-fade` has a **dark zone**: the top `--a63-gradient-brand-fade-dark-zone` (50%) of the hero, which stays at brand 700 or darker. White on-media text and overlay controls reach WCAG AA there on every brand, so the balance, its label and the row of round `overlay` buttons with their labels go in that zone. Below it the hero fades into the page: content there uses the page tokens (`--a63-text-primary`, `--a63-surface-panel`) and the default button variants, on its own `--a63-surface-panel` card while the fade is still running, since text straight on the mid-fade has neither the page's contrast nor the dark zone's. An `overlay` button or `--a63-on-media-foreground` label on the faded part becomes white on near white and disappears. Size the hero with a definite height so the zone lines up with its content, for example a grid with `grid-template-rows: var(--a63-gradient-brand-fade-dark-zone) 1fr`. The Button story `RoundOnBrandFade` shows the pattern. On iOS, `AtomThemeColors.brandFadeGradient(for:)` draws the same gradient and `AtomTokens.Gradient.brandFadeDarkZone` holds the zone.\n\nOverlay and on-media controls belong over dark or busy media (photos, video, `--a63-gradient-brand`, the dark zone of the fade), never over a light or faded background.\n\nThe gradient tokens hold whole `linear-gradient()` values, so they go in `background-image`\n(`bg-(image:--a63-gradient-brand)` in Tailwind), never in `background-color`. Text over a photo with\nthe scrim takes `--a63-on-media-foreground`. For a large amount on a hero, pair a gradient with the\ndisplay text roles on the Typography page.\n\n## Compatibility\n\nThe shadcn vocabulary (`background`, `primary`, `muted-foreground`, …) is an **opt-in adapter** (`@atom63/styles/compat/shadcn` + Tailwind theme keys). It re-references `--a63-*`; it does not own values (mirror rule).\n\nBoth the Tailwind theme keys and the compat variables are generated from one role table, `packages/styles/src/tailwind/roles.json` (`pnpm --filter @atom63/styles generate:roles`). Beyond the shadcn defaults it adds `destructive-foreground`, `info`/`success`/`warning` with `-foreground`, `surface-sunken`, `selected` with `-foreground` (the neutral selection) and `selected-accent` with `-foreground` (the opt-in accent selection), and `chart-1`–`chart-5`. Tinted chips use the `-subtle` pairs: `destructive-subtle`, `info-subtle`, `success-subtle` and `warning-subtle`, each with `-subtle-foreground`, and `category-<hue>` with `-subtle` and `-subtle-foreground` for the 22 palette hues (amber shares the warning ramp). Every tint is the same 14% wash. Media chrome uses `media-stage`, `media-surface` (an opaque dark neutral that does not follow the mode), `media-scrim` and the `on-media-*` roles, so controls over images need no arbitrary `bg-(--…)` classes. `accent` is the neutral hover and highlight plate, not the brand color; use `primary` for the brand.\n\n| Surface | Prefer | Avoid |\n|---------|--------|-------|\n| App / page JSX | Tailwind utilities: `bg-background`, `text-foreground`, `bg-primary`, … | Hardcoded hex; reaching into `--a63-control-*` for sketching |\n| Shared package recipes (`ui-react`, widgets, …) | `--a63-*` roles (+ family contracts) | Baking `var(--background)` / `var(--primary)` into package CSS |\n| Third-party / copy-pasted shadcn CSS | Compat aliases OK at the consumer boundary | Treating `--primary` as the system SSOT |\n\nCanonical design-system contract for shared UI is `--a63-*`. Tailwind/shadcn names are the **human design dialect** for product screens — not “legacy only.” See Designing in code and `docs/design-system/authoring-surfaces.md`.\n\n## Decisions worth knowing\n\n### Semantic-first, not palette-first\n\nShared components never use primitive color values directly. Not `--color-brand-blue-500`, not `--color-surface-gray-light-3`, and not one-off hex values. Shared UI consumes semantic roles such as `--a63-action-primary`, `--a63-text-primary`, `--a63-border-subtle`, and `--a63-surface-panel`. App JSX may use the equivalent Tailwind role utilities.\n\nThe exception is deliberate brand or visualization work that needs a fixed hue regardless of theme. Those cases should be explicit and rare. **Adding** a new hue step still happens in foundation.\n\n### Six neutrals, not one\n\nMost systems ship one neutral ramp. Atom63 has six because portfolio, docs, OS, and learning surfaces can need different neutral personalities. Having six families pre-built makes theme creation alias reassignment rather than palette generation.\n\n### Contrast as a contract\n\nEvery semantic foreground/background pair is designed together. `--a63-action-primary` and `--a63-action-primary-foreground` are a pair. Text roles and surface roles are reviewed together. If a component introduces a new semantic pair, the pair needs contrast review before it becomes part of the shared system.\n\n### Color should express role before personality\n\nThe palette can be expressive, but role comes first. A primary button is primary because it is the main action, not because blue looks good in that location. A muted panel is muted because it is secondary to the current task, not because the screen needs another shade.\n\n## Usage guidance\n\n| Need | In app JSX | In package recipes |\n|------|------------|--------------------|\n| App surfaces | `bg-background`, `bg-card`, `bg-muted` | `--a63-surface-page`, `--a63-surface-panel`, `--a63-surface-muted` |\n| Text | `text-foreground`, `text-muted-foreground`, `text-(--a63-text-tertiary)` | `--a63-text-primary`, `--a63-text-secondary`, `--a63-text-tertiary` |\n| Borders | `border-border` | `--a63-border-subtle`, `--a63-border-control` |\n| Primary actions | `bg-primary`, `text-primary-foreground` | `--a63-action-primary`, `--a63-action-primary-foreground` |\n| Status text on a plain surface | `text-warning-text`, `text-success-text`, `text-info-text`, `text-destructive-text` | `--a63-text-warning`, `--a63-text-success`, `--a63-text-info`, `--a63-text-danger` |\n| Status dots, bars, borders and icons | `bg-warning`, `text-warning` on an icon, `border-success` | `--a63-status-*` |\n| Danger fills | `bg-destructive` | `--a63-action-danger` |\n| Brand moments (fixed hue) | `bg-brand-blue-500`, … with the open entry only | foundation `--color-brand-*` only when intentional |\n| Hero fading into the page | `bg-(image:--a63-gradient-brand-fade)` | `--a63-gradient-brand-fade`, controls in its dark zone |\n\nThere are three text greys. `--a63-text-primary` is for content, `--a63-text-secondary` for supporting text that is still content (descriptions, labels), and `--a63-text-tertiary` for placeholders, meta and timestamps. Tertiary keeps WCAG AA 4.5:1 on the page, the panel, the field fill and the muted fill in every theme and mode; every field placeholder uses it.\n\nStatus colours come in two strengths. `--a63-status-*` (`text-warning`, `bg-success`) is the accent: it reaches 3:1, which is enough for a dot, a bar, a border, an icon or large text, but not for body text (the warning accent is about 3.5:1 on the light page). For a status label or count in running text, such as \"1 waiting\" or \"12 days\", use the text role `--a63-text-*` (`text-warning-text`), which keeps WCAG AA 4.5:1 on the page, a card and the muted fill in every theme and mode. Text on a status tint uses `--a63-status-*-subtle-foreground`.\n\nFor a warm paper or document product (docs, notes, an editor), pick the warm `sand` neutral (`data-a63-surface=\"sand\"`) and put the content on a white page (`--a63-surface-panel` as the page ground) instead of the default grey `--a63-surface-page`.\n\n## Anti-patterns\n\n```tsx\n// Avoid: component owns a palette decision.\n<Button style={{ backgroundColor: 'var(--color-brand-blue-500)' }} />\n```\n\nThe button now depends on one theme's brand hue and one foreground assumption.\n\n```tsx\n// Prefer: component owns a semantic role.\n<Button style={{ backgroundColor: 'var(--a63-action-primary)', color: 'var(--a63-action-primary-foreground)' }} />\n```\n\nThe component can survive theme changes because the semantic pair owns contrast.\n\n## Review checklist\n\nWhen reviewing color usage, ask:\n\n1. Is this a semantic role (Tailwind/shadcn utility or `--a63-*`), or a foundation palette value?\n2. If adding a new literal color, does it live in `tokens/foundation/*`?\n3. Does the foreground/background pair have a contrast contract?\n4. Would this still work if the brand hue changed?\n5. Is a status color being used for real status meaning?\n6. Is color the only cue for the state?",
    "route": "/docs/colors",
    "slug": "foundation-colors"
   },
@@ -16187,7 +16187,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.488 0.243 264.376)) var(--a63-if-dark, oklch(0.707 0.165 254.624))"
+     "value": "var( --a63-if-light, oklch(0.488 0.243 264.376) ) var(--a63-if-dark, oklch(0.707 0.165 254.624))"
     }
    ]
   },
@@ -16243,7 +16243,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.45 0.085 224.283)) var(--a63-if-dark, oklch(0.789 0.154 211.53))"
+     "value": "var( --a63-if-light, oklch(0.45 0.085 224.283) ) var(--a63-if-dark, oklch(0.789 0.154 211.53))"
     }
    ]
   },
@@ -16299,7 +16299,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.432 0.095 166.913)) var(--a63-if-dark, oklch(0.765 0.177 163.223))"
+     "value": "var( --a63-if-light, oklch(0.432 0.095 166.913) ) var(--a63-if-dark, oklch(0.765 0.177 163.223))"
     }
    ]
   },
@@ -16355,7 +16355,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.518 0.253 323.949)) var(--a63-if-dark, oklch(0.74 0.238 322.16))"
+     "value": "var( --a63-if-light, oklch(0.518 0.253 323.949) ) var(--a63-if-dark, oklch(0.74 0.238 322.16))"
     }
    ]
   },
@@ -16411,7 +16411,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.373 0.034 259.733)) var(--a63-if-dark, oklch(0.707 0.022 261.325))"
+     "value": "var( --a63-if-light, oklch(0.373 0.034 259.733) ) var(--a63-if-dark, oklch(0.707 0.022 261.325))"
     }
    ]
   },
@@ -16467,7 +16467,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.448 0.119 151.328)) var(--a63-if-dark, oklch(0.792 0.209 151.711))"
+     "value": "var( --a63-if-light, oklch(0.448 0.119 151.328) ) var(--a63-if-dark, oklch(0.792 0.209 151.711))"
     }
    ]
   },
@@ -16523,7 +16523,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.457 0.24 277.023)) var(--a63-if-dark, oklch(0.673 0.182 276.935))"
+     "value": "var( --a63-if-light, oklch(0.457 0.24 277.023) ) var(--a63-if-dark, oklch(0.673 0.182 276.935))"
     }
    ]
   },
@@ -16579,7 +16579,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.453 0.124 130.933)) var(--a63-if-dark, oklch(0.841 0.238 128.85))"
+     "value": "var( --a63-if-light, oklch(0.453 0.124 130.933) ) var(--a63-if-dark, oklch(0.841 0.238 128.85))"
     }
    ]
   },
@@ -16635,7 +16635,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.371 0 0)) var(--a63-if-dark, oklch(0.708 0 0))"
+     "value": "var( --a63-if-light, oklch(0.371 0 0) ) var(--a63-if-dark, oklch(0.708 0 0))"
     }
    ]
   },
@@ -16691,7 +16691,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.47 0.157 37.304)) var(--a63-if-dark, oklch(0.75 0.183 55.934))"
+     "value": "var( --a63-if-light, oklch(0.47 0.157 37.304) ) var(--a63-if-dark, oklch(0.75 0.183 55.934))"
     }
    ]
   },
@@ -16747,7 +16747,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.459 0.187 3.815)) var(--a63-if-dark, oklch(0.718 0.202 349.761))"
+     "value": "var( --a63-if-light, oklch(0.459 0.187 3.815) ) var(--a63-if-dark, oklch(0.718 0.202 349.761))"
     }
    ]
   },
@@ -16803,7 +16803,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.496 0.265 301.924)) var(--a63-if-dark, oklch(0.714 0.203 305.504))"
+     "value": "var( --a63-if-light, oklch(0.496 0.265 301.924) ) var(--a63-if-dark, oklch(0.714 0.203 305.504))"
     }
    ]
   },
@@ -16859,7 +16859,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.505 0.213 27.518)) var(--a63-if-dark, oklch(0.704 0.191 22.216))"
+     "value": "var( --a63-if-light, oklch(0.505 0.213 27.518) ) var(--a63-if-dark, oklch(0.704 0.191 22.216))"
     }
    ]
   },
@@ -16915,7 +16915,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.455 0.188 13.697)) var(--a63-if-dark, oklch(0.712 0.194 13.428))"
+     "value": "var( --a63-if-light, oklch(0.455 0.188 13.697) ) var(--a63-if-dark, oklch(0.712 0.194 13.428))"
     }
    ]
   },
@@ -16971,7 +16971,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.5 0.134 242.749)) var(--a63-if-dark, oklch(0.746 0.16 232.661))"
+     "value": "var( --a63-if-light, oklch(0.5 0.134 242.749) ) var(--a63-if-dark, oklch(0.746 0.16 232.661))"
     }
    ]
   },
@@ -17027,7 +17027,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.372 0.044 257.287)) var(--a63-if-dark, oklch(0.704 0.04 256.788))"
+     "value": "var( --a63-if-light, oklch(0.372 0.044 257.287) ) var(--a63-if-dark, oklch(0.704 0.04 256.788))"
     }
    ]
   },
@@ -17083,7 +17083,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.374 0.01 67.558)) var(--a63-if-dark, oklch(0.709 0.01 56.259))"
+     "value": "var( --a63-if-light, oklch(0.374 0.01 67.558) ) var(--a63-if-dark, oklch(0.709 0.01 56.259))"
     }
    ]
   },
@@ -17139,7 +17139,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.437 0.078 188.216)) var(--a63-if-dark, oklch(0.777 0.152 181.912))"
+     "value": "var( --a63-if-light, oklch(0.437 0.078 188.216) ) var(--a63-if-dark, oklch(0.777 0.152 181.912))"
     }
    ]
   },
@@ -17195,7 +17195,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.491 0.27 292.581)) var(--a63-if-dark, oklch(0.702 0.183 293.541))"
+     "value": "var( --a63-if-light, oklch(0.491 0.27 292.581) ) var(--a63-if-dark, oklch(0.702 0.183 293.541))"
     }
    ]
   },
@@ -17251,7 +17251,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.476 0.114 61.907)) var(--a63-if-dark, oklch(0.852 0.199 91.936))"
+     "value": "var( --a63-if-light, oklch(0.476 0.114 61.907) ) var(--a63-if-dark, oklch(0.852 0.199 91.936))"
     }
    ]
   },
@@ -17307,7 +17307,7 @@
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, oklch(0.37 0.013 285.805)) var(--a63-if-dark, oklch(0.705 0.015 286.067))"
+     "value": "var( --a63-if-light, oklch(0.37 0.013 285.805) ) var(--a63-if-dark, oklch(0.705 0.015 286.067))"
     }
    ]
   },
@@ -28084,6 +28084,292 @@
    ]
   },
   {
+   "cssVar": "--color-mauve-100",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.96 0.003 325.6)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-200",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.922 0.005 325.62)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-300",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.865 0.012 325.68)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-400",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.711 0.019 323.02)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-50",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.985 0 0)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-500",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.542 0.034 322.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-600",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.435 0.029 321.78)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-700",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.364 0.029 323.89)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-800",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.263 0.024 320.12)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-900",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.212 0.019 322.12)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mauve-950",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.145 0.008 326)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-100",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.963 0.002 197.1)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-200",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.925 0.005 214.3)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-300",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.872 0.007 219.6)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-400",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.723 0.014 214.4)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-50",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.987 0.002 197.1)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-500",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.56 0.021 213.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-600",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.45 0.017 213.2)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-700",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.378 0.015 216)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-800",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.275 0.011 216.9)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-900",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.218 0.008 223.9)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-mist-950",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.148 0.004 228.8)"
+    }
+   ]
+  },
+  {
    "cssVar": "--color-neutral-100",
    "layer": "foundation",
    "tier": "internal",
@@ -28223,6 +28509,149 @@
     {
      "scope": ":root",
      "value": "oklch(0.145 0 0)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-100",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.966 0.005 106.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-200",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.93 0.007 106.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-300",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.88 0.011 106.6)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-400",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.737 0.021 106.9)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-50",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.988 0.003 106.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-500",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.58 0.031 107.3)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-600",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.466 0.025 107.3)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-700",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.394 0.023 107.4)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-800",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.286 0.016 107.4)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-900",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.228 0.013 107.4)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-olive-950",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.153 0.006 107.1)"
     }
    ]
   },
@@ -31382,6 +31811,149 @@
     {
      "scope": ":root",
      "value": "rgba(139, 141, 152, 1)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-100",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.96 0.002 17.2)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-200",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.922 0.005 34.3)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-300",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.868 0.007 39.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-400",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.714 0.014 41.2)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-50",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.986 0.002 67.8)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-500",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.547 0.021 43.1)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-600",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.438 0.017 39.3)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-700",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.367 0.016 35.7)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-800",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.268 0.011 36.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-900",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.214 0.009 43.1)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--color-taupe-950",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "oklch(0.147 0.004 49.3)"
     }
    ]
   },

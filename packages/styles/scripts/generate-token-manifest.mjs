@@ -132,14 +132,23 @@ function inferType(cssVar, value) {
   return 'string'
 }
 
+// A value the DTCG build wrote in from an inlined file (the Tailwind palette) carries
+// the source token's name as `/* --name */`; it stays an alias of that token.
+const INLINED = /\/\*\s*(--[a-zA-Z0-9_-]+)\s*\*\//g
+const INLINED_MARK = /\s*inlined\((--[a-zA-Z0-9_-]+)\)/g
+
 function extractAliases(value) {
   return [
-    ...new Set([...value.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)].map(match => match[1])),
+    ...new Set(
+      [...value.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)|inlined\((--[a-zA-Z0-9_-]+)\)/g)].map(
+        match => match[1] ?? match[2]
+      )
+    ),
   ].sort((left, right) => left.localeCompare(right))
 }
 
 function parseCssDeclarations(source, sourceFile, publicTier) {
-  const css = stripComments(source)
+  const css = stripComments(source.replace(INLINED, 'inlined($1)'))
   const declarationPattern = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);/g
   const matches = [...css.matchAll(declarationPattern)]
   const contexts = declarationContexts(
@@ -150,14 +159,14 @@ function parseCssDeclarations(source, sourceFile, publicTier) {
 
   return matches.map(match => {
     const cssVar = match[1]
-    const value = normalizeWhitespace(match[2])
+    const aliases = extractAliases(match[2])
+    const value = normalizeWhitespace(match[2].replace(INLINED_MARK, ''))
     const context = contexts.get(match.index) ?? []
     // Atom63's own cascade layers (`@layer a63.tokens`) are where every token
     // lives, not a condition on it.
     const conditions = context.filter(item => item.startsWith('@') && !/^@layer a63\./.test(item))
     const scope = [...context].reverse().find(item => !item.startsWith('@'))
     const type = inferType(cssVar, value)
-    const aliases = extractAliases(value)
 
     return {
       name: cssVar.slice(2),
