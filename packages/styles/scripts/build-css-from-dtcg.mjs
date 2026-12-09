@@ -780,8 +780,6 @@ function fillScopes(sources) {
     }
     return themes.get(name)
   }
-  /** Tokens a theme also declares on scopes below its own element. */
-  const crossing = new Set()
 
   for (const [sourcePath, , rules] of sources) {
     if (isTheme(sourcePath)) {
@@ -818,7 +816,9 @@ function fillScopes(sources) {
         : new Set()
       for (const [name, css] of expressionsOf(rule)) {
         const paired = inPair && (rule !== rescope.base || switches.has(name))
-        declare(name, { kind: paired ? 'mode' : kindOf(rule.selector, rule.atRule), css, color })
+        // A rederive rule repeats the :root expression, so it is a :root declaration here.
+        const kind = paired ? 'mode' : rule.rederive ? 'root' : kindOf(rule.selector, rule.atRule)
+        declare(name, { kind, css, color })
       }
     }
   }
@@ -848,7 +848,6 @@ function fillScopes(sources) {
       ['base', 'light', 'dark', 'other'].flatMap(part => [...theme[part].keys()])
     )
   )
-  for (const theme of themes.values()) for (const name of theme.other.keys()) crossing.add(name)
 
   /** Every expression a token has anywhere, for the closures. */
   const expressions = new Map()
@@ -902,12 +901,9 @@ function fillScopes(sources) {
       return css === undefined ? [] : [`--${name}: ${css};`]
     })
 
-  // Theme scope: tokens that differ by theme. A theme's rules on scopes below its element
-  // (`[data-a63-theme='retro'] [data-a63-radius]`) are the one part of it these rules
-  // cannot reach, so the tokens they set and the ones that read them stay out.
+  // Theme scope: tokens that differ by theme.
   const byTheme = closure(themeTokens, outsideThemes)
-  const belowTheme = closure(crossing, outsideThemes)
-  if (themeTarget) themeTarget.raw = declareAll([...byTheme].filter(name => !belowTheme.has(name)))
+  if (themeTarget) themeTarget.raw = declareAll([...byTheme])
 
   // Colour scopes: plain :root tokens that read a brand, surface or mode value.
   const colorSeeds = [...declarations]

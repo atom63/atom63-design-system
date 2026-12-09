@@ -9,6 +9,7 @@
     "--a63-control-highlight": "A background-image layer (default none, a gradient in glossy themes); DTCG has no image or gradient type.",
     "--a63-control-press-transform": "A CSS transform (translateY / scale); DTCG has no transform type.",
     "--a63-menu-highlight-gloss": "A background-image layer (default none, a gradient in glossy themes); DTCG has no image or gradient type.",
+    "--a63-menu-item-radius": "CSS-wide initial on a radius scope other than 'none', so a menu item drops the square corner a 'none' scope above it set and falls back to its concentric radius; DTCG has no keyword type.",
     "--a63-menu-popup-gloss": "A background-image layer (default none, a gradient in glossy themes); DTCG has no image or gradient type.",
     "--a63-overlay-backdrop": "A backdrop-filter value (default none, blur in translucent themes); DTCG has no filter type.",
     "--a63-overlay-gloss": "A background-image layer (default none, a gradient in glossy themes); DTCG has no image or gradient type.",

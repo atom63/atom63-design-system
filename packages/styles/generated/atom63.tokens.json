@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2574,
+    "declarations": 2581,
     "uniqueCssVariables": 1269,
     "publicCssVariables": 176
   },
@@ -1087,6 +1087,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "a63-action-control-radius",
+      "cssVar": "--a63-action-control-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-action-control-shadow",
@@ -8418,6 +8430,18 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "a63-control-radius",
+      "cssVar": "--a63-control-radius",
+      "type": "radius",
+      "value": "var(--a63-radius-control)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-radius-control"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "a63-control-shadow",
       "cssVar": "--a63-control-shadow",
       "type": "shadow",
@@ -9538,7 +9562,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--radius-2xl"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] [data-a63-radius]"
     },
     {
       "name": "a63-inset-row-min-size",
@@ -9838,6 +9862,18 @@
       "name": "a63-menu-gap",
       "cssVar": "--a63-menu-gap",
       "type": "dimension",
+      "value": "var(--a63-space-0_5)",
+      "sourceFile": "packages/styles/src/contracts/menu.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-0_5"],
+      "scope": "[data-a63-radius]:not([data-a63-radius='none'])"
+    },
+    {
+      "name": "a63-menu-gap",
+      "cssVar": "--a63-menu-gap",
+      "type": "dimension",
       "value": "0",
       "sourceFile": "packages/styles/src/contracts/menu.css",
       "layer": "contract",
@@ -9996,6 +10032,17 @@
       "scope": "[data-a63-radius='none']"
     },
     {
+      "name": "a63-menu-item-radius",
+      "cssVar": "--a63-menu-item-radius",
+      "type": "radius",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/contracts/menu.native.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius]:not([data-a63-radius='none'])"
+    },
+    {
       "name": "a63-menu-popup-background",
       "cssVar": "--a63-menu-popup-background",
       "type": "color",
@@ -10075,6 +10122,18 @@
       "tier": "internal",
       "aliases": ["--a63-space-1"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-menu-popup-padding",
+      "cssVar": "--a63-menu-popup-padding",
+      "type": "dimension",
+      "value": "var(--a63-space-1)",
+      "sourceFile": "packages/styles/src/contracts/menu.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-1"],
+      "scope": "[data-a63-radius]:not([data-a63-radius='none'])"
     },
     {
       "name": "a63-menu-popup-padding",
@@ -16034,6 +16093,18 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "a63-toggle-radius",
+      "cssVar": "--a63-toggle-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "a63-toggle-shadow",
       "cssVar": "--a63-toggle-shadow",
       "type": "shadow",
@@ -16309,6 +16380,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "a63-trigger-radius",
+      "cssVar": "--a63-trigger-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-trigger-shadow",

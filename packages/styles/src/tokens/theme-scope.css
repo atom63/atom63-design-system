@@ -23,6 +23,7 @@
     --a63-action-control-focus-ring-width: var(--a63-control-focus-ring-width);
     --a63-action-control-gloss: var(--a63-control-gloss);
     --a63-action-control-highlight: var(--a63-control-highlight);
+    --a63-action-control-radius: var(--a63-control-radius);
     --a63-action-control-shadow: var(--a63-control-shadow);
     --a63-action-control-shadow-active: var(--a63-control-shadow-active);
     --a63-action-control-shadow-flat: var(--a63-control-shadow-flat);
@@ -108,6 +109,7 @@
       );
     --a63-control-outline-hover-border: var(--a63-if-light, var(--a63-border-subtle))
       var(--a63-if-dark, var(--a63-border-control));
+    --a63-control-radius: var(--a63-radius-control);
     --a63-control-shadow: 0 0 #0000;
     --a63-control-shadow-active: var(--a63-control-shadow);
     --a63-control-shadow-flat: var(--a63-control-shadow);
@@ -294,9 +296,11 @@
     --a63-toggle-border-width: var(--a63-segment-border-width);
     --a63-toggle-on-background: var(--a63-action-neutral);
     --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
+    --a63-toggle-radius: var(--a63-control-radius);
     --a63-track-shadow: inset 0 1px 1px color-mix(in oklch, black 6%, transparent);
     --a63-trigger-border-width: var(--a63-control-border-width);
     --a63-trigger-focus-ring-width: var(--a63-control-focus-ring-width);
+    --a63-trigger-radius: var(--a63-control-radius);
     --a63-weather-backdrop: none;
     --a63-weather-background-color: transparent;
     --a63-weather-background-image: initial;

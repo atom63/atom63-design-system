@@ -3,41 +3,6 @@
     "root": {},
     "levels": [
       {
-        "data-a63-theme": "terminal"
-      }
-    ],
-    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-radius",
-      "--a63-control-radius",
-      "--a63-toggle-radius",
-      "--a63-trigger-radius"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {}
-    ],
-    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
         "data-a63-form-factor": "phone"
       },
       {}
@@ -138,17 +103,6 @@
     "tokens": ["--a63-menu-gap", "--a63-menu-popup-padding"]
   },
   {
-    "root": {
-      "data-a63-radius": "none"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "default"
-      }
-    ],
-    "tokens": ["--a63-menu-gap", "--a63-menu-item-radius", "--a63-menu-popup-padding"]
-  },
-  {
     "root": {},
     "levels": [
       {
@@ -183,49 +137,6 @@
       }
     ],
     "tokens": ["--a63-control-font-size-xl"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro"
-      }
-    ],
-    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-radius",
-      "--a63-control-radius",
-      "--a63-toggle-radius",
-      "--a63-trigger-radius"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "retro"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-radius",
-      "--a63-control-radius",
-      "--a63-toggle-radius",
-      "--a63-trigger-radius"
-    ]
   },
   {
     "root": {},
@@ -280,15 +191,6 @@
       }
     ],
     "tokens": ["--a63-switch-thumb-aspect", "--a63-switch-thumb-size"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "retro"
-      }
-    ],
-    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
   },
   {
     "root": {
@@ -369,49 +271,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "modern"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "subtle",
-        "data-a63-form-factor": "phone"
-      },
-      {
-        "data-a63-radius": "default"
-      },
-      {}
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
-      "data-a63-os": "macos"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "subtle",
-        "data-a63-form-factor": "phone"
-      },
-      {
-        "data-a63-radius": "default"
-      },
-      {}
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "none"
-      }
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
       "data-a63-theme": "aqua"
     },
     "levels": [
@@ -442,17 +301,6 @@
       }
     ],
     "tokens": ["--a63-switch-thumb-aspect", "--a63-switch-thumb-size"]
-  },
-  {
-    "root": {
-      "data-a63-radius": "none"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "subtle"
-      }
-    ],
-    "tokens": ["--a63-menu-gap", "--a63-menu-item-radius", "--a63-menu-popup-padding"]
   },
   {
     "root": {
@@ -601,66 +449,6 @@
   },
   {
     "root": {
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "round"
-      },
-      {}
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-radius": "subtle",
-        "data-a63-form-factor": "phone"
-      },
-      {
-        "data-a63-radius": "default"
-      },
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-radius": "subtle",
-        "data-a63-form-factor": "phone"
-      },
-      {
-        "data-a63-radius": "default"
-      },
-      {
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-radius": "subtle",
-        "data-a63-form-factor": "phone"
-      },
-      {
-        "data-a63-radius": "default"
-      },
-      {
-        "data-a63-brand": "orange"
-      }
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
       "data-a63-design-language": "ios"
     },
     "levels": [
@@ -673,21 +461,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "subtle",
-        "data-a63-form-factor": "phone"
-      },
-      {
-        "data-a63-radius": "default"
-      }
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
       "data-a63-form-factor": "phone"
     },
     "levels": [
@@ -697,54 +470,6 @@
       {}
     ],
     "tokens": ["--a63-control-font-size-secondary"]
-  },
-  {
-    "root": {
-      "data-a63-radius": "none",
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "default"
-      },
-      {}
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
-      "data-a63-radius": "round",
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "default"
-      },
-      {}
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "subtle"
-      }
-    ],
-    "tokens": ["--a63-inset-group-radius"]
-  },
-  {
-    "root": {
-      "data-a63-radius": "none"
-    },
-    "levels": [
-      {
-        "data-a63-radius": "round"
-      }
-    ],
-    "tokens": ["--a63-menu-gap", "--a63-menu-item-radius", "--a63-menu-popup-padding"]
   },
   {
     "root": {

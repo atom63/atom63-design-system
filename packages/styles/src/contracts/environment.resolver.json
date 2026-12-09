@@ -1169,13 +1169,6 @@
                     "$description": "The row of a phone's grouped list (ItemGroup variant=\"inset\", default and sm rows): 52px tall, as iOS 26 Settings and a 3x reference capture both measure (51-52pt). Declared only here; the Item recipe falls back to its control-height floor elsewhere."
                   }
                 }
-              },
-              "group": {
-                "radius": {
-                  "$type": "dimension",
-                  "$value": "{radius.2xl}",
-                  "$description": "The corner of a phone's grouped-list card (ItemGroup variant=\"inset\"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere."
-                }
               }
             },
             "page": {
@@ -1191,6 +1184,28 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+        }
+      }
+    },
+    "10-data-a63-form-factor-phone-radius": {
+      "sources": [
+        {
+          "a63": {
+            "inset": {
+              "group": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.2xl}",
+                  "$description": "The corner of a phone's grouped-list card (ItemGroup variant=\"inset\"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] [data-a63-radius]"
         }
       }
     }
@@ -1228,6 +1243,9 @@
     },
     {
       "$ref": "#/sets/10-data-a63-form-factor-phone"
+    },
+    {
+      "$ref": "#/sets/10-data-a63-form-factor-phone-radius"
     }
   ],
   "$extensions": {
