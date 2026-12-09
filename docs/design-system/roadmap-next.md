@@ -521,7 +521,7 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
 | N3 语义角色命名 | A：shadcn 原名加同语法扩展 | A（2026-10-10 确认） |
 | N4 公开的轴 | B：mode、brand、radius、density | B（2026-10-10 确认） |
 | N5 使用方门禁 | A：`@shadcn/lint` 加 Atom63 规则，先做实验 | 改为自研：`@atom63/eslint-plugin` 加 `atom63 check` 命令，starter 带 agent hook 和 pre-commit（2026-12-08，见 DECISIONS.md） |
-| N6 Tailwind 锁定 | A：完全锁定，留显式逃生口 | A（2026-12-08） |
+| N6 Tailwind 锁定 | A：完全锁定，留显式逃生口 | A（2026-12-08）；颜色以外的命名空间暂不锁（2026-12-09） |
 | N7 评测 | B：两层评测，结果公开 | B，先做门禁层（2026-12-08） |
 | N8 iOS | B：按需拉动，公开 style | B（2026-10-20 确认） |
 | N9 Figma 结构 | B：Primitive → Alias → Semantic 三层，重新生成 | B（2026-10-10 确认） |
