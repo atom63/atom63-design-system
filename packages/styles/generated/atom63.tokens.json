@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2642,
+    "declarations": 2647,
     "uniqueCssVariables": 1269,
     "publicCssVariables": 176
   },
@@ -7385,7 +7385,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-lg-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-lg",
@@ -7397,7 +7397,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":where([data-window-size], [data-a63-type-scale])"
+    },
+    {
+      "name": "a63-control-font-size-lg",
+      "cssVar": "--a63-control-font-size-lg",
+      "type": "typography",
+      "value": "var(--typography-base-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-base-font-size"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-md",
@@ -7421,7 +7433,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+    },
+    {
+      "name": "a63-control-font-size-md",
+      "cssVar": "--a63-control-font-size-md",
+      "type": "typography",
+      "value": "var(--typography-sm-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-sm-font-size"],
+      "scope": ":where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-md",
@@ -7433,7 +7457,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-secondary",
@@ -7445,7 +7469,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-sm-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-sm",
@@ -7469,7 +7493,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-sm-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+    },
+    {
+      "name": "a63-control-font-size-sm",
+      "cssVar": "--a63-control-font-size-sm",
+      "type": "typography",
+      "value": "var(--typography-xs-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-xs-font-size"],
+      "scope": ":where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-sm",
@@ -7481,7 +7517,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-xl",
@@ -7505,7 +7541,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-lg-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-xl",
@@ -7517,7 +7553,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-lg-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":where([data-window-size], [data-a63-type-scale])"
+    },
+    {
+      "name": "a63-control-font-size-xl",
+      "cssVar": "--a63-control-font-size-xl",
+      "type": "typography",
+      "value": "var(--typography-lg-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-lg-font-size"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-xs",
@@ -7541,7 +7589,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-size-xs",
@@ -7553,7 +7601,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":where([data-window-size], [data-a63-type-scale])"
+    },
+    {
+      "name": "a63-control-font-size-xs",
+      "cssVar": "--a63-control-font-size-xs",
+      "type": "typography",
+      "value": "var(--typography-xs-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-xs-font-size"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-font-weight",
@@ -7576,7 +7636,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-control-gap",

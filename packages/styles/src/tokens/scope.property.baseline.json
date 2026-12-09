@@ -33,14 +33,7 @@
       },
       {}
     ],
-    "tokens": [
-      "--a63-control-font-size-lg",
-      "--a63-control-font-size-md",
-      "--a63-control-font-size-sm",
-      "--a63-control-font-size-xl",
-      "--a63-control-font-size-xs",
-      "--a63-menu-item-font-size"
-    ]
+    "tokens": ["--a63-menu-item-font-size"]
   },
   {
     "root": {},
@@ -68,15 +61,6 @@
     "tokens": ["--a63-menu-gap", "--a63-menu-popup-padding"]
   },
   {
-    "root": {},
-    "levels": [
-      {
-        "data-window-size": "md"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
-  },
-  {
     "root": {
       "data-a63-radius": "none"
     },
@@ -91,69 +75,10 @@
     "root": {},
     "levels": [
       {
-        "data-window-size": "lg"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
         "data-a63-type-scale": "comfortable"
       }
     ],
-    "tokens": [
-      "--a63-control-font-size-lg",
-      "--a63-control-font-size-md",
-      "--a63-control-font-size-sm",
-      "--a63-control-font-size-xl",
-      "--a63-control-font-size-xs",
-      "--a63-menu-item-font-size"
-    ]
-  },
-  {
-    "root": {
-      "data-window-size": "sm"
-    },
-    "levels": [
-      {
-        "data-window-size": "xs"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-design-language": "ios"
-      },
-      {
-        "data-window-size": "md"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-lg"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-window-size": "sm"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
-  },
-  {
-    "root": {
-      "data-window-size": "lg"
-    },
-    "levels": [
-      {
-        "data-window-size": "xs"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
+    "tokens": ["--a63-menu-item-font-size"]
   },
   {
     "root": {
@@ -176,17 +101,6 @@
       }
     ],
     "tokens": ["--a63-switch-thumb-aspect", "--a63-switch-thumb-size"]
-  },
-  {
-    "root": {
-      "data-a63-design-language": "ios"
-    },
-    "levels": [
-      {
-        "data-window-size": "lg"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-lg"]
   },
   {
     "root": {
@@ -236,23 +150,7 @@
       },
       {}
     ],
-    "tokens": [
-      "--a63-control-font-size-lg",
-      "--a63-control-font-size-md",
-      "--a63-control-font-size-sm",
-      "--a63-control-font-size-xl",
-      "--a63-control-font-size-xs",
-      "--a63-menu-item-font-size"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-window-size": "xl"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
+    "tokens": ["--a63-menu-item-font-size"]
   },
   {
     "root": {
@@ -267,17 +165,6 @@
   },
   {
     "root": {
-      "data-window-size": "md"
-    },
-    "levels": [
-      {
-        "data-window-size": "xs"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
-  },
-  {
-    "root": {
       "data-a63-form-factor": "phone"
     },
     "levels": [
@@ -286,17 +173,6 @@
       }
     ],
     "tokens": ["--a63-switch-thumb-aspect", "--a63-switch-thumb-size"]
-  },
-  {
-    "root": {
-      "data-window-size": "xl"
-    },
-    "levels": [
-      {
-        "data-window-size": "xs"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-xl"]
   },
   {
     "root": {
@@ -348,14 +224,7 @@
         "data-a63-type-scale": "normal"
       }
     ],
-    "tokens": [
-      "--a63-control-font-size-lg",
-      "--a63-control-font-size-md",
-      "--a63-control-font-size-sm",
-      "--a63-control-font-size-xl",
-      "--a63-control-font-size-xs",
-      "--a63-menu-item-font-size"
-    ]
+    "tokens": ["--a63-menu-item-font-size"]
   },
   {
     "root": {
@@ -366,14 +235,7 @@
         "data-a63-type-scale": "normal"
       }
     ],
-    "tokens": [
-      "--a63-control-font-size-lg",
-      "--a63-control-font-size-md",
-      "--a63-control-font-size-sm",
-      "--a63-control-font-size-xl",
-      "--a63-control-font-size-xs",
-      "--a63-menu-item-font-size"
-    ]
+    "tokens": ["--a63-menu-item-font-size"]
   },
   {
     "root": {
@@ -392,45 +254,10 @@
     },
     "levels": [
       {
-        "data-window-size": "xl"
-      }
-    ],
-    "tokens": ["--a63-control-font-size-lg"]
-  },
-  {
-    "root": {
-      "data-a63-design-language": "ios"
-    },
-    "levels": [
-      {
         "data-a63-density": "comfortable"
       }
     ],
     "tokens": ["--a63-switch-thumb-size"]
-  },
-  {
-    "root": {
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-type-scale": "compact"
-      },
-      {}
-    ],
-    "tokens": ["--a63-control-font-size-secondary"]
-  },
-  {
-    "root": {
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-type-scale": "large"
-      },
-      {}
-    ],
-    "tokens": ["--a63-control-font-size-secondary"]
   },
   {
     "root": {
@@ -443,18 +270,6 @@
       }
     ],
     "tokens": ["--a63-control-font-size-lg", "--a63-control-font-size-sm"]
-  },
-  {
-    "root": {
-      "data-a63-form-factor": "phone"
-    },
-    "levels": [
-      {
-        "data-a63-type-scale": "comfortable"
-      },
-      {}
-    ],
-    "tokens": ["--a63-control-font-size-secondary"]
   },
   {
     "root": {

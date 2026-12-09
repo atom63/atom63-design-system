@@ -172,6 +172,14 @@
     --a63-row-min-size: var(--a63-control-min-size);
   }
 
+  :where([data-window-size], [data-a63-type-scale]) {
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-xs-font-size);
+    --a63-control-font-size-md: var(--typography-sm-font-size);
+    --a63-control-font-size-lg: var(--typography-base-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+  }
+
   :is([data-a63-design-language='ios'], [data-design-language='ios']),
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
     :is([data-a63-density], [data-density]) {
@@ -185,12 +193,6 @@
     --a63-control-padding-inline-md: var(--a63-space-4);
     --a63-control-padding-inline-lg: var(--a63-space-5);
     --a63-control-padding-inline-xl: var(--a63-space-6);
-    --a63-control-font-weight: 600;
-    --a63-control-font-size-xs: var(--typography-xs-font-size);
-    --a63-control-font-size-sm: var(--typography-sm-font-size);
-    --a63-control-font-size-md: var(--typography-base-font-size);
-    --a63-control-font-size-lg: var(--typography-lg-font-size);
-    --a63-control-font-size-xl: var(--typography-lg-font-size);
     --a63-control-icon-size-xs: 0.875rem;
     --a63-control-icon-size-sm: 1rem;
     --a63-control-icon-size-md: 1.125rem;
@@ -206,6 +208,19 @@
     --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);
     /* Larger, iconic iOS pill switch (web default is 1rem in selection.css). */
     --a63-switch-thumb-size: 1.375rem;
+  }
+
+  :is([data-a63-design-language='ios'], [data-design-language='ios']),
+  :is([data-a63-design-language='ios'], [data-design-language='ios'])
+    :is([data-a63-density], [data-density]),
+  :is([data-a63-design-language='ios'], [data-design-language='ios'])
+    :where([data-window-size], [data-a63-type-scale]) {
+    --a63-control-font-weight: 600;
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-sm-font-size);
+    --a63-control-font-size-md: var(--typography-base-font-size);
+    --a63-control-font-size-lg: var(--typography-lg-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
   }
 
   [data-a63-form-factor='phone'],
@@ -263,15 +278,6 @@
     --a63-control-padding-inline-md: var(--a63-space-4);
     --a63-control-padding-inline-lg: var(--a63-space-5);
     --a63-control-padding-inline-xl: var(--a63-space-6);
-    --a63-control-font-size-xs: var(--typography-xs-font-size);
-    --a63-control-font-size-sm: var(--typography-base-font-size);
-    --a63-control-font-size-md: var(--typography-base-font-size);
-    --a63-control-font-size-lg: var(--typography-base-font-size);
-    --a63-control-font-size-xl: var(--typography-lg-font-size);
-    /* The secondary line under a title or label (an Item, Field or Form description, a Frame or
-          ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared
-          only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged. */
-    --a63-control-font-size-secondary: var(--typography-sm-font-size);
     --a63-control-icon-size-xs: 0.875rem;
     --a63-control-icon-size-sm: 1rem;
     --a63-control-icon-size-md: 1.125rem;
@@ -287,6 +293,20 @@
     --a63-inset-row-min-size: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
     /* The phone page gutter: 16px, the iOS layout margin of a compact-width screen. */
     --a63-page-gutter: var(--a63-space-4);
+  }
+
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
+  [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]) {
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-base-font-size);
+    --a63-control-font-size-md: var(--typography-base-font-size);
+    --a63-control-font-size-lg: var(--typography-base-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    /* The secondary line under a title or label (an Item, Field or Form description, a Frame or
+          ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared
+          only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged. */
+    --a63-control-font-size-secondary: var(--typography-sm-font-size);
   }
 
   [data-a63-form-factor='phone'],
