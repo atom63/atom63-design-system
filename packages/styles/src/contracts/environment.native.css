@@ -22,6 +22,12 @@
   --a63-control-press-transform: scale(0.97);
 }
 
+/* A web scope inside an iOS one takes the web press transform (control.native.css) again. */
+:is([data-a63-design-language='ios'], [data-design-language='ios'])
+  :where([data-a63-design-language='web'], [data-design-language='web']) {
+  --a63-control-press-transform: translateY(1px);
+}
+
 /* The press transform's reader, declared again where the design language changes the transform. */
 :where([data-a63-design-language], [data-design-language]) {
   --a63-action-control-press-transform: var(--a63-control-press-transform);

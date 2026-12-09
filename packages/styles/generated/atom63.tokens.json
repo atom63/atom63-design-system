@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2651,
+    "declarations": 2681,
     "uniqueCssVariables": 1269,
     "publicCssVariables": 176
   },
@@ -7155,6 +7155,18 @@
       "scope": ":root"
     },
     {
+      "name": "a63-choice-switch-thumb-size",
+      "cssVar": "--a63-choice-switch-thumb-size",
+      "type": "dimension",
+      "value": "var(--a63-switch-thumb-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-switch-thumb-size"],
+      "scope": ":where( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-density], [data-density] )"
+    },
+    {
       "name": "a63-choice-thumb",
       "cssVar": "--a63-choice-thumb",
       "type": "color",
@@ -7239,13 +7251,25 @@
       "name": "a63-control-feedback-ease",
       "cssVar": "--a63-control-feedback-ease",
       "type": "motion",
+      "value": "var(--a63-motion-ease-standard)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-motion-ease-standard"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
+    },
+    {
+      "name": "a63-control-feedback-ease",
+      "cssVar": "--a63-control-feedback-ease",
+      "type": "motion",
       "value": "var(--a63-motion-ease-emphasized)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-motion-ease-emphasized"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-focus-ring-color",
@@ -7403,13 +7427,25 @@
       "name": "a63-control-font-size-lg",
       "cssVar": "--a63-control-font-size-lg",
       "type": "typography",
+      "value": "var(--typography-base-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-base-font-size"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
+    },
+    {
+      "name": "a63-control-font-size-lg",
+      "cssVar": "--a63-control-font-size-lg",
+      "type": "typography",
       "value": "var(--typography-lg-font-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-lg-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-font-size-lg",
@@ -7433,7 +7469,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-font-size-md",
@@ -7451,13 +7487,25 @@
       "name": "a63-control-font-size-md",
       "cssVar": "--a63-control-font-size-md",
       "type": "typography",
+      "value": "var(--typography-sm-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-sm-font-size"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
+    },
+    {
+      "name": "a63-control-font-size-md",
+      "cssVar": "--a63-control-font-size-md",
+      "type": "typography",
       "value": "var(--typography-base-font-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-font-size-md",
@@ -7481,7 +7529,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-font-size-secondary",
@@ -7493,7 +7541,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-sm-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-font-size-sm",
@@ -7511,13 +7559,25 @@
       "name": "a63-control-font-size-sm",
       "cssVar": "--a63-control-font-size-sm",
       "type": "typography",
+      "value": "var(--typography-xs-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-xs-font-size"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
+    },
+    {
+      "name": "a63-control-font-size-sm",
+      "cssVar": "--a63-control-font-size-sm",
+      "type": "typography",
       "value": "var(--typography-sm-font-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-sm-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-font-size-sm",
@@ -7541,7 +7601,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-base-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-font-size-xl",
@@ -7565,7 +7625,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-lg-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
+    },
+    {
+      "name": "a63-control-font-size-xl",
+      "cssVar": "--a63-control-font-size-xl",
+      "type": "typography",
+      "value": "var(--typography-lg-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-lg-font-size"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-font-size-xl",
@@ -7589,7 +7661,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-lg-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-font-size-xs",
@@ -7613,7 +7685,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-font-size"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
+    },
+    {
+      "name": "a63-control-font-size-xs",
+      "cssVar": "--a63-control-font-size-xs",
+      "type": "typography",
+      "value": "var(--typography-xs-font-size)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--typography-xs-font-size"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-font-size-xs",
@@ -7637,7 +7721,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--typography-xs-font-size"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-font-weight",
@@ -7655,12 +7739,24 @@
       "name": "a63-control-font-weight",
       "cssVar": "--a63-control-font-weight",
       "type": "typography",
+      "value": "var(--font-weight-medium, 500)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
+    },
+    {
+      "name": "a63-control-font-weight",
+      "cssVar": "--a63-control-font-weight",
+      "type": "typography",
       "value": "600",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-gap",
@@ -7769,13 +7865,13 @@
       "name": "a63-control-height-lg",
       "cssVar": "--a63-control-height-lg",
       "type": "dimension",
-      "value": "round(nearest, calc(var(--a63-space-unit) * 12), 1px)",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 9), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-height-lg",
@@ -7787,7 +7883,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-height-lg",
+      "cssVar": "--a63-control-height-lg",
+      "type": "dimension",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 12), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-unit"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-height-md",
@@ -7817,13 +7925,13 @@
       "name": "a63-control-height-md",
       "cssVar": "--a63-control-height-md",
       "type": "dimension",
-      "value": "round(nearest, calc(var(--a63-space-unit) * 11), 1px)",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 8), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-height-md",
@@ -7835,7 +7943,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-height-md",
+      "cssVar": "--a63-control-height-md",
+      "type": "dimension",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 11), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-unit"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-height-sm",
@@ -7865,13 +7985,13 @@
       "name": "a63-control-height-sm",
       "cssVar": "--a63-control-height-sm",
       "type": "dimension",
-      "value": "round(nearest, calc(var(--a63-space-unit) * 10), 1px)",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 7), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-height-sm",
@@ -7883,7 +8003,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-height-sm",
+      "cssVar": "--a63-control-height-sm",
+      "type": "dimension",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 10), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-unit"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-height-xl",
@@ -7913,13 +8045,13 @@
       "name": "a63-control-height-xl",
       "cssVar": "--a63-control-height-xl",
       "type": "dimension",
-      "value": "round(nearest, calc(var(--a63-space-unit) * 13), 1px)",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 10), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-height-xl",
@@ -7931,7 +8063,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-height-xl",
+      "cssVar": "--a63-control-height-xl",
+      "type": "dimension",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 13), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-unit"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-height-xs",
@@ -7961,13 +8105,13 @@
       "name": "a63-control-height-xs",
       "cssVar": "--a63-control-height-xs",
       "type": "dimension",
-      "value": "round(nearest, calc(var(--a63-space-unit) * 9), 1px)",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 6), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-height-xs",
@@ -7979,7 +8123,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-height-xs",
+      "cssVar": "--a63-control-height-xs",
+      "type": "dimension",
+      "value": "round(nearest, calc(var(--a63-space-unit) * 9), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-unit"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-highlight",
@@ -8084,12 +8240,12 @@
       "name": "a63-control-icon-size-lg",
       "cssVar": "--a63-control-icon-size-lg",
       "type": "dimension",
-      "value": "1.25rem",
+      "value": "1.125rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-icon-size-lg",
@@ -8100,7 +8256,18 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-icon-size-lg",
+      "cssVar": "--a63-control-icon-size-lg",
+      "type": "dimension",
+      "value": "1.25rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-icon-size-md",
@@ -8117,12 +8284,12 @@
       "name": "a63-control-icon-size-md",
       "cssVar": "--a63-control-icon-size-md",
       "type": "dimension",
-      "value": "1.125rem",
+      "value": "1rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-icon-size-md",
@@ -8133,7 +8300,18 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-icon-size-md",
+      "cssVar": "--a63-control-icon-size-md",
+      "type": "dimension",
+      "value": "1.125rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-icon-size-sm",
@@ -8150,12 +8328,12 @@
       "name": "a63-control-icon-size-sm",
       "cssVar": "--a63-control-icon-size-sm",
       "type": "dimension",
-      "value": "1rem",
+      "value": "0.875rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-icon-size-sm",
@@ -8166,7 +8344,18 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-icon-size-sm",
+      "cssVar": "--a63-control-icon-size-sm",
+      "type": "dimension",
+      "value": "1rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-icon-size-xl",
@@ -8183,12 +8372,12 @@
       "name": "a63-control-icon-size-xl",
       "cssVar": "--a63-control-icon-size-xl",
       "type": "dimension",
-      "value": "1.375rem",
+      "value": "1.25rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-icon-size-xl",
@@ -8199,7 +8388,18 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-icon-size-xl",
+      "cssVar": "--a63-control-icon-size-xl",
+      "type": "dimension",
+      "value": "1.375rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-icon-size-xs",
@@ -8216,12 +8416,12 @@
       "name": "a63-control-icon-size-xs",
       "cssVar": "--a63-control-icon-size-xs",
       "type": "dimension",
-      "value": "0.875rem",
+      "value": "0.75rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-icon-size-xs",
@@ -8232,7 +8432,18 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-icon-size-xs",
+      "cssVar": "--a63-control-icon-size-xs",
+      "type": "dimension",
+      "value": "0.875rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-min-size",
@@ -8722,13 +8933,13 @@
       "name": "a63-control-padding-inline-lg",
       "cssVar": "--a63-control-padding-inline-lg",
       "type": "dimension",
-      "value": "var(--a63-space-5)",
+      "value": "var(--a63-space-3_5)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-5"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-3_5"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-padding-inline-lg",
@@ -8740,7 +8951,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-5"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-padding-inline-lg",
+      "cssVar": "--a63-control-padding-inline-lg",
+      "type": "dimension",
+      "value": "var(--a63-space-5)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-5"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-padding-inline-md",
@@ -8770,13 +8993,13 @@
       "name": "a63-control-padding-inline-md",
       "cssVar": "--a63-control-padding-inline-md",
       "type": "dimension",
-      "value": "var(--a63-space-4)",
+      "value": "var(--a63-space-3)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-4"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-3"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-padding-inline-md",
@@ -8788,7 +9011,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-4"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-padding-inline-md",
+      "cssVar": "--a63-control-padding-inline-md",
+      "type": "dimension",
+      "value": "var(--a63-space-4)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-4"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-padding-inline-sm",
@@ -8818,13 +9053,13 @@
       "name": "a63-control-padding-inline-sm",
       "cssVar": "--a63-control-padding-inline-sm",
       "type": "dimension",
-      "value": "var(--a63-space-3_5)",
+      "value": "var(--a63-space-2_5)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-3_5"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-2_5"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-padding-inline-sm",
@@ -8836,7 +9071,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-3_5"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-padding-inline-sm",
+      "cssVar": "--a63-control-padding-inline-sm",
+      "type": "dimension",
+      "value": "var(--a63-space-3_5)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-3_5"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-padding-inline-xl",
@@ -8866,13 +9113,13 @@
       "name": "a63-control-padding-inline-xl",
       "cssVar": "--a63-control-padding-inline-xl",
       "type": "dimension",
-      "value": "var(--a63-space-6)",
+      "value": "var(--a63-space-4)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-6"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-4"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-padding-inline-xl",
@@ -8884,7 +9131,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-6"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-padding-inline-xl",
+      "cssVar": "--a63-control-padding-inline-xl",
+      "type": "dimension",
+      "value": "var(--a63-space-6)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-6"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-padding-inline-xs",
@@ -8914,13 +9173,13 @@
       "name": "a63-control-padding-inline-xs",
       "cssVar": "--a63-control-padding-inline-xs",
       "type": "dimension",
-      "value": "var(--a63-space-3)",
+      "value": "var(--a63-space-2)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-3"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-2"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-padding-inline-xs",
@@ -8932,7 +9191,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-3"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-control-padding-inline-xs",
+      "cssVar": "--a63-control-padding-inline-xs",
+      "type": "dimension",
+      "value": "var(--a63-space-3)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-3"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-press-transform",
@@ -8955,6 +9226,17 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios'])"
+    },
+    {
+      "name": "a63-control-press-transform",
+      "cssVar": "--a63-control-press-transform",
+      "type": "string",
+      "value": "translateY(1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.native.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-radius",
@@ -10214,7 +10496,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-unit"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-layer-chrome",
@@ -10519,7 +10801,31 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-radius='none']"
+      "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )"
+    },
+    {
+      "name": "a63-menu-highlight-background",
+      "cssVar": "--a63-menu-highlight-background",
+      "type": "color",
+      "value": "var(--a63-if-light, var(--a63-surface-control-hover)) var(--a63-if-dark, color-mix(in oklch, white 12%, transparent))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light", "--a63-surface-control-hover"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-menu-highlight-background",
+      "cssVar": "--a63-menu-highlight-background",
+      "type": "color",
+      "value": "var(--a63-surface-control-hover)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-control-hover"],
+      "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])"
     },
     {
       "name": "a63-menu-highlight-background",
@@ -10575,7 +10881,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-font-size-sm"],
-      "scope": ":where([data-window-size], [data-a63-type-scale])"
+      "scope": ":where( [data-window-size], [data-a63-type-scale], [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-density], [data-density] )"
     },
     {
       "name": "a63-menu-item-font-size",
@@ -10681,7 +10987,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-radius='none']"
+      "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )"
     },
     {
       "name": "a63-menu-item-radius",
@@ -10796,7 +11102,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-radius='none']"
+      "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )"
     },
     {
       "name": "a63-message-incoming-foreground",
@@ -11688,7 +11994,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--a63-space-4"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-radius-control",
@@ -11789,13 +12095,13 @@
       "name": "a63-row-padding-block-md",
       "cssVar": "--a63-row-padding-block-md",
       "type": "dimension",
-      "value": "round(nearest, var(--a63-space-2), 1px)",
+      "value": "round(nearest, var(--a63-space-4), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-2"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-4"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-row-padding-block-md",
@@ -11807,7 +12113,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-2"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-row-padding-block-md",
+      "cssVar": "--a63-row-padding-block-md",
+      "type": "dimension",
+      "value": "round(nearest, var(--a63-space-2), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-2"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-row-padding-block-sm",
@@ -11837,13 +12155,13 @@
       "name": "a63-row-padding-block-sm",
       "cssVar": "--a63-row-padding-block-sm",
       "type": "dimension",
-      "value": "round(nearest, var(--a63-space-1_5), 1px)",
+      "value": "round(nearest, var(--a63-space-3), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-1_5"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-3"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-row-padding-block-sm",
@@ -11855,7 +12173,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-1_5"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-row-padding-block-sm",
+      "cssVar": "--a63-row-padding-block-sm",
+      "type": "dimension",
+      "value": "round(nearest, var(--a63-space-1_5), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-1_5"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-row-padding-block-xs",
@@ -11885,13 +12215,13 @@
       "name": "a63-row-padding-block-xs",
       "cssVar": "--a63-row-padding-block-xs",
       "type": "dimension",
-      "value": "round(nearest, var(--a63-space-1), 1px)",
+      "value": "round(nearest, var(--a63-space-2), 1px)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-1"],
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "aliases": ["--a63-space-2"],
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-row-padding-block-xs",
@@ -11903,7 +12233,19 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-space-1"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-row-padding-block-xs",
+      "cssVar": "--a63-row-padding-block-xs",
+      "type": "dimension",
+      "value": "round(nearest, var(--a63-space-1), 1px)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-1"],
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-safe-area-bottom",
@@ -16085,7 +16427,7 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-switch-thumb-aspect",
@@ -16102,12 +16444,12 @@
       "name": "a63-switch-thumb-size",
       "cssVar": "--a63-switch-thumb-size",
       "type": "dimension",
-      "value": "1.375rem",
+      "value": "1rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-switch-thumb-size",
@@ -16118,7 +16460,18 @@
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
+    },
+    {
+      "name": "a63-switch-thumb-size",
+      "cssVar": "--a63-switch-thumb-size",
+      "type": "dimension",
+      "value": "1.375rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-switch-thumb-size",

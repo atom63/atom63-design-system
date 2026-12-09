@@ -8,10 +8,13 @@
    Custom properties resolve lazily, so control.css referencing
    --a63-space-unit (declared in environment.css) is unaffected by this order. */
 @import './control.css';
+/* Selection (the switch thumb's :root values) MUST load before environment too: the iOS and
+   phone rules set the thumb at the same specificity, so on <html> they win only when they come
+   later, as they do in a nested scope. */
+@import './selection.css';
 @import './environment.css';
 @import './action.css';
 @import './field.css';
-@import './selection.css';
 @import './choice.css';
 @import './segment.css';
 @import './toggle.css';

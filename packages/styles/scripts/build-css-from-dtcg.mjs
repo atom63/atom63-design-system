@@ -31,6 +31,11 @@
  * plain-`:root` token that reads that token directly or through other `:root`
  * tokens, with the same expression, so a scope that changes it recomputes them.
  *
+ * A set with no sources may name other sets of its file in `$extensions["io.atom63.css"].restore`
+ * (`["09-ios"]`): it then declares, under its selector, the plain-`:root` expression of every
+ * token those sets declare, so a scope that undoes them (a nested `web` design language
+ * inside `ios`) starts again from the defaults.
+ *
  * A set with no sources may set `$extensions["io.atom63.css"].themeScope: true`: it then
  * declares again, under its selector (`[data-a63-theme]`), every token that differs by
  * theme, so a theme scope nested in another starts from the defaults instead of
@@ -281,7 +286,7 @@ function toRules(sourcePath, document) {
     const setName = /^#\/sets\/(.+)$/.exec($ref ?? '')?.[1]
     const set = setName && document.sets?.[setName]
     if (!set) throw new Error(`${sourcePath}: resolutionOrder entry ${$ref} does not resolve`)
-    const { selector, atRule, rederive, themeScope, colorScope } =
+    const { selector, atRule, rederive, restore, themeScope, colorScope } =
       set.$extensions?.['io.atom63.css'] ?? {}
     if (!selector) {
       throw new Error(`${sourcePath}: set "${setName}" needs $extensions["io.atom63.css"].selector`)
@@ -294,6 +299,19 @@ function toRules(sourcePath, document) {
         )
       }
       return [{ selector, atRule, groups: [], rederive: aliasTarget(seed) }]
+    }
+    if (restore !== undefined) {
+      if (!Array.isArray(restore) || set.sources.length > 0) {
+        throw new Error(
+          `${sourcePath}: set "${setName}": restore must list set names on a set with no sources`
+        )
+      }
+      for (const name of restore) {
+        if (!document.sets?.[name]) {
+          throw new Error(`${sourcePath}: set "${setName}": restore names no set "${name}"`)
+        }
+      }
+      return [{ selector, atRule, groups: [], restore }]
     }
     if (themeScope !== undefined) {
       if (themeScope !== true || set.sources.length > 0) {
@@ -595,6 +613,22 @@ function fillRederivedRules(sources) {
   }
   for (const [sourcePath, , rules] of sources) {
     for (const rule of rules) {
+      if (rule.restore) {
+        const names = new Set(
+          tokensOf(rules.filter(other => rule.restore.includes(other.key))).map(([name]) => name)
+        )
+        for (const name of names) {
+          if (!rootTokens.has(name)) {
+            throw new Error(`${sourcePath}: restore: ${name} is not a :root token`)
+          }
+        }
+        rule.groups = [
+          Object.fromEntries(
+            [...rootTokens].filter(([name]) => names.has(name)).map(([name, { node }]) => [name, node])
+          ),
+        ]
+        continue
+      }
       if (!rule.rederive) continue
       if (!rootTokens.has(rule.rederive)) {
         throw new Error(`${sourcePath}: rederive {${rule.rederive}} is not a :root token`)
@@ -816,8 +850,9 @@ function fillScopes(sources) {
         : new Set()
       for (const [name, css] of expressionsOf(rule)) {
         const paired = inPair && (rule !== rescope.base || switches.has(name))
-        // A rederive rule repeats the :root expression, so it is a :root declaration here.
-        const kind = paired ? 'mode' : rule.rederive ? 'root' : kindOf(rule.selector, rule.atRule)
+        // A rederive or restore rule repeats the :root expression, so it is a :root declaration here.
+        const kind =
+          paired ? 'mode' : rule.rederive || rule.restore ? 'root' : kindOf(rule.selector, rule.atRule)
         declare(name, { kind, css, color })
       }
     }

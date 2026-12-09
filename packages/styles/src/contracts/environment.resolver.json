@@ -555,7 +555,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']),\n:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']),\n:is([data-a63-design-language='ios'], [data-design-language='ios']) :where(:is([data-a63-density], [data-density]):not(:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) *))"
         }
       }
     },
@@ -598,7 +598,16 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']),\n:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]),\n:is([data-a63-design-language='ios'], [data-design-language='ios'])\n  :where([data-window-size], [data-a63-type-scale])"
+          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']),\n:is([data-a63-design-language='ios'], [data-design-language='ios']) :where(:is([data-a63-density], [data-density]):not(:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) *)),\n:is([data-a63-design-language='ios'], [data-design-language='ios'])\n  :where(:is([data-window-size], [data-a63-type-scale]):not(:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) *))"
+        }
+      }
+    },
+    "09b-web-in-ios": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+          "restore": ["09-is-data-a63-design-language-ios-data-design-lang", "09a-ios-control-font"]
         }
       }
     },
@@ -1208,7 +1217,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),\n[data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
         }
       }
     },
@@ -1252,7 +1261,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),\n[data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),\n[data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]),\n[data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
         }
       }
     },
@@ -1282,7 +1291,7 @@
       "sources": [],
       "$extensions": {
         "io.atom63.css": {
-          "selector": ":where([data-window-size], [data-a63-type-scale])",
+          "selector": ":where(\n  [data-window-size],\n  [data-a63-type-scale],\n  [data-a63-design-language], [data-design-language],\n  [data-a63-form-factor],\n  [data-a63-density],\n  [data-density]\n)",
           "rederive": "{a63.control.font.size.sm}"
         }
       }
@@ -1293,6 +1302,15 @@
         "io.atom63.css": {
           "selector": ":where([data-a63-design-language], [data-design-language])",
           "rederive": "{a63.control.feedback.ease}"
+        }
+      }
+    },
+    "13-switch-thumb-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where(\n  [data-a63-design-language],\n  [data-design-language],\n  [data-a63-form-factor],\n  [data-a63-density],\n  [data-density]\n)",
+          "rederive": "{a63.switch.thumb.size}"
         }
       }
     }
@@ -1332,6 +1350,9 @@
       "$ref": "#/sets/09a-ios-control-font"
     },
     {
+      "$ref": "#/sets/09b-web-in-ios"
+    },
+    {
       "$ref": "#/sets/10-data-a63-form-factor-phone-type"
     },
     {
@@ -1348,6 +1369,9 @@
     },
     {
       "$ref": "#/sets/12-design-language-readers"
+    },
+    {
+      "$ref": "#/sets/13-switch-thumb-readers"
     }
   ],
   "$extensions": {

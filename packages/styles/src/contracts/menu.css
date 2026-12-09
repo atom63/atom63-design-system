@@ -64,7 +64,12 @@
     --a63-menu-popup-padding: var(--a63-space-1);
   }
 
-  [data-a63-radius='none'] {
+  [data-a63-radius='none'],
+  [data-a63-radius='none']
+    :is([data-a63-density], [data-density]):not(
+      [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']),
+      [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) *
+    ) {
     --a63-menu-gap: 0;
     --a63-menu-item-radius: 0;
     --a63-menu-popup-padding: 0;

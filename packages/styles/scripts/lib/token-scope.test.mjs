@@ -13,7 +13,7 @@ import { rootOnlyReadsOfScoped } from './token-scope.mjs'
  * root's --radius-lg). Fix them by declaring them where what they read is
  * declared, then delete them here; the list may only shrink.
  */
-const KNOWN = ['--a63-choice-switch-thumb-size']
+const KNOWN = []
 
 test('finds a root-only token that reads a token another selector redeclares', () => {
   const entries = [

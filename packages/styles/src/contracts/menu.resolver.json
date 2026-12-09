@@ -126,7 +126,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-radius='none']"
+          "selector": "[data-a63-radius='none'],\n[data-a63-radius='none'] :is([data-a63-density], [data-density]):not([data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) *)"
         }
       }
     }

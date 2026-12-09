@@ -139,6 +139,8 @@
         color-mix(in oklch, var(--a63-action-primary) 78%, white 10%),
         color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-brand-blue-900) 30%)
       );
+    /* The menu recipe's fallback, so the highlight is a mode pair that follows a nested mode scope. */
+    --a63-menu-highlight-background: var(--a63-surface-control-hover);
   }
 
   [data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark']) {
@@ -218,6 +220,8 @@
       inset 0 2px 3px color-mix(in oklch, black 16%, transparent),
       inset 0 1px 0 color-mix(in oklch, black 10%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 60%, transparent);
+    --a63-menu-highlight-background: var(--a63-if-light, var(--a63-surface-control-hover))
+      var(--a63-if-dark, color-mix(in oklch, white 12%, transparent));
     --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, white);
     --a63-overlay-shadow:
       inset 0 1px 0 color-mix(in oklch, white 60%, transparent), var(--aqua-overlay-drop);

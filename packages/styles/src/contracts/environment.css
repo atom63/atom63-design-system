@@ -182,7 +182,15 @@
 
   :is([data-a63-design-language='ios'], [data-design-language='ios']),
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
-    :is([data-a63-density], [data-density]) {
+    :where(
+      :is([data-a63-density], [data-density]):not(
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web']),
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web'])
+          *
+      )
+    ) {
     --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
     --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
     --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 11), 1px);
@@ -212,15 +220,61 @@
 
   :is([data-a63-design-language='ios'], [data-design-language='ios']),
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
-    :is([data-a63-density], [data-density]),
+    :where(
+      :is([data-a63-density], [data-density]):not(
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web']),
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web'])
+          *
+      )
+    ),
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
-    :where([data-window-size], [data-a63-type-scale]) {
+    :where(
+      :is([data-window-size], [data-a63-type-scale]):not(
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web']),
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web'])
+          *
+      )
+    ) {
     --a63-control-font-weight: 600;
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: var(--typography-sm-font-size);
     --a63-control-font-size-md: var(--typography-base-font-size);
     --a63-control-font-size-lg: var(--typography-lg-font-size);
     --a63-control-font-size-xl: var(--typography-lg-font-size);
+  }
+
+  :is([data-a63-design-language='ios'], [data-design-language='ios'])
+    :where([data-a63-design-language='web'], [data-design-language='web']) {
+    --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 6), 1px);
+    --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 7), 1px);
+    --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 8), 1px);
+    --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
+    --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
+    --a63-control-padding-inline-xs: var(--a63-space-2);
+    --a63-control-padding-inline-sm: var(--a63-space-2_5);
+    --a63-control-padding-inline-md: var(--a63-space-3);
+    --a63-control-padding-inline-lg: var(--a63-space-3_5);
+    --a63-control-padding-inline-xl: var(--a63-space-4);
+    --a63-control-font-weight: var(--font-weight-medium, 500);
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-xs-font-size);
+    --a63-control-font-size-md: var(--typography-sm-font-size);
+    --a63-control-font-size-lg: var(--typography-base-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    --a63-control-icon-size-xs: 0.75rem;
+    --a63-control-icon-size-sm: 0.875rem;
+    --a63-control-icon-size-md: 1rem;
+    --a63-control-icon-size-lg: 1.125rem;
+    --a63-control-icon-size-xl: 1.25rem;
+    --a63-control-feedback-ease: var(--a63-motion-ease-standard);
+    --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
+    --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
+    --a63-switch-thumb-size: 1rem;
   }
 
   [data-a63-form-factor='phone'],
@@ -264,7 +318,8 @@
   }
 
   [data-a63-form-factor='phone'],
-  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]) {
+  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
+  [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language]) {
     /* Controls on a phone: the iOS height ramp (36/40/44/48/52), and every standard control label
           at body size (17), as iOS sets buttons, rows, fields and menus. xs stays at footnote size
           for badges, shortcuts and initials. Weight and press feedback stay with the design language. */
@@ -297,7 +352,8 @@
 
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
-  [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]) {
+  [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]),
+  [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language]) {
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: var(--typography-base-font-size);
     --a63-control-font-size-md: var(--typography-base-font-size);
@@ -315,12 +371,30 @@
     --a63-inset-group-radius: var(--radius-2xl);
   }
 
-  :where([data-window-size], [data-a63-type-scale]) {
+  :where(
+    [data-window-size],
+    [data-a63-type-scale],
+    [data-a63-design-language],
+    [data-design-language],
+    [data-a63-form-factor],
+    [data-a63-density],
+    [data-density]
+  ) {
     --a63-menu-item-font-size: var(--a63-control-font-size-sm);
   }
 
   :where([data-a63-design-language], [data-design-language]) {
     --a63-choice-feedback-ease: var(--a63-control-feedback-ease);
     --a63-trigger-feedback-ease: var(--a63-control-feedback-ease);
+  }
+
+  :where(
+    [data-a63-design-language],
+    [data-design-language],
+    [data-a63-form-factor],
+    [data-a63-density],
+    [data-density]
+  ) {
+    --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
   }
 }
