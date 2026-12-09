@@ -5,6 +5,8 @@ the scratchpad role, the plan limits and one-way sync confirmed 2026-10-10 (next
 premise 5, N9 and N10). Superseded 2026-12-06: the design system is internal and web only, and
 the Figma plugin, the `@atom63/figma` package and the Figma variable model were removed. Partly restored 2026-12-08: a tokens-only, one-way sync to Figma local variables
 (`apps/figma-plugin`, see DECISIONS.md); code stays the source and Figma holds no components.
+Sharpened 2026-12-09 by [ADR 0010](./0010-one-code-source-design-point-of-view.md): "code" means the one
+design source (`packages/design`), not a renderer's implementation such as React or a CSS recipe.
 
 ## Context
 

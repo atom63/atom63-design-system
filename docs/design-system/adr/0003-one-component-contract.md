@@ -1,7 +1,9 @@
 # ADR 0003: One component contract for React, SwiftUI and Figma
 
 **Status:** Accepted. Direction set 2026-09-24 (roadmap phase C, item 2); format and axes decided
-2026-10-10 (next-phase roadmap N1 and N2); JSON sources shipped 2026-10-20.
+2026-10-10 (next-phase roadmap N1 and N2); JSON sources shipped 2026-10-20. Widened 2026-12-09 by
+[ADR 0010](./0010-one-code-source-design-point-of-view.md): the contract is one layer of a single design
+source that also holds strategy, visuals and motion. The SwiftUI renderer named in the title left in #614.
 
 ## Context
 

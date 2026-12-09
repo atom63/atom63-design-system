@@ -21,6 +21,10 @@ Atom63 itself stays the full design system with contracts, maintained separately
 
 ## Principle: code is the source of truth
 
+> Scope: this principle is for projects built from the starter, which own their tokens as CSS.
+> Atom63 itself follows [ADR 0010](./adr/0010-one-code-source-design-point-of-view.md): one code
+> source in JSON (`packages/design`) from which its CSS is generated.
+
 Agents edit code, so the tokens live in code and everything else is derived from them:
 
 - The token source is plain CSS in the project. Tailwind v4 is configured in CSS (`@theme`), and
