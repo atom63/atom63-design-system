@@ -19,7 +19,7 @@
  * versions as `pnpm lint`. It reports and never fixes.
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -221,9 +221,19 @@ export async function check({
   staged = false,
   commands,
 }) {
+  // Real paths on both sides, so a path through a symlink (macOS /var → /private/var) reports
+  // relative to the project rather than climbing out of it.
+  cwd = realpathSync(cwd)
   const selected = selectFiles({ cwd, paths: [paths].flat().filter(Boolean), changed, staged })
   const files = selected
-    ? [...new Set(selected.flatMap(file => walk(path.resolve(cwd, file))))]
+    ? [
+        ...new Set(
+          selected.flatMap(file => {
+            const target = path.resolve(cwd, file)
+            return existsSync(target) ? walk(realpathSync(target)) : []
+          })
+        ),
+      ]
     : null
 
   const known = new Map(

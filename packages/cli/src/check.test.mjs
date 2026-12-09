@@ -178,7 +178,7 @@ describe('atom63 hook', () => {
 
     const claude = hook('claude', { tool_name: 'Write', tool_input: { file_path: css } }, dir)
     assert.equal(claude.status, 2)
-    assert.match(claude.stderr, /src\/bad\.css:2 {2}error {2}raw-color/)
+    assert.match(claude.stderr, /^src\/bad\.css:2 {2}error {2}raw-color/m)
 
     const patch = '*** Begin Patch\n*** Update File: src/bad.js\n@@\n-a\n+b\n*** End Patch\n'
     const codex = hook('codex', { tool_name: 'apply_patch', tool_input: { command: patch } }, dir)
