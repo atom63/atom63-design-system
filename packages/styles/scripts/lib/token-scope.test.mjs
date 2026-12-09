@@ -13,30 +13,7 @@ import { rootOnlyReadsOfScoped } from './token-scope.mjs'
  * root's --radius-lg). Fix them by declaring them where what they read is
  * declared, then delete them here; the list may only shrink.
  */
-const KNOWN = [
-  '--a63-action-control-border-width',
-  '--a63-action-control-focus-ring-width',
-  '--a63-action-control-gloss',
-  '--a63-action-control-highlight',
-  '--a63-action-control-press-transform',
-  '--a63-action-control-shadow',
-  '--a63-action-control-shadow-active',
-  '--a63-action-control-shadow-flat',
-  '--a63-action-control-shadow-tint',
-  '--a63-action-control-text-shadow',
-  '--a63-choice-border-width',
-  '--a63-choice-feedback-ease',
-  '--a63-choice-focus-ring-width',
-  '--a63-choice-switch-thumb-size',
-  '--a63-menu-item-font-size',
-  '--a63-segment-border-width',
-  '--a63-trigger-border-width',
-  '--a63-trigger-feedback-ease',
-  '--a63-trigger-focus-ring-width',
-  '--a63-widget-border-color',
-  '--a63-widget-border-style',
-  '--a63-widget-rim-color',
-]
+const KNOWN = ['--a63-choice-switch-thumb-size']
 
 test('finds a root-only token that reads a token another selector redeclares', () => {
   const entries = [
