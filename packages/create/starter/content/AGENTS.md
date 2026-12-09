@@ -3,8 +3,10 @@ from `@atom63/styles`, and long-form content from `@atom63/mdx`.
 
 ## Project
 
-- `pnpm dev` runs the site; `pnpm typecheck`, `pnpm lint` and `pnpm build` must pass before a change is done. `pnpm lint`
-  runs the Atom63 rules; fix what a warning names rather than silencing it.
+- `pnpm dev` runs the site; `pnpm typecheck`, `pnpm check` and `pnpm build` must pass before a change is done. `pnpm check`
+  (`atom63 check`) runs the Atom63 rules on the scripts and stylesheets and checks every `atom63` command in
+  these docs; fix what it names rather than silencing a rule. The agent hooks in `.claude`, `.codex` and
+  `.cursor` run it on each file an agent edits, and the git pre-commit hook runs it on the staged files.
 - Routes live in `src/router.tsx`, pages in `src/pages`, and shared pieces in `src/components`.
   A site page is a child of `siteRoute`, which draws the header and footer; a full-window page,
   such as an AppView, is a child of `rootRoute` and draws no site chrome.

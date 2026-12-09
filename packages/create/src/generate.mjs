@@ -4,7 +4,7 @@
  * repo (the design system packages at their released versions, everything
  * else as the repo pins it).
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -41,6 +41,7 @@ export const kinds = Object.keys(kindLayers)
 
 const atom63Packages = {
   '@atom63/agent': 'packages/agent',
+  '@atom63/cli': 'packages/cli',
   '@atom63/eslint-plugin': 'packages/eslint-plugin',
   '@atom63/mdx': 'packages/mdx',
   '@atom63/styles': 'packages/styles',
@@ -74,6 +75,7 @@ const layerPackages = {
       'tailwind-merge',
     ],
     devDependencies: [
+      '@atom63/cli',
       '@atom63/eslint-plugin',
       '@tailwindcss/vite',
       '@types/react',
@@ -233,8 +235,9 @@ export function planProject({ name, kind = 'site', title = titleFromName(name), 
   const layers = kindLayers[kind]
   for (const layer of layers) {
     for (const { relative, source } of listFiles(path.join(starterRoot, layer))) {
-      // npm drops .gitignore from published packages, so the template stores it as _gitignore.
-      const target = relative === '_gitignore' ? '.gitignore' : relative
+      // npm drops .gitignore from published packages, so the template stores dot files and
+      // folders (_gitignore, _claude/, _githooks/) with an underscore in place of the dot.
+      const target = relative.replace(/^_/, '.')
       files.set(target, fill(readFileSync(source, 'utf8')))
     }
   }
@@ -260,6 +263,9 @@ export function planProject({ name, kind = 'site', title = titleFromName(name), 
       build: 'tsc --noEmit && vite build',
       typecheck: 'tsc --noEmit',
       lint: 'eslint .',
+      check: 'atom63 check',
+      // Turns on .githooks/pre-commit when the project is its own git repository.
+      prepare: 'node .githooks/install.mjs',
       preview: 'vite preview',
     },
     dependencies: pick('dependencies'),
@@ -282,5 +288,7 @@ export function writeProject(directory, files) {
     const target = path.join(directory, relative)
     mkdirSync(path.dirname(target), { recursive: true })
     writeFileSync(target, content)
+    // Git runs a hook only when it is executable.
+    if (relative.startsWith('.githooks/')) chmodSync(target, 0o755)
   }
 }

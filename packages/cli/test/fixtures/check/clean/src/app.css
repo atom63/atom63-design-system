@@ -1,0 +1,6 @@
+.card {
+  --app-gap: var(--a63-spacing-item);
+  color: var(--a63-text-primary);
+  padding: var(--a63-spacing-inset);
+  gap: var(--app-gap);
+}

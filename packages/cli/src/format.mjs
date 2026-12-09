@@ -67,7 +67,10 @@ function manifestText({ commands, errorCodes }) {
   const usage = command =>
     [
       `atom63 ${command.name}`,
-      ...command.args.map(arg => (arg.optional ? `[${arg.name}]` : `<${arg.name}>`)),
+      ...command.args.map(arg => {
+        const name = arg.variadic ? `${arg.name}…` : arg.name
+        return arg.optional ? `[${name}]` : `<${name}>`
+      }),
       ...command.flags.map(
         flag => `[--${flag.name}${flag.type === 'boolean' ? '' : ` <${flag.type}>`}]`
       ),
@@ -77,6 +80,21 @@ function manifestText({ commands, errorCodes }) {
     '',
     'Every command takes --json for a typed { type, data } envelope.',
     `Error codes: ${errorCodes.join(', ')}`,
+  ].join('\n')
+}
+
+function checkReport({ ok, scope, checked, errors, warnings, findings }) {
+  const lines = findings.map(
+    finding =>
+      `${finding.file}:${finding.line}  ${finding.severity}  ${finding.rule}  ${finding.message}`
+  )
+  const counted = `${checked.scripts} script(s), ${checked.stylesheets} stylesheet(s), ${checked.docs} doc(s)`
+  return [
+    ...lines,
+    ...(lines.length > 0 ? [''] : []),
+    ok
+      ? `atom63 check passed (${scope}): ${counted}${warnings > 0 ? `, ${warnings} warning(s)` : ''}.`
+      : `atom63 check failed (${scope}): ${errors} error(s), ${warnings} warning(s) in ${counted}. Fix each one where it is reported; do not silence a rule.`,
   ].join('\n')
 }
 
@@ -298,6 +316,7 @@ const renderers = {
   'spacing.measure': spacingMeasure,
   rules: rulesText,
   manifest: manifestText,
+  'check.report': checkReport,
   error: ({ code, message, suggestions }) =>
     [
       `${message} (${code})`,

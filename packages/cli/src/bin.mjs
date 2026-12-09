@@ -5,9 +5,10 @@
  *   atom63 <command> [args] [--json]
  *   atom63 manifest        every command, argument, flag and response type
  *   atom63 mcp             serve the same commands as MCP tools over stdio
+ *   atom63 hook <tool>     a coding agent's after-edit hook: check the edited files
  *
- * Exit codes: 0 answered, 1 the query failed (unknown component, no match),
- * 2 the command line was wrong. With --json every result, failures included,
+ * Exit codes: 0 answered, 1 the query failed (unknown component, no match)
+ * or `check` found an error, 2 the command line was wrong. With --json every result, failures included,
  * is one envelope on stdout, so a caller parses one stream and branches on
  * `type` and, for errors, `code`.
  */
@@ -93,6 +94,11 @@ export function runCli(argv) {
     // The last argument takes the rest, so `atom63 search date picker` works unquoted.
     chosen.args.forEach((arg, position) => {
       const isLast = position === chosen.args.length - 1
+      if (arg.variadic) {
+        const values = parsed.positionals.slice(position)
+        if (values.length > 0) input[arg.name] = values
+        return
+      }
       const value = isLast
         ? parsed.positionals.slice(position).join(' ')
         : parsed.positionals[position]
@@ -126,16 +132,23 @@ export function runCli(argv) {
       }
     }
 
-    try {
-      const envelope = chosen.run(loadIndex(), input)
-      return {
-        exitCode: 0,
-        json: asJson,
-        output: asJson ? JSON.stringify(envelope, null, 2) : formatEnvelope(envelope),
-      }
-    } catch (error) {
+    const answer = envelope => ({
+      exitCode: chosen.exitCode ? chosen.exitCode(envelope) : 0,
+      json: asJson,
+      output: asJson ? JSON.stringify(envelope, null, 2) : formatEnvelope(envelope),
+    })
+    const failure = error => {
       if (error instanceof AtomError) return fail(error, 1)
       throw error
+    }
+    try {
+      const envelope = chosen.run(loadIndex(), input)
+      // `check` answers asynchronously; the other commands answer at once.
+      return typeof envelope?.then === 'function'
+        ? envelope.then(answer, failure)
+        : answer(envelope)
+    } catch (error) {
+      return failure(error)
     }
   }
 }
@@ -147,8 +160,23 @@ if (invoked === fileURLToPath(import.meta.url) && process.argv[2] === 'mcp') {
   const { serve } = await import('./mcp.mjs')
   const tools = process.env.ATOM63_MCP_TOOLS?.split(',').filter(Boolean)
   serve({ tools })
+} else if (invoked === fileURLToPath(import.meta.url) && process.argv[2] === 'hook') {
+  // An agent's after-edit hook: the payload arrives on stdin (see hook.mjs).
+  const { hookTools, runHook } = await import('./hook.mjs')
+  const tool = process.argv[3]
+  if (!hookTools.includes(tool)) {
+    process.stderr.write(`atom63 hook needs one of: ${hookTools.join(', ')}\n`)
+    process.exitCode = 2
+  } else {
+    let stdin = ''
+    for await (const chunk of process.stdin) stdin += chunk
+    const { exitCode, stdout, stderr } = await runHook(tool, stdin, { commands })
+    process.stdout.write(stdout)
+    process.stderr.write(stderr)
+    process.exitCode = exitCode
+  }
 } else if (invoked === fileURLToPath(import.meta.url)) {
-  const { exitCode, json, output } = runCli(process.argv.slice(2))
+  const { exitCode, json, output } = await runCli(process.argv.slice(2))
   ;(exitCode === 0 || json ? process.stdout : process.stderr).write(`${output}\n`)
   process.exitCode = exitCode
 }

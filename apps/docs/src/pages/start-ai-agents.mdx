@@ -28,6 +28,7 @@ The other commands answer one question each:
 | `atom63 template <id>` | A page or block template's source |
 | `atom63 copy <id> <dir>` | Copies a template and the blocks it uses into the project |
 | `atom63 rules` | The rules for building UI with the system, with their reasons |
+| `atom63 check [paths…]` | Lint, the craft rules on stylesheets and every `atom63` command in the project's docs, in one report; run it before calling work done |
 
 Add `--json` to any command for a typed `{ type, data }` envelope. `atom63 manifest` lists every command, flag and error code, and [CLI and MCP](/docs/cli) is the full reference. The answers come from an index bundled in the package, so queries need no network or build.
 
@@ -50,6 +51,10 @@ pnpm exec atom63 agents >> AGENTS.md
 ```
 
 The rules cover what review keeps catching: take every color, space and radius from `--a63-*` tokens, pass only the prop values a component's contract lists, use the accent for one or two cues per view, and keep the native semantics components render. Run `atom63 rules` to read them.
+
+## Checks after every edit
+
+A project made with `@atom63/create` hands `atom63 check` to the agent. Its `.claude/settings.json`, `.codex/hooks.json` and `.cursor/hooks.json` run `atom63 hook <tool>` after each file edit, which checks the files the agent just wrote and hands any finding back so the agent fixes it in its next step. A git pre-commit hook runs the same check on the staged files, then the type check. Codex asks you to trust a project's hooks once (`/hooks`). Cursor's `afterFileEdit` hook documents no way to answer the agent, so in Cursor the report reaches the hook log and the pre-commit hook rather than the agent's next step.
 
 ## Docs as text
 

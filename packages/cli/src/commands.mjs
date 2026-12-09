@@ -5,9 +5,12 @@
  * Each command names its positional arguments and flags with types, and the
  * envelope `type`s it can return. A command with `writes: true` changes files,
  * so the MCP server, whose tools are read-only, leaves it out. `run` receives the index and the parsed
- * input and returns an envelope, or throws an AtomError.
+ * input and returns an envelope (or a promise of one), or throws an AtomError. A `variadic` argument
+ * takes every remaining argument as a list. `exitCode`, when given, turns an answer into the
+ * process exit code (`check` exits 1 on findings).
  */
 import { agentsBlock } from './agents-md.mjs'
+import { check } from './check.mjs'
 import { api, component, docsPage, example, rules, search, searchKinds, token } from './core.mjs'
 import { spacing } from './ink.mjs'
 import { build, copy, template, templateKinds } from './templates.mjs'
@@ -163,6 +166,34 @@ export const commands = [
     run: (_, { variant }) => ({ type: 'agents.md', data: { markdown: agentsBlock({ variant }) } }),
   },
   {
+    name: 'check',
+    summary:
+      "Check a project on Atom63 before calling work done: the project's ESLint with the Atom63 rules on scripts, the craft rules on stylesheets (undefined --a63-* tokens included), and every `atom63 <command>` in its Markdown against this manifest. One report; exits 1 when anything is an error. Reports only, never fixes.",
+    args: [
+      {
+        name: 'paths',
+        optional: true,
+        variadic: true,
+        description: 'Files or directories to check; the whole project when none are given.',
+      },
+    ],
+    flags: [
+      {
+        name: 'changed',
+        type: 'boolean',
+        description: "Check git's changed and untracked files instead of paths.",
+      },
+      {
+        name: 'staged',
+        type: 'boolean',
+        description: "Check git's staged files (for a pre-commit hook).",
+      },
+    ],
+    returns: ['check.report'],
+    exitCode: envelope => (envelope.data.ok ? 0 : 1),
+    run: (_, { paths, changed, staged }) => check({ paths, changed, staged, commands }),
+  },
+  {
     name: 'manifest',
     summary: 'Every command with its arguments, flags and response types.',
     args: [],
@@ -188,6 +219,11 @@ export const errorCodes = [
   'template.not_found',
   'api.not_found',
   'spacing.unreadable_image',
+  'check.no_git',
+  'check.path_not_found',
+  'check.missing_dependency',
+  'check.lint_failed',
+  'check.path_outside_project',
 ]
 
 /** The self-describing manifest an agent reads once to learn the interface. */
