@@ -1,5 +1,16 @@
 # @atom63/create
 
+## 0.1.0-beta.14
+
+### Minor Changes
+
+- [#655](https://github.com/atom63/atom63-design-system/pull/655) [`147451f`](https://github.com/atom63/atom63-design-system/commit/147451f03a6aabc4be3798cab87eaf1d809f98cf) Thanks [@atom63](https://github.com/atom63)! - Add `atom63 check [paths…]` (`--changed`, `--staged`, `--json`): the project's ESLint with the Atom63 rules, the craft rules on stylesheets (undefined `--a63-*` tokens included) and every `atom63` command in the project's Markdown, in one report with one exit code. It is also an MCP tool and in `atom63 manifest`. `atom63 hook <claude|codex|cursor>` runs it as a coding agent's after-edit hook. Projects from `@atom63/create` add `@atom63/cli`, a `pnpm check` script, Claude Code, Codex and Cursor hooks that run it on each edited file, and a git pre-commit hook (`.githooks`, turned on by `prepare` only when the project is its own git repository with no hooks path set) that runs it on staged files, then the type check.
+
+### Patch Changes
+
+- Updated dependencies [[`147451f`](https://github.com/atom63/atom63-design-system/commit/147451f03a6aabc4be3798cab87eaf1d809f98cf)]:
+  - @atom63/cli@0.1.0-beta.23
+
 ## 0.1.0-beta.13
 
 ### Patch Changes

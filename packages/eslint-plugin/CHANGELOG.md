@@ -1,5 +1,11 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.9
+
+### Patch Changes
+
+- [#657](https://github.com/atom63/atom63-design-system/pull/657) [`5705527`](https://github.com/atom63/atom63-design-system/commit/5705527345b053c10cefc2e6b08530b8cc26ada7) Thanks [@atom63](https://github.com/atom63)! - The rule data knows the `--typography-*-unscaled` tokens that `@atom63/styles` now declares for nested type scales.
+
 ## 0.1.0-beta.8
 
 ### Patch Changes
