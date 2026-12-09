@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2647,
+    "declarations": 2648,
     "uniqueCssVariables": 1269,
     "publicCssVariables": 176
   },
@@ -10540,6 +10540,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": ":root"
+    },
+    {
+      "name": "a63-menu-item-font-size",
+      "cssVar": "--a63-menu-item-font-size",
+      "type": "typography",
+      "value": "var(--a63-control-font-size-sm)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-font-size-sm"],
+      "scope": ":where([data-window-size], [data-a63-type-scale])"
     },
     {
       "name": "a63-menu-item-font-size",

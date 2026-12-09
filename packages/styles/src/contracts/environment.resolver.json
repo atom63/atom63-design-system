@@ -1277,6 +1277,15 @@
           "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] [data-a63-radius]"
         }
       }
+    },
+    "11-control-font-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where([data-window-size], [data-a63-type-scale])",
+          "rederive": "{a63.control.font.size.sm}"
+        }
+      }
     }
   },
   "resolutionOrder": [
@@ -1324,6 +1333,9 @@
     },
     {
       "$ref": "#/sets/10-data-a63-form-factor-phone-radius"
+    },
+    {
+      "$ref": "#/sets/11-control-font-readers"
     }
   ],
   "$extensions": {

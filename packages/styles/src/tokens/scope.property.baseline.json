@@ -29,16 +29,6 @@
     "root": {},
     "levels": [
       {
-        "data-a63-type-scale": "compact"
-      },
-      {}
-    ],
-    "tokens": ["--a63-menu-item-font-size"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
         "data-a63-theme": "aqua",
         "data-a63-mode": "dark"
       },
@@ -70,15 +60,6 @@
       }
     ],
     "tokens": ["--a63-menu-gap", "--a63-menu-popup-padding"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-type-scale": "comfortable"
-      }
-    ],
-    "tokens": ["--a63-menu-item-font-size"]
   },
   {
     "root": {
@@ -143,16 +124,6 @@
     ]
   },
   {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-type-scale": "large"
-      },
-      {}
-    ],
-    "tokens": ["--a63-menu-item-font-size"]
-  },
-  {
     "root": {
       "data-a63-theme": "aqua"
     },
@@ -214,28 +185,6 @@
       }
     ],
     "tokens": ["--a63-menu-highlight-background"]
-  },
-  {
-    "root": {
-      "data-a63-type-scale": "compact"
-    },
-    "levels": [
-      {
-        "data-a63-type-scale": "normal"
-      }
-    ],
-    "tokens": ["--a63-menu-item-font-size"]
-  },
-  {
-    "root": {
-      "data-a63-type-scale": "comfortable"
-    },
-    "levels": [
-      {
-        "data-a63-type-scale": "normal"
-      }
-    ],
-    "tokens": ["--a63-menu-item-font-size"]
   },
   {
     "root": {

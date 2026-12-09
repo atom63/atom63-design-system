@@ -314,4 +314,8 @@
     /* The corner of a phone's grouped-list card (ItemGroup variant="inset"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere. */
     --a63-inset-group-radius: var(--radius-2xl);
   }
+
+  :where([data-window-size], [data-a63-type-scale]) {
+    --a63-menu-item-font-size: var(--a63-control-font-size-sm);
+  }
 }
