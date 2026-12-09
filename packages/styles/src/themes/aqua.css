@@ -191,7 +191,10 @@
 
   [data-a63-theme='aqua'],
   [data-a63-theme='aqua']
-    :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]) {
+    :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ) {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
     --a63-surface-page: var(
         --a63-if-light,
@@ -297,7 +300,11 @@
       );
   }
 
-  [data-a63-theme='aqua'] [data-a63-radius] {
+  [data-a63-theme='aqua']
+    [data-a63-radius]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ) {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-md);
   }

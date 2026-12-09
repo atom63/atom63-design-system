@@ -3,54 +3,10 @@
     "root": {},
     "levels": [
       {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-shadow",
-      "--a63-action-control-shadow-active",
-      "--a63-action-control-shadow-tint"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
         "data-a63-theme": "terminal"
       }
     ],
-    "tokens": [
-      "--a63-action-control-radius",
-      "--a63-action-control-shadow",
-      "--a63-action-control-shadow-active",
-      "--a63-action-control-shadow-flat",
-      "--a63-action-control-text-shadow",
-      "--a63-action-disabled-border",
-      "--a63-control-outline-hover-border",
-      "--a63-control-shadow-flat",
-      "--a63-elevation-4",
-      "--a63-gradient-brand-fade",
-      "--a63-overlay-drag-shadow",
-      "--a63-selected-foreground",
-      "--a63-toggle-radius",
-      "--a63-trigger-radius",
-      "--a63-widget-background-blend",
-      "--a63-widget-background-image",
-      "--a63-widget-border-color",
-      "--a63-widget-foreground",
-      "--a63-widget-rim-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      }
-    ],
-    "tokens": ["--a63-action-control-shadow-tint", "--a63-control-shadow-tint"]
+    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
   },
   {
     "root": {
@@ -62,102 +18,10 @@
       }
     ],
     "tokens": [
-      "--a63-action-control-focus-ring-width",
-      "--a63-action-control-gloss",
-      "--a63-action-control-highlight",
       "--a63-action-control-radius",
-      "--a63-action-control-shadow-flat",
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-choice-focus-ring-width",
-      "--a63-choice-indicator-gloss",
-      "--a63-control-focus-ring-width",
-      "--a63-control-gloss",
-      "--a63-control-highlight",
-      "--a63-control-outline-background",
       "--a63-control-radius",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-elevation-4",
-      "--a63-gradient-brand-fade",
-      "--a63-marker-shadow",
-      "--a63-menu-popup-background",
-      "--a63-menu-popup-gloss",
-      "--a63-overlay-backdrop",
-      "--a63-overlay-drag-shadow",
-      "--a63-overlay-gloss",
-      "--a63-overlay-highlight",
-      "--a63-overlay-highlight-opacity",
-      "--a63-overlay-shadow",
-      "--a63-overlay-texture-blend",
-      "--a63-overlay-texture-image",
-      "--a63-segment-disabled-opacity",
-      "--a63-segment-hover-foreground",
-      "--a63-segment-track-gloss",
-      "--a63-segment-track-shadow",
-      "--a63-surface-backdrop",
-      "--a63-surface-gloss",
-      "--a63-surface-highlight",
-      "--a63-surface-highlight-opacity",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
       "--a63-toggle-radius",
-      "--a63-track-shadow",
-      "--a63-trigger-focus-ring-width",
-      "--a63-trigger-radius",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color",
-      "--a63-weather-divider-color",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow",
-      "--a63-widget-backdrop",
-      "--a63-widget-background-blend",
-      "--a63-widget-background-image",
-      "--a63-widget-rim-backdrop",
-      "--a63-widget-shadow",
-      "--aqua-overlay-drop"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-focus-ring-width",
-      "--a63-action-control-gloss",
-      "--a63-action-control-highlight",
-      "--a63-action-control-shadow-tint",
-      "--a63-choice-focus-ring-width",
-      "--a63-control-focus-ring-width",
-      "--a63-control-highlight",
-      "--a63-control-shadow-tint",
-      "--a63-marker-shadow",
-      "--a63-menu-popup-background",
-      "--a63-menu-popup-gloss",
-      "--a63-overlay-backdrop",
-      "--a63-overlay-gloss",
-      "--a63-overlay-highlight",
-      "--a63-overlay-highlight-opacity",
-      "--a63-segment-disabled-opacity",
-      "--a63-segment-hover-foreground",
-      "--a63-segment-track-gloss",
-      "--a63-segment-track-shadow",
-      "--a63-surface-backdrop",
-      "--a63-surface-gloss",
-      "--a63-surface-highlight",
-      "--a63-surface-highlight-opacity",
-      "--a63-trigger-focus-ring-width",
-      "--a63-widget-backdrop",
-      "--a63-widget-rim-backdrop",
-      "--aqua-overlay-drop"
+      "--a63-trigger-radius"
     ]
   },
   {
@@ -168,27 +32,7 @@
       },
       {}
     ],
-    "tokens": [
-      "--a63-action-control-focus-ring-width",
-      "--a63-action-control-gloss",
-      "--a63-action-control-highlight",
-      "--a63-action-control-radius",
-      "--a63-action-control-shadow",
-      "--a63-action-control-shadow-active",
-      "--a63-action-control-shadow-flat",
-      "--a63-action-control-shadow-tint",
-      "--a63-choice-focus-ring-width",
-      "--a63-control-outline-background",
-      "--a63-elevation-4",
-      "--a63-gradient-brand-fade",
-      "--a63-overlay-drag-shadow",
-      "--a63-toggle-radius",
-      "--a63-trigger-focus-ring-width",
-      "--a63-trigger-radius",
-      "--a63-widget-backdrop",
-      "--a63-widget-background-blend",
-      "--a63-widget-background-image"
-    ]
+    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
   },
   {
     "root": {},
@@ -474,27 +318,7 @@
         "data-a63-theme": "retro"
       }
     ],
-    "tokens": [
-      "--a63-action-control-border-width",
-      "--a63-action-control-focus-ring-width",
-      "--a63-action-control-radius",
-      "--a63-action-control-shadow",
-      "--a63-action-control-shadow-active",
-      "--a63-action-control-shadow-flat",
-      "--a63-action-control-shadow-tint",
-      "--a63-choice-border-width",
-      "--a63-choice-focus-ring-width",
-      "--a63-control-shadow-flat",
-      "--a63-control-shadow-tint",
-      "--a63-segment-border-width",
-      "--a63-toggle-border-width",
-      "--a63-toggle-radius",
-      "--a63-trigger-border-width",
-      "--a63-trigger-focus-ring-width",
-      "--a63-trigger-radius",
-      "--a63-widget-border-style",
-      "--a63-widget-rim-image"
-    ]
+    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
   },
   {
     "root": {
@@ -621,164 +445,9 @@
     ],
     "tokens": [
       "--a63-action-control-radius",
-      "--a63-action-control-shadow-flat",
-      "--a63-action-control-text-shadow",
-      "--a63-action-disabled-border",
-      "--a63-action-neutral",
-      "--a63-action-neutral-foreground",
-      "--a63-border-control",
-      "--a63-border-input",
-      "--a63-border-subtle",
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-control-focus-ring-color",
-      "--a63-control-font-family",
-      "--a63-control-outline-background",
-      "--a63-control-outline-hover-border",
       "--a63-control-radius",
-      "--a63-control-text-shadow",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-elevation-4",
-      "--a63-field-background",
-      "--a63-gradient-brand-fade",
-      "--a63-message-incoming-foreground",
-      "--a63-overlay-drag-shadow",
-      "--a63-overlay-shadow",
-      "--a63-overlay-texture-blend",
-      "--a63-overlay-texture-image",
-      "--a63-segment-foreground",
-      "--a63-segment-selected-foreground",
-      "--a63-segment-track-border",
-      "--a63-selected-foreground",
-      "--a63-selection-track-off",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
-      "--a63-surface-texture-blend",
-      "--a63-surface-texture-image",
-      "--a63-text-primary",
-      "--a63-text-secondary",
-      "--a63-text-tertiary",
-      "--a63-toggle-on-background",
-      "--a63-toggle-on-foreground",
       "--a63-toggle-radius",
-      "--a63-track-shadow",
-      "--a63-trigger-radius",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow",
-      "--a63-widget-background-blend",
-      "--a63-widget-background-image",
-      "--a63-widget-border-color",
-      "--a63-widget-foreground",
-      "--a63-widget-rim-color",
-      "--a63-widget-rim-image",
-      "--a63-widget-shadow",
-      "--terminal-overlay-glow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-border-width",
-      "--a63-action-control-focus-ring-width",
-      "--a63-action-control-shadow",
-      "--a63-action-control-shadow-active",
-      "--a63-action-control-shadow-flat",
-      "--a63-action-control-text-shadow",
-      "--a63-action-disabled-border",
-      "--a63-action-neutral",
-      "--a63-action-neutral-foreground",
-      "--a63-border-control",
-      "--a63-border-input",
-      "--a63-border-subtle",
-      "--a63-choice-border-width",
-      "--a63-choice-focus-ring-width",
-      "--a63-control-focus-ring-color",
-      "--a63-control-font-family",
-      "--a63-control-outline-background",
-      "--a63-control-outline-hover-border",
-      "--a63-control-shadow-flat",
-      "--a63-control-text-shadow",
-      "--a63-field-background",
-      "--a63-gradient-brand-fade",
-      "--a63-message-incoming-foreground",
-      "--a63-overlay-texture-blend",
-      "--a63-overlay-texture-image",
-      "--a63-segment-background",
-      "--a63-segment-border-width",
-      "--a63-segment-foreground",
-      "--a63-segment-selected-foreground",
-      "--a63-segment-track-background",
-      "--a63-segment-track-border",
-      "--a63-selected-foreground",
-      "--a63-selection-track-off",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-surface-texture-blend",
-      "--a63-surface-texture-image",
-      "--a63-text-primary",
-      "--a63-text-secondary",
-      "--a63-text-tertiary",
-      "--a63-toggle-border-width",
-      "--a63-toggle-on-background",
-      "--a63-toggle-on-foreground",
-      "--a63-trigger-border-width",
-      "--a63-trigger-focus-ring-width",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color",
-      "--a63-widget-background-blend",
-      "--a63-widget-background-image",
-      "--a63-widget-border-color",
-      "--a63-widget-border-style",
-      "--a63-widget-foreground",
-      "--a63-widget-rim-color",
-      "--a63-widget-rim-image",
-      "--terminal-overlay-glow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
+      "--a63-trigger-radius"
     ]
   },
   {
@@ -791,87 +460,10 @@
       }
     ],
     "tokens": [
-      "--a63-action-control-border-width",
-      "--a63-action-control-focus-ring-width",
       "--a63-action-control-radius",
-      "--a63-action-control-shadow-flat",
-      "--a63-choice-border-width",
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-choice-focus-ring-width",
-      "--a63-control-border-width",
-      "--a63-control-focus-ring-width",
       "--a63-control-radius",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-elevation-4",
-      "--a63-marker-shadow",
-      "--a63-overlay-border-style",
-      "--a63-overlay-border-width",
-      "--a63-overlay-drag-shadow",
-      "--a63-overlay-shadow",
-      "--a63-segment-border-width",
-      "--a63-surface-border-style",
-      "--a63-surface-border-width",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
-      "--a63-toggle-border-width",
       "--a63-toggle-radius",
-      "--a63-track-shadow",
-      "--a63-trigger-border-width",
-      "--a63-trigger-focus-ring-width",
-      "--a63-trigger-radius",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color",
-      "--a63-weather-divider-color",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow",
-      "--a63-widget-background-color",
-      "--a63-widget-border-style",
-      "--a63-widget-rim-border-color",
-      "--a63-widget-rim-width",
-      "--a63-widget-shadow",
-      "--retro-bevel-drop",
-      "--retro-bevel-drop-lg",
-      "--retro-bevel-drop-md",
-      "--retro-bevel-drop-soft"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "retro"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-border-width",
-      "--a63-action-control-focus-ring-width",
-      "--a63-choice-border-width",
-      "--a63-choice-focus-ring-width",
-      "--a63-control-border-width",
-      "--a63-control-focus-ring-width",
-      "--a63-marker-shadow",
-      "--a63-overlay-border-style",
-      "--a63-overlay-border-width",
-      "--a63-segment-border-width",
-      "--a63-surface-border-style",
-      "--a63-surface-border-width",
-      "--a63-toggle-border-width",
-      "--a63-trigger-border-width",
-      "--a63-trigger-focus-ring-width",
-      "--a63-widget-background-color",
-      "--a63-widget-border-style",
-      "--a63-widget-rim-border-color",
-      "--a63-widget-rim-width",
-      "--retro-bevel-drop",
-      "--retro-bevel-drop-lg",
-      "--retro-bevel-drop-md",
-      "--retro-bevel-drop-soft"
+      "--a63-trigger-radius"
     ]
   },
   {
@@ -896,67 +488,6 @@
       "--a63-weather-background-color",
       "--a63-weather-background-image",
       "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "modern",
-        "data-a63-brand": "violet"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-brand": "violet"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
     ]
   },
   {
@@ -1051,86 +582,6 @@
       "--a63-weather-background-color",
       "--a63-weather-background-image",
       "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "retro"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-border-width",
-      "--a63-choice-border-width",
-      "--a63-control-border-width",
-      "--a63-overlay-border-style",
-      "--a63-overlay-border-width",
-      "--a63-segment-border-width",
-      "--a63-surface-border-style",
-      "--a63-surface-border-width",
-      "--a63-toggle-border-width",
-      "--a63-trigger-border-width",
-      "--a63-widget-background-color",
-      "--a63-widget-border-style",
-      "--a63-widget-rim-border-color",
-      "--a63-widget-rim-width",
-      "--retro-bevel-drop",
-      "--retro-bevel-drop-lg",
-      "--retro-bevel-drop-md",
-      "--retro-bevel-drop-soft"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "retro"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "none"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-brand": "pink"
-    },
-    "levels": [
-      {
-        "data-a63-brand": "auto"
-      },
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-control-focus-ring-color",
-      "--a63-widget-background-color",
-      "--a63-widget-border-color",
-      "--a63-widget-rim-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-brand": "pink"
-    },
-    "levels": [
-      {
-        "data-a63-brand": "auto"
-      },
-      {
-        "data-a63-theme": "aqua"
-      }
-    ],
-    "tokens": [
-      "--a63-control-focus-ring-color",
-      "--a63-widget-background-color",
-      "--a63-widget-border-color",
-      "--a63-widget-rim-color"
     ]
   },
   {
@@ -1285,18 +736,6 @@
     ]
   },
   {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "slate"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
     "root": {},
     "levels": [
       {
@@ -1345,24 +784,7 @@
         "data-a63-theme": "retro"
       }
     ],
-    "tokens": [
-      "--a63-action-control-border-width",
-      "--a63-action-control-focus-ring-width",
-      "--a63-action-control-radius",
-      "--a63-action-control-shadow",
-      "--a63-action-control-shadow-active",
-      "--a63-action-control-shadow-flat",
-      "--a63-choice-border-width",
-      "--a63-choice-focus-ring-width",
-      "--a63-control-shadow-flat",
-      "--a63-segment-border-width",
-      "--a63-toggle-border-width",
-      "--a63-toggle-radius",
-      "--a63-trigger-border-width",
-      "--a63-trigger-focus-ring-width",
-      "--a63-trigger-radius",
-      "--a63-widget-border-style"
-    ]
+    "tokens": ["--a63-action-control-radius", "--a63-toggle-radius", "--a63-trigger-radius"]
   },
   {
     "root": {
@@ -1598,18 +1020,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "retro"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "round"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
       "data-a63-theme": "modern"
     },
     "levels": [
@@ -1684,18 +1094,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "aqua",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": ["--a63-menu-highlight-background", "--a63-surface-recessed", "--a63-surface-sidebar"]
-  },
-  {
-    "root": {
       "data-a63-theme": "aqua"
     },
     "levels": [
@@ -1757,212 +1155,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-mode": "light"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-mode": "dark"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-gloss",
-      "--a63-action-control-highlight",
-      "--a63-action-control-shadow-tint",
-      "--a63-control-highlight",
-      "--a63-control-outline-background",
-      "--a63-control-shadow-tint",
-      "--a63-gradient-brand-fade",
-      "--a63-menu-popup-background",
-      "--a63-menu-popup-gloss",
-      "--a63-overlay-backdrop",
-      "--a63-overlay-gloss",
-      "--a63-overlay-highlight",
-      "--a63-overlay-highlight-opacity",
-      "--a63-overlay-texture-blend",
-      "--a63-overlay-texture-image",
-      "--a63-segment-background",
-      "--a63-segment-disabled-opacity",
-      "--a63-segment-hover-foreground",
-      "--a63-segment-track-background",
-      "--a63-segment-track-gloss",
-      "--a63-segment-track-shadow",
-      "--a63-surface-backdrop",
-      "--a63-surface-gloss",
-      "--a63-surface-highlight",
-      "--a63-surface-highlight-opacity",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-widget-backdrop",
-      "--a63-widget-background-blend",
-      "--a63-widget-background-image",
-      "--a63-widget-rim-image",
-      "--aqua-overlay-drop"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-radius": "none"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-radius": "default"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-mode": "light"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-mode": "dark"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
       "data-window-size": "md"
     },
     "levels": [
@@ -1982,29 +1174,6 @@
       }
     ],
     "tokens": ["--a63-switch-thumb-aspect", "--a63-switch-thumb-size"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "slate"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
-    ]
   },
   {
     "root": {
@@ -2075,12 +1244,7 @@
         "data-a63-theme": "aqua"
       }
     ],
-    "tokens": [
-      "--a63-menu-highlight-background",
-      "--a63-segment-selected-gloss",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar"
-    ]
+    "tokens": ["--a63-menu-highlight-background", "--a63-segment-selected-gloss"]
   },
   {
     "root": {
@@ -2372,35 +1536,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "sage"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "sage"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
       "data-a63-design-language": "ios"
     },
     "levels": [
@@ -2490,48 +1625,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      }
-    ],
-    "tokens": [
-      "--a63-action-control-text-shadow",
-      "--a63-action-disabled-border",
-      "--a63-action-neutral",
-      "--a63-action-neutral-foreground",
-      "--a63-border-control",
-      "--a63-border-input",
-      "--a63-border-subtle",
-      "--a63-control-focus-ring-color",
-      "--a63-control-font-family",
-      "--a63-control-outline-hover-border",
-      "--a63-control-text-shadow",
-      "--a63-field-background",
-      "--a63-message-incoming-foreground",
-      "--a63-segment-foreground",
-      "--a63-segment-hover-foreground",
-      "--a63-segment-selected-foreground",
-      "--a63-segment-track-border",
-      "--a63-selected-foreground",
-      "--a63-selection-track-off",
-      "--a63-surface-texture-blend",
-      "--a63-surface-texture-image",
-      "--a63-text-primary",
-      "--a63-text-secondary",
-      "--a63-text-tertiary",
-      "--a63-toggle-on-background",
-      "--a63-toggle-on-foreground",
-      "--a63-widget-border-color",
-      "--a63-widget-foreground",
-      "--a63-widget-rim-color",
-      "--terminal-overlay-glow"
-    ]
-  },
-  {
-    "root": {
       "data-a63-theme": "modern"
     },
     "levels": [
@@ -2714,130 +1807,6 @@
     },
     "levels": [
       {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "none"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "default"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "sage"
-      },
-      {
-        "data-a63-font": "sans"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "sage"
-      },
-      {
-        "data-a63-font": "mono"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
         "data-a63-mode": "dark"
       },
       {
@@ -2865,34 +1834,6 @@
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "slate"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-radius": "round"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
   },
   {
     "root": {
@@ -2904,13 +1845,7 @@
       },
       {}
     ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected"
-    ]
+    "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
   },
   {
     "root": {
@@ -2976,41 +1911,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "sand"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-surface": "sand"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
       "data-a63-theme": "aqua"
     },
     "levels": [
@@ -3027,44 +1927,6 @@
       "--a63-segment-primary-foreground",
       "--a63-segment-track-background",
       "--a63-segment-track-border"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "aqua"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-sidebar-selected"
     ]
   },
   {
@@ -3111,106 +1973,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "sage"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-radius": "none"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-radius": "subtle"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-background",
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "sage"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "sand"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
       "data-a63-theme": "terminal",
       "data-a63-mode": "dark"
     },
@@ -3239,68 +2001,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "terminal",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "sand"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
       "data-a63-surface": "mauve"
     },
     "levels": [
@@ -3322,18 +2022,6 @@
     },
     "levels": [
       {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "round"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
         "data-a63-surface": "mauve"
       }
     ],
@@ -3342,41 +2030,6 @@
       "--a63-segment-track-background",
       "--a63-segment-track-border",
       "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
     ]
   },
   {
@@ -3391,34 +2044,6 @@
     ],
     "tokens": [
       "--a63-segment-foreground",
-      "--a63-surface-control-hover",
-      "--a63-surface-sidebar-selected"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      }
-    ],
-    "tokens": ["--a63-widget-background-color"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
       "--a63-surface-control-hover",
       "--a63-surface-sidebar-selected"
     ]
@@ -3501,15 +2126,22 @@
       }
     ],
     "tokens": [
+      "--a63-action-control-shadow",
+      "--a63-action-control-shadow-active",
+      "--a63-action-control-shadow-flat",
+      "--a63-action-control-text-shadow",
       "--a63-choice-box-shadow",
       "--a63-choice-box-shadow-checked",
       "--a63-control-shadow",
       "--a63-control-shadow-active",
+      "--a63-control-shadow-flat",
       "--a63-control-text-shadow",
       "--a63-elevation-1",
       "--a63-elevation-2",
       "--a63-elevation-3",
+      "--a63-elevation-4",
       "--a63-field-shadow",
+      "--a63-overlay-drag-shadow",
       "--a63-overlay-shadow",
       "--a63-overlay-texture-image",
       "--a63-segment-foreground",
@@ -3523,6 +2155,8 @@
       "--a63-surface-texture-image",
       "--a63-track-shadow",
       "--a63-weather-border-color",
+      "--a63-widget-background-image",
+      "--a63-widget-foreground",
       "--a63-widget-rim-image",
       "--a63-widget-shadow",
       "--terminal-overlay-glow"
@@ -3540,15 +2174,22 @@
       }
     ],
     "tokens": [
+      "--a63-action-control-shadow",
+      "--a63-action-control-shadow-active",
+      "--a63-action-control-shadow-flat",
+      "--a63-action-control-text-shadow",
       "--a63-choice-box-shadow",
       "--a63-choice-box-shadow-checked",
       "--a63-control-shadow",
       "--a63-control-shadow-active",
+      "--a63-control-shadow-flat",
       "--a63-control-text-shadow",
       "--a63-elevation-1",
       "--a63-elevation-2",
       "--a63-elevation-3",
+      "--a63-elevation-4",
       "--a63-field-shadow",
+      "--a63-overlay-drag-shadow",
       "--a63-overlay-shadow",
       "--a63-overlay-texture-image",
       "--a63-segment-foreground",
@@ -3562,65 +2203,12 @@
       "--a63-surface-texture-image",
       "--a63-track-shadow",
       "--a63-weather-border-color",
+      "--a63-widget-background-image",
+      "--a63-widget-foreground",
       "--a63-widget-rim-image",
       "--a63-widget-shadow",
       "--terminal-overlay-glow"
     ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-mode": "light"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-mode": "dark"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-segment-selected-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "subtle"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
   },
   {
     "root": {
@@ -3645,144 +2233,6 @@
     },
     "levels": [
       {
-        "data-a63-theme": "aqua",
-        "data-a63-mode": "light"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-mode": "dark"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "slate"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-radius": "subtle"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-font": "sans"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
         "data-a63-mode": "dark"
       },
       {
@@ -3804,182 +2254,6 @@
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "retro"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-radius": "none"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-radius": "subtle"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      },
-      {
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": ["--a63-segment-primary-shadow", "--a63-segment-selected-shadow"]
-  },
-  {
-    "root": {
-      "data-a63-font": "pixel"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
   },
   {
     "root": {
@@ -4045,19 +2319,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "terminal",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "slate"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {
       "data-a63-theme": "retro"
     },
     "levels": [
@@ -4106,60 +2367,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-mode": "light"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "terminal"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-mode": "dark"
-      }
-    ],
-    "tokens": [
-      "--a63-control-outline-hover-background",
-      "--a63-segment-selected-background",
-      "--a63-surface-control-hover",
-      "--a63-surface-recessed",
-      "--a63-surface-sidebar",
-      "--a63-surface-sidebar-selected",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "retro"
-      },
-      {}
-    ],
-    "tokens": ["--a63-menu-highlight-background", "--a63-surface-recessed", "--a63-surface-sidebar"]
-  },
-  {
-    "root": {
       "data-a63-mode": "dark"
     },
     "levels": [
@@ -4203,58 +2410,6 @@
       "--a63-segment-selected-foreground",
       "--a63-segment-track-background",
       "--a63-segment-track-border"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-radius": "round"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "mauve"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
     ]
   },
   {
@@ -4315,22 +2470,7 @@
     ]
   },
   {
-    "root": {
-      "data-a63-theme": "retro"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "default"
-      },
-      {}
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern"
-    },
+    "root": {},
     "levels": [
       {
         "data-a63-theme": "terminal",
@@ -4341,32 +2481,44 @@
       }
     ],
     "tokens": [
+      "--a63-action-control-shadow",
+      "--a63-action-control-shadow-active",
+      "--a63-action-control-shadow-flat",
+      "--a63-action-control-text-shadow",
       "--a63-choice-box-shadow",
       "--a63-choice-box-shadow-checked",
       "--a63-control-shadow",
       "--a63-control-shadow-active",
+      "--a63-control-shadow-flat",
       "--a63-control-text-shadow",
       "--a63-elevation-1",
       "--a63-elevation-2",
       "--a63-elevation-3",
+      "--a63-elevation-4",
       "--a63-field-shadow",
+      "--a63-overlay-drag-shadow",
       "--a63-overlay-shadow",
       "--a63-overlay-texture-image",
+      "--a63-segment-foreground",
+      "--a63-segment-primary-background",
+      "--a63-segment-primary-foreground",
       "--a63-segment-primary-shadow",
       "--a63-segment-selected-shadow",
+      "--a63-segment-track-border",
       "--a63-surface-raised-shadow",
       "--a63-surface-shadow",
       "--a63-surface-texture-image",
       "--a63-track-shadow",
       "--a63-weather-border-color",
+      "--a63-widget-background-image",
+      "--a63-widget-foreground",
+      "--a63-widget-rim-image",
       "--a63-widget-shadow",
       "--terminal-overlay-glow"
     ]
   },
   {
-    "root": {
-      "data-a63-theme": "modern"
-    },
+    "root": {},
     "levels": [
       {
         "data-a63-theme": "terminal",
@@ -4377,24 +2529,38 @@
       }
     ],
     "tokens": [
+      "--a63-action-control-shadow",
+      "--a63-action-control-shadow-active",
+      "--a63-action-control-shadow-flat",
+      "--a63-action-control-text-shadow",
       "--a63-choice-box-shadow",
       "--a63-choice-box-shadow-checked",
       "--a63-control-shadow",
       "--a63-control-shadow-active",
+      "--a63-control-shadow-flat",
       "--a63-control-text-shadow",
       "--a63-elevation-1",
       "--a63-elevation-2",
       "--a63-elevation-3",
+      "--a63-elevation-4",
       "--a63-field-shadow",
+      "--a63-overlay-drag-shadow",
       "--a63-overlay-shadow",
       "--a63-overlay-texture-image",
+      "--a63-segment-foreground",
+      "--a63-segment-primary-background",
+      "--a63-segment-primary-foreground",
       "--a63-segment-primary-shadow",
       "--a63-segment-selected-shadow",
+      "--a63-segment-track-border",
       "--a63-surface-raised-shadow",
       "--a63-surface-shadow",
       "--a63-surface-texture-image",
       "--a63-track-shadow",
       "--a63-weather-border-color",
+      "--a63-widget-background-image",
+      "--a63-widget-foreground",
+      "--a63-widget-rim-image",
       "--a63-widget-shadow",
       "--terminal-overlay-glow"
     ]
@@ -4449,88 +2615,6 @@
   },
   {
     "root": {
-      "data-a63-font": "sans"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-brand": "green"
-      },
-      {
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": [
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-control-shadow",
-      "--a63-control-shadow-active",
-      "--a63-control-text-shadow",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-field-shadow",
-      "--a63-overlay-shadow",
-      "--a63-overlay-texture-image",
-      "--a63-segment-foreground",
-      "--a63-segment-primary-background",
-      "--a63-segment-primary-foreground",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-segment-track-border",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
-      "--a63-surface-texture-image",
-      "--a63-track-shadow",
-      "--a63-weather-border-color",
-      "--a63-widget-rim-image",
-      "--a63-widget-shadow",
-      "--terminal-overlay-glow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-font": "sans"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-brand": "green"
-      },
-      {
-        "data-a63-brand": "blue"
-      }
-    ],
-    "tokens": [
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-control-shadow",
-      "--a63-control-shadow-active",
-      "--a63-control-text-shadow",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-field-shadow",
-      "--a63-overlay-shadow",
-      "--a63-overlay-texture-image",
-      "--a63-segment-foreground",
-      "--a63-segment-primary-background",
-      "--a63-segment-primary-foreground",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-segment-track-border",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
-      "--a63-surface-texture-image",
-      "--a63-track-shadow",
-      "--a63-weather-border-color",
-      "--a63-widget-rim-image",
-      "--a63-widget-shadow",
-      "--terminal-overlay-glow"
-    ]
-  },
-  {
-    "root": {
       "data-a63-font": "pixel"
     },
     "levels": [
@@ -4575,88 +2659,6 @@
       "--a63-segment-track-background",
       "--a63-segment-track-border",
       "--a63-widget-rim-image"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-font": "pixel"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-brand": "green"
-      },
-      {
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": [
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-control-shadow",
-      "--a63-control-shadow-active",
-      "--a63-control-text-shadow",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-field-shadow",
-      "--a63-overlay-shadow",
-      "--a63-overlay-texture-image",
-      "--a63-segment-foreground",
-      "--a63-segment-primary-background",
-      "--a63-segment-primary-foreground",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-segment-track-border",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
-      "--a63-surface-texture-image",
-      "--a63-track-shadow",
-      "--a63-weather-border-color",
-      "--a63-widget-rim-image",
-      "--a63-widget-shadow",
-      "--terminal-overlay-glow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-font": "pixel"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-brand": "green"
-      },
-      {
-        "data-a63-brand": "blue"
-      }
-    ],
-    "tokens": [
-      "--a63-choice-box-shadow",
-      "--a63-choice-box-shadow-checked",
-      "--a63-control-shadow",
-      "--a63-control-shadow-active",
-      "--a63-control-text-shadow",
-      "--a63-elevation-1",
-      "--a63-elevation-2",
-      "--a63-elevation-3",
-      "--a63-field-shadow",
-      "--a63-overlay-shadow",
-      "--a63-overlay-texture-image",
-      "--a63-segment-foreground",
-      "--a63-segment-primary-background",
-      "--a63-segment-primary-foreground",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-segment-track-border",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
-      "--a63-surface-texture-image",
-      "--a63-track-shadow",
-      "--a63-weather-border-color",
-      "--a63-widget-rim-image",
-      "--a63-widget-shadow",
-      "--terminal-overlay-glow"
     ]
   },
   {
@@ -4696,28 +2698,6 @@
       }
     ],
     "tokens": ["--a63-segment-selected-foreground"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "olive"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
-    ]
   },
   {
     "root": {},
@@ -4816,76 +2796,6 @@
     },
     "levels": [
       {
-        "data-a63-theme": "modern",
-        "data-a63-brand": "auto"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-brand": "orange"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-brand": "auto"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "retro",
-        "data-a63-brand": "orange"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
         "data-a63-surface": "sand"
       }
     ],
@@ -4899,67 +2809,6 @@
       "--a63-segment-track-background",
       "--a63-segment-track-border"
     ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern",
-        "data-a63-surface": "sand"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "sand"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      }
-    ],
-    "tokens": ["--a63-widget-background-color"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua",
-      "data-a63-mode": "dark"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      }
-    ],
-    "tokens": ["--a63-menu-highlight-background"]
   },
   {
     "root": {
@@ -5029,73 +2878,6 @@
         "data-a63-theme": "terminal"
       },
       {
-        "data-a63-theme": "modern"
-      },
-      {
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "aqua"
-      },
-      {
-        "data-a63-brand": "rose"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-selected-background",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-weather-background-color",
-      "--a63-weather-background-image",
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
         "data-a63-mode": "dark"
       },
       {
@@ -5136,54 +2918,6 @@
   },
   {
     "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "slate"
-      },
-      {
-        "data-a63-radius": "none"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-surface": "slate"
-      },
-      {
-        "data-a63-radius": "default"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-surface-page",
-      "--a63-surface-panel",
-      "--a63-toggle-on-foreground",
-      "--a63-weather-background-image",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
       "data-a63-form-factor": "phone"
     },
     "levels": [
@@ -5193,37 +2927,6 @@
       {}
     ],
     "tokens": ["--a63-control-font-size-secondary"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "retro"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "aqua",
-        "data-a63-radius": "subtle"
-      }
-    ],
-    "tokens": ["--a63-control-radius"]
-  },
-  {
-    "root": {
-      "data-a63-surface": "sage"
-    },
-    "levels": [
-      {
-        "data-a63-surface": "gray"
-      },
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": [
-      "--a63-widget-background-color",
-      "--a63-widget-border-color",
-      "--a63-widget-foreground",
-      "--a63-widget-rim-color"
-    ]
   },
   {
     "root": {
@@ -5375,167 +3078,6 @@
     },
     "levels": [
       {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "modern"
-      }
-    ],
-    "tokens": ["--a63-surface-recessed", "--a63-surface-sidebar"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "retro"
-      }
-    ],
-    "tokens": ["--a63-surface-recessed", "--a63-surface-sidebar"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      },
-      {
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "modern"
-      },
-      {
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-surface": "gray"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-design-language": "web"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern"
-    },
-    "levels": [
-      {
         "data-a63-theme": "terminal",
         "data-a63-mode": "dark"
       },
@@ -5544,42 +3086,6 @@
       }
     ],
     "tokens": ["--a63-surface-control-hover", "--a63-surface-sidebar-selected"]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-mode": "light"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "aqua"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-mode": "dark"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-segment-gloss",
-      "--a63-segment-primary-shadow",
-      "--a63-segment-selected-shadow",
-      "--a63-weather-border-color"
-    ]
   },
   {
     "root": {
@@ -5614,22 +3120,6 @@
       "--a63-surface-control-hover",
       "--a63-surface-sidebar-selected"
     ]
-  },
-  {
-    "root": {
-      "data-a63-design-language": "web"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal",
-        "data-a63-mode": "dark"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-surface": "olive"
-      }
-    ],
-    "tokens": ["--a63-segment-selected-background"]
   },
   {
     "root": {
@@ -5693,46 +3183,6 @@
       "--a63-widget-border-color",
       "--a63-widget-foreground",
       "--a63-widget-rim-color"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-brand": "auto"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
-    ]
-  },
-  {
-    "root": {
-      "data-a63-theme": "modern"
-    },
-    "levels": [
-      {
-        "data-a63-theme": "terminal"
-      },
-      {
-        "data-a63-theme": "retro",
-        "data-a63-brand": "orange"
-      }
-    ],
-    "tokens": [
-      "--a63-weather-divider-color",
-      "--a63-weather-foreground",
-      "--a63-weather-muted-foreground",
-      "--a63-weather-text-shadow"
     ]
   },
   {

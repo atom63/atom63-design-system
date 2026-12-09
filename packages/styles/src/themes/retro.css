@@ -109,7 +109,11 @@
       );
   }
 
-  [data-a63-theme='retro'] [data-a63-radius] {
+  [data-a63-theme='retro']
+    [data-a63-radius]:not(
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) *
+    ) {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-sm);
   }

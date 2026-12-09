@@ -94,7 +94,11 @@
   }
 
   [data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']),
-  [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']) {
+  [data-a63-theme='terminal']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ) {
     /* Darker phosphor ink on paper — pure brand-500 fails AA on near-white page. */
     --a63-text-primary: color-mix(in oklch, var(--a63-action-primary) 70%, black);
     --a63-text-secondary: color-mix(in oklch, var(--a63-action-primary) 52%, black);
@@ -155,7 +159,11 @@
   }
 
   [data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']),
-  [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']) {
+  [data-a63-theme='terminal']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ) {
     /* Opaque phosphor text — translucent secondary failed AA against the page. */
     --a63-text-primary: color-mix(in oklch, var(--a63-action-primary) 62%, white);
     /* Text mixes read the brand-as-text token; the primary fill is too dark here. It lightens toward brand 50 by three tenths of --a63-surface-tint, so it stays a 1.3 step above tertiary, which lightens toward brand 100. */
@@ -231,7 +239,10 @@
 
   [data-a63-theme='terminal'],
   [data-a63-theme='terminal']
-    :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]) {
+    :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not(
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ) {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
     --a63-text-primary: var(
         --a63-if-light,
@@ -382,7 +393,11 @@
       var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 72%, white));
   }
 
-  [data-a63-theme='terminal'] [data-a63-radius] {
+  [data-a63-theme='terminal']
+    [data-a63-radius]:not(
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ) {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-sm);
   }
