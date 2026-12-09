@@ -520,20 +520,20 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
 | N2 组件轴 | B：语义轴，各适配层映射 | B（2026-10-10 确认） |
 | N3 语义角色命名 | A：shadcn 原名加同语法扩展 | A（2026-10-10 确认） |
 | N4 公开的轴 | B：mode、brand、radius、density | B（2026-10-10 确认） |
-| N5 使用方门禁 | A：`@shadcn/lint` 加 Atom63 规则，先做实验 | |
-| N6 Tailwind 锁定 | A：完全锁定，留显式逃生口 | |
-| N7 评测 | B：两层评测，结果公开 | |
+| N5 使用方门禁 | A：`@shadcn/lint` 加 Atom63 规则，先做实验 | 改为自研：`@atom63/eslint-plugin` 加 `atom63 check` 命令，starter 带 agent hook 和 pre-commit（2026-12-08，见 DECISIONS.md） |
+| N6 Tailwind 锁定 | A：完全锁定，留显式逃生口 | A（2026-12-08） |
+| N7 评测 | B：两层评测，结果公开 | B，先做门禁层（2026-12-08） |
 | N8 iOS | B：按需拉动，公开 style | B（2026-10-20 确认） |
 | N9 Figma 结构 | B：Primitive → Alias → Semantic 三层，重新生成 | B（2026-10-10 确认） |
 | N10 Figma 同步 | B：单向，引擎只留一份 | B（2026-10-10 确认；2026-10-20 补充入口分工） |
 | N11 开源分发 | B：F1 和 F2 之后 | B（2026-10-10 确认）；2026-11-24 由 ADR 0009 取代：F5a 和 F1 并行，F5b 在 F1 之后（2026-11-25 YZ 确认） |
-| N12 pattern 包 | B：保持 beta | |
+| N12 pattern 包 | B：保持 beta | B（2026-12-08） |
 | N13 字体角色 | B：HIG 字体角色做语义层 | B（2026-10-10 确认） |
-| N14 图标命名 | B：语义图标注册表 | |
-| N15a 使用方证据 | A，F2 后补 B | |
-| N15b 两个脚手架 | A：统一用 `@atom63/create` | |
-| N15c GitHub Packages 包 | A：标 private | |
-| N15d OS63 别名与重复工具 | A：迁移后删除 | |
+| N14 图标命名 | B：语义图标注册表 | B（2026-12-08） |
+| N15a 使用方证据 | A，F2 后补 B | A，F2 后补 B（2026-12-08） |
+| N15b 两个脚手架 | A：统一用 `@atom63/create` | A（2026-12-08） |
+| N15c GitHub Packages 包 | A：标 private | A（2026-12-08） |
+| N15d OS63 别名与重复工具 | A：迁移后删除 | A（2026-12-08） |
 
 ## Outcomes and open questions (lead-harness runs)
 
