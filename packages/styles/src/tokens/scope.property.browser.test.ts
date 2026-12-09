@@ -46,8 +46,8 @@ type Pinned = { root: Settings; levels: Settings[]; tokens: string[] }
 const PINNED = baseline as Pinned[]
 /** The baseline file, pinned: any change to it must change these in the same commit.
  * sha256 of the entries as `{root, levels, tokens (sorted)}` JSON lines, sorted. */
-const BASELINE_ENTRIES = 382
-const BASELINE_SHA256 = '7f092ef3ac962d0916cade18c94750b6c2003ee2f54564582470b92f15e947f8'
+const BASELINE_ENTRIES = 6
+const BASELINE_SHA256 = 'd4193c620b9af87f1c52ac093ba2161af4c08644390c0c030591832f8b1d9f64'
 
 const TOKENS = [...new Set(manifest.entries.map(entry => entry.cssVar))].sort()
 

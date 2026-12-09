@@ -5,8 +5,13 @@
  */
 /* Cascade layers: Tailwind's, then Atom63's token and theme layers. Token and
    theme declarations live in a63.tokens and a63.themes, so a consumer's own
-   unlayered override (`:root { --a63-action-primary: … }`) always wins,
-   whatever the load order. Every generated token file repeats this line. */
+   unlayered override on :root or on a scope element
+   (`:root { --a63-action-primary: … }`) wins there, whatever the load order.
+   A :root override does not reach into a nested theme or colour scope (an
+   element that sets data-a63-theme, -brand, -surface or -mode, or .light /
+   .dark): the scope declares the colour tokens again from its own settings,
+   so the override has to name that scope too (`:root, [data-a63-theme] { … }`).
+   Every generated token file repeats the @layer line. */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 
 @import './tokens/index.css';

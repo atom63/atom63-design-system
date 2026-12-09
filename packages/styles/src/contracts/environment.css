@@ -172,9 +172,25 @@
     --a63-row-min-size: var(--a63-control-min-size);
   }
 
+  :where([data-window-size], [data-a63-type-scale]) {
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-xs-font-size);
+    --a63-control-font-size-md: var(--typography-sm-font-size);
+    --a63-control-font-size-lg: var(--typography-base-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+  }
+
   :is([data-a63-design-language='ios'], [data-design-language='ios']),
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
-    :is([data-a63-density], [data-density]) {
+    :where(
+      :is([data-a63-density], [data-density]):not(
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web']),
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web'])
+          *
+      )
+    ) {
     --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
     --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
     --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 11), 1px);
@@ -185,12 +201,6 @@
     --a63-control-padding-inline-md: var(--a63-space-4);
     --a63-control-padding-inline-lg: var(--a63-space-5);
     --a63-control-padding-inline-xl: var(--a63-space-6);
-    --a63-control-font-weight: 600;
-    --a63-control-font-size-xs: var(--typography-xs-font-size);
-    --a63-control-font-size-sm: var(--typography-sm-font-size);
-    --a63-control-font-size-md: var(--typography-base-font-size);
-    --a63-control-font-size-lg: var(--typography-lg-font-size);
-    --a63-control-font-size-xl: var(--typography-lg-font-size);
     --a63-control-icon-size-xs: 0.875rem;
     --a63-control-icon-size-sm: 1rem;
     --a63-control-icon-size-md: 1.125rem;
@@ -208,44 +218,108 @@
     --a63-switch-thumb-size: 1.375rem;
   }
 
+  :is([data-a63-design-language='ios'], [data-design-language='ios']),
+  :is([data-a63-design-language='ios'], [data-design-language='ios'])
+    :where(
+      :is([data-a63-density], [data-density]):not(
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web']),
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web'])
+          *
+      )
+    ),
+  :is([data-a63-design-language='ios'], [data-design-language='ios'])
+    :where(
+      :is([data-window-size], [data-a63-type-scale]):not(
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web']),
+        :is([data-a63-design-language='ios'], [data-design-language='ios'])
+          :is([data-a63-design-language='web'], [data-design-language='web'])
+          *
+      )
+    ) {
+    --a63-control-font-weight: 600;
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-sm-font-size);
+    --a63-control-font-size-md: var(--typography-base-font-size);
+    --a63-control-font-size-lg: var(--typography-lg-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+  }
+
+  :is([data-a63-design-language='ios'], [data-design-language='ios'])
+    :where([data-a63-design-language='web'], [data-design-language='web']) {
+    --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 6), 1px);
+    --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 7), 1px);
+    --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 8), 1px);
+    --a63-control-height-lg: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
+    --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
+    --a63-control-padding-inline-xs: var(--a63-space-2);
+    --a63-control-padding-inline-sm: var(--a63-space-2_5);
+    --a63-control-padding-inline-md: var(--a63-space-3);
+    --a63-control-padding-inline-lg: var(--a63-space-3_5);
+    --a63-control-padding-inline-xl: var(--a63-space-4);
+    --a63-control-font-weight: var(--font-weight-medium, 500);
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-xs-font-size);
+    --a63-control-font-size-md: var(--typography-sm-font-size);
+    --a63-control-font-size-lg: var(--typography-base-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    --a63-control-icon-size-xs: 0.75rem;
+    --a63-control-icon-size-sm: 0.875rem;
+    --a63-control-icon-size-md: 1rem;
+    --a63-control-icon-size-lg: 1.125rem;
+    --a63-control-icon-size-xl: 1.25rem;
+    --a63-control-feedback-ease: var(--a63-motion-ease-standard);
+    --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
+    --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
+    --a63-switch-thumb-size: 1rem;
+  }
+
   [data-a63-form-factor='phone'],
-  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]) {
+  [data-a63-form-factor='phone'] [data-window-size] {
     /* The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:
           body 17 (base), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),
           title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the
           scale in order. Complete, so the phone scope wins over the viewport and window steps. */
-    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-    --typography-xs-font-size: calc(13px * var(--typography-scale, 1));
-    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-    --typography-sm-font-size: calc(15px * var(--typography-scale, 1));
-    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-    --typography-base-font-size: calc(17px * var(--typography-scale, 1));
-    --typography-base-line-height: calc(22px * var(--typography-scale, 1));
-    --typography-lg-font-size: calc(18px * var(--typography-scale, 1));
-    --typography-lg-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-xl-font-size: calc(19px * var(--typography-scale, 1));
-    --typography-xl-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-2xl-font-size: calc(20px * var(--typography-scale, 1));
-    --typography-2xl-line-height: calc(25px * var(--typography-scale, 1));
-    --typography-3xl-font-size: calc(22px * var(--typography-scale, 1));
-    --typography-3xl-line-height: calc(28px * var(--typography-scale, 1));
-    --typography-4xl-font-size: calc(25px * var(--typography-scale, 1));
-    --typography-4xl-line-height: calc(31px * var(--typography-scale, 1));
-    --typography-5xl-font-size: calc(28px * var(--typography-scale, 1));
-    --typography-5xl-line-height: calc(34px * var(--typography-scale, 1));
-    --typography-6xl-font-size: calc(34px * var(--typography-scale, 1));
-    --typography-6xl-line-height: calc(41px * var(--typography-scale, 1));
-    --typography-7xl-font-size: calc(36px * var(--typography-scale, 1));
-    --typography-7xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-8xl-font-size: calc(39px * var(--typography-scale, 1));
-    --typography-8xl-line-height: calc(49px * var(--typography-scale, 1));
-    --typography-9xl-font-size: calc(44px * var(--typography-scale, 1));
-    --typography-9xl-line-height: calc(55px * var(--typography-scale, 1));
-    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
+    --typography-2xs-font-size-unscaled: 11px;
+    --typography-2xs-line-height-unscaled: 13px;
+    --typography-xs-font-size-unscaled: 13px;
+    --typography-xs-line-height-unscaled: 18px;
+    --typography-sm-font-size-unscaled: 15px;
+    --typography-sm-line-height-unscaled: 20px;
+    --typography-base-font-size-unscaled: 17px;
+    --typography-base-line-height-unscaled: 22px;
+    --typography-lg-font-size-unscaled: 18px;
+    --typography-lg-line-height-unscaled: 24px;
+    --typography-xl-font-size-unscaled: 19px;
+    --typography-xl-line-height-unscaled: 24px;
+    --typography-2xl-font-size-unscaled: 20px;
+    --typography-2xl-line-height-unscaled: 25px;
+    --typography-3xl-font-size-unscaled: 22px;
+    --typography-3xl-line-height-unscaled: 28px;
+    --typography-4xl-font-size-unscaled: 25px;
+    --typography-4xl-line-height-unscaled: 31px;
+    --typography-5xl-font-size-unscaled: 28px;
+    --typography-5xl-line-height-unscaled: 34px;
+    --typography-6xl-font-size-unscaled: 34px;
+    --typography-6xl-line-height-unscaled: 41px;
+    --typography-7xl-font-size-unscaled: 36px;
+    --typography-7xl-line-height-unscaled: 44px;
+    --typography-8xl-font-size-unscaled: 39px;
+    --typography-8xl-line-height-unscaled: 49px;
+    --typography-9xl-font-size-unscaled: 44px;
+    --typography-9xl-line-height-unscaled: 55px;
+    --typography-10xl-font-size-unscaled: 40px;
+    --typography-10xl-line-height-unscaled: 44px;
+    --typography-11xl-font-size-unscaled: 56px;
+    --typography-11xl-line-height-unscaled: 60px;
+  }
+
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
+  [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language]) {
     /* Controls on a phone: the iOS height ramp (36/40/44/48/52), and every standard control label
           at body size (17), as iOS sets buttons, rows, fields and menus. xs stays at footnote size
           for badges, shortcuts and initials. Weight and press feedback stay with the design language. */
@@ -259,15 +333,6 @@
     --a63-control-padding-inline-md: var(--a63-space-4);
     --a63-control-padding-inline-lg: var(--a63-space-5);
     --a63-control-padding-inline-xl: var(--a63-space-6);
-    --a63-control-font-size-xs: var(--typography-xs-font-size);
-    --a63-control-font-size-sm: var(--typography-base-font-size);
-    --a63-control-font-size-md: var(--typography-base-font-size);
-    --a63-control-font-size-lg: var(--typography-base-font-size);
-    --a63-control-font-size-xl: var(--typography-lg-font-size);
-    /* The secondary line under a title or label (an Item, Field or Form description, a Frame or
-          ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared
-          only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged. */
-    --a63-control-font-size-secondary: var(--typography-sm-font-size);
     --a63-control-icon-size-xs: 0.875rem;
     --a63-control-icon-size-sm: 1rem;
     --a63-control-icon-size-md: 1.125rem;
@@ -281,9 +346,55 @@
     --a63-switch-thumb-aspect: 1.6;
     /* The row of a phone's grouped list (ItemGroup variant="inset", default and sm rows): 52px tall, as iOS 26 Settings and a 3x reference capture both measure (51-52pt). Declared only here; the Item recipe falls back to its control-height floor elsewhere. */
     --a63-inset-row-min-size: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
-    /* The corner of a phone's grouped-list card (ItemGroup variant="inset"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere. */
-    --a63-inset-group-radius: var(--radius-2xl);
     /* The phone page gutter: 16px, the iOS layout margin of a compact-width screen. */
     --a63-page-gutter: var(--a63-space-4);
+  }
+
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
+  [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]),
+  [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language]) {
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-base-font-size);
+    --a63-control-font-size-md: var(--typography-base-font-size);
+    --a63-control-font-size-lg: var(--typography-base-font-size);
+    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    /* The secondary line under a title or label (an Item, Field or Form description, a Frame or
+          ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared
+          only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged. */
+    --a63-control-font-size-secondary: var(--typography-sm-font-size);
+  }
+
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] [data-a63-radius] {
+    /* The corner of a phone's grouped-list card (ItemGroup variant="inset"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere. */
+    --a63-inset-group-radius: var(--radius-2xl);
+  }
+
+  :where(
+    [data-window-size],
+    [data-a63-type-scale],
+    [data-a63-design-language],
+    [data-design-language],
+    [data-a63-form-factor],
+    [data-a63-density],
+    [data-density]
+  ) {
+    --a63-menu-item-font-size: var(--a63-control-font-size-sm);
+  }
+
+  :where([data-a63-design-language], [data-design-language]) {
+    --a63-choice-feedback-ease: var(--a63-control-feedback-ease);
+    --a63-trigger-feedback-ease: var(--a63-control-feedback-ease);
+  }
+
+  :where(
+    [data-a63-design-language],
+    [data-design-language],
+    [data-a63-form-factor],
+    [data-a63-density],
+    [data-density]
+  ) {
+    --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
   }
 }

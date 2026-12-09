@@ -27,7 +27,7 @@
  * and the menu collapses to a flat, flush list: no inter-item gap and no popup
  * inset, so highlighted rows span edge-to-edge — the dense CRT / Win98 menu.
  * At every other radius scale (subtle/default/round), the inset/gapped rhythm is
- * restored for rounded highlights.
+ * restored for rounded highlights, also on a radius scope nested in a 'none' one.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @import './menu.native.css' layer(a63.tokens);
@@ -59,7 +59,17 @@
     --a63-menu-disabled-opacity: 0.56;
   }
 
-  [data-a63-radius='none'] {
+  [data-a63-radius]:not([data-a63-radius='none']) {
+    --a63-menu-gap: var(--a63-space-0_5);
+    --a63-menu-popup-padding: var(--a63-space-1);
+  }
+
+  [data-a63-radius='none'],
+  [data-a63-radius='none']
+    :is([data-a63-density], [data-density]):not(
+      [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']),
+      [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) *
+    ) {
     --a63-menu-gap: 0;
     --a63-menu-item-radius: 0;
     --a63-menu-popup-padding: 0;

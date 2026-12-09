@@ -61,6 +61,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 **Design language** — *component sizing & interaction feedback only; never color or shape.*
 - ✅ control sizing — `--a63-control-height-*`, `--a63-control-padding-inline-*`, `--a63-control-font-size-*`, `--a63-control-font-weight`
 - ✅ interaction feedback — `--a63-control-press-transform`, `--a63-control-feedback-ease`
+- ✅ nested scopes — a nested `ios` scope takes the iOS sizes and feedback, and a nested `web` scope inside `ios` declares the web values again (a generated `restore` rule in `contracts/environment.css`). A phone scope wins over iOS wherever both apply, at the root or nested
 - 🔲 android / desktop recipes (only web + ios today — deferred until a second design language ships)
 
 **Mode** — *luminance.*
@@ -70,12 +71,13 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 - ✅ control / field / overlay material — gloss, shadow, bevel, texture under `[data-a63-theme]`
 - ✅ foundation blur scale — `--blur-*` in `tokens/foundation/effects.css` (Tailwind re-references)
 - ✅ theme files — `themes/*.css`: `modern`, `aqua`, `terminal`, `retro`
+- ✅ nested scopes — every `[data-a63-theme]` scope first declares again, with its default, each token that differs by theme (`tokens/theme-scope.css`, generated), and a theme's rules for scopes below it stop at a nested theme, so a theme nested in another starts from the defaults. A theme re-entered through another (`modern > terminal > modern`) is the known gap (choice C6 in [scope-invariants.md](./audits/scope-invariants.md))
 - 🟡 richer per-theme semantic re-skins — aqua/terminal surface rewrites exist; deeper polish is product backlog (architecture OK). Press shadows covered on all four skins. Contract shared-scale drift: [foundation-value-drift.md](./foundation-value-drift.md).
 
 **Brand** — *primary/accent color ramp; only primary switches, status colors stay semantic.*
 - ✅ brand ramp — `--a63-brand-50 … --a63-brand-950` (`auto` falls back to blue until wallpaper-derived `--color-auto-*` fills in)
 - ✅ primary action — `--a63-action-primary`, `-hover`, `-foreground`, `--a63-brand-text` (in `tokens/brand-action.css`, on `:root` and `[data-a63-brand]`)
-- ✅ brand-derived roles — `--a63-focus-ring`, `--a63-text-accent`, `--a63-selected-accent-*`, `--a63-choice-card-checked-*` and the tinted surfaces and borders (in `tokens/semantics.css`, per mode). A nested `[data-a63-brand]` or `[data-a63-surface]` scope without a mode re-declares them, keyed to the nearest mode scope through the `--a63-if-light` / `--a63-if-dark` switch, so a brand-only or surface-only `UIProvider` recolors them too.
+- ✅ brand-derived roles — `--a63-focus-ring`, `--a63-text-accent`, `--a63-selected-accent-*`, `--a63-choice-card-checked-*` and the tinted surfaces and borders (in `tokens/semantics.css`, per mode). A nested `[data-a63-brand]` or `[data-a63-surface]` scope without a mode re-declares them, keyed to the nearest mode scope through the `--a63-if-light` / `--a63-if-dark` switch, so a brand-only or surface-only `UIProvider` recolors them too. The `:root` tokens that read them (widget fills, elevation, control shadows) are declared again on every brand, surface and mode scope (`tokens/theme-scope.css`), and each theme's own values are declared again on those scopes inside it.
 
 **Input** — *pointer ergonomics.*
 - ✅ touch target — `--a63-control-min-target`
@@ -123,6 +125,13 @@ Status: ✅ built · 🟡 partial · 🔲 planned
   a resolved value. So brand-derived tokens (`--a63-action-primary`, etc.) are
   declared on `:root, [data-a63-brand]` — not only `:root` — or they'd freeze to
   the base ramp. Apply the same rule when building the surface-tint axis.
+  `scope.property.browser.test.ts` checks it for every axis; the causes it found
+  and the ones left are in [scope-invariants.md](./audits/scope-invariants.md).
+- **Overrides follow the scopes.** A consumer's unlayered override wins on the
+  element it is declared on: `:root`, or a scope element. A `:root` override does
+  not reach into a nested theme or colour scope (theme, brand, surface, mode,
+  `.light` / `.dark`), because the scope declares the colour tokens again; name
+  the scope in the override to reach it (`:root, [data-a63-theme] { … }`).
 
 ## Naming note
 

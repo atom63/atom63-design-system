@@ -20,6 +20,7 @@ import s13 from '../../../packages/styles/src/tokens/radius.resolver.json' with 
 import s14 from '../../../packages/styles/src/tokens/semantics.resolver.json' with { type: 'json' }
 import s15 from '../../../packages/styles/src/tokens/space.tokens.json' with { type: 'json' }
 import s16 from '../../../packages/styles/src/tokens/surface.resolver.json' with { type: 'json' }
+import themeScope from '../../../packages/styles/src/tokens/theme-scope.resolver.json' with { type: 'json' }
 import s17 from '../../../packages/styles/src/tokens/type-roles.resolver.json' with { type: 'json' }
 import s18 from '../../../packages/styles/src/tokens/type-scale.resolver.json' with { type: 'json' }
 import s19 from '../../../packages/styles/src/contracts/action.tokens.json' with { type: 'json' }
@@ -62,6 +63,7 @@ export const sources = [
   ['tokens/semantics.resolver.json', s14],
   ['tokens/space.tokens.json', s15],
   ['tokens/surface.resolver.json', s16],
+  ['tokens/theme-scope.resolver.json', themeScope],
   ['tokens/type-roles.resolver.json', s17],
   ['tokens/type-scale.resolver.json', s18],
   ['contracts/action.tokens.json', s19],

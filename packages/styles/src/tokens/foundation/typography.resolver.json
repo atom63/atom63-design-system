@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Typography — responsive type scale.\n\nEvery size and line height is multiplied by --typography-scale (1 when unset;\nset by [data-a63-type-scale] and the .text-scale-* classes). The Viewport\nmodifier holds the three steps: xs (the base values), sm (640px+ / tablet\nportrait) and md (768px+ / tablet landscape and up). Each step is written twice,\nfrom the same values: as a min-width @media breakpoint on :root that declares\nonly what changes from the step before, and as a complete [data-window-size]\nrule (md also covers lg and xl) for windowed layouts. The window rules come\nlast, so on an element that matches both, the window size wins.\n\nA [data-a63-type-scale] scope gets every step again, complete, under the same\nbreakpoints (and inside a window), so a nested scale recomputes the sizes\ninstead of inheriting the ones :root resolved with its own multiplier.",
+  "description": "Typography — responsive type scale.\n\nEvery size and line height is multiplied by --typography-scale (1 when unset;\nset by [data-a63-type-scale] and the .text-scale-* classes). The Viewport\nmodifier holds the three steps: xs (the base values), sm (640px+ / tablet\nportrait) and md (768px+ / tablet landscape and up). Each step is written twice,\nfrom the same values: as a min-width @media breakpoint on :root that declares\nonly what changes from the step before, and as a complete [data-window-size]\nrule (md also covers lg and xl) for windowed layouts. The window rules come\nlast, so on an element that matches both, the window size wins.\n\nThose rules set each step's plain size, --typography-<step>-<property>-unscaled\n(a phone screen sets its own, in environment.css). The size itself is the plain\nsize times the scale, declared on every scope that changes either one, so a\nnested window size or type scale takes the nearest of both at any depth.",
   "sets": {
     "base": {
       "sources": [
@@ -989,37 +989,25 @@
         },
         {
           "context": "xs",
-          "selector": "[data-a63-type-scale]",
+          "selector": "[data-window-size='xs']",
           "values": "resolved"
         },
         {
           "context": "sm",
-          "atRule": "@media (min-width: 40rem)",
-          "selector": "[data-a63-type-scale]",
+          "selector": "[data-window-size='sm']",
           "values": "resolved"
         },
         {
           "context": "md",
-          "atRule": "@media (min-width: 48rem)",
-          "selector": "[data-a63-type-scale]",
-          "values": "resolved"
-        },
-        {
-          "context": "xs",
-          "selector": "[data-window-size='xs'],\n[data-window-size='xs'] [data-a63-type-scale]",
-          "values": "resolved"
-        },
-        {
-          "context": "sm",
-          "selector": "[data-window-size='sm'],\n[data-window-size='sm'] [data-a63-type-scale]",
-          "values": "resolved"
-        },
-        {
-          "context": "md",
-          "selector": "[data-window-size='md'],\n[data-window-size='lg'],\n[data-window-size='xl'],\n[data-window-size='md'] [data-a63-type-scale],\n[data-window-size='lg'] [data-a63-type-scale],\n[data-window-size='xl'] [data-a63-type-scale]",
+          "selector": "[data-window-size='md'],\n[data-window-size='lg'],\n[data-window-size='xl']",
           "values": "resolved"
         }
-      ]
+      ],
+      "carry": {
+        "group": "typography",
+        "suffix": "unscaled",
+        "selector": ":root,\n[data-window-size],\n[data-a63-type-scale],\n[data-a63-form-factor]"
+      }
     }
   }
 }

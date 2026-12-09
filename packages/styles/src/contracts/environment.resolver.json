@@ -359,6 +359,45 @@
         }
       }
     },
+    "08a-type-scope-control-font": {
+      "sources": [
+        {
+          "a63": {
+            "control": {
+              "font": {
+                "size": {
+                  "xs": {
+                    "$type": "dimension",
+                    "$value": "{typography.xs.font.size}"
+                  },
+                  "sm": {
+                    "$type": "dimension",
+                    "$value": "{typography.xs.font.size}"
+                  },
+                  "md": {
+                    "$type": "dimension",
+                    "$value": "{typography.sm.font.size}"
+                  },
+                  "lg": {
+                    "$type": "dimension",
+                    "$value": "{typography.base.font.size}"
+                  },
+                  "xl": {
+                    "$type": "dimension",
+                    "$value": "{typography.lg.font.size}"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where([data-window-size], [data-a63-type-scale])"
+        }
+      }
+    },
     "09-is-data-a63-design-language-ios-data-design-lang": {
       "sources": [
         {
@@ -422,34 +461,6 @@
                   "xl": {
                     "$type": "dimension",
                     "$value": "{a63.space.6}"
-                  }
-                }
-              },
-              "font": {
-                "weight": {
-                  "$type": "number",
-                  "$value": 600
-                },
-                "size": {
-                  "xs": {
-                    "$type": "dimension",
-                    "$value": "{typography.xs.font.size}"
-                  },
-                  "sm": {
-                    "$type": "dimension",
-                    "$value": "{typography.sm.font.size}"
-                  },
-                  "md": {
-                    "$type": "dimension",
-                    "$value": "{typography.base.font.size}"
-                  },
-                  "lg": {
-                    "$type": "dimension",
-                    "$value": "{typography.lg.font.size}"
-                  },
-                  "xl": {
-                    "$type": "dimension",
-                    "$value": "{typography.lg.font.size}"
                   }
                 }
               },
@@ -544,11 +555,63 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']),\n:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])"
+          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']),\n:is([data-a63-design-language='ios'], [data-design-language='ios']) :where(:is([data-a63-density], [data-density]):not(:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) *))"
         }
       }
     },
-    "10-data-a63-form-factor-phone": {
+    "09a-ios-control-font": {
+      "sources": [
+        {
+          "a63": {
+            "control": {
+              "font": {
+                "weight": {
+                  "$type": "number",
+                  "$value": 600
+                },
+                "size": {
+                  "xs": {
+                    "$type": "dimension",
+                    "$value": "{typography.xs.font.size}"
+                  },
+                  "sm": {
+                    "$type": "dimension",
+                    "$value": "{typography.sm.font.size}"
+                  },
+                  "md": {
+                    "$type": "dimension",
+                    "$value": "{typography.base.font.size}"
+                  },
+                  "lg": {
+                    "$type": "dimension",
+                    "$value": "{typography.lg.font.size}"
+                  },
+                  "xl": {
+                    "$type": "dimension",
+                    "$value": "{typography.lg.font.size}"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']),\n:is([data-a63-design-language='ios'], [data-design-language='ios']) :where(:is([data-a63-density], [data-density]):not(:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) *)),\n:is([data-a63-design-language='ios'], [data-design-language='ios'])\n  :where(:is([data-window-size], [data-a63-type-scale]):not(:is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) *))"
+        }
+      }
+    },
+    "09b-web-in-ios": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+          "restore": ["09-is-data-a63-design-language-ios-data-design-lang", "09a-ios-control-font"]
+        }
+      }
+    },
+    "10-data-a63-form-factor-phone-type": {
       "sources": [
         {
           "typography": {
@@ -969,7 +1032,18 @@
                 }
               }
             }
-          },
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] [data-window-size]"
+        }
+      }
+    },
+    "10-data-a63-form-factor-phone": {
+      "sources": [
+        {
           "a63": {
             "control": {
               "height": {
@@ -1031,35 +1105,6 @@
                   "xl": {
                     "$type": "dimension",
                     "$value": "{a63.space.6}"
-                  }
-                }
-              },
-              "font": {
-                "size": {
-                  "xs": {
-                    "$type": "dimension",
-                    "$value": "{typography.xs.font.size}"
-                  },
-                  "sm": {
-                    "$type": "dimension",
-                    "$value": "{typography.base.font.size}"
-                  },
-                  "md": {
-                    "$type": "dimension",
-                    "$value": "{typography.base.font.size}"
-                  },
-                  "lg": {
-                    "$type": "dimension",
-                    "$value": "{typography.base.font.size}"
-                  },
-                  "xl": {
-                    "$type": "dimension",
-                    "$value": "{typography.lg.font.size}"
-                  },
-                  "secondary": {
-                    "$type": "dimension",
-                    "$value": "{typography.sm.font.size}",
-                    "$description": "The secondary line under a title or label (an Item, Field or Form description, a Frame or\n   ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared\n   only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged."
                   }
                 }
               },
@@ -1158,13 +1203,6 @@
                     "$description": "The row of a phone's grouped list (ItemGroup variant=\"inset\", default and sm rows): 52px tall, as iOS 26 Settings and a 3x reference capture both measure (51-52pt). Declared only here; the Item recipe falls back to its control-height floor elsewhere."
                   }
                 }
-              },
-              "group": {
-                "radius": {
-                  "$type": "dimension",
-                  "$value": "{radius.2xl}",
-                  "$description": "The corner of a phone's grouped-list card (ItemGroup variant=\"inset\"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere."
-                }
               }
             },
             "page": {
@@ -1179,7 +1217,100 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),\n[data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
+        }
+      }
+    },
+    "10-data-a63-form-factor-phone-control-font": {
+      "sources": [
+        {
+          "a63": {
+            "control": {
+              "font": {
+                "size": {
+                  "xs": {
+                    "$type": "dimension",
+                    "$value": "{typography.xs.font.size}"
+                  },
+                  "sm": {
+                    "$type": "dimension",
+                    "$value": "{typography.base.font.size}"
+                  },
+                  "md": {
+                    "$type": "dimension",
+                    "$value": "{typography.base.font.size}"
+                  },
+                  "lg": {
+                    "$type": "dimension",
+                    "$value": "{typography.base.font.size}"
+                  },
+                  "xl": {
+                    "$type": "dimension",
+                    "$value": "{typography.lg.font.size}"
+                  },
+                  "secondary": {
+                    "$type": "dimension",
+                    "$value": "{typography.sm.font.size}",
+                    "$description": "The secondary line under a title or label (an Item, Field or Form description, a Frame or\n   ConnectedPanel description): subheadline size (15), so it stays below the 17px title. Declared\n   only here; recipes fall back to --a63-control-font-size-sm, so other scopes are unchanged."
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),\n[data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]),\n[data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
+        }
+      }
+    },
+    "10-data-a63-form-factor-phone-radius": {
+      "sources": [
+        {
+          "a63": {
+            "inset": {
+              "group": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.2xl}",
+                  "$description": "The corner of a phone's grouped-list card (ItemGroup variant=\"inset\"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] [data-a63-radius]"
+        }
+      }
+    },
+    "11-control-font-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where(\n  [data-window-size],\n  [data-a63-type-scale],\n  [data-a63-design-language], [data-design-language],\n  [data-a63-form-factor],\n  [data-a63-density],\n  [data-density]\n)",
+          "rederive": "{a63.control.font.size.sm}"
+        }
+      }
+    },
+    "12-design-language-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where([data-a63-design-language], [data-design-language])",
+          "rederive": "{a63.control.feedback.ease}"
+        }
+      }
+    },
+    "13-switch-thumb-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where(\n  [data-a63-design-language],\n  [data-design-language],\n  [data-a63-form-factor],\n  [data-a63-density],\n  [data-density]\n)",
+          "rederive": "{a63.switch.thumb.size}"
         }
       }
     }
@@ -1210,15 +1341,46 @@
       "$ref": "#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat"
     },
     {
+      "$ref": "#/sets/08a-type-scope-control-font"
+    },
+    {
       "$ref": "#/sets/09-is-data-a63-design-language-ios-data-design-lang"
     },
     {
+      "$ref": "#/sets/09a-ios-control-font"
+    },
+    {
+      "$ref": "#/sets/09b-web-in-ios"
+    },
+    {
+      "$ref": "#/sets/10-data-a63-form-factor-phone-type"
+    },
+    {
       "$ref": "#/sets/10-data-a63-form-factor-phone"
+    },
+    {
+      "$ref": "#/sets/10-data-a63-form-factor-phone-control-font"
+    },
+    {
+      "$ref": "#/sets/10-data-a63-form-factor-phone-radius"
+    },
+    {
+      "$ref": "#/sets/11-control-font-readers"
+    },
+    {
+      "$ref": "#/sets/12-design-language-readers"
+    },
+    {
+      "$ref": "#/sets/13-switch-thumb-readers"
     }
   ],
   "$extensions": {
     "io.atom63.css": {
-      "imports": ["./environment.native.css"]
+      "imports": ["./environment.native.css"],
+      "carry": {
+        "group": "typography",
+        "suffix": "unscaled"
+      }
     }
   }
 }

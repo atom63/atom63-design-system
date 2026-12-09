@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Menu contract — the actionable MENU archetype: DropdownMenu, ContextMenu,\nSelect, Autocomplete, and Menubar menus. One token set so every menu surface\nreads the SAME item / popup treatment (spacing, radius, highlight,\ndestructive), consumed by the shared `.a63-Menu-*` recipe (including Select /\nAutocomplete surfaces + items). The popup *surface* treatment (gel / bevel /\nbackdrop / elevation) comes from the OVERLAY contract — this contract only\nadds the menu-specific item + chrome vocabulary.\n\n── TWO tonal styles for the HIGHLIGHTED item (mirrors `segment`) ───────────\n  1. neutral (default) — a quiet hover fill (--a63-surface-control-hover).\n  2. primary           — the accent fill (the classic macOS menu highlight).\n  Selected by a tone flag / theme default; the RESTING + destructive treatment\n  is shared by both tones.\n\n── AXIS TRAP (see selection.css) ──────────────────────────────────────────\n  Colour hooks reference mode/theme/brand semantics, so they are NOT declared\n  at :root (a var(--a63-action-*) resolved at :root freezes to the root mode).\n  They are consumed at the recipe USE-SITE with the live-semantic fallback in\n  the API block below, and a theme overrides them under [data-a63-theme].\n  Only axis-independent geometry + treatment defaults live at :root here.\n\nMenu spacing follows item shape. At the 'none' radius scale, rows become square\nand the menu collapses to a flat, flush list: no inter-item gap and no popup\ninset, so highlighted rows span edge-to-edge — the dense CRT / Win98 menu.\nAt every other radius scale (subtle/default/round), the inset/gapped rhythm is\nrestored for rounded highlights.",
+  "description": "Menu contract — the actionable MENU archetype: DropdownMenu, ContextMenu,\nSelect, Autocomplete, and Menubar menus. One token set so every menu surface\nreads the SAME item / popup treatment (spacing, radius, highlight,\ndestructive), consumed by the shared `.a63-Menu-*` recipe (including Select /\nAutocomplete surfaces + items). The popup *surface* treatment (gel / bevel /\nbackdrop / elevation) comes from the OVERLAY contract — this contract only\nadds the menu-specific item + chrome vocabulary.\n\n── TWO tonal styles for the HIGHLIGHTED item (mirrors `segment`) ───────────\n  1. neutral (default) — a quiet hover fill (--a63-surface-control-hover).\n  2. primary           — the accent fill (the classic macOS menu highlight).\n  Selected by a tone flag / theme default; the RESTING + destructive treatment\n  is shared by both tones.\n\n── AXIS TRAP (see selection.css) ──────────────────────────────────────────\n  Colour hooks reference mode/theme/brand semantics, so they are NOT declared\n  at :root (a var(--a63-action-*) resolved at :root freezes to the root mode).\n  They are consumed at the recipe USE-SITE with the live-semantic fallback in\n  the API block below, and a theme overrides them under [data-a63-theme].\n  Only axis-independent geometry + treatment defaults live at :root here.\n\nMenu spacing follows item shape. At the 'none' radius scale, rows become square\nand the menu collapses to a flat, flush list: no inter-item gap and no popup\ninset, so highlighted rows span edge-to-edge — the dense CRT / Win98 menu.\nAt every other radius scale (subtle/default/round), the inset/gapped rhythm is\nrestored for rounded highlights, also on a radius scope nested in a 'none' one.",
   "sets": {
     "01-root": {
       "sources": [
@@ -74,6 +74,31 @@
         }
       }
     },
+    "01a-radius-scope": {
+      "sources": [
+        {
+          "a63": {
+            "menu": {
+              "gap": {
+                "$type": "dimension",
+                "$value": "{a63.space.0_5}"
+              },
+              "popup": {
+                "padding": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.1}"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-radius]:not([data-a63-radius='none'])"
+        }
+      }
+    },
     "02-data-a63-radius-none": {
       "sources": [
         {
@@ -101,7 +126,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-radius='none']"
+          "selector": "[data-a63-radius='none'],\n[data-a63-radius='none'] :is([data-a63-density], [data-density]):not([data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) *)"
         }
       }
     }
@@ -109,6 +134,9 @@
   "resolutionOrder": [
     {
       "$ref": "#/sets/01-root"
+    },
+    {
+      "$ref": "#/sets/01a-radius-scope"
     },
     {
       "$ref": "#/sets/02-data-a63-radius-none"

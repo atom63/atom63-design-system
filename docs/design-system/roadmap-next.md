@@ -568,6 +568,7 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
   `atom63` commands in Markdown) and `atom63 hook`; starters run it from Claude Code, Codex and Cursor hooks and a
   pre-commit hook. Open: Codex and Cursor hooks unproven in the real tools; N6 waits for nested-scopes.
 - Open: causes 4–8 and 10 (3.9–4.47:1) stay `it.todo` in the contrast invariant test.
-- Open: 55 nested-scope counterexample shapes in `packages/styles/src/tokens/scope.property.baseline.json`; the
-  largest: a nested theme switch keeps the outer theme's tokens; a nested `design-language=web` can't undo an outer
-  `ios`; `--a63-type-*` and control font sizes don't recompute on a nested type scale.
+- 2026-12-08, run `ds-nested-scopes`: nested scopes resolve like the root. Baseline 382 → 6 entries (C6, a theme
+  re-entered through another, waits for `@scope`). Root output unchanged except the iOS / phone switch thumb (C1)
+  and aqua's light menu highlight token (C5, same rendered value). A `:root` override no longer reaches into a
+  nested theme or colour scope (ADR 0009 amended). Audit: `audits/scope-invariants.md`.

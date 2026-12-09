@@ -13,314 +13,303 @@
  * rule (md also covers lg and xl) for windowed layouts. The window rules come
  * last, so on an element that matches both, the window size wins.
  *
- * A [data-a63-type-scale] scope gets every step again, complete, under the same
- * breakpoints (and inside a window), so a nested scale recomputes the sizes
- * instead of inheriting the ones :root resolved with its own multiplier.
+ * Those rules set each step's plain size, --typography-<step>-<property>-unscaled
+ * (a phone screen sets its own, in environment.css). The size itself is the plain
+ * size times the scale, declared on every scope that changes either one, so a
+ * nested window size or type scale takes the nearest of both at any depth.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @import './typography.native.css';
 
 @layer a63.tokens {
   :root {
-    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-    --typography-xs-font-size: calc(12px * var(--typography-scale, 1));
-    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-    --typography-sm-font-size: calc(13px * var(--typography-scale, 1));
-    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-    --typography-base-font-size: calc(15px * var(--typography-scale, 1));
-    --typography-base-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-lg-font-size: calc(16px * var(--typography-scale, 1));
-    --typography-lg-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-xl-font-size: calc(18px * var(--typography-scale, 1));
-    --typography-xl-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-2xl-font-size: calc(19px * var(--typography-scale, 1));
-    --typography-2xl-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-3xl-font-size: calc(21px * var(--typography-scale, 1));
-    --typography-3xl-line-height: calc(26px * var(--typography-scale, 1));
-    --typography-4xl-font-size: calc(23px * var(--typography-scale, 1));
-    --typography-4xl-line-height: calc(29px * var(--typography-scale, 1));
-    --typography-5xl-font-size: calc(26px * var(--typography-scale, 1));
-    --typography-5xl-line-height: calc(33px * var(--typography-scale, 1));
-    --typography-6xl-font-size: calc(28px * var(--typography-scale, 1));
-    --typography-6xl-line-height: calc(35px * var(--typography-scale, 1));
-    --typography-7xl-font-size: calc(31px * var(--typography-scale, 1));
-    --typography-7xl-line-height: calc(39px * var(--typography-scale, 1));
-    --typography-8xl-font-size: calc(35px * var(--typography-scale, 1));
-    --typography-8xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-9xl-font-size: calc(39px * var(--typography-scale, 1));
-    --typography-9xl-line-height: calc(49px * var(--typography-scale, 1));
-    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
+    --typography-2xs-font-size-unscaled: 11px;
+    --typography-2xs-line-height-unscaled: 13px;
+    --typography-xs-font-size-unscaled: 12px;
+    --typography-xs-line-height-unscaled: 18px;
+    --typography-sm-font-size-unscaled: 13px;
+    --typography-sm-line-height-unscaled: 20px;
+    --typography-base-font-size-unscaled: 15px;
+    --typography-base-line-height-unscaled: 23px;
+    --typography-lg-font-size-unscaled: 16px;
+    --typography-lg-line-height-unscaled: 24px;
+    --typography-xl-font-size-unscaled: 18px;
+    --typography-xl-line-height-unscaled: 23px;
+    --typography-2xl-font-size-unscaled: 19px;
+    --typography-2xl-line-height-unscaled: 24px;
+    --typography-3xl-font-size-unscaled: 21px;
+    --typography-3xl-line-height-unscaled: 26px;
+    --typography-4xl-font-size-unscaled: 23px;
+    --typography-4xl-line-height-unscaled: 29px;
+    --typography-5xl-font-size-unscaled: 26px;
+    --typography-5xl-line-height-unscaled: 33px;
+    --typography-6xl-font-size-unscaled: 28px;
+    --typography-6xl-line-height-unscaled: 35px;
+    --typography-7xl-font-size-unscaled: 31px;
+    --typography-7xl-line-height-unscaled: 39px;
+    --typography-8xl-font-size-unscaled: 35px;
+    --typography-8xl-line-height-unscaled: 44px;
+    --typography-9xl-font-size-unscaled: 39px;
+    --typography-9xl-line-height-unscaled: 49px;
+    --typography-10xl-font-size-unscaled: 40px;
+    --typography-10xl-line-height-unscaled: 44px;
+    --typography-11xl-font-size-unscaled: 56px;
+    --typography-11xl-line-height-unscaled: 60px;
   }
 
   @media (min-width: 40rem) {
     :root {
-      --typography-lg-font-size: calc(17px * var(--typography-scale, 1));
-      --typography-lg-line-height: calc(26px * var(--typography-scale, 1));
-      --typography-2xl-font-size: calc(20px * var(--typography-scale, 1));
-      --typography-2xl-line-height: calc(25px * var(--typography-scale, 1));
-      --typography-3xl-font-size: calc(23px * var(--typography-scale, 1));
-      --typography-3xl-line-height: calc(29px * var(--typography-scale, 1));
-      --typography-4xl-font-size: calc(25px * var(--typography-scale, 1));
-      --typography-4xl-line-height: calc(31px * var(--typography-scale, 1));
-      --typography-5xl-font-size: calc(28px * var(--typography-scale, 1));
-      --typography-5xl-line-height: calc(35px * var(--typography-scale, 1));
-      --typography-6xl-font-size: calc(31px * var(--typography-scale, 1));
-      --typography-6xl-line-height: calc(39px * var(--typography-scale, 1));
-      --typography-7xl-font-size: calc(35px * var(--typography-scale, 1));
-      --typography-7xl-line-height: calc(44px * var(--typography-scale, 1));
-      --typography-8xl-font-size: calc(39px * var(--typography-scale, 1));
-      --typography-8xl-line-height: calc(49px * var(--typography-scale, 1));
-      --typography-9xl-font-size: calc(44px * var(--typography-scale, 1));
-      --typography-9xl-line-height: calc(55px * var(--typography-scale, 1));
+      --typography-lg-font-size-unscaled: 17px;
+      --typography-lg-line-height-unscaled: 26px;
+      --typography-2xl-font-size-unscaled: 20px;
+      --typography-2xl-line-height-unscaled: 25px;
+      --typography-3xl-font-size-unscaled: 23px;
+      --typography-3xl-line-height-unscaled: 29px;
+      --typography-4xl-font-size-unscaled: 25px;
+      --typography-4xl-line-height-unscaled: 31px;
+      --typography-5xl-font-size-unscaled: 28px;
+      --typography-5xl-line-height-unscaled: 35px;
+      --typography-6xl-font-size-unscaled: 31px;
+      --typography-6xl-line-height-unscaled: 39px;
+      --typography-7xl-font-size-unscaled: 35px;
+      --typography-7xl-line-height-unscaled: 44px;
+      --typography-8xl-font-size-unscaled: 39px;
+      --typography-8xl-line-height-unscaled: 49px;
+      --typography-9xl-font-size-unscaled: 44px;
+      --typography-9xl-line-height-unscaled: 55px;
     }
   }
 
   @media (min-width: 48rem) {
     :root {
-      --typography-xl-font-size: calc(19px * var(--typography-scale, 1));
-      --typography-xl-line-height: calc(24px * var(--typography-scale, 1));
-      --typography-2xl-font-size: calc(21px * var(--typography-scale, 1));
-      --typography-2xl-line-height: calc(26px * var(--typography-scale, 1));
-      --typography-3xl-font-size: calc(24px * var(--typography-scale, 1));
-      --typography-3xl-line-height: calc(30px * var(--typography-scale, 1));
-      --typography-4xl-font-size: calc(27px * var(--typography-scale, 1));
-      --typography-4xl-line-height: calc(34px * var(--typography-scale, 1));
-      --typography-5xl-font-size: calc(30px * var(--typography-scale, 1));
-      --typography-5xl-line-height: calc(38px * var(--typography-scale, 1));
-      --typography-6xl-font-size: calc(34px * var(--typography-scale, 1));
-      --typography-6xl-line-height: calc(43px * var(--typography-scale, 1));
-      --typography-7xl-font-size: calc(38px * var(--typography-scale, 1));
-      --typography-7xl-line-height: calc(48px * var(--typography-scale, 1));
-      --typography-8xl-font-size: calc(43px * var(--typography-scale, 1));
-      --typography-8xl-line-height: calc(54px * var(--typography-scale, 1));
-      --typography-9xl-font-size: calc(49px * var(--typography-scale, 1));
-      --typography-9xl-line-height: calc(61px * var(--typography-scale, 1));
+      --typography-xl-font-size-unscaled: 19px;
+      --typography-xl-line-height-unscaled: 24px;
+      --typography-2xl-font-size-unscaled: 21px;
+      --typography-2xl-line-height-unscaled: 26px;
+      --typography-3xl-font-size-unscaled: 24px;
+      --typography-3xl-line-height-unscaled: 30px;
+      --typography-4xl-font-size-unscaled: 27px;
+      --typography-4xl-line-height-unscaled: 34px;
+      --typography-5xl-font-size-unscaled: 30px;
+      --typography-5xl-line-height-unscaled: 38px;
+      --typography-6xl-font-size-unscaled: 34px;
+      --typography-6xl-line-height-unscaled: 43px;
+      --typography-7xl-font-size-unscaled: 38px;
+      --typography-7xl-line-height-unscaled: 48px;
+      --typography-8xl-font-size-unscaled: 43px;
+      --typography-8xl-line-height-unscaled: 54px;
+      --typography-9xl-font-size-unscaled: 49px;
+      --typography-9xl-line-height-unscaled: 61px;
     }
   }
 
-  [data-a63-type-scale] {
-    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-    --typography-xs-font-size: calc(12px * var(--typography-scale, 1));
-    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-    --typography-sm-font-size: calc(13px * var(--typography-scale, 1));
-    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-    --typography-base-font-size: calc(15px * var(--typography-scale, 1));
-    --typography-base-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-lg-font-size: calc(16px * var(--typography-scale, 1));
-    --typography-lg-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-xl-font-size: calc(18px * var(--typography-scale, 1));
-    --typography-xl-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-2xl-font-size: calc(19px * var(--typography-scale, 1));
-    --typography-2xl-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-3xl-font-size: calc(21px * var(--typography-scale, 1));
-    --typography-3xl-line-height: calc(26px * var(--typography-scale, 1));
-    --typography-4xl-font-size: calc(23px * var(--typography-scale, 1));
-    --typography-4xl-line-height: calc(29px * var(--typography-scale, 1));
-    --typography-5xl-font-size: calc(26px * var(--typography-scale, 1));
-    --typography-5xl-line-height: calc(33px * var(--typography-scale, 1));
-    --typography-6xl-font-size: calc(28px * var(--typography-scale, 1));
-    --typography-6xl-line-height: calc(35px * var(--typography-scale, 1));
-    --typography-7xl-font-size: calc(31px * var(--typography-scale, 1));
-    --typography-7xl-line-height: calc(39px * var(--typography-scale, 1));
-    --typography-8xl-font-size: calc(35px * var(--typography-scale, 1));
-    --typography-8xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-9xl-font-size: calc(39px * var(--typography-scale, 1));
-    --typography-9xl-line-height: calc(49px * var(--typography-scale, 1));
-    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
+  [data-window-size='xs'] {
+    --typography-2xs-font-size-unscaled: 11px;
+    --typography-2xs-line-height-unscaled: 13px;
+    --typography-xs-font-size-unscaled: 12px;
+    --typography-xs-line-height-unscaled: 18px;
+    --typography-sm-font-size-unscaled: 13px;
+    --typography-sm-line-height-unscaled: 20px;
+    --typography-base-font-size-unscaled: 15px;
+    --typography-base-line-height-unscaled: 23px;
+    --typography-lg-font-size-unscaled: 16px;
+    --typography-lg-line-height-unscaled: 24px;
+    --typography-xl-font-size-unscaled: 18px;
+    --typography-xl-line-height-unscaled: 23px;
+    --typography-2xl-font-size-unscaled: 19px;
+    --typography-2xl-line-height-unscaled: 24px;
+    --typography-3xl-font-size-unscaled: 21px;
+    --typography-3xl-line-height-unscaled: 26px;
+    --typography-4xl-font-size-unscaled: 23px;
+    --typography-4xl-line-height-unscaled: 29px;
+    --typography-5xl-font-size-unscaled: 26px;
+    --typography-5xl-line-height-unscaled: 33px;
+    --typography-6xl-font-size-unscaled: 28px;
+    --typography-6xl-line-height-unscaled: 35px;
+    --typography-7xl-font-size-unscaled: 31px;
+    --typography-7xl-line-height-unscaled: 39px;
+    --typography-8xl-font-size-unscaled: 35px;
+    --typography-8xl-line-height-unscaled: 44px;
+    --typography-9xl-font-size-unscaled: 39px;
+    --typography-9xl-line-height-unscaled: 49px;
+    --typography-10xl-font-size-unscaled: 40px;
+    --typography-10xl-line-height-unscaled: 44px;
+    --typography-11xl-font-size-unscaled: 56px;
+    --typography-11xl-line-height-unscaled: 60px;
   }
 
-  @media (min-width: 40rem) {
-    [data-a63-type-scale] {
-      --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-      --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-      --typography-xs-font-size: calc(12px * var(--typography-scale, 1));
-      --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-      --typography-sm-font-size: calc(13px * var(--typography-scale, 1));
-      --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-      --typography-base-font-size: calc(15px * var(--typography-scale, 1));
-      --typography-base-line-height: calc(23px * var(--typography-scale, 1));
-      --typography-lg-font-size: calc(17px * var(--typography-scale, 1));
-      --typography-lg-line-height: calc(26px * var(--typography-scale, 1));
-      --typography-xl-font-size: calc(18px * var(--typography-scale, 1));
-      --typography-xl-line-height: calc(23px * var(--typography-scale, 1));
-      --typography-2xl-font-size: calc(20px * var(--typography-scale, 1));
-      --typography-2xl-line-height: calc(25px * var(--typography-scale, 1));
-      --typography-3xl-font-size: calc(23px * var(--typography-scale, 1));
-      --typography-3xl-line-height: calc(29px * var(--typography-scale, 1));
-      --typography-4xl-font-size: calc(25px * var(--typography-scale, 1));
-      --typography-4xl-line-height: calc(31px * var(--typography-scale, 1));
-      --typography-5xl-font-size: calc(28px * var(--typography-scale, 1));
-      --typography-5xl-line-height: calc(35px * var(--typography-scale, 1));
-      --typography-6xl-font-size: calc(31px * var(--typography-scale, 1));
-      --typography-6xl-line-height: calc(39px * var(--typography-scale, 1));
-      --typography-7xl-font-size: calc(35px * var(--typography-scale, 1));
-      --typography-7xl-line-height: calc(44px * var(--typography-scale, 1));
-      --typography-8xl-font-size: calc(39px * var(--typography-scale, 1));
-      --typography-8xl-line-height: calc(49px * var(--typography-scale, 1));
-      --typography-9xl-font-size: calc(44px * var(--typography-scale, 1));
-      --typography-9xl-line-height: calc(55px * var(--typography-scale, 1));
-      --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-      --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-      --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-      --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
-    }
-  }
-
-  @media (min-width: 48rem) {
-    [data-a63-type-scale] {
-      --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-      --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-      --typography-xs-font-size: calc(12px * var(--typography-scale, 1));
-      --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-      --typography-sm-font-size: calc(13px * var(--typography-scale, 1));
-      --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-      --typography-base-font-size: calc(15px * var(--typography-scale, 1));
-      --typography-base-line-height: calc(23px * var(--typography-scale, 1));
-      --typography-lg-font-size: calc(17px * var(--typography-scale, 1));
-      --typography-lg-line-height: calc(26px * var(--typography-scale, 1));
-      --typography-xl-font-size: calc(19px * var(--typography-scale, 1));
-      --typography-xl-line-height: calc(24px * var(--typography-scale, 1));
-      --typography-2xl-font-size: calc(21px * var(--typography-scale, 1));
-      --typography-2xl-line-height: calc(26px * var(--typography-scale, 1));
-      --typography-3xl-font-size: calc(24px * var(--typography-scale, 1));
-      --typography-3xl-line-height: calc(30px * var(--typography-scale, 1));
-      --typography-4xl-font-size: calc(27px * var(--typography-scale, 1));
-      --typography-4xl-line-height: calc(34px * var(--typography-scale, 1));
-      --typography-5xl-font-size: calc(30px * var(--typography-scale, 1));
-      --typography-5xl-line-height: calc(38px * var(--typography-scale, 1));
-      --typography-6xl-font-size: calc(34px * var(--typography-scale, 1));
-      --typography-6xl-line-height: calc(43px * var(--typography-scale, 1));
-      --typography-7xl-font-size: calc(38px * var(--typography-scale, 1));
-      --typography-7xl-line-height: calc(48px * var(--typography-scale, 1));
-      --typography-8xl-font-size: calc(43px * var(--typography-scale, 1));
-      --typography-8xl-line-height: calc(54px * var(--typography-scale, 1));
-      --typography-9xl-font-size: calc(49px * var(--typography-scale, 1));
-      --typography-9xl-line-height: calc(61px * var(--typography-scale, 1));
-      --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-      --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-      --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-      --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
-    }
-  }
-
-  [data-window-size='xs'],
-  [data-window-size='xs'] [data-a63-type-scale] {
-    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-    --typography-xs-font-size: calc(12px * var(--typography-scale, 1));
-    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-    --typography-sm-font-size: calc(13px * var(--typography-scale, 1));
-    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-    --typography-base-font-size: calc(15px * var(--typography-scale, 1));
-    --typography-base-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-lg-font-size: calc(16px * var(--typography-scale, 1));
-    --typography-lg-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-xl-font-size: calc(18px * var(--typography-scale, 1));
-    --typography-xl-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-2xl-font-size: calc(19px * var(--typography-scale, 1));
-    --typography-2xl-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-3xl-font-size: calc(21px * var(--typography-scale, 1));
-    --typography-3xl-line-height: calc(26px * var(--typography-scale, 1));
-    --typography-4xl-font-size: calc(23px * var(--typography-scale, 1));
-    --typography-4xl-line-height: calc(29px * var(--typography-scale, 1));
-    --typography-5xl-font-size: calc(26px * var(--typography-scale, 1));
-    --typography-5xl-line-height: calc(33px * var(--typography-scale, 1));
-    --typography-6xl-font-size: calc(28px * var(--typography-scale, 1));
-    --typography-6xl-line-height: calc(35px * var(--typography-scale, 1));
-    --typography-7xl-font-size: calc(31px * var(--typography-scale, 1));
-    --typography-7xl-line-height: calc(39px * var(--typography-scale, 1));
-    --typography-8xl-font-size: calc(35px * var(--typography-scale, 1));
-    --typography-8xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-9xl-font-size: calc(39px * var(--typography-scale, 1));
-    --typography-9xl-line-height: calc(49px * var(--typography-scale, 1));
-    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
-  }
-
-  [data-window-size='sm'],
-  [data-window-size='sm'] [data-a63-type-scale] {
-    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-    --typography-xs-font-size: calc(12px * var(--typography-scale, 1));
-    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-    --typography-sm-font-size: calc(13px * var(--typography-scale, 1));
-    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-    --typography-base-font-size: calc(15px * var(--typography-scale, 1));
-    --typography-base-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-lg-font-size: calc(17px * var(--typography-scale, 1));
-    --typography-lg-line-height: calc(26px * var(--typography-scale, 1));
-    --typography-xl-font-size: calc(18px * var(--typography-scale, 1));
-    --typography-xl-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-2xl-font-size: calc(20px * var(--typography-scale, 1));
-    --typography-2xl-line-height: calc(25px * var(--typography-scale, 1));
-    --typography-3xl-font-size: calc(23px * var(--typography-scale, 1));
-    --typography-3xl-line-height: calc(29px * var(--typography-scale, 1));
-    --typography-4xl-font-size: calc(25px * var(--typography-scale, 1));
-    --typography-4xl-line-height: calc(31px * var(--typography-scale, 1));
-    --typography-5xl-font-size: calc(28px * var(--typography-scale, 1));
-    --typography-5xl-line-height: calc(35px * var(--typography-scale, 1));
-    --typography-6xl-font-size: calc(31px * var(--typography-scale, 1));
-    --typography-6xl-line-height: calc(39px * var(--typography-scale, 1));
-    --typography-7xl-font-size: calc(35px * var(--typography-scale, 1));
-    --typography-7xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-8xl-font-size: calc(39px * var(--typography-scale, 1));
-    --typography-8xl-line-height: calc(49px * var(--typography-scale, 1));
-    --typography-9xl-font-size: calc(44px * var(--typography-scale, 1));
-    --typography-9xl-line-height: calc(55px * var(--typography-scale, 1));
-    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
+  [data-window-size='sm'] {
+    --typography-2xs-font-size-unscaled: 11px;
+    --typography-2xs-line-height-unscaled: 13px;
+    --typography-xs-font-size-unscaled: 12px;
+    --typography-xs-line-height-unscaled: 18px;
+    --typography-sm-font-size-unscaled: 13px;
+    --typography-sm-line-height-unscaled: 20px;
+    --typography-base-font-size-unscaled: 15px;
+    --typography-base-line-height-unscaled: 23px;
+    --typography-lg-font-size-unscaled: 17px;
+    --typography-lg-line-height-unscaled: 26px;
+    --typography-xl-font-size-unscaled: 18px;
+    --typography-xl-line-height-unscaled: 23px;
+    --typography-2xl-font-size-unscaled: 20px;
+    --typography-2xl-line-height-unscaled: 25px;
+    --typography-3xl-font-size-unscaled: 23px;
+    --typography-3xl-line-height-unscaled: 29px;
+    --typography-4xl-font-size-unscaled: 25px;
+    --typography-4xl-line-height-unscaled: 31px;
+    --typography-5xl-font-size-unscaled: 28px;
+    --typography-5xl-line-height-unscaled: 35px;
+    --typography-6xl-font-size-unscaled: 31px;
+    --typography-6xl-line-height-unscaled: 39px;
+    --typography-7xl-font-size-unscaled: 35px;
+    --typography-7xl-line-height-unscaled: 44px;
+    --typography-8xl-font-size-unscaled: 39px;
+    --typography-8xl-line-height-unscaled: 49px;
+    --typography-9xl-font-size-unscaled: 44px;
+    --typography-9xl-line-height-unscaled: 55px;
+    --typography-10xl-font-size-unscaled: 40px;
+    --typography-10xl-line-height-unscaled: 44px;
+    --typography-11xl-font-size-unscaled: 56px;
+    --typography-11xl-line-height-unscaled: 60px;
   }
 
   [data-window-size='md'],
   [data-window-size='lg'],
-  [data-window-size='xl'],
-  [data-window-size='md'] [data-a63-type-scale],
-  [data-window-size='lg'] [data-a63-type-scale],
-  [data-window-size='xl'] [data-a63-type-scale] {
-    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-    --typography-xs-font-size: calc(12px * var(--typography-scale, 1));
-    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-    --typography-sm-font-size: calc(13px * var(--typography-scale, 1));
-    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-    --typography-base-font-size: calc(15px * var(--typography-scale, 1));
-    --typography-base-line-height: calc(23px * var(--typography-scale, 1));
-    --typography-lg-font-size: calc(17px * var(--typography-scale, 1));
-    --typography-lg-line-height: calc(26px * var(--typography-scale, 1));
-    --typography-xl-font-size: calc(19px * var(--typography-scale, 1));
-    --typography-xl-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-2xl-font-size: calc(21px * var(--typography-scale, 1));
-    --typography-2xl-line-height: calc(26px * var(--typography-scale, 1));
-    --typography-3xl-font-size: calc(24px * var(--typography-scale, 1));
-    --typography-3xl-line-height: calc(30px * var(--typography-scale, 1));
-    --typography-4xl-font-size: calc(27px * var(--typography-scale, 1));
-    --typography-4xl-line-height: calc(34px * var(--typography-scale, 1));
-    --typography-5xl-font-size: calc(30px * var(--typography-scale, 1));
-    --typography-5xl-line-height: calc(38px * var(--typography-scale, 1));
-    --typography-6xl-font-size: calc(34px * var(--typography-scale, 1));
-    --typography-6xl-line-height: calc(43px * var(--typography-scale, 1));
-    --typography-7xl-font-size: calc(38px * var(--typography-scale, 1));
-    --typography-7xl-line-height: calc(48px * var(--typography-scale, 1));
-    --typography-8xl-font-size: calc(43px * var(--typography-scale, 1));
-    --typography-8xl-line-height: calc(54px * var(--typography-scale, 1));
-    --typography-9xl-font-size: calc(49px * var(--typography-scale, 1));
-    --typography-9xl-line-height: calc(61px * var(--typography-scale, 1));
-    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
+  [data-window-size='xl'] {
+    --typography-2xs-font-size-unscaled: 11px;
+    --typography-2xs-line-height-unscaled: 13px;
+    --typography-xs-font-size-unscaled: 12px;
+    --typography-xs-line-height-unscaled: 18px;
+    --typography-sm-font-size-unscaled: 13px;
+    --typography-sm-line-height-unscaled: 20px;
+    --typography-base-font-size-unscaled: 15px;
+    --typography-base-line-height-unscaled: 23px;
+    --typography-lg-font-size-unscaled: 17px;
+    --typography-lg-line-height-unscaled: 26px;
+    --typography-xl-font-size-unscaled: 19px;
+    --typography-xl-line-height-unscaled: 24px;
+    --typography-2xl-font-size-unscaled: 21px;
+    --typography-2xl-line-height-unscaled: 26px;
+    --typography-3xl-font-size-unscaled: 24px;
+    --typography-3xl-line-height-unscaled: 30px;
+    --typography-4xl-font-size-unscaled: 27px;
+    --typography-4xl-line-height-unscaled: 34px;
+    --typography-5xl-font-size-unscaled: 30px;
+    --typography-5xl-line-height-unscaled: 38px;
+    --typography-6xl-font-size-unscaled: 34px;
+    --typography-6xl-line-height-unscaled: 43px;
+    --typography-7xl-font-size-unscaled: 38px;
+    --typography-7xl-line-height-unscaled: 48px;
+    --typography-8xl-font-size-unscaled: 43px;
+    --typography-8xl-line-height-unscaled: 54px;
+    --typography-9xl-font-size-unscaled: 49px;
+    --typography-9xl-line-height-unscaled: 61px;
+    --typography-10xl-font-size-unscaled: 40px;
+    --typography-10xl-line-height-unscaled: 44px;
+    --typography-11xl-font-size-unscaled: 56px;
+    --typography-11xl-line-height-unscaled: 60px;
+  }
+
+  :root,
+  [data-window-size],
+  [data-a63-type-scale],
+  [data-a63-form-factor] {
+    --typography-2xs-font-size: calc(
+      var(--typography-2xs-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-2xs-line-height: calc(
+      var(--typography-2xs-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-xs-font-size: calc(
+      var(--typography-xs-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-xs-line-height: calc(
+      var(--typography-xs-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-sm-font-size: calc(
+      var(--typography-sm-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-sm-line-height: calc(
+      var(--typography-sm-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-base-font-size: calc(
+      var(--typography-base-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-base-line-height: calc(
+      var(--typography-base-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-lg-font-size: calc(
+      var(--typography-lg-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-lg-line-height: calc(
+      var(--typography-lg-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-xl-font-size: calc(
+      var(--typography-xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-xl-line-height: calc(
+      var(--typography-xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-2xl-font-size: calc(
+      var(--typography-2xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-2xl-line-height: calc(
+      var(--typography-2xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-3xl-font-size: calc(
+      var(--typography-3xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-3xl-line-height: calc(
+      var(--typography-3xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-4xl-font-size: calc(
+      var(--typography-4xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-4xl-line-height: calc(
+      var(--typography-4xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-5xl-font-size: calc(
+      var(--typography-5xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-5xl-line-height: calc(
+      var(--typography-5xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-6xl-font-size: calc(
+      var(--typography-6xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-6xl-line-height: calc(
+      var(--typography-6xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-7xl-font-size: calc(
+      var(--typography-7xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-7xl-line-height: calc(
+      var(--typography-7xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-8xl-font-size: calc(
+      var(--typography-8xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-8xl-line-height: calc(
+      var(--typography-8xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-9xl-font-size: calc(
+      var(--typography-9xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-9xl-line-height: calc(
+      var(--typography-9xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-10xl-font-size: calc(
+      var(--typography-10xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-10xl-line-height: calc(
+      var(--typography-10xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-11xl-font-size: calc(
+      var(--typography-11xl-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-11xl-line-height: calc(
+      var(--typography-11xl-line-height-unscaled) * var(--typography-scale, 1)
+    );
   }
 }
 

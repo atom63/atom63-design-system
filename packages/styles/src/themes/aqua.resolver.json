@@ -1081,6 +1081,15 @@
                   }
                 }
               }
+            },
+            "menu": {
+              "highlight": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.surface.control.hover}",
+                  "$description": "The menu recipe's fallback, so the highlight is a mode pair that follows a nested mode scope."
+                }
+              }
             }
           }
         }
