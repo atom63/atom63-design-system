@@ -52,6 +52,7 @@
     "./contracts/widget": "./src/contracts/widget.css",
     "./tailwind": "./src/tailwind/index.css",
     "./tailwind/animations": "./src/tailwind/animations.css",
+    "./tailwind/open": "./src/tailwind/open.css",
     "./tailwind/theme": "./src/tailwind/theme.css",
     "./tailwind/utilities": "./src/tailwind/utilities.css",
     "./tailwind/variants": "./src/tailwind/variants.css",

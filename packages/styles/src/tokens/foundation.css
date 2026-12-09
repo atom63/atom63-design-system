@@ -6,7 +6,6 @@
  * needs.
  */
 @import './foundation/primitives.css';
-@import './foundation/palette.css';
 @import './foundation/effects.css';
 @import './foundation/radius.css';
 @import './foundation/fonts.css';

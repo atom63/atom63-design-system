@@ -29,7 +29,7 @@ function Shadows() {
               style={{ backgroundColor: '#f8fafc' }}
             >
               <div
-                className="size-14 rounded-lg border border-black/10 bg-white"
+                className="size-14 rounded-lg border border-(--color-black-10) bg-(--color-white-100)"
                 style={{ boxShadow: `var(--shadow-${step})` }}
               />
             </div>

@@ -288,9 +288,9 @@ export const WithThumbIconColorOverride: Story = {
       </div>
       <style>{`
         .a63-Switch--story-day-night {
-          --switch-track: color-mix(in oklch, var(--color-sky-300, #7dd3fc) 50%, transparent);
+          --switch-track: color-mix(in oklch, oklch(0.828 0.111 230.318) 50%, transparent);
           --switch-border: color-mix(in oklch, white 40%, transparent);
-          --switch-accent: color-mix(in oklch, var(--color-indigo-950, #1e1b4b) 75%, transparent);
+          --switch-accent: color-mix(in oklch, oklch(0.257 0.09 281.288) 75%, transparent);
         }
       `}</style>
     </EnvironmentShell>

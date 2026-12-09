@@ -3,21 +3,21 @@ import { FoundationPreviewPanel } from './preview-panel'
 import { clsx } from 'clsx'
 
 const BRAND_500: Record<string, string> = {
-  blue: 'bg-brand-blue-500',
-  orange: 'bg-brand-orange-500',
-  green: 'bg-brand-green-500',
-  pink: 'bg-brand-pink-500',
-  violet: 'bg-brand-violet-500',
-  rose: 'bg-brand-rose-500',
+  blue: 'bg-(--color-brand-blue-500)',
+  orange: 'bg-(--color-brand-orange-500)',
+  green: 'bg-(--color-brand-green-500)',
+  pink: 'bg-(--color-brand-pink-500)',
+  violet: 'bg-(--color-brand-violet-500)',
+  rose: 'bg-(--color-brand-rose-500)',
 }
 
 const NEUTRAL_9: Record<string, string> = {
-  gray: 'bg-surface-gray-light-9 dark:bg-surface-gray-dark-9',
-  mauve: 'bg-surface-mauve-light-9 dark:bg-surface-mauve-dark-9',
-  slate: 'bg-surface-slate-light-9 dark:bg-surface-slate-dark-9',
-  sage: 'bg-surface-sage-light-9 dark:bg-surface-sage-dark-9',
-  olive: 'bg-surface-olive-light-9 dark:bg-surface-olive-dark-9',
-  sand: 'bg-surface-sand-light-9 dark:bg-surface-sand-dark-9',
+  gray: 'bg-(--color-surface-gray-light-9) dark:bg-(--color-surface-gray-dark-9)',
+  mauve: 'bg-(--color-surface-mauve-light-9) dark:bg-(--color-surface-mauve-dark-9)',
+  slate: 'bg-(--color-surface-slate-light-9) dark:bg-(--color-surface-slate-dark-9)',
+  sage: 'bg-(--color-surface-sage-light-9) dark:bg-(--color-surface-sage-dark-9)',
+  olive: 'bg-(--color-surface-olive-light-9) dark:bg-(--color-surface-olive-dark-9)',
+  sand: 'bg-(--color-surface-sand-light-9) dark:bg-(--color-surface-sand-dark-9)',
 }
 
 export function BrandScaleRow() {

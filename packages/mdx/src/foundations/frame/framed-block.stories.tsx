@@ -85,7 +85,7 @@ export const Subframes: Story = {
       <div className="grid gap-1.5 md:grid-cols-2">
         <MdxFramePanel className="overflow-hidden p-0">
           <div className="px-4 py-4">
-            <p className="font-mono text-[0.6875rem] tracking-wider text-red-400 uppercase">
+            <p className="font-mono text-[0.6875rem] tracking-wider text-[oklch(0.704_0.191_22.216)] uppercase">
               Before
             </p>
             <h3 className="mt-1 text-sm font-semibold">Loose nested card</h3>
@@ -99,7 +99,7 @@ export const Subframes: Story = {
         </MdxFramePanel>
         <MdxFramePanel className="overflow-hidden p-0">
           <div className="px-4 py-4">
-            <p className="font-mono text-[0.6875rem] tracking-wider text-emerald-500 uppercase">
+            <p className="font-mono text-[0.6875rem] tracking-wider text-[oklch(0.696_0.17_162.48)] uppercase">
               After
             </p>
             <h3 className="mt-1 text-sm font-semibold">Attached tray</h3>

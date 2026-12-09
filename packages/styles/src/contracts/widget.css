@@ -164,48 +164,48 @@
   }
 
   [data-weather-tone='clear-day'] {
-    --a63-weather-condition-start: var(--color-sky-400);
-    --a63-weather-condition-end: var(--color-blue-500);
+    --a63-weather-condition-start: oklch(0.746 0.16 232.661) /* --color-sky-400 */;
+    --a63-weather-condition-end: oklch(0.623 0.214 259.815) /* --color-blue-500 */;
   }
 
   [data-weather-tone='clear-night'] {
-    --a63-weather-condition-start: var(--color-indigo-800);
-    --a63-weather-condition-end: var(--color-slate-800);
+    --a63-weather-condition-start: oklch(0.398 0.195 277.366) /* --color-indigo-800 */;
+    --a63-weather-condition-end: oklch(0.279 0.041 260.031) /* --color-slate-800 */;
   }
 
   [data-weather-tone='partly-cloudy-day'] {
-    --a63-weather-condition-start: var(--color-sky-300);
-    --a63-weather-condition-end: var(--color-blue-400);
+    --a63-weather-condition-start: oklch(0.828 0.111 230.318) /* --color-sky-300 */;
+    --a63-weather-condition-end: oklch(0.707 0.165 254.624) /* --color-blue-400 */;
   }
 
   [data-weather-tone='partly-cloudy-night'] {
-    --a63-weather-condition-start: var(--color-indigo-700);
-    --a63-weather-condition-end: var(--color-slate-700);
+    --a63-weather-condition-start: oklch(0.457 0.24 277.023) /* --color-indigo-700 */;
+    --a63-weather-condition-end: oklch(0.372 0.044 257.287) /* --color-slate-700 */;
   }
 
   [data-weather-tone='overcast'] {
-    --a63-weather-condition-start: var(--color-slate-400);
-    --a63-weather-condition-end: var(--color-slate-500);
+    --a63-weather-condition-start: oklch(0.704 0.04 256.788) /* --color-slate-400 */;
+    --a63-weather-condition-end: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
   }
 
   [data-weather-tone='fog'] {
-    --a63-weather-condition-start: var(--color-gray-400);
-    --a63-weather-condition-end: var(--color-gray-500);
+    --a63-weather-condition-start: oklch(0.707 0.022 261.325) /* --color-gray-400 */;
+    --a63-weather-condition-end: oklch(0.551 0.027 264.364) /* --color-gray-500 */;
   }
 
   [data-weather-tone='rain'] {
-    --a63-weather-condition-start: var(--color-slate-500);
-    --a63-weather-condition-end: var(--color-blue-600);
+    --a63-weather-condition-start: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
+    --a63-weather-condition-end: oklch(0.546 0.245 262.881) /* --color-blue-600 */;
   }
 
   [data-weather-tone='snow'] {
-    --a63-weather-condition-start: var(--color-slate-300);
-    --a63-weather-condition-end: var(--color-blue-300);
+    --a63-weather-condition-start: oklch(0.869 0.022 252.894) /* --color-slate-300 */;
+    --a63-weather-condition-end: oklch(0.809 0.105 251.813) /* --color-blue-300 */;
   }
 
   [data-weather-tone='storm'] {
-    --a63-weather-condition-start: var(--color-slate-600);
-    --a63-weather-condition-end: var(--color-slate-800);
+    --a63-weather-condition-start: oklch(0.446 0.043 257.281) /* --color-slate-600 */;
+    --a63-weather-condition-end: oklch(0.279 0.041 260.031) /* --color-slate-800 */;
   }
 
   :where(.light, [data-a63-mode='light']) [data-weather-tone] {

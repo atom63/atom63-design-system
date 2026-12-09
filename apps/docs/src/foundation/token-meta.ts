@@ -119,10 +119,10 @@ export const NEUTRAL_SCALES = [
 ] as const
 
 export const STATUS_PRIMITIVES = [
-  { id: 'danger', utility: 'bg-danger-500' },
-  { id: 'success', utility: 'bg-success-500' },
-  { id: 'warning', utility: 'bg-warning-500' },
-  { id: 'info', utility: 'bg-info-500' },
+  { id: 'danger', variable: '--color-danger-500' },
+  { id: 'success', variable: '--color-success-500' },
+  { id: 'warning', variable: '--color-warning-500' },
+  { id: 'info', variable: '--color-info-500' },
 ] as const
 
 export const TYPE_SCALE = [

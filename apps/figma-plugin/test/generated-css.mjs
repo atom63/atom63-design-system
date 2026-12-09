@@ -49,8 +49,14 @@ function items(text) {
   return out
 }
 
+/**
+ * The default entry, plus the Tailwind palette the opt-in `@atom63/styles/tailwind/open` entry
+ * loads: its tokens are DTCG sources too.
+ */
+const ENTRIES = ['src/index.css', 'src/tokens/foundation/palette.css']
+
 /** @returns {{ rules: object[], layerOrder: string[], declared: Set<string> }} */
-export function readGeneratedCss(entry = path.join(stylesRoot, 'src/index.css')) {
+export function readGeneratedCss(entries = ENTRIES.map(entry => path.join(stylesRoot, entry))) {
   const rules = []
   const layerOrder = []
   const declared = new Set()
@@ -104,7 +110,7 @@ export function readGeneratedCss(entry = path.join(stylesRoot, 'src/index.css'))
     const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     walkBlock(text, file, ctx)
   }
-  walkFile(entry, { layer: '', media: [] })
+  for (const entry of [entries].flat()) walkFile(entry, { layer: '', media: [] })
   return { rules, layerOrder, declared, files: seenFiles }
 }
 
