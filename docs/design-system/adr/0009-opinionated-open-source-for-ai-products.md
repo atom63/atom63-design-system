@@ -55,7 +55,9 @@ settled.
    theming is enough only with three additions, planned in the
    [token optimization plan](../token-optimization-plan.md) beside F1:
    - a small, stable public token tier (shadcn role names under N3), placed in a cascade layer so
-     a consumer's override always wins, with every other token marked internal;
+     a consumer's override always wins, with every other token marked internal (amended 2026-12-08:
+     the override wins on `:root` or on the scope element; a `:root` override does not reach into a
+     nested theme or colour scope, which re-declares the tokens that depend on its axes);
    - a brand generated from one seed colour (`brand="#hex"` and `atom63 brand`), with b1–b6 kept
      as preset seeds from one source;
    - every component contract listing its token slots, checked against its recipe.
