@@ -1,5 +1,10 @@
 # React-First Executable Design System
 
+> **Superseded in purpose (2026-12-09).** React is not the canonical medium.
+> [ADR 0010](./adr/0010-one-code-source-design-point-of-view.md) makes one code
+> source holding the design point of view the only source of truth; React is a
+> renderer generated from it or tested against it. Read this page as history.
+
 > **Status.** The executable stack described here is largely live as
 > `@atom63/styles` + `@atom63/ui-foundation` + `@atom63/ui-react`. Treat axis
 > values and package names in older sections as historical when they conflict

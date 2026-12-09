@@ -1,5 +1,10 @@
 # Cross-renderer component contracts
 
+> The SwiftUI renderer left this repository in #614 (iOS is a later roadmap item), so the Swift
+> and iOS passages below are historical. The native renderer that now checks these contracts is
+> Rune in atom63/atom63-rust, as a conformance renderer
+> ([ADR 0010](./adr/0010-one-code-source-design-point-of-view.md)).
+
 Atom63 shares component intent across React and SwiftUI without requiring both
 renderers to use the same implementation primitive. Each component keeps its
 cross-renderer contract under `crossRenderer` in its contract source,
