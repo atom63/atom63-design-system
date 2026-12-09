@@ -69,7 +69,9 @@ architecture study, both kept in a private repository (atom63-rust, `docs/sot-in
 6. **Gates ratchet per file.** Today's findings are recorded as per-file baseline counts that may only
    go down. A new file has no baseline, so it meets every gate in full. Editing an existing file does
    not oblige a full migration of it; the edit may not raise its counts.
-7. **Rune is a conformance renderer.** It reads only the source and proves that the source is complete
+7. **The system is platform-agnostic.** It is not React-first: YZ dropped that goal on 2026-12-09.
+   React is today's product renderer, and no renderer is privileged over the source.
+8. **Rune is a conformance renderer.** It reads only the source and proves that the source is complete
    and renderer-independent. Making it a product renderer is decided after the Button pilot (Phase 3)
    works end to end and Rune has a tagged release.
 

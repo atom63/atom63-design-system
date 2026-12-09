@@ -2,13 +2,14 @@
 
 ## What this package is
 
-The executable style foundation for the React-first design system. Plain CSS
+The executable style foundation of the Atom63 design system, a platform-agnostic system whose one
+source of truth is the design point of view (ADR 0010). Plain CSS
 custom properties — **no Tailwind dependency in the core**. Tailwind and shadcn
 are opt-in adapters, never required.
 
 This is the canonical executable style layer used by `@atom63/ui-react` and the
 Atom63 apps. See `docs/design-system/react-first-executable-design-system.md`
-for the architecture that established it.
+for the architecture that established it (history now; ADR 0010 supersedes its purpose).
 
 Built by You Zhang through Hermes Agent
 

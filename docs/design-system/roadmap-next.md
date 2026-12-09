@@ -12,13 +12,13 @@
 Read this section first; the Chinese sections below are the 2026-10 plan and its history. Where they mention
 Figma or iOS, the bullets here win.
 
-- **Goal (YZ confirmed 2026-12-07, "可"):** an opinionated, open-source design system for building AI products (ADR 0009),
-  React-first: tokens, `ui-react`, the AI product patterns (agent, inform, widgets, mdx), the `atom63` CLI and
-  MCP server, and the checks that stop an agent from drifting. Quality first; dogfooded by YZ's own products and
-  adopted as open source.
-- **Source of truth (YZ, 2026-12-09, ADR 0010):** one code source holding the design point of view (strategy,
-  UX, visuals, motion), migrating into `packages/design`. "React-first" above means React is the first and
-  reference renderer, not the source: React is generated from the source or tested against it.
+- **Goal (YZ, 2026-12-09, replacing "React-first" from 2026-12-07):** an opinionated, open-source design system
+  for building AI products (ADR 0009), **platform-agnostic**: one code source of truth holds the design point of
+  view (strategy, UX, visuals, motion), and every renderer is a projection of it (ADR 0010). The work is to
+  enforce that point of view and to allow no slop. React (`ui-react`) is today's product renderer and Rune a
+  conformance renderer, neither of them a source. The AI product patterns (agent, inform, widgets, mdx), the
+  `atom63` CLI and MCP server, and the checks that stop an agent from drifting stay in scope. Quality first;
+  dogfooded by YZ's own products and adopted as open source.
 - **Out of the repo:** Figma (removed 2026-12-05) and `ui-ios` (removed 2026-12-06, #614). iOS stays a later
   roadmap item (DECISIONS.md, 2026-12-07); the iOS CI path filter and nightly run went with it.
 - **Done:** the 26-item plan (2026-12-05); the round-2 consumer-gap plan, #607–#611 (2026-12-06): A lint
