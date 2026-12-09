@@ -12862,7 +12862,7 @@
   {
    "area": "docs",
    "label": "Extend Atom63",
-   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in ten groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Corner radius\n\nThe ladder the `rounded-*` utilities read. Every step scales with the theme's corner and `--radius-multiplier`, so a corner of your own follows the radius axis. Read them (`rounded-md`, or `rounded-[calc(var(--radius-md)-2px)]` for a corner nested inside another); change corners through the radius axis, not by overriding a step.\n\nThe rest of the Tailwind theme scale is public through its utilities and theme functions: space (`p-4`, `gap-2`, or `--spacing(2)` in CSS), type (`text-sm`, `--theme(--text-sm)`) and faces (`font-sans`, `font-mono`, `--theme(--font-mono)`). Use those names rather than the primitives behind them: the numbered `--spacing-*` and `--font-family-*` primitives, the `--color-*` palette (which does not follow the mode) and the `--z-layer-*` scale stay internal.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Overlay placement\n\nWhere dialogs, sheets and drawers sit. An app with chrome that stays on screen above its overlays, such as a floating dock or a player bar, sets `--a63-overlay-inset-bottom` once on `:root` to the room that chrome takes from the bottom edge, gap included. Dialogs and alert dialogs then end above it, and sheets and drawers that reach the bottom edge pad their content past it. Set it in CSS rather than in a `style` prop:\n\n```css\n:root {\n  --a63-overlay-inset-bottom: 5.5rem; /* the dock, its gap and its distance from the edge */\n}\n```\n\n### Motion\n\nDurations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.\n\n### Layers\n\nThe stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-modal`, `z-chrome` and the other layer utilities) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.\n\n### Spacing\n\nThe spacing hierarchy for layouts of your own: `tight` 4, `item` 8, `group` 16, `section` 24 and `inset` 16, following density. Use the Tailwind keys of the same name (`gap-item`, `p-inset`, `space-y-section`) and land the rendered ink on the step ([Spacing](/docs/spacing)). Read them; do not override them.\n\n### Elevation\n\nShadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-elevation-2`) instead of the `shadow-sm` … `shadow-2xl` scale, and paint a floating surface with `material-overlay` ([Effects](/docs/effects)). Read them; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n### Category palette\n\nFor content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --radius-multiplier: 1.25;\n}\n```\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. The recipes, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in that product only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
+   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in ten groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Corner radius\n\nThe ladder the `rounded-*` utilities read. Every step scales with the theme's corner and `--radius-multiplier`, so a corner of your own follows the radius axis. Read them (`rounded-md`, or `rounded-[calc(var(--radius-md)-2px)]` for a corner nested inside another); change corners through the radius axis, not by overriding a step.\n\nThe rest of the Tailwind theme scale is public through its utilities and theme functions: space (`p-4`, `gap-2`, or `--spacing(2)` in CSS), type (`text-sm`, `--theme(--text-sm)`) and faces (`font-sans`, `font-mono`, `--theme(--font-mono)`). Use those names rather than the primitives behind them: the numbered `--spacing-*` and `--font-family-*` primitives, the `--color-*` palette (which does not follow the mode) and the `--z-layer-*` scale stay internal.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Overlay placement\n\nWhere dialogs, sheets and drawers sit. An app with chrome that stays on screen above its overlays, such as a floating dock or a player bar, sets `--a63-overlay-inset-bottom` once on `:root` to the room that chrome takes from the bottom edge, gap included. Dialogs and alert dialogs then end above it, and sheets and drawers that reach the bottom edge pad their content past it. Set it in CSS rather than in a `style` prop:\n\n```css\n:root {\n  --a63-overlay-inset-bottom: 5.5rem; /* the dock, its gap and its distance from the edge */\n}\n```\n\n### Motion\n\nDurations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.\n\n### Layers\n\nThe stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-modal`, `z-chrome` and the other layer utilities) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.\n\n### Spacing\n\nThe spacing hierarchy for layouts of your own: `tight` 4, `item` 8, `group` 16, `section` 24 and `inset` 16, following density. Use the Tailwind keys of the same name (`gap-item`, `p-inset`, `space-y-section`) and land the rendered ink on the step ([Spacing](/docs/spacing)). Read them; do not override them.\n\n### Elevation\n\nShadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-elevation-2`) instead of the `shadow-sm` … `shadow-2xl` scale, and paint a floating surface with `material-overlay` ([Effects](/docs/effects)). Read them; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n### Category palette\n\nFor content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --radius-multiplier: 1.25;\n}\n```\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\nAn override wins on the element it is declared on: `:root`, or a scope element. A `:root` override does not reach into a nested theme or colour scope, an element (such as a `UIProvider`) that sets `data-a63-theme`, `data-a63-brand`, `data-a63-surface` or `data-a63-mode`, or carries `.light` or `.dark`. Such a scope declares the colour tokens again from its own settings, so that a theme nested in another starts from its defaults instead of the outer theme's values. To change a token inside those scopes too, name them in the override, as the mode example above does for mode scopes:\n\n```css\n:root,\n[data-a63-theme] {\n  --a63-surface-page: oklch(0.99 0 0);\n}\n```\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. The recipes, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in that product only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
    "route": "/docs/extending",
    "slug": "theme-extending"
   },
@@ -12876,7 +12876,7 @@
   {
    "area": "docs",
    "label": "System",
-   "markdown": "# Theme system\n\nTheme authoring is a cascade problem: establish stable semantic and family contracts, then let one scoped skin assign material values. The difficult part is preserving that boundary as axes and products compose.\n\n## IDs and selectors\n\n`@atom63/ui-foundation` → `personalizationAxes.theme` is the authoritative value registry.\n\n| ID | Selector | Source | Mode behavior |\n|----|----------|--------|---------------|\n| `modern` | `[data-a63-theme='modern']` | `themes/modern.css` | Inherits semantic light/dark paint; adds identity material. |\n| `aqua` | `[data-a63-theme='aqua']` | `themes/aqua.css` | Adds material plus explicit light/dark surface paint. |\n| `retro` | `[data-a63-theme='retro']` | `themes/retro.css` | Inherits semantic light/dark paint; adds bevel material. |\n| `terminal` | `[data-a63-theme='terminal']` | `themes/terminal.css` | Reasserts explicit light/dark phosphor surfaces and text, including nested mode scopes. |\n\nThe old persisted ID `y2k` migrates to `retro`; it is not a selector or option. `[data-ui-theme]` is dead. OS63's `data-os63-ui-theme` is a temporary app-local bridge with the same IDs, not a second theme system.\n\n## How axes compose\n\nThe axes are coordinates, not presets. Their ownership is intentionally uneven where a skin needs to establish a complete material:\n\n| Axis | Owns | Theme interaction |\n|------|------|-------------------|\n| Mode | Luminance and base semantic paint. | Modern and Retro inherit it. Aqua and Terminal provide explicit light/dark skin paint. |\n| Brand | Primary ramp and focus color. | Actions remain brand-driven. Terminal glow references `--a63-action-primary`; Aqua keeps its blue surface cast independent of the selected brand. |\n| Surface + tint | Neutral family and its brand bend. | Modern and Retro receive the semantic result. Aqua and Terminal intentionally replace page/panel paint, so those surfaces do not receive the generic tint mix. |\n| Radius | Multiplier across the shared radius ramp. | Themes may choose contract radius steps such as `var(--radius-sm)`; they do not replace the global radius axis with a hardcoded scale. |\n| Font + type scale | Global type personality and scale. | Terminal adds mono styling to control contracts as skin character; the global font and scale still remain independently selectable. |\n| Design language, input, density | Proportions, feedback, target size, and rhythm. | Themes do not own them. |\n| OS | Caption controls, launcher geometry, and platform-conventional chrome paint. | It is a peer coordinate: `theme=aqua × os=windows` needs no new theme file. |\n| Icon theme | React-rendered app-icon presentation. | It is not CSS theme material. |\n\nThis is why an Appearance panel can place several controls together without turning every combination into a named theme.\n\n## CSS load order\n\nThe default `@atom63/styles` entry imports:\n\n```text\ntokens → contracts → themes → os → animations → utils\n```\n\nToken, contract and theme declarations sit in two cascade layers: tokens and contracts in `a63.tokens`, themes in `a63.themes`, which wins over it. The layers come after Tailwind's (`@layer theme, base, components, utilities, a63.tokens, a63.themes;`), and a consumer's unlayered CSS beats them all; see [Extend Atom63](/docs/extending). OS follows as a peer layer with separate `--a63-os-*` ownership; it should not compete for theme contract values.\n\nTailwind, compatibility aliases, and renderer recipes are opt-in consumer layers. Atom63 apps currently use this order:\n\n```css\n@import 'tailwindcss';\n@import '@atom63/styles';\n@import '@atom63/styles/tailwind';\n@import '@atom63/styles/compat/shadcn';\n@import '@atom63/ui-react/recipes.css';\n\n@source '../../../../packages/ui-react/src/**/*.{ts,tsx}';\n```\n\n`@atom63/styles` already includes all four skins. Import a granular `@atom63/styles/themes/<id>` export only when building a deliberately partial bundle, not in addition to the default entry. `@source` registers Tailwind source files at build time; it is not a CSS cascade layer.\n\n## Runtime stamping\n\nThere are four related APIs, and their names should not be treated as interchangeable:\n\n| API | Responsibility |\n|-----|----------------|\n| `applyPersonalization(state, root?)` | Resolves `system` mode, stamps `.light` / `.dark`, mode, theme, brand, surface, type, radius, font, OS, and icon attributes, plus `--a63-surface-tint`. It always stamps `modern` explicitly. |\n| `createPersonalizationController(...)` | Adds persisted state and optional wallpaper-derived auto-brand behavior around `applyPersonalization`. Existing product stores may implement the same `PersonalizationController` interface instead. |\n| `UIProvider` | Creates a scoped subtree and stamps only supplied design-language, mode, theme, brand, input, density, and surface props. Unspecified axes inherit. Its local `mode='system'` path currently resolves to `light`; root system tracking belongs to the mode/personalization controller. |\n| `createThemeProvider(...)` | Despite the legacy name, owns color mode only. It persists `light` / `dark` / `system` and writes the root mode class; it does not select a material theme or stamp `data-a63-theme`. |\n\n`AppearancePanel` and `AppearanceMenu` are control surfaces over a controller. They do not own storage or theme CSS. The design-system app, atom63.io, and OS63 all adapt product state and then call the canonical stamper; OS63 additionally maintains bridge attributes for local variants.\n\nFor a local preview, `UIProvider` can stamp only the coordinates the example needs:\n\n```tsx\n<UIProvider mode=\"dark\" theme=\"aqua\" brand=\"blue\" surface=\"gray\">\n  <Preview />\n</UIProvider>\n```\n\nThe preview's recipes read semantic and family contracts. They do not branch on `aqua`.\n\n## Private material\n\nTheme files may keep scoped helpers and literal stacks that make sense only inside one skin. Current examples include `--aqua-overlay-drop`, `--retro-bevel-drop*`, and `--terminal-overlay-glow`, plus inline gel, bevel, and scanline recipes.\n\nThe boundary is reuse:\n\n- keep a gel, bevel, CRT, or skin-only blur stack private while only that skin needs it\n- promote a stop into foundation when a second theme, a contract default, or an adapter needs it\n- continue assigning public `--a63-*` contracts from the private helper\n- do not create a parallel component-facing namespace inside the theme\n\n## Authoring and review workflow\n\n1. Classify the change. A shared literal belongs in foundation; a role belongs in semantics; shared family physics may belong in a contract; skin material belongs in `themes/<id>.css`; product structure belongs outside Themes.\n2. Reuse an existing family seam. Add a contract hook only when a second component or family needs it **and** a theme or design-language axis must override it.\n3. Keep every selector under `[data-a63-theme='<id>']`. Add mode selectors only when the skin actually changes semantic paint.\n4. If adding an ID, update the axis registry, UI option/type mirrors, theme index and package export, authoring harness, and only the product registries that support it.\n5. Review both modes and representative brand, surface, radius, and OS coordinates. Storybook ThemeMatrix/contact sheets are manual craft review, not a CI screenshot gate.\n6. Run `pnpm check:theme-authoring`. When contracts or recipes change, also run the affected `@atom63/styles` and `@atom63/ui-react` tests and `pnpm check:craft`.\n\n## Review decisions\n\nAsk three questions:\n\n1. Is this a **role**? Put it in semantics, such as `--a63-action-primary` or `--a63-surface-panel`.\n2. Is this reusable **material physics**? Put the public seam in a family contract, such as `--a63-control-gloss` or `--a63-overlay-shadow`, and keep skin-private stacks in the theme.\n3. Is this **product or platform behavior**? Put it in the app or OS layer. Theme CSS must not decide window controls, settings policy, wallpaper behavior, or which axes a product exposes.",
+   "markdown": "# Theme system\n\nTheme authoring is a cascade problem: establish stable semantic and family contracts, then let one scoped skin assign material values. The difficult part is preserving that boundary as axes and products compose.\n\n## IDs and selectors\n\n`@atom63/ui-foundation` → `personalizationAxes.theme` is the authoritative value registry.\n\n| ID | Selector | Source | Mode behavior |\n|----|----------|--------|---------------|\n| `modern` | `[data-a63-theme='modern']` | `themes/modern.css` | Inherits semantic light/dark paint; adds identity material. |\n| `aqua` | `[data-a63-theme='aqua']` | `themes/aqua.css` | Adds material plus explicit light/dark surface paint. |\n| `retro` | `[data-a63-theme='retro']` | `themes/retro.css` | Inherits semantic light/dark paint; adds bevel material. |\n| `terminal` | `[data-a63-theme='terminal']` | `themes/terminal.css` | Reasserts explicit light/dark phosphor surfaces and text, including nested mode scopes. |\n\nThe old persisted ID `y2k` migrates to `retro`; it is not a selector or option. `[data-ui-theme]` is dead. OS63's `data-os63-ui-theme` is a temporary app-local bridge with the same IDs, not a second theme system.\n\n## How axes compose\n\nThe axes are coordinates, not presets. Their ownership is intentionally uneven where a skin needs to establish a complete material:\n\n| Axis | Owns | Theme interaction |\n|------|------|-------------------|\n| Mode | Luminance and base semantic paint. | Modern and Retro inherit it. Aqua and Terminal provide explicit light/dark skin paint. |\n| Brand | Primary ramp and focus color. | Actions remain brand-driven. Terminal glow references `--a63-action-primary`; Aqua keeps its blue surface cast independent of the selected brand. |\n| Surface + tint | Neutral family and its brand bend. | Modern and Retro receive the semantic result. Aqua and Terminal intentionally replace page/panel paint, so those surfaces do not receive the generic tint mix. |\n| Radius | Multiplier across the shared radius ramp. | Themes may choose contract radius steps such as `var(--radius-sm)`; they do not replace the global radius axis with a hardcoded scale. |\n| Font + type scale | Global type personality and scale. | Terminal adds mono styling to control contracts as skin character; the global font and scale still remain independently selectable. |\n| Design language, input, density | Proportions, feedback, target size, and rhythm. | Themes do not own them. |\n| OS | Caption controls, launcher geometry, and platform-conventional chrome paint. | It is a peer coordinate: `theme=aqua × os=windows` needs no new theme file. |\n| Icon theme | React-rendered app-icon presentation. | It is not CSS theme material. |\n\nThis is why an Appearance panel can place several controls together without turning every combination into a named theme.\n\n## CSS load order\n\nThe default `@atom63/styles` entry imports:\n\n```text\ntokens → contracts → themes → os → animations → utils\n```\n\nToken, contract and theme declarations sit in two cascade layers: tokens and contracts in `a63.tokens`, themes in `a63.themes`, which wins over it. The layers come after Tailwind's (`@layer theme, base, components, utilities, a63.tokens, a63.themes;`), and a consumer's unlayered CSS beats them all on the element it is declared on. A `:root` override does not reach into a nested theme, brand, surface or mode scope, which declares the colour tokens again; see [Extend Atom63](/docs/extending). OS follows as a peer layer with separate `--a63-os-*` ownership; it should not compete for theme contract values.\n\nTailwind, compatibility aliases, and renderer recipes are opt-in consumer layers. Atom63 apps currently use this order:\n\n```css\n@import 'tailwindcss';\n@import '@atom63/styles';\n@import '@atom63/styles/tailwind';\n@import '@atom63/styles/compat/shadcn';\n@import '@atom63/ui-react/recipes.css';\n\n@source '../../../../packages/ui-react/src/**/*.{ts,tsx}';\n```\n\n`@atom63/styles` already includes all four skins. Import a granular `@atom63/styles/themes/<id>` export only when building a deliberately partial bundle, not in addition to the default entry. `@source` registers Tailwind source files at build time; it is not a CSS cascade layer.\n\n## Runtime stamping\n\nThere are four related APIs, and their names should not be treated as interchangeable:\n\n| API | Responsibility |\n|-----|----------------|\n| `applyPersonalization(state, root?)` | Resolves `system` mode, stamps `.light` / `.dark`, mode, theme, brand, surface, type, radius, font, OS, and icon attributes, plus `--a63-surface-tint`. It always stamps `modern` explicitly. |\n| `createPersonalizationController(...)` | Adds persisted state and optional wallpaper-derived auto-brand behavior around `applyPersonalization`. Existing product stores may implement the same `PersonalizationController` interface instead. |\n| `UIProvider` | Creates a scoped subtree and stamps only supplied design-language, mode, theme, brand, input, density, and surface props. Unspecified axes inherit. Its local `mode='system'` path currently resolves to `light`; root system tracking belongs to the mode/personalization controller. |\n| `createThemeProvider(...)` | Despite the legacy name, owns color mode only. It persists `light` / `dark` / `system` and writes the root mode class; it does not select a material theme or stamp `data-a63-theme`. |\n\n`AppearancePanel` and `AppearanceMenu` are control surfaces over a controller. They do not own storage or theme CSS. The design-system app, atom63.io, and OS63 all adapt product state and then call the canonical stamper; OS63 additionally maintains bridge attributes for local variants.\n\nFor a local preview, `UIProvider` can stamp only the coordinates the example needs:\n\n```tsx\n<UIProvider mode=\"dark\" theme=\"aqua\" brand=\"blue\" surface=\"gray\">\n  <Preview />\n</UIProvider>\n```\n\nThe preview's recipes read semantic and family contracts. They do not branch on `aqua`.\n\n## Private material\n\nTheme files may keep scoped helpers and literal stacks that make sense only inside one skin. Current examples include `--aqua-overlay-drop`, `--retro-bevel-drop*`, and `--terminal-overlay-glow`, plus inline gel, bevel, and scanline recipes.\n\nThe boundary is reuse:\n\n- keep a gel, bevel, CRT, or skin-only blur stack private while only that skin needs it\n- promote a stop into foundation when a second theme, a contract default, or an adapter needs it\n- continue assigning public `--a63-*` contracts from the private helper\n- do not create a parallel component-facing namespace inside the theme\n\n## Authoring and review workflow\n\n1. Classify the change. A shared literal belongs in foundation; a role belongs in semantics; shared family physics may belong in a contract; skin material belongs in `themes/<id>.css`; product structure belongs outside Themes.\n2. Reuse an existing family seam. Add a contract hook only when a second component or family needs it **and** a theme or design-language axis must override it.\n3. Keep every selector under `[data-a63-theme='<id>']`. Add mode selectors only when the skin actually changes semantic paint.\n4. If adding an ID, update the axis registry, UI option/type mirrors, theme index and package export, authoring harness, and only the product registries that support it.\n5. Review both modes and representative brand, surface, radius, and OS coordinates. Storybook ThemeMatrix/contact sheets are manual craft review, not a CI screenshot gate.\n6. Run `pnpm check:theme-authoring`. When contracts or recipes change, also run the affected `@atom63/styles` and `@atom63/ui-react` tests and `pnpm check:craft`.\n\n## Review decisions\n\nAsk three questions:\n\n1. Is this a **role**? Put it in semantics, such as `--a63-action-primary` or `--a63-surface-panel`.\n2. Is this reusable **material physics**? Put the public seam in a family contract, such as `--a63-control-gloss` or `--a63-overlay-shadow`, and keep skin-private stacks in the theme.\n3. Is this **product or platform behavior**? Put it in the app or OS layer. Theme CSS must not decide window controls, settings policy, wallpaper behavior, or which axes a product exposes.",
    "route": "/docs/theme-system",
    "slug": "theme-system"
   }
@@ -17666,6 +17666,10 @@
     {
      "scope": ":root",
      "value": "var(--a63-switch-thumb-size)"
+    },
+    {
+     "scope": ":where( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-density], [data-density] )",
+     "value": "var(--a63-switch-thumb-size)"
     }
    ]
   },
@@ -17741,7 +17745,11 @@
      "value": "var(--a63-motion-ease-standard)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--a63-motion-ease-standard)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--a63-motion-ease-emphasized)"
     }
    ]
@@ -17833,7 +17841,11 @@
      "value": "var(--typography-base-font-size)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--typography-base-font-size)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--typography-lg-font-size)"
     },
     {
@@ -17841,7 +17853,7 @@
      "value": "var(--typography-base-font-size)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--typography-base-font-size)"
     }
    ]
@@ -17858,7 +17870,11 @@
      "value": "var(--typography-sm-font-size)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--typography-sm-font-size)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--typography-base-font-size)"
     },
     {
@@ -17866,7 +17882,7 @@
      "value": "var(--typography-sm-font-size)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--typography-base-font-size)"
     }
    ]
@@ -17879,7 +17895,7 @@
    "type": "typography",
    "values": [
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--typography-sm-font-size)"
     }
    ]
@@ -17896,7 +17912,11 @@
      "value": "var(--typography-xs-font-size)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--typography-xs-font-size)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--typography-sm-font-size)"
     },
     {
@@ -17904,7 +17924,7 @@
      "value": "var(--typography-xs-font-size)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--typography-base-font-size)"
     }
    ]
@@ -17921,7 +17941,11 @@
      "value": "var(--typography-lg-font-size)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--typography-lg-font-size)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--typography-lg-font-size)"
     },
     {
@@ -17929,7 +17953,7 @@
      "value": "var(--typography-lg-font-size)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--typography-lg-font-size)"
     }
    ]
@@ -17946,7 +17970,11 @@
      "value": "var(--typography-xs-font-size)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--typography-xs-font-size)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--typography-xs-font-size)"
     },
     {
@@ -17954,7 +17982,7 @@
      "value": "var(--typography-xs-font-size)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--typography-xs-font-size)"
     }
    ]
@@ -17971,7 +17999,11 @@
      "value": "var(--font-weight-medium, 500)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density]), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-window-size], [data-a63-type-scale])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--font-weight-medium, 500)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) ), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-window-size], [data-a63-type-scale]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "600"
     }
    ]
@@ -18038,11 +18070,15 @@
      "value": "round(nearest, calc(var(--a63-space-unit) * 9), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, calc(var(--a63-space-unit) * 9), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, calc(var(--a63-space-unit) * 12), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, calc(var(--a63-space-unit) * 12), 1px)"
     }
    ]
@@ -18063,11 +18099,15 @@
      "value": "round(nearest, calc(var(--a63-space-unit) * 8), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, calc(var(--a63-space-unit) * 8), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, calc(var(--a63-space-unit) * 11), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, calc(var(--a63-space-unit) * 11), 1px)"
     }
    ]
@@ -18088,11 +18128,15 @@
      "value": "round(nearest, calc(var(--a63-space-unit) * 7), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, calc(var(--a63-space-unit) * 7), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, calc(var(--a63-space-unit) * 10), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, calc(var(--a63-space-unit) * 10), 1px)"
     }
    ]
@@ -18113,11 +18157,15 @@
      "value": "round(nearest, calc(var(--a63-space-unit) * 10), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, calc(var(--a63-space-unit) * 10), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, calc(var(--a63-space-unit) * 13), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, calc(var(--a63-space-unit) * 13), 1px)"
     }
    ]
@@ -18138,11 +18186,15 @@
      "value": "round(nearest, calc(var(--a63-space-unit) * 6), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, calc(var(--a63-space-unit) * 6), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, calc(var(--a63-space-unit) * 9), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, calc(var(--a63-space-unit) * 9), 1px)"
     }
    ]
@@ -18245,11 +18297,15 @@
      "value": "1.125rem"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "1.125rem"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "1.25rem"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "1.25rem"
     }
    ]
@@ -18266,11 +18322,15 @@
      "value": "1rem"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "1rem"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "1.125rem"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "1.125rem"
     }
    ]
@@ -18287,11 +18347,15 @@
      "value": "0.875rem"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "0.875rem"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "1rem"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "1rem"
     }
    ]
@@ -18308,11 +18372,15 @@
      "value": "1.25rem"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "1.25rem"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "1.375rem"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "1.375rem"
     }
    ]
@@ -18329,11 +18397,15 @@
      "value": "0.75rem"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "0.75rem"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "0.875rem"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "0.875rem"
     }
    ]
@@ -18590,11 +18662,15 @@
      "value": "var(--a63-space-3_5)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--a63-space-3_5)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--a63-space-5)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--a63-space-5)"
     }
    ]
@@ -18615,11 +18691,15 @@
      "value": "var(--a63-space-3)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--a63-space-3)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--a63-space-4)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--a63-space-4)"
     }
    ]
@@ -18640,11 +18720,15 @@
      "value": "var(--a63-space-2_5)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--a63-space-2_5)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--a63-space-3_5)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--a63-space-3_5)"
     }
    ]
@@ -18665,11 +18749,15 @@
      "value": "var(--a63-space-4)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--a63-space-4)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--a63-space-6)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--a63-space-6)"
     }
    ]
@@ -18690,11 +18778,15 @@
      "value": "var(--a63-space-2)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "var(--a63-space-2)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "var(--a63-space-3)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--a63-space-3)"
     }
    ]
@@ -18713,6 +18805,10 @@
     {
      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios'])",
      "value": "scale(0.97)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "translateY(1px)"
     }
    ]
   },
@@ -19399,7 +19495,7 @@
    "type": "dimension",
    "values": [
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, calc(var(--a63-space-unit) * 13), 1px)"
     }
    ]
@@ -19671,7 +19767,7 @@
      "value": "var(--a63-space-0_5)"
     },
     {
-     "scope": "[data-a63-radius='none']",
+     "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )",
      "value": "0"
     }
    ]
@@ -19683,6 +19779,14 @@
    "lifecycle": "preview",
    "type": "color",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--a63-surface-control-hover)) var(--a63-if-dark, color-mix(in oklch, white 12%, transparent))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--a63-surface-control-hover)"
+    },
     {
      "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix(in oklch, white 12%, transparent)"
@@ -19727,7 +19831,7 @@
    "type": "typography",
    "values": [
     {
-     "scope": ":where([data-window-size], [data-a63-type-scale])",
+     "scope": ":where( [data-window-size], [data-a63-type-scale], [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-density], [data-density] )",
      "value": "var(--a63-control-font-size-sm)"
     },
     {
@@ -19808,7 +19912,7 @@
    "type": "radius",
    "values": [
     {
-     "scope": "[data-a63-radius='none']",
+     "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )",
      "value": "0"
     },
     {
@@ -19875,7 +19979,7 @@
      "value": "var(--a63-space-1)"
     },
     {
-     "scope": "[data-a63-radius='none']",
+     "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )",
      "value": "0"
     }
    ]
@@ -20531,7 +20635,7 @@
      "value": "var(--a63-space-6)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "var(--a63-space-4)"
     }
    ]
@@ -20594,11 +20698,15 @@
      "value": "round(nearest, var(--a63-space-4), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, var(--a63-space-4), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, var(--a63-space-2), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, var(--a63-space-2), 1px)"
     }
    ]
@@ -20619,11 +20727,15 @@
      "value": "round(nearest, var(--a63-space-3), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, var(--a63-space-3), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, var(--a63-space-1_5), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, var(--a63-space-1_5), 1px)"
     }
    ]
@@ -20644,11 +20756,15 @@
      "value": "round(nearest, var(--a63-space-2), 1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "round(nearest, var(--a63-space-2), 1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "round(nearest, var(--a63-space-1), 1px)"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "round(nearest, var(--a63-space-1), 1px)"
     }
    ]
@@ -22875,7 +22991,7 @@
    "type": "dimension",
    "values": [
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "1.6"
     },
     {
@@ -22892,11 +23008,15 @@
    "type": "dimension",
    "values": [
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-density], [data-density])",
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
+     "value": "1rem"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
      "value": "1.375rem"
     },
     {
-     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density])",
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])",
      "value": "1.375rem"
     },
     {

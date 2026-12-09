@@ -5,8 +5,9 @@ does when it carries that element's effective settings (the innermost value of e
 by `packages/styles/src/tokens/scope.property.browser.test.ts` (fast-check, seed 20261207, 1000
 runs, shrinking); the counterexamples it cannot hold yet are pinned in
 `scope.property.baseline.json`. Audited and fixed on 2026-12-08: the baseline went from **382
-entries (3856 pinned tokens) to 23 entries (99 tokens)**. The mechanical causes are fixed; the 23
-entries left belong to six causes that need a decision (see Choices).
+entries (3856 pinned tokens) to 6 entries (45 tokens)**. The mechanical causes went first (382 →
+23, root unchanged); YZ then decided the six choices: C1 to C5 are fixed (23 → 6), and C6 is
+accepted and stays pinned (see Choices).
 
 ## Domain
 
@@ -41,6 +42,32 @@ Every fix had to leave the root unchanged. Two snapshots of every manifest token
 
 The only tokens added are the 32 `--typography-*-unscaled` carriers.
 
+After the choices (C1 to C5), the same comparison against `main` at fd7d6fd9 (147 single settings,
+186543 reads; 958 pairs, 1215702 reads) differs only where the decisions change the root:
+
+- C1: `--a63-switch-thumb-size` and its reader `--a63-choice-switch-thumb-size` go from 1rem to
+  1.375rem in every setting with `ios` or `phone` (94 reads each), and `--a63-switch-thumb-aspect`
+  from 1 to 1.6 in every setting with `phone` (48 reads).
+- C5: `--a63-menu-highlight-background` goes from unset to the value of
+  `--a63-surface-control-hover` in every light `aqua` setting (44 reads). The menu recipe already
+  fell back to that token, so the rendered highlight is the same.
+
+No other token differs in any setting.
+
+## The override promise
+
+The resets that fix cause 3 declare every theme-dependent token again on each
+`[data-a63-theme]` scope, so a consumer's unlayered `:root { --a63-surface-page: … }` no longer
+reaches into a nested theme scope: 9 public tokens (`--a63-surface-page`, `--a63-surface-panel`,
+`--a63-surface-control-hover`, `--a63-text-primary`, `--a63-text-secondary`, `--a63-text-tertiary`,
+`--a63-border-subtle`, `--a63-border-input`, `--a63-selected-foreground`) stop at it, where `main`
+let all of them through (aqua and terminal already stopped 2 and 7). Brand, surface and mode
+scopes already declared 31 to 34 public colour tokens again on `main`, and still do. YZ kept the
+resets (2026-12-08, c6 A): the promise is now that an unlayered override on `:root` or on the scope
+element wins there, and that a `:root` override does not reach into a nested theme or colour scope.
+`packages/styles/src/index.css`, the Extend and Theme system docs pages and
+[personalization-axes.md](../personalization-axes.md) say so.
+
 ## Fixed (mechanical)
 
 The entry counts are those the cause explained in the 382-entry baseline; one entry can carry
@@ -64,103 +91,18 @@ such as a widget kind or the `:root` rule at the root, keeps its value.
 
 ## Choices
 
-Each of these changes what some setup renders today, so it is YZ's call. The entry numbers are
-the indexes in `scope.property.baseline.json` as committed.
+Each of these changed what some setup renders, so it was YZ's call; YZ decided them on
+2026-12-08 ("c7 都按推荐"): C1 to C5 option A, C6 option B. The entry numbers are the indexes
+in the 23-entry baseline.
 
-### C1. iOS and phone rules lose to later `:root` rules at the root (6 entries: 0, 1, 6, 9, 13, 14)
-
-**Mechanism.** The iOS rule (`packages/styles/src/contracts/environment.css:183`) and the phone rule
-(`environment.css:266`) have the same specificity as `:root`. `contracts/selection.css:24`
-(`--a63-switch-thumb-size: 1rem`, `--a63-switch-thumb-aspect: 1`) is loaded after them, so it wins
-at the root. `<html data-a63-design-language="ios">` gets the web switch thumb, and a nested iOS
-or phone scope gets the iOS or phone one. Tokens: `--a63-switch-thumb-size`,
-`--a63-switch-thumb-aspect`. The same two entries also pin `--a63-menu-item-font-size`. It is
-frozen on iOS and phone scopes: declaring it again there (a rederive on `{a63.control.font.size.sm}`)
-spreads C3 into new cases, so it waits for C3.
-
-**Options.**
-- A. Make the root match the nested scope: load the switch thumb's `:root` values before the iOS
-  and phone rules. Root output changes for iOS and phone pages: the switch thumb goes from 1rem
-  to 1.375rem, with a 1.6 aspect on a phone.
-- B. Make the nested scope match the root: take the switch thumb out of the iOS and phone rules.
-  The measured iOS switch is lost everywhere.
-- C. Keep both and pin the entries.
-
-**Recommendation.** A: the measured iOS values are the intent, as the phone rule's comments say.
-
-### C2. A nested `web` design language cannot undo `ios` (1 entry: 7, 28 tokens)
-
-**Mechanism.** Only `ios` has a rule (`environment.css:183`, plus the font sizes at `:213` and the
-press transform in `environment.native.css:21`); `web` is the absence of one. Under
-`[data-a63-design-language='ios']`, a nested `[data-a63-design-language='web']` inherits every
-iOS value: control heights, paddings, font sizes and weight, icon sizes, row padding, feedback
-easing, the switch thumb.
-
-**Options.**
-- A. Add a generated `web` rule that declares the `:root` values again for every token the iOS rule sets.
-  Exact; 28 declarations; root unchanged.
-- B. Treat design language as page-level only and document that it does not nest.
-
-**Recommendation.** A, if a web island inside an iOS page is a real case; otherwise B.
-
-### C3. Phone and iOS on one element or nested (3 entries: 5, 15, 16)
-
-**Mechanism.** At the root, the phone control font sizes (`environment.css:298`) win over the iOS ones
-(`environment.css:213`) because they come later. Inside a nested scope the iOS branch
-`:is([data-a63-design-language='ios']) :is([data-a63-density], …)` has higher specificity and wins,
-and an iOS scope nested in a phone one takes iOS sizes. Tokens: `--a63-control-font-size-sm`,
-`--a63-control-font-size-lg`.
-
-**Options.**
-- A. Phone wins wherever it is the nearer or the same scope: put the descendant part of the iOS
-  density branch in `:where()`, and give the phone font sizes a branch for an iOS scope inside a phone.
-- B. iOS always wins over phone. Changes the root for pages that set both.
-
-**Recommendation.** A; it follows C1-A.
-
-### C4. Density against a `none` radius (2 entries: 3, 4)
-
-**Mechanism.** `[data-a63-radius='none']` (`menu.css:67`) zeroes `--a63-menu-gap` and
-`--a63-menu-popup-padding`. The density scope (`environment.css:97`) declares them again from the
-spacing unit. At the root the radius rule comes later and wins; a density scope nested under `none`
-brings the gap back.
-
-**Options.**
-- A. `none` wins: add `[data-a63-radius='none'] :is([data-a63-density], [data-density])` to the
-  `none` rule, stopped at a nested radius like the theme rules are.
-- B. Density wins: the root changes for pages that set both.
-
-**Recommendation.** A: a flush list is what `none` asks for.
-
-### C5. Aqua's dark-only menu highlight (5 entries: 2, 8, 10, 11, 12)
-
-**Mechanism.** Aqua declares `--a63-menu-highlight-background` only in its dark rule
-(`themes/aqua.css:153`, rule at `aqua.css:144`), and that rule keys on a mode on the theme's own
-element. Elsewhere the token is unset and the recipe's fallback applies. A nested light scope under
-dark aqua keeps the dark highlight, and dark aqua nested under a dark root gets none. The rescope
-rule cannot restore "unset" inside a mode switch. This is contrast cause 12 (see
-[Contrast invariants](./contrast-invariants.md)).
-
-**Options.**
-- A. Give aqua a light value equal to the recipe's fallback, so the token is a normal mode pair.
-- B. Move the dark highlight into the recipe as a mode-keyed fallback and drop the token from aqua.
-
-**Recommendation.** A, with the contrast test as the check.
-
-### C6. A theme nested in itself through another (6 entries: 17 to 22)
-
-**Mechanism.** `stopAtNestedTheme` (`packages/styles/scripts/build-css-from-dtcg.mjs:434`) stops a
-theme's descendant rules at any element inside another theme. In `modern > terminal > modern`, a
-brand or surface scope inside the inner modern is still inside terminal, so modern's descendant
-rules skip it: it keeps the defaults instead of modern's shadows, widget fill and elevation. A
-selector cannot ask for the nearest theme.
-
-**Options.**
-- A. `@scope ([data-a63-theme='x']) to ([data-a63-theme])` donut scoping: exact, but it needs
-  `@scope` in every browser the system supports. Check the browser floor first.
-- B. Accept: a theme re-entered through another is rare.
-
-**Recommendation.** B now, A when the browser floor allows it.
+| # | Cause | Entries | Decision | Fix |
+| --- | --- | --- | --- | --- |
+| C1 | iOS and phone rules lose to later `:root` rules at the root: `contracts/selection.css` set the switch thumb on `:root` after the iOS and phone rules in `environment.css`, so `<html data-a63-design-language="ios">` got the web thumb and a nested iOS scope the iOS one | 6 (0, 1, 6, 9, 13, 14) | A: the root follows the nested scope | `selection.css` loads before `environment.css` (`contracts/index.css`); the thumb's reader `--a63-choice-switch-thumb-size` is declared again on design-language, form-factor and density scopes, and `--a63-menu-item-font-size` on them too. On iOS and phone pages the switch thumb grows from 1rem to 1.375rem, 1.6 wide on a phone |
+| C2 | A nested `web` design language cannot undo `ios`: `web` was the absence of a rule | 1 (7, 28 tokens) | A: a generated `web` rule | `restore` (in `build-css-from-dtcg.mjs`): `:is([data-a63-design-language='ios'], …) :where([data-a63-design-language='web'], …)` declares the `:root` value of every token the iOS sets declare, plus the web press transform in `environment.native.css`; the iOS descendant branches stop at a nested `web` scope |
+| C3 | Phone and iOS on one element or nested: at the root the later phone font sizes win, nested the iOS density branch had higher specificity | 3 (5, 15, 16) | A: phone wins when it applies | The iOS density branch is in `:where()`, and the phone rules have a branch for any design-language scope inside a phone |
+| C4 | Density against a `none` radius: a density scope under `none` brought the menu gap back | 2 (3, 4) | A: `none` wins | The `none` rule (`menu.resolver.json`) has a density branch that stops at a nested radius other than `none` |
+| C5 | Aqua's dark-only menu highlight (contrast cause 12): the rescope rule could not restore "unset" under a nested light scope | 5 (2, 8, 10, 11, 12) | A: a light value equal to the recipe fallback | Aqua's light rule sets `--a63-menu-highlight-background: var(--a63-surface-control-hover)`, so the token is an ordinary mode pair |
+| C6 | A theme nested in itself through another: `stopAtNestedTheme` (`build-css-from-dtcg.mjs`) stops a theme's descendant rules at any element inside another theme, so in `modern > terminal > modern` a brand or surface scope inside the inner modern keeps the defaults instead of modern's shadows, widget fill and elevation | 6 (17 to 22; now 0 to 5) | B: accept, keep pinned | None. A selector cannot ask for the nearest theme; `@scope ([data-a63-theme='x']) to ([data-a63-theme])` can, once every supported browser has `@scope`. The same limit applies to the new design-language stop (`ios > web > ios > density`) and the radius stop of C4 |
 
 ## Not covered
 

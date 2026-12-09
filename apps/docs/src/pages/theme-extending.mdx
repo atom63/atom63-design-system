@@ -121,6 +121,15 @@ Atom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`,
 
 CSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.
 
+An override wins on the element it is declared on: `:root`, or a scope element. A `:root` override does not reach into a nested theme or colour scope, an element (such as a `UIProvider`) that sets `data-a63-theme`, `data-a63-brand`, `data-a63-surface` or `data-a63-mode`, or carries `.light` or `.dark`. Such a scope declares the colour tokens again from its own settings, so that a theme nested in another starts from its defaults instead of the outer theme's values. To change a token inside those scopes too, name them in the override, as the mode example above does for mode scopes:
+
+```css
+:root,
+[data-a63-theme] {
+  --a63-surface-page: oklch(0.99 0 0);
+}
+```
+
 ## What not to touch
 
 Contract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.

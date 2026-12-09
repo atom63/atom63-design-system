@@ -61,7 +61,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 **Design language** — *component sizing & interaction feedback only; never color or shape.*
 - ✅ control sizing — `--a63-control-height-*`, `--a63-control-padding-inline-*`, `--a63-control-font-size-*`, `--a63-control-font-weight`
 - ✅ interaction feedback — `--a63-control-press-transform`, `--a63-control-feedback-ease`
-- 🟡 nested scopes — a nested `ios` scope takes the iOS sizes and feedback; a nested `web` scope cannot undo an `ios` ancestor yet (choice C2 in [scope-invariants.md](./audits/scope-invariants.md))
+- ✅ nested scopes — a nested `ios` scope takes the iOS sizes and feedback, and a nested `web` scope inside `ios` declares the web values again (a generated `restore` rule in `contracts/environment.css`). A phone scope wins over iOS wherever both apply, at the root or nested
 - 🔲 android / desktop recipes (only web + ios today — deferred until a second design language ships)
 
 **Mode** — *luminance.*
@@ -127,6 +127,11 @@ Status: ✅ built · 🟡 partial · 🔲 planned
   the base ramp. Apply the same rule when building the surface-tint axis.
   `scope.property.browser.test.ts` checks it for every axis; the causes it found
   and the ones left are in [scope-invariants.md](./audits/scope-invariants.md).
+- **Overrides follow the scopes.** A consumer's unlayered override wins on the
+  element it is declared on: `:root`, or a scope element. A `:root` override does
+  not reach into a nested theme or colour scope (theme, brand, surface, mode,
+  `.light` / `.dark`), because the scope declares the colour tokens again; name
+  the scope in the override to reach it (`:root, [data-a63-theme] { … }`).
 
 ## Naming note
 
