@@ -298,6 +298,20 @@ function spacingMeasure(data) {
   return lines.join('\n')
 }
 
+function gapReport({ title, body, url, command }) {
+  return [
+    `Record this gap instead of writing a local value. Open the issue with the link, or run the gh command.`,
+    '',
+    title,
+    '',
+    body,
+    '',
+    `Link: ${url}`,
+    '',
+    `gh: ${command}`,
+  ].join('\n')
+}
+
 const renderers = {
   'api.detail': apiDetail,
   'api.entry': apiEntry,
@@ -314,6 +328,7 @@ const renderers = {
   'build.playbook': buildPlaybook,
   'agents.md': data => data.markdown,
   'spacing.measure': spacingMeasure,
+  'gap.report': gapReport,
   rules: rulesText,
   manifest: manifestText,
   'check.report': checkReport,

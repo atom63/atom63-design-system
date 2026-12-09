@@ -32,6 +32,7 @@ const samples = {
     '--scale',
     '2',
   ],
+  gap: ['gap', 'a', 'token', 'for', 'a', 'hint', 'gap', '--kind', 'token'],
   agents: ['agents'],
   check: ['check', 'README.md'],
   manifest: ['manifest'],

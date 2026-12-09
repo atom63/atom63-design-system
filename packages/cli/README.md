@@ -45,6 +45,7 @@ pnpm atom63 docs theme-system
 pnpm atom63 api AtomWidgetCard
 pnpm atom63 api @atom63/ui-react/media
 pnpm atom63 rules
+pnpm atom63 gap a token for the gap between a label and its hint --kind token
 pnpm atom63 manifest --json
 ```
 
@@ -103,6 +104,13 @@ reason }`; Cursor, on `afterFileEdit`: `{ additional_context }` plus the report 
 Cursor documents no output for that event). The `@atom63/create` starter wires all three and a
 git pre-commit hook. `src/check.mjs` and `src/hook.mjs` hold the logic; `test/fixtures/check` holds
 the clean and known-bad projects their tests run on.
+
+`atom63 gap <what is missing>` is the path to take when the system has no token, component,
+variant or pattern for what a screen needs (ADR 0010). Instead of a local value, it drafts an issue
+labelled `source-gap` in atom63-design-system: the title and body, a prefilled new-issue link and a
+`gh issue create` command (`gap.report`). `--kind`, `--where` and `--tried` fill in what kind of
+thing is missing, where it is needed and the local value it replaces. It opens nothing itself, so
+the MCP server serves it too.
 
 ## Keeping the index current
 

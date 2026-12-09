@@ -23,6 +23,7 @@ const cliQueries = [
   '- `atom63 token <name or words>`: a token with its values per theme and mode.',
   '- `atom63 spacing <screenshot.png>`: the gaps between the ink in a screenshot, in CSS px, against the spacing ladder.',
   '- `atom63 rules`: the rules below, with their reasons.',
+  '- `atom63 gap <what is missing>`: when the system has no token, component or variant for what you need, the issue to open in the design system instead of writing a local value.',
   '- `atom63 check [paths…]`: lint, the craft rules on stylesheets (undefined `--a63-*` tokens included) and every `atom63` command in your Markdown, in one report. Run it before calling work done, and fix what it names.',
   '',
   'Add `--json` for a typed `{ type, data }` envelope. `atom63 manifest` lists every command and error code.',

@@ -12,6 +12,7 @@
 import { agentsBlock } from './agents-md.mjs'
 import { check } from './check.mjs'
 import { api, component, docsPage, example, rules, search, searchKinds, token } from './core.mjs'
+import { gap, gapKinds } from './gap.mjs'
 import { spacing } from './ink.mjs'
 import { build, copy, template, templateKinds } from './templates.mjs'
 
@@ -148,6 +149,40 @@ export const commands = [
     run: (_, { file, axis, scale }) => spacing(file, { axis, scale }),
   },
   {
+    name: 'gap',
+    summary:
+      'When the system lacks a token, component, variant or pattern you need, draft the issue that records the gap in the design system (labelled source-gap) instead of writing a local value: its title and body, a prefilled new-issue link and a gh command. Opens nothing itself.',
+    args: [
+      {
+        name: 'need',
+        variadic: true,
+        description:
+          'What is missing, in words, e.g. "a token for the gap between a label and its hint".',
+      },
+    ],
+    flags: [
+      {
+        name: 'kind',
+        type: 'string',
+        choices: gapKinds,
+        default: 'other',
+        description: 'What kind of thing is missing.',
+      },
+      {
+        name: 'where',
+        type: 'string',
+        description: 'The screen or file that needs it.',
+      },
+      {
+        name: 'tried',
+        type: 'string',
+        description: 'The local value you would otherwise have written, e.g. "gap: 6px".',
+      },
+    ],
+    returns: ['gap.report'],
+    run: (_, { need, kind, where, tried }) => gap(need, { kind, where, tried }),
+  },
+  {
     name: 'agents',
     summary:
       'The AGENTS.md section for a project that builds UI with Atom63: how to query the system and the rules, wrapped in markers so it can be kept in sync.',
@@ -224,6 +259,8 @@ export const errorCodes = [
   'check.missing_dependency',
   'check.lint_failed',
   'check.path_outside_project',
+  'gap.empty_need',
+  'gap.unknown_kind',
 ]
 
 /** The self-describing manifest an agent reads once to learn the interface. */
