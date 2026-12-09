@@ -185,6 +185,31 @@ const RADIUS_PROPERTY =
   /^border(?:-(?:top|bottom)-(?:left|right)|-(?:start|end)-(?:start|end))?-radius$/
 const LENGTH = /(?<![\w.-])-?(\d*\.?\d+)(px|rem|em)?(?![\w%.-])/g
 
+// The design-literal rules (`literals: true`): spacing lengths and `color-mix`
+// weights written as numbers. ADR 0010 makes the design source the only place
+// a value is decided; the design system's own check records the existing ones
+// in its baseline, so the count only goes down. Consumers do not run them yet.
+const SPACING_PROPERTY =
+  /^(?:padding|margin|gap|row-gap|column-gap|scroll-padding|scroll-margin)(?:-(?:block|inline|top|right|bottom|left)(?:-(?:start|end))?)?$/
+const SPACING_UTILITY =
+  /^-?(?:p[xyseltrb]?|m[xyseltrb]?|gap(?:-[xy])?|space-[xy]|scroll-[mp][xyseltrb]?)-\[([^\]]+)\]$/
+const COLOR_MIX_CALL = /color-mix\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g
+const PERCENT = /(?<![\w.-])(\d*\.?\d+)%/g
+
+/** The non-zero length literals in a value, outside `var()`. */
+function lengthLiterals(value) {
+  return [...withoutVars(value).matchAll(LENGTH)]
+    .filter(match => match[2] && Number(match[1]) !== 0)
+    .map(match => match[0])
+}
+
+/** The literal weights of every `color-mix()` in a value, outside `var()`. */
+function mixWeights(value) {
+  return (withoutVars(value).match(COLOR_MIX_CALL) ?? []).flatMap(call =>
+    [...call.matchAll(PERCENT)].map(match => match[0])
+  )
+}
+
 /** A non-zero time literal or a curve outside `var()`, or null. */
 function motionLiteral(value) {
   const bare = withoutVars(value)
@@ -426,10 +451,11 @@ function onlyResetsFocus(src, start) {
 
 /**
  * @param {string} css
- * @param {{ knownTokens?: Iterable<string>, tiers?: Map<string, { tier: string, readOnly?: boolean }> }} [options]
+ * @param {{ knownTokens?: Iterable<string>, tiers?: Map<string, { tier: string, readOnly?: boolean }>, literals?: boolean }} [options]
+ *   `literals` turns on `raw-length` and `raw-mix-weight`.
  * @returns {{ rule: string, match: string, line: number }[]}
  */
-export function scanCss(css, { knownTokens, tiers } = {}) {
+export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
   const src = blank(css, CSS_COMMENT)
   const found = [
     ...unknownTokens(src, knownTokens),
@@ -524,6 +550,16 @@ export function scanCss(css, { knownTokens, tiers } = {}) {
       const radius = [...value.matchAll(LENGTH)].find(match => Number(match[1]) !== 0 && match[2])
       if (radius) found.push({ rule: 'raw-radius', match: `${property}: ${radius[0]}`, line })
     }
+    if (literals && SPACING_PROPERTY.test(property)) {
+      for (const length of lengthLiterals(value)) {
+        found.push({ rule: 'raw-length', match: `${property}: ${length}`, line })
+      }
+    }
+    if (literals) {
+      for (const weight of mixWeights(value)) {
+        found.push({ rule: 'raw-mix-weight', match: `${property}: color-mix ${weight}`, line })
+      }
+    }
     if (CSS_MASK_PROPERTY.test(property)) continue
     for (const color of value.match(CSS_LITERAL_COLOR) ?? []) {
       if (color === '#0000') continue
@@ -539,12 +575,12 @@ export function scanCss(css, { knownTokens, tiers } = {}) {
  * `cva()` and template strings are all covered, and arbitrary values keep
  * their parentheses.
  * @param {string} source
- * @param {{ knownTokens?: Iterable<string>, roles?: Record<string, string>, tiers?: Map<string, { tier: string, readOnly?: boolean }> }} [options]
+ * @param {{ knownTokens?: Iterable<string>, roles?: Record<string, string>, tiers?: Map<string, { tier: string, readOnly?: boolean }>, literals?: boolean }} [options]
  *   `roles` maps a Tailwind color role (`primary`) to the token it reads;
  *   `tiers` turns on `internal-token`.
  * @returns {{ rule: string, match: string, line: number }[]}
  */
-export function scanSource(source, { knownTokens, roles = {}, tiers } = {}) {
+export function scanSource(source, { knownTokens, roles = {}, tiers, literals = false } = {}) {
   const src = blank(source, JS_COMMENT)
   const found = [
     ...unknownTokens(src, knownTokens),
@@ -577,6 +613,13 @@ export function scanSource(source, { knownTokens, roles = {}, tiers } = {}) {
       (arbitraryShadow && hasBlur(arbitraryShadow[1].replace(/_/g, ' ')))
     ) {
       found.push({ rule: 'raw-shadow', match: raw, line: line() })
+    }
+    const spacing = literals ? SPACING_UTILITY.exec(utility) : null
+    if (spacing && lengthLiterals(spacing[1].replace(/_/g, ' ')).length) {
+      found.push({ rule: 'raw-length', match: raw, line: line() })
+    }
+    if (literals && utility.includes('[') && mixWeights(utility.replace(/_/g, ' ')).length) {
+      found.push({ rule: 'raw-mix-weight', match: raw, line: line() })
     }
     if (PHYSICAL_UTILITY.test(utility) && !SAFE_AREA.test(raw)) {
       found.push({ rule: 'physical-properties', match: raw, line: line() })
