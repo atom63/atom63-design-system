@@ -24,6 +24,7 @@
     "check:registry": "node scripts/design-system/build-registry.mjs --check",
     "check:templates": "node scripts/design-system/check-templates.mjs",
     "check:docs-routes": "node scripts/design-system/check-docs-routes.mjs",
+    "check:generated": "pnpm --filter @atom63/design check:generated",
     "check:dependency-version-policy": "node scripts/design-system/audit-dependency-version-policy.mjs",
     "check:ds-pack-smoke": "node scripts/design-system/smoke-packed-ui-react.mjs",
     "check:ds-registry-smoke": "node scripts/design-system/smoke-registry-ui-react.mjs",
@@ -48,7 +49,8 @@
     "version-packages": "changeset version",
     "vibe": "node scripts/design-system/vibe.mjs",
     "check:release-set": "node scripts/design-system/smoke-packed-ui-react.mjs --release-set",
-    "check:changesets-consumed": "node scripts/design-system/check-changesets-consumed.mjs"
+    "check:changesets-consumed": "node scripts/design-system/check-changesets-consumed.mjs",
+    "generate:design": "pnpm --filter @atom63/design generate"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",

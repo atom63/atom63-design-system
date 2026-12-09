@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/agent-rules.schema.json",
+  "title": "Atom63 agent rules",
+  "description": "The rules an agent follows when it builds UI with Atom63. `atom63 rules` prints them and the AGENTS.md block is generated from them. Every rule says how it is enforced, or why it is not.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rules"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "sentence": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rule", "why"],
+      "properties": {
+        "id": {
+          "description": "Stable kebab-case id.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "rule": { "$ref": "#/$defs/sentence", "description": "What to do, as an instruction." },
+        "why": { "$ref": "#/$defs/sentence", "description": "The reason the rule exists." },
+        "check": {
+          "description": "The check:craft rule, or rules, that enforce it.",
+          "oneOf": [
+            { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+            }
+          ]
+        },
+        "checkedBy": {
+          "$ref": "#/$defs/sentence",
+          "description": "Another check that enforces it, as a sentence."
+        },
+        "unchecked": {
+          "$ref": "#/$defs/sentence",
+          "description": "Why no check can enforce it mechanically."
+        }
+      },
+      "oneOf": [
+        { "required": ["check"] },
+        { "required": ["checkedBy"] },
+        { "required": ["unchecked"] }
+      ]
+    }
+  }
+}

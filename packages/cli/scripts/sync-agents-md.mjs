@@ -1,6 +1,7 @@
 /**
  * Keeps the generated `atom63:agents` block in the repo's AGENTS.md in step
- * with packages/cli/src/rules.mjs, and fails when a rule names neither the
+ * with the rule table (packages/design/rules/agent-rules.json, generated into
+ * packages/cli/src/rules.mjs), and fails when a rule names neither the
  * check that enforces it nor why it has none.
  *
  * Usage: node packages/cli/scripts/sync-agents-md.mjs [--check]
@@ -15,7 +16,7 @@ import { ruleEnforcementErrors, syncAgentsBlock } from '../src/agents-md.mjs'
 const errors = ruleEnforcementErrors()
 if (errors.length) {
   process.stderr.write(
-    `Every rule in packages/cli/src/rules.mjs must name its check or say why it has none:\n${errors
+    `Every rule in packages/design/rules/agent-rules.json must name its check or say why it has none:\n${errors
       .map(error => `- ${error}\n`)
       .join('')}`
   )
