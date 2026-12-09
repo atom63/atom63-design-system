@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2427,
+    "declarations": 2554,
     "uniqueCssVariables": 1269,
     "publicCssVariables": 176
   },
@@ -1110,6 +1110,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-shadow"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
+    },
+    {
+      "name": "a63-action-control-shadow",
+      "cssVar": "--a63-action-control-shadow",
+      "type": "shadow",
+      "value": "var(--a63-control-shadow)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-shadow"],
       "scope": "[data-a63-theme]"
     },
     {
@@ -1134,6 +1146,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-shadow-active"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
+    },
+    {
+      "name": "a63-action-control-shadow-active",
+      "cssVar": "--a63-action-control-shadow-active",
+      "type": "shadow",
+      "value": "var(--a63-control-shadow-active)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-shadow-active"],
       "scope": "[data-a63-theme]"
     },
     {
@@ -1147,6 +1171,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-shadow-flat"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-action-control-shadow-flat",
+      "cssVar": "--a63-action-control-shadow-flat",
+      "type": "shadow",
+      "value": "var(--a63-control-shadow-flat)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-shadow-flat"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-action-control-shadow-flat",
@@ -1195,6 +1231,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-text-shadow"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-action-control-text-shadow",
+      "cssVar": "--a63-action-control-text-shadow",
+      "type": "shadow",
+      "value": "var(--a63-control-text-shadow)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-text-shadow"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-action-control-text-shadow",
@@ -6168,12 +6216,34 @@
       "name": "a63-choice-box-shadow",
       "cssVar": "--a63-choice-box-shadow",
       "type": "shadow",
+      "value": "inset 0 1px 2px color-mix(in oklch, black 14%, transparent), inset 0 -1px 0 color-mix(in oklch, white 50%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-choice-box-shadow",
+      "cssVar": "--a63-choice-box-shadow",
+      "type": "shadow",
       "value": "inset 1px 1px 0 color-mix(in oklch, black 24%, transparent), inset -1px -1px 0 color-mix(in oklch, white 42%, transparent)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-choice-box-shadow",
+      "cssVar": "--a63-choice-box-shadow",
+      "type": "shadow",
+      "value": "inset 1px 1px 0 color-mix(in oklch, black 24%, transparent), inset -1px -1px 0 color-mix(in oklch, white 42%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-choice-box-shadow",
@@ -6186,6 +6256,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-choice-box-shadow",
+      "cssVar": "--a63-choice-box-shadow",
+      "type": "shadow",
+      "value": "inset 0 0 5px -2px color-mix(in oklch, var(--a63-action-primary) 32%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-choice-box-shadow",
+      "cssVar": "--a63-choice-box-shadow",
+      "type": "shadow",
+      "value": "none",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-choice-box-shadow",
@@ -6224,12 +6317,34 @@
       "name": "a63-choice-box-shadow-checked",
       "cssVar": "--a63-choice-box-shadow-checked",
       "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 34%, transparent), inset 0 -1px 1px color-mix(in oklch, black 16%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-choice-box-shadow-checked",
+      "cssVar": "--a63-choice-box-shadow-checked",
+      "type": "shadow",
       "value": "inset 1px 1px 0 color-mix(in oklch, white 38%, transparent), inset -1px -1px 0 color-mix(in oklch, black 24%, transparent)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-choice-box-shadow-checked",
+      "cssVar": "--a63-choice-box-shadow-checked",
+      "type": "shadow",
+      "value": "inset 1px 1px 0 color-mix(in oklch, white 38%, transparent), inset -1px -1px 0 color-mix(in oklch, black 24%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-choice-box-shadow-checked",
@@ -6242,6 +6357,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-choice-box-shadow-checked",
+      "cssVar": "--a63-choice-box-shadow-checked",
+      "type": "shadow",
+      "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 44%, transparent), 0 0 10px -4px color-mix(in oklch, var(--a63-action-primary) 55%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-choice-box-shadow-checked",
+      "cssVar": "--a63-choice-box-shadow-checked",
+      "type": "shadow",
+      "value": "none",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-choice-box-shadow-checked",
@@ -6557,6 +6695,30 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-control-focus-ring-color",
+      "cssVar": "--a63-control-focus-ring-color",
+      "type": "color",
+      "value": "color-mix(in oklch, var(--a63-action-primary) 55%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-control-focus-ring-color",
+      "cssVar": "--a63-control-focus-ring-color",
+      "type": "color",
+      "value": "var(--a63-focus-ring)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-focus-ring"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-control-focus-ring-color",
@@ -8281,12 +8443,34 @@
       "name": "a63-control-shadow",
       "cssVar": "--a63-control-shadow",
       "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 85%, transparent), inset 0 -1px 1px color-mix(in oklch, black 10%, transparent), 0 1px 2px color-mix(in oklch, black 18%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-control-shadow",
+      "cssVar": "--a63-control-shadow",
+      "type": "shadow",
       "value": "inset 0 1px 0 color-mix(in oklch, white 16%, transparent)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-control-shadow",
+      "cssVar": "--a63-control-shadow",
+      "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 16%, transparent)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-control-shadow",
@@ -8304,6 +8488,18 @@
       "name": "a63-control-shadow",
       "cssVar": "--a63-control-shadow",
       "type": "shadow",
+      "value": "inset 2px 2px 0 color-mix(in oklch, white 55%, transparent), inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), var(--retro-bevel-drop)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-drop"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-control-shadow",
+      "cssVar": "--a63-control-shadow",
+      "type": "shadow",
       "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 32%, transparent), 0 0 14px -2px color-mix(in oklch, var(--a63-action-primary) 45%, transparent)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -8311,6 +8507,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-control-shadow",
+      "cssVar": "--a63-control-shadow",
+      "type": "shadow",
+      "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 32%, transparent), 0 0 14px -2px color-mix(in oklch, var(--a63-action-primary) 45%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-control-shadow",
+      "cssVar": "--a63-control-shadow",
+      "type": "shadow",
+      "value": "0 0 #0000",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-control-shadow",
@@ -8350,12 +8569,34 @@
       "name": "a63-control-shadow-active",
       "cssVar": "--a63-control-shadow-active",
       "type": "shadow",
+      "value": "inset 0 1px 1px color-mix(in oklch, black 14%, transparent), inset 0 -1px 0 color-mix(in oklch, white 40%, transparent), 0 0 0 color-mix(in oklch, black 0%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-control-shadow-active",
+      "cssVar": "--a63-control-shadow-active",
+      "type": "shadow",
       "value": "inset 0 1px 0 color-mix(in oklch, black 8%, transparent)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-control-shadow-active",
+      "cssVar": "--a63-control-shadow-active",
+      "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, black 8%, transparent)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-control-shadow-active",
@@ -8372,6 +8613,17 @@
       "name": "a63-control-shadow-active",
       "cssVar": "--a63-control-shadow-active",
       "type": "shadow",
+      "value": "inset 2px 2px 0 color-mix(in oklch, black 30%, transparent), inset -1px -1px 0 color-mix(in oklch, white 22%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-control-shadow-active",
+      "cssVar": "--a63-control-shadow-active",
+      "type": "shadow",
       "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 48%, transparent), 0 0 8px -2px color-mix(in oklch, var(--a63-action-primary) 55%, transparent)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -8379,6 +8631,30 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-control-shadow-active",
+      "cssVar": "--a63-control-shadow-active",
+      "type": "shadow",
+      "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 48%, transparent), 0 0 8px -2px color-mix(in oklch, var(--a63-action-primary) 55%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-control-shadow-active",
+      "cssVar": "--a63-control-shadow-active",
+      "type": "shadow",
+      "value": "var(--a63-control-shadow)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-shadow"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-control-shadow-active",
@@ -8419,12 +8695,46 @@
       "name": "a63-control-shadow-flat",
       "cssVar": "--a63-control-shadow-flat",
       "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 52%, transparent), inset 0 -1px 1px color-mix(in oklch, black 7%, transparent), 0 1px 2px color-mix(in oklch, black 14%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-control-shadow-flat",
+      "cssVar": "--a63-control-shadow-flat",
+      "type": "shadow",
       "value": "0 0 #0000",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-control-shadow-flat",
+      "cssVar": "--a63-control-shadow-flat",
+      "type": "shadow",
+      "value": "0 0 #0000",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
+    },
+    {
+      "name": "a63-control-shadow-flat",
+      "cssVar": "--a63-control-shadow-flat",
+      "type": "shadow",
+      "value": "var(--a63-control-shadow)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-shadow"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-control-shadow-flat",
@@ -8504,6 +8814,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-control-text-shadow",
+      "cssVar": "--a63-control-text-shadow",
+      "type": "shadow",
+      "value": "0 0 6px color-mix(in oklch, var(--a63-action-primary) 45%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-control-text-shadow",
+      "cssVar": "--a63-control-text-shadow",
+      "type": "shadow",
+      "value": "none",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-control-text-shadow",
@@ -8688,12 +9021,34 @@
       "name": "a63-field-shadow",
       "cssVar": "--a63-field-shadow",
       "type": "shadow",
+      "value": "inset 0 2px 3px color-mix(in oklch, black 16%, transparent), inset 0 1px 0 color-mix(in oklch, black 10%, transparent), inset 0 -1px 0 color-mix(in oklch, white 60%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-field-shadow",
+      "cssVar": "--a63-field-shadow",
+      "type": "shadow",
       "value": "inset 0 1px 2px color-mix(in oklch, black 8%, transparent)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-field-shadow",
+      "cssVar": "--a63-field-shadow",
+      "type": "shadow",
+      "value": "inset 0 1px 2px color-mix(in oklch, black 8%, transparent)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-field-shadow",
@@ -8710,6 +9065,17 @@
       "name": "a63-field-shadow",
       "cssVar": "--a63-field-shadow",
       "type": "shadow",
+      "value": "inset 2px 2px 0 color-mix(in oklch, black 22%, transparent), inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-field-shadow",
+      "cssVar": "--a63-field-shadow",
+      "type": "shadow",
       "value": "inset 0 0 6px -2px color-mix(in oklch, var(--a63-action-primary) 30%, transparent)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -8717,6 +9083,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-field-shadow",
+      "cssVar": "--a63-field-shadow",
+      "type": "shadow",
+      "value": "inset 0 0 6px -2px color-mix(in oklch, var(--a63-action-primary) 30%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-field-shadow",
+      "cssVar": "--a63-field-shadow",
+      "type": "shadow",
+      "value": "inset 0 1px 2px color-mix(in oklch, black 6%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-field-shadow",
@@ -9526,6 +9915,18 @@
       "name": "a63-menu-popup-background",
       "cssVar": "--a63-menu-popup-background",
       "type": "color",
+      "value": "color-mix(in oklab, var(--a63-surface-overlay) 92%, white)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-overlay"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-menu-popup-background",
+      "cssVar": "--a63-menu-popup-background",
+      "type": "color",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "layer": "semantic",
@@ -10064,6 +10465,30 @@
       "name": "a63-overlay-drag-shadow",
       "cssVar": "--a63-overlay-drag-shadow",
       "type": "shadow",
+      "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-lg)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-drop-lg"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-overlay-drag-shadow",
+      "cssVar": "--a63-overlay-drag-shadow",
+      "type": "shadow",
+      "value": "var(--a63-overlay-shadow)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-overlay-shadow"],
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
+    },
+    {
+      "name": "a63-overlay-drag-shadow",
+      "cssVar": "--a63-overlay-drag-shadow",
+      "type": "shadow",
       "value": "var(--a63-overlay-shadow)",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "layer": "semantic",
@@ -10221,6 +10646,18 @@
       "name": "a63-overlay-shadow",
       "cssVar": "--a63-overlay-shadow",
       "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 60%, transparent), var(--aqua-overlay-drop)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--aqua-overlay-drop"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-overlay-shadow",
+      "cssVar": "--a63-overlay-shadow",
+      "type": "shadow",
       "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-md)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -10233,6 +10670,18 @@
       "name": "a63-overlay-shadow",
       "cssVar": "--a63-overlay-shadow",
       "type": "shadow",
+      "value": "inset 1px 1px 0 color-mix(in oklch, white 50%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-md)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-drop-md"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-overlay-shadow",
+      "cssVar": "--a63-overlay-shadow",
+      "type": "shadow",
       "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 30%, transparent), var(--terminal-overlay-glow)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -10240,6 +10689,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--terminal-overlay-glow"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-overlay-shadow",
+      "cssVar": "--a63-overlay-shadow",
+      "type": "shadow",
+      "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 30%, transparent), var(--terminal-overlay-glow)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--terminal-overlay-glow"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-overlay-shadow",
+      "cssVar": "--a63-overlay-shadow",
+      "type": "shadow",
+      "value": "0 8px 24px -6px color-mix(in oklch, black 22%, transparent), 0 2px 6px -2px color-mix(in oklch, black 12%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-overlay-shadow",
@@ -10312,11 +10784,34 @@
       "cssVar": "--a63-overlay-texture-image",
       "type": "string",
       "value": "repeating-linear-gradient( to bottom, color-mix(in oklch, white 10%, transparent) 0px, color-mix(in oklch, white 10%, transparent) 1px, transparent 1px, transparent 2px )",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-overlay-texture-image",
+      "cssVar": "--a63-overlay-texture-image",
+      "type": "string",
+      "value": "repeating-linear-gradient( to bottom, color-mix(in oklch, white 10%, transparent) 0px, color-mix(in oklch, white 10%, transparent) 1px, transparent 1px, transparent 2px )",
       "sourceFile": "packages/styles/src/themes/aqua.native.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-overlay-texture-image",
+      "cssVar": "--a63-overlay-texture-image",
+      "type": "string",
+      "value": "var(--a63-surface-texture-image)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-texture-image"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-overlay-texture-image",
@@ -10329,6 +10824,17 @@
       "tier": "internal",
       "aliases": ["--a63-surface-texture-image"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-overlay-texture-image",
+      "cssVar": "--a63-overlay-texture-image",
+      "type": "string",
+      "value": "none",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-overlay-texture-image",
@@ -10664,12 +11170,36 @@
       "cssVar": "--a63-segment-background",
       "type": "color",
       "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-background",
+      "cssVar": "--a63-segment-background",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-surface-muted"],
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-segment-background",
+      "cssVar": "--a63-segment-background",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-segment-background",
@@ -10688,12 +11218,36 @@
       "cssVar": "--a63-segment-background",
       "type": "color",
       "value": "var(--a63-surface-panel)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-panel"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-background",
+      "cssVar": "--a63-segment-background",
+      "type": "color",
+      "value": "var(--a63-surface-panel)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-surface-panel"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-segment-background",
+      "cssVar": "--a63-segment-background",
+      "type": "color",
+      "value": "var(--a63-surface-panel)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-panel"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-background",
@@ -10769,12 +11323,36 @@
       "cssVar": "--a63-segment-foreground",
       "type": "color",
       "value": "var(--a63-text-secondary)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-secondary"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-foreground",
+      "cssVar": "--a63-segment-foreground",
+      "type": "color",
+      "value": "var(--a63-text-secondary)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-text-secondary"],
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-segment-foreground",
+      "cssVar": "--a63-segment-foreground",
+      "type": "color",
+      "value": "var(--a63-text-secondary)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-secondary"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-segment-foreground",
@@ -10793,12 +11371,36 @@
       "cssVar": "--a63-segment-foreground",
       "type": "color",
       "value": "var(--a63-text-secondary)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-secondary"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-foreground",
+      "cssVar": "--a63-segment-foreground",
+      "type": "color",
+      "value": "var(--a63-text-secondary)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-text-secondary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-segment-foreground",
+      "cssVar": "--a63-segment-foreground",
+      "type": "color",
+      "value": "var(--a63-text-secondary)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-secondary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-foreground",
@@ -10863,6 +11465,17 @@
       "cssVar": "--a63-segment-gloss",
       "type": "string",
       "value": "none",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
+    },
+    {
+      "name": "a63-segment-gloss",
+      "cssVar": "--a63-segment-gloss",
+      "type": "string",
+      "value": "none",
       "sourceFile": "packages/styles/src/themes/modern.native.css",
       "layer": "theme",
       "lifecycle": "preview",
@@ -10874,11 +11487,33 @@
       "cssVar": "--a63-segment-gloss",
       "type": "string",
       "value": "none",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-gloss",
+      "cssVar": "--a63-segment-gloss",
+      "type": "string",
+      "value": "none",
       "sourceFile": "packages/styles/src/themes/retro.native.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-segment-gloss",
+      "cssVar": "--a63-segment-gloss",
+      "type": "string",
+      "value": "none",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-gloss",
@@ -10918,6 +11553,18 @@
       "name": "a63-segment-hover-foreground",
       "cssVar": "--a63-segment-hover-foreground",
       "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-primary"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-hover-foreground",
+      "cssVar": "--a63-segment-hover-foreground",
+      "type": "color",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "layer": "semantic",
@@ -10942,12 +11589,36 @@
       "cssVar": "--a63-segment-primary-background",
       "type": "color",
       "value": "var(--a63-action-primary)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-primary-background",
+      "cssVar": "--a63-segment-primary-background",
+      "type": "color",
+      "value": "var(--a63-action-primary)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-segment-primary-background",
+      "cssVar": "--a63-segment-primary-background",
+      "type": "color",
+      "value": "var(--a63-action-primary)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-segment-primary-background",
@@ -10966,12 +11637,36 @@
       "cssVar": "--a63-segment-primary-background",
       "type": "color",
       "value": "var(--a63-action-primary)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-primary-background",
+      "cssVar": "--a63-segment-primary-background",
+      "type": "color",
+      "value": "var(--a63-action-primary)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-segment-primary-background",
+      "cssVar": "--a63-segment-primary-background",
+      "type": "color",
+      "value": "var(--a63-action-primary)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-primary-background",
@@ -11001,12 +11696,36 @@
       "cssVar": "--a63-segment-primary-foreground",
       "type": "color",
       "value": "var(--a63-action-primary-foreground)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary-foreground"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-primary-foreground",
+      "cssVar": "--a63-segment-primary-foreground",
+      "type": "color",
+      "value": "var(--a63-action-primary-foreground)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-action-primary-foreground"],
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-segment-primary-foreground",
+      "cssVar": "--a63-segment-primary-foreground",
+      "type": "color",
+      "value": "var(--a63-action-primary-foreground)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary-foreground"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-segment-primary-foreground",
@@ -11025,12 +11744,36 @@
       "cssVar": "--a63-segment-primary-foreground",
       "type": "color",
       "value": "var(--a63-action-primary-foreground)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary-foreground"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-primary-foreground",
+      "cssVar": "--a63-segment-primary-foreground",
+      "type": "color",
+      "value": "var(--a63-action-primary-foreground)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-action-primary-foreground"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-segment-primary-foreground",
+      "cssVar": "--a63-segment-primary-foreground",
+      "type": "color",
+      "value": "var(--a63-action-primary-foreground)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary-foreground"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-primary-foreground",
@@ -11092,6 +11835,17 @@
       "name": "a63-segment-primary-shadow",
       "cssVar": "--a63-segment-primary-shadow",
       "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 30%, transparent), 0 1px 2px color-mix(in oklch, black 16%, transparent)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
+    },
+    {
+      "name": "a63-segment-primary-shadow",
+      "cssVar": "--a63-segment-primary-shadow",
+      "type": "shadow",
       "value": "var(--a63-control-shadow-active)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -11104,6 +11858,18 @@
       "name": "a63-segment-primary-shadow",
       "cssVar": "--a63-segment-primary-shadow",
       "type": "shadow",
+      "value": "var(--a63-control-shadow-active)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-shadow-active"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-primary-shadow",
+      "cssVar": "--a63-segment-primary-shadow",
+      "type": "shadow",
       "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 50%, transparent), 0 0 10px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -11111,6 +11877,18 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-segment-primary-shadow",
+      "cssVar": "--a63-segment-primary-shadow",
+      "type": "shadow",
+      "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 50%, transparent), 0 0 10px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-primary-shadow",
@@ -11139,6 +11917,18 @@
       "name": "a63-segment-selected-background",
       "cssVar": "--a63-segment-selected-background",
       "type": "color",
+      "value": "var(--a63-surface-panel)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-panel"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-selected-background",
+      "cssVar": "--a63-segment-selected-background",
+      "type": "color",
       "value": "var(--a63-surface-overlay)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
@@ -11151,6 +11941,18 @@
       "name": "a63-segment-selected-background",
       "cssVar": "--a63-segment-selected-background",
       "type": "color",
+      "value": "var(--a63-surface-overlay)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-overlay"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
+    },
+    {
+      "name": "a63-segment-selected-background",
+      "cssVar": "--a63-segment-selected-background",
+      "type": "color",
       "value": "var(--a63-surface-muted)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -11158,6 +11960,18 @@
       "tier": "internal",
       "aliases": ["--a63-surface-muted"],
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-segment-selected-background",
+      "cssVar": "--a63-segment-selected-background",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-segment-selected-background",
@@ -11229,6 +12043,18 @@
       "cssVar": "--a63-segment-selected-foreground",
       "type": "color",
       "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-primary"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-selected-foreground",
+      "cssVar": "--a63-segment-selected-foreground",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
@@ -11241,12 +12067,36 @@
       "cssVar": "--a63-segment-selected-foreground",
       "type": "color",
       "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-primary"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
+    },
+    {
+      "name": "a63-segment-selected-foreground",
+      "cssVar": "--a63-segment-selected-foreground",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-text-primary"],
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-segment-selected-foreground",
+      "cssVar": "--a63-segment-selected-foreground",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-primary"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-segment-selected-foreground",
@@ -11294,6 +12144,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme]"
+    },
+    {
+      "name": "a63-segment-selected-gloss",
+      "cssVar": "--a63-segment-selected-gloss",
+      "type": "string",
+      "value": "var( --a63-if-light, linear-gradient( 180deg, color-mix(in oklch, white 28%, transparent) 0%, color-mix(in oklch, white 10%, transparent) 42%, color-mix(in oklch, black 10%, transparent) 58%, color-mix(in oklch, white 4%, transparent) 100% ) ) var( --a63-if-dark, linear-gradient( 180deg, color-mix(in oklch, white 18%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 40%, color-mix(in oklch, black 18%, transparent) 100% ) )",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-dark", "--a63-if-light"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
     {
       "name": "a63-segment-selected-gloss",
@@ -11410,6 +12272,17 @@
       "name": "a63-segment-selected-shadow",
       "cssVar": "--a63-segment-selected-shadow",
       "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 70%, transparent), 0 1px 2px color-mix(in oklch, black 12%, transparent), 0 1px 1px color-mix(in oklch, black 6%, transparent)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
+    },
+    {
+      "name": "a63-segment-selected-shadow",
+      "cssVar": "--a63-segment-selected-shadow",
+      "type": "shadow",
       "value": "var(--a63-control-shadow-active)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -11417,6 +12290,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-shadow-active"],
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-segment-selected-shadow",
+      "cssVar": "--a63-segment-selected-shadow",
+      "type": "shadow",
+      "value": "var(--a63-control-shadow-active)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-shadow-active"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-segment-selected-shadow",
@@ -11434,6 +12319,18 @@
       "name": "a63-segment-selected-shadow",
       "cssVar": "--a63-segment-selected-shadow",
       "type": "shadow",
+      "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 36%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-segment-selected-shadow",
+      "cssVar": "--a63-segment-selected-shadow",
+      "type": "shadow",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "layer": "semantic",
@@ -11458,12 +12355,36 @@
       "cssVar": "--a63-segment-track-background",
       "type": "color",
       "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-track-background",
+      "cssVar": "--a63-segment-track-background",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-surface-muted"],
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-segment-track-background",
+      "cssVar": "--a63-segment-track-background",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-segment-track-background",
@@ -11481,6 +12402,18 @@
       "name": "a63-segment-track-background",
       "cssVar": "--a63-segment-track-background",
       "type": "color",
+      "value": "var(--a63-surface-panel)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-panel"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-track-background",
+      "cssVar": "--a63-segment-track-background",
+      "type": "color",
       "value": "var(--a63-field-background)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -11488,6 +12421,18 @@
       "tier": "internal",
       "aliases": ["--a63-field-background"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-segment-track-background",
+      "cssVar": "--a63-segment-track-background",
+      "type": "color",
+      "value": "var(--a63-field-background)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-field-background"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-track-background",
@@ -11517,12 +12462,36 @@
       "cssVar": "--a63-segment-track-border",
       "type": "color",
       "value": "var(--a63-border-subtle)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-border-subtle"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-track-border",
+      "cssVar": "--a63-segment-track-border",
+      "type": "color",
+      "value": "var(--a63-border-subtle)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-border-subtle"],
       "scope": "[data-a63-theme='modern']"
+    },
+    {
+      "name": "a63-segment-track-border",
+      "cssVar": "--a63-segment-track-border",
+      "type": "color",
+      "value": "var(--a63-border-subtle)",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-border-subtle"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-segment-track-border",
@@ -11540,6 +12509,18 @@
       "name": "a63-segment-track-border",
       "cssVar": "--a63-segment-track-border",
       "type": "color",
+      "value": "var(--a63-border-control)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-border-control"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-segment-track-border",
+      "cssVar": "--a63-segment-track-border",
+      "type": "color",
       "value": "var(--a63-border-subtle)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -11547,6 +12528,18 @@
       "tier": "internal",
       "aliases": ["--a63-border-subtle"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-segment-track-border",
+      "cssVar": "--a63-segment-track-border",
+      "type": "color",
+      "value": "var(--a63-border-subtle)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-border-subtle"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-segment-track-border",
@@ -11592,6 +12585,18 @@
       "tier": "internal",
       "aliases": ["--a63-track-shadow"],
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-segment-track-shadow",
+      "cssVar": "--a63-segment-track-shadow",
+      "type": "shadow",
+      "value": "var(--a63-track-shadow)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-track-shadow"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
     {
       "name": "a63-segment-track-shadow",
@@ -12878,6 +13883,29 @@
       "name": "a63-surface-backdrop",
       "cssVar": "--a63-surface-backdrop",
       "type": "color",
+      "value": "saturate(1.4) blur(var(--blur-lg))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--blur-lg"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-surface-backdrop",
+      "cssVar": "--a63-surface-backdrop",
+      "type": "color",
+      "value": "none",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
+    },
+    {
+      "name": "a63-surface-backdrop",
+      "cssVar": "--a63-surface-backdrop",
+      "type": "color",
       "value": "none",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "layer": "semantic",
@@ -12994,6 +14022,27 @@
         "--surface-light-1"
       ],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-surface-control-hover",
+      "cssVar": "--a63-surface-control-hover",
+      "type": "color",
+      "value": "var( --a63-if-light, var( --a63-if-light, oklch( from color-mix( in oklab, var(--surface-light-4) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) ) max(l, 0.94) c h / 0.8 ) ) var( --a63-if-dark, oklch( from color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ) min(l, 0.32) c h / 0.8 ) ) ) var(--a63-if-dark, oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-brand-300",
+        "--a63-brand-600",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-page",
+        "--a63-surface-tint",
+        "--surface-dark-6",
+        "--surface-light-4"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-surface-control-hover",
@@ -13593,6 +14642,18 @@
       "cssVar": "--a63-surface-raised-shadow",
       "type": "shadow",
       "value": "var(--a63-surface-shadow)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-shadow"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-surface-raised-shadow",
+      "cssVar": "--a63-surface-raised-shadow",
+      "type": "shadow",
+      "value": "var(--a63-surface-shadow)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
@@ -13605,12 +14666,47 @@
       "cssVar": "--a63-surface-raised-shadow",
       "type": "shadow",
       "value": "var(--a63-surface-shadow)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-shadow"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-surface-raised-shadow",
+      "cssVar": "--a63-surface-raised-shadow",
+      "type": "shadow",
+      "value": "var(--a63-surface-shadow)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-surface-shadow"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-surface-raised-shadow",
+      "cssVar": "--a63-surface-raised-shadow",
+      "type": "shadow",
+      "value": "var(--a63-surface-shadow)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-shadow"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-surface-raised-shadow",
+      "cssVar": "--a63-surface-raised-shadow",
+      "type": "shadow",
+      "value": "0 1px 3px color-mix(in oklch, black 8%, transparent), 0 4px 12px -2px color-mix(in oklch, black 10%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-surface-raised-shadow",
@@ -13697,6 +14793,17 @@
       "name": "a63-surface-shadow",
       "cssVar": "--a63-surface-shadow",
       "type": "shadow",
+      "value": "inset 0 1px 0 color-mix(in oklch, white 55%, transparent), 0 6px 16px -6px color-mix(in oklch, black 22%, transparent), 0 1px 3px -1px color-mix(in oklch, black 12%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-surface-shadow",
+      "cssVar": "--a63-surface-shadow",
+      "type": "shadow",
       "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-soft)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -13709,6 +14816,18 @@
       "name": "a63-surface-shadow",
       "cssVar": "--a63-surface-shadow",
       "type": "shadow",
+      "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-soft)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-drop-soft"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-surface-shadow",
+      "cssVar": "--a63-surface-shadow",
+      "type": "shadow",
       "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 22%, transparent)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -13716,6 +14835,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-surface-shadow",
+      "cssVar": "--a63-surface-shadow",
+      "type": "shadow",
+      "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 22%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-surface-shadow",
+      "cssVar": "--a63-surface-shadow",
+      "type": "shadow",
+      "value": "0 1px 2px color-mix(in oklch, black 6%, transparent), 0 1px 1px color-mix(in oklch, black 4%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-surface-shadow",
@@ -13775,6 +14917,26 @@
       "tier": "internal",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--a63-surface-muted", "--a63-surface-page"],
       "scope": "[data-a63-theme]"
+    },
+    {
+      "name": "a63-surface-sidebar-selected",
+      "cssVar": "--a63-surface-sidebar-selected",
+      "type": "color",
+      "value": "var( --a63-if-light, var( --a63-if-light, oklab( from var(--a63-surface-muted) calc(l - 0.025 + 0.05 * clamp(0, round(up, 0.96 - l, 1), 1)) a b ) ) var( --a63-if-dark, oklch( from color-mix( in oklab, var(--surface-dark-6) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ) min(l, 0.32) c h / 0.8 ) ) ) var(--a63-if-dark, oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-brand-600",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-muted",
+        "--a63-surface-page",
+        "--a63-surface-tint",
+        "--surface-dark-6"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-surface-sidebar-selected",
@@ -13905,6 +15067,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-surface-texture-image",
+      "cssVar": "--a63-surface-texture-image",
+      "type": "color",
+      "value": "repeating-linear-gradient( to bottom, color-mix(in oklch, var(--a63-action-primary) 6%, transparent) 0px, color-mix(in oklch, var(--a63-action-primary) 6%, transparent) 1px, transparent 1px, transparent 3px )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-surface-texture-image",
+      "cssVar": "--a63-surface-texture-image",
+      "type": "color",
+      "value": "none",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-surface-texture-image",
@@ -14811,12 +15996,34 @@
       "name": "a63-track-shadow",
       "cssVar": "--a63-track-shadow",
       "type": "shadow",
+      "value": "inset 0 2px 3px color-mix(in oklch, black 14%, transparent), inset 0 -1px 0 color-mix(in oklch, white 45%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-track-shadow",
+      "cssVar": "--a63-track-shadow",
+      "type": "shadow",
       "value": "inset 1px 1px 0 color-mix(in oklch, black 22%, transparent), inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-track-shadow",
+      "cssVar": "--a63-track-shadow",
+      "type": "shadow",
+      "value": "inset 1px 1px 0 color-mix(in oklch, black 22%, transparent), inset -1px -1px 0 color-mix(in oklch, white 40%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-track-shadow",
@@ -14829,6 +16036,29 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-track-shadow",
+      "cssVar": "--a63-track-shadow",
+      "type": "shadow",
+      "value": "inset 0 0 4px -1px color-mix(in oklch, var(--a63-action-primary) 22%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-track-shadow",
+      "cssVar": "--a63-track-shadow",
+      "type": "shadow",
+      "value": "inset 0 1px 1px color-mix(in oklch, black 6%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-track-shadow",
@@ -15787,6 +17017,17 @@
       "name": "a63-weather-background-color",
       "cssVar": "--a63-weather-background-color",
       "type": "color",
+      "value": "transparent",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-weather-background-color",
+      "cssVar": "--a63-weather-background-color",
+      "type": "color",
       "value": "color-mix( in oklab, var(--a63-action-primary) 48%, var(--a63-surface-panel) )",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -15794,6 +17035,18 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--a63-surface-panel"],
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-background-color",
+      "cssVar": "--a63-weather-background-color",
+      "type": "color",
+      "value": "color-mix( in oklab, var(--a63-action-primary) 48%, var(--a63-surface-panel) )",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-surface-panel"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-weather-background-color",
@@ -15896,6 +17149,18 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--a63-surface-panel", "--a63-text-primary"],
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-background-image",
+      "cssVar": "--a63-weather-background-image",
+      "type": "color",
+      "value": "linear-gradient(135deg, color-mix(in oklab, white 22%, transparent), transparent 44%), linear-gradient( 135deg, color-mix(in oklab, var(--a63-action-primary) 58%, var(--a63-surface-panel)), color-mix(in oklab, var(--a63-action-primary) 68%, var(--a63-text-primary)) )",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-surface-panel", "--a63-text-primary"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-weather-background-image",
@@ -16007,12 +17272,36 @@
       "cssVar": "--a63-weather-border-color",
       "type": "color",
       "value": "color-mix( in oklab, var(--a63-action-primary) 44%, var(--a63-border-subtle) )",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-border-subtle"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-weather-border-color",
+      "cssVar": "--a63-weather-border-color",
+      "type": "color",
+      "value": "color-mix( in oklab, var(--a63-action-primary) 44%, var(--a63-border-subtle) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-action-primary", "--a63-border-subtle"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-weather-border-color",
+      "cssVar": "--a63-weather-border-color",
+      "type": "color",
+      "value": "color-mix( in oklab, var(--a63-action-primary) 44%, var(--a63-border-subtle) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary", "--a63-border-subtle"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-weather-border-color",
@@ -16350,12 +17639,34 @@
       "name": "a63-weather-divider-color",
       "cssVar": "--a63-weather-divider-color",
       "type": "color",
+      "value": "color-mix(in oklch, white 24%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-weather-divider-color",
+      "cssVar": "--a63-weather-divider-color",
+      "type": "color",
       "value": "color-mix(in oklch, white 32%, transparent)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-divider-color",
+      "cssVar": "--a63-weather-divider-color",
+      "type": "color",
+      "value": "color-mix(in oklch, white 32%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-weather-divider-color",
@@ -16431,11 +17742,33 @@
       "cssVar": "--a63-weather-foreground",
       "type": "color",
       "value": "white",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-weather-foreground",
+      "cssVar": "--a63-weather-foreground",
+      "type": "color",
+      "value": "white",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-foreground",
+      "cssVar": "--a63-weather-foreground",
+      "type": "color",
+      "value": "white",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-weather-foreground",
@@ -16511,11 +17844,33 @@
       "cssVar": "--a63-weather-muted-foreground",
       "type": "color",
       "value": "color-mix(in oklch, white 76%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-weather-muted-foreground",
+      "cssVar": "--a63-weather-muted-foreground",
+      "type": "color",
+      "value": "color-mix(in oklch, white 76%, transparent)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-muted-foreground",
+      "cssVar": "--a63-weather-muted-foreground",
+      "type": "color",
+      "value": "color-mix(in oklch, white 76%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-weather-muted-foreground",
@@ -16596,12 +17951,34 @@
       "name": "a63-weather-text-shadow",
       "cssVar": "--a63-weather-text-shadow",
       "type": "shadow",
+      "value": "0 1px 2px color-mix(in oklch, black 42%, transparent)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-weather-text-shadow",
+      "cssVar": "--a63-weather-text-shadow",
+      "type": "shadow",
       "value": "1px 1px 0 color-mix(in oklch, black 34%, transparent)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-text-shadow",
+      "cssVar": "--a63-weather-text-shadow",
+      "type": "shadow",
+      "value": "1px 1px 0 color-mix(in oklch, black 34%, transparent)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-weather-text-shadow",
@@ -16750,6 +18127,23 @@
       "name": "a63-widget-background-color",
       "cssVar": "--a63-widget-background-color",
       "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent) ) var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 90%, transparent))",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-overlay",
+        "--a63-surface-panel"
+      ],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
+    },
+    {
+      "name": "a63-widget-background-color",
+      "cssVar": "--a63-widget-background-color",
+      "type": "color",
       "value": "color-mix(in oklab, var(--a63-surface-panel) 90%, transparent)",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "layer": "theme",
@@ -16769,6 +18163,18 @@
       "tier": "internal",
       "aliases": ["--a63-surface-overlay"],
       "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-widget-background-color",
+      "cssVar": "--a63-widget-background-color",
+      "type": "color",
+      "value": "var(--a63-surface-overlay)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-overlay"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
       "name": "a63-widget-background-color",
@@ -17122,11 +18528,34 @@
       "cssVar": "--a63-widget-rim-image",
       "type": "string",
       "value": "linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 12%, transparent) )",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-widget-rim-image",
+      "cssVar": "--a63-widget-rim-image",
+      "type": "string",
+      "value": "linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 12%, transparent) )",
       "sourceFile": "packages/styles/src/themes/aqua.native.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-widget-rim-image",
+      "cssVar": "--a63-widget-rim-image",
+      "type": "string",
+      "value": "linear-gradient( 135deg, color-mix(in oklch, var(--a63-border-subtle) 50%, transparent), color-mix(in oklch, var(--a63-border-subtle) 90%, transparent) )",
+      "sourceFile": "packages/styles/src/themes/modern.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-border-subtle"],
+      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
       "name": "a63-widget-rim-image",
@@ -17145,12 +18574,35 @@
       "cssVar": "--a63-widget-rim-image",
       "type": "string",
       "value": "linear-gradient( 180deg, color-mix(in oklch, var(--a63-action-primary) 30%, transparent), color-mix(in oklch, var(--a63-action-primary) 10%, transparent) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-widget-rim-image",
+      "cssVar": "--a63-widget-rim-image",
+      "type": "string",
+      "value": "linear-gradient( 180deg, color-mix(in oklch, var(--a63-action-primary) 30%, transparent), color-mix(in oklch, var(--a63-action-primary) 10%, transparent) )",
       "sourceFile": "packages/styles/src/themes/terminal.native.css",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-widget-rim-image",
+      "cssVar": "--a63-widget-rim-image",
+      "type": "string",
+      "value": "none",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]"
     },
     {
       "name": "a63-widget-rim-image",
@@ -17235,6 +18687,18 @@
       "name": "a63-widget-shadow",
       "cssVar": "--a63-widget-shadow",
       "type": "shadow",
+      "value": "var(--aqua-overlay-drop)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--aqua-overlay-drop"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-widget-shadow",
+      "cssVar": "--a63-widget-shadow",
+      "type": "shadow",
       "value": "var(--retro-bevel-drop-md)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "layer": "theme",
@@ -17247,6 +18711,18 @@
       "name": "a63-widget-shadow",
       "cssVar": "--a63-widget-shadow",
       "type": "shadow",
+      "value": "var(--retro-bevel-drop-md)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-drop-md"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-widget-shadow",
+      "cssVar": "--a63-widget-shadow",
+      "type": "shadow",
       "value": "var(--terminal-overlay-glow)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "layer": "theme",
@@ -17254,6 +18730,18 @@
       "tier": "internal",
       "aliases": ["--terminal-overlay-glow"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-widget-shadow",
+      "cssVar": "--a63-widget-shadow",
+      "type": "shadow",
+      "value": "var(--terminal-overlay-glow)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--terminal-overlay-glow"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-widget-shadow",
@@ -26404,6 +27892,18 @@
       "tier": "internal",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "terminal-overlay-glow",
+      "cssVar": "--terminal-overlay-glow",
+      "type": "string",
+      "value": "0 0 20px -4px color-mix(in oklch, var(--a63-action-primary) 40%, transparent)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "terminal-overlay-glow",

@@ -34,7 +34,9 @@
  * A set with no sources may set `$extensions["io.atom63.css"].themeScope: true`: it then
  * declares again, under its selector (`[data-a63-theme]`), every token that differs by
  * theme, so a theme scope nested in another starts from the defaults instead of
- * inheriting the outer theme's values (see `fillThemeScope`).
+ * inheriting the outer theme's values. A set with `colorScope: true` does the same on brand,
+ * surface and mode scopes for plain `:root` tokens that read a brand, surface or mode value.
+ * Both are filled by `fillScopes`, which also writes each theme's rescope rule.
  *
  * A token whose value is computed in CSS keeps a plain DTCG `$value` (its main
  * input, usually an alias, which is what other readers see) and puts
@@ -279,7 +281,8 @@ function toRules(sourcePath, document) {
     const setName = /^#\/sets\/(.+)$/.exec($ref ?? '')?.[1]
     const set = setName && document.sets?.[setName]
     if (!set) throw new Error(`${sourcePath}: resolutionOrder entry ${$ref} does not resolve`)
-    const { selector, atRule, rederive, themeScope } = set.$extensions?.['io.atom63.css'] ?? {}
+    const { selector, atRule, rederive, themeScope, colorScope } =
+      set.$extensions?.['io.atom63.css'] ?? {}
     if (!selector) {
       throw new Error(`${sourcePath}: set "${setName}" needs $extensions["io.atom63.css"].selector`)
     }
@@ -299,6 +302,14 @@ function toRules(sourcePath, document) {
         )
       }
       return [{ selector, atRule, groups: [], themeScope: true }]
+    }
+    if (colorScope !== undefined) {
+      if (colorScope !== true || set.sources.length > 0) {
+        throw new Error(
+          `${sourcePath}: set "${setName}": colorScope must be true on a set with no sources`
+        )
+      }
+      return [{ selector, atRule, groups: [], colorScope: true }]
     }
     return [{ key: setName, selector, atRule, groups: inline(set.sources) }]
   })
@@ -631,7 +642,7 @@ for (const file of await findCss(path.join(packageRoot, 'src'))) {
   for (const [, name] of css.matchAll(/--([\w-]+)\s*:/g)) knownNames.add(name)
 }
 
-fillThemeScope(sources)
+fillScopes(sources)
 
 /**
  * Splits hand-written CSS into its style rules: [{ selector, atRules, declarations }],
@@ -681,27 +692,36 @@ function parseCssRules(css) {
 }
 
 /**
- * Fills the `themeScope` set. A custom property resolves where it is declared, and a
- * theme declares its values on `[data-a63-theme='<name>']` only, so under a nested
- * theme scope a token keeps the outer theme's value unless the inner theme sets it
- * too, and a `:root` token that reads a theme's value keeps the one `:root` resolved.
- * The set declares again, on every theme scope, each token that differs by theme (a
- * theme sets it, or it reads one that does, through any declaration outside the
- * themes):
- * - with no declaration outside the themes: `initial`, as at `:root`, where it is unset;
- * - declared outside the themes only on plain `:root` (and on element rules that no
- *   scope attribute keys, such as a widget kind): that expression;
- * - declared only by a mode pair with a rescope (light, dark, and the rescope on brand
- *   and surface scopes): the rescope's expression, keyed to the nearest mode scope.
- * A token any other rule declares (a density, radius, input, design-language,
+ * Fills the scope sets and the themes' rescope rules. A custom property resolves where
+ * it is declared, so a token keeps the value an ancestor resolved unless a rule on the
+ * nearer scope declares it again. Three kinds of scope are covered here:
+ *
+ * - `themeScope` (`[data-a63-theme]`): a theme declares its values on its own element
+ *   only, so under a theme nested in another, a token the inner theme does not set keeps
+ *   the outer theme's value, and a `:root` token that reads a theme's value keeps the one
+ *   `:root` resolved. The set declares again each token that differs by theme (a theme
+ *   sets it, or it reads one that does) with its default.
+ * - `colorScope` (brand, surface and mode scopes): a `:root` token that reads a brand,
+ *   surface or mode value (a widget fill reads the overlay surface) is declared again.
+ * - each theme's rescope (`[data-a63-theme='<name>']` and the brand, surface and mode
+ *   scopes below it): every token the theme sets that those scopes change, or that a
+ *   rule outside the themes declares again on them, keyed to the nearest mode scope.
+ *
+ * A default is the token's plain `:root` expression (with any element rules no scope
+ * attribute keys, such as a widget kind, left to win as they do over `:root`), its mode
+ * pair keyed to the nearest mode scope, or `initial` for a token only themes declare. A
+ * token that any other rule declares (a density, radius, input, design-language,
  * form-factor or window scope, a media query) is left out: declared again here it would
- * override that rule's value from an ancestor. On the root element the set gives the
- * value `:root` already does, so a page with one theme resolves exactly as before.
+ * override that rule's value from an ancestor. On the root element every rule gives
+ * the value it had, so a page with one scope of each kind resolves exactly as before.
  */
-function fillThemeScope(sources) {
-  const targets = sources.flatMap(([, , rules]) => rules.filter(rule => rule.themeScope))
-  if (targets.length === 0) return
-  if (targets.length > 1) throw new Error('only one set may have themeScope')
+function fillScopes(sources) {
+  const targetsOf = key => sources.flatMap(([, , rules]) => rules.filter(rule => rule[key]))
+  const [themeTarget, ...extraTheme] = targetsOf('themeScope')
+  const [colorTarget, ...extraColor] = targetsOf('colorScope')
+  if (extraTheme.length > 0 || extraColor.length > 0) {
+    throw new Error('only one set may have themeScope, and one colorScope')
+  }
   const isTheme = sourcePath =>
     path.relative(packageRoot, sourcePath).split(path.sep).join('/').startsWith('src/themes/')
   const expressionsOf = rule =>
@@ -711,140 +731,228 @@ function fillThemeScope(sources) {
         return [name, derive === undefined ? plain : formatDerive(derive, name, knownNames, plain)]
       })
     )
-  /** name → [{ kind: 'root' | 'element' | 'mode' | 'other', css }] outside the themes. */
-  const declarations = new Map()
-  const declare = (name, entry) => {
-    if (!declarations.has(name)) declarations.set(name, [])
-    declarations.get(name).push(entry)
-  }
-  const themeTokens = new Set()
-  /** Tokens a theme also declares on scopes below its own element. */
-  const crossing = new Set()
-  const descends = selector =>
-    selector
-      .split(/,(?![^(]*\))/)
-      .some(branch => /\[data-a63-theme=['"]?[\w-]+['"]?\]\s+\S/.test(branch.trim()))
+  const switched = (lightValue, darkValue) =>
+    lightValue === darkValue
+      ? lightValue
+      : `var(--a63-if-light, ${lightValue}) var(--a63-if-dark, ${darkValue})`
+  const references = css => [...css.matchAll(/var\(\s*--([\w-]+)/g)].map(([, name]) => name)
   const scoped =
     /data-a63-|data-window-size|data-density|data-input|data-design-language|\.light|\.dark/
+  const colorKeyed = /data-a63-brand|data-a63-surface|data-a63-mode|\.light\b|\.dark\b/
   const kindOf = (selector, atRule) => {
     if (atRule) return 'other'
     const normalized = selector.replace(/\s+/g, ' ').trim()
     if (normalized === ':root') return 'root'
     return scoped.test(normalized) || normalized.includes(':root') ? 'other' : 'element'
   }
+
+  /** name → [{ kind: 'root' | 'element' | 'mode' | 'other', css, color }] outside the themes. */
+  const declarations = new Map()
+  const declare = (name, entry) => {
+    if (!declarations.has(name)) declarations.set(name, [])
+    declarations.get(name).push(entry)
+  }
+  /** theme name → { file rules, part → Map(name → css) } for base, light, dark and other rules. */
+  const themes = new Map()
+  const themeOf = selector => /\[data-a63-theme=['"]?([\w-]+)['"]?\]/.exec(selector)?.[1]
+  const partOf = selector => {
+    const normalized = selector.replace(/\s+/g, ' ').trim()
+    if (/^\[data-a63-theme=['"]?[\w-]+['"]?\]$/.test(normalized)) return 'base'
+    if (/\[data-a63-theme=['"]?[\w-]+['"]?\]\s/.test(normalized.split(',')[0])) return 'other'
+    if (/\.dark|mode=['"]?dark/.test(normalized)) return 'dark'
+    if (/\.light|mode=['"]?light/.test(normalized)) return 'light'
+    return 'other'
+  }
+  const themeEntry = (sourcePath, name) => {
+    if (!themes.has(name)) {
+      themes.set(name, {
+        sourcePath,
+        base: new Map(),
+        light: new Map(),
+        dark: new Map(),
+        other: new Map(),
+      })
+    }
+    return themes.get(name)
+  }
+  /** Tokens a theme also declares on scopes below its own element. */
+  const crossing = new Set()
+
   for (const [sourcePath, , rules] of sources) {
     if (isTheme(sourcePath)) {
       for (const rule of rules) {
-        const declared = rule.rescope
-          ? [rule.rescope.light, rule.rescope.dark, rule.rescope.base].filter(Boolean)
-          : [rule]
-        for (const [name] of tokensOf(declared)) {
-          themeTokens.add(name)
-          if (descends(rule.selector)) crossing.add(name)
-        }
+        if (rule.rescope) continue
+        const theme = themeEntry(sourcePath, themeOf(rule.selector))
+        theme.rules = rules
+        const part = partOf(rule.selector)
+        for (const [name, css] of expressionsOf(rule)) theme[part].set(name, css)
       }
       continue
     }
     const rescope = rules.find(rule => rule.rescope)?.rescope
     const pair = rescope ? [rescope.light, rescope.dark, rescope.base].filter(Boolean) : []
-    let pairExpressions
-    if (rescope) {
-      const light = expressionsOf(rescope.light)
-      const dark = expressionsOf(rescope.dark)
-      const base = rescope.base ? expressionsOf(rescope.base) : new Map()
-      pairExpressions = new Map(
-        [...new Set([...light.keys(), ...dark.keys()])].flatMap(name => {
+    for (const rule of rules) {
+      if (rule.themeScope || rule.colorScope) continue
+      if (rule.rescope) {
+        const light = expressionsOf(rescope.light)
+        const dark = expressionsOf(rescope.dark)
+        const base = rescope.base ? expressionsOf(rescope.base) : new Map()
+        for (const name of new Set([...light.keys(), ...dark.keys()])) {
           const lightValue = light.get(name) ?? base.get(name)
           const darkValue = dark.get(name) ?? light.get(name) ?? base.get(name)
-          if (lightValue === undefined) return []
-          return [
-            [
-              name,
-              lightValue === darkValue
-                ? lightValue
-                : `var(--a63-if-light, ${lightValue}) var(--a63-if-dark, ${darkValue})`,
-            ],
-          ]
-        })
-      )
-    }
-    for (const rule of rules) {
-      if (rule.themeScope) continue
-      if (rule.rescope) {
-        for (const [name, css] of pairExpressions) declare(name, { kind: 'mode', css })
+          if (lightValue === undefined) continue
+          declare(name, { kind: 'mode', css: switched(lightValue, darkValue), color: true })
+        }
         continue
       }
       const inPair = pair.includes(rule)
+      const color = colorKeyed.test(rule.selector)
       for (const [name, css] of expressionsOf(rule)) {
-        declare(name, { kind: inPair ? 'mode' : kindOf(rule.selector, rule.atRule), css })
+        declare(name, { kind: inPair ? 'mode' : kindOf(rule.selector, rule.atRule), css, color })
       }
     }
   }
-  // Hand-written values: the themes' native parts set theme tokens; the others are
-  // declarations like any other.
+  // Hand-written values.
   const nativeFiles = readdirSyncDeep(path.join(packageRoot, 'src')).filter(file =>
     file.endsWith('.native.css')
   )
   for (const file of nativeFiles) {
-    const rules = parseCssRules(readFileSync(file, 'utf8'))
-    for (const rule of rules) {
+    for (const rule of parseCssRules(readFileSync(file, 'utf8'))) {
+      if (isTheme(file)) {
+        const theme = themeEntry(file, themeOf(rule.selector))
+        const part = partOf(rule.selector)
+        for (const [name, css] of rule.declarations) {
+          // The generated rules come after the native ones and win on the same element.
+          if (!theme[part].has(name)) theme[part].set(name, css)
+        }
+        continue
+      }
+      const color = colorKeyed.test(rule.selector)
       for (const [name, css] of rule.declarations) {
-        if (isTheme(file)) {
-          themeTokens.add(name)
-          if (descends(rule.selector)) crossing.add(name)
-        } else declare(name, { kind: kindOf(rule.selector, rule.atRules.join(' ')), css })
+        declare(name, { kind: kindOf(rule.selector, rule.atRules.join(' ')), css, color })
       }
     }
   }
-  const references = css => [...css.matchAll(/var\(\s*--([\w-]+)/g)].map(([, name]) => name)
-  const differs = new Set(themeTokens)
-  for (let grew = true; grew;) {
-    grew = false
-    for (const [name, entries] of declarations) {
-      if (differs.has(name)) continue
-      if (entries.some(entry => references(entry.css).some(reference => differs.has(reference)))) {
-        differs.add(name)
-        grew = true
-      }
+  const themeTokens = new Set(
+    [...themes.values()].flatMap(theme =>
+      ['base', 'light', 'dark', 'other'].flatMap(part => [...theme[part].keys()])
+    )
+  )
+  for (const theme of themes.values()) for (const name of theme.other.keys()) crossing.add(name)
+
+  /** Every expression a token has anywhere, for the closures. */
+  const expressions = new Map()
+  const addExpression = (name, css) => {
+    if (!expressions.has(name)) expressions.set(name, [])
+    expressions.get(name).push(css)
+  }
+  for (const [name, entries] of declarations)
+    for (const { css } of entries) addExpression(name, css)
+  for (const theme of themes.values()) {
+    for (const part of ['base', 'light', 'dark', 'other']) {
+      for (const [name, css] of theme[part]) addExpression(name, css)
     }
   }
-  // A theme's rules on scopes below its element (`[data-a63-theme='terminal'] :is(.dark, …)`,
-  // `[data-a63-theme='retro'] [data-a63-radius]`) also match inside a nested theme, so those
-  // tokens, and the ones that read them, stay out until those rules stop at a nested theme.
-  for (let grew = true; grew;) {
-    grew = false
-    for (const [name, entries] of declarations) {
-      if (crossing.has(name)) continue
-      if (entries.some(entry => references(entry.css).some(reference => crossing.has(reference)))) {
-        crossing.add(name)
-        grew = true
+  const closure = (seeds, from = expressions) => {
+    const found = new Set(seeds)
+    for (let grew = true; grew;) {
+      grew = false
+      for (const [name, list] of from) {
+        if (found.has(name)) continue
+        if (list.some(css => references(css).some(reference => found.has(reference)))) {
+          found.add(name)
+          grew = true
+        }
       }
     }
+    return found
   }
-  const lines = []
-  for (const name of [...differs].sort()) {
+  const outsideThemes = new Map(
+    [...declarations].map(([name, entries]) => [name, entries.map(entry => entry.css)])
+  )
+
+  /** The default of a token at a scope, or undefined when it has none to declare. */
+  const defaultOf = name => {
     const entries = declarations.get(name) ?? []
-    if (entries.length === 0) {
-      lines.push(`--${name}: initial;`)
-      continue
-    }
-    if (entries.some(entry => entry.kind === 'other')) continue
+    if (entries.length === 0) return themeTokens.has(name) ? 'initial' : undefined
+    if (entries.some(entry => entry.kind === 'other')) return undefined
     const roots = entries.filter(entry => entry.kind === 'root')
     const modes = entries.filter(entry => entry.kind === 'mode')
-    if (roots.length > 0 && modes.length > 0) continue
-    if (roots.length > 0) {
-      // The last plain :root declaration is the one that applies.
-      lines.push(`--${name}: ${roots.at(-1).css};`)
-    } else if (modes.length > 0) {
-      const rescoped = modes.filter(entry => entry.css.includes('--a63-if-light'))
-      const css = (rescoped.at(-1) ?? modes.at(-1)).css
-      // A mode pair that is the same in both modes declares one value.
-      if (rescoped.length > 0 || new Set(modes.map(entry => entry.css)).size === 1) {
-        lines.push(`--${name}: ${css};`)
-      }
+    if (roots.length > 0 && modes.length > 0) return undefined
+    // The last plain :root declaration is the one that applies.
+    if (roots.length > 0) return roots.at(-1).css
+    const rescoped = modes.filter(entry => entry.css.includes('--a63-if-light'))
+    if (rescoped.length > 0) return rescoped.at(-1).css
+    // A mode pair that is the same in both modes declares one value.
+    return new Set(modes.map(entry => entry.css)).size === 1 ? modes[0].css : undefined
+  }
+  const declareAll = names =>
+    [...names].sort().flatMap(name => {
+      const css = defaultOf(name)
+      return css === undefined ? [] : [`--${name}: ${css};`]
+    })
+
+  // Theme scope: tokens that differ by theme. A theme's rules on scopes below its element
+  // (`[data-a63-theme='retro'] [data-a63-radius]`) are the one part of it these rules
+  // cannot reach, so the tokens they set and the ones that read them stay out.
+  const byTheme = closure(themeTokens, outsideThemes)
+  const belowTheme = closure(crossing, outsideThemes)
+  if (themeTarget) themeTarget.raw = declareAll([...byTheme].filter(name => !belowTheme.has(name)))
+
+  // Colour scopes: plain :root tokens that read a brand, surface or mode value.
+  const colorSeeds = [...declarations]
+    .filter(([, entries]) => entries.some(entry => entry.color))
+    .map(([name]) => name)
+  const byColor = closure(colorSeeds)
+  const colorDeclared = new Set()
+  if (colorTarget) {
+    const names = [...byColor].filter(name => {
+      const entries = declarations.get(name) ?? []
+      return (
+        entries.length > 0 &&
+        entries.every(entry => entry.kind === 'root' || entry.kind === 'element')
+      )
+    })
+    colorTarget.raw = declareAll(names)
+    for (const line of colorTarget.raw) colorDeclared.add(/^--([\w-]+):/.exec(line)[1])
+  }
+  // Tokens any rule outside the themes declares on a brand, surface or mode scope.
+  for (const [name, entries] of declarations) {
+    if (entries.some(entry => entry.color)) colorDeclared.add(name)
+  }
+
+  // Each theme's rescope: on its element and on the colour scopes below it, every token it
+  // sets that those scopes change or declare again, keyed to the nearest mode scope.
+  for (const [name, theme] of themes) {
+    if (!theme.rules) continue
+    const lines = []
+    const names = new Set([...theme.base.keys(), ...theme.light.keys(), ...theme.dark.keys()])
+    for (const token of [...names].sort()) {
+      // A token only the dark rule declares keeps its default in light mode.
+      const lightValue = theme.light.get(token) ?? theme.base.get(token) ?? defaultOf(token)
+      const darkValue = theme.dark.get(token) ?? theme.light.get(token) ?? theme.base.get(token)
+      if (lightValue === undefined || lightValue === 'initial') continue
+      if (lightValue === darkValue && !byColor.has(token) && !colorDeclared.has(token)) continue
+      lines.push(`--${token}: ${switched(lightValue, darkValue)};`)
+    }
+    const at = theme.rules.findIndex(rule => rule.rescope)
+    const rule = {
+      selector: `[data-a63-theme='${name}'],\n[data-a63-theme='${name}'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])`,
+      groups: [],
+      raw: [
+        '/* The theme again on its element and the brand, surface and mode scopes below it, keyed to the nearest mode scope. */',
+        ...lines,
+      ],
+    }
+    if (lines.length === 0) {
+      if (at >= 0) theme.rules.splice(at, 1)
+    } else if (at >= 0) {
+      theme.rules.splice(at, 1, rule)
+    } else {
+      const dark = theme.rules.findLastIndex(candidate => partOf(candidate.selector) !== 'other')
+      theme.rules.splice(dark + 1, 0, rule)
     }
   }
-  targets[0].raw = lines
 }
 
 function readdirSyncDeep(directory) {
