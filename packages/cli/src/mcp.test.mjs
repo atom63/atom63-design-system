@@ -26,6 +26,7 @@ const samples = {
     file: fileURLToPath(new URL('../test/fixtures/ink-rows@2x.png', import.meta.url)),
     scale: 2,
   },
+  gap: { need: ['a token for a hint gap'], kind: 'token' },
   agents: {},
   check: { paths: ['README.md'] },
   manifest: {},

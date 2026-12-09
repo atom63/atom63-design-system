@@ -34,7 +34,7 @@ export const rules = [
   },
   {
     id: 'tokens-only',
-    rule: 'Take every color, space, radius, shadow and duration from `--a63-*` tokens, and look a name up with `atom63 token` before using it. No literal colors and no Tailwind palette utilities. Paint text with `--a63-text-*` tokens and backgrounds with fill tokens, not the other way round. Outside the design-system components, read and set only public tokens (`atom63 token` says which).',
+    rule: 'Take every color, space, radius, shadow and duration from `--a63-*` tokens, and look a name up with `atom63 token` before using it. No literal colors and no Tailwind palette utilities. Paint text with `--a63-text-*` tokens and backgrounds with fill tokens, not the other way round. Outside the design-system components, read and set only public tokens (`atom63 token` says which). When the system has no token for a value you need, run `atom63 gap` and open the issue it drafts instead of writing a literal.',
     why: 'Tokens follow the theme, brand, mode and density; literals break all four, and a token name that does not exist resolves to nothing. Public tokens are the stable surface; internal ones are implementation details that can change in any release.',
     check: ['raw-color', 'unknown-token', 'token-role', 'internal-token', 'internal-primitive'],
   },
