@@ -624,7 +624,9 @@ function fillRederivedRules(sources) {
         }
         rule.groups = [
           Object.fromEntries(
-            [...rootTokens].filter(([name]) => names.has(name)).map(([name, { node }]) => [name, node])
+            [...rootTokens]
+              .filter(([name]) => names.has(name))
+              .map(([name, { node }]) => [name, node])
           ),
         ]
         continue
@@ -851,8 +853,11 @@ function fillScopes(sources) {
       for (const [name, css] of expressionsOf(rule)) {
         const paired = inPair && (rule !== rescope.base || switches.has(name))
         // A rederive or restore rule repeats the :root expression, so it is a :root declaration here.
-        const kind =
-          paired ? 'mode' : rule.rederive || rule.restore ? 'root' : kindOf(rule.selector, rule.atRule)
+        const kind = paired
+          ? 'mode'
+          : rule.rederive || rule.restore
+            ? 'root'
+            : kindOf(rule.selector, rule.atRule)
         declare(name, { kind, css, color })
       }
     }
