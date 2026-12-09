@@ -210,12 +210,18 @@ shadcn-named variables; not part of the default bundle.
 | `--sidebar-*` | derived from the `--a63-*` above |
 
 The Tailwind adapter (`@atom63/styles/tailwind`) maps its `--color-*` theme keys
-onto the same canonical `--a63-*` layer.
+onto the same canonical `--a63-*` layer, and only those: it clears Tailwind's default
+colours, so `bg-red-500`, `text-white` and the primitive ramps (`bg-brand-blue-500`,
+`bg-surface-gray-light-3`, `bg-success-500`) generate nothing.
 
 ## Entry points
 
 - `@atom63/styles` — default, Tailwind- and shadcn-free foundation.
-- `@atom63/styles/tailwind` — Tailwind v4 `@theme` adapter (opt-in).
+- `@atom63/styles/tailwind` — Tailwind v4 `@theme` adapter (opt-in), semantic roles only.
+- `@atom63/styles/tailwind/open` — the escape hatch: import it instead of
+  `@atom63/styles/tailwind` to get the full Tailwind palette and the primitive ramps back as
+  variables and utilities, on purpose, for a prototype. See the docs page "Colors", section
+  "Primitives".
 - `@atom63/styles/compat/shadcn` — shadcn variable names from `--a63-*` (Atom63 apps).
 - `@atom63/styles/compat/a63-from-shadcn` — `--a63-*` from shadcn (external hosts only; do not combine with `compat/shadcn`).
 - `@atom63/styles/compat/mdx` — `@atom63/mdx` motion names (opt-in).

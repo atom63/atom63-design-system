@@ -15,6 +15,8 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import manifest from '../../generated/atom63.tokens.json'
 import '../index.css'
+// The Tailwind palette is opt-in (`@atom63/styles/tailwind/open`); its tokens are in the manifest too.
+import './foundation/palette.css'
 import baseline from './scope.property.baseline.json'
 
 /** Scope axes and their values: `personalizationAxes` in `@atom63/ui-foundation`

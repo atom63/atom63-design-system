@@ -16147,7 +16147,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-blue-500)"
+     "value": "oklch(0.623 0.214 259.815)"
     }
    ]
   },
@@ -16179,15 +16179,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-blue-400)"
+     "value": "oklch(0.707 0.165 254.624)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-blue-700)"
+     "value": "oklch(0.488 0.243 264.376)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-blue-700)) var(--a63-if-dark, var(--color-blue-400))"
+     "value": "var(--a63-if-light, oklch(0.488 0.243 264.376)) var(--a63-if-dark, oklch(0.707 0.165 254.624))"
     }
    ]
   },
@@ -16203,7 +16203,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-cyan-500)"
+     "value": "oklch(0.715 0.143 215.221)"
     }
    ]
   },
@@ -16235,15 +16235,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-cyan-400)"
+     "value": "oklch(0.789 0.154 211.53)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-cyan-800)"
+     "value": "oklch(0.45 0.085 224.283)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-cyan-800)) var(--a63-if-dark, var(--color-cyan-400))"
+     "value": "var(--a63-if-light, oklch(0.45 0.085 224.283)) var(--a63-if-dark, oklch(0.789 0.154 211.53))"
     }
    ]
   },
@@ -16259,7 +16259,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-emerald-500)"
+     "value": "oklch(0.696 0.17 162.48)"
     }
    ]
   },
@@ -16291,15 +16291,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-emerald-400)"
+     "value": "oklch(0.765 0.177 163.223)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-emerald-800)"
+     "value": "oklch(0.432 0.095 166.913)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-emerald-800)) var(--a63-if-dark, var(--color-emerald-400))"
+     "value": "var(--a63-if-light, oklch(0.432 0.095 166.913)) var(--a63-if-dark, oklch(0.765 0.177 163.223))"
     }
    ]
   },
@@ -16315,7 +16315,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-fuchsia-500)"
+     "value": "oklch(0.667 0.295 322.15)"
     }
    ]
   },
@@ -16347,15 +16347,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-fuchsia-400)"
+     "value": "oklch(0.74 0.238 322.16)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-fuchsia-700)"
+     "value": "oklch(0.518 0.253 323.949)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-fuchsia-700)) var(--a63-if-dark, var(--color-fuchsia-400))"
+     "value": "var(--a63-if-light, oklch(0.518 0.253 323.949)) var(--a63-if-dark, oklch(0.74 0.238 322.16))"
     }
    ]
   },
@@ -16371,7 +16371,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-gray-500)"
+     "value": "oklch(0.551 0.027 264.364)"
     }
    ]
   },
@@ -16403,15 +16403,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-gray-400)"
+     "value": "oklch(0.707 0.022 261.325)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-gray-700)"
+     "value": "oklch(0.373 0.034 259.733)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-gray-700)) var(--a63-if-dark, var(--color-gray-400))"
+     "value": "var(--a63-if-light, oklch(0.373 0.034 259.733)) var(--a63-if-dark, oklch(0.707 0.022 261.325))"
     }
    ]
   },
@@ -16427,7 +16427,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-green-500)"
+     "value": "oklch(0.723 0.219 149.579)"
     }
    ]
   },
@@ -16459,15 +16459,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-green-400)"
+     "value": "oklch(0.792 0.209 151.711)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-green-800)"
+     "value": "oklch(0.448 0.119 151.328)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-green-800)) var(--a63-if-dark, var(--color-green-400))"
+     "value": "var(--a63-if-light, oklch(0.448 0.119 151.328)) var(--a63-if-dark, oklch(0.792 0.209 151.711))"
     }
    ]
   },
@@ -16483,7 +16483,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-indigo-500)"
+     "value": "oklch(0.585 0.233 277.117)"
     }
    ]
   },
@@ -16515,15 +16515,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-indigo-400)"
+     "value": "oklch(0.673 0.182 276.935)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-indigo-700)"
+     "value": "oklch(0.457 0.24 277.023)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-indigo-700)) var(--a63-if-dark, var(--color-indigo-400))"
+     "value": "var(--a63-if-light, oklch(0.457 0.24 277.023)) var(--a63-if-dark, oklch(0.673 0.182 276.935))"
     }
    ]
   },
@@ -16539,7 +16539,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-lime-500)"
+     "value": "oklch(0.768 0.233 130.85)"
     }
    ]
   },
@@ -16571,15 +16571,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-lime-400)"
+     "value": "oklch(0.841 0.238 128.85)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-lime-800)"
+     "value": "oklch(0.453 0.124 130.933)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-lime-800)) var(--a63-if-dark, var(--color-lime-400))"
+     "value": "var(--a63-if-light, oklch(0.453 0.124 130.933)) var(--a63-if-dark, oklch(0.841 0.238 128.85))"
     }
    ]
   },
@@ -16595,7 +16595,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-neutral-500)"
+     "value": "oklch(0.556 0 0)"
     }
    ]
   },
@@ -16627,15 +16627,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-neutral-400)"
+     "value": "oklch(0.708 0 0)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-neutral-700)"
+     "value": "oklch(0.371 0 0)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-neutral-700)) var(--a63-if-dark, var(--color-neutral-400))"
+     "value": "var(--a63-if-light, oklch(0.371 0 0)) var(--a63-if-dark, oklch(0.708 0 0))"
     }
    ]
   },
@@ -16651,7 +16651,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-orange-500)"
+     "value": "oklch(0.705 0.213 47.604)"
     }
    ]
   },
@@ -16683,15 +16683,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-orange-400)"
+     "value": "oklch(0.75 0.183 55.934)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-orange-800)"
+     "value": "oklch(0.47 0.157 37.304)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-orange-800)) var(--a63-if-dark, var(--color-orange-400))"
+     "value": "var(--a63-if-light, oklch(0.47 0.157 37.304)) var(--a63-if-dark, oklch(0.75 0.183 55.934))"
     }
    ]
   },
@@ -16707,7 +16707,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-pink-500)"
+     "value": "oklch(0.656 0.241 354.308)"
     }
    ]
   },
@@ -16739,15 +16739,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-pink-400)"
+     "value": "oklch(0.718 0.202 349.761)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-pink-800)"
+     "value": "oklch(0.459 0.187 3.815)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-pink-800)) var(--a63-if-dark, var(--color-pink-400))"
+     "value": "var(--a63-if-light, oklch(0.459 0.187 3.815)) var(--a63-if-dark, oklch(0.718 0.202 349.761))"
     }
    ]
   },
@@ -16763,7 +16763,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-purple-500)"
+     "value": "oklch(0.627 0.265 303.9)"
     }
    ]
   },
@@ -16795,15 +16795,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-purple-400)"
+     "value": "oklch(0.714 0.203 305.504)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-purple-700)"
+     "value": "oklch(0.496 0.265 301.924)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-purple-700)) var(--a63-if-dark, var(--color-purple-400))"
+     "value": "var(--a63-if-light, oklch(0.496 0.265 301.924)) var(--a63-if-dark, oklch(0.714 0.203 305.504))"
     }
    ]
   },
@@ -16819,7 +16819,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-red-500)"
+     "value": "oklch(0.637 0.237 25.331)"
     }
    ]
   },
@@ -16851,15 +16851,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-red-400)"
+     "value": "oklch(0.704 0.191 22.216)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-red-700)"
+     "value": "oklch(0.505 0.213 27.518)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-red-700)) var(--a63-if-dark, var(--color-red-400))"
+     "value": "var(--a63-if-light, oklch(0.505 0.213 27.518)) var(--a63-if-dark, oklch(0.704 0.191 22.216))"
     }
    ]
   },
@@ -16875,7 +16875,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-rose-500)"
+     "value": "oklch(0.645 0.246 16.439)"
     }
    ]
   },
@@ -16907,15 +16907,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-rose-400)"
+     "value": "oklch(0.712 0.194 13.428)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-rose-800)"
+     "value": "oklch(0.455 0.188 13.697)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-rose-800)) var(--a63-if-dark, var(--color-rose-400))"
+     "value": "var(--a63-if-light, oklch(0.455 0.188 13.697)) var(--a63-if-dark, oklch(0.712 0.194 13.428))"
     }
    ]
   },
@@ -16931,7 +16931,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-sky-500)"
+     "value": "oklch(0.685 0.169 237.323)"
     }
    ]
   },
@@ -16963,15 +16963,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-sky-400)"
+     "value": "oklch(0.746 0.16 232.661)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-sky-700)"
+     "value": "oklch(0.5 0.134 242.749)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-sky-700)) var(--a63-if-dark, var(--color-sky-400))"
+     "value": "var(--a63-if-light, oklch(0.5 0.134 242.749)) var(--a63-if-dark, oklch(0.746 0.16 232.661))"
     }
    ]
   },
@@ -16987,7 +16987,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-slate-500)"
+     "value": "oklch(0.554 0.046 257.417)"
     }
    ]
   },
@@ -17019,15 +17019,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-slate-400)"
+     "value": "oklch(0.704 0.04 256.788)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-slate-700)"
+     "value": "oklch(0.372 0.044 257.287)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-slate-700)) var(--a63-if-dark, var(--color-slate-400))"
+     "value": "var(--a63-if-light, oklch(0.372 0.044 257.287)) var(--a63-if-dark, oklch(0.704 0.04 256.788))"
     }
    ]
   },
@@ -17043,7 +17043,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-stone-500)"
+     "value": "oklch(0.553 0.013 58.071)"
     }
    ]
   },
@@ -17075,15 +17075,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-stone-400)"
+     "value": "oklch(0.709 0.01 56.259)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-stone-700)"
+     "value": "oklch(0.374 0.01 67.558)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-stone-700)) var(--a63-if-dark, var(--color-stone-400))"
+     "value": "var(--a63-if-light, oklch(0.374 0.01 67.558)) var(--a63-if-dark, oklch(0.709 0.01 56.259))"
     }
    ]
   },
@@ -17099,7 +17099,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-teal-500)"
+     "value": "oklch(0.704 0.14 182.503)"
     }
    ]
   },
@@ -17131,15 +17131,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-teal-400)"
+     "value": "oklch(0.777 0.152 181.912)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-teal-800)"
+     "value": "oklch(0.437 0.078 188.216)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-teal-800)) var(--a63-if-dark, var(--color-teal-400))"
+     "value": "var(--a63-if-light, oklch(0.437 0.078 188.216)) var(--a63-if-dark, oklch(0.777 0.152 181.912))"
     }
    ]
   },
@@ -17155,7 +17155,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-violet-500)"
+     "value": "oklch(0.606 0.25 292.717)"
     }
    ]
   },
@@ -17187,15 +17187,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-violet-400)"
+     "value": "oklch(0.702 0.183 293.541)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-violet-700)"
+     "value": "oklch(0.491 0.27 292.581)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-violet-700)) var(--a63-if-dark, var(--color-violet-400))"
+     "value": "var(--a63-if-light, oklch(0.491 0.27 292.581)) var(--a63-if-dark, oklch(0.702 0.183 293.541))"
     }
    ]
   },
@@ -17211,7 +17211,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-yellow-500)"
+     "value": "oklch(0.795 0.184 86.047)"
     }
    ]
   },
@@ -17243,15 +17243,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-yellow-400)"
+     "value": "oklch(0.852 0.199 91.936)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-yellow-800)"
+     "value": "oklch(0.476 0.114 61.907)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-yellow-800)) var(--a63-if-dark, var(--color-yellow-400))"
+     "value": "var(--a63-if-light, oklch(0.476 0.114 61.907)) var(--a63-if-dark, oklch(0.852 0.199 91.936))"
     }
    ]
   },
@@ -17267,7 +17267,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--color-zinc-500)"
+     "value": "oklch(0.552 0.016 285.938)"
     }
    ]
   },
@@ -17299,15 +17299,15 @@
    "values": [
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
-     "value": "var(--color-zinc-400)"
+     "value": "oklch(0.705 0.015 286.067)"
     },
     {
      "scope": ":root, .light, [data-a63-mode='light']",
-     "value": "var(--color-zinc-700)"
+     "value": "oklch(0.37 0.013 285.805)"
     },
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
-     "value": "var(--a63-if-light, var(--color-zinc-700)) var(--a63-if-dark, var(--color-zinc-400))"
+     "value": "var(--a63-if-light, oklch(0.37 0.013 285.805)) var(--a63-if-dark, oklch(0.705 0.015 286.067))"
     }
    ]
   },
@@ -24665,39 +24665,39 @@
    "values": [
     {
      "scope": "[data-weather-tone='clear-day']",
-     "value": "var(--color-blue-500)"
+     "value": "oklch(0.623 0.214 259.815)"
     },
     {
      "scope": "[data-weather-tone='clear-night']",
-     "value": "var(--color-slate-800)"
+     "value": "oklch(0.279 0.041 260.031)"
     },
     {
      "scope": "[data-weather-tone='fog']",
-     "value": "var(--color-gray-500)"
+     "value": "oklch(0.551 0.027 264.364)"
     },
     {
      "scope": "[data-weather-tone='overcast']",
-     "value": "var(--color-slate-500)"
+     "value": "oklch(0.554 0.046 257.417)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-day']",
-     "value": "var(--color-blue-400)"
+     "value": "oklch(0.707 0.165 254.624)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-night']",
-     "value": "var(--color-slate-700)"
+     "value": "oklch(0.372 0.044 257.287)"
     },
     {
      "scope": "[data-weather-tone='rain']",
-     "value": "var(--color-blue-600)"
+     "value": "oklch(0.546 0.245 262.881)"
     },
     {
      "scope": "[data-weather-tone='snow']",
-     "value": "var(--color-blue-300)"
+     "value": "oklch(0.809 0.105 251.813)"
     },
     {
      "scope": "[data-weather-tone='storm']",
-     "value": "var(--color-slate-800)"
+     "value": "oklch(0.279 0.041 260.031)"
     }
    ]
   },
@@ -24731,39 +24731,39 @@
    "values": [
     {
      "scope": "[data-weather-tone='clear-day']",
-     "value": "var(--color-sky-400)"
+     "value": "oklch(0.746 0.16 232.661)"
     },
     {
      "scope": "[data-weather-tone='clear-night']",
-     "value": "var(--color-indigo-800)"
+     "value": "oklch(0.398 0.195 277.366)"
     },
     {
      "scope": "[data-weather-tone='fog']",
-     "value": "var(--color-gray-400)"
+     "value": "oklch(0.707 0.022 261.325)"
     },
     {
      "scope": "[data-weather-tone='overcast']",
-     "value": "var(--color-slate-400)"
+     "value": "oklch(0.704 0.04 256.788)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-day']",
-     "value": "var(--color-sky-300)"
+     "value": "oklch(0.828 0.111 230.318)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-night']",
-     "value": "var(--color-indigo-700)"
+     "value": "oklch(0.457 0.24 277.023)"
     },
     {
      "scope": "[data-weather-tone='rain']",
-     "value": "var(--color-slate-500)"
+     "value": "oklch(0.554 0.046 257.417)"
     },
     {
      "scope": "[data-weather-tone='snow']",
-     "value": "var(--color-slate-300)"
+     "value": "oklch(0.869 0.022 252.894)"
     },
     {
      "scope": "[data-weather-tone='storm']",
-     "value": "var(--color-slate-600)"
+     "value": "oklch(0.446 0.043 257.281)"
     }
    ]
   },

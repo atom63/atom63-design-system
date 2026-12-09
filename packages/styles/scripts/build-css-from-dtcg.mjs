@@ -123,6 +123,14 @@ function formatFontFamily(value) {
 
 const ALIAS = /^\{([^{}]+)\}$/
 
+/**
+ * Tokens of a file the default entry does not load (`$extensions["io.atom63.css"].inline`
+ * on the document, such as the Tailwind palette), as name → literal value. An alias or
+ * derive placeholder that names one gets the value written in, not `var(--name)`, so
+ * the tokens that read it resolve without that file. Filled before any file renders.
+ */
+const inlinedValues = new Map()
+
 /** `{z-layer.window.$root}` → `z-layer-window` */
 function aliasTarget(reference) {
   const segments = reference.split('.')
@@ -135,7 +143,7 @@ function formatValue(type, value, name, knownNames) {
   if (alias) {
     const target = aliasTarget(alias[1])
     if (!knownNames.has(target)) throw new Error(`${name}: alias {${alias[1]}} has no target token`)
-    return `var(--${target})`
+    return inlinedValues.get(target) ?? `var(--${target})`
   }
   switch (type) {
     case 'color':
@@ -187,7 +195,7 @@ function formatDerive(expression, name, knownNames, plain) {
     const target = aliasTarget(reference)
     if (!knownNames.has(target))
       throw new Error(`${name}: derive {${reference}} has no target token`)
-    return `var(--${target})`
+    return inlinedValues.get(target) ?? `var(--${target})`
   })
 }
 
@@ -586,6 +594,15 @@ for (const sourcePath of (await Promise.all(sourceRoots.map(findSources))).flat(
   sources.push([sourcePath, document, toRules(sourcePath, document)])
 }
 fillRederivedRules(sources)
+for (const [sourcePath, document] of sources) {
+  if (document.$extensions?.['io.atom63.css']?.inline !== true) continue
+  for (const [name, type, value, derive] of walk(document, [])) {
+    if (derive !== undefined || (typeof value === 'string' && ALIAS.test(value))) {
+      throw new Error(`${sourcePath}: ${name}: an inlined file holds literal values only`)
+    }
+    inlinedValues.set(name, formatValue(type, value, name, new Set()))
+  }
+}
 
 /**
  * Fills each `rederive` set: every token declared on plain `:root` whose value

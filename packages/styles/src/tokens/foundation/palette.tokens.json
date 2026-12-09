@@ -1,5 +1,10 @@
 {
-  "$description": "Tailwind v4 default color palette — the full 22-hue × 11-stop scale in oklch,\nas foundation PRIMITIVES so the palette is available on platforms WITHOUT\nTailwind (the DS's non-TW path). Values are copied verbatim from Tailwind's\ndefault theme (the same scale the app's src/styles/tailwind-colors.css exposes)\nso `--color-<hue>-<stop>` resolves identically with or without Tailwind.\n\nThese are raw primitives (not themeable) — components should prefer the\nsemantic --a63-* tokens; the palette backs use cases that genuinely need a\nspecific named hue (e.g. category/tag colors on Badge).",
+  "$description": "Tailwind v4 default color palette — the full 22-hue × 11-stop scale in oklch,\nas foundation PRIMITIVES. Values are copied verbatim from Tailwind's default theme\nso `--color-<hue>-<stop>` resolves identically with or without Tailwind.\n\nThe default entry does not load this file: the Tailwind theme exposes semantic roles\nonly. It loads with the opt-in `@atom63/styles/tailwind/open` entry, which also\nrestores the palette utilities. `io.atom63.css.inline` writes these values into the\nsemantic tokens that read them (the category hues on Badge, the weather gradients),\nso those resolve without this file.",
+  "$extensions": {
+    "io.atom63.css": {
+      "inline": true
+    }
+  },
   "color": {
     "red": {
       "50": {

@@ -15,7 +15,7 @@ The goal is simple: components describe the job a color performs, while `@atom63
 
 ## Design intent
 
-The Atom63-specific palette has six brand hues, six neutral families, and four status families. Foundation also carries the Tailwind named palette for fixed-hue cases. Both sit behind enough structure that changing an appearance axis does not require auditing every component:
+The Atom63-specific palette has six brand hues, six neutral families, and four status families. Foundation also carries the Tailwind named palette for fixed-hue cases, loaded only with the opt-in open entry (see Primitives below). Both sit behind enough structure that changing an appearance axis does not require auditing every component:
 
 - **Foundation primitives** define stable palette material (the only place for new color dictionaries).
 - **Aliases** (brand / surface axes) select which primitive families a mood uses.
@@ -59,6 +59,18 @@ Components use the `--a63-*` semantic layer. These variables are the design-syst
 
 <SemanticColorGrid />
 
+### Primitives
+
+The ramps below are foundation primitives: they do not follow the theme, brand or mode on their own. The Tailwind theme (`@atom63/styles/tailwind`) exposes only the semantic roles, so `bg-brand-blue-500`, `bg-surface-gray-light-3`, `bg-success-500`, and Tailwind's own `bg-red-500` and `text-white`, generate nothing. A prototype that needs them imports the open entry instead, on purpose:
+
+```css
+@import 'tailwindcss';
+@import '@atom63/styles';
+@import '@atom63/styles/tailwind/open';
+```
+
+It loads the full Tailwind palette (`--color-<hue>-<stop>`) and brings back those utilities. Move to a semantic role before the screen ships.
+
 ### Surface scale
 
 12-step neutral ramps (`surface-light-*` / `surface-dark-*`) form the backbone of the UI. Semantic tokens like `--a63-surface-page`, `--a63-surface-panel`, and `--a63-border-subtle` reference the appropriate steps. The default surface family is `gray`, a true neutral gray with no color cast.
@@ -84,8 +96,8 @@ Six neutral palettes (`gray`, `mauve`, `slate`, `sage`, `olive`, `sand`) give th
 `danger`, `success`, `warning`, and `info` carry fixed meaning. They can be tuned for contrast across modes, but they should not be repurposed as decorative brand colors.
 
 <TokenSwatchGrid>
-  {STATUS_PRIMITIVES.map(({ id, utility }) => (
-    <TokenSwatch key={id} name={id} className={utility} hint={`status family: ${id}`} />
+  {STATUS_PRIMITIVES.map(({ id, variable }) => (
+    <TokenSwatch key={id} name={id} variable={variable} hint={`status family: ${id}`} />
   ))}
 </TokenSwatchGrid>
 
@@ -158,7 +170,7 @@ The palette can be expressive, but role comes first. A primary button is primary
 | Status text on a plain surface | `text-warning-text`, `text-success-text`, `text-info-text`, `text-destructive-text` | `--a63-text-warning`, `--a63-text-success`, `--a63-text-info`, `--a63-text-danger` |
 | Status dots, bars, borders and icons | `bg-warning`, `text-warning` on an icon, `border-success` | `--a63-status-*` |
 | Danger fills | `bg-destructive` | `--a63-action-danger` |
-| Brand moments (fixed hue) | `bg-brand-blue-500`, … | foundation `--color-brand-*` only when intentional |
+| Brand moments (fixed hue) | `bg-brand-blue-500`, … with the open entry only | foundation `--color-brand-*` only when intentional |
 | Hero fading into the page | `bg-(image:--a63-gradient-brand-fade)` | `--a63-gradient-brand-fade`, controls in its dark zone |
 
 There are three text greys. `--a63-text-primary` is for content, `--a63-text-secondary` for supporting text that is still content (descriptions, labels), and `--a63-text-tertiary` for placeholders, meta and timestamps. Tertiary keeps WCAG AA 4.5:1 on the page, the panel, the field fill and the muted fill in every theme and mode; every field placeholder uses it.
