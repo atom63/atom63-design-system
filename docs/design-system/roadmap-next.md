@@ -567,6 +567,9 @@ F1 的实施方案（拆成哪些 PR、怎么验证、按什么顺序）见 [`f1
 - 2026-12-08, run `ds-atom63-check` (#655): N5. `atom63 check` (lint, stylesheet craft rules, undefined tokens,
   `atom63` commands in Markdown) and `atom63 hook`; starters run it from Claude Code, Codex and Cursor hooks and a
   pre-commit hook. Open: Codex and Cursor hooks unproven in the real tools; N6 waits for nested-scopes.
+- 2026-12-09, run `ds-tailwind-lock` (#659): N6. The Tailwind theme exposes semantic colour roles only; the palette
+  is no longer loaded by default; `@atom63/styles/tailwind/open` is the opt-in escape hatch. Root rendering
+  unchanged. Breaking for consumers using primitive colour classes; atom63-vite migrates before the next beta.
 - Open: causes 4–8 and 10 (3.9–4.47:1) stay `it.todo` in the contrast invariant test.
 - 2026-12-08, run `ds-nested-scopes`: nested scopes resolve like the root. Baseline 382 → 6 entries (C6, a theme
   re-entered through another, waits for `@scope`). Root output unchanged except the iOS / phone switch thumb (C1)
