@@ -4,33 +4,33 @@ import { FoundationPreviewHeader, FoundationPreviewPanel } from './preview-panel
 
 /** Primitives registered as `--color-surface-gray-*` — surface aliases resolve to these. */
 const LIGHT_BG: Record<number, string> = {
-  1: 'bg-surface-gray-light-1',
-  2: 'bg-surface-gray-light-2',
-  3: 'bg-surface-gray-light-3',
-  4: 'bg-surface-gray-light-4',
-  5: 'bg-surface-gray-light-5',
-  6: 'bg-surface-gray-light-6',
-  7: 'bg-surface-gray-light-7',
-  8: 'bg-surface-gray-light-8',
-  9: 'bg-surface-gray-light-9',
-  10: 'bg-surface-gray-light-10',
-  11: 'bg-surface-gray-light-11',
-  12: 'bg-surface-gray-light-12',
+  1: 'bg-(--color-surface-gray-light-1)',
+  2: 'bg-(--color-surface-gray-light-2)',
+  3: 'bg-(--color-surface-gray-light-3)',
+  4: 'bg-(--color-surface-gray-light-4)',
+  5: 'bg-(--color-surface-gray-light-5)',
+  6: 'bg-(--color-surface-gray-light-6)',
+  7: 'bg-(--color-surface-gray-light-7)',
+  8: 'bg-(--color-surface-gray-light-8)',
+  9: 'bg-(--color-surface-gray-light-9)',
+  10: 'bg-(--color-surface-gray-light-10)',
+  11: 'bg-(--color-surface-gray-light-11)',
+  12: 'bg-(--color-surface-gray-light-12)',
 }
 
 const DARK_BG: Record<number, string> = {
-  1: 'bg-surface-gray-dark-1',
-  2: 'bg-surface-gray-dark-2',
-  3: 'bg-surface-gray-dark-3',
-  4: 'bg-surface-gray-dark-4',
-  5: 'bg-surface-gray-dark-5',
-  6: 'bg-surface-gray-dark-6',
-  7: 'bg-surface-gray-dark-7',
-  8: 'bg-surface-gray-dark-8',
-  9: 'bg-surface-gray-dark-9',
-  10: 'bg-surface-gray-dark-10',
-  11: 'bg-surface-gray-dark-11',
-  12: 'bg-surface-gray-dark-12',
+  1: 'bg-(--color-surface-gray-dark-1)',
+  2: 'bg-(--color-surface-gray-dark-2)',
+  3: 'bg-(--color-surface-gray-dark-3)',
+  4: 'bg-(--color-surface-gray-dark-4)',
+  5: 'bg-(--color-surface-gray-dark-5)',
+  6: 'bg-(--color-surface-gray-dark-6)',
+  7: 'bg-(--color-surface-gray-dark-7)',
+  8: 'bg-(--color-surface-gray-dark-8)',
+  9: 'bg-(--color-surface-gray-dark-9)',
+  10: 'bg-(--color-surface-gray-dark-10)',
+  11: 'bg-(--color-surface-gray-dark-11)',
+  12: 'bg-(--color-surface-gray-dark-12)',
 }
 
 type SurfaceScaleProps = {
@@ -67,7 +67,7 @@ export function SurfaceScale({ mode }: SurfaceScaleProps) {
         ))}
       </div>
       <p className="mt-1.5 text-[11px] text-muted-foreground">
-        Utility reference: <code>bg-{primitivePrefix}-N</code>
+        Utility with the open entry: <code>bg-{primitivePrefix}-N</code>
       </p>
     </FoundationPreviewPanel>
   )

@@ -33,12 +33,12 @@ export function EffectsReference() {
               >
                 <div
                   className={clsx(
-                    'flex h-10 w-full items-center justify-center rounded-md border border-black/10 bg-white text-center',
+                    'flex h-10 w-full items-center justify-center rounded-md border border-(--color-black-10) bg-(--color-white-100) text-center',
                     utility
                   )}
                   title={utility}
                 >
-                  <span className="font-mono text-[10px] text-neutral-600">{utility}</span>
+                  <span className="font-mono text-[10px] text-[oklch(0.439_0_0)]">{utility}</span>
                 </div>
               </div>
               <div className="min-w-0">

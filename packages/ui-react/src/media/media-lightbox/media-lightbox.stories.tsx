@@ -290,8 +290,10 @@ function ComposedGallery({ items }: { items: MediaLightboxItem[] }) {
             type="button"
           >
             {/* The visible text is the name ("View Hills"), so what is seen is what is announced. */}
-            <span className="text-xs tracking-[0.24em] text-white/70 uppercase">View</span>
-            <span className="mt-2 text-lg font-medium text-white transition group-hover:translate-x-0.5">
+            <span className="text-xs tracking-[0.24em] text-on-media-foreground/70 uppercase">
+              View
+            </span>
+            <span className="mt-2 text-lg font-medium text-on-media-foreground transition group-hover:translate-x-0.5">
               {item.title}
             </span>
           </button>
@@ -312,29 +314,29 @@ function ComposedGallery({ items }: { items: MediaLightboxItem[] }) {
         transition={lightbox.transition}
       >
         <Lightbox.Portal>
-          <Lightbox.Backdrop className="bg-black/92 backdrop-blur-md" />
-          <Lightbox.Content className="px-4 pt-4 pb-6 text-white sm:px-6">
+          <Lightbox.Backdrop className="bg-media-stage/92 backdrop-blur-md" />
+          <Lightbox.Content className="px-4 pt-4 pb-6 text-on-media-foreground sm:px-6">
             <Lightbox.Status />
-            <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl">
+            <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 rounded-full border border-on-media-foreground/15 bg-on-media-foreground/10 px-4 py-3 backdrop-blur-xl">
               <div className="flex items-center gap-2">
                 <Lightbox.Close
                   render={
                     <button
-                      className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20"
+                      className="rounded-full border border-on-media-foreground/15 bg-on-media-foreground/10 px-4 py-2 text-sm font-medium text-on-media-foreground transition hover:bg-on-media-foreground/20"
                       type="button"
                     >
                       Close
                     </button>
                   }
                 />
-                <Lightbox.Counter className="text-sm text-white/70" />
+                <Lightbox.Counter className="text-sm text-on-media-foreground/70" />
               </div>
 
               <div className="flex items-center gap-2">
                 <Lightbox.Previous
                   render={
                     <button
-                      className="rounded-full border border-white/15 bg-transparent px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-full border border-on-media-foreground/15 bg-transparent px-4 py-2 text-sm font-medium text-on-media-foreground transition hover:bg-on-media-foreground/10 disabled:cursor-not-allowed disabled:opacity-50"
                       type="button"
                     >
                       Previous
@@ -344,7 +346,7 @@ function ComposedGallery({ items }: { items: MediaLightboxItem[] }) {
                 <Lightbox.Next
                   render={
                     <button
-                      className="rounded-full border border-white/15 bg-transparent px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-full border border-on-media-foreground/15 bg-transparent px-4 py-2 text-sm font-medium text-on-media-foreground transition hover:bg-on-media-foreground/10 disabled:cursor-not-allowed disabled:opacity-50"
                       type="button"
                     >
                       Next
@@ -369,7 +371,7 @@ function ComposedGallery({ items }: { items: MediaLightboxItem[] }) {
             </Lightbox.Viewport>
 
             <div className="relative z-20 mx-auto flex w-full max-w-3xl justify-center px-4 pt-2">
-              <Lightbox.Caption className="max-w-2xl text-center text-sm leading-6 text-white/72" />
+              <Lightbox.Caption className="max-w-2xl text-center text-sm leading-6 text-on-media-foreground/72" />
             </div>
           </Lightbox.Content>
         </Lightbox.Portal>
