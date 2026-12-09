@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/craft-rubric.schema.json",
+  "title": "Atom63 craft rubric",
+  "description": "Taste written as criteria that a design review and a model judge score the same way, from 1 to 3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["passMinScore", "criteria"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "passMinScore": {
+      "description": "The lowest score a criterion can have in a passing result.",
+      "enum": [1, 2, 3]
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/criterion" }
+    }
+  },
+  "$defs": {
+    "sentence": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "definition", "levels", "automated", "judged"],
+      "properties": {
+        "id": {
+          "description": "Stable id; the judge's `criterion` field uses it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "name": { "$ref": "#/$defs/sentence", "description": "Display name and docs heading." },
+        "definition": {
+          "$ref": "#/$defs/sentence",
+          "description": "One sentence: what the criterion asks."
+        },
+        "levels": {
+          "description": "What a result at each score looks like, as features a reviewer can point at.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["1", "2", "3"],
+          "properties": {
+            "1": { "$ref": "#/$defs/sentence" },
+            "2": { "$ref": "#/$defs/sentence" },
+            "3": { "$ref": "#/$defs/sentence" }
+          }
+        },
+        "automated": {
+          "description": "Checks that already cover part of the criterion, and what each one catches.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sentence" }
+        },
+        "judged": {
+          "$ref": "#/$defs/sentence",
+          "description": "What is left for the person or the model to judge."
+        }
+      }
+    }
+  }
+}

@@ -13,9 +13,10 @@ Released on the `beta` tag with the other packages, starting at `0.1.0-beta.0`. 
    stable `code`.
 2. **The `atom63` command.** See below.
 3. **`atom63 mcp`**, an MCP server over stdio. See below.
-4. **`atom63 agents`**, the AGENTS.md section generated from `src/rules.mjs`. It covers how to
-   query the system and the rules with their reasons, and sits between `atom63:agents` markers so
-   it can be kept in sync. Paste it into a consuming project's AGENTS.md. This repo's own
+4. **`atom63 agents`**, the AGENTS.md section generated from `src/rules.mjs` (itself generated from
+   `packages/design/rules/agent-rules.json` in this repository). It covers how to query the system
+   and the rules with their reasons, and sits between `atom63:agents` markers so it can be kept in
+   sync. Paste it into a consuming project's AGENTS.md. This repo's own
    `AGENTS.md` embeds it, and `pnpm check:agents-md` fails when it is stale.
 5. **Templates.** The index holds every page and block in `@atom63/templates`, with its source
    files and the components and blocks it uses (derived from its imports). `atom63 template`

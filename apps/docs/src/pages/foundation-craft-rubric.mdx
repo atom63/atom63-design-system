@@ -27,7 +27,7 @@ type CraftScores = CraftScore[]
 ```
 
 <Callout type="info">
-  The criteria, their level descriptions and the score type live in `scripts/design-system/lib/craft-rubric.mjs`. This page renders from that module, and so will the E4 vibe runner's judge prompt; `summarizeCraftScores()` there validates a judge's output and applies the passing rule. Change the rubric there, not on this page.
+  The criteria and their level descriptions live in `packages/design/rubric/craft-rubric.json`, the design source, which generates the data `scripts/design-system/lib/craft-rubric.mjs` reads. This page renders from that module, and so will the E4 vibe runner's judge prompt; `summarizeCraftScores()` there validates a judge's output and applies the passing rule. Change the rubric in the JSON source and run `pnpm generate:design`, not on this page.
 </Callout>
 
 ## Spacing rhythm
