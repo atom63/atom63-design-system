@@ -11,14 +11,23 @@
  *   the patch text (`tool_input.command`), so the paths come from its
  *   `*** Add File:`, `*** Update File:` and `*** Move to:` lines; a failure
  *   prints `{ decision: "block", reason }`, which replaces the tool result.
- * - `cursor` (Cursor, `postToolUse` on `Write`): the path is read from
- *   `tool_input`; a failure prints `{ additional_context }`, which Cursor adds
- *   after the tool result.
+ * - `cursor` (Cursor, `afterFileEdit`): the path is the payload's
+ *   `file_path`; a failure prints `{ additional_context }` (and the report on
+ *   stderr, for Cursor's hook log) and exits 0. Cursor
+ *   documents no output for `afterFileEdit`, so whether the agent reads it
+ *   depends on the Cursor version; `pnpm check` and the pre-commit hook still
+ *   catch what it misses.
  *
- * A payload it cannot read, or one that names no file, passes: a hook must not
- * stop an agent over its own plumbing.
+ * A payload it cannot read, or one that names no file on disk, passes: a hook
+ * must not stop an agent over its own plumbing. A check that cannot run (no
+ * ESLint, no plugin) is handed back like a finding, so it is not mistaken for
+ * a pass.
  */
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+
 import { check } from './check.mjs'
+import { AtomError } from './core.mjs'
 import { formatEnvelope } from './format.mjs'
 
 export const hookTools = ['claude', 'codex', 'cursor']
@@ -46,7 +55,7 @@ export function editedFiles(tool, payload) {
     const patch = typeof payload.tool_input === 'string' ? payload.tool_input : input.command
     return typeof patch === 'string' ? patchPaths(patch) : []
   }
-  const file = input.file_path ?? input.path ?? input.target_file ?? payload.file_path
+  const file = tool === 'cursor' ? payload.file_path : input.file_path
   return typeof file === 'string' && file ? [file] : []
 }
 
@@ -62,14 +71,25 @@ export async function runHook(tool, stdin, { cwd = process.cwd(), commands }) {
   } catch {
     return pass
   }
-  const paths = editedFiles(tool, payload ?? {})
+  const paths = editedFiles(tool, payload ?? {}).filter(file => existsSync(path.resolve(cwd, file)))
   if (paths.length === 0) return pass
-  const report = await check({ cwd, paths, commands })
-  if (report.data.ok) return pass
-  const text = formatEnvelope(report)
+  let text
+  try {
+    const report = await check({ cwd, paths, commands })
+    if (report.data.ok) return pass
+    text = formatEnvelope(report)
+  } catch (error) {
+    if (!(error instanceof AtomError)) throw error
+    text = formatEnvelope(error.toEnvelope())
+  }
   if (tool === 'claude') return { exitCode: 2, stdout: '', stderr: `${text}\n` }
   if (tool === 'codex') {
     return { ...pass, stdout: `${JSON.stringify({ decision: 'block', reason: text })}\n` }
   }
-  return { ...pass, stdout: `${JSON.stringify({ additional_context: text })}\n` }
+  // Exit 0: Cursor reads exit 2 as a permission deny, which means nothing after an edit.
+  return {
+    exitCode: 0,
+    stdout: `${JSON.stringify({ additional_context: text })}\n`,
+    stderr: `${text}\n`,
+  }
 }

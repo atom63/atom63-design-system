@@ -17,6 +17,8 @@ pnpm dev
 | `pnpm check` | `atom63 check`: the lint, the craft rules on stylesheets and the `atom63` commands in the docs, in one report (the agent and pre-commit hooks run it too) |
 | `pnpm preview` | Serve the built site |
 
+Codex runs the project's hooks in `.codex/hooks.json` only after you trust them: run `/hooks` in Codex once.
+
 ## Where things are
 
 - `src/site.ts`: the site title and tagline.

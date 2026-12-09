@@ -16,7 +16,8 @@
  *   that fails.
  *
  * The scanners are resolved from the project, so the check uses the same
- * versions as `pnpm lint`. It reports and never fixes.
+ * versions as `pnpm lint`. When one it needs is missing, the check fails with
+ * `check.missing_dependency` rather than skip a part. It reports and never fixes.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
@@ -42,8 +43,13 @@ function walk(target) {
 
 const git = (cwd, args) => {
   try {
-    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-      .split('\n')
+    // -z: NUL-separated and unquoted, so a non-ASCII name (`src/页面.css`) arrives as written.
+    return execFileSync('git', [...args, '-z'], {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+      .split('\0')
       .filter(Boolean)
   } catch {
     throw new AtomError(
@@ -78,13 +84,21 @@ async function importFromProject(cwd, specifier) {
   }
 }
 
+/** A part of the check that cannot run fails the check: a skipped rule must not read as a pass. */
+const missing = (what, install) =>
+  new AtomError(
+    'check.missing_dependency',
+    `atom63 check needs ${what} in this project to check its ${install}. Install it (pnpm add -D ${what}) and run the check again.`
+  )
+
 async function lint(cwd, files) {
+  const scripts = (files ?? walk(cwd)).filter(file => SCRIPT.test(file))
+  if (scripts.length === 0) return { findings: [], checked: 0 }
   const eslintModule = await importFromProject(cwd, 'eslint')
-  if (!eslintModule) return { skipped: 'lint: ESLint is not installed in this project.' }
+  if (!eslintModule) throw missing('eslint', 'scripts')
   const eslint = new eslintModule.ESLint({ cwd })
   let targets = ['.']
   if (files) {
-    const scripts = files.filter(file => SCRIPT.test(file))
     const ignored = await Promise.all(scripts.map(file => eslint.isPathIgnored(file)))
     targets = scripts.filter((_, position) => !ignored[position])
     if (targets.length === 0) return { findings: [], checked: 0 }
@@ -93,8 +107,11 @@ async function lint(cwd, files) {
   try {
     results = await eslint.lintFiles(targets)
   } catch (error) {
-    // No eslint.config.js, or nothing it matches in the whole project.
-    return { skipped: `lint: ${error.message.split('\n')[0]}` }
+    // No eslint.config.js, or a config that does not load.
+    throw new AtomError(
+      'check.lint_failed',
+      `ESLint could not lint this project: ${error.message.split('\n')[0]}`
+    )
   }
   return {
     checked: results.length,
@@ -112,10 +129,11 @@ async function lint(cwd, files) {
 }
 
 async function css(cwd, files) {
+  const targets = (files ?? walk(cwd)).filter(file => STYLE.test(file))
+  if (targets.length === 0) return { findings: [], checked: 0 }
   const craft = await importFromProject(cwd, '@atom63/eslint-plugin/core/craft')
   const plugin = await importFromProject(cwd, '@atom63/eslint-plugin')
-  if (!craft || !plugin)
-    return { skipped: 'css: @atom63/eslint-plugin is not installed in this project.' }
+  if (!craft || !plugin) throw missing('@atom63/eslint-plugin', 'stylesheets')
   const require = createRequire(path.join(cwd, 'package.json'))
   const data = JSON.parse(readFileSync(require.resolve('@atom63/eslint-plugin/rule-data'), 'utf8'))
 
@@ -132,7 +150,6 @@ async function css(cwd, files) {
     }
   }
 
-  const targets = (files ?? walk(cwd)).filter(file => STYLE.test(file))
   const findings = targets.flatMap(file =>
     craft.scanCss(readFileSync(file, 'utf8'), { knownTokens: known, tiers }).map(found => {
       const name = found.match.replace(/:$/, '')
@@ -168,7 +185,8 @@ export function replayCommands(markdown, known) {
   while ((block = code.exec(markdown))) {
     const text = block[1] ?? block[2]
     const start = block.index + block[0].indexOf(text)
-    const call = /(?:^|[\s(;&|$])atom63[ \t]+([a-z][\w-]*)([^\n;&|)]*)/g
+    // `pnpm create atom63 <dir>` runs the create package, not this CLI.
+    const call = /(?:^|[\s(;&|$])(?<!create[ \t]+)atom63[ \t]+([a-z][\w-]*)([^\n;&|)]*)/g
     let found
     while ((found = call.exec(text))) {
       const [, name, rest] = found
@@ -224,13 +242,29 @@ export async function check({
   // Real paths on both sides, so a path through a symlink (macOS /var → /private/var) reports
   // relative to the project rather than climbing out of it.
   cwd = realpathSync(cwd)
-  const selected = selectFiles({ cwd, paths: [paths].flat().filter(Boolean), changed, staged })
+  const explicit = [paths].flat().filter(Boolean)
+  if (!changed && !staged) {
+    const absent = explicit.filter(file => !existsSync(path.resolve(cwd, file)))
+    if (absent.length > 0) {
+      throw new AtomError('check.path_not_found', `No such file or directory: ${absent.join(', ')}`)
+    }
+  }
+  const selected = selectFiles({ cwd, paths: explicit, changed, staged })
+  // A changed or staged file git still lists can be gone from disk (deleted, unstaged): skip it.
+  // So is anything outside the project or in a folder the whole-project walk skips
+  // (node_modules, dist, dot folders), which git can list when it is not ignored.
+  const inProject = file => {
+    const relative = path.relative(cwd, file)
+    return !relative.startsWith('..') && !relative.split(path.sep).some(part => SKIP.test(part))
+  }
   const files = selected
     ? [
         ...new Set(
           selected.flatMap(file => {
             const target = path.resolve(cwd, file)
-            return existsSync(target) ? walk(realpathSync(target)) : []
+            if (!existsSync(target)) return []
+            const real = realpathSync(target)
+            return inProject(real) ? walk(real) : []
           })
         ),
       ]
@@ -263,7 +297,6 @@ export async function check({
       errors,
       warnings: findings.length - errors,
       findings,
-      skipped: parts.map(part => part.skipped).filter(Boolean),
     },
   }
 }

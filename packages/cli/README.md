@@ -89,13 +89,16 @@ with one exit code (`check.report`; exit 1 when anything is an error). It runs:
   be a command in the manifest, with flags it takes.
 
 With no paths it checks the whole project; `--changed` checks git's changed and untracked files
-and `--staged` its staged ones. ESLint and the plugin are resolved from the project, so the check
-agrees with its `pnpm lint`; one that is missing is reported as skipped. It never fixes.
+and `--staged` its staged ones (read with `-z`, so non-ASCII names work). A path that does not
+exist fails with `check.path_not_found`. ESLint and the plugin are resolved from the project, so
+the check agrees with its `pnpm lint`; one it needs and cannot find fails the check with
+`check.missing_dependency`, naming what to install. It never fixes.
 
 `atom63 hook <claude|codex|cursor>` is the after-edit hook for a coding agent: it reads the agent's
 hook payload on stdin, checks the files the edit touched and hands the report back the way that
 agent reads it (Claude Code: exit 2 with the report on stderr; Codex: `{ decision: "block",
-reason }`; Cursor: `{ additional_context }`). The `@atom63/create` starter wires all three and a
+reason }`; Cursor, on `afterFileEdit`: `{ additional_context }` plus the report on stderr, though
+Cursor documents no output for that event). The `@atom63/create` starter wires all three and a
 git pre-commit hook. `src/check.mjs` and `src/hook.mjs` hold the logic; `test/fixtures/check` holds
 the clean and known-bad projects their tests run on.
 

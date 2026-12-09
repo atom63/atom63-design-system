@@ -220,6 +220,9 @@ export const errorCodes = [
   'api.not_found',
   'spacing.unreadable_image',
   'check.no_git',
+  'check.path_not_found',
+  'check.missing_dependency',
+  'check.lint_failed',
 ]
 
 /** The self-describing manifest an agent reads once to learn the interface. */

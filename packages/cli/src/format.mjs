@@ -83,7 +83,7 @@ function manifestText({ commands, errorCodes }) {
   ].join('\n')
 }
 
-function checkReport({ ok, scope, checked, errors, warnings, findings, skipped }) {
+function checkReport({ ok, scope, checked, errors, warnings, findings }) {
   const lines = findings.map(
     finding =>
       `${finding.file}:${finding.line}  ${finding.severity}  ${finding.rule}  ${finding.message}`
@@ -92,7 +92,6 @@ function checkReport({ ok, scope, checked, errors, warnings, findings, skipped }
   return [
     ...lines,
     ...(lines.length > 0 ? [''] : []),
-    ...skipped.map(reason => `Skipped ${reason}`),
     ok
       ? `atom63 check passed (${scope}): ${counted}${warnings > 0 ? `, ${warnings} warning(s)` : ''}.`
       : `atom63 check failed (${scope}): ${errors} error(s), ${warnings} warning(s) in ${counted}. Fix each one where it is reported; do not silence a rule.`,

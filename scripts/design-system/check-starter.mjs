@@ -169,16 +169,29 @@ function checkHooks(app, kind) {
       'atom63/unknown-token',
       'atom63 deploy is not a command',
     ])
-    const payload = JSON.stringify({ tool_name: 'Write', tool_input: { file_path: bad[0] } })
-    expectFindings(
-      'pnpm exec atom63 hook claude',
-      capture('pnpm', ['exec', 'atom63', 'hook', 'claude'], payload),
-      2,
-      ['raw-color', 'unknown-token']
-    )
+    // Each agent's payload, as its hook docs give it, for an edit of the bad stylesheet.
+    const payloads = {
+      claude: [{ tool_name: 'Write', tool_input: { file_path: bad[0] } }, 2],
+      codex: [
+        {
+          tool_name: 'apply_patch',
+          tool_input: { command: '*** Begin Patch\n*** Add File: src/bad.css\n*** End Patch\n' },
+        },
+        0,
+      ],
+      cursor: [{ file_path: bad[0], edits: [] }, 0],
+    }
+    for (const [tool, [payload, status]] of Object.entries(payloads)) {
+      expectFindings(
+        `pnpm exec atom63 hook ${tool}`,
+        capture('pnpm', ['exec', 'atom63', 'hook', tool], JSON.stringify(payload)),
+        status,
+        ['src/bad.css:2', 'raw-color', 'unknown-token']
+      )
+    }
 
-    // The pre-commit hook: `pnpm install` ran outside a repository, so set the hooks path the
-    // way `prepare` does once there is one.
+    // The pre-commit hook: `pnpm install` ran outside a repository, so run `prepare` again
+    // once there is one, as the starter tells people to.
     run('git', ['init', '-q'], app)
     run('pnpm', ['run', 'prepare'], app)
     run('git', ['add', 'src/bad.css'], app)

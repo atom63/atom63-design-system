@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { describe, it } from 'node:test'
+import { after, describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { check, replayCommands } from './check.mjs'
@@ -13,13 +13,24 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const bin = path.join(here, 'bin.mjs')
 const plugin = path.resolve(here, '../../eslint-plugin')
 
+const made = []
+/** A temporary directory, removed when the tests end. */
+const temporary = prefix => {
+  const dir = mkdtempSync(path.join(tmpdir(), prefix))
+  made.push(dir)
+  return dir
+}
+after(() => {
+  for (const dir of made) rmSync(dir, { recursive: true, force: true })
+})
+
 /**
  * A project like the starter's, from a fixture folder: the fixture's files, an
  * ESLint config with the Atom63 rules, and ESLint and the plugin linked in
  * from this repo.
  */
 function project(fixture) {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atom63-check-'))
+  const dir = temporary('atom63-check-')
   cpSync(path.join(here, '../test/fixtures/check', fixture), dir, { recursive: true })
   mkdirSync(path.join(dir, 'node_modules/@atom63'), { recursive: true })
   symlinkSync(plugin, path.join(dir, 'node_modules/@atom63/eslint-plugin'), 'dir')
@@ -50,7 +61,6 @@ describe('atom63 check', () => {
     assert.equal(type, 'check.report')
     assert.deepEqual(data.findings, [])
     assert.equal(data.ok, true)
-    assert.deepEqual(data.skipped, [])
     assert.equal(data.checked.stylesheets, 1)
     assert.equal(data.checked.docs, 1)
     const run = cli([], dir)
@@ -133,8 +143,48 @@ describe('atom63 check', () => {
     assert.match(staged.stderr, /src\/new\.css:2 {2}error {2}raw-color/)
   })
 
+  it('reads a non-ASCII file name from git as written', async () => {
+    const dir = project('clean')
+    const git = (...args) => execFileSync('git', args, { cwd: dir, stdio: 'ignore' })
+    git('init', '-q')
+    git('config', 'core.quotePath', 'true')
+    // No .gitignore: --changed must still leave node_modules alone.
+    cpSync(
+      path.join(here, '../test/fixtures/check/bad/src/bad.css'),
+      path.join(dir, 'src/页面.css')
+    )
+    git('add', 'src/页面.css')
+    for (const scope of [{ staged: true }, { changed: true }]) {
+      const { data } = await check({ cwd: dir, commands, ...scope })
+      assert.deepEqual(named(data.findings), [
+        'src/页面.css css raw-color',
+        'src/页面.css css unknown-token',
+      ])
+    }
+  })
+
+  it('fails with check.path_not_found for a path that does not exist', () => {
+    const run = cli(['does-not-exist.css', '--json'], project('clean'))
+    assert.equal(run.status, 1)
+    assert.equal(JSON.parse(run.stdout).data.code, 'check.path_not_found')
+  })
+
+  it('fails, naming what to install, when a scanner is missing', () => {
+    const dir = project('bad')
+    rmSync(path.join(dir, 'node_modules/@atom63/eslint-plugin'))
+    const css = JSON.parse(cli(['src/bad.css', '--json'], dir).stdout)
+    assert.equal(css.data.code, 'check.missing_dependency')
+    assert.match(css.data.message, /pnpm add -D @atom63\/eslint-plugin/)
+    rmSync(path.join(dir, 'node_modules/eslint'))
+    const run = cli(['src/bad.js'], dir)
+    assert.equal(run.status, 1)
+    assert.match(run.stderr, /pnpm add -D eslint/)
+    // Nothing to lint or scan needs neither.
+    assert.equal(cli(['AGENTS.md', '--json'], dir).stdout.includes('check.report'), true)
+  })
+
   it('fails with check.no_git outside a repository', async () => {
-    const run = cli(['--changed', '--json'], mkdtempSync(path.join(tmpdir(), 'atom63-nogit-')))
+    const run = cli(['--changed', '--json'], temporary('atom63-nogit-'))
     assert.equal(run.status, 1)
     assert.equal(JSON.parse(run.stdout).data.code, 'check.no_git')
   })
@@ -147,6 +197,7 @@ describe('atom63 check', () => {
     const found = replayCommands(
       [
         'The atom63 CLI and `@atom63/cli` and `atom63-craft-css src` are not commands.',
+        'Neither is `pnpm create atom63 my-site --kind app` nor `npm create atom63 docs`.',
         '`atom63 token --a63-surface-page --json` and `pnpm exec atom63 search x --limit 2`',
         '```sh',
         'npx atom63 serch dialog',
@@ -157,7 +208,7 @@ describe('atom63 check', () => {
     assert.deepEqual(found, [
       {
         rule: 'unknown-command',
-        line: 4,
+        line: 5,
         message: 'atom63 serch is not a command. Run atom63 manifest for the list.',
       },
     ])
@@ -179,6 +230,8 @@ describe('atom63 hook', () => {
     const claude = hook('claude', { tool_name: 'Write', tool_input: { file_path: css } }, dir)
     assert.equal(claude.status, 2)
     assert.match(claude.stderr, /^src\/bad\.css:2 {2}error {2}raw-color/m)
+    // Only the edited file: the project's other bad files are not reported.
+    assert.doesNotMatch(claude.stderr, /src\/bad\.js|AGENTS\.md/)
 
     const patch = '*** Begin Patch\n*** Update File: src/bad.js\n@@\n-a\n+b\n*** End Patch\n'
     const codex = hook('codex', { tool_name: 'apply_patch', tool_input: { command: patch } }, dir)
@@ -186,10 +239,11 @@ describe('atom63 hook', () => {
     const blocked = JSON.parse(codex.stdout)
     assert.equal(blocked.decision, 'block')
     assert.match(blocked.reason, /src\/bad\.js:1 {2}error {2}atom63\/raw-color/)
+    assert.doesNotMatch(blocked.reason, /src\/bad\.css|AGENTS\.md/)
 
     const cursor = hook(
       'cursor',
-      { tool_name: 'Write', tool_input: JSON.stringify({ file_path: 'AGENTS.md' }) },
+      { file_path: path.join(dir, 'AGENTS.md'), edits: [{ old_string: '', new_string: 'x' }] },
       dir
     )
     assert.equal(cursor.status, 0)
@@ -204,6 +258,8 @@ describe('atom63 hook', () => {
       ['codex', { tool_input: { command: '*** Add File: src/app.css\n' } }],
       ['cursor', 'not json'],
       ['claude', { tool_input: {} }],
+      ['cursor', { file_path: css, edits: [] }],
+      ['claude', { tool_input: { file_path: path.join(dir, 'src/deleted.css') } }],
     ]) {
       const run = hook(tool, payload, dir)
       assert.equal(run.status, 0, `${tool}: ${run.stderr}`)

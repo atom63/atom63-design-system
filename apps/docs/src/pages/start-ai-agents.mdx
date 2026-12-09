@@ -54,7 +54,7 @@ The rules cover what review keeps catching: take every color, space and radius f
 
 ## Checks after every edit
 
-A project made with `@atom63/create` hands `atom63 check` to the agent. Its `.claude/settings.json`, `.codex/hooks.json` and `.cursor/hooks.json` run `atom63 hook <tool>` after each file edit, which checks the files the agent just wrote and hands any finding back so the agent fixes it in its next step. A git pre-commit hook runs the same check on the staged files, then the type check. Codex asks you to trust a project's hooks once (`/hooks`).
+A project made with `@atom63/create` hands `atom63 check` to the agent. Its `.claude/settings.json`, `.codex/hooks.json` and `.cursor/hooks.json` run `atom63 hook <tool>` after each file edit, which checks the files the agent just wrote and hands any finding back so the agent fixes it in its next step. A git pre-commit hook runs the same check on the staged files, then the type check. Codex asks you to trust a project's hooks once (`/hooks`). Cursor's `afterFileEdit` hook documents no way to answer the agent, so in Cursor the report reaches the hook log and the pre-commit hook rather than the agent's next step.
 
 ## Docs as text
 

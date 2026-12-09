@@ -264,8 +264,8 @@ export function planProject({ name, kind = 'site', title = titleFromName(name), 
       typecheck: 'tsc --noEmit',
       lint: 'eslint .',
       check: 'atom63 check',
-      // Runs the pre-commit hook in .githooks; outside a git repository there is nothing to set.
-      prepare: 'git config core.hooksPath .githooks || exit 0',
+      // Turns on .githooks/pre-commit when the project is its own git repository.
+      prepare: 'node .githooks/install.mjs',
       preview: 'vite preview',
     },
     dependencies: pick('dependencies'),

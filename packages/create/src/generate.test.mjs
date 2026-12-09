@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, describe, it } from 'node:test'
@@ -160,12 +161,12 @@ describe('planProject', () => {
 
   it('hands atom63 check to the agents and to git', () => {
     assert.equal(manifest.scripts.check, 'atom63 check')
-    assert.match(manifest.scripts.prepare, /core\.hooksPath \.githooks/)
+    assert.equal(manifest.scripts.prepare, 'node .githooks/install.mjs')
     assert.equal(manifest.devDependencies['@atom63/cli'], resolveVersions()['@atom63/cli'])
     const hooks = {
       '.claude/settings.json': json => json.hooks.PostToolUse[0].hooks[0].command,
       '.codex/hooks.json': json => json.hooks.PostToolUse[0].hooks[0].command,
-      '.cursor/hooks.json': json => json.hooks.postToolUse[0].command,
+      '.cursor/hooks.json': json => json.hooks.afterFileEdit[0].command,
     }
     for (const [file, command] of Object.entries(hooks)) {
       assert.match(command(JSON.parse(files.get(file))), /atom63 hook (claude|codex|cursor)$/, file)
@@ -196,6 +197,47 @@ describe('writeProject', () => {
     assert.equal(readFileSync(path.join(target, 'src/a.txt'), 'utf8'), 'a')
     writeFileSync(path.join(directory, 'taken.txt'), 'x')
     assert.throws(() => writeProject(directory, new Map([['b.txt', 'b']])), /not empty/)
+  })
+
+  it('turns on the pre-commit hook only where it owns the git setting', () => {
+    const install = files.get('.githooks/install.mjs')
+    // Isolated from the machine's git config, which may set a global hooks path.
+    const env = {
+      ...process.env,
+      GIT_CONFIG_GLOBAL: path.join(directory, 'none'),
+      GIT_CONFIG_NOSYSTEM: '1',
+    }
+    const at = dir => {
+      writeProject(dir, new Map([['.githooks/install.mjs', install]]))
+      return {
+        git: (...args) => execFileSync('git', args, { cwd: dir, env, encoding: 'utf8' }).trim(),
+        prepare: () =>
+          execFileSync(process.execPath, ['.githooks/install.mjs'], {
+            cwd: dir,
+            env,
+            encoding: 'utf8',
+          }),
+      }
+    }
+
+    const own = at(path.join(directory, 'own'))
+    assert.match(own.prepare(), /Not a git repository yet/)
+    own.git('init', '-q')
+    assert.match(own.prepare(), /Turned on \.githooks\/pre-commit/)
+    assert.equal(own.git('config', '--get', 'core.hooksPath'), '.githooks')
+
+    const husky = at(path.join(directory, 'husky'))
+    husky.git('init', '-q')
+    husky.git('config', 'core.hooksPath', '.husky')
+    assert.match(husky.prepare(), /already \.husky; .*\.githooks\/pre-commit/)
+    assert.equal(husky.git('config', '--get', 'core.hooksPath'), '.husky')
+
+    const parent = path.join(directory, 'monorepo')
+    mkdirSync(parent)
+    execFileSync('git', ['init', '-q'], { cwd: parent, env })
+    const nested = at(path.join(parent, 'apps/web'))
+    assert.match(nested.prepare(), /inside the git repository at .*monorepo/)
+    assert.throws(() => nested.git('config', '--get', 'core.hooksPath'))
   })
 
   it('makes the git hooks executable', () => {
