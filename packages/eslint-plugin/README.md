@@ -92,6 +92,12 @@ atom63-craft-css src --fix                         # swap internal reads for sam
 
 `atom63 check` (`@atom63/cli`) runs this scan and the project's ESLint together, in one report.
 
+The scanner has two more rules, off unless a caller passes `literals: true` to `scanCss` or
+`scanSource`: `raw-length` (a literal spacing length, such as `padding: 0.5rem` or `p-[6px]`) and
+`raw-mix-weight` (a literal `color-mix()` weight, such as `12%`). The design system's own
+`check:craft` runs them against its baseline (ADR 0010); `atom63-craft-css` and `atom63 check` do not
+turn them on yet.
+
 The baseline has the `atom63-lint-baseline` shape, per rule and file. `--fix` rewrites only reads,
 and only where a public token has the same value (`var(--a63-space-2)` → `var(--a63-spacing-item)`);
 other findings name the closest public choice. A name the scanned files declare (`--app-gap: …`) is

@@ -294,6 +294,45 @@ describe('raw-z-index, raw-motion, raw-shadow, raw-radius', () => {
   })
 })
 
+describe('raw-length, raw-mix-weight', () => {
+  const only = (found, prefix) => rules(found).filter(line => line.includes(prefix))
+
+  it('flags spacing lengths and color-mix weights in CSS only when literals are on', () => {
+    const css = `.a {
+  padding: 0.5rem var(--a63-spacing-item);
+  margin-block-start: -1px;
+  gap: calc(var(--a63-spacing-item) + 2px);
+  inline-size: 20rem;
+  border-width: 1px;
+  background: color-mix(in oklch, var(--a63-surface-raised) 12%, transparent);
+}
+.b {
+  padding: 0 var(--a63-spacing-inset);
+  gap: var(--a63-spacing-group);
+  background: color-mix(in oklch, var(--a63-surface-raised) var(--a63-mix-hover), transparent);
+  --local-mix: color-mix(in oklch, var(--a63-text-primary) 40%, transparent);
+}`
+    assert.deepEqual(only(scanCss(css), 'raw-length'), [])
+    assert.deepEqual(only(scanCss(css, { literals: true }), 'raw-'), [
+      '2 raw-length padding: 0.5rem',
+      '3 raw-length margin-block-start: -1px',
+      '4 raw-length gap: 2px',
+      '7 raw-mix-weight background: color-mix 12%',
+      '13 raw-mix-weight --local-mix: color-mix 40%',
+    ])
+  })
+
+  it('flags arbitrary spacing and color-mix utilities only when literals are on', () => {
+    const tsx = `<div className="p-[6px] -mt-[0.25rem] gap-x-[var(--a63-spacing-item)] p-2 w-[20rem] bg-[color-mix(in_oklch,var(--a63-text-primary)_10%,transparent)]" />`
+    assert.deepEqual(only(scanSource(tsx), 'raw-'), [])
+    assert.deepEqual(only(scanSource(tsx, { literals: true }), 'raw-'), [
+      '1 raw-length p-[6px]',
+      '1 raw-length -mt-[0.25rem]',
+      '1 raw-mix-weight bg-[color-mix(in_oklch,var(--a63-text-primary)_10%,transparent)]',
+    ])
+  })
+})
+
 describe('internal-token', () => {
   const entries = [
     { cssVar: '--a63-surface-panel', tier: 'public', value: 'var(--surface-light-2)' },

@@ -95,8 +95,8 @@ const violations = []
 for (const { file, text } of sources) {
   const fileTiers = isConsumer(file) ? tiers : undefined
   const found = /\.s?css$/.test(file)
-    ? scanCss(text, { knownTokens, tiers: fileTiers })
-    : scanSource(text, { knownTokens, roles, tiers: fileTiers })
+    ? scanCss(text, { knownTokens, tiers: fileTiers, literals: true })
+    : scanSource(text, { knownTokens, roles, tiers: fileTiers, literals: true })
   for (const violation of found) violations.push({ file, ...violation })
 }
 
