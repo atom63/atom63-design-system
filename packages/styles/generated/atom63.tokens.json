@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2581,
+    "declarations": 2642,
     "uniqueCssVariables": 1269,
     "publicCssVariables": 176
   },
@@ -1293,6 +1293,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-action-danger",
+      "cssVar": "--a63-action-danger",
+      "type": "color",
+      "value": "var(--color-danger-600)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--color-danger-600"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-action-danger-foreground",
       "cssVar": "--a63-action-danger-foreground",
       "type": "color",
@@ -1313,6 +1325,17 @@
       "lifecycle": "stable",
       "tier": "public",
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-action-danger-foreground",
+      "cssVar": "--a63-action-danger-foreground",
+      "type": "color",
+      "value": "white",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-action-danger-hover",
@@ -1387,6 +1410,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-action-danger-subtle",
+      "cssVar": "--a63-action-danger-subtle",
+      "type": "color",
+      "value": "color-mix(in oklab, var(--a63-action-danger) 14%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-danger"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-action-danger-subtle-foreground",
       "cssVar": "--a63-action-danger-subtle-foreground",
       "type": "color",
@@ -1459,6 +1494,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-action-disabled-background",
+      "cssVar": "--a63-action-disabled-background",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-action-disabled-border",
       "cssVar": "--a63-action-disabled-border",
       "type": "color",
@@ -1493,6 +1540,18 @@
       "tier": "internal",
       "aliases": ["--a63-border-subtle"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-action-disabled-border",
+      "cssVar": "--a63-action-disabled-border",
+      "type": "color",
+      "value": "var(--a63-border-subtle)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-border-subtle"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-action-disabled-border",
@@ -1940,6 +1999,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-amber-accent",
+      "cssVar": "--a63-badge-amber-accent",
+      "type": "color",
+      "value": "var(--a63-category-amber)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-amber"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-amber-foreground",
       "cssVar": "--a63-badge-amber-foreground",
       "type": "color",
@@ -1974,6 +2045,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-amber-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-amber-foreground",
+      "cssVar": "--a63-badge-amber-foreground",
+      "type": "color",
+      "value": "var(--a63-category-amber-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-amber-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-blue-accent",
@@ -2012,6 +2095,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-blue-accent",
+      "cssVar": "--a63-badge-blue-accent",
+      "type": "color",
+      "value": "var(--a63-category-blue)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-blue"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-blue-foreground",
       "cssVar": "--a63-badge-blue-foreground",
       "type": "color",
@@ -2046,6 +2141,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-blue-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-blue-foreground",
+      "cssVar": "--a63-badge-blue-foreground",
+      "type": "color",
+      "value": "var(--a63-category-blue-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-blue-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-cyan-accent",
@@ -2084,6 +2191,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-cyan-accent",
+      "cssVar": "--a63-badge-cyan-accent",
+      "type": "color",
+      "value": "var(--a63-category-cyan)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-cyan"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-cyan-foreground",
       "cssVar": "--a63-badge-cyan-foreground",
       "type": "color",
@@ -2118,6 +2237,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-cyan-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-cyan-foreground",
+      "cssVar": "--a63-badge-cyan-foreground",
+      "type": "color",
+      "value": "var(--a63-category-cyan-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-cyan-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-emerald-accent",
@@ -2156,6 +2287,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-emerald-accent",
+      "cssVar": "--a63-badge-emerald-accent",
+      "type": "color",
+      "value": "var(--a63-category-emerald)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-emerald"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-emerald-foreground",
       "cssVar": "--a63-badge-emerald-foreground",
       "type": "color",
@@ -2190,6 +2333,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-emerald-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-emerald-foreground",
+      "cssVar": "--a63-badge-emerald-foreground",
+      "type": "color",
+      "value": "var(--a63-category-emerald-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-emerald-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-error-foreground",
@@ -2228,6 +2383,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-error-foreground",
+      "cssVar": "--a63-badge-error-foreground",
+      "type": "color",
+      "value": "var(--a63-action-danger-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-danger-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-fuchsia-accent",
       "cssVar": "--a63-badge-fuchsia-accent",
       "type": "color",
@@ -2262,6 +2429,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-fuchsia"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-fuchsia-accent",
+      "cssVar": "--a63-badge-fuchsia-accent",
+      "type": "color",
+      "value": "var(--a63-category-fuchsia)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-fuchsia"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-fuchsia-foreground",
@@ -2300,6 +2479,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-fuchsia-foreground",
+      "cssVar": "--a63-badge-fuchsia-foreground",
+      "type": "color",
+      "value": "var(--a63-category-fuchsia-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-fuchsia-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-green-accent",
       "cssVar": "--a63-badge-green-accent",
       "type": "color",
@@ -2334,6 +2525,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-green"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-green-accent",
+      "cssVar": "--a63-badge-green-accent",
+      "type": "color",
+      "value": "var(--a63-category-green)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-green"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-green-foreground",
@@ -2372,6 +2575,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-green-foreground",
+      "cssVar": "--a63-badge-green-foreground",
+      "type": "color",
+      "value": "var(--a63-category-green-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-green-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-indigo-accent",
       "cssVar": "--a63-badge-indigo-accent",
       "type": "color",
@@ -2406,6 +2621,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-indigo"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-indigo-accent",
+      "cssVar": "--a63-badge-indigo-accent",
+      "type": "color",
+      "value": "var(--a63-category-indigo)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-indigo"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-indigo-foreground",
@@ -2444,6 +2671,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-indigo-foreground",
+      "cssVar": "--a63-badge-indigo-foreground",
+      "type": "color",
+      "value": "var(--a63-category-indigo-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-indigo-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-info-foreground",
       "cssVar": "--a63-badge-info-foreground",
       "type": "color",
@@ -2478,6 +2717,18 @@
       "tier": "internal",
       "aliases": ["--a63-status-info-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-info-foreground",
+      "cssVar": "--a63-badge-info-foreground",
+      "type": "color",
+      "value": "var(--a63-status-info-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-info-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-lime-accent",
@@ -2516,6 +2767,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-lime-accent",
+      "cssVar": "--a63-badge-lime-accent",
+      "type": "color",
+      "value": "var(--a63-category-lime)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-lime"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-lime-foreground",
       "cssVar": "--a63-badge-lime-foreground",
       "type": "color",
@@ -2550,6 +2813,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-lime-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-lime-foreground",
+      "cssVar": "--a63-badge-lime-foreground",
+      "type": "color",
+      "value": "var(--a63-category-lime-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-lime-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-neutral-accent",
@@ -2588,6 +2863,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-neutral-accent",
+      "cssVar": "--a63-badge-neutral-accent",
+      "type": "color",
+      "value": "var(--a63-category-neutral)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-neutral"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-neutral-foreground",
       "cssVar": "--a63-badge-neutral-foreground",
       "type": "color",
@@ -2622,6 +2909,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-neutral-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-neutral-foreground",
+      "cssVar": "--a63-badge-neutral-foreground",
+      "type": "color",
+      "value": "var(--a63-category-neutral-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-neutral-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-orange-accent",
@@ -2660,6 +2959,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-orange-accent",
+      "cssVar": "--a63-badge-orange-accent",
+      "type": "color",
+      "value": "var(--a63-category-orange)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-orange"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-orange-foreground",
       "cssVar": "--a63-badge-orange-foreground",
       "type": "color",
@@ -2694,6 +3005,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-orange-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-orange-foreground",
+      "cssVar": "--a63-badge-orange-foreground",
+      "type": "color",
+      "value": "var(--a63-category-orange-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-orange-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-pink-accent",
@@ -2732,6 +3055,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-pink-accent",
+      "cssVar": "--a63-badge-pink-accent",
+      "type": "color",
+      "value": "var(--a63-category-pink)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-pink"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-pink-foreground",
       "cssVar": "--a63-badge-pink-foreground",
       "type": "color",
@@ -2766,6 +3101,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-pink-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-pink-foreground",
+      "cssVar": "--a63-badge-pink-foreground",
+      "type": "color",
+      "value": "var(--a63-category-pink-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-pink-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-purple-accent",
@@ -2804,6 +3151,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-purple-accent",
+      "cssVar": "--a63-badge-purple-accent",
+      "type": "color",
+      "value": "var(--a63-category-purple)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-purple"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-purple-foreground",
       "cssVar": "--a63-badge-purple-foreground",
       "type": "color",
@@ -2838,6 +3197,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-purple-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-purple-foreground",
+      "cssVar": "--a63-badge-purple-foreground",
+      "type": "color",
+      "value": "var(--a63-category-purple-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-purple-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-red-accent",
@@ -2876,6 +3247,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-red-accent",
+      "cssVar": "--a63-badge-red-accent",
+      "type": "color",
+      "value": "var(--a63-category-red)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-red"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-red-foreground",
       "cssVar": "--a63-badge-red-foreground",
       "type": "color",
@@ -2910,6 +3293,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-red-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-red-foreground",
+      "cssVar": "--a63-badge-red-foreground",
+      "type": "color",
+      "value": "var(--a63-category-red-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-red-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-rose-accent",
@@ -2948,6 +3343,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-rose-accent",
+      "cssVar": "--a63-badge-rose-accent",
+      "type": "color",
+      "value": "var(--a63-category-rose)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-rose"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-rose-foreground",
       "cssVar": "--a63-badge-rose-foreground",
       "type": "color",
@@ -2982,6 +3389,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-rose-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-rose-foreground",
+      "cssVar": "--a63-badge-rose-foreground",
+      "type": "color",
+      "value": "var(--a63-category-rose-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-rose-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-sky-accent",
@@ -3020,6 +3439,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-sky-accent",
+      "cssVar": "--a63-badge-sky-accent",
+      "type": "color",
+      "value": "var(--a63-category-sky)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-sky"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-sky-foreground",
       "cssVar": "--a63-badge-sky-foreground",
       "type": "color",
@@ -3054,6 +3485,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-sky-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-sky-foreground",
+      "cssVar": "--a63-badge-sky-foreground",
+      "type": "color",
+      "value": "var(--a63-category-sky-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-sky-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-success-foreground",
@@ -3092,6 +3535,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-success-foreground",
+      "cssVar": "--a63-badge-success-foreground",
+      "type": "color",
+      "value": "var(--a63-status-success-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-success-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-teal-accent",
       "cssVar": "--a63-badge-teal-accent",
       "type": "color",
@@ -3126,6 +3581,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-teal"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-teal-accent",
+      "cssVar": "--a63-badge-teal-accent",
+      "type": "color",
+      "value": "var(--a63-category-teal)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-teal"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-teal-foreground",
@@ -3164,6 +3631,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-teal-foreground",
+      "cssVar": "--a63-badge-teal-foreground",
+      "type": "color",
+      "value": "var(--a63-category-teal-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-teal-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-violet-accent",
       "cssVar": "--a63-badge-violet-accent",
       "type": "color",
@@ -3198,6 +3677,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-violet"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-violet-accent",
+      "cssVar": "--a63-badge-violet-accent",
+      "type": "color",
+      "value": "var(--a63-category-violet)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-violet"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-violet-foreground",
@@ -3236,6 +3727,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-violet-foreground",
+      "cssVar": "--a63-badge-violet-foreground",
+      "type": "color",
+      "value": "var(--a63-category-violet-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-violet-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-warning-foreground",
       "cssVar": "--a63-badge-warning-foreground",
       "type": "color",
@@ -3270,6 +3773,18 @@
       "tier": "internal",
       "aliases": ["--a63-status-warning-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-warning-foreground",
+      "cssVar": "--a63-badge-warning-foreground",
+      "type": "color",
+      "value": "var(--a63-status-warning-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-warning-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-badge-yellow-accent",
@@ -3308,6 +3823,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-badge-yellow-accent",
+      "cssVar": "--a63-badge-yellow-accent",
+      "type": "color",
+      "value": "var(--a63-category-yellow)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-yellow"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-badge-yellow-foreground",
       "cssVar": "--a63-badge-yellow-foreground",
       "type": "color",
@@ -3342,6 +3869,18 @@
       "tier": "internal",
       "aliases": ["--a63-category-yellow-subtle-foreground"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-badge-yellow-foreground",
+      "cssVar": "--a63-badge-yellow-foreground",
+      "type": "color",
+      "value": "var(--a63-category-yellow-subtle-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-category-yellow-subtle-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-border-control",
@@ -9472,6 +10011,23 @@
         "--a63-gradient-brand-fade-dark-zone",
         "--a63-surface-page"
       ],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-gradient-brand-fade",
+      "cssVar": "--a63-gradient-brand-fade",
+      "type": "color",
+      "value": "linear-gradient( to bottom, var(--a63-brand-800), var(--a63-brand-700) var(--a63-gradient-brand-fade-dark-zone), var(--a63-surface-page) )",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-brand-700",
+        "--a63-brand-800",
+        "--a63-gradient-brand-fade-dark-zone",
+        "--a63-surface-page"
+      ],
       "scope": ":where([data-a63-theme])"
     },
     {
@@ -12801,6 +13357,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-selected-accent-background",
+      "cssVar": "--a63-selected-accent-background",
+      "type": "color",
+      "value": "color-mix( in oklch, var(--a63-action-primary) 12%, transparent )",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-selected-accent-foreground",
       "cssVar": "--a63-selected-accent-foreground",
       "type": "color",
@@ -12835,6 +13403,18 @@
       "tier": "internal",
       "aliases": ["--a63-text-accent"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-selected-accent-foreground",
+      "cssVar": "--a63-selected-accent-foreground",
+      "type": "color",
+      "value": "var(--a63-text-accent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-accent"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-selected-background",
@@ -12873,6 +13453,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-selected-background",
+      "cssVar": "--a63-selected-background",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-muted"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-selected-foreground",
       "cssVar": "--a63-selected-foreground",
       "type": "color",
@@ -12907,6 +13499,18 @@
       "tier": "public",
       "aliases": ["--a63-text-primary"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-selected-foreground",
+      "cssVar": "--a63-selected-foreground",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-primary"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-selected-foreground",
@@ -13036,6 +13640,18 @@
       "tier": "internal",
       "aliases": ["--a63-surface-muted"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-skeleton-base",
+      "cssVar": "--a63-skeleton-base",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-skeleton-highlight",
@@ -13530,6 +14146,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-status-danger-foreground",
+      "cssVar": "--a63-status-danger-foreground",
+      "type": "color",
+      "value": "oklch( from var(--a63-status-danger) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h )",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-danger"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-status-danger-subtle",
       "cssVar": "--a63-status-danger-subtle",
       "type": "color",
@@ -13564,6 +14192,18 @@
       "tier": "internal",
       "aliases": ["--a63-status-danger"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-status-danger-subtle",
+      "cssVar": "--a63-status-danger-subtle",
+      "type": "color",
+      "value": "color-mix(in oklab, var(--a63-status-danger) 14%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-danger"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-status-danger-subtle-foreground",
@@ -13662,6 +14302,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-status-info-foreground",
+      "cssVar": "--a63-status-info-foreground",
+      "type": "color",
+      "value": "oklch( from var(--a63-status-info) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h )",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-status-info"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-status-info-subtle",
       "cssVar": "--a63-status-info-subtle",
       "type": "color",
@@ -13696,6 +14348,18 @@
       "tier": "internal",
       "aliases": ["--a63-status-info"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-status-info-subtle",
+      "cssVar": "--a63-status-info-subtle",
+      "type": "color",
+      "value": "color-mix(in oklab, var(--a63-status-info) 14%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-info"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-status-info-subtle-foreground",
@@ -13801,6 +14465,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-status-success-foreground",
+      "cssVar": "--a63-status-success-foreground",
+      "type": "color",
+      "value": "oklch( from var(--a63-status-success) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h )",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-status-success"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-status-success-subtle",
       "cssVar": "--a63-status-success-subtle",
       "type": "color",
@@ -13835,6 +14511,18 @@
       "tier": "internal",
       "aliases": ["--a63-status-success"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-status-success-subtle",
+      "cssVar": "--a63-status-success-subtle",
+      "type": "color",
+      "value": "color-mix(in oklab, var(--a63-status-success) 14%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-success"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-status-success-subtle-foreground",
@@ -13940,6 +14628,18 @@
       "scope": "[data-a63-brand], [data-a63-surface]"
     },
     {
+      "name": "a63-status-warning-foreground",
+      "cssVar": "--a63-status-warning-foreground",
+      "type": "color",
+      "value": "oklch( from var(--a63-status-warning) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h )",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-status-warning"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-status-warning-subtle",
       "cssVar": "--a63-status-warning-subtle",
       "type": "color",
@@ -13974,6 +14674,18 @@
       "tier": "internal",
       "aliases": ["--a63-status-warning"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-status-warning-subtle",
+      "cssVar": "--a63-status-warning-subtle",
+      "type": "color",
+      "value": "color-mix(in oklab, var(--a63-status-warning) 14%, transparent)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-status-warning"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-status-warning-subtle-foreground",
@@ -15982,6 +16694,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-action-neutral"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-toggle-on-background",
+      "cssVar": "--a63-toggle-on-background",
+      "type": "color",
+      "value": "var(--a63-action-neutral)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-neutral"],
       "scope": ":where([data-a63-theme])"
     },
     {
@@ -16055,6 +16779,18 @@
       "tier": "internal",
       "aliases": ["--a63-surface-page"],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-toggle-on-foreground",
+      "cssVar": "--a63-toggle-on-foreground",
+      "type": "color",
+      "value": "var(--a63-action-neutral-foreground)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-neutral-foreground"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-toggle-on-foreground",

@@ -335,6 +335,51 @@
     --a63-action-control-shadow-active: var(--a63-control-shadow-active);
     --a63-action-control-shadow-flat: var(--a63-control-shadow-flat);
     --a63-action-control-text-shadow: var(--a63-control-text-shadow);
+    --a63-action-danger: var(--color-danger-600);
+    --a63-action-danger-foreground: white;
+    --a63-action-danger-subtle: color-mix(in oklab, var(--a63-action-danger) 14%, transparent);
+    --a63-action-disabled-background: var(--a63-surface-muted);
+    --a63-action-disabled-border: var(--a63-border-subtle);
+    --a63-badge-amber-accent: var(--a63-category-amber);
+    --a63-badge-amber-foreground: var(--a63-category-amber-subtle-foreground);
+    --a63-badge-blue-accent: var(--a63-category-blue);
+    --a63-badge-blue-foreground: var(--a63-category-blue-subtle-foreground);
+    --a63-badge-cyan-accent: var(--a63-category-cyan);
+    --a63-badge-cyan-foreground: var(--a63-category-cyan-subtle-foreground);
+    --a63-badge-emerald-accent: var(--a63-category-emerald);
+    --a63-badge-emerald-foreground: var(--a63-category-emerald-subtle-foreground);
+    --a63-badge-error-foreground: var(--a63-action-danger-subtle-foreground);
+    --a63-badge-fuchsia-accent: var(--a63-category-fuchsia);
+    --a63-badge-fuchsia-foreground: var(--a63-category-fuchsia-subtle-foreground);
+    --a63-badge-green-accent: var(--a63-category-green);
+    --a63-badge-green-foreground: var(--a63-category-green-subtle-foreground);
+    --a63-badge-indigo-accent: var(--a63-category-indigo);
+    --a63-badge-indigo-foreground: var(--a63-category-indigo-subtle-foreground);
+    --a63-badge-info-foreground: var(--a63-status-info-subtle-foreground);
+    --a63-badge-lime-accent: var(--a63-category-lime);
+    --a63-badge-lime-foreground: var(--a63-category-lime-subtle-foreground);
+    --a63-badge-neutral-accent: var(--a63-category-neutral);
+    --a63-badge-neutral-foreground: var(--a63-category-neutral-subtle-foreground);
+    --a63-badge-orange-accent: var(--a63-category-orange);
+    --a63-badge-orange-foreground: var(--a63-category-orange-subtle-foreground);
+    --a63-badge-pink-accent: var(--a63-category-pink);
+    --a63-badge-pink-foreground: var(--a63-category-pink-subtle-foreground);
+    --a63-badge-purple-accent: var(--a63-category-purple);
+    --a63-badge-purple-foreground: var(--a63-category-purple-subtle-foreground);
+    --a63-badge-red-accent: var(--a63-category-red);
+    --a63-badge-red-foreground: var(--a63-category-red-subtle-foreground);
+    --a63-badge-rose-accent: var(--a63-category-rose);
+    --a63-badge-rose-foreground: var(--a63-category-rose-subtle-foreground);
+    --a63-badge-sky-accent: var(--a63-category-sky);
+    --a63-badge-sky-foreground: var(--a63-category-sky-subtle-foreground);
+    --a63-badge-success-foreground: var(--a63-status-success-subtle-foreground);
+    --a63-badge-teal-accent: var(--a63-category-teal);
+    --a63-badge-teal-foreground: var(--a63-category-teal-subtle-foreground);
+    --a63-badge-violet-accent: var(--a63-category-violet);
+    --a63-badge-violet-foreground: var(--a63-category-violet-subtle-foreground);
+    --a63-badge-warning-foreground: var(--a63-status-warning-subtle-foreground);
+    --a63-badge-yellow-accent: var(--a63-category-yellow);
+    --a63-badge-yellow-foreground: var(--a63-category-yellow-subtle-foreground);
     --a63-choice-box-shadow: none;
     --a63-choice-box-shadow-checked: none;
     --a63-control-focus-ring-color: var(--a63-focus-ring);
@@ -347,11 +392,42 @@
     --a63-elevation-3: var(--a63-overlay-shadow);
     --a63-elevation-4: var(--a63-overlay-drag-shadow);
     --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 6%, transparent);
+    --a63-gradient-brand-fade: linear-gradient(
+      to bottom,
+      var(--a63-brand-800),
+      var(--a63-brand-700) var(--a63-gradient-brand-fade-dark-zone),
+      var(--a63-surface-page)
+    );
     --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
     --a63-overlay-shadow:
       0 8px 24px -6px color-mix(in oklch, black 22%, transparent),
       0 2px 6px -2px color-mix(in oklch, black 12%, transparent);
     --a63-overlay-texture-image: none;
+    --a63-selected-accent-background: color-mix(
+      in oklch,
+      var(--a63-action-primary) 12%,
+      transparent
+    );
+    --a63-selected-accent-foreground: var(--a63-text-accent);
+    --a63-selected-background: var(--a63-surface-muted);
+    --a63-selected-foreground: var(--a63-text-primary);
+    --a63-skeleton-base: var(--a63-surface-muted);
+    --a63-status-danger-foreground: oklch(
+      from var(--a63-status-danger) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 14%, transparent);
+    --a63-status-info-foreground: oklch(
+      from var(--a63-status-info) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-status-info-subtle: color-mix(in oklab, var(--a63-status-info) 14%, transparent);
+    --a63-status-success-foreground: oklch(
+      from var(--a63-status-success) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-status-success-subtle: color-mix(in oklab, var(--a63-status-success) 14%, transparent);
+    --a63-status-warning-foreground: oklch(
+      from var(--a63-status-warning) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-status-warning-subtle: color-mix(in oklab, var(--a63-status-warning) 14%, transparent);
     --a63-surface-backdrop: none;
     --a63-surface-raised-shadow:
       0 1px 3px color-mix(in oklch, black 8%, transparent),
@@ -360,6 +436,8 @@
       0 1px 2px color-mix(in oklch, black 6%, transparent),
       0 1px 1px color-mix(in oklch, black 4%, transparent);
     --a63-surface-texture-image: none;
+    --a63-toggle-on-background: var(--a63-action-neutral);
+    --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
     --a63-track-shadow: inset 0 1px 1px color-mix(in oklch, black 6%, transparent);
     --a63-weather-background-color: transparent;
     --a63-weather-border-color: transparent;

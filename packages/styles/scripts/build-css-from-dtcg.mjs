@@ -881,13 +881,22 @@ function fillScopes(sources) {
   )
 
   /** The default of a token at a scope, or undefined when it has none to declare. */
+  /** A token with one expression on every scope it is declared on, so it differs by no mode. */
+  const plain = name => {
+    const entries = (declarations.get(name) ?? []).filter(entry => entry.kind !== 'element')
+    return (
+      entries.length > 0 &&
+      entries.every(entry => entry.kind !== 'other') &&
+      new Set(entries.map(entry => entry.css.replace(/\s+/g, ' '))).size === 1
+    )
+  }
   const defaultOf = name => {
     const entries = declarations.get(name) ?? []
     if (entries.length === 0) return themeTokens.has(name) ? 'initial' : undefined
     if (entries.some(entry => entry.kind === 'other')) return undefined
     const roots = entries.filter(entry => entry.kind === 'root')
     const modes = entries.filter(entry => entry.kind === 'mode')
-    if (roots.length > 0 && modes.length > 0) return undefined
+    if (roots.length > 0 && modes.length > 0 && !plain(name)) return undefined
     // The last plain :root declaration is the one that applies.
     if (roots.length > 0) return roots.at(-1).css
     const rescoped = modes.filter(entry => entry.css.includes('--a63-if-light'))
@@ -916,7 +925,7 @@ function fillScopes(sources) {
       const entries = declarations.get(name) ?? []
       return (
         entries.length > 0 &&
-        entries.every(entry => entry.kind === 'root' || entry.kind === 'element')
+        (entries.every(entry => entry.kind === 'root' || entry.kind === 'element') || plain(name))
       )
     })
     colorTarget.raw = declareAll(names)

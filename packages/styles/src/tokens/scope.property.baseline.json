@@ -46,21 +46,6 @@
     "root": {},
     "levels": [
       {
-        "data-a63-mode": "dark"
-      },
-      {}
-    ],
-    "tokens": [
-      "--a63-status-danger-foreground",
-      "--a63-status-info-foreground",
-      "--a63-status-success-foreground",
-      "--a63-status-warning-foreground"
-    ]
-  },
-  {
-    "root": {},
-    "levels": [
-      {
         "data-a63-theme": "aqua",
         "data-a63-mode": "dark"
       },
