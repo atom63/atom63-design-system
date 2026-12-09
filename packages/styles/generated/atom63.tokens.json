@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2648,
+    "declarations": 2651,
     "uniqueCssVariables": 1269,
     "publicCssVariables": 176
   },
@@ -1063,6 +1063,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-press-transform"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-action-control-press-transform",
+      "cssVar": "--a63-action-control-press-transform",
+      "type": "string",
+      "value": "var(--a63-control-press-transform)",
+      "sourceFile": "packages/styles/src/contracts/environment.native.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-press-transform"],
+      "scope": ":where([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-action-control-radius",
@@ -7038,6 +7050,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-feedback-ease"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-choice-feedback-ease",
+      "cssVar": "--a63-choice-feedback-ease",
+      "type": "motion",
+      "value": "var(--a63-control-feedback-ease)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-feedback-ease"],
+      "scope": ":where([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-choice-focus-ring-width",
@@ -17081,6 +17105,18 @@
       "tier": "internal",
       "aliases": ["--a63-control-feedback-duration"],
       "scope": ":root"
+    },
+    {
+      "name": "a63-trigger-feedback-ease",
+      "cssVar": "--a63-trigger-feedback-ease",
+      "type": "motion",
+      "value": "var(--a63-control-feedback-ease)",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-feedback-ease"],
+      "scope": ":where([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-trigger-feedback-ease",

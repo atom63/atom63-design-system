@@ -21,3 +21,8 @@
 :is([data-a63-design-language='ios'], [data-design-language='ios']) {
   --a63-control-press-transform: scale(0.97);
 }
+
+/* The press transform's reader, declared again where the design language changes the transform. */
+:where([data-a63-design-language], [data-design-language]) {
+  --a63-action-control-press-transform: var(--a63-control-press-transform);
+}

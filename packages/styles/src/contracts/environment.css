@@ -318,4 +318,9 @@
   :where([data-window-size], [data-a63-type-scale]) {
     --a63-menu-item-font-size: var(--a63-control-font-size-sm);
   }
+
+  :where([data-a63-design-language], [data-design-language]) {
+    --a63-choice-feedback-ease: var(--a63-control-feedback-ease);
+    --a63-trigger-feedback-ease: var(--a63-control-feedback-ease);
+  }
 }

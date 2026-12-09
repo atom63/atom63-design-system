@@ -17,13 +17,7 @@
       },
       {}
     ],
-    "tokens": [
-      "--a63-action-control-press-transform",
-      "--a63-choice-feedback-ease",
-      "--a63-menu-item-font-size",
-      "--a63-switch-thumb-size",
-      "--a63-trigger-feedback-ease"
-    ]
+    "tokens": ["--a63-menu-item-font-size", "--a63-switch-thumb-size"]
   },
   {
     "root": {},

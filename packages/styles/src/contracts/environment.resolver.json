@@ -1286,6 +1286,15 @@
           "rederive": "{a63.control.font.size.sm}"
         }
       }
+    },
+    "12-design-language-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where([data-a63-design-language], [data-design-language])",
+          "rederive": "{a63.control.feedback.ease}"
+        }
+      }
     }
   },
   "resolutionOrder": [
@@ -1336,6 +1345,9 @@
     },
     {
       "$ref": "#/sets/11-control-font-readers"
+    },
+    {
+      "$ref": "#/sets/12-design-language-readers"
     }
   ],
   "$extensions": {
