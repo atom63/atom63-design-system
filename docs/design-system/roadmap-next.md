@@ -16,6 +16,9 @@ Figma or iOS, the bullets here win.
   React-first: tokens, `ui-react`, the AI product patterns (agent, inform, widgets, mdx), the `atom63` CLI and
   MCP server, and the checks that stop an agent from drifting. Quality first; dogfooded by YZ's own products and
   adopted as open source.
+- **Source of truth (YZ, 2026-12-09, ADR 0010):** one code source holding the design point of view (strategy,
+  UX, visuals, motion), migrating into `packages/design`. "React-first" above means React is the first and
+  reference renderer, not the source: React is generated from the source or tested against it.
 - **Out of the repo:** Figma (removed 2026-12-05) and `ui-ios` (removed 2026-12-06, #614). iOS stays a later
   roadmap item (DECISIONS.md, 2026-12-07); the iOS CI path filter and nightly run went with it.
 - **Done:** the 26-item plan (2026-12-05); the round-2 consumer-gap plan, #607–#611 (2026-12-06): A lint

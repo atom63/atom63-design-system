@@ -8,7 +8,7 @@ Stacking across windows and shell surfaces comes from one ordered scale of `--z-
 
 Z-index rots fast. The moment someone writes `z-[9999]` to win one fight, the next person writes `z-[99999]`, and soon nothing is predictable. I wanted a single ordered scale where every shell surface — windows, dock, menus, modals, overlays, the lock and boot screens — has exactly one home, and where adding a new surface means slotting it into a named order rather than inventing a number.
 
-The scale is authored as CSS custom properties and mirrored to typed objects for JS consumers such as the OS63 windowing engine. CSS is the source of truth; the TypeScript mirror exists so runtime layout code can use named layers instead of raw numbers.
+The scale is authored as CSS custom properties and mirrored to typed objects for JS consumers such as the OS63 windowing engine. Today the CSS is where the scale is authored, and it moves into the design source with the tokens ([ADR 0010](/docs/adr-0010-one-code-source-design-point-of-view)); the TypeScript mirror exists so runtime layout code can use named layers instead of raw numbers.
 
 The scale lives in two entries. The foundation (`@atom63/styles`, `Z_LAYERS` from `@atom63/styles/z-layers`) holds the layers any product needs. The OS63 window layers (the window band, launcher, dock, overview, switcher, lock and boot screens) belong to the OS metaphor, so they ship with the OS entry: `@atom63/styles/os` (or `@atom63/styles/os/layers` alone) in CSS and `OS_Z_LAYERS` from `@atom63/styles/os/z-layers` in JS. The table marks them.
 
