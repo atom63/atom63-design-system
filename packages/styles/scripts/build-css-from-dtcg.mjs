@@ -38,6 +38,15 @@
  * an existing token. Example: the auto brand ramp,
  * `"var(--color-auto-50, {color.brand.blue.50})"` over `$value` `"{color.brand.blue.50}"`.
  *
+ * `$extensions["io.atom63.css"].carry` (`{ group, suffix, selector? }`) carries the plain
+ * value of every token in `group` whose derive expression reads `{$value}`: each rule
+ * of the file declares `--<name>-<suffix>: <plain value>` instead of the derived
+ * value, and a rule on `selector`, after the others, declares `--<name>` once as the
+ * expression over `var(--<name>-<suffix>)`. A scope that changes the plain value (a
+ * window size) and one that changes an input of the expression (a type scale) then
+ * each recompute the token from the nearest of both, at any depth. A file with no
+ * `selector` only declares the carriers, for a carry rule another file emits.
+ *
  * Values with no DTCG type (transforms, `env()`, composite shadows…) live in
  * hand-written `*.native.css` files. Every declaration there must be listed with a
  * reason in `src/tokens/native-values.json`, and every listed entry must still
@@ -409,6 +418,14 @@ function render(sourcePath, document, rules, knownNames) {
         return [name, derive === undefined ? plain : formatDerive(derive, name, knownNames, plain)]
       })
     )
+  const carry = document.$extensions?.['io.atom63.css']?.carry
+  const carried = (name, derive) =>
+    carry !== undefined &&
+    (name === carry.group || name.startsWith(`${carry.group}-`)) &&
+    typeof derive === 'string' &&
+    derive.includes('{$value}')
+  /** name → derive expression of every carried token, for the carry rule. */
+  const carriedExpressions = new Map()
   const blocks = rules.map(rule => {
     if (rule.rescope) {
       const light = expressions(rule.rescope.light)
@@ -434,10 +451,17 @@ function render(sourcePath, document, rules, knownNames) {
     const declarations = tokensOf([rule]).map(([name, type, value, derive, description]) => {
       // The plain value is validated even when a derive expression replaces it.
       const plain = formatValue(type, value, name, knownNames)
-      const css = derive === undefined ? plain : formatDerive(derive, name, knownNames, plain)
       const comment = description
         ? `  /* ${description.replaceAll('*/', '* /').split('\n').join('\n     ')} */\n`
         : ''
+      if (carried(name, derive)) {
+        carriedExpressions.set(
+          name,
+          formatDerive(derive, name, knownNames, `var(--${name}-${carry.suffix})`)
+        )
+        return `${comment}  --${name}-${carry.suffix}: ${plain};`
+      }
+      const css = derive === undefined ? plain : formatDerive(derive, name, knownNames, plain)
       return `${comment}  --${name}: ${css};`
     })
     for (const line of rule.raw ?? []) declarations.push(`  ${line}`)
@@ -445,11 +469,17 @@ function render(sourcePath, document, rules, knownNames) {
     // A set may sit inside a conditional group rule (`@media …`, `@supports …`).
     return rule.atRule ? `${rule.atRule} {\n${block}}\n` : block
   })
+  const own = rules.map(rule => rule.atRule?.startsWith('@layer') ?? false)
+  if (carry?.selector) {
+    if (carriedExpressions.size === 0) throw new Error(`${sourcePath}: carry matches no token`)
+    const declarations = [...carriedExpressions].map(([name, css]) => `  --${name}: ${css};`)
+    blocks.push(`${carry.selector} {\n${declarations.join('\n')}\n}\n`)
+    own.push(false)
+  }
   // Token declarations sit in a cascade layer, so a consumer's unlayered
   // override wins whatever the load order. A set that names its own layer
   // (`@layer base`) stays outside it: nested, it would become a sub-layer.
   const layer = cascadeLayer(sourcePath)
-  const own = rules.map(rule => rule.atRule?.startsWith('@layer') ?? false)
   const layered = blocks.filter((_, index) => !own[index])
   const outside = blocks.filter((_, index) => own[index])
   const indent = text =>

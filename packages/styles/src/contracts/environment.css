@@ -209,43 +209,47 @@
   }
 
   [data-a63-form-factor='phone'],
-  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]) {
+  [data-a63-form-factor='phone'] [data-window-size] {
     /* The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:
           body 17 (base), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),
           title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the
           scale in order. Complete, so the phone scope wins over the viewport and window steps. */
-    --typography-2xs-font-size: calc(11px * var(--typography-scale, 1));
-    --typography-2xs-line-height: calc(13px * var(--typography-scale, 1));
-    --typography-xs-font-size: calc(13px * var(--typography-scale, 1));
-    --typography-xs-line-height: calc(18px * var(--typography-scale, 1));
-    --typography-sm-font-size: calc(15px * var(--typography-scale, 1));
-    --typography-sm-line-height: calc(20px * var(--typography-scale, 1));
-    --typography-base-font-size: calc(17px * var(--typography-scale, 1));
-    --typography-base-line-height: calc(22px * var(--typography-scale, 1));
-    --typography-lg-font-size: calc(18px * var(--typography-scale, 1));
-    --typography-lg-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-xl-font-size: calc(19px * var(--typography-scale, 1));
-    --typography-xl-line-height: calc(24px * var(--typography-scale, 1));
-    --typography-2xl-font-size: calc(20px * var(--typography-scale, 1));
-    --typography-2xl-line-height: calc(25px * var(--typography-scale, 1));
-    --typography-3xl-font-size: calc(22px * var(--typography-scale, 1));
-    --typography-3xl-line-height: calc(28px * var(--typography-scale, 1));
-    --typography-4xl-font-size: calc(25px * var(--typography-scale, 1));
-    --typography-4xl-line-height: calc(31px * var(--typography-scale, 1));
-    --typography-5xl-font-size: calc(28px * var(--typography-scale, 1));
-    --typography-5xl-line-height: calc(34px * var(--typography-scale, 1));
-    --typography-6xl-font-size: calc(34px * var(--typography-scale, 1));
-    --typography-6xl-line-height: calc(41px * var(--typography-scale, 1));
-    --typography-7xl-font-size: calc(36px * var(--typography-scale, 1));
-    --typography-7xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-8xl-font-size: calc(39px * var(--typography-scale, 1));
-    --typography-8xl-line-height: calc(49px * var(--typography-scale, 1));
-    --typography-9xl-font-size: calc(44px * var(--typography-scale, 1));
-    --typography-9xl-line-height: calc(55px * var(--typography-scale, 1));
-    --typography-10xl-font-size: calc(40px * var(--typography-scale, 1));
-    --typography-10xl-line-height: calc(44px * var(--typography-scale, 1));
-    --typography-11xl-font-size: calc(56px * var(--typography-scale, 1));
-    --typography-11xl-line-height: calc(60px * var(--typography-scale, 1));
+    --typography-2xs-font-size-unscaled: 11px;
+    --typography-2xs-line-height-unscaled: 13px;
+    --typography-xs-font-size-unscaled: 13px;
+    --typography-xs-line-height-unscaled: 18px;
+    --typography-sm-font-size-unscaled: 15px;
+    --typography-sm-line-height-unscaled: 20px;
+    --typography-base-font-size-unscaled: 17px;
+    --typography-base-line-height-unscaled: 22px;
+    --typography-lg-font-size-unscaled: 18px;
+    --typography-lg-line-height-unscaled: 24px;
+    --typography-xl-font-size-unscaled: 19px;
+    --typography-xl-line-height-unscaled: 24px;
+    --typography-2xl-font-size-unscaled: 20px;
+    --typography-2xl-line-height-unscaled: 25px;
+    --typography-3xl-font-size-unscaled: 22px;
+    --typography-3xl-line-height-unscaled: 28px;
+    --typography-4xl-font-size-unscaled: 25px;
+    --typography-4xl-line-height-unscaled: 31px;
+    --typography-5xl-font-size-unscaled: 28px;
+    --typography-5xl-line-height-unscaled: 34px;
+    --typography-6xl-font-size-unscaled: 34px;
+    --typography-6xl-line-height-unscaled: 41px;
+    --typography-7xl-font-size-unscaled: 36px;
+    --typography-7xl-line-height-unscaled: 44px;
+    --typography-8xl-font-size-unscaled: 39px;
+    --typography-8xl-line-height-unscaled: 49px;
+    --typography-9xl-font-size-unscaled: 44px;
+    --typography-9xl-line-height-unscaled: 55px;
+    --typography-10xl-font-size-unscaled: 40px;
+    --typography-10xl-line-height-unscaled: 44px;
+    --typography-11xl-font-size-unscaled: 56px;
+    --typography-11xl-line-height-unscaled: 60px;
+  }
+
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]) {
     /* Controls on a phone: the iOS height ramp (36/40/44/48/52), and every standard control label
           at body size (17), as iOS sets buttons, rows, fields and menus. xs stays at footnote size
           for badges, shortcuts and initials. Weight and press feedback stay with the design language. */

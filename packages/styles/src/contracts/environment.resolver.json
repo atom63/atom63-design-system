@@ -548,7 +548,7 @@
         }
       }
     },
-    "10-data-a63-form-factor-phone": {
+    "10-data-a63-form-factor-phone-type": {
       "sources": [
         {
           "typography": {
@@ -969,7 +969,18 @@
                 }
               }
             }
-          },
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] [data-window-size]"
+        }
+      }
+    },
+    "10-data-a63-form-factor-phone": {
+      "sources": [
+        {
           "a63": {
             "control": {
               "height": {
@@ -1213,12 +1224,19 @@
       "$ref": "#/sets/09-is-data-a63-design-language-ios-data-design-lang"
     },
     {
+      "$ref": "#/sets/10-data-a63-form-factor-phone-type"
+    },
+    {
       "$ref": "#/sets/10-data-a63-form-factor-phone"
     }
   ],
   "$extensions": {
     "io.atom63.css": {
-      "imports": ["./environment.native.css"]
+      "imports": ["./environment.native.css"],
+      "carry": {
+        "group": "typography",
+        "suffix": "unscaled"
+      }
     }
   }
 }
