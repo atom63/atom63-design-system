@@ -184,7 +184,7 @@
     "clsx": "^2.1.1",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.4.2",
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.88.0",
     "motion": "^14.14.0",
     "react-day-picker": "^10.0.2",
     "react-resizable-panels": "^4.27.1",
@@ -216,11 +216,11 @@
     "jsdom": "catalog:",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.93.0",
     "tailwindcss": "catalog:",
     "tsup": "^9.0.0",
     "typescript": "catalog:",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "catalog:"
   }
 }
