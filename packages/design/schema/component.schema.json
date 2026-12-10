@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/component.schema.json",
+  "title": "Component UX and motion",
+  "description": "What a component is and does, independent of any renderer (ADR 0010): its anatomy, its states and which wins when several hold, its behaviour, the outcomes every renderer must prove with a test, and its motion. Its look is the recipe beside it (recipe.json). `pnpm check:completeness` holds the two together.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["component", "intent", "anatomy", "states", "behavior", "outcomes", "motion"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "component": {
+      "description": "The contract name in packages/ui-foundation/contracts/components.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "intent": {
+      "description": "What the component is for, in one sentence.",
+      "type": "string",
+      "minLength": 10
+    },
+    "anatomy": {
+      "description": "The parts, by the names the recipe and the renderers' bindings use. Every part has a role.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/part" }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["precedence", "values"],
+      "properties": {
+        "precedence": {
+          "description": "Every state, the strongest first. Where two states that can hold together set the same slot, the stronger one decides it.",
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/state" }
+        }
+      }
+    },
+    "behavior": {
+      "description": "What the component does with input, by name. Each behaviour names the outcomes that prove it.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/behavior" }
+    },
+    "outcomes": {
+      "description": "What every renderer must make true, each with the tests that prove it per renderer.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "$ref": "#/$defs/outcome" }
+    },
+    "motion": {
+      "description": "The component's motion, the main one first, or \"none\" for a component that does not animate.",
+      "oneOf": [
+        { "const": "none" },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/motion" }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "presence"],
+      "properties": {
+        "role": {
+          "description": "What the part is for.",
+          "type": "string",
+          "minLength": 10
+        },
+        "presence": {
+          "description": "always: every instance draws it. optional: the caller adds it. state: it appears only in the states listed in `states`.",
+          "enum": ["always", "optional", "state"]
+        },
+        "states": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      },
+      "if": { "properties": { "presence": { "const": "state" } } },
+      "then": { "required": ["states"] }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "drawn"],
+      "properties": {
+        "description": { "type": "string", "minLength": 10 },
+        "drawn": {
+          "description": "How the look shows it. base: the recipe's unconditioned rules. recipe: rules conditioned on the state. structure: the renderer's native structure only (a part that appears, a pseudo-element).",
+          "enum": ["base", "recipe", "structure"]
+        },
+        "required": {
+          "description": "Every renderer must implement it.",
+          "type": "boolean"
+        },
+        "implies": {
+          "description": "States that always hold with this one, such as loading with disabled.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "external": {
+          "description": "Set by the caller or a parent rather than by the component, such as the open state of a menu the button triggers.",
+          "type": "boolean"
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "outcomes"],
+      "properties": {
+        "description": { "type": "string", "minLength": 10 },
+        "states": { "type": "array", "items": { "type": "string" } },
+        "outcomes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "description", "tests"],
+      "properties": {
+        "kind": { "enum": ["shared", "accessibility"] },
+        "description": { "type": "string", "minLength": 10 },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["renderer", "file", "name"],
+            "properties": {
+              "renderer": { "enum": ["react", "rune", "swiftui"] },
+              "file": { "description": "Repository path of the test file.", "type": "string" },
+              "name": { "description": "The test's exact title.", "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "states", "duration", "easing", "reducedMotion"],
+      "properties": {
+        "description": { "type": "string", "minLength": 10 },
+        "states": {
+          "description": "The states whose change starts it.",
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "duration": { "$ref": "expression.schema.json" },
+        "easing": { "$ref": "expression.schema.json" },
+        "direction": {
+          "description": "Where it travels, in logical terms; none for a change in place.",
+          "enum": ["none", "leading-to-trailing", "trailing-to-leading", "up", "down"]
+        },
+        "reducedMotion": {
+          "description": "Under reduced motion. static: it does not move. none: it runs unchanged. Or the duration it runs at instead.",
+          "oneOf": [
+            { "enum": ["static", "none"] },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["duration"],
+              "properties": { "duration": { "$ref": "expression.schema.json" } }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

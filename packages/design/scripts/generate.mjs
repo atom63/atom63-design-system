@@ -17,6 +17,7 @@ import * as prettier from 'prettier'
 
 import { parse, print } from '../lib/expression.mjs'
 import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
+import { contractFile, crossRendererProjection, specComponents } from './components.mjs'
 import { renderRecipes } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -199,7 +200,27 @@ async function main() {
     if (checkOnly) stale.push(`${recipe.output} (from its recipe and native structure)`)
     else writeFileSync(file, next)
   }
-  const generatedCount = targets.length + 1 + recipes.length
+  // ADR 0010 Phase 3: a component spec owns its contract's cross-renderer block.
+  const specs = specComponents()
+  for (const name of specs) {
+    const file = path.join(root, contractFile(name))
+    const current = readFileSync(file, 'utf8')
+    const contract = JSON.parse(current)
+    if (!contract.crossRenderer) continue
+    contract.crossRenderer = crossRendererProjection(name, contract.crossRenderer)
+    const options = (await prettier.resolveConfig(file)) ?? {}
+    const next = await prettier.format(JSON.stringify(contract, null, 2), {
+      ...options,
+      filepath: file,
+    })
+    if (current === next) continue
+    if (checkOnly)
+      stale.push(
+        `${contractFile(name)} crossRenderer (from packages/design/components/${name}/component.json)`
+      )
+    else writeFileSync(file, next)
+  }
+  const generatedCount = targets.length + 1 + recipes.length + specs.length
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`

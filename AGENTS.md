@@ -41,11 +41,14 @@ version for coding agents.
 - **Change a component contract in its JSON source**
   (`packages/ui-foundation/contracts/components/<name>.json`), then run
   `pnpm --filter @atom63/ui-foundation generate:contracts`. Never edit the generated
-  `*-contract.ts` or the component barrels by hand.
+  `*-contract.ts` or the component barrels by hand. A component with a spec in
+  `packages/design/components/<name>/` (Button so far) takes its `crossRenderer` block from there.
 - **Write design decisions in `packages/design`** (ADR 0010), the one code source of the design point
-  of view. It holds the agent rules and the craft rubric so far; more layers move there phase by phase.
-  Edit its JSON, then run `pnpm generate:design`; `pnpm check:generated` fails when a generated file
-  differs from its source.
+  of view. It holds the agent rules, the craft rubric and Button so far: its look (`recipe.json`, which
+  generates `button.css` with `button.native.css`) and its anatomy, states, behaviour, outcomes and
+  motion (`component.json`). More layers move there phase by phase. Edit its JSON, then run
+  `pnpm generate:design`; `pnpm check:generated` fails when a generated file differs from its source,
+  and `pnpm check:completeness` when a spec leaves a state, part, outcome test or motion unaccounted for.
 - **Regenerate instead of hand-editing** anything a `check:*` script writes: API reports
   (`pnpm api:report`), audits (`pnpm check:<audit> --write`), the craft baseline
   (`pnpm check:craft --write`), `utilities.css`, the agent index

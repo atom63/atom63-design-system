@@ -1915,9 +1915,9 @@ export const crossRendererContracts: readonly [{
     readonly motion: {
         readonly kind: "press-feedback";
         readonly durationToken: "motion-control-feedback";
-        readonly easing: "ease-out";
+        readonly easing: "control-feedback-ease";
         readonly direction: "none";
-        readonly reducedMotion: "none";
+        readonly reducedMotion: "static";
     };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses HTML button semantics with pointer and focus-visible feedback."];

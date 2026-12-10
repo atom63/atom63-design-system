@@ -29,9 +29,9 @@ export const crossRendererContracts = [
     "motion": {
       "kind": "press-feedback",
       "durationToken": "motion-control-feedback",
-      "easing": "ease-out",
+      "easing": "control-feedback-ease",
       "direction": "none",
-      "reducedMotion": "none"
+      "reducedMotion": "static"
     },
     "platformAdaptations": {
       "react": [
