@@ -47,6 +47,10 @@
           "file": "packages/styles/src/recipe-cells/amount.browser.test.ts",
           "name": "Amount golden cells match Chromium"
         },
+        "message": {
+          "file": "packages/styles/src/recipe-cells/message.browser.test.ts",
+          "name": "Message golden cells match Chromium"
+        },
         "page-title": {
           "file": "packages/styles/src/recipe-cells/page-title.browser.test.ts",
           "name": "PageTitle golden cells match Chromium"

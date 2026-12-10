@@ -511,6 +511,44 @@ const COMPONENTS = {
       return out
     },
   },
+  message: {
+    contract: 'packages/ui-foundation/contracts/components/message.json',
+    markup({ direction, position, avatar }) {
+      const avatarPart = avatar
+        ? '<div class="a63-Message-avatar" data-slot="message-avatar"><span style="display:block;inline-size:24px;block-size:24px"></span></div>'
+        : ''
+      const status =
+        direction === 'outgoing'
+          ? '<span class="a63-Message-status" data-slot="message-status"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg></span>'
+          : ''
+      return `<div class="a63-MessageList" data-slot="message-list"><div class="a63-MessageEvent" data-slot="message-event"><span class="a63-MessageEvent-icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span>Today</div><div class="a63-Message" data-slot="message" data-direction="${direction}" data-position="${position}">${avatarPart}<div class="a63-Message-bubble" data-slot="message-bubble"><div class="a63-Message-content" data-slot="message-content">See you at nine.<span class="a63-Message-meta" data-slot="message-meta"><time>9:41</time>${status}</span></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-MessageList', null],
+      ['.a63-MessageEvent', null],
+      ['.a63-MessageEvent-icon svg', null],
+      ['.a63-Message', null],
+      ['.a63-Message-avatar', null],
+      ['.a63-Message-bubble', null],
+      ['.a63-Message-bubble', '::after'],
+      ['.a63-Message-content', null],
+      ['.a63-Message-meta', null],
+      ['.a63-Message-status svg', null],
+    ],
+    forced: {},
+    /** Every direction and position, with and without an avatar; in every look. */
+    cases(lists) {
+      const list = []
+      for (const direction of lists.directions)
+        for (const position of lists.positions)
+          for (const avatar of [true, false])
+            list.push({ direction, position, avatar, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'page-title': {
     contract: 'packages/ui-foundation/contracts/components/page-title.json',
     markup({ display, collapsed, first, back }) {
