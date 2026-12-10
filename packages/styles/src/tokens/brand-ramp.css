@@ -10,6 +10,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/brand-ramp.resolver.json#/modifiers/brand/contexts/blue */
   :root,
   [data-a63-brand='blue'] {
     --a63-brand-50: var(--color-brand-blue-50);
@@ -25,6 +26,7 @@
     --a63-brand-950: var(--color-brand-blue-950);
   }
 
+  /* source: src/tokens/brand-ramp.resolver.json#/modifiers/brand/contexts/orange */
   [data-a63-brand='orange'] {
     --a63-brand-50: var(--color-brand-orange-50);
     --a63-brand-100: var(--color-brand-orange-100);
@@ -39,6 +41,7 @@
     --a63-brand-950: var(--color-brand-orange-950);
   }
 
+  /* source: src/tokens/brand-ramp.resolver.json#/modifiers/brand/contexts/green */
   [data-a63-brand='green'] {
     --a63-brand-50: var(--color-brand-green-50);
     --a63-brand-100: var(--color-brand-green-100);
@@ -53,6 +56,7 @@
     --a63-brand-950: var(--color-brand-green-950);
   }
 
+  /* source: src/tokens/brand-ramp.resolver.json#/modifiers/brand/contexts/pink */
   [data-a63-brand='pink'] {
     --a63-brand-50: var(--color-brand-pink-50);
     --a63-brand-100: var(--color-brand-pink-100);
@@ -67,6 +71,7 @@
     --a63-brand-950: var(--color-brand-pink-950);
   }
 
+  /* source: src/tokens/brand-ramp.resolver.json#/modifiers/brand/contexts/violet */
   [data-a63-brand='violet'] {
     --a63-brand-50: var(--color-brand-violet-50);
     --a63-brand-100: var(--color-brand-violet-100);
@@ -81,6 +86,7 @@
     --a63-brand-950: var(--color-brand-violet-950);
   }
 
+  /* source: src/tokens/brand-ramp.resolver.json#/modifiers/brand/contexts/rose */
   [data-a63-brand='rose'] {
     --a63-brand-50: var(--color-brand-rose-50);
     --a63-brand-100: var(--color-brand-rose-100);
@@ -95,6 +101,7 @@
     --a63-brand-950: var(--color-brand-rose-950);
   }
 
+  /* source: src/tokens/brand-ramp.resolver.json#/modifiers/brand/contexts/auto */
   [data-a63-brand='auto'] {
     --a63-brand-50: var(--color-auto-50, var(--color-brand-blue-50));
     --a63-brand-100: var(--color-auto-100, var(--color-brand-blue-100));

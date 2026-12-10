@@ -24,6 +24,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/contracts/field.tokens.json# */
   :root {
     /* Recessed inset — mode-independent, so safe to default here. */
     --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 6%, transparent);

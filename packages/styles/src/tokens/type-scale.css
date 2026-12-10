@@ -11,18 +11,22 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/type-scale.resolver.json#/modifiers/type-scale/contexts/compact */
   [data-a63-type-scale='compact'] {
     --typography-scale: 0.9;
   }
 
+  /* source: src/tokens/type-scale.resolver.json#/modifiers/type-scale/contexts/normal */
   [data-a63-type-scale='normal'] {
     --typography-scale: 1;
   }
 
+  /* source: src/tokens/type-scale.resolver.json#/modifiers/type-scale/contexts/comfortable */
   [data-a63-type-scale='comfortable'] {
     --typography-scale: 1.1;
   }
 
+  /* source: src/tokens/type-scale.resolver.json#/modifiers/type-scale/contexts/large */
   [data-a63-type-scale='large'] {
     --typography-scale: 1.2;
   }

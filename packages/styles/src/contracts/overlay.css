@@ -25,6 +25,7 @@
 @import './overlay.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/overlay.tokens.json# */
   :root {
     /* Outer elevation (existing lever, unchanged). */
     --a63-overlay-shadow:

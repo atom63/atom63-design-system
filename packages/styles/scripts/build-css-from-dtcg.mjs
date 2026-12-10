@@ -253,7 +253,8 @@ async function findSources(directory) {
 
 /** Expands a source file into CSS rules: [{ selector, groups }]. */
 function toRules(sourcePath, document) {
-  if (sourcePath.endsWith('.tokens.json')) return [{ selector: ':root', groups: [document] }]
+  if (sourcePath.endsWith('.tokens.json'))
+    return [{ selector: ':root', groups: [document], source: '#' }]
   if (document.version !== '2025.10')
     throw new Error(`${sourcePath}: resolver version must be 2025.10`)
   const modifiers = Object.entries(document.modifiers ?? {})
@@ -290,7 +291,12 @@ function toRules(sourcePath, document) {
           const scoped = `[${attribute}='${context}']`
           const selector =
             selectors[context] ?? (context === modifier.default ? `:root,\n${scoped}` : scoped)
-          return { key: context, selector, groups: inline(sources) }
+          return {
+            key: context,
+            selector,
+            groups: inline(sources),
+            source: `#/modifiers/${name}/contexts/${context}`,
+          }
         })
     }
   }
@@ -313,7 +319,9 @@ function toRules(sourcePath, document) {
           `${sourcePath}: set "${setName}": rederive must be a single {token} alias on a set with no sources`
         )
       }
-      return [{ selector, atRule, groups: [], rederive: aliasTarget(seed) }]
+      return [
+        { selector, atRule, groups: [], rederive: aliasTarget(seed), source: `#/sets/${setName}` },
+      ]
     }
     if (restore !== undefined) {
       if (!Array.isArray(restore) || set.sources.length > 0) {
@@ -326,7 +334,7 @@ function toRules(sourcePath, document) {
           throw new Error(`${sourcePath}: set "${setName}": restore names no set "${name}"`)
         }
       }
-      return [{ selector, atRule, groups: [], restore }]
+      return [{ selector, atRule, groups: [], restore, source: `#/sets/${setName}` }]
     }
     if (themeScope !== undefined) {
       if (themeScope !== true || set.sources.length > 0) {
@@ -334,7 +342,7 @@ function toRules(sourcePath, document) {
           `${sourcePath}: set "${setName}": themeScope must be true on a set with no sources`
         )
       }
-      return [{ selector, atRule, groups: [], themeScope: true }]
+      return [{ selector, atRule, groups: [], themeScope: true, source: `#/sets/${setName}` }]
     }
     if (colorScope !== undefined) {
       if (colorScope !== true || set.sources.length > 0) {
@@ -342,9 +350,11 @@ function toRules(sourcePath, document) {
           `${sourcePath}: set "${setName}": colorScope must be true on a set with no sources`
         )
       }
-      return [{ selector, atRule, groups: [], colorScope: true }]
+      return [{ selector, atRule, groups: [], colorScope: true, source: `#/sets/${setName}` }]
     }
-    return [{ key: setName, selector, atRule, groups: inline(set.sources) }]
+    return [
+      { key: setName, selector, atRule, groups: inline(set.sources), source: `#/sets/${setName}` },
+    ]
   })
   return addModeRescope(sourcePath, document, rules)
 }
@@ -380,7 +390,12 @@ function addModeRescope(sourcePath, document, rules) {
   const index = rules.indexOf(dark)
   return [
     ...rules.slice(0, index + 1),
-    { selector: rescope.selector, groups: [], rescope: { light, dark, base } },
+    {
+      selector: rescope.selector,
+      groups: [],
+      rescope: { light, dark, base },
+      source: '#/$extensions/io.atom63.css/rescope',
+    },
     ...rules.slice(index + 1),
   ]
 }
@@ -418,7 +433,7 @@ function emitRules(sourcePath, document, modifierName, modifier, emit, inline) {
   const resolved = new Map(
     contexts.map(context => [context, flatten(inline(modifier.contexts[context]), new Map(base))])
   )
-  return emit.map(({ context, selector, atRule, values }) => {
+  return emit.map(({ context, selector, atRule, values }, index) => {
     const tokens = resolved.get(context)
     if (!tokens) throw new Error(`${sourcePath}: emit names unknown context "${context}"`)
     if (!selector) throw new Error(`${sourcePath}: emit target for "${context}" needs a selector`)
@@ -434,7 +449,12 @@ function emitRules(sourcePath, document, modifierName, modifier, emit, inline) {
     } else if (values !== 'resolved') {
       throw new Error(`${sourcePath}: emit values must be "resolved" or "changes"`)
     }
-    return { selector, atRule, groups: [Object.fromEntries(declared)] }
+    return {
+      selector,
+      atRule,
+      groups: [Object.fromEntries(declared)],
+      source: `#/$extensions/io.atom63.css/emit/${index}`,
+    }
   })
 }
 
@@ -495,8 +515,15 @@ function render(sourcePath, document, rules, knownNames) {
         return [name, derive === undefined ? plain : formatDerive(derive, name, knownNames, plain)]
       })
     )
+  // ADR 0010 provenance: every rule names the part of its DTCG source it comes from, and the
+  // token manifest copies that into each entry's `source`.
+  const provenance = pointer => {
+    if (!pointer) throw new Error(`${relativeSource}: a generated rule has no source pointer`)
+    return `/* source: ${relativeSource}${pointer} */\n`
+  }
   const selectorOf = rule =>
-    cascadeLayer(sourcePath) === 'a63.themes' ? stopAtNestedTheme(rule.selector) : rule.selector
+    provenance(rule.source) +
+    (cascadeLayer(sourcePath) === 'a63.themes' ? stopAtNestedTheme(rule.selector) : rule.selector)
   const carry = document.$extensions?.['io.atom63.css']?.carry
   const carried = (name, derive) =>
     carry !== undefined &&
@@ -552,7 +579,9 @@ function render(sourcePath, document, rules, knownNames) {
   if (carry?.selector) {
     if (carriedExpressions.size === 0) throw new Error(`${sourcePath}: carry matches no token`)
     const declarations = [...carriedExpressions].map(([name, css]) => `  --${name}: ${css};`)
-    blocks.push(`${carry.selector} {\n${declarations.join('\n')}\n}\n`)
+    blocks.push(
+      `${provenance('#/$extensions/io.atom63.css/carry')}${carry.selector} {\n${declarations.join('\n')}\n}\n`
+    )
     own.push(false)
   }
   // Token declarations sit in a cascade layer, so a consumer's unlayered
@@ -1020,6 +1049,8 @@ function fillScopes(sources) {
     }
     const at = theme.rules.findIndex(rule => rule.rescope)
     const rule = {
+      // Declared by the theme's own rescope, or else derived from the theme's sets.
+      source: at >= 0 ? theme.rules[at].source : '#/sets',
       selector: `[data-a63-theme='${name}'],\n[data-a63-theme='${name}'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])`,
       groups: [],
       raw: [

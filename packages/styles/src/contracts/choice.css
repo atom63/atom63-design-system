@@ -24,6 +24,7 @@
 @import './choice.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/choice.tokens.json# */
   :root {
     --a63-choice-thumb: var(--a63-selection-thumb);
     --a63-choice-thumb-fg: var(--a63-selection-thumb-fg);

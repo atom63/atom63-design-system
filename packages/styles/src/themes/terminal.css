@@ -26,6 +26,7 @@
 @import './terminal.native.css' layer(a63.themes);
 
 @layer a63.themes {
+  /* source: src/themes/terminal.resolver.json#/sets/01-data-a63-theme-terminal */
   [data-a63-theme='terminal'] {
     /* Theme-private helper reused by overlay + widget. */
     --terminal-overlay-glow: 0 0 20px -4px
@@ -93,6 +94,7 @@
     );
   }
 
+  /* source: src/themes/terminal.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m */
   [data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']),
   [data-a63-theme='terminal']
     :is(.light, [data-a63-mode='light']):not(
@@ -158,6 +160,7 @@
     --a63-control-outline-background: var(--a63-surface-panel);
   }
 
+  /* source: src/themes/terminal.resolver.json#/sets/03-data-a63-theme-terminal-is-dark-data-a63-mode-da */
   [data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']),
   [data-a63-theme='terminal']
     :is(.dark, [data-a63-mode='dark']):not(
@@ -237,6 +240,7 @@
     );
   }
 
+  /* source: src/themes/terminal.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-theme='terminal'],
   [data-a63-theme='terminal']
     :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not(
@@ -501,6 +505,7 @@
       color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
   }
 
+  /* source: src/themes/terminal.resolver.json#/sets/04-data-a63-theme-terminal-radius-scope */
   [data-a63-theme='terminal']
     [data-a63-radius]:not(
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),

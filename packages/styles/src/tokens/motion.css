@@ -9,6 +9,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/motion.resolver.json#/sets/01-root */
   :root {
     --a63-motion-duration-instant: var(--duration-instant);
     --a63-motion-duration-fast: var(--duration-fast);
@@ -25,6 +26,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    /* source: src/tokens/motion.resolver.json#/sets/02-media-prefers-reduced-motion-reduce-root */
     :root {
       --a63-motion-control-feedback-duration: 0ms;
       --a63-motion-duration-normal: 0ms;

@@ -29,6 +29,7 @@
 @import './surface.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/surface.tokens.json# */
   :root {
     /* Outer elevation — flush · bevel · drop · glow (existing lever, unchanged). */
     --a63-surface-shadow:

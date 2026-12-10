@@ -15,6 +15,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/contracts/selection.tokens.json# */
   :root {
     /* The knob — always white (an iOS switch thumb is white in light AND dark). */
     --a63-selection-thumb: white;

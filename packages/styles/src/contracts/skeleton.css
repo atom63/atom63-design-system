@@ -11,6 +11,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/contracts/skeleton.resolver.json#/modifiers/mode/contexts/light */
   :root,
   .light,
   [data-a63-mode='light'] {
@@ -18,11 +19,13 @@
     --a63-skeleton-highlight: var(--color-white-60);
   }
 
+  /* source: src/contracts/skeleton.resolver.json#/modifiers/mode/contexts/dark */
   :is(.dark, [data-a63-mode='dark']) {
     --a63-skeleton-base: var(--a63-surface-muted);
     --a63-skeleton-highlight: var(--color-white-10);
   }
 
+  /* source: src/contracts/skeleton.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
   [data-a63-surface] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */

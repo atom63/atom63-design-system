@@ -12,6 +12,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/semantics.resolver.json#/sets/base */
   :root {
     --a63-surface-tint: 0%;
     /* Scrim — the modal/drawer/sheet backdrop veil behind overlays. */
@@ -106,6 +107,7 @@
     --a63-category-stone-subtle: color-mix(in oklab, var(--a63-category-stone) 14%, transparent);
   }
 
+  /* source: src/tokens/semantics.resolver.json#/modifiers/mode/contexts/light */
   :root,
   .light,
   [data-a63-mode='light'] {
@@ -390,6 +392,7 @@
     --a63-if-dark: ;
   }
 
+  /* source: src/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark */
   :is(.dark, [data-a63-mode='dark']) {
     --a63-surface-page: color-mix(
       in oklab,
@@ -578,6 +581,7 @@
     --a63-if-dark: initial;
   }
 
+  /* source: src/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
   [data-a63-surface] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */

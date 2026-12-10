@@ -33,6 +33,7 @@
 @import './menu.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/menu.resolver.json#/sets/01-root */
   :root {
     /* ── Popup box metrics (surface treatment = OVERLAY contract) ──────────── */
     --a63-menu-popup-padding: var(--a63-space-1);
@@ -59,11 +60,13 @@
     --a63-menu-disabled-opacity: 0.56;
   }
 
+  /* source: src/contracts/menu.resolver.json#/sets/01a-radius-scope */
   [data-a63-radius]:not([data-a63-radius='none']) {
     --a63-menu-gap: var(--a63-space-0_5);
     --a63-menu-popup-padding: var(--a63-space-1);
   }
 
+  /* source: src/contracts/menu.resolver.json#/sets/02-data-a63-radius-none */
   [data-a63-radius='none'],
   [data-a63-radius='none']
     :is([data-a63-density], [data-density]):not(

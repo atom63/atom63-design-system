@@ -16,6 +16,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/elevation.resolver.json#/sets/base */
   :root,
   [data-a63-theme] {
     --a63-elevation-1: var(--a63-surface-shadow);
