@@ -61,7 +61,9 @@ cascade orders the rules the same way.
 `generated/button.cells.json`. It holds 90 cells: every variant in every state, every size and
 shape, and the muted tone. Each cell is given in every theme, in light and dark. The base cell is
 listed in full, a cell at rest as what differs from the base, and a cell in a state as what differs
-from the same instance at rest (`cellIn()` expands one). `unevaluable` names what a native renderer
+from the same instance at rest (`cellIn()` expands one). `tokens` holds, in each look, the value
+of every token the recipe reads directly, so a renderer without the token cascade can evaluate the
+recipe's trees itself and check that it reaches the cells. `unevaluable` names what a native renderer
 cannot compute yet: shadows, lists and three control tokens that live only in CSS.
 `recipe-cells.browser.test.ts` in `@atom63/styles` fails when Chromium computes anything else from
 `button.css`. A native renderer checks itself against the same file.
