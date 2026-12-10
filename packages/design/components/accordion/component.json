@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "accordion",
+  "intent": "Reveal or hide supporting content in place while preserving the surrounding context.",
+  "anatomy": {
+    "root": {
+      "role": "The list of sections; it holds which are open, one or several.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One section: its heading row and its content.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The heading row that opens and closes its section.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The chevron that turns to say whether the section is open.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The panel that grows open and shrinks closed.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "content-inner": {
+      "role": "The content’s padding box, so the panel can animate its height.",
+      "presence": "state",
+      "states": ["open"]
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "focus-visible", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "The section’s content is hidden; the chevron points down.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The section’s content shows below its trigger; the chevron turns.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "A trigger has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "A section that cannot be opened or closed, drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "disclose": {
+      "description": "A click, a tap, Enter or Space on a trigger opens or closes its section; content and the trigger’s state always agree.",
+      "states": ["closed", "open", "focus-visible"],
+      "outcomes": [
+        "activation-toggles-associated-content-visibility",
+        "expanded-state-matches-content-visibility",
+        "trigger-exposes-expanded-state",
+        "trigger-is-associated-with-disclosed-content"
+      ]
+    },
+    "disable": {
+      "description": "A disabled trigger keeps its section as it is.",
+      "states": ["disabled"],
+      "outcomes": [
+        "disabled-trigger-prevents-disclosure-change",
+        "disabled-trigger-exposes-disabled-state"
+      ]
+    }
+  },
+  "outcomes": {
+    "activation-toggles-associated-content-visibility": {
+      "kind": "shared",
+      "description": "Activating a trigger shows or hides its own section.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies disclosure visibility, association, and disabled behavior"
+        }
+      ]
+    },
+    "expanded-state-matches-content-visibility": {
+      "kind": "shared",
+      "description": "A trigger says open exactly when its content shows.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies disclosure visibility, association, and disabled behavior"
+        }
+      ]
+    },
+    "disabled-trigger-prevents-disclosure-change": {
+      "kind": "shared",
+      "description": "A disabled trigger does not open or close its section.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies disclosure visibility, association, and disabled behavior"
+        }
+      ]
+    },
+    "trigger-exposes-expanded-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears whether a section is open.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies disclosure visibility, association, and disabled behavior"
+        }
+      ]
+    },
+    "trigger-is-associated-with-disclosed-content": {
+      "kind": "accessibility",
+      "description": "Assistive technology ties each trigger to the content it controls.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies disclosure visibility, association, and disabled behavior"
+        }
+      ]
+    },
+    "disabled-trigger-exposes-disabled-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that a trigger is unavailable.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies disclosure visibility, association, and disabled behavior"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

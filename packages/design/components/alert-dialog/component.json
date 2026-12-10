@@ -1,0 +1,173 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "alert-dialog",
+  "intent": "Require an explicit decision before committing or abandoning a consequential action.",
+  "anatomy": {
+    "root": {
+      "role": "The alert dialog: it holds whether it is open and ties the trigger to the popup.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The control that asks for the decision, and gets focus back after it.",
+      "presence": "optional"
+    },
+    "portal": {
+      "role": "Renders the dialog at the top of the page, above everything.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "backdrop": {
+      "role": "The scrim over the page; a click on it does not dismiss.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "viewport": {
+      "role": "The layer that centres the popup.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "popup": {
+      "role": "The panel that asks for the decision and holds focus while open.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "header": {
+      "role": "The media, title and description at the top.",
+      "presence": "always"
+    },
+    "media": {
+      "role": "An icon or picture that sets the tone of the decision.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The decision to make, read when it opens.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "What the action will do and whether it can be undone.",
+      "presence": "always"
+    },
+    "footer": {
+      "role": "The cancel and confirm actions.",
+      "presence": "always"
+    },
+    "close": {
+      "role": "A control that closes without deciding, like cancel.",
+      "presence": "optional"
+    },
+    "action": {
+      "role": "The confirm action, which performs the consequential action.",
+      "presence": "always"
+    },
+    "cancel": {
+      "role": "The cancel action, which leaves everything as it was.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Nothing shows; the page is in reach.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The popup asks for the decision over the backdrop and holds focus.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "ask": {
+      "description": "Opening asks for a decision; nothing happens until the user confirms or cancels.",
+      "states": ["open"],
+      "outcomes": [
+        "consequential-action-requires-explicit-confirmation",
+        "exposes-alert-dialog-title",
+        "exposes-consequence-description",
+        "identifies-cancel-and-confirm-actions"
+      ]
+    },
+    "cancel": {
+      "description": "Cancel or Escape closes it without the action.",
+      "states": ["closed"],
+      "outcomes": ["cancel-dismisses-without-performing-the-action"]
+    },
+    "confirm": {
+      "description": "Confirm performs the action once and closes it.",
+      "states": ["closed"],
+      "outcomes": ["confirmation-performs-the-action-once-and-dismisses"]
+    }
+  },
+  "outcomes": {
+    "consequential-action-requires-explicit-confirmation": {
+      "kind": "shared",
+      "description": "The action runs only after an explicit confirmation.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies alert dialog cancel and confirm outcomes are explicit and singular"
+        }
+      ]
+    },
+    "cancel-dismisses-without-performing-the-action": {
+      "kind": "shared",
+      "description": "Cancelling closes it and the action does not run.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies alert dialog cancel and confirm outcomes are explicit and singular"
+        }
+      ]
+    },
+    "confirmation-performs-the-action-once-and-dismisses": {
+      "kind": "shared",
+      "description": "Confirming runs the action once and closes it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies alert dialog cancel and confirm outcomes are explicit and singular"
+        }
+      ]
+    },
+    "exposes-alert-dialog-title": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads it as an alert dialog with its title.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies alert dialog cancel and confirm outcomes are explicit and singular"
+        }
+      ]
+    },
+    "exposes-consequence-description": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads what the action will do.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies alert dialog cancel and confirm outcomes are explicit and singular"
+        }
+      ]
+    },
+    "identifies-cancel-and-confirm-actions": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the cancel and confirm actions by name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies alert dialog cancel and confirm outcomes are explicit and singular"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

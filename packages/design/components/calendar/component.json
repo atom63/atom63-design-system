@@ -1,0 +1,228 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "calendar",
+  "intent": "Select an allowed calendar date while understanding its day, month, and current selection.",
+  "anatomy": {
+    "root": {
+      "role": "The calendar: one or more months, the navigation and the selection.",
+      "presence": "always"
+    },
+    "months": {
+      "role": "The row of months shown at once.",
+      "presence": "always"
+    },
+    "month": {
+      "role": "One month’s grid of weeks.",
+      "presence": "always"
+    },
+    "month-caption": {
+      "role": "The bar above a month with its name or the month and year pickers.",
+      "presence": "always"
+    },
+    "caption-label": {
+      "role": "The month and year as text.",
+      "presence": "always"
+    },
+    "nav": {
+      "role": "The previous and next month buttons.",
+      "presence": "always"
+    },
+    "nav-button": {
+      "role": "One of the previous or next month buttons.",
+      "presence": "always"
+    },
+    "chevron": {
+      "role": "The arrow inside a navigation button or a dropdown.",
+      "presence": "always"
+    },
+    "dropdowns": {
+      "role": "The month and year pickers, where the caller turns them on.",
+      "presence": "optional"
+    },
+    "dropdown-root": {
+      "role": "One picker’s box.",
+      "presence": "optional"
+    },
+    "dropdown": {
+      "role": "The native select inside a picker.",
+      "presence": "optional"
+    },
+    "weekday": {
+      "role": "A weekday’s short name over its column.",
+      "presence": "always"
+    },
+    "week-number": {
+      "role": "The week’s number at the start of a row, where the caller shows it.",
+      "presence": "optional"
+    },
+    "day": {
+      "role": "A date’s cell in the grid, which carries the range band.",
+      "presence": "always"
+    },
+    "day-button": {
+      "role": "The pressable date inside a cell: the selection fill, today’s mark and the focus ring.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": [
+      "disabled",
+      "range-start",
+      "range-end",
+      "range-middle",
+      "selected",
+      "focus-visible",
+      "hover",
+      "today",
+      "outside",
+      "rest"
+    ],
+    "values": {
+      "rest": {
+        "description": "A date that can be chosen, with no pointer or focus on it.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a date that can be chosen.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A date has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "today": {
+        "description": "Today’s date, marked so it can be found.",
+        "drawn": "recipe"
+      },
+      "selected": {
+        "description": "The chosen date, drawn with the selection fill.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "range-start": {
+        "description": "The first date of a chosen range.",
+        "drawn": "recipe",
+        "implies": ["selected"]
+      },
+      "range-middle": {
+        "description": "A date inside a chosen range, on the range band without the full fill.",
+        "drawn": "recipe",
+        "implies": ["selected"]
+      },
+      "range-end": {
+        "description": "The last date of a chosen range.",
+        "drawn": "recipe",
+        "implies": ["selected"]
+      },
+      "outside": {
+        "description": "A date of the previous or next month shown to fill the grid, drawn quieter.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "A date that cannot be chosen, drawn quieter and skipped by selection.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "select": {
+      "description": "A click, a tap, Enter or Space on an allowed date selects it; arrow keys move between dates and across months.",
+      "states": [
+        "rest",
+        "hover",
+        "focus-visible",
+        "today",
+        "selected",
+        "range-start",
+        "range-middle",
+        "range-end",
+        "outside"
+      ],
+      "outcomes": [
+        "selection-updates-to-an-allowed-date",
+        "selected-date-remains-visible",
+        "selected-date-exposes-selected-state"
+      ]
+    },
+    "disable": {
+      "description": "A disabled date cannot be selected.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-date-prevents-selection"]
+    },
+    "name": {
+      "description": "The calendar has a name and every date reads in full.",
+      "outcomes": ["exposes-control-label", "dates-expose-complete-date-names"]
+    }
+  },
+  "outcomes": {
+    "selection-updates-to-an-allowed-date": {
+      "kind": "shared",
+      "description": "Selecting a date changes the selection only to an allowed date.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies allowed date selection, disabled dates, and selected state"
+        }
+      ]
+    },
+    "disabled-date-prevents-selection": {
+      "kind": "shared",
+      "description": "A disabled date cannot be selected.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies allowed date selection, disabled dates, and selected state"
+        }
+      ]
+    },
+    "selected-date-remains-visible": {
+      "kind": "shared",
+      "description": "The selected date stays marked while other dates are hovered or focused.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies allowed date selection, disabled dates, and selected state"
+        }
+      ]
+    },
+    "exposes-control-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the calendar’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies allowed date selection, disabled dates, and selected state"
+        }
+      ]
+    },
+    "dates-expose-complete-date-names": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads each date in full, with its weekday, month and year.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies allowed date selection, disabled dates, and selected state"
+        }
+      ]
+    },
+    "selected-date-exposes-selected-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears which date is selected.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies allowed date selection, disabled dates, and selected state"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

@@ -1,0 +1,245 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "dropdown-menu",
+  "intent": "Present a compact set of contextual actions or choices without navigating away from the current task.",
+  "anatomy": {
+    "root": {
+      "role": "The menu: it holds whether it is open and ties the trigger to its content.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The button that opens the menu and says it has one.",
+      "presence": "always"
+    },
+    "portal": {
+      "role": "Renders the menu at the top of the page, above the content it covers.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "positioner": {
+      "role": "Places the menu against the trigger and keeps it on screen.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "content": {
+      "role": "The floating panel of items.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "group": {
+      "role": "A set of items read as a group.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "The name of a group.",
+      "presence": "optional"
+    },
+    "item": {
+      "role": "An action, which runs once and closes the menu.",
+      "presence": "always"
+    },
+    "checkbox-item": {
+      "role": "A choice that turns on or off and shows its check.",
+      "presence": "optional"
+    },
+    "radio-group": {
+      "role": "A set of choices of which one is on.",
+      "presence": "optional"
+    },
+    "radio-item": {
+      "role": "One choice of a radio group.",
+      "presence": "optional"
+    },
+    "item-indicator": {
+      "role": "The check or dot of a choice that is on.",
+      "presence": "state",
+      "states": ["checked"]
+    },
+    "separator": {
+      "role": "A rule between groups of items.",
+      "presence": "optional"
+    },
+    "shortcut": {
+      "role": "An item’s keyboard shortcut, at its end.",
+      "presence": "optional"
+    },
+    "sub": {
+      "role": "A submenu: an item that opens more items.",
+      "presence": "optional"
+    },
+    "sub-trigger": {
+      "role": "The item that opens a submenu, with an arrow at its end.",
+      "presence": "optional"
+    },
+    "sub-positioner": {
+      "role": "Places a submenu beside its item.",
+      "presence": "state",
+      "states": ["submenu-open"]
+    },
+    "sub-content": {
+      "role": "A submenu’s panel.",
+      "presence": "state",
+      "states": ["submenu-open"]
+    }
+  },
+  "states": {
+    "precedence": [
+      "disabled",
+      "destructive",
+      "submenu-open",
+      "highlighted",
+      "checked",
+      "unchecked",
+      "open",
+      "closed"
+    ],
+    "values": {
+      "closed": {
+        "description": "The menu is hidden; the trigger is at rest.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The menu is showing against its trigger, and focus is in it.",
+        "drawn": "structure",
+        "required": true
+      },
+      "highlighted": {
+        "description": "An item under the pointer or the arrow keys, drawn with the highlight fill.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "An item that cannot run, drawn quieter and skipped by the keys.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "checked": {
+        "description": "A choice that is on, marked with its check or dot.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "unchecked": {
+        "description": "A choice that is off: no mark, its place kept.",
+        "drawn": "base"
+      },
+      "submenu-open": {
+        "description": "A submenu is showing beside its item, which stays highlighted.",
+        "drawn": "recipe"
+      },
+      "destructive": {
+        "description": "An action that deletes or cannot be undone, drawn in the danger colour, also while highlighted.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "The trigger opens the menu with a click, a tap, Enter, Space or an arrow key; Escape or a click outside closes it and returns focus to the trigger.",
+      "states": ["closed", "open", "highlighted", "submenu-open"],
+      "outcomes": ["trigger-exposes-menu-availability"]
+    },
+    "run": {
+      "description": "Choosing an enabled item runs its action once and closes the menu; a destructive item keeps its danger look.",
+      "states": ["highlighted", "destructive"],
+      "outcomes": [
+        "enabled-action-executes-once-and-dismisses-the-menu",
+        "destructive-action-retains-destructive-intent",
+        "items-expose-label-role-and-disabled-state"
+      ]
+    },
+    "check": {
+      "description": "Choosing a checkbox or radio item turns it on or off and shows it.",
+      "states": ["checked", "unchecked"],
+      "outcomes": [
+        "checked-choice-exposes-its-current-state",
+        "checked-items-expose-selected-or-checked-state"
+      ]
+    },
+    "disable": {
+      "description": "A disabled item does not run.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-action-does-not-execute"]
+    }
+  },
+  "outcomes": {
+    "enabled-action-executes-once-and-dismisses-the-menu": {
+      "kind": "shared",
+      "description": "Choosing an enabled action runs it once and closes the menu.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies menu actions, disabled items, checked state, and destructive intent"
+        }
+      ]
+    },
+    "disabled-action-does-not-execute": {
+      "kind": "shared",
+      "description": "A disabled action does not run.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies menu actions, disabled items, checked state, and destructive intent"
+        }
+      ]
+    },
+    "checked-choice-exposes-its-current-state": {
+      "kind": "shared",
+      "description": "A choice shows whether it is on.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies menu actions, disabled items, checked state, and destructive intent"
+        }
+      ]
+    },
+    "destructive-action-retains-destructive-intent": {
+      "kind": "shared",
+      "description": "A destructive action looks destructive, also while highlighted.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies menu actions, disabled items, checked state, and destructive intent"
+        }
+      ]
+    },
+    "trigger-exposes-menu-availability": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that the trigger opens a menu and whether it is open.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies menu actions, disabled items, checked state, and destructive intent"
+        }
+      ]
+    },
+    "items-expose-label-role-and-disabled-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads each item’s name, role and whether it is unavailable.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies menu actions, disabled items, checked state, and destructive intent"
+        }
+      ]
+    },
+    "checked-items-expose-selected-or-checked-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears whether a choice is checked.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies menu actions, disabled items, checked state, and destructive intent"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

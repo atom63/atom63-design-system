@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "search-field",
+  "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
+  "anatomy": {
+    "root": {
+      "role": "The search box: an input box with its search icon, the query, and the actions at its end.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The magnifier at the start that says what the field is for.",
+      "presence": "always"
+    },
+    "input": {
+      "role": "The text field that holds the query, with the search role.",
+      "presence": "always"
+    },
+    "clear": {
+      "role": "The button that empties the query, shown while there is one.",
+      "presence": "state",
+      "states": ["query"]
+    },
+    "end": {
+      "role": "A slot after the clear button, for a shortcut hint or a filter.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "focus-visible", "query", "empty"],
+    "values": {
+      "empty": {
+        "description": "No query: the placeholder shows and the clear button is hidden.",
+        "drawn": "base",
+        "required": true
+      },
+      "query": {
+        "description": "A query is typed: the clear button shows.",
+        "drawn": "structure",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "It has focus for typing, shown by the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "It cannot be edited or cleared; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "edit": {
+      "description": "Typing changes the query as it goes, so results can follow it.",
+      "states": ["empty", "query", "focus-visible"],
+      "outcomes": ["editing-updates-the-query", "exposes-search-input-role-and-label"]
+    },
+    "clear": {
+      "description": "The clear button, or Escape, empties the query and leaves focus in the field.",
+      "states": ["query"],
+      "outcomes": [
+        "clear-empties-the-query-and-preserves-input-context",
+        "clear-action-has-an-accessible-label"
+      ]
+    },
+    "submit": {
+      "description": "Enter commits the current query once.",
+      "states": ["query"],
+      "outcomes": ["submit-commits-the-current-query-once"]
+    },
+    "disable": {
+      "description": "A disabled field cannot be edited, cleared or submitted.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-search-prevents-editing-and-clear", "disabled-state-is-exposed"]
+    }
+  },
+  "outcomes": {
+    "editing-updates-the-query": {
+      "kind": "shared",
+      "description": "Every edit updates the query.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies search query editing, clear, submit, focus, and disabled behavior"
+        }
+      ]
+    },
+    "clear-empties-the-query-and-preserves-input-context": {
+      "kind": "shared",
+      "description": "Clearing empties the query and keeps focus in the field.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies search query editing, clear, submit, focus, and disabled behavior"
+        }
+      ]
+    },
+    "submit-commits-the-current-query-once": {
+      "kind": "shared",
+      "description": "Submitting commits the current query once.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies search query editing, clear, submit, focus, and disabled behavior"
+        }
+      ]
+    },
+    "disabled-search-prevents-editing-and-clear": {
+      "kind": "shared",
+      "description": "A disabled field cannot be edited or cleared.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies search query editing, clear, submit, focus, and disabled behavior"
+        }
+      ]
+    },
+    "exposes-search-input-role-and-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads it as a search field with a name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies search query editing, clear, submit, focus, and disabled behavior"
+        }
+      ]
+    },
+    "clear-action-has-an-accessible-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads a name for the clear button.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies search query editing, clear, submit, focus, and disabled behavior"
+        }
+      ]
+    },
+    "disabled-state-is-exposed": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that the field is unavailable.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies search query editing, clear, submit, focus, and disabled behavior"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}
