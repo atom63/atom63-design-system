@@ -648,6 +648,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/skeleton.browser.test.ts › Skeleton golden cells match Chromium"
+        },
         "outcomes": {
           "placeholder-is-hidden-from-assistive-technology": "tested",
           "interaction-is-blocked-while-loading": "tested",
@@ -659,6 +663,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "placeholder-is-hidden-from-assistive-technology": "untested",
           "interaction-is-blocked-while-loading": "untested",
@@ -672,6 +679,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/slider.browser.test.ts › Slider golden cells match Chromium"
+        },
         "outcomes": {
           "value-remains-within-the-declared-range": "tested",
           "interaction-updates-value-using-the-declared-step": "tested",
@@ -684,6 +695,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "value-remains-within-the-declared-range": "untested",
           "interaction-updates-value-using-the-declared-step": "untested",

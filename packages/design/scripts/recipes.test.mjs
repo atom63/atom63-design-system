@@ -74,3 +74,24 @@ test('a selector names its axes in the binding order, whatever order the rule gi
     selectorOf({ when: { variant: 'ghost', tone: 'muted' } }, binding)
   )
 })
+
+test('a state the binding marks on a part goes on that part, and only that part can test it', () => {
+  const slider = {
+    ...binding,
+    root: '.a63-Slider',
+    parts: { root: '', thumb: ' .a63-Slider-thumb' },
+    axes: { tone: 'data-tone' },
+    states: {
+      dragging: { part: 'thumb', selectors: ['[data-dragging]'] },
+      disabled: ['[data-disabled]'],
+    },
+  }
+  assert.equal(
+    selectorOf({ part: 'thumb', when: { tone: 'neutral', state: 'dragging' } }, slider),
+    ".a63-Slider[data-tone='neutral'] .a63-Slider-thumb[data-dragging]"
+  )
+  assert.throws(
+    () => selectorOf({ when: { state: 'dragging' } }, slider),
+    /drawn on part "thumb"; a rule on part "root" cannot test it/
+  )
+})

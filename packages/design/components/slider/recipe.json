@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "slider",
+  "description": "How Slider looks in each tone and orientation and in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The rail is a recessed track over the muted surface; the filled portion is the brand accent (or the primary text colour with tone=\"neutral\"); the thumb is a raised control. The web renderer prints it as the custom properties and rules of slider.css; slider.native.css holds the layout, the thumb and its hit area.",
+  "axes": ["tone", "orientation"],
+  "rules": [
+    {
+      "description": "The default geometry: a 0.25rem rail and a thumb the size of a md control icon.",
+      "when": {},
+      "slots": {
+        "rail": {
+          "dim": [0.25, "rem"]
+        },
+        "thumb": {
+          "var": "--a63-control-icon-size-md"
+        }
+      }
+    },
+    {
+      "description": "The rail: a recessed well over the muted surface.",
+      "part": "track",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "box-shadow": {
+          "var": "--a63-track-shadow"
+        }
+      }
+    },
+    {
+      "description": "The filled portion: the brand accent.",
+      "part": "indicator",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "tone=\"neutral\": the primary text colour on the muted track.",
+      "part": "indicator",
+      "when": {
+        "tone": "neutral"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Focus and drag: the thumb rings. Keyboard focus lands on the thumb's visually hidden range input, so the thumb rings while that input has it.",
+      "part": "thumb",
+      "when": {
+        "state": ["focus-visible", "dragging"]
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-focus-ring"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Dragging: the thumb grows under the finger.",
+      "part": "thumb",
+      "when": {
+        "state": "dragging"
+      },
+      "properties": {
+        "scale": 1.2
+      }
+    },
+    {
+      "description": "Disabled: quieter, and the pointer says it cannot change.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": 0.56
+      }
+    },
+    {
+      "description": "Vertical: the slider stands up, one thumb wide.",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "flex-direction": {
+          "keyword": "column"
+        },
+        "width": {
+          "ref": "slider.thumb"
+        },
+        "min-width": {
+          "var": "--a63-control-min-target"
+        },
+        "height": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "part": "control",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "flex-direction": {
+          "keyword": "column"
+        },
+        "min-height": 0
+      }
+    },
+    {
+      "part": "track",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "width": {
+          "ref": "slider.rail"
+        },
+        "height": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "part": "indicator",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "width": {
+          "dim": [100, "%"]
+        },
+        "height": {
+          "keyword": "auto"
+        }
+      }
+    }
+  ]
+}

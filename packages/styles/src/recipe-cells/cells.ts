@@ -104,9 +104,15 @@ still.textContent =
   '*, *::before, *::after { transition-duration: 0s !important; animation-play-state: paused !important; }'
 document.head.appendChild(still)
 
-/** A property's computed value; for a size given as auto or a percentage, before layout resolves it. */
+/** Box sizes, whose getComputedStyle value is the laid-out size, after min and max clamp it. */
+const BOX_SIZES = new Set(['width', 'height', 'inline-size', 'block-size'])
+
+/**
+ * A property's computed value; for a box size, or a size given as auto or a percentage, before
+ * layout resolves it.
+ */
 function propertyValue(element: HTMLElement, name: string, expected: string): string {
-  if (expected === 'auto' || expected.endsWith('%'))
+  if (BOX_SIZES.has(name) || expected === 'auto' || expected.endsWith('%'))
     return element.computedStyleMap().get(name)?.toString() ?? ''
   return getComputedStyle(element).getPropertyValue(name)
 }

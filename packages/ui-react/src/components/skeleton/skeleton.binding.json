@@ -1,0 +1,15 @@
+{
+  "$comment": "How the web renderer draws Skeleton's recipe (packages/design/components/skeleton/recipe.json): the root class, the attribute of its shape axis, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write skeleton.css.",
+  "recipe": "packages/design/components/skeleton/recipe.json",
+  "native": "skeleton.native.css",
+  "output": "skeleton.css",
+  "root": ".a63-Skeleton",
+  "slotPrefix": "--skeleton-",
+  "parts": {
+    "root": ""
+  },
+  "axes": {
+    "shape": "data-shape"
+  },
+  "states": {}
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "skeleton",
+  "description": "How Skeleton looks in each shape: the muted placeholder fill and the corner of each shape. The web renderer prints it as the rules of skeleton.css; skeleton.native.css holds the shimmer that sweeps across it, its right-to-left mirror and its reduced-motion stop.",
+  "axes": ["shape"],
+  "rules": [
+    {
+      "description": "The default look: a block, in the placeholder fill, with medium corners.",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "background-color": {
+          "var": "--a63-skeleton-base"
+        }
+      }
+    },
+    {
+      "description": "A line of text takes the smaller radius.",
+      "when": {
+        "shape": "text"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-sm"
+        }
+      }
+    },
+    {
+      "description": "An avatar or icon is round.",
+      "when": {
+        "shape": "circle"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-pill"
+        }
+      }
+    }
+  ]
+}

@@ -22,6 +22,14 @@
         "toggle": {
           "file": "packages/styles/src/recipe-cells/toggle.browser.test.ts",
           "name": "Toggle golden cells match Chromium"
+        },
+        "slider": {
+          "file": "packages/styles/src/recipe-cells/slider.browser.test.ts",
+          "name": "Slider golden cells match Chromium"
+        },
+        "skeleton": {
+          "file": "packages/styles/src/recipe-cells/skeleton.browser.test.ts",
+          "name": "Skeleton golden cells match Chromium"
         }
       }
     },

@@ -41,7 +41,8 @@ caller, such as `expanded`).
 
 A renderer draws a recipe through its binding. The web binding
 (`packages/ui-react/src/components/<name>/<name>.binding.json`) gives the root class, each part's
-selector, the attribute of each axis and the selectors of each state, and names the native
+selector, the attribute of each axis and the selectors of each state (on the root, or on a part
+with `{ "part", "selectors" }`, as Slider's thumb takes its focus and drag), and names the native
 stylesheet (`<name>.native.css`): the structure that paints the slots (layout, pseudo-elements,
 keyframes, forced-colors and reduced-motion blocks), with an `@recipe` line where the rules go.
 `pnpm generate:design` prints `<name>.css` from the three for every binding it finds. Button is the first component here
