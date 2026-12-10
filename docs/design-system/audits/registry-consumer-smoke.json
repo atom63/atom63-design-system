@@ -7,25 +7,25 @@
     {
       "name": "@atom63/styles",
       "requested": "beta",
-      "resolved": "0.1.0-beta.28",
+      "resolved": "0.1.0-beta.29",
       "manifest": "node_modules/@atom63/styles/package.json"
     },
     {
       "name": "@atom63/ui-foundation",
       "requested": "beta",
-      "resolved": "0.2.0-beta.24",
+      "resolved": "0.2.0-beta.25",
       "manifest": "node_modules/@atom63/ui-foundation/package.json"
     },
     {
       "name": "@atom63/ui-react",
       "requested": "beta",
-      "resolved": "0.2.0-beta.40",
+      "resolved": "0.2.0-beta.41",
       "manifest": "node_modules/@atom63/ui-react/package.json"
     },
     {
       "name": "@atom63/mdx",
       "requested": "beta",
-      "resolved": "0.4.0-beta.32",
+      "resolved": "0.4.0-beta.33",
       "manifest": "node_modules/@atom63/mdx/package.json"
     },
     {
@@ -49,7 +49,7 @@
     {
       "name": "@atom63/cli",
       "requested": "beta",
-      "resolved": "0.1.0-beta.23",
+      "resolved": "0.1.0-beta.24",
       "manifest": "node_modules/@atom63/cli/package.json"
     }
   ],
