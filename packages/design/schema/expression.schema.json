@@ -82,7 +82,16 @@
             "at",
             "center",
             "circle",
-            "ellipse"
+            "ellipse",
+            "auto",
+            "dashed",
+            "underline",
+            "not-allowed",
+            "progress",
+            "Highlight",
+            "HighlightText",
+            "solid",
+            "column"
           ]
         }
       }
@@ -136,7 +145,17 @@
       "required": ["fn", "args"],
       "properties": {
         "fn": {
-          "enum": ["clamp", "min", "max", "round", "blur", "brightness", "contrast", "saturate"]
+          "enum": [
+            "clamp",
+            "min",
+            "max",
+            "round",
+            "blur",
+            "brightness",
+            "contrast",
+            "saturate",
+            "drop-shadow"
+          ]
         },
         "args": { "type": "array", "items": { "$ref": "#/$defs/expr" }, "minItems": 1 }
       }

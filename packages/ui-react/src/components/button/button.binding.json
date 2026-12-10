@@ -1,0 +1,26 @@
+{
+  "$comment": "How the web renderer draws Button's recipe (packages/design/components/button/recipe.json): the root class, each part's selector, the attribute of each axis, the selectors of each state, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write button.css.",
+  "recipe": "packages/design/components/button/recipe.json",
+  "native": "button.native.css",
+  "output": "button.css",
+  "root": ".a63-Button",
+  "slotPrefix": "--button-",
+  "parts": {
+    "root": "",
+    "label": " .a63-Button-label"
+  },
+  "axes": {
+    "variant": "data-variant",
+    "size": "data-size",
+    "shape": "data-shape",
+    "tone": "data-tone"
+  },
+  "states": {
+    "hover": [":where(:not(:disabled, [data-disabled])):hover"],
+    "pressed": [":active", "[data-pressed]"],
+    "focus-visible": [":focus-visible"],
+    "disabled": [":disabled", "[data-disabled]"],
+    "loading": ["[data-loading]"],
+    "expanded": ["[aria-expanded='true']"]
+  }
+}

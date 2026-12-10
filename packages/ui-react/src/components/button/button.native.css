@@ -1,0 +1,323 @@
+/*
+ * Button structure: layout, the hit area, the highlight panel, the spinner, the indicator and
+ * the optical padding of pills, which paint the slots the recipe sets. The recipe itself
+ * (every value keyed by variant, size, shape, tone or state) is design data in
+ * packages/design/components/button/recipe.json; `pnpm generate:design` writes button.css from
+ * the two. Edit structure here and values there; never edit button.css.
+ */
+
+.a63-Button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--a63-control-min-target);
+  height: var(--button-height);
+  min-height: var(--button-height);
+  padding: 0 var(--button-padding-inline);
+  border: var(--button-border-width) solid var(--button-border-color);
+  border-radius: var(--button-radius);
+  appearance: none;
+  background-color: var(--button-background);
+  background-image: var(--button-gloss);
+  box-shadow: var(--button-shadow), var(--button-tint-drop);
+  color: var(--button-foreground);
+  cursor: pointer;
+  font-family: var(--a63-control-font-family);
+  font-size: var(--a63-control-font-size-md);
+  font-weight: var(--a63-control-font-weight);
+  gap: var(--button-gap);
+  line-height: var(--typography-sm-line-height);
+  text-shadow: var(--button-text-shadow);
+  outline: none;
+  text-decoration: none;
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  /* A button keeps its label's width: siblings in a crowded row never squeeze
+     a short action down to an ellipsis ("写…"). Only a label wider than the
+     whole container truncates, through max-width. A row that may not fit
+     should wrap (CardFooter, ItemHeader, ItemFooter and ItemActions do). */
+  flex-shrink: 0;
+  max-width: 100%;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Gloss reflection panel — a defined rounded highlight in the top of the button
+   (the aqua glass shape). Invisible unless a theme sets --button-highlight.
+   It follows the button's own shape: its side inset is the smaller of 9% and
+   three quarters of the button's radius, and its corners are that radius less
+   the 2px top inset, so on a wide rounded rectangle it spans the face like a
+   gel highlight instead of floating as a pill in the middle, while a pill
+   button keeps a pill highlight. */
+.a63-Button::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  inset-inline: min(9%, calc(var(--button-radius) * 0.75));
+  z-index: 0;
+  height: 42%;
+  border-radius: max(calc(var(--button-radius) - 2px), 2px);
+  background: var(--button-highlight);
+  opacity: var(--button-highlight-opacity);
+  pointer-events: none;
+}
+
+/* Interaction floor without inflating the rendered box — the same pattern
+   checkbox/radio/switch/toggle use. Absolutely positioned so it stays out of the
+   inline-flex layout; a tap on it still activates the button, since it is a
+   child. `tile` opts out: it is a bespoke 5rem stacked shape, already far above
+   any target minimum. It is centred from the physical left: with `inset: 50%`
+   the min-width over-constrains the box, and right to left the browser drops
+   `left`, sliding the hit area off the button. Checkbox, Radio, Switch, Toggle,
+   Slider, Badge and the close buttons use the same rule. */
+.a63-Button:not([data-size='tile'])::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+/* Keep content above the reflection panel. */
+.a63-Button > span:not(.a63-Button-spinner) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Icon-button gloss ─────────────────────────────────────────────────
+ * The ::after reflection above is an inset pill (fixed 9% side insets, pill
+ * radius) tuned for wide rounded RECTANGLES. On a 1:1 icon button it reads as a
+ * narrow capsule floating inside the shape with visible side gaps — worst on
+ * fully-round icon controls (scroll/nav chevrons). Full-bleed it with a convex
+ * lower edge so the sheen fits the square footprint as a liquid-glass dome, and
+ * clip its top corners to the button's own radius (square OR circle) with
+ * clip-path on the pseudo-element itself. The root never clips its overflow, so
+ * the ::before hit area keeps its 44px coarse-pointer target in every theme.
+ * Only geometry changes — the fill (--button-highlight) stays theme-driven, so
+ * this is inert off Aqua (modern leaves it `none`). Keyed on the icon sizes,
+ * which are the aspect-ratio:1 buttons. */
+.a63-Button[data-size^='icon']::after {
+  top: 1px;
+  inset-inline: 0;
+  height: 52%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  clip-path: inset(0 round var(--button-radius) var(--button-radius) 0 0);
+}
+
+.a63-Button-label {
+  display: inline-flex;
+  align-items: center;
+  /* Fill the button and adopt its alignment so a width-constrained button can
+     distribute its own content — e.g. `justify-between` to pin a trailing Kbd to
+     the right edge. Without the stretch the label is a single content-sized flex
+     item, so the button's justify-content has nothing to distribute and any
+     alignment other than the default silently does nothing. Content-sized
+     buttons are unaffected: there is no free space to fill. */
+  flex: 1 1 auto;
+  justify-content: inherit;
+  /* Resolve gap here — inherit from the button can pick up unrelated parent gaps
+     when Button is nested (toolbars / groups). */
+  gap: var(--button-gap);
+  min-width: 0;
+}
+
+/* Labels never wrap: a label longer than the space the button gets (the button
+   is capped at its container's width) truncates with an ellipsis. The full text
+   stays in the DOM, so it is still the accessible name. Tile labels wrap. */
+.a63-Button-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.a63-Button[data-size='tile'] .a63-Button-text {
+  overflow: visible;
+}
+
+.a63-Button-spinner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--button-loading-foreground);
+  animation: none;
+  pointer-events: none;
+}
+
+.a63-Button-spinner::before {
+  content: '';
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: a63-button-spin 700ms linear infinite;
+}
+
+/* Indicator: an unread dot or a count pinned to the top-end corner. The selectors
+   match `.a63-Button > span:not(…)` in specificity and come after it, so the
+   indicator stays absolutely positioned. */
+.a63-Button > span.a63-Button-indicator {
+  position: absolute;
+  top: -0.125rem;
+  inset-inline-end: -0.125rem;
+  z-index: 1;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--a63-action-danger);
+  box-shadow: 0 0 0 2px var(--a63-surface-page);
+  pointer-events: none;
+}
+
+.a63-Button > span.a63-Button-indicator[data-count] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  top: -0.375rem;
+  inset-inline-end: -0.375rem;
+  width: auto;
+  min-width: 1rem;
+  height: 1rem;
+  padding-inline: 0.25rem;
+  color: var(--a63-action-danger-foreground);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* The indicator's meaning, read after the label and hidden from sight. */
+.a63-Button > span.a63-Button-indicator-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Optical padding for pills (shape="round" and dashed, labelled sizes).
+   A rounded end sits differently from a square one in two ways, and each end
+   is corrected for whatever child lands on it:
+   - An icon is pulled outward so it is concentric with the cap: its distance
+     from the curve equals its distance from the top and bottom,
+     (height - icon) / 2 from the outer edge, border included.
+   - A label is pushed inward by the area the curve cuts away, averaged over
+     the height: r × (1 - π/4) ≈ 0.2146 × r, with r the real half-height (never
+     the 9999px of --radius-pill, which would blow the formula up).
+   Built from the control tokens rather than 1lh, like the height above.
+   Icon-only and tile sizes are square or stacked; link has no box. */
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  ) {
+  --button-pill-half: calc(var(--button-height) / 2);
+  --button-pill-icon-edge: calc(
+    var(--button-pill-half) - var(--button-icon-size) / 2 - var(--button-border-width) -
+      var(--button-padding-inline)
+  );
+  --button-pill-label-edge: calc(var(--button-pill-half) * 0.2146);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > svg:first-child {
+  margin-inline-start: var(--button-pill-icon-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > svg:last-child {
+  margin-inline-end: var(--button-pill-icon-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > .a63-Button-text:first-child {
+  margin-inline-start: var(--button-pill-label-edge);
+}
+
+.a63-Button:is([data-shape='round'], [data-variant='dashed']):not(
+    [data-size^='icon'],
+    [data-size='tile'],
+    [data-variant='link']
+  )
+  .a63-Button-label
+  > .a63-Button-text:last-child {
+  margin-inline-end: var(--button-pill-label-edge);
+}
+
+/* Tile stretched into a grid/flex track — let the parent set height instead of
+   the standalone 5rem floor (avoids clipping in fixed-height widget grids). */
+.a63-Button[data-size='tile'].h-full,
+.a63-Button[data-size='tile'].size-full {
+  height: 100%;
+  min-height: 0;
+}
+
+.a63-Button :where(svg) {
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  flex: none;
+  opacity: var(--button-icon-opacity);
+  filter: var(--button-icon-filter);
+}
+
+@keyframes a63-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Forced colors replace the pressed fill with the button colour, so a held
+   (data-pressed) button takes the system selection colours instead. */
+@media (forced-colors: active) {
+  .a63-Button[data-pressed] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Button {
+    transition: none;
+  }
+
+  .a63-Button:active {
+    transform: none;
+  }
+
+  .a63-Button-spinner::before {
+    animation-duration: 1.6s;
+  }
+}

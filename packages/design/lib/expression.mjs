@@ -13,7 +13,8 @@
  * - `{ channel: "l" }`: a channel of the origin colour in a relative colour;
  * - `{ var: "--name", fallback? }`: a runtime custom property that is not a token;
  * - `{ calc: e }`, `{ op: "+" | "-" | "*" | "/", args: [a, b] }`: arithmetic;
- * - `{ fn: "clamp" | "min" | "max" | "round", args }`: CSS math functions;
+ * - `{ fn: "clamp" | "min" | "max" | "round", args }`: CSS math functions; the filter
+ *   functions (`blur`, `brightness`, `contrast`, `saturate`, `drop-shadow` with one shadow);
  * - `{ mix: { space, stops: [{ color, weight? }, { color, weight? }] } }`: color-mix();
  * - `{ relative: { space, from, channels: [a, b, c], alpha? } }`: relative colour syntax;
  * - `{ rgb: [r, g, b], alpha? }`: a literal sRGB colour;
@@ -173,6 +174,8 @@ function call(term, channels) {
   if (name === 'calc') return { calc: math(single(args), channels) }
   if (MATH_FNS.has(name) || FILTER_FNS.has(name))
     return { fn: name, args: args.map(list => math(list, channels)) }
+  // drop-shadow() takes one shadow layer, not arithmetic.
+  if (name === 'drop-shadow') return { fn: name, args: [item(single(args))] }
   if (name === 'var') {
     const [[{ v: variable }], fallback] = args
     return fallback ? { var: variable, fallback: value([fallback]) } : { var: variable }
