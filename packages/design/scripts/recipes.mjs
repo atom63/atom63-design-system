@@ -32,6 +32,12 @@ export const recipeBindings = readdirSync(path.join(root, componentsDir), { with
 export const contractList = axis => `${axis}s`
 export const contractDefault = axis => `default${axis[0].toUpperCase()}${axis.slice(1)}`
 /**
+ * The default of an axis: the contract's `default<Axis>`, or for an axis that is not a prop of
+ * the component (a Steps item's state) the recipe's `axisDefaults`.
+ */
+export const axisDefault = (recipe, defaults, axis) =>
+  defaults?.[contractDefault(axis)] ?? recipe.axisDefaults?.[axis]
+/**
  * The values of an axis from the contract's lists: a plain list, a `{ values }` list or a
  * `{ concat }` of other lists (Badge's variants); undefined when the contract has none.
  */
@@ -78,8 +84,12 @@ export function recipeProblems(recipe, file) {
   for (const axis of recipe.axes) {
     if (!axisValues(contract, axis))
       problems.push(`${file}: axis "${axis}" has no ${contractList(axis)} list in its contract`)
-    if (defaults?.[contractDefault(axis)] === undefined)
-      problems.push(`${file}: axis "${axis}" has no ${contractDefault(axis)} in its contract`)
+    if (axisDefault(recipe, defaults, axis) === undefined)
+      problems.push(
+        `${file}: axis "${axis}" has no ${contractDefault(axis)} in its contract or default in axisDefaults`
+      )
+    else if (!axisValues(contract, axis)?.includes(axisDefault(recipe, defaults, axis)))
+      problems.push(`${file}: the default of axis "${axis}" is not one of its values`)
   }
   if (problems.length) return problems
   recipe.rules.forEach((rule, index) => {

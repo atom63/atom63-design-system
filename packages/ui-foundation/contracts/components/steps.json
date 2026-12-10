@@ -17,7 +17,6 @@
   "contract": {
     "defaultVariant": "segments",
     "defaultTone": "neutral",
-    "defaultStepState": "todo",
     "variants": {
       "$ref": "#/lists/variants"
     },

@@ -3,6 +3,9 @@
   "component": "steps",
   "description": "How Steps looks in each variant and tone, and for each step's state: the value of each slot and, where a value is drawn straight onto a part, that property. The marker archetype: a done step and the current one take the tone's fill (the neutral or primary action fill); a step still to do sits on the muted surface tinted with the fill, so an empty step still reads as a step on the page and on a panel. The current segment is the fill mixed half into the track, so done, current and to-do read as three levels; in labelled, the current marker is a ring of the fill on the page and the line to a reached step takes the fill. The web renderer prints it as the custom properties and rules of steps.css; steps.native.css holds the list, the layout of each variant, the connector's geometry, the marker's size and the forced-colours states.",
   "axes": ["variant", "tone", "stepState"],
+  "axisDefaults": {
+    "stepState": "todo"
+  },
   "rules": [
     {
       "description": "The fill and the to-do track: the neutral action fill, and the muted surface with 12% of it.",

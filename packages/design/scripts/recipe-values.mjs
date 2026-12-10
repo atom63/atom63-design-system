@@ -13,7 +13,7 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
-import { axisValues, contractDefault } from './recipes.mjs'
+import { axisDefault, axisValues } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
@@ -49,7 +49,9 @@ export function cellsOf(name) {
   const recipe = readJson(`components/${name}/recipe.json`)
   const { lists, contract: defaults } = contract
   const [primary, ...others] = recipe.axes
-  const base = Object.fromEntries(recipe.axes.map(axis => [axis, defaults[contractDefault(axis)]]))
+  const base = Object.fromEntries(
+    recipe.axes.map(axis => [axis, axisDefault(recipe, defaults, axis)])
+  )
   const states = spec.states.precedence.filter(state => state !== 'rest').reverse()
   const ownStates = states.filter(state => !spec.states.values[state].external)
   const cells = new Map()

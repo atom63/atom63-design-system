@@ -5830,8 +5830,6 @@ export const statVisualArchetypes: readonly ["surface"];
 // @public (undocumented)
 export interface StepsContract {
     // (undocumented)
-    defaultStepState: StepState;
-    // (undocumented)
     defaultTone: StepsTone;
     // (undocumented)
     defaultVariant: StepsVariant;
@@ -5853,7 +5851,6 @@ export interface StepsContract {
 export const stepsContract: {
     defaultVariant: "segments";
     defaultTone: "neutral";
-    defaultStepState: "todo";
     variants: readonly ["segments", "labelled"];
     stepStates: readonly ["done", "current", "todo"];
     tones: readonly ["neutral", "accent"];

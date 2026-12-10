@@ -31,7 +31,6 @@ export type StepsVisualArchetype = (typeof stepsVisualArchetypes)[number]
 export interface StepsContract {
   defaultVariant: StepsVariant
   defaultTone: StepsTone
-  defaultStepState: StepState
   variants: readonly StepsVariant[]
   stepStates: readonly StepState[]
   tones: readonly StepsTone[]
@@ -43,7 +42,6 @@ export interface StepsContract {
 export const stepsContract = {
   defaultVariant: 'segments',
   defaultTone: 'neutral',
-  defaultStepState: 'todo',
   variants: stepsVariants,
   stepStates: stepsStepStates,
   tones: stepsTones,

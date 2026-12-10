@@ -139,3 +139,16 @@ test('a part inside another part carries the conditions of that part on its segm
     /cannot test it/
   )
 })
+
+test('an axis that is not a prop takes its default from the recipe, which must be one of its values', () => {
+  const steps = JSON.parse(
+    readFileSync(path.join(root, 'packages/design/components/steps/recipe.json'), 'utf8')
+  )
+  assert.deepEqual(recipeProblems(steps, 'steps'), [])
+  const { axisDefaults: _, ...without } = steps
+  assert.ok(
+    recipeProblems(without, 'steps').some(p => p.includes('no defaultStepState in its contract'))
+  )
+  const wrong = recipeProblems({ ...steps, axisDefaults: { stepState: 'skipped' } }, 'steps')
+  assert.ok(wrong.some(p => p.includes('the default of axis "stepState" is not one of its values')))
+})
