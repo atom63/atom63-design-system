@@ -18,6 +18,13 @@
       "type": "string",
       "minLength": 10
     },
+    "requiredVariants": {
+      "description": "For a component whose cross-renderer contract is kept per variant (foundationAxis \"variants\", such as Badge's tones): the variants every renderer must implement. They become the contract's requiredStates in place of the required states.",
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "minItems": 1
+    },
     "anatomy": {
       "description": "The parts, by the names the recipe and the renderers' bindings use. Every part has a role.",
       "type": "object",
@@ -57,9 +64,10 @@
       "additionalProperties": { "$ref": "#/$defs/outcome" }
     },
     "motion": {
-      "description": "The component's motion, the main one first, or \"none\" for a component that does not animate.",
+      "description": "The component's motion, the main one first; \"none\" for a component that does not animate; or \"deferred\" for one that animates but whose motion has not moved to the source yet (ADR 0010 Phase 5 moves it).",
       "oneOf": [
         { "const": "none" },
+        { "const": "deferred" },
         {
           "type": "object",
           "minProperties": 1,

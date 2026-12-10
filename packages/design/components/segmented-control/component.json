@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "segmented-control",
+  "intent": "Switch a compact local mode or view between a small set of mutually exclusive options.",
+  "anatomy": {
+    "root": {
+      "role": "The control: it names the set and holds the one selection.",
+      "presence": "always"
+    },
+    "track": {
+      "role": "The recessed rail the segments sit in.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One segment, which selects its option.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The raised pill behind the selected segment; it slides to the new one when the selection moves.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "A segment’s icon, beside or instead of its label.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "A segment’s text.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "selected", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "A segment that is not selected, with no pointer or focus on it.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a segment that can be selected.",
+        "drawn": "recipe"
+      },
+      "selected": {
+        "description": "The segment of the current option: the indicator sits behind it and its label is at full contrast.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "A segment has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "A segment, or the whole control, cannot be selected; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "select": {
+      "description": "Activating a segment, or an arrow key, makes its option the selection and reports it once; the previous one clears.",
+      "states": ["rest", "hover", "focus-visible", "selected"],
+      "outcomes": [
+        "one-segment-is-selected-at-a-time",
+        "activation-updates-the-selection-once",
+        "exposes-selected-state",
+        "preserves-single-selection-semantics"
+      ]
+    },
+    "disable": {
+      "description": "A disabled segment cannot become the selection.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-segment-prevents-selection"]
+    },
+    "name": {
+      "description": "Each segment has a name, an icon-only one included.",
+      "outcomes": ["exposes-each-segment-label"]
+    }
+  },
+  "outcomes": {
+    "one-segment-is-selected-at-a-time": {
+      "kind": "shared",
+      "description": "Exactly one segment is selected at a time.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies segmented control selection and disabled option behavior"
+        }
+      ]
+    },
+    "activation-updates-the-selection-once": {
+      "kind": "shared",
+      "description": "One activation changes the selection, and reports it, once.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies segmented control selection and disabled option behavior"
+        }
+      ]
+    },
+    "disabled-segment-prevents-selection": {
+      "kind": "shared",
+      "description": "A disabled segment cannot become the selection.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies segmented control selection and disabled option behavior"
+        }
+      ]
+    },
+    "exposes-each-segment-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads a name for every segment.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies segmented control selection and disabled option behavior"
+        }
+      ]
+    },
+    "exposes-selected-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads which segment is selected.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies segmented control selection and disabled option behavior"
+        }
+      ]
+    },
+    "preserves-single-selection-semantics": {
+      "kind": "accessibility",
+      "description": "It is announced as a set with one choice, so moving the selection is understood.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies segmented control selection and disabled option behavior"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

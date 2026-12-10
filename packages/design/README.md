@@ -73,7 +73,11 @@ cannot compute yet: shadows, lists and three control tokens that live only in CS
 `components/<name>/component.json` (`schema/component.schema.json`) holds what the component is and
 does, beside its look: its anatomy (every part with a role), its states (with `precedence`, the
 strongest first, and how each is drawn), its behaviour, the outcomes every renderer must prove, each
-with the tests that do, and its motion (or `"none"`). `pnpm generate:design` writes the contract's
+with the tests that do, and its motion: `"none"` where nothing animates, or `"deferred"` where it
+animates but its motion has not moved here yet (Phase 5 moves it). A component whose cross-renderer
+contract is kept per variant (Badge, Alert) lists those in `requiredVariants`. Phase 4 adds a spec
+for each of the 35 cross-renderer components; a spec does not need a recipe, and the checks that
+bind a spec to its recipe run once the recipe exists. `pnpm generate:design` writes the contract's
 `crossRenderer` block in `@atom63/ui-foundation` from it.
 
 `pnpm check:completeness` (`scripts/components.mjs`) fails where a spec and what it binds disagree:
@@ -84,7 +88,8 @@ with the tests that do, and its motion (or `"none"`). `pnpm generate:design` wri
   is the weaker state's;
 - a part the recipe or the web binding draws with no role;
 - an outcome with no behaviour, or a test that its file does not define;
-- motion of `"none"` on a stylesheet that animates, or a motion value the stylesheet does not draw.
+- motion of `"none"` on a stylesheet that animates, `"deferred"` on one that does not, or a motion
+  value the stylesheet does not draw (the recipe's output, or else the component's own stylesheet).
 
 ## Conformance matrix
 

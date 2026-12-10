@@ -1,0 +1,136 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "toggle",
+  "intent": "Select or deselect a compact option without leaving the current context.",
+  "anatomy": {
+    "root": {
+      "role": "The pressable button: it takes the whole hit area and carries the fill that says on, and the focus ring.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The label, an icon or both, in one row; it moves with the press.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "pressed", "on", "focus-visible", "hover", "off", "rest"],
+    "values": {
+      "rest": {
+        "description": "No pointer, focus or press on it.",
+        "drawn": "base"
+      },
+      "off": {
+        "description": "Not selected: the quiet look of its tone.",
+        "drawn": "base",
+        "required": true
+      },
+      "on": {
+        "description": "Selected: the fill of its tone, so the choice reads at a glance.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over it and it can be changed.",
+        "drawn": "recipe"
+      },
+      "pressed": {
+        "description": "A pointer or key is down on it; its content gives under the press.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "It has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "It cannot be changed; it is drawn quieter and keeps its selection.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "toggle": {
+      "description": "A click, a tap, Enter or Space selects it or clears it, once per activation.",
+      "states": ["rest", "off", "on", "hover", "pressed", "focus-visible"],
+      "outcomes": ["selected-state-is-visible", "activation-toggles-selection"]
+    },
+    "disable": {
+      "description": "A disabled toggle keeps its selection whatever the input.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-prevents-change"]
+    },
+    "name": {
+      "description": "It is a button with a pressed state to assistive technology, with a name.",
+      "outcomes": ["exposes-label", "announces-selected-state", "preserves-button-role"]
+    }
+  },
+  "outcomes": {
+    "selected-state-is-visible": {
+      "kind": "shared",
+      "description": "Selected and not selected look different, not only by colour hue.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies compact toggle selection and disabled activation outcomes"
+        }
+      ]
+    },
+    "activation-toggles-selection": {
+      "kind": "shared",
+      "description": "One activation selects it or clears it once.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies compact toggle selection and disabled activation outcomes"
+        }
+      ]
+    },
+    "disabled-prevents-change": {
+      "kind": "shared",
+      "description": "A disabled toggle does not change its selection.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies compact toggle selection and disabled activation outcomes"
+        }
+      ]
+    },
+    "exposes-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads its name, an icon-only toggle’s included.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies compact toggle selection and disabled activation outcomes"
+        }
+      ]
+    },
+    "announces-selected-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears whether it is pressed.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies compact toggle selection and disabled activation outcomes"
+        }
+      ]
+    },
+    "preserves-button-role": {
+      "kind": "accessibility",
+      "description": "It keeps the button role, so it is operated as a button.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies compact toggle selection and disabled activation outcomes"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

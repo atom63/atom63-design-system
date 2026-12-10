@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "input",
+  "intent": "Capture a single-line text value with visible focus and validation state.",
+  "anatomy": {
+    "control": {
+      "role": "The box around the text: it carries the fill, the border, the focus ring and the error border, and any add-ons beside the text.",
+      "presence": "always"
+    },
+    "root": {
+      "role": "The text field itself, transparent inside the box; it takes one line of text, the caret and the placeholder.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "invalid", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "No pointer or focus on it: the box of its variant and size.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over it and it can be edited; the border strengthens.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "It has focus for typing, shown by the focus ring on the box.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "It cannot be edited or focused; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "invalid": {
+        "description": "Its value failed validation: the box takes the error border, also while focused.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "edit": {
+      "description": "Typing, pasting and deleting change the single-line value while it is enabled; focus shows where the caret is.",
+      "states": ["rest", "hover", "focus-visible"],
+      "outcomes": ["value-remains-editable-when-enabled", "focus-is-visible", "exposes-value"]
+    },
+    "validate": {
+      "description": "An invalid value is drawn and announced as invalid.",
+      "states": ["invalid"],
+      "outcomes": ["invalid-state-is-announced", "announces-invalid"]
+    },
+    "disable": {
+      "description": "A disabled field cannot be focused or edited.",
+      "states": ["disabled"],
+      "outcomes": ["value-remains-editable-when-enabled"]
+    },
+    "name": {
+      "description": "It is announced with the name of its label.",
+      "outcomes": ["exposes-label"]
+    }
+  },
+  "outcomes": {
+    "value-remains-editable-when-enabled": {
+      "kind": "shared",
+      "description": "While enabled, the single-line value can be typed, changed and cleared; while disabled it cannot.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies input and textarea editing, focus, invalid, and disabled states"
+        }
+      ]
+    },
+    "focus-is-visible": {
+      "kind": "shared",
+      "description": "Where focus is shows on the box, not only by the caret.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies input and textarea editing, focus, invalid, and disabled states"
+        }
+      ]
+    },
+    "invalid-state-is-announced": {
+      "kind": "shared",
+      "description": "An invalid value is drawn as invalid, not only announced.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies input and textarea editing, focus, invalid, and disabled states"
+        }
+      ]
+    },
+    "exposes-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads its name from its label.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies input and textarea editing, focus, invalid, and disabled states"
+        }
+      ]
+    },
+    "exposes-value": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the value it holds.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies input and textarea editing, focus, invalid, and disabled states"
+        }
+      ]
+    },
+    "announces-invalid": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that the value is invalid.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies input and textarea editing, focus, invalid, and disabled states"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}
