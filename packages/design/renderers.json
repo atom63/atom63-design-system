@@ -34,6 +34,10 @@
         "badge": {
           "file": "packages/styles/src/recipe-cells/badge.browser.test.ts",
           "name": "Badge golden cells match Chromium"
+        },
+        "progress": {
+          "file": "packages/styles/src/recipe-cells/progress.browser.test.ts",
+          "name": "Progress golden cells match Chromium"
         }
       }
     },

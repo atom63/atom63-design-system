@@ -38,8 +38,8 @@
         "required": true
       },
       "complete": {
-        "description": "The operation is done: the track is full.",
-        "drawn": "recipe",
+        "description": "The operation is done: the track is full, drawn by the value alone.",
+        "drawn": "base",
         "required": true
       }
     }

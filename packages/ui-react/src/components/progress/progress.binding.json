@@ -1,0 +1,22 @@
+{
+  "$comment": "How the web renderer draws Progress's recipe (packages/design/components/progress/recipe.json): the root class, each part's selector, the attribute of each axis (the value tone on the value), the selectors of each state (the unknown amount on the indicator), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write progress.css.",
+  "recipe": "packages/design/components/progress/recipe.json",
+  "native": "progress.native.css",
+  "output": "progress.css",
+  "root": ".a63-Progress",
+  "slotPrefix": "--progress-",
+  "parts": {
+    "root": "",
+    "label": " .a63-Progress-label",
+    "track": " .a63-Progress-track",
+    "indicator": " .a63-Progress-indicator",
+    "value": " .a63-Progress-value"
+  },
+  "axes": {
+    "tone": "data-tone",
+    "valueTone": { "part": "value", "attribute": "data-tone" }
+  },
+  "states": {
+    "indeterminate": { "part": "indicator", "selectors": ["[data-indeterminate]"] }
+  }
+}

@@ -516,6 +516,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/progress.browser.test.ts › Progress golden cells match Chromium"
+        },
         "outcomes": {
           "label-identifies-operation": "tested",
           "determinate-value-is-exposed": "tested",
@@ -527,6 +531,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "label-identifies-operation": "untested",
           "determinate-value-is-exposed": "untested",

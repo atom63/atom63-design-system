@@ -393,6 +393,48 @@ const COMPONENTS = {
       return out
     },
   },
+  progress: {
+    contract: 'packages/ui-foundation/contracts/components/progress.json',
+    markup({ tone, valueTone, state }) {
+      const indicator =
+        state === 'indeterminate'
+          ? 'data-indeterminate=""'
+          : `data-${state}="" style="width:${state === 'complete' ? 100 : 42}%"`
+      return `<div class="a63-Progress" data-slot="progress" data-tone="${tone}" role="progressbar"><span class="a63-Progress-label" data-slot="progress-label">Uploading</span><div class="a63-Progress-track" data-slot="progress-track"><div class="a63-Progress-indicator" data-slot="progress-indicator" ${indicator}></div></div><span class="a63-Progress-value" data-slot="progress-value" data-tone="${valueTone}">42%</span></div>`
+    },
+    parts: [
+      ['.a63-Progress', null],
+      ['.a63-Progress-label', null],
+      ['.a63-Progress-track', null],
+      ['.a63-Progress-indicator', null],
+      ['.a63-Progress-value', null],
+    ],
+    forced: {},
+    /**
+     * Every tone and value tone in every state, and every state under reduced motion and forced
+     * colours; in every look.
+     */
+    cases(lists) {
+      const states = ['progressing', 'indeterminate', 'complete']
+      const list = []
+      for (const tone of lists.tones)
+        for (const valueTone of lists.valueTones)
+          for (const state of states) list.push({ tone, valueTone, state })
+      for (const media of Object.keys(MEDIA))
+        for (const tone of lists.tones)
+          for (const state of states) list.push({ tone, valueTone: 'neutral', state, media })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const state of states)
+          out.push({ tone: 'accent', valueTone: 'neutral', state, ...look })
+      return out
+    },
+  },
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {
@@ -438,12 +480,36 @@ function page(root, component, cases) {
 </style></head><body>${rows.join('\n')}</body></html>`
 }
 
-async function measure(browser, root, component, cases) {
+/** The media a case's `media` names, emulated for the whole page it is drawn on. */
+const MEDIA = {
+  'reduced-motion': { reducedMotion: 'reduce' },
+  'forced-colors': { forcedColors: 'active' },
+}
+
+/** Measures every case, each group of cases with the same `media` on a page of its own. */
+async function measureAll(browser, root, component, cases) {
+  const out = Array.from({ length: cases.length })
+  for (const media of new Set(cases.map(c => c.media ?? null))) {
+    const indices = [...cases.keys()].filter(index => (cases[index].media ?? null) === media)
+    const styles = await measure(
+      browser,
+      root,
+      component,
+      indices.map(index => cases[index]),
+      media
+    )
+    indices.forEach((index, at) => (out[index] = styles[at]))
+  }
+  return out
+}
+
+async function measure(browser, root, component, cases, media) {
   const dir = mkdtempSync(path.join(tmpdir(), 'a63-computed-'))
   const file = path.join(dir, 'index.html')
   writeFileSync(file, page(root, component, cases))
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 } })
   const tab = await context.newPage()
+  if (media) await tab.emulateMedia(MEDIA[media])
   await tab.goto(`file://${file}`, { waitUntil: 'load' })
   await tab.evaluate(async () => {
     await document.fonts.ready
@@ -521,8 +587,8 @@ async function main() {
   let differences = []
   try {
     const [before, after] = [
-      await measure(browser, worktree, component, cases),
-      await measure(browser, repoRoot, component, cases),
+      await measureAll(browser, worktree, component, cases),
+      await measureAll(browser, repoRoot, component, cases),
     ]
     cases.forEach((c, index) => {
       for (const part of new Set([...Object.keys(before[index]), ...Object.keys(after[index])])) {
