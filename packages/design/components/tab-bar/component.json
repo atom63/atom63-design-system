@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "tab-bar",
+  "intent": "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.",
+  "anatomy": {
+    "root": {
+      "role": "The bar at the bottom of the screen, over the content.",
+      "presence": "always"
+    },
+    "list": {
+      "role": "The row of destinations, spread across the bar.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One destination: a link to a section.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The destination’s icon, filled while it is current.",
+      "presence": "always"
+    },
+    "badge": {
+      "role": "A count of waiting items on a destination, hidden at zero.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "The destination’s name under its icon.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["current", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "A destination that is not current.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a destination.",
+        "drawn": "recipe"
+      },
+      "current": {
+        "description": "The section on screen: its icon and label take the accent.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "A destination has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "navigate": {
+      "description": "Activating a destination goes to its section, which becomes the current one.",
+      "states": ["rest", "hover", "focus-visible", "current"],
+      "outcomes": ["one-destination-is-current", "exposes-the-current-destination"]
+    },
+    "count": {
+      "description": "A destination with waiting items shows their count; a count of zero shows nothing.",
+      "outcomes": [
+        "a-badge-shows-a-count-on-its-destination",
+        "a-zero-count-draws-no-badge",
+        "reads-the-badge-with-its-destination"
+      ]
+    },
+    "name": {
+      "description": "Each destination is announced with its name.",
+      "outcomes": ["names-each-destination"]
+    }
+  },
+  "outcomes": {
+    "one-destination-is-current": {
+      "kind": "shared",
+      "description": "Exactly one destination is current.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the tab bar marks one current destination and reads its badge"
+        }
+      ]
+    },
+    "a-badge-shows-a-count-on-its-destination": {
+      "kind": "shared",
+      "description": "A count shows on the destination it belongs to.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the tab bar marks one current destination and reads its badge"
+        }
+      ]
+    },
+    "a-zero-count-draws-no-badge": {
+      "kind": "shared",
+      "description": "A count of zero draws no badge.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the tab bar marks one current destination and reads its badge"
+        }
+      ]
+    },
+    "names-each-destination": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads each destination’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the tab bar marks one current destination and reads its badge"
+        }
+      ]
+    },
+    "exposes-the-current-destination": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears which destination is current.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the tab bar marks one current destination and reads its badge"
+        }
+      ]
+    },
+    "reads-the-badge-with-its-destination": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the count with its destination’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the tab bar marks one current destination and reads its badge"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

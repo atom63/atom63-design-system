@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "carousel",
+  "intent": "Show which slide of a paged carousel is current, and go to a slide by choosing its dot.",
+  "anatomy": {
+    "root": {
+      "role": "The carousel: the slides, the controls and the current position.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The scrolling row of slides.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One slide.",
+      "presence": "always"
+    },
+    "previous": {
+      "role": "The button that goes to the previous slide.",
+      "presence": "optional"
+    },
+    "next": {
+      "role": "The button that goes to the next slide.",
+      "presence": "optional"
+    },
+    "cursor": {
+      "role": "The label that follows the pointer over the slides, such as an arrow.",
+      "presence": "state",
+      "states": ["cursor-active"]
+    },
+    "dots": {
+      "role": "The row of dots, one per slide.",
+      "presence": "optional"
+    },
+    "dot": {
+      "role": "One dot, which goes to its slide and marks it while current.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "focus-visible", "cursor-active", "hover", "can-scroll", "rest"],
+    "values": {
+      "rest": {
+        "description": "The current slide shows and its dot is marked.",
+        "drawn": "base",
+        "required": true
+      },
+      "can-scroll": {
+        "description": "There are slides beyond the edge; the previous or next button can be used.",
+        "drawn": "recipe"
+      },
+      "hover": {
+        "description": "A pointer is over a control.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A control has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "A previous or next button at the end of the slides, drawn quieter.",
+        "drawn": "recipe"
+      },
+      "cursor-active": {
+        "description": "The pointer label shows over the slides.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "page": {
+      "description": "Choosing a dot, or previous and next, scrolls to that slide; the dot of the current slide is marked.",
+      "states": ["rest", "can-scroll", "hover", "focus-visible", "disabled", "cursor-active"],
+      "outcomes": [
+        "one-dot-per-slide",
+        "current-slide-is-marked",
+        "choosing-a-dot-shows-its-slide",
+        "names-the-indicator",
+        "exposes-the-current-position"
+      ]
+    }
+  },
+  "outcomes": {
+    "one-dot-per-slide": {
+      "kind": "shared",
+      "description": "There is one dot for each slide.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies carousel dots mark the current slide and go to a chosen one"
+        }
+      ]
+    },
+    "current-slide-is-marked": {
+      "kind": "shared",
+      "description": "The current slide’s dot is marked.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies carousel dots mark the current slide and go to a chosen one"
+        }
+      ]
+    },
+    "choosing-a-dot-shows-its-slide": {
+      "kind": "shared",
+      "description": "Choosing a dot shows its slide.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies carousel dots mark the current slide and go to a chosen one"
+        }
+      ]
+    },
+    "names-the-indicator": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads a name for the dots and for each dot.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies carousel dots mark the current slide and go to a chosen one"
+        }
+      ]
+    },
+    "exposes-the-current-position": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears which slide is current.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies carousel dots mark the current slide and go to a chosen one"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

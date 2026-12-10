@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "field",
+  "intent": "Associate a control with its label, supporting description, and validation feedback.",
+  "anatomy": {
+    "set": {
+      "role": "A fieldset that groups related fields under one legend.",
+      "presence": "optional"
+    },
+    "legend": {
+      "role": "The name of a set of fields.",
+      "presence": "optional"
+    },
+    "group": {
+      "role": "A stack of fields inside a set, spaced as one group.",
+      "presence": "optional"
+    },
+    "root": {
+      "role": "One field: its label, its control and the text about it, laid out in a column or a row.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The column that holds the label and description beside a control in a row layout.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "The control’s visible name, tied to the control so a click on it focuses the control.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "A heading-weight label for a field whose control is not a text input, such as a choice card.",
+      "presence": "optional"
+    },
+    "description": {
+      "role": "Help text about what to enter, read with the control.",
+      "presence": "optional"
+    },
+    "separator": {
+      "role": "A rule between fields or groups.",
+      "presence": "optional"
+    },
+    "separator-content": {
+      "role": "Text set into a separator, such as “or”.",
+      "presence": "optional"
+    },
+    "error": {
+      "role": "The validation message, shown and announced when the value is invalid.",
+      "presence": "state",
+      "states": ["invalid"]
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "invalid", "rest"],
+    "values": {
+      "rest": {
+        "description": "A field whose value is valid, or not yet checked.",
+        "drawn": "base",
+        "required": true
+      },
+      "invalid": {
+        "description": "Its value failed validation: the error shows under the control and the label takes the error colour.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "Its control cannot be used; the label and description are drawn quieter with it.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "label": {
+      "description": "The label names the control and the description explains it, both read with the control.",
+      "states": ["rest", "disabled"],
+      "outcomes": [
+        "label-identifies-control",
+        "description-explains-input",
+        "associates-label",
+        "associates-description"
+      ]
+    },
+    "validate": {
+      "description": "An invalid value shows its error with the field and announces it.",
+      "states": ["invalid"],
+      "outcomes": ["invalid-state-exposes-error", "announces-error"]
+    }
+  },
+  "outcomes": {
+    "label-identifies-control": {
+      "kind": "shared",
+      "description": "The visible label is the control’s name, and activating it focuses the control.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies field label, description, disabled, and error relationships"
+        }
+      ]
+    },
+    "description-explains-input": {
+      "kind": "shared",
+      "description": "The description sits with the control it explains.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies field label, description, disabled, and error relationships"
+        }
+      ]
+    },
+    "invalid-state-exposes-error": {
+      "kind": "shared",
+      "description": "An invalid field shows its error message beside the control.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies field label, description, disabled, and error relationships"
+        }
+      ]
+    },
+    "associates-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the label as the control’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies field label, description, disabled, and error relationships"
+        }
+      ]
+    },
+    "associates-description": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the description as the control’s description.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies field label, description, disabled, and error relationships"
+        }
+      ]
+    },
+    "announces-error": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the error with the control and hears that it is invalid.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies field label, description, disabled, and error relationships"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

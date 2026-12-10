@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "alert",
+  "intent": "Communicate persistent semantic feedback and an optional recovery action.",
+  "requiredVariants": ["info", "success", "warning", "error"],
+  "anatomy": {
+    "root": {
+      "role": "The box: its fill and border in the tone’s colours, laid out as icon, text and action.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The tone’s icon at the start.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "What happened, in a few words.",
+      "presence": "optional"
+    },
+    "description": {
+      "role": "More about it, and what to do.",
+      "presence": "optional"
+    },
+    "action": {
+      "role": "A recovery action at the end, such as “Retry”.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The alert as it stays on the page, in its tone.",
+        "drawn": "base"
+      }
+    }
+  },
+  "behavior": {
+    "inform": {
+      "description": "It states its tone in words and an icon as well as colour, stays readable, and its action sits beside the message rather than over it.",
+      "states": ["rest"],
+      "outcomes": [
+        "tone-is-not-conveyed-by-color-alone",
+        "message-remains-readable",
+        "action-does-not-obscure-status",
+        "announces-semantic-tone",
+        "text-does-not-rely-on-color"
+      ]
+    }
+  },
+  "outcomes": {
+    "tone-is-not-conveyed-by-color-alone": {
+      "kind": "shared",
+      "description": "The tone shows in an icon or words as well as colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies every alert tone keeps text and live-region semantics"
+        }
+      ]
+    },
+    "message-remains-readable": {
+      "kind": "shared",
+      "description": "The title and description stay readable in every tone.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies every alert tone keeps text and live-region semantics"
+        }
+      ]
+    },
+    "action-does-not-obscure-status": {
+      "kind": "shared",
+      "description": "The action does not cover or replace the message.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies every alert tone keeps text and live-region semantics"
+        }
+      ]
+    },
+    "announces-semantic-tone": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears the alert and its tone, as a status or an alert.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies every alert tone keeps text and live-region semantics"
+        }
+      ]
+    },
+    "text-does-not-rely-on-color": {
+      "kind": "accessibility",
+      "description": "Assistive technology gets the meaning from the text, not the colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies every alert tone keeps text and live-region semantics"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

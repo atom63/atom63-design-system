@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "item",
+  "intent": "Group related rows on one inset surface with a divider between rows, as in a grouped settings list.",
+  "anatomy": {
+    "group": {
+      "role": "The inset surface that holds the rows, with dividers between them.",
+      "presence": "always"
+    },
+    "group-label": {
+      "role": "The group’s heading above the surface.",
+      "presence": "optional"
+    },
+    "group-description": {
+      "role": "A note under the surface about the group.",
+      "presence": "optional"
+    },
+    "root": {
+      "role": "One row, a link or button when it acts.",
+      "presence": "always"
+    },
+    "media": {
+      "role": "An icon, avatar or picture at the row’s start.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The column of the row’s text.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "The row’s name.",
+      "presence": "always"
+    },
+    "meta": {
+      "role": "A value or note beside the title, such as a count.",
+      "presence": "optional"
+    },
+    "description": {
+      "role": "Text under the title.",
+      "presence": "optional"
+    },
+    "actions": {
+      "role": "Controls at the row’s end, such as a switch or a chevron.",
+      "presence": "optional"
+    },
+    "header": {
+      "role": "A row of its own above the content, inside the row.",
+      "presence": "optional"
+    },
+    "footer": {
+      "role": "A row of its own below the content, inside the row.",
+      "presence": "optional"
+    },
+    "separator": {
+      "role": "The divider between two rows, inset to the text.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["current", "selected", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "A row with no pointer, focus or selection on it.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a row that acts.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A row that acts has keyboard focus, shown by the focus ring inside the surface.",
+        "drawn": "recipe"
+      },
+      "selected": {
+        "description": "A row is part of a selection.",
+        "drawn": "recipe"
+      },
+      "current": {
+        "description": "A row is the current page or item.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "read": {
+      "description": "The rows read in order as one group; the dividers are drawn only.",
+      "states": ["rest", "hover", "focus-visible", "selected", "current"],
+      "outcomes": [
+        "rows-keep-reading-order",
+        "dividers-are-decorative",
+        "preserves-row-order",
+        "hides-dividers-from-assistive-technology"
+      ]
+    }
+  },
+  "outcomes": {
+    "rows-keep-reading-order": {
+      "kind": "shared",
+      "description": "Rows keep the order they are written in.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies inset item groups keep row order and decorative dividers"
+        }
+      ]
+    },
+    "dividers-are-decorative": {
+      "kind": "shared",
+      "description": "Dividers separate rows and carry no meaning.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies inset item groups keep row order and decorative dividers"
+        }
+      ]
+    },
+    "preserves-row-order": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the rows in their visual order.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies inset item groups keep row order and decorative dividers"
+        }
+      ]
+    },
+    "hides-dividers-from-assistive-technology": {
+      "kind": "accessibility",
+      "description": "Assistive technology does not read the dividers.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies inset item groups keep row order and decorative dividers"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

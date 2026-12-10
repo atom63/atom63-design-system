@@ -1,0 +1,236 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "select",
+  "intent": "Choose one value from a finite set while keeping the current selection visible.",
+  "anatomy": {
+    "root": {
+      "role": "The trigger: the button that shows the current value and opens the list.",
+      "presence": "always"
+    },
+    "value": {
+      "role": "The selected option’s text in the trigger, or the placeholder.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The chevron at the end of the trigger that says it opens a list.",
+      "presence": "always"
+    },
+    "positioner": {
+      "role": "Places the popup against the trigger and keeps it on screen.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "popup": {
+      "role": "The floating panel of options.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "surface": {
+      "role": "The popup’s backplate: its fill, border, radius and shadow.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "list": {
+      "role": "The scrolling list of options and groups.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "scroll-up-arrow": {
+      "role": "Scrolls a long list up, shown while there is more above.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "scroll-down-arrow": {
+      "role": "Scrolls a long list down, shown while there is more below.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "item": {
+      "role": "One option, which becomes the value when chosen.",
+      "presence": "always"
+    },
+    "item-indicator": {
+      "role": "The check beside the selected option.",
+      "presence": "state",
+      "states": ["selected-item"]
+    },
+    "item-text": {
+      "role": "An option’s text, which the trigger repeats once it is chosen.",
+      "presence": "always"
+    },
+    "group": {
+      "role": "A set of options under one label.",
+      "presence": "optional"
+    },
+    "group-label": {
+      "role": "The name of a group of options.",
+      "presence": "optional"
+    },
+    "separator": {
+      "role": "A rule between groups.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": [
+      "disabled",
+      "invalid",
+      "open",
+      "focus-visible",
+      "disabled-item",
+      "highlighted-item",
+      "selected-item",
+      "placeholder",
+      "closed"
+    ],
+    "values": {
+      "closed": {
+        "description": "The list is hidden; the trigger shows the value.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The list is showing, anchored to the trigger, with the selected option in view.",
+        "drawn": "structure",
+        "required": true
+      },
+      "placeholder": {
+        "description": "Nothing is selected yet: the trigger shows the placeholder, quieter than a value.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The trigger has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "The trigger cannot open; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "highlighted-item": {
+        "description": "An option under the pointer or the arrow keys, drawn with the highlight fill.",
+        "drawn": "recipe"
+      },
+      "selected-item": {
+        "description": "The option that is the value, marked with the check.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled-item": {
+        "description": "An option that cannot be chosen, drawn quieter and skipped by the keys.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "invalid": {
+        "description": "The value failed validation; the trigger takes the error border.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "A click, a tap, Enter, Space or an arrow key on the trigger opens the list on the current value; Escape or a click outside closes it.",
+      "states": ["closed", "open", "focus-visible"],
+      "outcomes": ["activation-reveals-available-options"]
+    },
+    "choose": {
+      "description": "Choosing an option makes it the value once, closes the list and shows it in the trigger.",
+      "states": ["open", "highlighted-item", "selected-item"],
+      "outcomes": [
+        "current-selection-remains-visible",
+        "choosing-an-option-updates-the-value-once",
+        "exposes-selected-value",
+        "preserves-single-selection-semantics"
+      ]
+    },
+    "disable": {
+      "description": "A disabled trigger does not open, and a disabled option cannot be chosen.",
+      "states": ["disabled", "disabled-item"],
+      "outcomes": ["disabled-controls-and-options-prevent-selection"]
+    },
+    "name": {
+      "description": "The trigger is announced with its label and value.",
+      "outcomes": ["exposes-label"]
+    }
+  },
+  "outcomes": {
+    "current-selection-remains-visible": {
+      "kind": "shared",
+      "description": "The trigger shows the selected value while the list is closed.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies select value, single selection, disabled option, and disabled trigger behavior"
+        }
+      ]
+    },
+    "activation-reveals-available-options": {
+      "kind": "shared",
+      "description": "Activating the trigger shows the options.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies select value, single selection, disabled option, and disabled trigger behavior"
+        }
+      ]
+    },
+    "choosing-an-option-updates-the-value-once": {
+      "kind": "shared",
+      "description": "Choosing an option changes the value, and reports it, once.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies select value, single selection, disabled option, and disabled trigger behavior"
+        }
+      ]
+    },
+    "disabled-controls-and-options-prevent-selection": {
+      "kind": "shared",
+      "description": "A disabled select or a disabled option cannot change the value.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies select value, single selection, disabled option, and disabled trigger behavior"
+        }
+      ]
+    },
+    "exposes-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the trigger’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies select value, single selection, disabled option, and disabled trigger behavior"
+        }
+      ]
+    },
+    "exposes-selected-value": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the selected value, and which option is selected in the list.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies select value, single selection, disabled option, and disabled trigger behavior"
+        }
+      ]
+    },
+    "preserves-single-selection-semantics": {
+      "kind": "accessibility",
+      "description": "It is announced as a list with one choice.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies select value, single selection, disabled option, and disabled trigger behavior"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "progress",
+  "intent": "Communicate an ongoing operation or measured completion.",
+  "anatomy": {
+    "root": {
+      "role": "The progress bar: it names the operation and holds its value.",
+      "presence": "always"
+    },
+    "label": {
+      "role": "What is in progress, such as “Uploading”.",
+      "presence": "optional"
+    },
+    "track": {
+      "role": "The rail of the whole operation.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The filled part of the track, up to the value, or a moving band while the value is unknown.",
+      "presence": "always"
+    },
+    "value": {
+      "role": "The value as text, such as 42%.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["complete", "progressing", "indeterminate"],
+    "values": {
+      "indeterminate": {
+        "description": "The amount done is unknown: a band moves along the track.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "progressing": {
+        "description": "The amount done is known: the track fills to it.",
+        "drawn": "base",
+        "required": true
+      },
+      "complete": {
+        "description": "The operation is done: the track is full.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "report": {
+      "description": "It names the operation and shows how much is done; when done, it says so.",
+      "states": ["indeterminate", "progressing", "complete"],
+      "outcomes": [
+        "label-identifies-operation",
+        "determinate-value-is-exposed",
+        "completion-is-distinguishable",
+        "exposes-label",
+        "announces-progress-value"
+      ]
+    }
+  },
+  "outcomes": {
+    "label-identifies-operation": {
+      "kind": "shared",
+      "description": "The label says what operation it measures.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies determinate progress label, value, and completion"
+        }
+      ]
+    },
+    "determinate-value-is-exposed": {
+      "kind": "shared",
+      "description": "A known value shows, in the bar and as a number where the caller asks.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies determinate progress label, value, and completion"
+        }
+      ]
+    },
+    "completion-is-distinguishable": {
+      "kind": "shared",
+      "description": "Complete looks different from nearly complete.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies determinate progress label, value, and completion"
+        }
+      ]
+    },
+    "exposes-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads its name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies determinate progress label, value, and completion"
+        }
+      ]
+    },
+    "announces-progress-value": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the value, or hears that it is unknown.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies determinate progress label, value, and completion"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

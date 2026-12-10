@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "page-title",
+  "intent": "Name the screen once, as its top-level heading, with a way back and the page actions in the bar; a large title gives way to a compact one as the page scrolls.",
+  "anatomy": {
+    "root": {
+      "role": "The page title: the bar and the large title under it.",
+      "presence": "always"
+    },
+    "bar": {
+      "role": "The top bar: the way back, the compact title and the actions.",
+      "presence": "always"
+    },
+    "leading": {
+      "role": "The bar’s start, for the back link.",
+      "presence": "optional"
+    },
+    "bar-title": {
+      "role": "The compact title in the bar, shown once the large one scrolls away.",
+      "presence": "state",
+      "states": ["collapsed"]
+    },
+    "trailing": {
+      "role": "The bar’s end, for the page actions.",
+      "presence": "optional"
+    },
+    "large": {
+      "role": "The large title block under the bar.",
+      "presence": "always"
+    },
+    "heading": {
+      "role": "The page’s one top-level heading.",
+      "presence": "always"
+    },
+    "meta": {
+      "role": "A line under the heading, such as a date or a count.",
+      "presence": "optional"
+    },
+    "back": {
+      "role": "The link back to the parent page, with its name.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["collapsed", "rest"],
+    "values": {
+      "rest": {
+        "description": "At the top of the page: the large title shows under the bar.",
+        "drawn": "base",
+        "required": true
+      },
+      "collapsed": {
+        "description": "Scrolled past the large title: the compact title shows in the bar.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "name": {
+      "description": "The page has one top-level heading, kept as the title moves from large to compact.",
+      "states": ["rest", "collapsed"],
+      "outcomes": ["title-is-the-page-heading", "exposes-one-page-heading"]
+    },
+    "back": {
+      "description": "The back link goes to the parent page and says where it goes.",
+      "outcomes": ["back-returns-to-the-parent", "names-the-back-control"]
+    },
+    "act": {
+      "description": "The page actions stay in the bar, in reach while the page scrolls.",
+      "states": ["collapsed"],
+      "outcomes": ["actions-stay-reachable-while-scrolled"]
+    }
+  },
+  "outcomes": {
+    "title-is-the-page-heading": {
+      "kind": "shared",
+      "description": "The title is the page’s heading, once.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the page title is the one page heading, with a named back link and reachable actions"
+        }
+      ]
+    },
+    "back-returns-to-the-parent": {
+      "kind": "shared",
+      "description": "The back link returns to the parent page.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the page title is the one page heading, with a named back link and reachable actions"
+        }
+      ]
+    },
+    "actions-stay-reachable-while-scrolled": {
+      "kind": "shared",
+      "description": "The page actions stay in reach while the page scrolls.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the page title is the one page heading, with a named back link and reachable actions"
+        }
+      ]
+    },
+    "exposes-one-page-heading": {
+      "kind": "accessibility",
+      "description": "Assistive technology finds one top-level heading on the page.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the page title is the one page heading, with a named back link and reachable actions"
+        }
+      ]
+    },
+    "names-the-back-control": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the back link’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies the page title is the one page heading, with a named back link and reachable actions"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

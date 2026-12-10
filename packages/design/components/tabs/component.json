@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "tabs",
+  "intent": "Switch between peer destinations or content views while keeping one selection active.",
+  "anatomy": {
+    "root": {
+      "role": "The tabs: the list and its panels, with the one selection.",
+      "presence": "always"
+    },
+    "list": {
+      "role": "The row of tabs.",
+      "presence": "always"
+    },
+    "tab": {
+      "role": "One tab, which shows its panel.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The mark under or behind the selected tab; it slides to the new one.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The panel of the selected tab.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "selected", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "A tab that is not selected, with no pointer or focus on it.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a tab that can be selected.",
+        "drawn": "recipe"
+      },
+      "selected": {
+        "description": "The tab whose panel shows: the indicator marks it and its label is at full contrast.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "A tab has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "A tab that cannot be selected, drawn quieter.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "select": {
+      "description": "Activating a tab, or an arrow key, selects it and shows its panel; the previous one hides.",
+      "states": ["rest", "hover", "focus-visible", "selected"],
+      "outcomes": [
+        "one-tab-is-selected-at-a-time",
+        "selection-reveals-the-associated-content",
+        "selected-tab-remains-visually-distinguishable",
+        "exposes-selected-state",
+        "associates-selection-with-visible-content"
+      ]
+    },
+    "name": {
+      "description": "Each tab is announced with its name.",
+      "outcomes": ["exposes-tab-labels"]
+    }
+  },
+  "outcomes": {
+    "one-tab-is-selected-at-a-time": {
+      "kind": "shared",
+      "description": "Exactly one tab is selected at a time.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies tabs keep one selection associated with visible content"
+        }
+      ]
+    },
+    "selection-reveals-the-associated-content": {
+      "kind": "shared",
+      "description": "Selecting a tab shows its own panel.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies tabs keep one selection associated with visible content"
+        }
+      ]
+    },
+    "selected-tab-remains-visually-distinguishable": {
+      "kind": "shared",
+      "description": "The selected tab stays distinct while others are hovered or focused.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies tabs keep one selection associated with visible content"
+        }
+      ]
+    },
+    "exposes-tab-labels": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads each tab’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies tabs keep one selection associated with visible content"
+        }
+      ]
+    },
+    "exposes-selected-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads which tab is selected.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies tabs keep one selection associated with visible content"
+        }
+      ]
+    },
+    "associates-selection-with-visible-content": {
+      "kind": "accessibility",
+      "description": "Assistive technology ties each tab to its panel.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies tabs keep one selection associated with visible content"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

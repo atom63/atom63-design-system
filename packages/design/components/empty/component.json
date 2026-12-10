@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "empty",
+  "intent": "Explain absent or unavailable content and provide an appropriate recovery path.",
+  "anatomy": {
+    "root": {
+      "role": "The centred block that fills the empty space.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The icon, title and description.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "An icon or picture that sets the tone.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "What is missing, as the block’s heading.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "Why, and what to do about it.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The recovery actions, such as “Create” or “Retry”.",
+      "presence": "optional"
+    },
+    "error-detail": {
+      "role": "The technical detail of an error, folded away.",
+      "presence": "state",
+      "states": ["error"]
+    },
+    "error-toggle": {
+      "role": "The button that shows or hides the detail.",
+      "presence": "state",
+      "states": ["error"]
+    },
+    "error-box": {
+      "role": "The box around the detail.",
+      "presence": "state",
+      "states": ["expanded"]
+    },
+    "error-text": {
+      "role": "The detail’s text, in the mono face.",
+      "presence": "state",
+      "states": ["expanded"]
+    },
+    "error-copy": {
+      "role": "The button that copies the detail.",
+      "presence": "state",
+      "states": ["expanded"]
+    }
+  },
+  "states": {
+    "precedence": ["expanded", "collapsed", "error", "empty"],
+    "values": {
+      "empty": {
+        "description": "Nothing to show yet: the title says what is missing and an action can add it.",
+        "drawn": "base",
+        "required": true
+      },
+      "error": {
+        "description": "The content failed to load: the title says so, a recovery action is offered and the detail can be opened.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "collapsed": {
+        "description": "An error’s detail is folded away behind its toggle.",
+        "drawn": "structure",
+        "implies": ["error"]
+      },
+      "expanded": {
+        "description": "An error’s detail is open, with its copy button.",
+        "drawn": "structure",
+        "implies": ["error"]
+      }
+    }
+  },
+  "behavior": {
+    "explain": {
+      "description": "The heading says what is missing or what failed, the copy explains it, and a recovery action stays in reach; all in reading order.",
+      "states": ["empty", "error"],
+      "outcomes": [
+        "heading-explains-state",
+        "supporting-copy-provides-context",
+        "recovery-action-remains-available",
+        "exposes-heading",
+        "exposes-recovery-action",
+        "preserves-reading-order"
+      ]
+    },
+    "detail": {
+      "description": "The toggle opens and closes an error’s detail.",
+      "states": ["collapsed", "expanded"],
+      "outcomes": ["supporting-copy-provides-context"]
+    }
+  },
+  "outcomes": {
+    "heading-explains-state": {
+      "kind": "shared",
+      "description": "The heading says what is missing or what went wrong.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies empty state reading order, heading, and recovery action"
+        }
+      ]
+    },
+    "supporting-copy-provides-context": {
+      "kind": "shared",
+      "description": "The copy says why, and what can be done.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies empty state reading order, heading, and recovery action"
+        }
+      ]
+    },
+    "recovery-action-remains-available": {
+      "kind": "shared",
+      "description": "A way to recover stays in reach.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies empty state reading order, heading, and recovery action"
+        }
+      ]
+    },
+    "exposes-heading": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the title as a heading.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies empty state reading order, heading, and recovery action"
+        }
+      ]
+    },
+    "exposes-recovery-action": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the recovery action by name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies empty state reading order, heading, and recovery action"
+        }
+      ]
+    },
+    "preserves-reading-order": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the block in its visual order.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies empty state reading order, heading, and recovery action"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

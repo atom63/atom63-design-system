@@ -1,0 +1,182 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "dialog",
+  "intent": "Temporarily move the user into a focused modal task without losing the originating context.",
+  "anatomy": {
+    "root": {
+      "role": "The dialog: it holds whether it is open and ties the trigger to the popup.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The control that opens the dialog, and gets focus back when it closes.",
+      "presence": "optional"
+    },
+    "portal": {
+      "role": "Renders the dialog at the top of the page, above everything.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "backdrop": {
+      "role": "The scrim over the page that says the rest is out of reach.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "viewport": {
+      "role": "The layer that centres the popup and scrolls a tall one.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "popup": {
+      "role": "The modal panel: its fill, radius and shadow, which takes focus while open.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "close": {
+      "role": "A control that closes the dialog.",
+      "presence": "optional"
+    },
+    "close-button": {
+      "role": "The close icon button in the corner.",
+      "presence": "optional"
+    },
+    "header": {
+      "role": "The title and description at the top.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The dialog’s name, read when it opens.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "What the dialog is about, read with its name.",
+      "presence": "optional"
+    },
+    "panel": {
+      "role": "The body between the header and the footer, which scrolls when long.",
+      "presence": "optional"
+    },
+    "footer": {
+      "role": "The actions at the bottom.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["ending", "starting", "focus-visible", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Nothing shows; the page is in reach.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The popup shows over the backdrop and holds focus; the page behind is out of reach.",
+        "drawn": "structure",
+        "required": true
+      },
+      "starting": {
+        "description": "The popup and backdrop are entering.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "ending": {
+        "description": "The popup and backdrop are leaving, after a dismissal.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "focus-visible": {
+        "description": "A control in the dialog has keyboard focus, shown by its focus ring.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "Opening moves focus into the popup and puts the page behind out of reach.",
+      "states": ["open", "starting", "focus-visible"],
+      "outcomes": [
+        "opening-presents-a-modal-context",
+        "background-interaction-is-blocked-while-open",
+        "exposes-modal-title",
+        "keeps-assistive-focus-in-the-modal-context"
+      ]
+    },
+    "dismiss": {
+      "description": "Escape, a close control or a click on the backdrop closes it and returns focus to where it came from.",
+      "states": ["ending", "closed"],
+      "outcomes": [
+        "dismissal-returns-to-the-originating-context",
+        "restores-access-to-the-originating-control"
+      ]
+    }
+  },
+  "outcomes": {
+    "opening-presents-a-modal-context": {
+      "kind": "shared",
+      "description": "Opening shows the dialog as a modal context over the page.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies dialog modal context, accessible naming, dismissal, and focus restoration"
+        }
+      ]
+    },
+    "background-interaction-is-blocked-while-open": {
+      "kind": "shared",
+      "description": "While it is open, the page behind cannot be used.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies dialog modal context, accessible naming, dismissal, and focus restoration"
+        }
+      ]
+    },
+    "dismissal-returns-to-the-originating-context": {
+      "kind": "shared",
+      "description": "Closing returns to the context it opened from.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies dialog modal context, accessible naming, dismissal, and focus restoration"
+        }
+      ]
+    },
+    "exposes-modal-title": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads it as a modal dialog with its title.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies dialog modal context, accessible naming, dismissal, and focus restoration"
+        }
+      ]
+    },
+    "keeps-assistive-focus-in-the-modal-context": {
+      "kind": "accessibility",
+      "description": "Assistive technology stays inside the dialog while it is open.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies dialog modal context, accessible naming, dismissal, and focus restoration"
+        }
+      ]
+    },
+    "restores-access-to-the-originating-control": {
+      "kind": "accessibility",
+      "description": "Closing returns focus to the control that opened it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies dialog modal context, accessible naming, dismissal, and focus restoration"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

@@ -434,7 +434,7 @@ const verifiedEvidence = [
       'fallback-preserves-identity',
       'loading-does-not-expose-empty-image',
     ],
-    verifiedAccessibilityOutcomes: ['exposes-accessible-name', 'fallback-preserves-identity'],
+    verifiedAccessibilityOutcomes: ['exposes-accessible-name'],
     verifiesMotionRecipe: false,
   },
   {

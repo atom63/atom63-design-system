@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "message",
+  "intent": "Show one message between people as a bubble on its sender's side, joined to the messages around it from the same sender, with its time and delivery status.",
+  "anatomy": {
+    "list": {
+      "role": "The conversation: a named log of messages and events.",
+      "presence": "optional"
+    },
+    "root": {
+      "role": "One message, on its sender’s side, named after its sender.",
+      "presence": "always"
+    },
+    "avatar": {
+      "role": "The sender’s avatar beside an incoming message.",
+      "presence": "optional"
+    },
+    "bubble": {
+      "role": "The bubble: its fill and corners, joined to the messages around it from the same sender.",
+      "presence": "always"
+    },
+    "media": {
+      "role": "A picture or video in the bubble, above the text.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The message’s text.",
+      "presence": "optional"
+    },
+    "meta": {
+      "role": "The time and the delivery status.",
+      "presence": "optional"
+    },
+    "status": {
+      "role": "The delivery status icon of an outgoing message, with its name.",
+      "presence": "optional"
+    },
+    "event": {
+      "role": "A line between messages, such as a date or a missed call.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "A message as it sits in the conversation.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "converse": {
+      "description": "Each message sits on its sender’s side in its sender’s fill, joins the run around it, and names its sender and its delivery status.",
+      "states": ["rest"],
+      "outcomes": [
+        "direction-sets-side-and-fill",
+        "runs-join-at-shared-corners",
+        "status-is-named",
+        "names-the-sender",
+        "names-the-delivery-status"
+      ]
+    }
+  },
+  "outcomes": {
+    "direction-sets-side-and-fill": {
+      "kind": "shared",
+      "description": "Incoming and outgoing messages sit on their own sides in their own fills.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/message/message.test.tsx",
+          "name": "renders an incoming single message by default, named after its sender"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/message/message.test.tsx",
+          "name": "shows the avatar on incoming messages only"
+        }
+      ]
+    },
+    "runs-join-at-shared-corners": {
+      "kind": "shared",
+      "description": "Messages in a run from one sender join at the corners they share.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/message/message.test.tsx",
+          "name": "renders an incoming single message by default, named after its sender"
+        }
+      ]
+    },
+    "status-is-named": {
+      "kind": "shared",
+      "description": "The delivery status has a name, not only an icon.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/message/message.test.tsx",
+          "name": "names the delivery status and lets the host translate it"
+        }
+      ]
+    },
+    "names-the-sender": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads each message with its sender’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/message/message.test.tsx",
+          "name": "renders an incoming single message by default, named after its sender"
+        }
+      ]
+    },
+    "names-the-delivery-status": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the delivery status by name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/message/message.test.tsx",
+          "name": "names the delivery status and lets the host translate it"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

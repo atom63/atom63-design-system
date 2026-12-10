@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "destination-link",
+  "intent": "Move to an internal destination or open an external destination while making that distinction explicit.",
+  "anatomy": {
+    "root": {
+      "role": "The link: its text, which takes the press and the focus ring.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The arrow after an external link’s text that says it leaves the app.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "rest"],
+    "values": {
+      "rest": {
+        "description": "A link with no focus on it, internal or external.",
+        "drawn": "base",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "It has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "navigate": {
+      "description": "An internal link goes to its destination in the app; an external one opens it outside, and the two always look different.",
+      "states": ["rest", "focus-visible"],
+      "outcomes": [
+        "internal-destination-preserves-application-navigation",
+        "external-destination-uses-platform-external-navigation",
+        "destination-kind-remains-distinguishable",
+        "preserves-native-link-semantics"
+      ]
+    },
+    "name": {
+      "description": "It is announced with its text, and an external one says that it opens elsewhere.",
+      "outcomes": ["exposes-link-label", "announces-external-destination-behavior"]
+    }
+  },
+  "outcomes": {
+    "internal-destination-preserves-application-navigation": {
+      "kind": "shared",
+      "description": "An internal link navigates inside the app.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies internal and external destination semantics remain distinguishable"
+        }
+      ]
+    },
+    "external-destination-uses-platform-external-navigation": {
+      "kind": "shared",
+      "description": "An external link opens with the platform’s external navigation, in a new tab on the web.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies internal and external destination semantics remain distinguishable"
+        }
+      ]
+    },
+    "destination-kind-remains-distinguishable": {
+      "kind": "shared",
+      "description": "Internal and external links look different.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies internal and external destination semantics remain distinguishable"
+        }
+      ]
+    },
+    "exposes-link-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the link’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies internal and external destination semantics remain distinguishable"
+        }
+      ]
+    },
+    "announces-external-destination-behavior": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that an external link opens elsewhere.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies internal and external destination semantics remain distinguishable"
+        }
+      ]
+    },
+    "preserves-native-link-semantics": {
+      "kind": "accessibility",
+      "description": "It keeps the link role, so it is operated as a link.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies internal and external destination semantics remain distinguishable"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

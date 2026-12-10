@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "steps",
+  "intent": "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
+  "anatomy": {
+    "root": {
+      "role": "The ordered list of steps, named by the position of the current one.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One step, marked done, current or to do.",
+      "presence": "always"
+    },
+    "segment": {
+      "role": "The bar of a step in the compact variant.",
+      "presence": "optional"
+    },
+    "marker": {
+      "role": "The number or check of a step in the labelled variant.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "A step’s name.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The steps as they stand: done, current and to do.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "Every step’s state reads as text as well as by its look: done steps say so, and the current one is marked.",
+      "states": ["rest"],
+      "outcomes": ["content-remains-readable", "exposes-content-as-text"]
+    }
+  },
+  "outcomes": {
+    "content-remains-readable": {
+      "kind": "shared",
+      "description": "Which steps are done, current and to do reads without colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/steps/steps.test.tsx",
+          "name": "marks the current step and names done steps for screen readers"
+        }
+      ]
+    },
+    "exposes-content-as-text": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the steps, their states and where the task stands.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/steps/steps.test.tsx",
+          "name": "renders an ordered list with the contract defaults"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/steps/steps.test.tsx",
+          "name": "marks the current step and names done steps for screen readers"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}
