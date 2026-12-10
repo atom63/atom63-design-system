@@ -20,6 +20,7 @@
 @import './action.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/action.tokens.json# */
   :root {
     --a63-action-control-border-width: var(--a63-control-border-width);
     --a63-action-control-focus-ring-width: var(--a63-control-focus-ring-width);

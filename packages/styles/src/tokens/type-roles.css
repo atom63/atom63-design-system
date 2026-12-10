@@ -18,6 +18,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/type-roles.resolver.json#/sets/base */
   :root,
   [data-window-size],
   [data-a63-type-scale],

@@ -34,6 +34,7 @@
 @import './widget.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/widget.resolver.json#/sets/01-root */
   :root {
     --a63-widget-background-color: color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent);
     --a63-widget-background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
@@ -74,6 +75,7 @@
     --a63-weather-condition-color-strength: 100%;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/02-root-light-data-a63-mode-light */
   :root,
   .light,
   [data-a63-mode='light'] {
@@ -90,6 +92,7 @@
       0 32px 48px -18px color-mix(in oklch, black 30%, transparent);
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/03-is-dark-data-a63-mode-dark */
   :is(.dark, [data-a63-mode='dark']) {
     --a63-widget-media-shadow:
       0 0 0 1px color-mix(in oklch, white 10%, transparent),
@@ -104,6 +107,7 @@
       0 32px 48px -18px color-mix(in oklch, black 72%, transparent);
   }
 
+  /* source: src/contracts/widget.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
   [data-a63-surface] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
@@ -139,6 +143,7 @@
       );
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/04-data-widget-kind-weather-data-widget-kind-locati */
   [data-widget-kind='weather'],
   [data-widget-kind='location'][data-weather-tone] {
     --a63-widget-background-color: var(--a63-weather-background-color);
@@ -163,61 +168,73 @@
     );
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/05-data-weather-tone-clear-day */
   [data-weather-tone='clear-day'] {
     --a63-weather-condition-start: oklch(0.746 0.16 232.661) /* --color-sky-400 */;
     --a63-weather-condition-end: oklch(0.623 0.214 259.815) /* --color-blue-500 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/06-data-weather-tone-clear-night */
   [data-weather-tone='clear-night'] {
     --a63-weather-condition-start: oklch(0.398 0.195 277.366) /* --color-indigo-800 */;
     --a63-weather-condition-end: oklch(0.279 0.041 260.031) /* --color-slate-800 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/07-data-weather-tone-partly-cloudy-day */
   [data-weather-tone='partly-cloudy-day'] {
     --a63-weather-condition-start: oklch(0.828 0.111 230.318) /* --color-sky-300 */;
     --a63-weather-condition-end: oklch(0.707 0.165 254.624) /* --color-blue-400 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/08-data-weather-tone-partly-cloudy-night */
   [data-weather-tone='partly-cloudy-night'] {
     --a63-weather-condition-start: oklch(0.457 0.24 277.023) /* --color-indigo-700 */;
     --a63-weather-condition-end: oklch(0.372 0.044 257.287) /* --color-slate-700 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/09-data-weather-tone-overcast */
   [data-weather-tone='overcast'] {
     --a63-weather-condition-start: oklch(0.704 0.04 256.788) /* --color-slate-400 */;
     --a63-weather-condition-end: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/10-data-weather-tone-fog */
   [data-weather-tone='fog'] {
     --a63-weather-condition-start: oklch(0.707 0.022 261.325) /* --color-gray-400 */;
     --a63-weather-condition-end: oklch(0.551 0.027 264.364) /* --color-gray-500 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/11-data-weather-tone-rain */
   [data-weather-tone='rain'] {
     --a63-weather-condition-start: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
     --a63-weather-condition-end: oklch(0.546 0.245 262.881) /* --color-blue-600 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/12-data-weather-tone-snow */
   [data-weather-tone='snow'] {
     --a63-weather-condition-start: oklch(0.869 0.022 252.894) /* --color-slate-300 */;
     --a63-weather-condition-end: oklch(0.809 0.105 251.813) /* --color-blue-300 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/13-data-weather-tone-storm */
   [data-weather-tone='storm'] {
     --a63-weather-condition-start: oklch(0.446 0.043 257.281) /* --color-slate-600 */;
     --a63-weather-condition-end: oklch(0.279 0.041 260.031) /* --color-slate-800 */;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/14-where-light-data-a63-mode-light-data-weather-ton */
   :where(.light, [data-a63-mode='light']) [data-weather-tone] {
     --a63-weather-condition-mode-color: white;
     --a63-weather-condition-color-strength: 82%;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/15-where-dark-data-a63-mode-dark-data-weather-tone */
   :where(.dark, [data-a63-mode='dark']) [data-weather-tone] {
     --a63-weather-condition-mode-color: black;
     --a63-weather-condition-color-strength: 88%;
   }
 
+  /* source: src/contracts/widget.resolver.json#/sets/16-data-widget-kind-sticky-note-data-focused */
   [data-widget-kind='sticky-note'][data-focused] {
     --a63-widget-shadow: var(--a63-overlay-drag-shadow);
   }

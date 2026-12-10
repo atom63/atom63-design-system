@@ -21,6 +21,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/contracts/toggle.resolver.json#/sets/base */
   :root {
     --a63-toggle-border-width: var(--a63-segment-border-width);
     --a63-toggle-gap: var(--a63-control-gap);
@@ -32,6 +33,7 @@
     --a63-toggle-disabled-opacity: 0.56;
   }
 
+  /* source: src/contracts/toggle.resolver.json#/modifiers/mode/contexts/light */
   :root,
   .light,
   [data-a63-mode='light'] {
@@ -39,11 +41,13 @@
     --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
   }
 
+  /* source: src/contracts/toggle.resolver.json#/modifiers/mode/contexts/dark */
   :is(.dark, [data-a63-mode='dark']) {
     --a63-toggle-on-background: var(--a63-action-neutral);
     --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
   }
 
+  /* source: src/contracts/toggle.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
   [data-a63-surface] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */

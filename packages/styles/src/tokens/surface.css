@@ -9,6 +9,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/surface.resolver.json#/modifiers/surface/contexts/gray */
   :root,
   [data-a63-surface='gray'] {
     --surface-light-1: var(--color-surface-gray-light-1);
@@ -40,6 +41,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  /* source: src/tokens/surface.resolver.json#/modifiers/surface/contexts/mauve */
   [data-a63-surface='mauve'] {
     --surface-light-1: var(--color-surface-mauve-light-1);
     --surface-light-2: var(--color-surface-mauve-light-2);
@@ -68,6 +70,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  /* source: src/tokens/surface.resolver.json#/modifiers/surface/contexts/slate */
   [data-a63-surface='slate'] {
     --surface-light-1: var(--color-surface-slate-light-1);
     --surface-light-2: var(--color-surface-slate-light-2);
@@ -96,6 +99,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  /* source: src/tokens/surface.resolver.json#/modifiers/surface/contexts/sage */
   [data-a63-surface='sage'] {
     --surface-light-1: var(--color-surface-sage-light-1);
     --surface-light-2: var(--color-surface-sage-light-2);
@@ -124,6 +128,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  /* source: src/tokens/surface.resolver.json#/modifiers/surface/contexts/olive */
   [data-a63-surface='olive'] {
     --surface-light-1: var(--color-surface-olive-light-1);
     --surface-light-2: var(--color-surface-olive-light-2);
@@ -152,6 +157,7 @@
     --a63-media-surface: var(--surface-dark-2);
   }
 
+  /* source: src/tokens/surface.resolver.json#/modifiers/surface/contexts/sand */
   [data-a63-surface='sand'] {
     --surface-light-1: var(--color-surface-sand-light-1);
     --surface-light-2: var(--color-surface-sand-light-2);

@@ -10,6 +10,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/foundation/primitives.tokens.json# */
   :root {
     --color-brand-blue-50: rgba(239, 252, 255, 1);
     --color-brand-blue-100: rgba(221, 247, 255, 1);

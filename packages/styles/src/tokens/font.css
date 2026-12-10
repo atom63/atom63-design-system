@@ -11,6 +11,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/font.resolver.json#/sets/base */
   :root {
     --a63-font-app: var(--font-family-sans);
     /* Headline font role. Defaults to the app font; a page or a plate scope can set it to the serif stack while the UI stays sans. */
@@ -18,21 +19,25 @@
     --font-weight-medium: 500;
   }
 
+  /* source: src/tokens/font.resolver.json#/modifiers/font/contexts/sans */
   [data-a63-font='sans'] {
     --a63-font-app: var(--font-family-sans);
     --a63-font-display: var(--a63-font-app);
   }
 
+  /* source: src/tokens/font.resolver.json#/modifiers/font/contexts/serif */
   [data-a63-font='serif'] {
     --a63-font-app: var(--font-family-serif);
     --a63-font-display: var(--a63-font-app);
   }
 
+  /* source: src/tokens/font.resolver.json#/modifiers/font/contexts/mono */
   [data-a63-font='mono'] {
     --a63-font-app: var(--font-family-mono);
     --a63-font-display: var(--a63-font-app);
   }
 
+  /* source: src/tokens/font.resolver.json#/modifiers/font/contexts/pixel */
   [data-a63-font='pixel'] {
     --a63-font-app: var(--font-family-pixel);
     --a63-font-display: var(--a63-font-app);

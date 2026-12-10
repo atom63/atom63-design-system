@@ -45,6 +45,7 @@
 @import './environment.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/environment.resolver.json#/sets/01-root */
   :root {
     /* An extra multiplier recipes apply to control heights. It stays 1 in every density: density reaches sizes through --a63-space-unit, which the control heights are built on, so scaling them again would shrink controls twice. */
     --a63-density-scale: 1;
@@ -81,19 +82,23 @@
   }
 
   @media (max-width: 40rem) {
+    /* source: src/contracts/environment.resolver.json#/sets/03-media-max-width-40rem-root */
     :root {
       --a63-editable-font-size-min: 1rem;
     }
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/04-is-data-a63-density-compact-data-density-compact */
   :is([data-a63-density='compact'], [data-density='compact']) {
     --a63-space-unit: calc(var(--spacing-1) * 0.875);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/05-is-data-a63-density-comfortable-data-density-com */
   :is([data-a63-density='comfortable'], [data-density='comfortable']) {
     --a63-space-unit: var(--spacing-1);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/05a-density-scope */
   :is([data-a63-density], [data-density]) {
     --a63-space-1: var(--a63-space-unit);
     --a63-space-2: calc(var(--a63-space-unit) * 2);
@@ -136,6 +141,7 @@
   }
 
   @media (pointer: coarse) {
+    /* source: src/contracts/environment.resolver.json#/sets/06-media-pointer-coarse-root */
     :root {
       --a63-control-min-size: 2rem;
       --a63-control-min-size-lg: var(--a63-control-min-size);
@@ -147,6 +153,7 @@
     }
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/07-is-data-a63-input-touch-data-input-touch */
   :is([data-a63-input='touch'], [data-input='touch']) {
     --a63-control-min-size: 2rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);
@@ -157,6 +164,7 @@
     --a63-row-min-size: 2.75rem;
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat */
   :is(
     [data-a63-input='pointer'],
     [data-input='pointer'],
@@ -172,6 +180,7 @@
     --a63-row-min-size: var(--a63-control-min-size);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/08a-type-scope-control-font */
   :where([data-window-size], [data-a63-type-scale]) {
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: var(--typography-xs-font-size);
@@ -180,6 +189,7 @@
     --a63-control-font-size-xl: var(--typography-lg-font-size);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/09-is-data-a63-design-language-ios-data-design-lang */
   :is([data-a63-design-language='ios'], [data-design-language='ios']),
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
     :where(
@@ -218,6 +228,7 @@
     --a63-switch-thumb-size: 1.375rem;
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/09a-ios-control-font */
   :is([data-a63-design-language='ios'], [data-design-language='ios']),
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
     :where(
@@ -247,6 +258,7 @@
     --a63-control-font-size-xl: var(--typography-lg-font-size);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/09b-web-in-ios */
   :is([data-a63-design-language='ios'], [data-design-language='ios'])
     :where([data-a63-design-language='web'], [data-design-language='web']) {
     --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 6), 1px);
@@ -277,6 +289,7 @@
     --a63-switch-thumb-size: 1rem;
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone-type */
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] [data-window-size] {
     /* The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:
@@ -317,6 +330,7 @@
     --typography-11xl-line-height-unscaled: 60px;
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone */
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
   [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language]) {
@@ -350,6 +364,7 @@
     --a63-page-gutter: var(--a63-space-4);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone-control-font */
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
   [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]),
@@ -365,12 +380,14 @@
     --a63-control-font-size-secondary: var(--typography-sm-font-size);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone-radius */
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] [data-a63-radius] {
     /* The corner of a phone's grouped-list card (ItemGroup variant="inset"): the 2xl step (18px at defaults), after a 3x reference capture that fits a 19pt corner. Follows the radius axis. Declared only here; the Item recipe falls back to --radius-lg elsewhere. */
     --a63-inset-group-radius: var(--radius-2xl);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/11-control-font-readers */
   :where(
     [data-window-size],
     [data-a63-type-scale],
@@ -383,11 +400,13 @@
     --a63-menu-item-font-size: var(--a63-control-font-size-sm);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/12-design-language-readers */
   :where([data-a63-design-language], [data-design-language]) {
     --a63-choice-feedback-ease: var(--a63-control-feedback-ease);
     --a63-trigger-feedback-ease: var(--a63-control-feedback-ease);
   }
 
+  /* source: src/contracts/environment.resolver.json#/sets/13-switch-thumb-readers */
   :where(
     [data-a63-design-language],
     [data-design-language],

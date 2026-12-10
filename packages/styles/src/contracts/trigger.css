@@ -19,6 +19,7 @@
 @import './trigger.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
+  /* source: src/contracts/trigger.tokens.json# */
   :root {
     --a63-trigger-border-width: var(--a63-control-border-width);
     --a63-trigger-focus-ring-width: var(--a63-control-focus-ring-width);

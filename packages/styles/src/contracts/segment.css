@@ -48,6 +48,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/contracts/segment.tokens.json# */
   :root {
     /* ── Geometry (axis-independent, safe at :root) ──────────────────────── */
     --a63-segment-border-width: var(--a63-control-border-width);

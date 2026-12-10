@@ -13,6 +13,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/layer.tokens.json# */
   :root {
     --a63-layer-raised: var(--z-layer-raised);
     --a63-layer-sticky: var(--z-layer-sticky);

@@ -13,6 +13,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/brand-action.resolver.json#/sets/base */
   :root,
   [data-a63-brand] {
     /* Step 600, not 500: white text on every brand's 500 falls below WCAG AA's
@@ -40,6 +41,7 @@
     --a63-gradient-brand-subtle: linear-gradient(135deg, var(--a63-brand-50), var(--a63-brand-100));
   }
 
+  /* source: src/tokens/brand-action.resolver.json#/modifiers/brand/contexts/green */
   [data-a63-brand='green'] {
     /* Green is lighter than the other ramps: white on its 600 is about 4.2:1,
        so its primary action steps one shade further to reach AA. */
@@ -48,18 +50,21 @@
     --a63-brand-text: var(--a63-brand-700);
   }
 
+  /* source: src/tokens/brand-action.resolver.json#/modifiers/brand/contexts/orange */
   [data-a63-brand='orange'] {
     /* Orange keeps 600 for fills (white text is about 4.7:1), but its 600 as
        text on the lightly tinted Aqua page is just under 4.5:1. */
     --a63-brand-text: var(--a63-brand-700);
   }
 
+  /* source: src/tokens/brand-action.resolver.json#/modifiers/brand/contexts/pink */
   [data-a63-brand='pink'] {
     /* Pink keeps 600 for fills, but its 600 as text on the selected wash over
        the Aqua page sits at 4.5:1 exactly. */
     --a63-brand-text: var(--a63-brand-700);
   }
 
+  /* source: src/tokens/brand-action.resolver.json#/modifiers/brand/contexts/rose */
   [data-a63-brand='rose'] {
     /* Rose keeps 600 for fills, but its 600 as text on the selected wash is
        about 4.1–4.5:1 in light mode. */

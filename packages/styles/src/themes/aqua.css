@@ -20,6 +20,7 @@
 @import './aqua.native.css' layer(a63.themes);
 
 @layer a63.themes {
+  /* source: src/themes/aqua.resolver.json#/sets/01-data-a63-theme-aqua */
   [data-a63-theme='aqua'] {
     /* Theme-private helpers reused across contract knobs. */
     --aqua-overlay-drop:
@@ -111,6 +112,7 @@
     --a63-weather-text-shadow: 0 1px 2px color-mix(in oklch, black 42%, transparent);
   }
 
+  /* source: src/themes/aqua.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */
   [data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light']) {
     --a63-surface-page: color-mix(
       in oklab,
@@ -143,6 +145,7 @@
     --a63-menu-highlight-background: var(--a63-surface-control-hover);
   }
 
+  /* source: src/themes/aqua.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark */
   [data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark']) {
     --a63-surface-page: color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-brand-blue-500));
     --a63-surface-panel: color-mix(
@@ -191,6 +194,7 @@
       inset 0 3px 10px color-mix(in oklch, black 42%, transparent);
   }
 
+  /* source: src/themes/aqua.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-theme='aqua'],
   [data-a63-theme='aqua']
     :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not(
@@ -385,6 +389,7 @@
     --a63-widget-shadow: var(--aqua-overlay-drop);
   }
 
+  /* source: src/themes/aqua.resolver.json#/sets/04-data-a63-theme-aqua-radius-scope */
   [data-a63-theme='aqua']
     [data-a63-radius]:not(
       [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),

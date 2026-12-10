@@ -73,7 +73,9 @@ function declarationContexts(source, declarationIndexes) {
       const character = source[cursor]
 
       if (character === '{') {
-        stack.push(normalizeWhitespace(source.slice(statementStart, cursor)))
+        stack.push(
+          normalizeWhitespace(source.slice(statementStart, cursor).replace(SOURCE_MARK, ''))
+        )
         statementStart = cursor + 1
       } else if (character === '}') {
         stack.pop()
@@ -147,17 +149,44 @@ function extractAliases(value) {
   ].sort((left, right) => left.localeCompare(right))
 }
 
+// ADR 0010 provenance: build-css-from-dtcg.mjs writes `/* source: <file>#<pointer> */` before
+// every rule it generates; the marker survives comment stripping so each declaration can
+// take the source of the rule it sits in.
+const SOURCE_COMMENT = /\/\*\s*source:\s*(\S+)\s*\*\//g
+const SOURCE_MARK = /@@source\(([^)]+)\)@@/g
+const GENERATED = /^\/\*\s*\n\s*\* Generated from /
+
+/**
+ * The source of each declaration: the DTCG file and JSON pointer of the rule a generated file
+ * marks, or the hand-written file itself (a `*.native.css` value, listed in native-values.json).
+ */
+function sourcesOf(css, sourceFile, generated, matches) {
+  const marks = [...css.matchAll(SOURCE_MARK)]
+  return matches.map(match => {
+    if (!generated) return sourceFile
+    const mark = marks.filter(candidate => candidate.index < match.index).at(-1)
+    if (!mark) {
+      throw new Error(`${sourceFile}: ${match[1]} sits in a generated rule with no source comment`)
+    }
+    return `packages/styles/${mark[1]}`
+  })
+}
+
 function parseCssDeclarations(source, sourceFile, publicTier) {
-  const css = stripComments(source.replace(INLINED, 'inlined($1)'))
+  const generated = GENERATED.test(source)
+  const css = stripComments(
+    source.replace(INLINED, 'inlined($1)').replace(SOURCE_COMMENT, '@@source($1)@@')
+  )
   const declarationPattern = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);/g
   const matches = [...css.matchAll(declarationPattern)]
+  const sources = sourcesOf(css, sourceFile, generated, matches)
   const contexts = declarationContexts(
     css,
     matches.map(match => match.index)
   )
   const layer = inferLayer(sourceFile)
 
-  return matches.map(match => {
+  return matches.map((match, index) => {
     const cssVar = match[1]
     const aliases = extractAliases(match[2])
     const value = normalizeWhitespace(match[2].replace(INLINED_MARK, ''))
@@ -174,6 +203,7 @@ function parseCssDeclarations(source, sourceFile, publicTier) {
       type,
       value,
       sourceFile,
+      source: sources[index],
       layer,
       lifecycle: publicTier.has(cssVar) ? 'stable' : 'preview',
       tier: publicTier.has(cssVar) ? 'public' : 'internal',

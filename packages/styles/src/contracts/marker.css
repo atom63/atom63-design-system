@@ -18,6 +18,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/contracts/marker.tokens.json# */
   :root {
     /* `0 0 #0000` rather than `none`: recipes compose this into comma-separated
           box-shadow lists (e.g. `var(--a63-marker-shadow), <focus ring>`), and `none`

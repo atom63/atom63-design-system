@@ -18,31 +18,37 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
+  /* source: src/tokens/radius.resolver.json#/sets/base */
   :root {
     --a63-avatar-radius: 50%;
     --a63-radius-control: var(--radius-lg);
   }
 
+  /* source: src/tokens/radius.resolver.json#/modifiers/radius/contexts/none */
   [data-a63-radius='none'] {
     --a63-avatar-radius: 0;
     --radius-multiplier: 0;
   }
 
+  /* source: src/tokens/radius.resolver.json#/modifiers/radius/contexts/subtle */
   [data-a63-radius='subtle'] {
     --a63-avatar-radius: var(--radius-full);
     --radius-multiplier: 0.5;
   }
 
+  /* source: src/tokens/radius.resolver.json#/modifiers/radius/contexts/default */
   [data-a63-radius='default'] {
     --a63-avatar-radius: 50%;
     --radius-multiplier: 1;
   }
 
+  /* source: src/tokens/radius.resolver.json#/modifiers/radius/contexts/round */
   [data-a63-radius='round'] {
     --a63-avatar-radius: 50%;
     --radius-multiplier: 1.5;
   }
 
+  /* source: src/tokens/radius.resolver.json#/sets/radius-scope */
   [data-a63-radius] {
     --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
     --radius-2xs: calc(var(--corner-radius) * 0.2 * var(--radius-multiplier));
