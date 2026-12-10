@@ -16,6 +16,7 @@ import Ajv2020 from 'ajv/dist/2020.js'
 import * as prettier from 'prettier'
 
 import { parse, print } from '../lib/expression.mjs'
+import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
@@ -98,6 +99,9 @@ export async function render(target, data) {
  */
 export const derivationRoots = ['packages/styles/src']
 
+/** Where the trees' evaluated values go, per look (scripts/derivation-values.mjs). */
+export const valuesOutput = 'packages/design/generated/derivations.json'
+
 function* tokenSources(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name)
@@ -165,6 +169,19 @@ async function main() {
   }
   const derivations = derivationProblems()
   problems.push(...derivations.problems)
+  if (!derivations.problems.length) {
+    // ADR 0010 decision 3: each tree's value in every look, generated and checked like the rest.
+    const file = path.join(root, valuesOutput)
+    const next = renderDerivationTable(derivationTable())
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
+    if (current !== next) {
+      if (checkOnly) stale.push(`${valuesOutput} (from the derivation trees in ${derivationRoots})`)
+      else writeFileSync(file, next)
+    }
+  }
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`
@@ -179,8 +196,8 @@ async function main() {
   }
   console.log(
     checkOnly
-      ? `check:generated: ${targets.length} generated files match packages/design; ${derivations.count} derivation trees are valid.`
-      : `Generated ${targets.length} files from packages/design; ${derivations.count} derivation trees are valid.`
+      ? `check:generated: ${targets.length + 1} generated files match packages/design; ${derivations.count} derivation trees are valid.`
+      : `Generated ${targets.length + 1} files from packages/design; ${derivations.count} derivation trees are valid.`
   )
 }
 
