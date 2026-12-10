@@ -57,3 +57,9 @@ test('the cell table round-trips through its diffs', () => {
   assert.notEqual(hover.root['property:background-color'], rest.root['property:background-color'])
   assert.equal(hover.root['slot:height'], rest.root['slot:height'])
 })
+
+test('the cell table carries every token the recipe reads directly', () => {
+  const table = cellTable('button')
+  assert.ok('--a63-action-primary' in table.tokens)
+  for (const name of Object.keys(table.tokens)) assert.match(name, /^--[a-z]/)
+})
