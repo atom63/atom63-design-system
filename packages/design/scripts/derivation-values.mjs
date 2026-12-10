@@ -50,13 +50,15 @@ export function looks() {
   return list
 }
 
-/** The tokens a look holds as derivations, and a function that evaluates any token in it. */
-function evaluateLook(winners) {
-  const derived = [...winners]
-    .filter(([, w]) => w.meta && w.meta.tree !== undefined)
-    .map(([n]) => n)
+/**
+ * A function that evaluates any token a look sets, from the cascade's winners for that look:
+ * a derivation through its tree, an alias through its target, a literal as itself. It returns
+ * undefined for a token the look does not set, and throws `Unevaluable` where a native renderer
+ * could not compute the value either.
+ */
+export function tokenResolver(winners) {
   const memo = new Map()
-  const resolve = (name, stack) => {
+  const resolve = (name, stack = []) => {
     if (memo.has(name)) return memo.get(name)
     if (stack.includes(name)) throw new Unevaluable(`a cycle through --${name}`)
     const winner = winners.get(name)
@@ -81,6 +83,22 @@ function evaluateLook(winners) {
     memo.set(name, value)
     return value
   }
+  return resolve
+}
+
+/** The cascade's winners for every look, in `looks()` order. */
+export function lookWinners() {
+  const rules = sources.flatMap(([source, document]) => rulesOf(source, document))
+  const cascade = createCascade(rules, LAYER_ORDER)
+  return looks().map(look => ({ id: look.id, winners: cascade(rootState(look.state)) }))
+}
+
+/** The tokens a look holds as derivations, and a function that evaluates any token in it. */
+function evaluateLook(winners) {
+  const derived = [...winners]
+    .filter(([, w]) => w.meta && w.meta.tree !== undefined)
+    .map(([n]) => n)
+  const resolve = tokenResolver(winners)
   /** name → { source, value } or { source, error }, or undefined when the look does not set it. */
   const valueOf = name => {
     const winner = winners.get(name)
@@ -104,10 +122,8 @@ function evaluateLook(winners) {
  * value type).
  */
 export function derivationTable() {
-  const rules = sources.flatMap(([source, document]) => rulesOf(source, document))
-  const cascade = createCascade(rules, LAYER_ORDER)
-  const all = looks()
-  const perLook = all.map(look => evaluateLook(cascade(rootState(look.state))))
+  const all = lookWinners()
+  const perLook = all.map(look => evaluateLook(look.winners))
   // Every token that is a derivation in at least one look, evaluated in every look through
   // whichever declaration holds it there.
   const names = [...new Set(perLook.flatMap(look => look.derived))].sort()

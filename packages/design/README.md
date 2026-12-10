@@ -10,6 +10,7 @@ renderer's files are generated from them. Nothing generated is edited by hand.
 | `rubric/craft-rubric.json` | `schema/craft-rubric.schema.json` | `scripts/design-system/lib/craft-rubric.generated.mjs`: the craft rubric docs page, review and judge |
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
 | `components/button/component.json` | `schema/component.schema.json` | the `crossRenderer` block of `packages/ui-foundation/contracts/components/button.json` |
+| `components/button/recipe.json`, through `lib/recipe.mjs` | | `generated/button.cells.json`: the golden cells every renderer must draw |
 
 ## Derivation expressions
 
@@ -45,6 +46,25 @@ keyframes, forced-colors and reduced-motion blocks), with an `@recipe` line wher
 `pnpm generate:design` prints `<name>.css` from the three. Button is the first component here
 (ADR 0010, Phase 3); `pnpm compare:computed --component button` showed no computed-style
 difference from the hand-written stylesheet across every axis and state.
+
+## Recipe semantics and golden cells
+
+`lib/recipe.mjs` is a recipe's meaning without CSS, for a renderer that is not a browser. A rule
+applies to a part of a cell (`{ variant, size, shape, tone, states }`) when every axis it names lists
+the cell's value, the cell holds one of the states it names and none of its `except` states. Where
+two rules set the same slot or property, the one with more conditions wins (one per axis it names,
+one for naming a state); between equals, the later one. A part other than the root inherits the
+root's computed slots. The web prints each condition as one attribute or pseudo-class, so its
+cascade orders the rules the same way.
+
+`pnpm generate:design` runs that interpreter over the Button recipe and writes
+`generated/button.cells.json`. It holds 90 cells: every variant in every state, every size and
+shape, and the muted tone. Each cell is given in every theme, in light and dark. The base cell is
+listed in full, a cell at rest as what differs from the base, and a cell in a state as what differs
+from the same instance at rest (`cellIn()` expands one). `unevaluable` names what a native renderer
+cannot compute yet: shadows, lists and three control tokens that live only in CSS.
+`recipe-cells.browser.test.ts` in `@atom63/styles` fails when Chromium computes anything else from
+`button.css`. A native renderer checks itself against the same file.
 
 ## Component specs
 
