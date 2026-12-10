@@ -1,0 +1,20 @@
+{
+  "$comment": "How the web renderer draws Message's recipe (packages/design/components/message/recipe.json): the root class, each part's selector, the attribute of each axis, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write message.css.",
+  "recipe": "packages/design/components/message/recipe.json",
+  "native": "message.native.css",
+  "output": "message.css",
+  "root": ".a63-Message",
+  "slotPrefix": "--message-",
+  "parts": {
+    "root": "",
+    "avatar": " .a63-Message-avatar",
+    "bubble": " .a63-Message-bubble",
+    "content": " .a63-Message-content",
+    "meta": " .a63-Message-meta"
+  },
+  "axes": {
+    "direction": "data-direction",
+    "position": "data-position"
+  },
+  "states": {}
+}

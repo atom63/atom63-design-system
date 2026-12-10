@@ -94,7 +94,8 @@
             "column",
             "linear",
             "baseline",
-            "tabular-nums"
+            "tabular-nums",
+            "hidden"
           ]
         }
       }

@@ -489,6 +489,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/message.browser.test.ts › Message golden cells match Chromium"
+        },
         "outcomes": {
           "direction-sets-side-and-fill": "tested",
           "runs-join-at-shared-corners": "tested",
@@ -500,6 +504,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "direction-sets-side-and-fill": "untested",
           "runs-join-at-shared-corners": "untested",

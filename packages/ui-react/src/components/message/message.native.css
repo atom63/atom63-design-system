@@ -1,0 +1,161 @@
+/*
+ * Message structure: the layout of the list, the message and its parts, the tail, the media and
+ * the event row. The recipe (the bubble's fills for each direction, its corners joined along a
+ * run and squared for the tail, the avatar hidden inside a run, the meta's colour, and the
+ * spacing and type steps) is design data in packages/design/components/message/recipe.json;
+ * `pnpm generate:design` writes message.css from the two. Edit structure here and values there;
+ * never edit message.css. The tail is a pseudo-element masked into a curved point in the bubble's
+ * own fill and sized by the --message-tail-size slot; outgoing bubbles, and incoming ones with no
+ * avatar column, leave its width free on the sender's side, so the tail stays inside the thread's
+ * column. Corners are logical and the tail flips with the direction, so a thread mirrors in
+ * right-to-left scripts. MessageList and MessageEvent stay here whole: they are the rows around
+ * the messages, not a message.
+ */
+
+.a63-MessageList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--a63-space-1) / 2);
+  min-width: 0;
+}
+
+/* A new run starts with more room above it. */
+.a63-MessageList > [data-slot='message']:is([data-position='single'], [data-position='first']),
+.a63-MessageList > [data-slot='message-event'] {
+  margin-block-start: var(--a63-space-3);
+}
+
+.a63-MessageList > :first-child {
+  margin-block-start: 0;
+}
+
+.a63-Message {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.a63-Message[data-direction='outgoing'] {
+  flex-direction: row-reverse;
+  padding-inline-end: var(--message-tail-size);
+}
+
+.a63-Message[data-direction='incoming']:not(:has(> .a63-Message-avatar)) {
+  padding-inline-start: var(--message-tail-size);
+}
+
+.a63-Message-avatar {
+  display: flex;
+  flex: none;
+}
+
+.a63-Message-bubble {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  max-inline-size: min(85%, 32rem);
+  overflow-wrap: anywhere;
+}
+
+/* The tail: a curved point grows out of the squared corner, in the bubble's fill. The mask
+   carves a quarter ellipse out of the outer top, so the point meets the bubble's side. */
+.a63-Message:is([data-position='single'], [data-position='last']) .a63-Message-bubble::after {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: var(--message-tail-size);
+  block-size: calc(var(--message-tail-size) * 2.5);
+  background: inherit;
+  content: '';
+  mask-image: radial-gradient(
+    ellipse 100% 100% at var(--message-tail-origin) 0,
+    transparent 98%,
+    currentcolor 100%
+  );
+  pointer-events: none;
+}
+
+.a63-Message[data-direction='incoming'] .a63-Message-bubble::after {
+  --message-tail-origin: 0;
+
+  inset-inline-end: 100%;
+}
+
+.a63-Message[data-direction='outgoing'] .a63-Message-bubble::after {
+  --message-tail-origin: 100%;
+
+  inset-inline-start: 100%;
+}
+
+:where([dir='rtl']) .a63-Message[data-direction='incoming'] .a63-Message-bubble::after {
+  --message-tail-origin: 100%;
+}
+
+:where([dir='rtl']) .a63-Message[data-direction='outgoing'] .a63-Message-bubble::after {
+  --message-tail-origin: 0;
+}
+
+/* A message with media takes a set width, so a photo without intrinsic size still shows. */
+.a63-Message[data-media] .a63-Message-bubble {
+  inline-size: min(78%, 18rem);
+}
+
+.a63-Message-media {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.a63-Message-media:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.a63-Message-media > * {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.a63-Message-content {
+  white-space: pre-wrap;
+}
+
+/* The meta floats at the end of the last line, as in most messengers. */
+.a63-Message-meta {
+  display: inline-flex;
+  float: inline-end;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+.a63-Message-status {
+  display: inline-flex;
+}
+
+.a63-Message-status svg {
+  inline-size: var(--a63-control-icon-size-xs);
+  block-size: var(--a63-control-icon-size-xs);
+}
+
+.a63-MessageEvent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a63-space-1);
+  color: var(--a63-text-secondary);
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
+  text-align: center;
+}
+
+.a63-MessageEvent-icon {
+  display: inline-flex;
+}
+
+.a63-MessageEvent-icon svg {
+  inline-size: var(--a63-control-icon-size-xs);
+  block-size: var(--a63-control-icon-size-xs);
+}

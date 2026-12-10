@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "message",
+  "description": "How a Message looks for each direction and each place in a run: where a value is drawn straight onto a part, that property, and the slots it sets for the rest. The surface archetype: incoming bubbles on the muted surface in primary text, outgoing bubbles in the accent (--a63-message-outgoing-* default to the primary action, so a theme or a product can set them). A run of messages from one sender joins at its shared corners on the sender’s side with the small radius; single and last messages square their bottom corner on that side, where the tail grows, and only they show the avatar. The web renderer prints it as the rules of message.css; message.native.css holds the layout, the tail’s shape (a masked pseudo-element in the bubble’s own fill, drawn from the tail-size slot), the media and the list and event rows.",
+  "axes": ["direction", "position"],
+  "rules": [
+    {
+      "description": "The message: the bubble’s radius, the joined radius and the tail’s size; an item step to the avatar; the body type step.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "radius": {
+          "var": "--radius-2xl"
+        },
+        "joined-radius": {
+          "var": "--radius-sm"
+        },
+        "tail-size": {
+          "var": "--a63-space-1_5"
+        }
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "var": "--typography-base-line-height"
+        }
+      }
+    },
+    {
+      "description": "The bubble: the full radius on every corner until the run joins it. Each corner is its own property, so a run can change one.",
+      "part": "bubble",
+      "when": {},
+      "properties": {
+        "border-start-start-radius": {
+          "ref": "message.radius"
+        },
+        "border-start-end-radius": {
+          "ref": "message.radius"
+        },
+        "border-end-end-radius": {
+          "ref": "message.radius"
+        },
+        "border-end-start-radius": {
+          "ref": "message.radius"
+        }
+      }
+    },
+    {
+      "description": "The content: an item step above and below, a little more at the sides.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The meta: the time and status at the extra-small step, a tight step from the text above and an item step from the text before.",
+      "part": "meta",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "margin-block-start": {
+          "var": "--a63-space-1"
+        },
+        "margin-inline-start": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        }
+      }
+    },
+    {
+      "description": "Incoming: the muted surface in primary text, unless the product sets the incoming foreground.",
+      "part": "bubble",
+      "when": {
+        "direction": "incoming"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "color": {
+          "var": "--a63-message-incoming-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "Outgoing: the accent, the primary action unless the product sets its own.",
+      "part": "bubble",
+      "when": {
+        "direction": "outgoing"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-message-outgoing-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        },
+        "color": {
+          "var": "--a63-message-outgoing-foreground",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        }
+      }
+    },
+    {
+      "description": "Incoming meta: secondary text on the muted fill. Outgoing meta keeps the bubble’s own foreground for contrast on the accent.",
+      "part": "meta",
+      "when": {
+        "direction": "incoming"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Incoming, joined above (middle, last): the top corner on the sender’s side tightens.",
+      "part": "bubble",
+      "when": {
+        "direction": "incoming",
+        "position": ["middle", "last"]
+      },
+      "properties": {
+        "border-start-start-radius": {
+          "ref": "message.joined-radius"
+        }
+      }
+    },
+    {
+      "description": "Incoming, joined below (first, middle): the bottom corner on the sender’s side tightens.",
+      "part": "bubble",
+      "when": {
+        "direction": "incoming",
+        "position": ["first", "middle"]
+      },
+      "properties": {
+        "border-end-start-radius": {
+          "ref": "message.joined-radius"
+        }
+      }
+    },
+    {
+      "description": "Outgoing, joined above (middle, last): the top corner on the sender’s side tightens.",
+      "part": "bubble",
+      "when": {
+        "direction": "outgoing",
+        "position": ["middle", "last"]
+      },
+      "properties": {
+        "border-start-end-radius": {
+          "ref": "message.joined-radius"
+        }
+      }
+    },
+    {
+      "description": "Outgoing, joined below (first, middle): the bottom corner on the sender’s side tightens.",
+      "part": "bubble",
+      "when": {
+        "direction": "outgoing",
+        "position": ["first", "middle"]
+      },
+      "properties": {
+        "border-end-end-radius": {
+          "ref": "message.joined-radius"
+        }
+      }
+    },
+    {
+      "description": "Incoming, end of a run (single, last): the bottom corner on the sender’s side goes square for the tail.",
+      "part": "bubble",
+      "when": {
+        "direction": "incoming",
+        "position": ["single", "last"]
+      },
+      "properties": {
+        "border-end-start-radius": 0
+      }
+    },
+    {
+      "description": "Outgoing, end of a run (single, last): the bottom corner on the sender’s side goes square for the tail.",
+      "part": "bubble",
+      "when": {
+        "direction": "outgoing",
+        "position": ["single", "last"]
+      },
+      "properties": {
+        "border-end-end-radius": 0
+      }
+    },
+    {
+      "description": "Inside a run (first, middle): the avatar hides and keeps its column, so the bubbles line up.",
+      "part": "avatar",
+      "when": {
+        "position": ["first", "middle"]
+      },
+      "properties": {
+        "visibility": {
+          "keyword": "hidden"
+        }
+      }
+    }
+  ]
+}
