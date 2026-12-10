@@ -26,11 +26,13 @@
       },
       "disabled": {
         "description": "An interactive badge that cannot be activated, drawn quieter.",
-        "drawn": "recipe"
+        "drawn": "recipe",
+        "implies": ["interactive"]
       },
       "focus-visible": {
         "description": "An interactive badge has keyboard focus, shown by the focus ring.",
-        "drawn": "recipe"
+        "drawn": "recipe",
+        "implies": ["interactive"]
       }
     }
   },

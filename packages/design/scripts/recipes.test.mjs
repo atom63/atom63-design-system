@@ -4,7 +4,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { recipeProblems, renderRecipes, selectorOf } from './recipes.mjs'
+import { axisValues, recipeProblems, renderRecipes, selectorOf } from './recipes.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const button = JSON.parse(
@@ -94,4 +94,18 @@ test('a state the binding marks on a part goes on that part, and only that part 
     () => selectorOf({ when: { state: 'dragging' } }, slider),
     /drawn on part "thumb"; a rule on part "root" cannot test it/
   )
+})
+
+test('an axis takes its values from a plain, a `values` or a `concat` list of the contract', () => {
+  const lists = {
+    sizes: ['sm', 'md'],
+    solidVariants: { values: ['default', 'outline'], typed: false },
+    paletteVariants: { values: ['red'], typed: false },
+    variants: { concat: ['solidVariants', 'paletteVariants'] },
+    tones: { concat: ['solidVariants', 'missing'] },
+  }
+  assert.deepEqual(axisValues(lists, 'size'), ['sm', 'md'])
+  assert.deepEqual(axisValues(lists, 'variant'), ['default', 'outline', 'red'])
+  assert.equal(axisValues(lists, 'tone'), undefined)
+  assert.equal(axisValues(lists, 'shape'), undefined)
 })

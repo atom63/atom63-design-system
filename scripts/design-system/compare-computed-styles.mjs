@@ -326,6 +326,73 @@ const COMPONENTS = {
     },
   },
 
+  badge: {
+    contract: 'packages/ui-foundation/contracts/components/badge.json',
+    markup({ variant, size, state, dot }) {
+      const tag = state === 'rest' || state === 'aria-disabled' ? 'span' : 'button'
+      const attributes = [
+        'class="a63-Badge"',
+        'data-slot="badge"',
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        state === 'disabled' ? 'disabled' : '',
+        state === 'aria-disabled' ? 'aria-disabled="true"' : '',
+        tag === 'button' ? 'type="button"' : '',
+      ]
+      const dotMark = dot
+        ? `<span class="a63-Badge-dot" data-slot="badge-dot" ${dot === 'text' ? '' : `data-color="${dot}"`}></span>`
+        : ''
+      return `<${tag} ${attributes.filter(Boolean).join(' ')}>${dotMark}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg><span class="a63-Badge-label">Label</span></${tag}>`
+    },
+    parts: [
+      ['.a63-Badge', null],
+      ['.a63-Badge', '::after'],
+      ['.a63-Badge-label', null],
+      ['.a63-Badge svg', null],
+      ['.a63-Badge-dot', null],
+    ],
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * Every variant at rest, as a button, hovered, focused and disabled; every size at rest and
+     * as a button; a dot in the text colour and in each category hue; in every look.
+     */
+    cases(lists) {
+      const variants = [
+        ...lists.solidVariants.values,
+        ...lists.semanticVariants.values,
+        ...lists.paletteVariants.values,
+      ]
+      const list = []
+      for (const variant of variants)
+        for (const state of [
+          'rest',
+          'interactive',
+          'hover',
+          'focus-visible',
+          'disabled',
+          'aria-disabled',
+        ])
+          list.push({ variant, size: 'md', state, dot: null })
+      for (const size of lists.sizes)
+        for (const state of ['rest', 'interactive'])
+          list.push({ variant: 'default', size, state, dot: null })
+      for (const dot of ['text', ...lists.dotColors])
+        list.push({ variant: 'outline', size: 'md', state: 'rest', dot })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const state of ['rest', 'interactive', 'focus-visible'])
+          out.push({ variant: 'primary', size: 'md', state, dot: null, ...look })
+      return out
+    },
+  },
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {

@@ -1,0 +1,616 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "badge",
+  "description": "How Badge looks in each variant, at each size and in each state: the value of each slot and, where a value is drawn straight onto the badge, that property. A marker chip: its shape and keycap bevel come from the marker shadow and the control radius and font; each variant only recolours the fill, the text and the hairline. The web renderer prints it as the custom properties and rules of badge.css; badge.native.css holds the layout, the label truncation, the icons, the dot and its colours, the hover tint under a hover-capable pointer and the hit area.",
+  "axes": ["variant", "size"],
+  "rules": [
+    {
+      "description": "The default look: the high-emphasis neutral solid at md, with no hairline.",
+      "when": {},
+      "slots": {
+        "height": {
+          "dim": [1.25, "rem"]
+        },
+        "padding-inline": {
+          "dim": [0.4375, "rem"]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "bg": {
+          "var": "--a63-action-neutral"
+        },
+        "fg": {
+          "var": "--a63-action-neutral-foreground"
+        },
+        "border": {
+          "keyword": "transparent"
+        }
+      },
+      "properties": {
+        "height": {
+          "ref": "badge.height"
+        },
+        "min-width": {
+          "ref": "badge.height"
+        },
+        "padding-inline": {
+          "ref": "badge.padding-inline"
+        },
+        "border-color": {
+          "ref": "badge.border"
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        },
+        "background-color": {
+          "ref": "badge.bg"
+        },
+        "box-shadow": {
+          "var": "--a63-marker-shadow"
+        },
+        "color": {
+          "ref": "badge.fg"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "ref": "badge.font-size"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "sm: a 1rem chip, one pixel under the xs control text.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "height": {
+          "dim": [1, "rem"]
+        },
+        "padding-inline": {
+          "dim": [0.3125, "rem"]
+        },
+        "font-size": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-control-font-size-xs"
+              },
+              {
+                "dim": [1, "px"]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "lg: a 1.5rem chip, one pixel over the xs control text, so the ramp stays monotonic where xs and sm resolve equal.",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "height": {
+          "dim": [1.5, "rem"]
+        },
+        "padding-inline": {
+          "dim": [0.5, "rem"]
+        },
+        "font-size": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-control-font-size-xs"
+              },
+              {
+                "dim": [1, "px"]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "primary: the brand action fill.",
+      "when": {
+        "variant": "primary"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-action-primary"
+        },
+        "fg": {
+          "var": "--a63-action-primary-foreground"
+        }
+      }
+    },
+    {
+      "description": "secondary: the control surface.",
+      "when": {
+        "variant": "secondary"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-surface-control"
+        },
+        "fg": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "outline: no fill, a control hairline.",
+      "when": {
+        "variant": "outline"
+      },
+      "slots": {
+        "bg": {
+          "keyword": "transparent"
+        },
+        "fg": {
+          "var": "--a63-text-primary"
+        },
+        "border": {
+          "var": "--a63-border-control"
+        }
+      }
+    },
+    {
+      "description": "glass: a translucent control surface with a subtle hairline.",
+      "when": {
+        "variant": "glass"
+      },
+      "slots": {
+        "bg": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control"
+                },
+                "weight": {
+                  "dim": [70, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "fg": {
+          "var": "--a63-text-primary"
+        },
+        "border": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "muted: the muted surface and secondary text.",
+      "when": {
+        "variant": "muted"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-surface-muted"
+        },
+        "fg": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "accent: the hovered control surface.",
+      "when": {
+        "variant": "accent"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-surface-control-hover"
+        },
+        "fg": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "destructive: the danger action fill.",
+      "when": {
+        "variant": "destructive"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-action-danger"
+        },
+        "fg": {
+          "var": "--a63-action-danger-foreground"
+        }
+      }
+    },
+    {
+      "description": "error: the subtle danger tint.",
+      "when": {
+        "variant": "error"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-action-danger-subtle"
+        },
+        "fg": {
+          "var": "--a63-action-danger-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "info: the subtle info tint.",
+      "when": {
+        "variant": "info"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-status-info-subtle"
+        },
+        "fg": {
+          "var": "--a63-status-info-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "success: the subtle success tint.",
+      "when": {
+        "variant": "success"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-status-success-subtle"
+        },
+        "fg": {
+          "var": "--a63-status-success-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "warning: the subtle warning tint.",
+      "when": {
+        "variant": "warning"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-status-warning-subtle"
+        },
+        "fg": {
+          "var": "--a63-status-warning-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "red: the red category tint and its text.",
+      "when": {
+        "variant": "red"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-red-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-red-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "orange: the orange category tint and its text.",
+      "when": {
+        "variant": "orange"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-orange-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-orange-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "amber: the amber category tint and its text.",
+      "when": {
+        "variant": "amber"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-amber-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-amber-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "yellow: the yellow category tint and its text.",
+      "when": {
+        "variant": "yellow"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-yellow-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-yellow-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "lime: the lime category tint and its text.",
+      "when": {
+        "variant": "lime"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-lime-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-lime-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "green: the green category tint and its text.",
+      "when": {
+        "variant": "green"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-green-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-green-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "emerald: the emerald category tint and its text.",
+      "when": {
+        "variant": "emerald"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-emerald-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-emerald-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "teal: the teal category tint and its text.",
+      "when": {
+        "variant": "teal"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-teal-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-teal-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "cyan: the cyan category tint and its text.",
+      "when": {
+        "variant": "cyan"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-cyan-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-cyan-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "sky: the sky category tint and its text.",
+      "when": {
+        "variant": "sky"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-sky-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-sky-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "blue: the blue category tint and its text.",
+      "when": {
+        "variant": "blue"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-blue-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-blue-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "indigo: the indigo category tint and its text.",
+      "when": {
+        "variant": "indigo"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-indigo-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-indigo-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "violet: the violet category tint and its text.",
+      "when": {
+        "variant": "violet"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-violet-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-violet-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "purple: the purple category tint and its text.",
+      "when": {
+        "variant": "purple"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-purple-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-purple-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "fuchsia: the fuchsia category tint and its text.",
+      "when": {
+        "variant": "fuchsia"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-fuchsia-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-fuchsia-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "pink: the pink category tint and its text.",
+      "when": {
+        "variant": "pink"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-pink-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-pink-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "rose: the rose category tint and its text.",
+      "when": {
+        "variant": "rose"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-rose-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-rose-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "neutral: the neutral category tint and its text.",
+      "when": {
+        "variant": "neutral"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-category-neutral-subtle"
+        },
+        "fg": {
+          "var": "--a63-category-neutral-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "Interactive: a margin grows the space around the chip to the minimum target, without growing the chip.",
+      "when": {
+        "state": "interactive"
+      },
+      "properties": {
+        "margin": {
+          "fn": "max",
+          "args": [
+            {
+              "dim": [0, "px"]
+            },
+            {
+              "calc": {
+                "op": "/",
+                "args": [
+                  {
+                    "op": "-",
+                    "args": [
+                      {
+                        "var": "--a63-control-min-target"
+                      },
+                      {
+                        "ref": "badge.height"
+                      }
+                    ]
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Focus: the control focus ring as an outline.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-control-focus-ring-color",
+              "fallback": {
+                "var": "--a63-focus-ring"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Disabled: drawn quieter.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.64
+      }
+    }
+  ]
+}

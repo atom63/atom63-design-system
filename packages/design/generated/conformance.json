@@ -123,6 +123,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/badge.browser.test.ts › Badge golden cells match Chromium"
+        },
         "outcomes": {
           "label-remains-readable-without-color": "tested",
           "semantic-tone-retains-meaning": "tested",
@@ -132,6 +136,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "label-remains-readable-without-color": "untested",
           "semantic-tone-retains-meaning": "untested",

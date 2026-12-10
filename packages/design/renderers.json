@@ -30,6 +30,10 @@
         "skeleton": {
           "file": "packages/styles/src/recipe-cells/skeleton.browser.test.ts",
           "name": "Skeleton golden cells match Chromium"
+        },
+        "badge": {
+          "file": "packages/styles/src/recipe-cells/badge.browser.test.ts",
+          "name": "Badge golden cells match Chromium"
         }
       }
     },
