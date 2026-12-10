@@ -36,6 +36,210 @@
           "disabled-while-loading": "untested"
         }
       }
+    },
+    "input": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "value-remains-editable-when-enabled": "tested",
+          "focus-is-visible": "tested",
+          "invalid-state-is-announced": "tested",
+          "exposes-label": "tested",
+          "exposes-value": "tested",
+          "announces-invalid": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "value-remains-editable-when-enabled": "untested",
+          "focus-is-visible": "untested",
+          "invalid-state-is-announced": "untested",
+          "exposes-label": "untested",
+          "exposes-value": "untested",
+          "announces-invalid": "untested"
+        }
+      }
+    },
+    "radio": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "exactly-one-option-may-be-selected": "tested",
+          "activation-moves-selection-to-the-chosen-option": "tested",
+          "disabled-option-prevents-selection": "tested",
+          "exposes-group-label": "tested",
+          "exposes-option-labels-and-selected-state": "tested",
+          "preserves-single-selection-semantics": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "exactly-one-option-may-be-selected": "untested",
+          "activation-moves-selection-to-the-chosen-option": "untested",
+          "disabled-option-prevents-selection": "untested",
+          "exposes-group-label": "untested",
+          "exposes-option-labels-and-selected-state": "untested",
+          "preserves-single-selection-semantics": "untested"
+        }
+      }
+    },
+    "segmented-control": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "one-segment-is-selected-at-a-time": "tested",
+          "activation-updates-the-selection-once": "tested",
+          "disabled-segment-prevents-selection": "tested",
+          "exposes-each-segment-label": "tested",
+          "exposes-selected-state": "tested",
+          "preserves-single-selection-semantics": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "one-segment-is-selected-at-a-time": "untested",
+          "activation-updates-the-selection-once": "untested",
+          "disabled-segment-prevents-selection": "untested",
+          "exposes-each-segment-label": "untested",
+          "exposes-selected-state": "untested",
+          "preserves-single-selection-semantics": "untested"
+        }
+      }
+    },
+    "slider": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "value-remains-within-the-declared-range": "tested",
+          "interaction-updates-value-using-the-declared-step": "tested",
+          "disabled-control-prevents-value-change": "tested",
+          "exposes-label": "tested",
+          "exposes-current-value-and-range": "tested",
+          "supports-adjustable-actions": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "value-remains-within-the-declared-range": "untested",
+          "interaction-updates-value-using-the-declared-step": "untested",
+          "disabled-control-prevents-value-change": "untested",
+          "exposes-label": "untested",
+          "exposes-current-value-and-range": "untested",
+          "supports-adjustable-actions": "untested"
+        }
+      }
+    },
+    "switch": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "value-is-boolean": "tested",
+          "activation-toggles-value": "tested",
+          "disabled-prevents-change": "tested",
+          "exposes-label": "tested",
+          "exposes-boolean-value": "tested",
+          "preserves-native-control-role": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "value-is-boolean": "untested",
+          "activation-toggles-value": "untested",
+          "disabled-prevents-change": "untested",
+          "exposes-label": "untested",
+          "exposes-boolean-value": "untested",
+          "preserves-native-control-role": "untested"
+        }
+      }
+    },
+    "textarea": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "multi-line-value-remains-editable": "tested",
+          "focus-is-visible": "tested",
+          "invalid-state-is-announced": "tested",
+          "exposes-label": "tested",
+          "exposes-value": "tested",
+          "announces-invalid": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "multi-line-value-remains-editable": "untested",
+          "focus-is-visible": "untested",
+          "invalid-state-is-announced": "untested",
+          "exposes-label": "untested",
+          "exposes-value": "untested",
+          "announces-invalid": "untested"
+        }
+      }
+    },
+    "toggle": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "selected-state-is-visible": "tested",
+          "activation-toggles-selection": "tested",
+          "disabled-prevents-change": "tested",
+          "exposes-label": "tested",
+          "announces-selected-state": "tested",
+          "preserves-button-role": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "selected-state-is-visible": "untested",
+          "activation-toggles-selection": "untested",
+          "disabled-prevents-change": "untested",
+          "exposes-label": "untested",
+          "announces-selected-state": "untested",
+          "preserves-button-role": "untested"
+        }
+      }
+    },
+    "toggle-group": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "selection-state-is-visible": "tested",
+          "disabled-options-cannot-change-selection": "tested",
+          "exposes-selection": "tested",
+          "exposes-disabled-state": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "selection-state-is-visible": "untested",
+          "disabled-options-cannot-change-selection": "untested",
+          "exposes-selection": "untested",
+          "exposes-disabled-state": "untested"
+        }
+      }
     }
   }
 }

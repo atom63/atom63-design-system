@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "radio",
+  "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
+  "anatomy": {
+    "group": {
+      "role": "The group: it names the set, holds the one value and moves focus between options with arrow keys.",
+      "presence": "always"
+    },
+    "root": {
+      "role": "One option’s control: the circle that takes the press and the focus ring.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The dot inside the circle of the checked option.",
+      "presence": "state",
+      "states": ["checked"]
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "invalid", "focus-visible", "checked", "unchecked"],
+    "values": {
+      "unchecked": {
+        "description": "An option that is not the value: an empty circle.",
+        "drawn": "base",
+        "required": true
+      },
+      "checked": {
+        "description": "The option that is the value: the filled circle with its dot.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "An option has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "An option, or the whole group, cannot be chosen; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "invalid": {
+        "description": "The group’s value failed validation; the circles take the error border.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "choose": {
+      "description": "Activating an option, or an arrow key, makes it the value and clears the previous one.",
+      "states": ["unchecked", "checked", "focus-visible"],
+      "outcomes": [
+        "exactly-one-option-may-be-selected",
+        "activation-moves-selection-to-the-chosen-option",
+        "preserves-single-selection-semantics"
+      ]
+    },
+    "disable": {
+      "description": "A disabled option cannot become the value.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-option-prevents-selection"]
+    },
+    "name": {
+      "description": "The group and every option have names, and the value is announced.",
+      "outcomes": ["exposes-group-label", "exposes-option-labels-and-selected-state"]
+    }
+  },
+  "outcomes": {
+    "exactly-one-option-may-be-selected": {
+      "kind": "shared",
+      "description": "At most one option is checked at a time.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies radio group selection and disabled option behavior"
+        }
+      ]
+    },
+    "activation-moves-selection-to-the-chosen-option": {
+      "kind": "shared",
+      "description": "Activating an option checks it and unchecks the one before.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies radio group selection and disabled option behavior"
+        }
+      ]
+    },
+    "disabled-option-prevents-selection": {
+      "kind": "shared",
+      "description": "A disabled option cannot be checked.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies radio group selection and disabled option behavior"
+        }
+      ]
+    },
+    "exposes-group-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the group’s name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies radio group selection and disabled option behavior"
+        }
+      ]
+    },
+    "exposes-option-labels-and-selected-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads each option’s name and whether it is checked.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies radio group selection and disabled option behavior"
+        }
+      ]
+    },
+    "preserves-single-selection-semantics": {
+      "kind": "accessibility",
+      "description": "It is announced as a radio group, so one choice among many is understood.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies radio group selection and disabled option behavior"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

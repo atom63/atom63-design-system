@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "slider",
+  "intent": "Adjust a bounded numeric value through direct manipulation or assistive increment and decrement actions.",
+  "anatomy": {
+    "root": {
+      "role": "The slider: it holds the value, its range and its step, and names the control.",
+      "presence": "always"
+    },
+    "value": {
+      "role": "The value as text, where the caller shows it.",
+      "presence": "optional"
+    },
+    "control": {
+      "role": "The hit area around the track that takes pointer presses and drags.",
+      "presence": "always"
+    },
+    "track": {
+      "role": "The rail of the whole range.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The filled part of the track, from the start to the value.",
+      "presence": "always"
+    },
+    "thumb": {
+      "role": "The handle at the value, which takes focus and the keys.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "dragging", "focus-visible", "rest"],
+    "values": {
+      "rest": {
+        "description": "No drag or focus on it: the track, its fill to the value and the thumb.",
+        "drawn": "base",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "The thumb has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "dragging": {
+        "description": "A pointer is moving the thumb; the thumb grows under it.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "The value cannot change; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "adjust": {
+      "description": "A drag, a press on the track or an arrow, Page or Home and End key moves the value by whole steps, inside the range.",
+      "states": ["rest", "focus-visible", "dragging"],
+      "outcomes": [
+        "value-remains-within-the-declared-range",
+        "interaction-updates-value-using-the-declared-step",
+        "supports-adjustable-actions"
+      ]
+    },
+    "disable": {
+      "description": "A disabled slider keeps its value whatever the input.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-control-prevents-value-change"]
+    },
+    "name": {
+      "description": "It is announced with its name, its value and its range.",
+      "outcomes": ["exposes-label", "exposes-current-value-and-range"]
+    }
+  },
+  "outcomes": {
+    "value-remains-within-the-declared-range": {
+      "kind": "shared",
+      "description": "The value never leaves its minimum and maximum.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies slider range, stepped adjustment, and disabled behavior"
+        }
+      ]
+    },
+    "interaction-updates-value-using-the-declared-step": {
+      "kind": "shared",
+      "description": "Every change moves the value by whole steps.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies slider range, stepped adjustment, and disabled behavior"
+        }
+      ]
+    },
+    "disabled-control-prevents-value-change": {
+      "kind": "shared",
+      "description": "A disabled slider does not change its value.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies slider range, stepped adjustment, and disabled behavior"
+        }
+      ]
+    },
+    "exposes-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads its name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies slider range, stepped adjustment, and disabled behavior"
+        }
+      ]
+    },
+    "exposes-current-value-and-range": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads its value, minimum and maximum.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies slider range, stepped adjustment, and disabled behavior"
+        }
+      ]
+    },
+    "supports-adjustable-actions": {
+      "kind": "accessibility",
+      "description": "Assistive technology can raise and lower the value with its increment and decrement actions.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies slider range, stepped adjustment, and disabled behavior"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

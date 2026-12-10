@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "toggle-group",
+  "intent": "Choose one or more options from a compact peer group.",
+  "anatomy": {
+    "root": {
+      "role": "The group: it lays its items out in a row or a column, holds the selection and names the set.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One option, a toggle that the group selects and clears.",
+      "presence": "always"
+    },
+    "separator": {
+      "role": "A line between items, where the caller puts one.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "selected", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "An item with no pointer, focus or press on it, not selected.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over an item that can be changed.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "An item has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "selected": {
+        "description": "An item is part of the selection, drawn with the fill of its variant and tone.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "An item, or the whole group, cannot be changed; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "select": {
+      "description": "Activating an item adds it to the selection or clears it; in single mode, selecting one clears the others. Arrow keys move between items.",
+      "states": ["rest", "hover", "focus-visible", "selected"],
+      "outcomes": ["selection-state-is-visible", "exposes-selection"]
+    },
+    "disable": {
+      "description": "A disabled item, or a disabled group, keeps the selection as it is.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-options-cannot-change-selection", "exposes-disabled-state"]
+    }
+  },
+  "outcomes": {
+    "selection-state-is-visible": {
+      "kind": "shared",
+      "description": "Which items are selected shows at a glance.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toggle group selection and disabled option outcomes"
+        }
+      ]
+    },
+    "disabled-options-cannot-change-selection": {
+      "kind": "shared",
+      "description": "Activating a disabled item leaves the selection as it was.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toggle group selection and disabled option outcomes"
+        }
+      ]
+    },
+    "exposes-selection": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads which items are pressed.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toggle group selection and disabled option outcomes"
+        }
+      ]
+    },
+    "exposes-disabled-state": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads which items are unavailable.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toggle group selection and disabled option outcomes"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

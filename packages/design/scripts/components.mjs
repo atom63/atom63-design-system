@@ -86,11 +86,18 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
   const stylesheet = binding
     ? readFileSync(path.join(root, path.dirname(bindingFile), binding.output), 'utf8')
     : null
+  // Without a recipe binding, the component's own stylesheet still says whether it animates.
+  const ownCss = `packages/ui-react/src/components/${name}/${name}.css`
+  const drawnBy = binding?.output ?? ownCss
+  const sheet =
+    stylesheet ??
+    (existsSync(path.join(root, ownCss)) ? readFileSync(path.join(root, ownCss), 'utf8') : null)
 
   // States: the contract's, plus the external ones, each placed in the precedence and drawn.
   const states = spec.states.values
   const stateNames = Object.keys(states)
-  const contractStates = contract.lists?.states?.values ?? []
+  const listed = contract.lists?.states
+  const contractStates = (Array.isArray(listed) ? listed : listed?.values) ?? []
   for (const state of contractStates)
     if (!states[state]) at(`state "${state}" from the contract is missing`)
   for (const [state, value] of Object.entries(states)) {
@@ -203,11 +210,13 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
   }
 
   // Motion: none means nothing animates; otherwise each entry's values are what the web draws.
-  const animates = stylesheet && /\b(?:transition|animation)\s*:\s*(?!none\b)/.test(stylesheet)
+  const animates = sheet && /\b(?:transition|animation)\s*:\s*(?!none\b)/.test(sheet)
   if (spec.motion === 'none') {
-    if (animates) at(`motion is "none", but ${binding.output} animates`)
+    if (animates) at(`motion is "none", but ${drawnBy} animates`)
+  } else if (spec.motion === 'deferred') {
+    if (sheet && !animates) at(`motion is "deferred", but ${drawnBy} does not animate; say "none"`)
   } else {
-    if (stylesheet && !animates) at(`has motion, but ${binding.output} does not animate`)
+    if (sheet && !animates) at(`has motion, but ${drawnBy} does not animate`)
     for (const [entry, motion] of Object.entries(spec.motion)) {
       for (const state of motion.states)
         if (!states[state]) at(`motion "${entry}" starts on unknown state "${state}"`)
@@ -219,11 +228,11 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
           if (tokens && !tokens.has(token))
             at(`motion "${entry}" reads ${token}, which is not a token`)
           const drawn = [token, ...(tokens?.get(token)?.aliasedBy ?? [])]
-          if (stylesheet && !drawn.some(name => stylesheet.includes(`var(${name})`)))
-            at(`motion "${entry}" reads ${token}, which ${binding.output} never draws with`)
+          if (sheet && !drawn.some(name => sheet.includes(`var(${name})`)))
+            at(`motion "${entry}" reads ${token}, which ${drawnBy} never draws with`)
         }
-        if (!tokenRefs(tree).length && stylesheet && !stylesheet.includes(print(tree)))
-          at(`motion "${entry}" value ${print(tree)} is not what ${binding.output} draws`)
+        if (!tokenRefs(tree).length && sheet && !sheet.includes(print(tree)))
+          at(`motion "${entry}" value ${print(tree)} is not what ${drawnBy} draws`)
       }
     }
   }
@@ -253,14 +262,14 @@ const contractTokenName = (tree, suffix) => {
  */
 export function crossRendererProjection(name, current = {}, spec = readJson(specFile(name))) {
   const ofKind = kind => Object.keys(spec.outcomes).filter(id => spec.outcomes[id].kind === kind)
-  const [main] = spec.motion === 'none' ? [] : Object.entries(spec.motion)
+  const [main] = typeof spec.motion === 'string' ? [] : Object.entries(spec.motion)
   const projected = {
     foundationAxis: current.foundationAxis ?? 'states',
     reactRenderer: current.reactRenderer,
     intent: spec.intent,
-    requiredStates: Object.keys(spec.states.values).filter(
-      state => spec.states.values[state].required
-    ),
+    requiredStates:
+      spec.requiredVariants ??
+      Object.keys(spec.states.values).filter(state => spec.states.values[state].required),
     ...(current.stateTones && { stateTones: current.stateTones }),
     sharedOutcomes: ofKind('shared'),
     accessibilityOutcomes: ofKind('accessibility'),
@@ -305,16 +314,17 @@ export function completenessProblems() {
   const contracts = readdirSync(
     path.join(root, 'packages/ui-foundation/contracts/components')
   ).filter(file => file.endsWith('.json')).length
-  return { problems, specs: names.length, contracts }
+  const deferred = names.filter(name => readJson(specFile(name)).motion === 'deferred').length
+  return { problems, specs: names.length, contracts, deferred }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { problems, specs, contracts } = completenessProblems()
+  const { problems, specs, contracts, deferred } = completenessProblems()
   if (problems.length) {
     console.error(`check:completeness:\n${problems.map(p => `  ${p}`).join('\n')}`)
     process.exit(1)
   }
   console.log(
-    `check:completeness: ${specs} of ${contracts} components have a complete spec (anatomy, states, behaviour, outcomes, motion).`
+    `check:completeness: ${specs} of ${contracts} components have a spec (anatomy, states, behaviour, outcomes, motion); ${deferred} of them defer their motion to Phase 5.`
   )
 }

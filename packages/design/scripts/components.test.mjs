@@ -4,7 +4,12 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { completenessProblems, componentProblems, tokenIndex } from './components.mjs'
+import {
+  completenessProblems,
+  componentProblems,
+  crossRendererProjection,
+  tokenIndex,
+} from './components.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const button = () =>
@@ -104,4 +109,34 @@ test('the contract cross-renderer block follows the spec', () => {
     problemsOf(spec => (spec.intent = 'Something else that a button might be for.')),
     'crossRenderer differs from this spec'
   )
+})
+
+const specOf = name =>
+  JSON.parse(
+    readFileSync(path.join(root, `packages/design/components/${name}/component.json`), 'utf8')
+  )
+const problemsOfSpec = (name, edit) => {
+  const spec = specOf(name)
+  edit(spec)
+  return componentProblems(name, { spec, tokens })
+}
+
+test('without a recipe binding, the component stylesheet decides none and deferred motion', () => {
+  reports(
+    problemsOfSpec('switch', spec => (spec.motion = 'none')),
+    'motion is "none", but packages/ui-react/src/components/switch/switch.css animates'
+  )
+  reports(
+    problemsOfSpec('toggle-group', spec => (spec.motion = 'deferred')),
+    'motion is "deferred", but packages/ui-react/src/components/toggle-group/toggle-group.css does not animate'
+  )
+})
+
+test('required variants stand in for required states in the contract block', () => {
+  const spec = specOf('switch')
+  spec.requiredVariants = ['neutral', 'primary']
+  assert.deepEqual(crossRendererProjection('switch', {}, spec).requiredStates, [
+    'neutral',
+    'primary',
+  ])
 })
