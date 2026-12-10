@@ -119,7 +119,7 @@
     "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
     "@atom63/ui-react": "workspace:*",
-    "@storybook/addon-docs": "^10.6.8",
+    "@storybook/addon-docs": "^11.0.3",
     "@storybook/react-vite": "^10.6.8",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
