@@ -4,7 +4,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { axisValues, recipeProblems, renderRecipes, selectorOf } from './recipes.mjs'
+import { axisValues, mediaOf, recipeProblems, renderRecipes, selectorOf } from './recipes.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const button = JSON.parse(
@@ -151,4 +151,34 @@ test('an axis that is not a prop takes its default from the recipe, which must b
   )
   const wrong = recipeProblems({ ...steps, axisDefaults: { stepState: 'skipped' } }, 'steps')
   assert.ok(wrong.some(p => p.includes('the default of axis "stepState" is not one of its values')))
+})
+
+test('a state can hold only under a media query, which wraps every rule that names it', () => {
+  const segmented = {
+    file: 'segmented.binding.json',
+    root: '.a63-Seg',
+    parts: { root: '', item: ' .a63-Seg-item' },
+    axes: {},
+    states: {
+      hover: { part: 'item', selectors: [':hover'], media: '(hover: hover)' },
+      selected: { part: 'item', selectors: ['[data-checked]'] },
+      disabled: ['[data-disabled]'],
+    },
+  }
+  assert.equal(mediaOf({ part: 'item', when: { state: 'hover' } }, segmented), '(hover: hover)')
+  assert.equal(mediaOf({ part: 'item', when: { state: 'selected' } }, segmented), undefined)
+  assert.equal(mediaOf({ when: { state: 'disabled' } }, segmented), undefined)
+  assert.equal(
+    selectorOf({ part: 'item', when: { state: 'hover' } }, segmented),
+    '.a63-Seg .a63-Seg-item:hover'
+  )
+  assert.throws(
+    () => mediaOf({ part: 'item', when: { state: ['hover', 'selected'] } }, segmented),
+    /different media/
+  )
+  const css = renderRecipes().find(r => r.output.endsWith('segmented-control.css')).css
+  assert.match(
+    css,
+    /@media \(hover: hover\) \{\n {2}\.a63-SegmentedControl \.a63-SegmentedControl-item/
+  )
 })
