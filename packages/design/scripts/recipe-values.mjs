@@ -2,10 +2,10 @@
  * The golden cells of a component's recipe (ADR 0010, Phase 3): what every renderer must draw for
  * a set of cells in every look, computed without CSS by the reference interpreter in
  * ../lib/recipe.mjs. `pnpm generate:design` writes `generated/<name>.cells.json`; the web checks
- * Chromium against it (`recipe-cells.browser.test.ts` in @atom63/styles), and a native renderer
+ * Chromium against it (`src/recipe-cells/<name>.browser.test.ts` in @atom63/styles), and a native renderer
  * (Rune) checks itself against the same file.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -13,20 +13,30 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
+import { contractDefault, contractList } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
 const root = path.resolve(designDir, '../..')
 
-/** The components with golden cells. */
-export const cellComponents = ['button']
+/** The components with golden cells: every component with a recipe. */
+export const cellComponents = readdirSync(path.join(designDir, 'components'), {
+  withFileTypes: true,
+})
+  .filter(
+    e => e.isDirectory() && existsSync(path.join(designDir, 'components', e.name, 'recipe.json'))
+  )
+  .map(e => e.name)
+  .sort()
 
 export const cellsOutput = name => `packages/design/generated/${name}.cells.json`
 
 /**
- * The cells: every variant in every state at the default size, shape and tone; every size, and
- * the round shape, at rest; and every state of each other tone. Cell ids read
- * `variant/size/shape/tone/state+state`.
+ * The cells. The recipe's first axis is its primary one: each of its values at rest and in each
+ * of the component's own states, the others at their defaults. Each value of every other axis at
+ * rest; where the recipe's rules name that value together with primary values, on each of those
+ * in every state instead. A component with no axes is drawn at rest and in each own state. Cell
+ * ids read the axis values in the recipe's order, then the states: `primary/…/state+state`.
  */
 export function cellsOf(name) {
   const contract = JSON.parse(
@@ -36,40 +46,37 @@ export function cellsOf(name) {
     )
   )
   const spec = readJson(`components/${name}/component.json`)
+  const recipe = readJson(`components/${name}/recipe.json`)
   const { lists, contract: defaults } = contract
-  const base = {
-    variant: defaults.defaultVariant,
-    size: defaults.defaultSize,
-    shape: defaults.defaultShape,
-    tone: defaults.defaultTone,
-  }
+  const [primary, ...others] = recipe.axes
+  const base = Object.fromEntries(recipe.axes.map(axis => [axis, defaults[contractDefault(axis)]]))
   const states = spec.states.precedence.filter(state => state !== 'rest').reverse()
   const ownStates = states.filter(state => !spec.states.values[state].external)
   const cells = new Map()
   const add = (axes, asked) => {
     const cell = { ...base, ...axes, states: holding(asked, spec) }
-    const id = `${cell.variant}/${cell.size}/${cell.shape}/${cell.tone}/${[...cell.states].sort().join('+')}`
+    const id = [...recipe.axes.map(axis => cell[axis]), [...cell.states].sort().join('+')].join('/')
     cells.set(id, cell)
   }
-  for (const variant of lists.variants) {
-    add({ variant }, [])
-    for (const state of ownStates) add({ variant }, [state])
+  for (const value of primary ? lists[contractList(primary)] : [undefined]) {
+    const axes = primary ? { [primary]: value } : {}
+    add(axes, [])
+    for (const state of ownStates) add(axes, [state])
   }
-  for (const size of lists.sizes) add({ size }, [])
-  for (const shape of lists.shapes) add({ shape }, [])
-  // Each other tone in every state, on the variants its recipe rules name.
-  const recipe = readJson(`components/${name}/recipe.json`)
-  for (const tone of lists.tones.filter(t => t !== base.tone)) {
-    const variants = new Set(
-      recipe.rules
-        .filter(rule => [].concat(rule.when.tone ?? []).includes(tone))
-        .flatMap(rule => [].concat(rule.when.variant ?? []))
-    )
-    for (const variant of variants) {
-      add({ variant, tone }, [])
-      for (const state of states) add({ variant, tone }, [state])
+  const named = (rule, axis) => [].concat(rule.when[axis] ?? [])
+  for (const axis of others)
+    for (const value of lists[contractList(axis)]) {
+      const primaries = new Set(
+        recipe.rules
+          .filter(rule => value !== base[axis] && named(rule, axis).includes(value))
+          .flatMap(rule => named(rule, primary))
+      )
+      if (primaries.size === 0) add({ [axis]: value }, [])
+      for (const p of primaries) {
+        add({ [primary]: p, [axis]: value }, [])
+        for (const state of states) add({ [primary]: p, [axis]: value }, [state])
+      }
     }
-  }
   return cells
 }
 

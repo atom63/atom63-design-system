@@ -4,8 +4,9 @@
  * rules as CSS (scripts/recipes.mjs); a native renderer interprets them with these rules, and
  * `generated/<name>.cells.json` holds the values both must reach.
  *
- * A cell is one instance's conditions: `{ variant, size, shape, tone, states }`, with `states` the
- * states that hold (`rest` when none does). A rule applies to a part of a cell when:
+ * A cell is one instance's conditions: a value for each axis the recipe declares (`axes`, such as
+ * `{ variant, size }`) and `states`, the states that hold (`rest` when none does). A rule applies
+ * to a part of a cell when:
  * - its `part` is that part (`root` when it names none);
  * - every axis it names lists the cell's value;
  * - it names no state, or the cell holds at least one of the states it names;
@@ -21,13 +22,16 @@
  */
 import { evaluate, Unevaluable } from './evaluate.mjs'
 
-const AXES = ['variant', 'size', 'shape', 'tone']
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
+
+/** The axes a rule names: every key of its `when` but `state` and `except`. */
+export const axesOf = rule =>
+  Object.keys(rule.when).filter(key => key !== 'state' && key !== 'except')
 
 /** Whether `rule` applies to `part` of `cell`. */
 export function applies(rule, cell, part = 'root') {
   if ((rule.part ?? 'root') !== part) return false
-  for (const axis of AXES) {
+  for (const axis of axesOf(rule)) {
     const values = asList(rule.when[axis])
     if (values.length && !values.includes(cell[axis])) return false
   }
@@ -38,7 +42,9 @@ export function applies(rule, cell, part = 'root') {
 
 /** How many conditions a rule has: one per axis it names, and one if it names a state. */
 export function weight(rule) {
-  return AXES.filter(axis => asList(rule.when[axis]).length).length + (rule.when.state ? 1 : 0)
+  return (
+    axesOf(rule).filter(axis => asList(rule.when[axis]).length).length + (rule.when.state ? 1 : 0)
+  )
 }
 
 /** Whether rule `b` (at index `j`) wins over rule `a` (at index `i`) where both apply. */

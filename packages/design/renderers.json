@@ -8,7 +8,7 @@
       "required": true,
       "cells": {
         "button": {
-          "file": "packages/styles/src/tokens/recipe-cells.browser.test.ts",
+          "file": "packages/styles/src/recipe-cells/button.browser.test.ts",
           "name": "Button golden cells match Chromium"
         }
       }

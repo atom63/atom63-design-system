@@ -1,13 +1,13 @@
-// The web check of the golden recipe cells (ADR 0010, Phase 3): every value in
-// packages/design/generated/button.cells.json, which the reference interpreter
-// (packages/design/lib/recipe.mjs) computes from the Button recipe without CSS, must be what
-// Chromium computes from the generated button.css in the same look and state. A native renderer
-// (Rune) checks itself against the same file; a difference here means the interpreter, the recipe
-// or the web binding disagree.
-import { afterEach, describe, expect, it } from 'vitest'
+// The web check of a recipe's golden cells (ADR 0010): every value in
+// packages/design/generated/<name>.cells.json, which the reference interpreter
+// (packages/design/lib/recipe.mjs) computes from the recipe without CSS, must be what Chromium
+// computes from the generated stylesheet in the same look and state. Each component's
+// `<name>.browser.test.ts` here draws its cells the way its web binding does and calls
+// `checkCells`; a native renderer (Rune) checks itself against the same files. A difference means
+// the interpreter, the recipe or the web binding disagree.
+import { afterEach, expect, it } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-import table from '../../../design/generated/button.cells.json'
 import { fromOklab, fromOklch, fromSrgb, toRgba } from '../../../design/lib/color.mjs'
 import { cellIn } from '../../../design/lib/recipe.mjs'
 import '../../../ui-react/src/styles/reset.css'
@@ -71,25 +71,30 @@ function drift(expected: string, actual: string): string | null {
   return Math.abs(want - got) <= 0.02 + Math.abs(want) * 1e-4 ? null : `${want} ≠ ${got}`
 }
 
-/** What Chromium computes for the slot `name` where `probe` reads it and the table expects `expected`. */
-function slotValue(probe: HTMLElement, name: string, expected: string): string | null {
+/** What Chromium computes for the slot `name` (custom property `prefix` + name) where `probe` reads it. */
+function slotValue(
+  probe: HTMLElement,
+  prefix: string,
+  name: string,
+  expected: string
+): string | null {
   probe.removeAttribute('style')
   const unit = unitOf(expected)
   if (isColor(expected)) {
-    probe.style.color = `var(--button-${name})`
+    probe.style.color = `var(${prefix}${name})`
     return getComputedStyle(probe).color
   }
   if (unit === 'ms') {
-    probe.style.transitionDuration = `var(--button-${name})`
+    probe.style.transitionDuration = `var(${prefix}${name})`
     return getComputedStyle(probe).transitionDuration
   }
   if (unit === 'deg') {
-    probe.style.rotate = `var(--button-${name})`
+    probe.style.rotate = `var(${prefix}${name})`
     return getComputedStyle(probe).rotate
   }
   if (unit === undefined) return null // A keyword slot has no single property to read it through.
   probe.style.marginLeft =
-    unit === '' ? `calc(var(--button-${name}) * 1px)` : `var(--button-${name})`
+    unit === '' ? `calc(var(${prefix}${name}) * 1px)` : `var(${prefix}${name})`
   return getComputedStyle(probe).marginLeft
 }
 
@@ -106,43 +111,20 @@ function propertyValue(element: HTMLElement, name: string, expected: string): st
   return getComputedStyle(element).getPropertyValue(name)
 }
 
-const host = document.createElement('div')
+export const host = document.createElement('div')
 host.style.padding = '8px'
 document.body.appendChild(host)
 
-/** The Button as the web binding draws a cell; hover and focus are real pointer and keyboard input. */
-async function draw(id: string) {
-  const [variant, size, shape, tone, stateText] = id.split('/')
-  const states = stateText.split('+')
-  const button = document.createElement('button')
-  button.className = 'a63-Button'
-  button.type = 'button'
-  Object.assign(button.dataset, { slot: 'button', variant, size, shape, tone })
-  if (states.includes('pressed')) button.dataset.pressed = ''
-  if (states.includes('disabled')) button.dataset.disabled = ''
-  if (states.includes('disabled') && !states.includes('loading')) button.disabled = true
-  if (states.includes('loading')) {
-    button.dataset.loading = ''
-    button.setAttribute('aria-busy', 'true')
-    button.setAttribute('aria-disabled', 'true')
-  }
-  if (states.includes('expanded')) button.setAttribute('aria-expanded', 'true')
-  const label = document.createElement('span')
-  label.className = 'a63-Button-label'
-  label.dataset.slot = 'button-label'
-  label.textContent = size.startsWith('icon') ? '' : 'Continue'
-  button.append(label)
-  const probes = { root: document.createElement('i'), label: document.createElement('i') }
-  button.append(probes.root)
-  label.append(probes.label)
-  host.replaceChildren(button)
-  if (states.includes('hover')) await userEvent.hover(button)
-  if (states.includes('focus-visible')) {
-    button.tabIndex = 0
-    ;(document.activeElement as HTMLElement | null)?.blur()
-    await userEvent.keyboard('{Tab}')
-  }
-  return { elements: { root: button, label }, probes }
+/** One cell as the web binding draws it: each part's element, and a probe inside it to read slots. */
+export type Drawn = {
+  elements: Record<string, HTMLElement>
+  probes: Record<string, HTMLElement>
+}
+
+export type CellTable = {
+  looks: string[]
+  base: string
+  cells: Record<string, unknown>
 }
 
 afterEach(async () => {
@@ -152,7 +134,17 @@ afterEach(async () => {
   el.classList.remove('light', 'dark')
 })
 
-describe('Button golden cells match Chromium', () => {
+/**
+ * One test per look: draw every cell of `table` with `draw` (which reads the cell id: the axis
+ * values in the recipe's order, then the states) and compare each value Chromium computes with
+ * the table. `slotPrefix` is the binding's custom-property prefix of the slots.
+ */
+export function checkCells(
+  table: CellTable,
+  slotPrefix: string,
+  draw: (id: string) => Promise<Drawn>,
+  { atLeast }: { atLeast: number }
+) {
   for (const look of table.looks) {
     it(look, async () => {
       const [theme, brand, mode] = look.split('/')
@@ -167,13 +159,13 @@ describe('Button golden cells match Chromium', () => {
         const { elements, probes } = await draw(id)
         const cell = cellIn(table, id, look) as Record<string, Record<string, string>>
         for (const [part, fields] of Object.entries(cell)) {
-          const element = elements[part as keyof typeof elements]
-          const probe = probes[part as keyof typeof probes]
+          const element = elements[part]
+          const probe = probes[part]
           for (const [key, expected] of Object.entries(fields)) {
             const [kind, name] = key.split(/:(.*)/s)
             const actual =
               kind === 'slot'
-                ? slotValue(probe, name, expected)
+                ? slotValue(probe, slotPrefix, name, expected)
                 : propertyValue(element, name, expected)
             if (actual === null) continue
             checked++
@@ -184,7 +176,7 @@ describe('Button golden cells match Chromium', () => {
         await userEvent.unhover(document.body)
       }
       expect(problems).toEqual([])
-      expect(checked).toBeGreaterThan(1000)
+      expect(checked).toBeGreaterThan(atLeast)
     })
   }
-})
+}
