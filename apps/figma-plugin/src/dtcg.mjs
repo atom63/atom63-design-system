@@ -10,6 +10,8 @@
  * rules (which redeclare values on nested scopes) are left out: on one element they resolve to
  * the same values.
  */
+import { print } from '../../../packages/design/lib/expression.mjs'
+
 import { normalizeMedia } from './css.mjs'
 
 const ALIAS = /^\{([^{}]+)\}$/
@@ -95,6 +97,12 @@ function formatDerive(expression, plain) {
  * Walks a DTCG group, inheriting `$type`; yields one token per leaf:
  * { name (CSS name without --), path (group keys), type, value, derive, description }.
  */
+/** A token's derivation as CSS text: the expression tree printed (ADR 0010). */
+function deriveOf(node) {
+  const tree = node.$extensions ? node.$extensions['io.atom63.derive'] : undefined
+  return tree === undefined ? undefined : print(tree)
+}
+
 export function* walk(group, trail = [], inheritedType) {
   const type = group.$type || inheritedType
   for (const key of Object.keys(group)) {
@@ -107,7 +115,7 @@ export function* walk(group, trail = [], inheritedType) {
         path,
         type: node.$type || type,
         value: node.$value,
-        derive: node.$extensions ? node.$extensions['io.atom63.derive'] : undefined,
+        derive: deriveOf(node),
         description: node.$description,
       }
     } else yield* walk(node, path, type)

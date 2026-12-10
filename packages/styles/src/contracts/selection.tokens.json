@@ -7,7 +7,7 @@
           "$type": "color",
           "$value": "{color.white.100}",
           "$extensions": {
-            "io.atom63.derive": "white"
+            "io.atom63.derive": { "keyword": "white" }
           },
           "$description": "The knob — always white (an iOS switch thumb is white in light AND dark)."
         },
@@ -15,7 +15,15 @@
           "$type": "color",
           "$value": "{color.black.100}",
           "$extensions": {
-            "io.atom63.derive": "color-mix(in oklch, black 78%, transparent)"
+            "io.atom63.derive": {
+              "mix": {
+                "space": "oklch",
+                "stops": [
+                  { "color": { "keyword": "black" }, "weight": { "dim": [78, "%"] } },
+                  { "color": { "keyword": "transparent" } }
+                ]
+              }
+            }
           },
           "$description": "Ink on the white knob — fixed dark, never mode text (which washes out in dark)."
         }

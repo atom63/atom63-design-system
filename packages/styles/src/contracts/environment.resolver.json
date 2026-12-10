@@ -122,7 +122,9 @@
                 "$type": "dimension",
                 "$value": "{spacing.1}",
                 "$extensions": {
-                  "io.atom63.derive": "calc({spacing.1} * 0.875)"
+                  "io.atom63.derive": {
+                    "calc": { "op": "*", "args": [{ "ref": "spacing.1" }, 0.875] }
+                  }
                 }
               }
             }
@@ -408,35 +410,70 @@
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 9), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 9] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 },
                 "sm": {
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 10), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 10] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 },
                 "md": {
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 11), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 11] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 },
                 "lg": {
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 12), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 12] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 },
                 "xl": {
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 13), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 13] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 }
               },
@@ -518,21 +555,42 @@
                     "$value": "{a63.space.1}",
                     "$description": "Rows stop padding their way to height and let the control ramp floor them,\n   so a single-line row lands on 44pt and a two-line row on ~59pt, instead of\n   52pt and 75pt. Targets are from our measurement study, not a published\n   Apple row height — there isn't one.",
                     "$extensions": {
-                      "io.atom63.derive": "round(nearest, {a63.space.1}, 1px)"
+                      "io.atom63.derive": {
+                        "fn": "round",
+                        "args": [
+                          { "keyword": "nearest" },
+                          { "ref": "a63.space.1" },
+                          { "dim": [1, "px"] }
+                        ]
+                      }
                     }
                   },
                   "sm": {
                     "$type": "dimension",
                     "$value": "{a63.space.1_5}",
                     "$extensions": {
-                      "io.atom63.derive": "round(nearest, {a63.space.1_5}, 1px)"
+                      "io.atom63.derive": {
+                        "fn": "round",
+                        "args": [
+                          { "keyword": "nearest" },
+                          { "ref": "a63.space.1_5" },
+                          { "dim": [1, "px"] }
+                        ]
+                      }
                     }
                   },
                   "md": {
                     "$type": "dimension",
                     "$value": "{a63.space.2}",
                     "$extensions": {
-                      "io.atom63.derive": "round(nearest, {a63.space.2}, 1px)"
+                      "io.atom63.derive": {
+                        "fn": "round",
+                        "args": [
+                          { "keyword": "nearest" },
+                          { "ref": "a63.space.2" },
+                          { "dim": [1, "px"] }
+                        ]
+                      }
                     }
                   }
                 }
@@ -624,7 +682,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   },
                   "$description": "The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:\n   body 17 (base), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),\n   title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the\n   scale in order. Complete, so the phone scope wins over the viewport and window steps."
                 }
@@ -637,7 +700,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -651,7 +719,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -663,7 +736,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -677,7 +755,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -689,7 +772,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -703,7 +791,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -715,7 +808,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -729,7 +827,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -741,7 +844,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -755,7 +863,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -767,7 +880,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -781,7 +899,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -793,7 +916,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -807,7 +935,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -819,7 +952,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -833,7 +971,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -845,7 +988,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -859,7 +1007,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -871,7 +1024,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -885,7 +1043,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -897,7 +1060,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -911,7 +1079,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -923,7 +1096,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -937,7 +1115,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -949,7 +1132,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -963,7 +1151,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -975,7 +1168,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -989,7 +1187,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -1001,7 +1204,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -1015,7 +1223,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -1027,7 +1240,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -1051,7 +1269,14 @@
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 9), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 9] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   },
                   "$description": "Controls on a phone: the iOS height ramp (36/40/44/48/52), and every standard control label\n   at body size (17), as iOS sets buttons, rows, fields and menus. xs stays at footnote size\n   for badges, shortcuts and initials. Weight and press feedback stay with the design language."
                 },
@@ -1059,28 +1284,56 @@
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 10), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 10] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 },
                 "md": {
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 11), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 11] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 },
                 "lg": {
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 12), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 12] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 },
                 "xl": {
                   "$type": "dimension",
                   "$value": "{a63.space.unit}",
                   "$extensions": {
-                    "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 13), 1px)"
+                    "io.atom63.derive": {
+                      "fn": "round",
+                      "args": [
+                        { "keyword": "nearest" },
+                        { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 13] } },
+                        { "dim": [1, "px"] }
+                      ]
+                    }
                   }
                 }
               },
@@ -1155,21 +1408,42 @@
                     "$type": "dimension",
                     "$value": "{a63.space.1}",
                     "$extensions": {
-                      "io.atom63.derive": "round(nearest, {a63.space.1}, 1px)"
+                      "io.atom63.derive": {
+                        "fn": "round",
+                        "args": [
+                          { "keyword": "nearest" },
+                          { "ref": "a63.space.1" },
+                          { "dim": [1, "px"] }
+                        ]
+                      }
                     }
                   },
                   "sm": {
                     "$type": "dimension",
                     "$value": "{a63.space.1_5}",
                     "$extensions": {
-                      "io.atom63.derive": "round(nearest, {a63.space.1_5}, 1px)"
+                      "io.atom63.derive": {
+                        "fn": "round",
+                        "args": [
+                          { "keyword": "nearest" },
+                          { "ref": "a63.space.1_5" },
+                          { "dim": [1, "px"] }
+                        ]
+                      }
                     }
                   },
                   "md": {
                     "$type": "dimension",
                     "$value": "{a63.space.2}",
                     "$extensions": {
-                      "io.atom63.derive": "round(nearest, {a63.space.2}, 1px)"
+                      "io.atom63.derive": {
+                        "fn": "round",
+                        "args": [
+                          { "keyword": "nearest" },
+                          { "ref": "a63.space.2" },
+                          { "dim": [1, "px"] }
+                        ]
+                      }
                     }
                   }
                 }
@@ -1198,7 +1472,14 @@
                     "$type": "dimension",
                     "$value": "{a63.space.unit}",
                     "$extensions": {
-                      "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 13), 1px)"
+                      "io.atom63.derive": {
+                        "fn": "round",
+                        "args": [
+                          { "keyword": "nearest" },
+                          { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 13] } },
+                          { "dim": [1, "px"] }
+                        ]
+                      }
                     },
                     "$description": "The row of a phone's grouped list (ItemGroup variant=\"inset\", default and sm rows): 52px tall, as iOS 26 Settings and a 3x reference capture both measure (51-52pt). Declared only here; the Item recipe falls back to its control-height floor elsewhere."
                   }

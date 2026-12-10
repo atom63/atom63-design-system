@@ -6,7 +6,7 @@
         "$type": "shadow",
         "$value": [],
         "$extensions": {
-          "io.atom63.derive": "0 0 #0000"
+          "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
         },
         "$description": "`0 0 #0000` rather than `none`: recipes compose this into comma-separated\n   box-shadow lists (e.g. `var(--a63-marker-shadow), <focus ring>`), and `none`\n   is only legal as the sole value — it would invalidate the whole declaration\n   and silently drop the focus ring. This paints nothing."
       }

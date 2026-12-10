@@ -7,7 +7,14 @@
           "$type": "dimension",
           "$value": "{a63.space.unit}",
           "$extensions": {
-            "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 6), 1px)"
+            "io.atom63.derive": {
+              "fn": "round",
+              "args": [
+                { "keyword": "nearest" },
+                { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 6] } },
+                { "dim": [1, "px"] }
+              ]
+            }
           },
           "$description": "Height ramp (xs..xl) — web defaults (desktop density: 24/28/32/36/40, to\n   match production @atom63/ui). iOS overrides in environment.css."
         },
@@ -15,28 +22,56 @@
           "$type": "dimension",
           "$value": "{a63.space.unit}",
           "$extensions": {
-            "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 7), 1px)"
+            "io.atom63.derive": {
+              "fn": "round",
+              "args": [
+                { "keyword": "nearest" },
+                { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 7] } },
+                { "dim": [1, "px"] }
+              ]
+            }
           }
         },
         "md": {
           "$type": "dimension",
           "$value": "{a63.space.unit}",
           "$extensions": {
-            "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 8), 1px)"
+            "io.atom63.derive": {
+              "fn": "round",
+              "args": [
+                { "keyword": "nearest" },
+                { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 8] } },
+                { "dim": [1, "px"] }
+              ]
+            }
           }
         },
         "lg": {
           "$type": "dimension",
           "$value": "{a63.space.unit}",
           "$extensions": {
-            "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 9), 1px)"
+            "io.atom63.derive": {
+              "fn": "round",
+              "args": [
+                { "keyword": "nearest" },
+                { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 9] } },
+                { "dim": [1, "px"] }
+              ]
+            }
           }
         },
         "xl": {
           "$type": "dimension",
           "$value": "{a63.space.unit}",
           "$extensions": {
-            "io.atom63.derive": "round(nearest, calc({a63.space.unit} * 10), 1px)"
+            "io.atom63.derive": {
+              "fn": "round",
+              "args": [
+                { "keyword": "nearest" },
+                { "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 10] } },
+                { "dim": [1, "px"] }
+              ]
+            }
           }
         }
       },
@@ -70,7 +105,7 @@
           "$type": "dimension",
           "$value": "{font.weight.medium}",
           "$extensions": {
-            "io.atom63.derive": "var(--font-weight-medium, 500)"
+            "io.atom63.derive": { "var": "--font-weight-medium", "fallback": 500 }
           },
           "$description": "Text ramp"
         },
@@ -210,7 +245,7 @@
           "$type": "shadow",
           "$value": [],
           "$extensions": {
-            "io.atom63.derive": "0 0 #0000"
+            "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
           },
           "$description": "`0 0 #0000` not `none` — composed into comma-separated box-shadow lists\n   alongside the focus ring, where `none` invalidates the declaration."
         },
@@ -227,7 +262,7 @@
           "$type": "number",
           "$value": 0,
           "$extensions": {
-            "io.atom63.derive": "0%"
+            "io.atom63.derive": { "dim": [0, "%"] }
           },
           "$description": "How strongly a control's drop shadow is tinted by its own fill colour (0% =\n   neutral shadow). The recipe composes the tinted layer at the button so it\n   follows each button's colour; a theme just sets the strength."
         }
@@ -266,21 +301,30 @@
             "$value": "{a63.space.2}",
             "$description": "Row block padding. Rows (Item today; Menu/Command rows are the intended\n   next tenants) take their height from content + this padding, floored by the\n   control ramp, so a single-line row lands on ~44pt and a two-line row on\n   ~59pt. Those targets come from our own measurement of shipping iOS apps\n   (docs/design-system/web-ios-token-parity.md) — Apple publishes no iOS row\n   height, so do not cite UIKit cell metrics for them. It lives here rather\n   than in the recipe\n   because the design-language axis has to retune it (contracts/environment.css)\n   and axes own tokens; recipes only read them.",
             "$extensions": {
-              "io.atom63.derive": "round(nearest, {a63.space.2}, 1px)"
+              "io.atom63.derive": {
+                "fn": "round",
+                "args": [{ "keyword": "nearest" }, { "ref": "a63.space.2" }, { "dim": [1, "px"] }]
+              }
             }
           },
           "sm": {
             "$type": "dimension",
             "$value": "{a63.space.3}",
             "$extensions": {
-              "io.atom63.derive": "round(nearest, {a63.space.3}, 1px)"
+              "io.atom63.derive": {
+                "fn": "round",
+                "args": [{ "keyword": "nearest" }, { "ref": "a63.space.3" }, { "dim": [1, "px"] }]
+              }
             }
           },
           "md": {
             "$type": "dimension",
             "$value": "{a63.space.4}",
             "$extensions": {
-              "io.atom63.derive": "round(nearest, {a63.space.4}, 1px)"
+              "io.atom63.derive": {
+                "fn": "round",
+                "args": [{ "keyword": "nearest" }, { "ref": "a63.space.4" }, { "dim": [1, "px"] }]
+              }
             }
           }
         }

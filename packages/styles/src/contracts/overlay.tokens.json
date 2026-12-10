@@ -53,7 +53,44 @@
           }
         ],
         "$extensions": {
-          "io.atom63.derive": "0 8px 24px -6px color-mix(in oklch, black 22%, transparent), 0 2px 6px -2px color-mix(in oklch, black 12%, transparent)"
+          "io.atom63.derive": {
+            "list": [
+              {
+                "shadow": {
+                  "x": 0,
+                  "y": { "dim": [8, "px"] },
+                  "blur": { "dim": [24, "px"] },
+                  "spread": { "dim": [-6, "px"] },
+                  "color": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        { "color": { "keyword": "black" }, "weight": { "dim": [22, "%"] } },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "shadow": {
+                  "x": 0,
+                  "y": { "dim": [2, "px"] },
+                  "blur": { "dim": [6, "px"] },
+                  "spread": { "dim": [-2, "px"] },
+                  "color": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        { "color": { "keyword": "black" }, "weight": { "dim": [12, "%"] } },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
         },
         "$description": "Outer elevation (existing lever, unchanged)."
       },
@@ -69,7 +106,7 @@
           "$type": "shadow",
           "$value": [],
           "$extensions": {
-            "io.atom63.derive": "0 0 #0000"
+            "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
           },
           "$description": "`0 0 #0000` not `none`: composed into comma-separated box-shadow lists\n   (`var(--a63-overlay-inner-shadow), var(--a63-overlay-shadow)`). `none` is\n   only legal as the sole value, so it invalidates the whole declaration and\n   silently drops the overlay's elevation."
         }

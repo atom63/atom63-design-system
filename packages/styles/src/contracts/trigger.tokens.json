@@ -28,7 +28,7 @@
         "$type": "shadow",
         "$value": [],
         "$extensions": {
-          "io.atom63.derive": "0 0 #0000"
+          "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
         },
         "$description": "`0 0 #0000` not `none` — composed into comma-separated box-shadow lists\n   alongside the focus ring, where `none` invalidates the declaration."
       },

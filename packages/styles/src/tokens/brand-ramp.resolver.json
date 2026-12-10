@@ -330,77 +330,110 @@
                   "$type": "color",
                   "$value": "{color.brand.blue.50}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-50, {color.brand.blue.50})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-50",
+                      "fallback": { "ref": "color.brand.blue.50" }
+                    }
                   }
                 },
                 "100": {
                   "$type": "color",
                   "$value": "{color.brand.blue.100}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-100, {color.brand.blue.100})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-100",
+                      "fallback": { "ref": "color.brand.blue.100" }
+                    }
                   }
                 },
                 "200": {
                   "$type": "color",
                   "$value": "{color.brand.blue.200}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-200, {color.brand.blue.200})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-200",
+                      "fallback": { "ref": "color.brand.blue.200" }
+                    }
                   }
                 },
                 "300": {
                   "$type": "color",
                   "$value": "{color.brand.blue.300}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-300, {color.brand.blue.300})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-300",
+                      "fallback": { "ref": "color.brand.blue.300" }
+                    }
                   }
                 },
                 "400": {
                   "$type": "color",
                   "$value": "{color.brand.blue.400}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-400, {color.brand.blue.400})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-400",
+                      "fallback": { "ref": "color.brand.blue.400" }
+                    }
                   }
                 },
                 "500": {
                   "$type": "color",
                   "$value": "{color.brand.blue.500}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-500, {color.brand.blue.500})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-500",
+                      "fallback": { "ref": "color.brand.blue.500" }
+                    }
                   }
                 },
                 "600": {
                   "$type": "color",
                   "$value": "{color.brand.blue.600}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-600, {color.brand.blue.600})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-600",
+                      "fallback": { "ref": "color.brand.blue.600" }
+                    }
                   }
                 },
                 "700": {
                   "$type": "color",
                   "$value": "{color.brand.blue.700}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-700, {color.brand.blue.700})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-700",
+                      "fallback": { "ref": "color.brand.blue.700" }
+                    }
                   }
                 },
                 "800": {
                   "$type": "color",
                   "$value": "{color.brand.blue.800}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-800, {color.brand.blue.800})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-800",
+                      "fallback": { "ref": "color.brand.blue.800" }
+                    }
                   }
                 },
                 "900": {
                   "$type": "color",
                   "$value": "{color.brand.blue.900}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-900, {color.brand.blue.900})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-900",
+                      "fallback": { "ref": "color.brand.blue.900" }
+                    }
                   }
                 },
                 "950": {
                   "$type": "color",
                   "$value": "{color.brand.blue.950}",
                   "$extensions": {
-                    "io.atom63.derive": "var(--color-auto-950, {color.brand.blue.950})"
+                    "io.atom63.derive": {
+                      "var": "--color-auto-950",
+                      "fallback": { "ref": "color.brand.blue.950" }
+                    }
                   }
                 }
               }

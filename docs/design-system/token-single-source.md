@@ -32,13 +32,16 @@ designers.
    joined by an alias. This is what makes Figma 1:1 possible.
 3. **Formulas are declared, not hidden.** DTCG has no `color-mix()` or relative-color syntax. A
    derived value is written as a DTCG token whose `$value` is its main input (an alias). The formula
-   goes in `$extensions["io.atom63.derive"]` as the CSS expression, with inputs referenced by token
-   path. The CSS generator emits the expression. The Figma generator keeps resolving in Chromium, marks
+   goes in `$extensions["io.atom63.derive"]` as an expression tree (since ADR 0010 Phase 2; it was a
+   CSS string before), with inputs referenced by token path. `packages/design/lib/expression.mjs`
+   prints the tree as CSS for the CSS generator, and `schema/expression.schema.json` there defines it. The Figma generator keeps resolving in Chromium, marks
    the variable as derived (read-only in the plugin), and records its inputs, so a designer knows to
    edit the input instead.
 4. **Runtime values stay runtime.** The `auto` brand ramp is written by JavaScript at runtime, and the
    CSS keeps its fallback (`var(--color-auto-50, var(--color-brand-blue-50))`). This is written as a
-   `io.atom63.derive` expression over the fallback alias, and Figma sees the fallback.
+   `io.atom63.derive` expression over the fallback alias
+   (`{ "var": "--color-auto-50", "fallback": { "ref": "color.brand.blue.50" } }`), and Figma sees
+   the fallback.
 
 ## Generator changes
 
@@ -52,8 +55,8 @@ designers.
   The default is `[data-a63-<axis>='<context>']`, plus `:root` for the default context.
 - **A base group outside any context.** These are tokens declared on the axis scope for every context,
   such as the action block on `:root, [data-a63-brand]` that must re-resolve where the ramp is remapped.
-- **Emitting `io.atom63.derive` expressions.** `{$value}` in an expression is the token's own
-  `$value`, so a formula over a literal does not repeat it: every type-scale step is
+- **Emitting `io.atom63.derive` expressions.** `{ "self": true }` in an expression is the token's
+  own `$value`, so a formula over a literal does not repeat it: every type-scale step prints as
   `calc({$value} * var(--typography-scale, 1))`.
 - **Explicit emit targets (B8b).** A modifier with `$extensions["io.atom63.css"].emit` writes its
   contexts to an ordered list of targets instead of attribute selectors. Each target names a
@@ -178,9 +181,8 @@ browser computes, except variables in `computed` and aliases that reach one.
 
 ## Open questions, decided per slice
 
-- **How `io.atom63.derive` is shaped.** It could be one CSS expression string with `{token.path}`
-  placeholders, or a small structured form (`{ "fn": "color-mix", "space": "oklch", "args": [...] }`).
-  Start with the string form, because every consumer today is CSS or Chromium. Revisit it when iOS
-  needs to evaluate a formula natively.
+- **How `io.atom63.derive` is shaped.** Decided by ADR 0010 (Phase 2): an expression tree, not a
+  CSS string, so a renderer other than the web can read a formula without parsing CSS. The string
+  form came first because every consumer was CSS or Chromium.
 - **Mode tokens that are the same in both modes.** For example, `--a63-scrim` is declared once at
   `:root`. They stay in a plain `*.tokens.json` rather than a mode context.

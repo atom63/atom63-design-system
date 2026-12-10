@@ -16,7 +16,27 @@
                   },
                   "$description": "Marketing hero headline, above display-large: fluid from the display step on phones to 72px on wide screens. Web only; iOS keeps display-large.",
                   "$extensions": {
-                    "io.atom63.derive": "clamp({typography.10xl.font.size}, calc(1.5rem + 3.4vw), calc({$value} * var(--typography-scale, 1)))"
+                    "io.atom63.derive": {
+                      "fn": "clamp",
+                      "args": [
+                        { "ref": "typography.10xl.font.size" },
+                        {
+                          "calc": {
+                            "op": "+",
+                            "args": [{ "dim": [1.5, "rem"] }, { "dim": [3.4, "vw"] }]
+                          }
+                        },
+                        {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              { "self": true },
+                              { "var": "--typography-scale", "fallback": 1 }
+                            ]
+                          }
+                        }
+                      ]
+                    }
                   }
                 },
                 "line-height": {
@@ -26,7 +46,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({a63.type.display-hero.font-size} * 1.05)"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "ref": "a63.type.display-hero.font-size" }, 1.05]
+                      }
+                    }
                   }
                 },
                 "font-weight": {
