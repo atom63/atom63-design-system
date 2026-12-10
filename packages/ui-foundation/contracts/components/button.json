@@ -252,9 +252,9 @@
     "motion": {
       "kind": "press-feedback",
       "durationToken": "motion-control-feedback",
-      "easing": "ease-out",
+      "easing": "control-feedback-ease",
       "direction": "none",
-      "reducedMotion": "none"
+      "reducedMotion": "static"
     },
     "platformAdaptations": {
       "react": ["Uses HTML button semantics with pointer and focus-visible feedback."]

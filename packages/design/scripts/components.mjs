@@ -1,0 +1,314 @@
+/**
+ * Components as design data (ADR 0010, Phase 3): `components/<name>/component.json` holds a
+ * component's anatomy, states, behaviour, outcomes and motion; `recipe.json` beside it holds its
+ * look. `completenessProblems()` is `pnpm check:completeness`: it fails where the two disagree with
+ * each other, with the component's contract, with the web binding and stylesheet, or with the tests
+ * they name. `crossRendererProjection()` prints the contract's `crossRenderer` block from the spec,
+ * which `pnpm generate:design` writes into packages/ui-foundation.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import Ajv2020 from 'ajv/dist/2020.js'
+
+import { print } from '../lib/expression.mjs'
+import { recipeBindings } from './recipes.mjs'
+
+const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const root = path.resolve(designDir, '../..')
+
+const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
+const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
+const AXES = ['variant', 'size', 'shape', 'tone']
+
+/** Every component with a spec, by name. */
+export function specComponents() {
+  const dir = path.join(designDir, 'components')
+  return readdirSync(dir, { withFileTypes: true })
+    .filter(
+      entry => entry.isDirectory() && existsSync(path.join(dir, entry.name, 'component.json'))
+    )
+    .map(entry => entry.name)
+    .sort()
+}
+
+export const contractFile = name => `packages/ui-foundation/contracts/components/${name}.json`
+const specFile = name => `packages/design/components/${name}/component.json`
+const recipeFile = name => `packages/design/components/${name}/recipe.json`
+
+function validator() {
+  const ajv = new Ajv2020({ allErrors: true })
+  ajv.addSchema(readJson('packages/design/schema/expression.schema.json'))
+  return ajv.compile(readJson('packages/design/schema/component.schema.json'))
+}
+
+/** Every token reference in a tree, as a CSS custom property name. */
+function tokenRefs(tree, acc = []) {
+  if (tree && typeof tree === 'object') {
+    if (typeof tree.ref === 'string') acc.push(`--${tree.ref.split('.').join('-')}`)
+    for (const value of Object.values(tree)) tokenRefs(value, acc)
+  }
+  return acc
+}
+
+/** Whether two rules can apply to the same element: no axis they both name is disjoint. */
+const axesOverlap = (a, b) =>
+  AXES.every(axis => {
+    const left = asList(a.when[axis])
+    const right = asList(b.when[axis])
+    return !left.length || !right.length || left.some(value => right.includes(value))
+  })
+
+/** Problems with one component's spec, in the light of everything it is bound to. */
+export function componentProblems(name, { tokens, check = validator(), spec } = {}) {
+  const file = specFile(name)
+  spec ??= readJson(file)
+  if (!check(spec))
+    return check.errors.map(
+      ({ instancePath, message }) => `${file}: ${message} at ${instancePath || '/'}`
+    )
+  const problems = []
+  const at = message => problems.push(`${file}: ${message}`)
+  if (spec.component !== name)
+    at(`names component "${spec.component}" but sits in components/${name}`)
+  if (!existsSync(path.join(root, contractFile(name)))) {
+    at(`has no contract at ${contractFile(name)}`)
+    return problems
+  }
+  const contract = readJson(contractFile(name))
+  const recipe = existsSync(path.join(root, recipeFile(name))) ? readJson(recipeFile(name)) : null
+  const bindingFile = recipeBindings.find(b => readJson(b).recipe === recipeFile(name))
+  const binding = bindingFile ? readJson(bindingFile) : null
+  const stylesheet = binding
+    ? readFileSync(path.join(root, path.dirname(bindingFile), binding.output), 'utf8')
+    : null
+
+  // States: the contract's, plus the external ones, each placed in the precedence and drawn.
+  const states = spec.states.values
+  const stateNames = Object.keys(states)
+  const contractStates = contract.lists?.states?.values ?? []
+  for (const state of contractStates)
+    if (!states[state]) at(`state "${state}" from the contract is missing`)
+  for (const [state, value] of Object.entries(states)) {
+    if (value.external) {
+      if (contractStates.includes(state))
+        at(`state "${state}" is in the contract, so it is not external`)
+      if (recipe && !recipe.externalStates?.[state])
+        at(`external state "${state}" is not in the recipe's externalStates`)
+    } else if (!contractStates.includes(state)) {
+      at(`state "${state}" is not in the contract; mark it external if the caller sets it`)
+    }
+    for (const implied of value.implies ?? [])
+      if (!states[implied]) at(`state "${state}" implies unknown state "${implied}"`)
+  }
+  for (const state of Object.keys(recipe?.externalStates ?? {}))
+    if (!states[state]?.external)
+      at(`the recipe's external state "${state}" is not an external state here`)
+  const precedence = spec.states.precedence
+  for (const state of stateNames)
+    if (!precedence.includes(state)) at(`state "${state}" has no place in states.precedence`)
+  for (const state of precedence)
+    if (!states[state]) at(`states.precedence names unknown state "${state}"`)
+  // A state that implies another refines it, so it comes first.
+  for (const [state, value] of Object.entries(states))
+    for (const implied of value.implies ?? [])
+      if (precedence.indexOf(implied) < precedence.indexOf(state))
+        at(`state "${state}" implies "${implied}", so it must come before it in states.precedence`)
+
+  if (recipe) {
+    const cells = new Set(recipe.rules.flatMap(rule => asList(rule.when.state)))
+    for (const [state, value] of Object.entries(states)) {
+      if (value.drawn === 'recipe' && !cells.has(state))
+        at(`state "${state}" is drawn by the recipe, but no recipe rule is conditioned on it`)
+      if (value.drawn !== 'recipe' && cells.has(state))
+        at(`state "${state}" has recipe rules, so it is drawn "recipe", not "${value.drawn}"`)
+    }
+    for (const rule of recipe.rules)
+      for (const state of [...asList(rule.when.state), ...asList(rule.when.except?.state)])
+        if (!states[state]) at(`the recipe conditions on unknown state "${state}"`)
+
+    // Precedence: where two state rules can hold together and set the same slot or property on the
+    // same part, the later rule wins (a renderer's cascade); it must not be the weaker state's.
+    const strength = state => precedence.length - precedence.indexOf(state)
+    const implied = state => new Set([state, ...(states[state]?.implies ?? [])])
+    const stateRules = recipe.rules
+      .map((rule, index) => ({ rule, index, states: asList(rule.when.state) }))
+      .filter(entry => entry.states.length)
+    for (const [i, earlier] of stateRules.entries())
+      for (const later of stateRules.slice(i + 1)) {
+        if ((earlier.rule.part ?? 'root') !== (later.rule.part ?? 'root')) continue
+        if (!axesOverlap(earlier.rule, later.rule)) continue
+        const keys = rule => [
+          ...Object.keys(rule.slots ?? {}),
+          ...Object.keys(rule.properties ?? {}),
+        ]
+        const shared = keys(earlier.rule).filter(key => keys(later.rule).includes(key))
+        if (!shared.length) continue
+        for (const strong of earlier.states)
+          for (const weak of later.states) {
+            if (strong === weak || strength(strong) <= strength(weak)) continue
+            // The weaker rule steps aside where it excludes the stronger state, or a state it implies.
+            const excluded = asList(later.rule.except?.state)
+            if (excluded.some(state => implied(strong).has(state))) continue
+            if (asList(earlier.rule.except?.state).some(state => implied(weak).has(state))) continue
+            at(
+              `recipe rule ${later.index} (${weak}) comes after rule ${earlier.index} (${strong}) and overrides ${shared.join(', ')}, though "${strong}" takes precedence`
+            )
+          }
+      }
+  }
+
+  // Anatomy: every part the recipe or a binding draws has a role here.
+  const parts = new Set(Object.keys(spec.anatomy))
+  for (const rule of recipe?.rules ?? [])
+    if (!parts.has(rule.part ?? 'root')) at(`recipe part "${rule.part}" has no role in anatomy`)
+  for (const part of Object.keys(binding?.parts ?? {}))
+    if (!parts.has(part)) at(`${bindingFile} binds part "${part}", which has no role in anatomy`)
+  for (const [part, value] of Object.entries(spec.anatomy))
+    for (const state of value.states ?? [])
+      if (!states[state]) at(`part "${part}" appears in unknown state "${state}"`)
+
+  // Behaviour and outcomes: every outcome is proved by a behaviour and a test that exists.
+  const outcomes = spec.outcomes
+  const proved = new Set()
+  for (const [behavior, value] of Object.entries(spec.behavior)) {
+    for (const state of value.states ?? [])
+      if (!states[state]) at(`behavior "${behavior}" names unknown state "${state}"`)
+    for (const outcome of value.outcomes) {
+      if (!outcomes[outcome]) at(`behavior "${behavior}" names unknown outcome "${outcome}"`)
+      proved.add(outcome)
+    }
+  }
+  for (const [outcome, value] of Object.entries(outcomes)) {
+    if (!proved.has(outcome)) at(`outcome "${outcome}" belongs to no behavior`)
+    for (const test of value.tests) {
+      const testPath = path.join(root, test.file)
+      if (!existsSync(testPath)) {
+        at(`outcome "${outcome}" names a missing test file ${test.file}`)
+        continue
+      }
+      const text = readFileSync(testPath, 'utf8')
+      const quoted = ['"', "'", '`'].map(q => `${q}${test.name}${q}`)
+      const titled = quoted.some(title =>
+        new RegExp(`\\b(?:it|test)\\(\\s*${escape(title)}`).test(text)
+      )
+      if (!titled)
+        at(`outcome "${outcome}" names a test "${test.name}" that ${test.file} does not define`)
+    }
+  }
+
+  // Motion: none means nothing animates; otherwise each entry's values are what the web draws.
+  const animates = stylesheet && /\b(?:transition|animation)\s*:\s*(?!none\b)/.test(stylesheet)
+  if (spec.motion === 'none') {
+    if (animates) at(`motion is "none", but ${binding.output} animates`)
+  } else {
+    if (stylesheet && !animates) at(`has motion, but ${binding.output} does not animate`)
+    for (const [entry, motion] of Object.entries(spec.motion)) {
+      for (const state of motion.states)
+        if (!states[state]) at(`motion "${entry}" starts on unknown state "${state}"`)
+      const values = [motion.duration, motion.easing, motion.reducedMotion?.duration].filter(
+        Boolean
+      )
+      for (const tree of values) {
+        for (const token of tokenRefs(tree)) {
+          if (tokens && !tokens.has(token))
+            at(`motion "${entry}" reads ${token}, which is not a token`)
+          const drawn = [token, ...(tokens?.get(token)?.aliasedBy ?? [])]
+          if (stylesheet && !drawn.some(name => stylesheet.includes(`var(${name})`)))
+            at(`motion "${entry}" reads ${token}, which ${binding.output} never draws with`)
+        }
+        if (!tokenRefs(tree).length && stylesheet && !stylesheet.includes(print(tree)))
+          at(`motion "${entry}" value ${print(tree)} is not what ${binding.output} draws`)
+      }
+    }
+  }
+
+  // The contract's cross-renderer block is generated from here.
+  if (contract.crossRenderer) {
+    const projected = crossRendererProjection(name, contract.crossRenderer, spec)
+    if (JSON.stringify(projected) !== JSON.stringify(contract.crossRenderer))
+      at(`${contractFile(name)} crossRenderer differs from this spec; run \`pnpm generate:design\``)
+  }
+  return problems
+}
+
+const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** A token name without the `a63-` prefix and its type suffix, as the cross-renderer contracts write it. */
+const contractTokenName = (tree, suffix) => {
+  const [token] = tokenRefs(tree)
+  if (!token) return tree.keyword ?? print(tree)
+  const name = token.replace(/^--a63-/, '')
+  return suffix && name.endsWith(`-${suffix}`) ? name.slice(0, -suffix.length - 1) : name
+}
+
+/**
+ * The contract's `crossRenderer` block as the spec gives it. Keys only a renderer owns
+ * (`foundationAxis`, `reactRenderer`, `platformAdaptations`, `stateTones`) are kept from `current`.
+ */
+export function crossRendererProjection(name, current = {}, spec = readJson(specFile(name))) {
+  const ofKind = kind => Object.keys(spec.outcomes).filter(id => spec.outcomes[id].kind === kind)
+  const [main] = spec.motion === 'none' ? [] : Object.entries(spec.motion)
+  const projected = {
+    foundationAxis: current.foundationAxis ?? 'states',
+    reactRenderer: current.reactRenderer,
+    intent: spec.intent,
+    requiredStates: Object.keys(spec.states.values).filter(
+      state => spec.states.values[state].required
+    ),
+    ...(current.stateTones && { stateTones: current.stateTones }),
+    sharedOutcomes: ofKind('shared'),
+    accessibilityOutcomes: ofKind('accessibility'),
+  }
+  if (main) {
+    const [kind, motion] = main
+    projected.motion = {
+      kind,
+      durationToken: contractTokenName(motion.duration, 'duration'),
+      easing: contractTokenName(motion.easing),
+      direction: motion.direction ?? 'none',
+      reducedMotion: motion.reducedMotion === 'none' ? 'none' : 'static',
+    }
+  }
+  if (current.platformAdaptations) projected.platformAdaptations = current.platformAdaptations
+  return projected
+}
+
+/** Token names from the styles manifest, each with the tokens defined at :root as an alias of it. */
+export function tokenIndex() {
+  const manifest = readJson('packages/styles/generated/atom63.tokens.json')
+  const index = new Map()
+  for (const entry of manifest.entries) {
+    if (!index.has(entry.cssVar)) index.set(entry.cssVar, { aliasedBy: [] })
+  }
+  // Only an alias that holds everywhere counts: one in a theme or design-language scope does not.
+  for (const entry of manifest.entries.filter(e => e.scope === ':root' && !e.conditions))
+    for (const alias of entry.aliases ?? [])
+      if (index.has(alias) && !index.get(alias).aliasedBy.includes(entry.cssVar))
+        index.get(alias).aliasedBy.push(entry.cssVar)
+  return index
+}
+
+/** Every component's problems, and how many components have a spec out of all with a contract. */
+export function completenessProblems() {
+  const tokens = tokenIndex()
+  const check = validator()
+  const names = specComponents()
+  const problems = names.flatMap(name => componentProblems(name, { tokens, check }))
+  const contracts = readdirSync(
+    path.join(root, 'packages/ui-foundation/contracts/components')
+  ).filter(file => file.endsWith('.json')).length
+  return { problems, specs: names.length, contracts }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { problems, specs, contracts } = completenessProblems()
+  if (problems.length) {
+    console.error(`check:completeness:\n${problems.map(p => `  ${p}`).join('\n')}`)
+    process.exit(1)
+  }
+  console.log(
+    `check:completeness: ${specs} of ${contracts} components have a complete spec (anatomy, states, behaviour, outcomes, motion).`
+  )
+}

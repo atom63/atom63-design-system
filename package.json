@@ -25,6 +25,7 @@
     "check:templates": "node scripts/design-system/check-templates.mjs",
     "check:docs-routes": "node scripts/design-system/check-docs-routes.mjs",
     "check:generated": "pnpm --filter @atom63/design check:generated",
+    "check:completeness": "pnpm --filter @atom63/design check:completeness",
     "check:dependency-version-policy": "node scripts/design-system/audit-dependency-version-policy.mjs",
     "check:ds-pack-smoke": "node scripts/design-system/smoke-packed-ui-react.mjs",
     "check:ds-registry-smoke": "node scripts/design-system/smoke-registry-ui-react.mjs",

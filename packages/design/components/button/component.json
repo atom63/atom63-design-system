@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "button",
+  "intent": "Trigger a user-initiated action with explicit hierarchy and feedback.",
+  "anatomy": {
+    "root": {
+      "role": "The pressable surface: it takes the whole hit area and carries the fill, border, shadow and focus ring.",
+      "presence": "always"
+    },
+    "label": {
+      "role": "The content the caller passes, text and icons in one row; its text truncates with an ellipsis when the button is narrower than it.",
+      "presence": "always"
+    },
+    "spinner": {
+      "role": "Shows that the action is working, over the label, which keeps its place so the button does not change size.",
+      "presence": "state",
+      "states": ["loading"]
+    },
+    "indicator": {
+      "role": "An unread dot or a count at the top-end corner, such as unread notifications; its meaning joins the accessible name.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["loading", "disabled", "pressed", "expanded", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "No pointer, focus or press on it; the look of its variant, size, shape and tone.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over it and it can be activated.",
+        "drawn": "recipe"
+      },
+      "pressed": {
+        "description": "It is being activated: a pointer or key is down on it.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "It has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "It cannot be activated; it is drawn quieter than at rest.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "loading": {
+        "description": "Its action is working: the spinner shows, activation is blocked and focus stays on it.",
+        "drawn": "recipe",
+        "required": true,
+        "implies": ["disabled"]
+      },
+      "expanded": {
+        "description": "The menu or popover it opens is open; a muted ghost button stays at full contrast while it is.",
+        "drawn": "recipe",
+        "external": true
+      }
+    }
+  },
+  "behavior": {
+    "activate": {
+      "description": "A click, a tap, Enter or Space runs its action once per activation.",
+      "states": ["rest", "hover", "pressed", "focus-visible"],
+      "outcomes": ["action-fires-once"]
+    },
+    "disable": {
+      "description": "A disabled button does not run its action; a native one leaves the tab order.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-prevents-activation"]
+    },
+    "work": {
+      "description": "A loading button blocks activation but keeps focus, so a focused submit button keeps it while it works, and says it is busy.",
+      "states": ["loading"],
+      "outcomes": [
+        "loading-blocks-repeat-activation",
+        "announces-loading",
+        "disabled-while-loading"
+      ]
+    },
+    "name": {
+      "description": "It always has an accessible name: its label, or for an icon-only size an aria-label, labelled-by or visually hidden text; the indicator's meaning joins it.",
+      "outcomes": ["exposes-label"]
+    }
+  },
+  "outcomes": {
+    "action-fires-once": {
+      "kind": "shared",
+      "description": "One activation runs the action exactly once.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies button activation, disabled, loading, and accessible label outcomes"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button/button.test.tsx",
+          "name": "calls onClick and forwards its ref"
+        }
+      ]
+    },
+    "loading-blocks-repeat-activation": {
+      "kind": "shared",
+      "description": "While loading, activating again does not run the action.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies button activation, disabled, loading, and accessible label outcomes"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button/button.test.tsx",
+          "name": "keeps keyboard focus when it starts loading, and blocks activation"
+        }
+      ]
+    },
+    "disabled-prevents-activation": {
+      "kind": "shared",
+      "description": "A disabled button does not run its action.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies button activation, disabled, loading, and accessible label outcomes"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button/button.test.tsx",
+          "name": "keeps the native disabled attribute for an explicitly disabled button"
+        }
+      ]
+    },
+    "exposes-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads its name, including an icon-only button's and the indicator's meaning.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies button activation, disabled, loading, and accessible label outcomes"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button/button.test.tsx",
+          "name": "warns when an icon-size button has no name"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button/button.test.tsx",
+          "name": "adds a dot indicator to an aria-label and a count to visible text"
+        }
+      ]
+    },
+    "announces-loading": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that it is busy while it loads.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies button activation, disabled, loading, and accessible label outcomes"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button/button.test.tsx",
+          "name": "marks loading state"
+        }
+      ]
+    },
+    "disabled-while-loading": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that it is unavailable while it loads, though it keeps focus.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies button activation, disabled, loading, and accessible label outcomes"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button/button.test.tsx",
+          "name": "keeps keyboard focus when it starts loading, and blocks activation"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "press-feedback": {
+      "description": "Fill, border, shadow, colour and the press transform ease to their new values as the state changes, so feedback follows the pointer without a jump.",
+      "states": ["hover", "pressed", "focus-visible", "disabled"],
+      "duration": { "ref": "a63.motion.control.feedback.duration" },
+      "easing": { "ref": "a63.control.feedback.ease" },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "loading-spinner": {
+      "description": "The spinner turns at a steady speed while the button loads.",
+      "states": ["loading"],
+      "duration": { "dim": [700, "ms"] },
+      "easing": { "keyword": "linear" },
+      "direction": "none",
+      "reducedMotion": { "duration": { "dim": [1.6, "s"] } }
+    }
+  }
+}

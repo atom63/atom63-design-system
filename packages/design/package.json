@@ -8,6 +8,7 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "check:generated": "node scripts/generate.mjs --check",
+    "check:completeness": "node scripts/components.mjs",
     "test": "node --test \"scripts/*.test.mjs\""
   },
   "devDependencies": {
