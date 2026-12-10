@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "amount",
+  "intent": "Show a money amount in a display text role, formatted for the locale, with its fraction at half size, raised or on the baseline.",
+  "anatomy": {
+    "root": {
+      "role": "The amount in its display role, formatted for the locale.",
+      "presence": "always"
+    },
+    "fraction": {
+      "role": "The fraction, at half size, raised or on the baseline.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The amount as shown.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It formats the amount for the locale, draws the fraction at half size and reads as one value.",
+      "states": ["rest"],
+      "outcomes": [
+        "amount-is-formatted-for-the-locale",
+        "fraction-is-drawn-at-half-size",
+        "amount-reads-as-one-label"
+      ]
+    }
+  },
+  "outcomes": {
+    "amount-is-formatted-for-the-locale": {
+      "kind": "shared",
+      "description": "The amount follows the locale’s currency, grouping and decimal marks.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies amount fractions, locale formatting and a single label"
+        }
+      ]
+    },
+    "fraction-is-drawn-at-half-size": {
+      "kind": "shared",
+      "description": "The fraction is drawn at half the size of the whole part.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies amount fractions, locale formatting and a single label"
+        }
+      ]
+    },
+    "amount-reads-as-one-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the amount as one value, not in pieces.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies amount fractions, locale formatting and a single label"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "toaster",
+  "intent": "Announce transient feedback without interrupting the current task.",
+  "anatomy": {
+    "root": {
+      "role": "The region at the screen edge where toasts stack, announced politely.",
+      "presence": "always"
+    },
+    "toast": {
+      "role": "One notice: the compact pill with its message and icon.",
+      "presence": "state",
+      "states": ["visible", "dismissing"]
+    },
+    "icon": {
+      "role": "The status icon, such as a spinner or a check, after the message.",
+      "presence": "optional"
+    },
+    "message": {
+      "role": "The notice’s text.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["reduced-motion", "dismissing", "visible"],
+    "values": {
+      "visible": {
+        "description": "A toast shows at the edge, over the content, without taking focus.",
+        "drawn": "base",
+        "required": true
+      },
+      "dismissing": {
+        "description": "A toast is leaving, after its time or a swipe.",
+        "drawn": "structure",
+        "required": true
+      },
+      "reduced-motion": {
+        "description": "Under reduced motion toasts come and go without sliding.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "announce": {
+      "description": "A new toast is read out without moving focus or blocking the page, and leaves on its own.",
+      "states": ["visible", "dismissing", "reduced-motion"],
+      "outcomes": [
+        "message-is-announced",
+        "focus-is-not-trapped",
+        "dismissal-respects-motion-preference",
+        "announces-message",
+        "does-not-trap-focus"
+      ]
+    }
+  },
+  "outcomes": {
+    "message-is-announced": {
+      "kind": "shared",
+      "description": "A new toast’s message is announced.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toaster announces feedback without moving focus"
+        }
+      ]
+    },
+    "focus-is-not-trapped": {
+      "kind": "shared",
+      "description": "A toast never takes or holds focus.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toaster announces feedback without moving focus"
+        }
+      ]
+    },
+    "dismissal-respects-motion-preference": {
+      "kind": "shared",
+      "description": "Under reduced motion a toast comes and goes without sliding.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toaster announces feedback without moving focus"
+        }
+      ]
+    },
+    "announces-message": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the message politely, without interrupting.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toaster announces feedback without moving focus"
+        }
+      ]
+    },
+    "does-not-trap-focus": {
+      "kind": "accessibility",
+      "description": "Focus stays where it was when a toast shows.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies toaster announces feedback without moving focus"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

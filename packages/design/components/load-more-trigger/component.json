@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "load-more-trigger",
+  "intent": "Load the next collection segment and communicate recovery or completion.",
+  "anatomy": {
+    "root": {
+      "role": "The row at the end of a list that loads the next page and says how it went.",
+      "presence": "always"
+    },
+    "message": {
+      "role": "What is happening: loading, failed or the end of the list.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The status icon beside the message.",
+      "presence": "optional"
+    },
+    "spinner": {
+      "role": "Shows the next page is loading.",
+      "presence": "state",
+      "states": ["loading"]
+    },
+    "action": {
+      "role": "The button that loads more, or retries after a failure.",
+      "presence": "state",
+      "states": ["rest", "failed"]
+    }
+  },
+  "states": {
+    "precedence": ["hidden", "custom", "failed", "loading", "exhausted", "rest"],
+    "values": {
+      "rest": {
+        "description": "More can be loaded: the load-more action shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "loading": {
+        "description": "The next page is loading: the spinner shows and it is announced.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "failed": {
+        "description": "Loading failed: the message says so and offers a retry.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "exhausted": {
+        "description": "Nothing more to load: the message says the list is complete.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "hidden": {
+        "description": "Nothing shows, for a list that loads on scroll alone.",
+        "drawn": "structure"
+      },
+      "custom": {
+        "description": "The caller draws its own content in the row.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "load": {
+      "description": "The action, or reaching the end, loads the next page; items already shown stay where they are.",
+      "states": ["rest", "loading"],
+      "outcomes": [
+        "loading-is-announced",
+        "existing-items-remain-stable-while-appending",
+        "announces-loading"
+      ]
+    },
+    "recover": {
+      "description": "After a failure, retry loads the page again.",
+      "states": ["failed"],
+      "outcomes": ["failure-provides-retry", "exposes-retry-action"]
+    },
+    "finish": {
+      "description": "At the end of the list it says so.",
+      "states": ["exhausted"],
+      "outcomes": ["exhaustion-is-announced", "announces-exhausted"]
+    }
+  },
+  "outcomes": {
+    "loading-is-announced": {
+      "kind": "shared",
+      "description": "Loading the next page is shown and announced.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies pagination state tones, announcements, and retry recovery"
+        }
+      ]
+    },
+    "failure-provides-retry": {
+      "kind": "shared",
+      "description": "A failure offers a way to retry.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies pagination state tones, announcements, and retry recovery"
+        }
+      ]
+    },
+    "exhaustion-is-announced": {
+      "kind": "shared",
+      "description": "The end of the list is shown and announced.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies pagination state tones, announcements, and retry recovery"
+        }
+      ]
+    },
+    "existing-items-remain-stable-while-appending": {
+      "kind": "shared",
+      "description": "Items already shown do not move while the next page arrives.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies pagination state tones, announcements, and retry recovery"
+        }
+      ]
+    },
+    "announces-loading": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that more is loading.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies pagination state tones, announcements, and retry recovery"
+        }
+      ]
+    },
+    "exposes-retry-action": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the retry action by name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies pagination state tones, announcements, and retry recovery"
+        }
+      ]
+    },
+    "announces-exhausted": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that the list is complete.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies pagination state tones, announcements, and retry recovery"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

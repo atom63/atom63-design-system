@@ -214,7 +214,9 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
   if (spec.motion === 'none') {
     if (animates) at(`motion is "none", but ${drawnBy} animates`)
   } else if (spec.motion === 'deferred') {
-    if (sheet && !animates) at(`motion is "deferred", but ${drawnBy} does not animate; say "none"`)
+    // A contract that already describes the motion (Toaster's, drawn by Sonner) keeps it until Phase 5.
+    if (sheet && !animates && !contract.crossRenderer?.motion)
+      at(`motion is "deferred", but ${drawnBy} does not animate; say "none"`)
   } else {
     if (sheet && !animates) at(`has motion, but ${drawnBy} does not animate`)
     for (const [entry, motion] of Object.entries(spec.motion)) {
@@ -258,7 +260,7 @@ const contractTokenName = (tree, suffix) => {
 
 /**
  * The contract's `crossRenderer` block as the spec gives it. Keys only a renderer owns
- * (`foundationAxis`, `reactRenderer`, `platformAdaptations`, `stateTones`) are kept from `current`.
+ * (`foundationAxis`, `reactRenderer`, `platformAdaptations`, `stateTones`) are kept from `current`, and so is `motion` while the spec defers it.
  */
 export function crossRendererProjection(name, current = {}, spec = readJson(specFile(name))) {
   const ofKind = kind => Object.keys(spec.outcomes).filter(id => spec.outcomes[id].kind === kind)
@@ -274,6 +276,7 @@ export function crossRendererProjection(name, current = {}, spec = readJson(spec
     sharedOutcomes: ofKind('shared'),
     accessibilityOutcomes: ofKind('accessibility'),
   }
+  if (spec.motion === 'deferred' && current.motion) projected.motion = current.motion
   if (main) {
     const [kind, motion] = main
     projected.motion = {
