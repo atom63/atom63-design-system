@@ -754,6 +754,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/steps.browser.test.ts › Steps golden cells match Chromium"
+        },
         "outcomes": {
           "content-remains-readable": "tested",
           "exposes-content-as-text": "tested"
@@ -762,6 +766,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "content-remains-readable": "untested",
           "exposes-content-as-text": "untested"

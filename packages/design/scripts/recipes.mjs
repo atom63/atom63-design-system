@@ -111,13 +111,28 @@ export function recipeProblems(recipe, file) {
  */
 export function selectorOf(rule, binding) {
   const rulePart = rule.part ?? 'root'
-  const part = binding.parts[rulePart]
-  if (part === undefined) throw new Error(`${binding.file}: no selector for part "${rule.part}"`)
+  // A part is a selector after the root, or `{ in, selector }`: a selector after another part,
+  // whose own conditions (an item's state) then go on that part's segment.
+  const entryOf = name => {
+    const entry = binding.parts[name]
+    if (entry === undefined) throw new Error(`${binding.file}: no selector for part "${name}"`)
+    return typeof entry === 'string' ? { in: 'root', selector: entry } : entry
+  }
+  const chain = []
+  for (let name = rulePart; name !== 'root'; name = entryOf(name).in) {
+    if (chain.includes(name)) throw new Error(`${binding.file}: part "${name}" is inside itself`)
+    chain.unshift(name)
+  }
+  if (rulePart === 'root') entryOf('root')
   let head = [binding.root]
-  let tail = ['']
+  const tails = new Map(chain.map(name => [name, ['']]))
   const add = (on, suffixes, what) => {
     if (on === 'root') head = head.flatMap(prefix => suffixes.map(s => `${prefix}${s}`))
-    else if (on === rulePart) tail = tail.flatMap(prefix => suffixes.map(s => `${prefix}${s}`))
+    else if (tails.has(on))
+      tails.set(
+        on,
+        tails.get(on).flatMap(prefix => suffixes.map(s => `${prefix}${s}`))
+      )
     else
       throw new Error(
         `${binding.file}: ${what} is drawn on part "${on}"; a rule on part "${rulePart}" cannot test it`
@@ -162,7 +177,13 @@ export function selectorOf(rule, binding) {
     const { part: on, selectors } = stateOf(rule.when.except.state)
     add(on, [`:where(:not(${selectors.join(', ')}))`], `state "${rule.when.except.state}"`)
   }
-  return head.flatMap(prefix => tail.map(suffix => `${prefix}${part}${suffix}`)).join(',\n')
+  let selectors =
+    rulePart === 'root' ? head.map(prefix => `${prefix}${entryOf('root').selector}`) : head
+  for (const name of chain)
+    selectors = selectors.flatMap(prefix =>
+      tails.get(name).map(suffix => `${prefix}${entryOf(name).selector}${suffix}`)
+    )
+  return selectors.join(',\n')
 }
 
 const comment = (text, indent = '') => `${indent}/* ${text.replaceAll('*/', '* /')} */\n`

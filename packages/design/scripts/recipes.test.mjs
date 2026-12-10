@@ -109,3 +109,33 @@ test('an axis takes its values from a plain, a `values` or a `concat` list of th
   assert.equal(axisValues(lists, 'tone'), undefined)
   assert.equal(axisValues(lists, 'shape'), undefined)
 })
+
+test('a part inside another part carries the conditions of that part on its segment', () => {
+  const binding = {
+    file: 'steps.binding.json',
+    root: '.a63-Steps',
+    parts: {
+      root: '',
+      item: ' .a63-Steps-item',
+      segment: { in: 'item', selector: ' .a63-Steps-segment' },
+    },
+    axes: { variant: 'data-variant', stepState: { part: 'item', attribute: 'data-state' } },
+    states: {},
+  }
+  assert.equal(
+    selectorOf(
+      { part: 'segment', when: { variant: 'segments', stepState: ['done', 'current'] } },
+      binding
+    ),
+    ".a63-Steps[data-variant='segments'] .a63-Steps-item[data-state='done'] .a63-Steps-segment,\n" +
+      ".a63-Steps[data-variant='segments'] .a63-Steps-item[data-state='current'] .a63-Steps-segment"
+  )
+  assert.throws(
+    () =>
+      selectorOf(
+        { part: 'item', when: { stepState: 'done' } },
+        { ...binding, axes: { stepState: { part: 'segment', attribute: 'data-state' } } }
+      ),
+    /cannot test it/
+  )
+})

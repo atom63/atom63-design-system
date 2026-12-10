@@ -155,10 +155,14 @@ export const host = document.createElement('div')
 host.style.padding = '8px'
 document.body.appendChild(host)
 
-/** One cell as the web binding draws it: each part's element, and a probe inside it to read slots. */
+/**
+ * One cell as the web binding draws it: each part's element, and a probe inside it to read slots;
+ * a part that is a pseudo-element (Steps' connector) as its element and pseudo-element.
+ */
 export type Drawn = {
   elements: Record<string, HTMLElement>
   probes: Record<string, HTMLElement>
+  pseudos?: Record<string, { element: HTMLElement; pseudo: string }>
 }
 
 export type CellTable = {
@@ -196,17 +200,20 @@ export function checkCells(
       const problems: string[] = []
       let checked = 0
       for (const id of Object.keys(table.cells)) {
-        const { elements, probes } = await draw(id)
+        const { elements, probes, pseudos = {} } = await draw(id)
         const cell = cellIn(table, id, look) as Record<string, Record<string, string>>
         for (const [part, fields] of Object.entries(cell)) {
           const element = elements[part]
           const probe = probes[part]
           for (const [key, expected] of Object.entries(fields)) {
             const [kind, name] = key.split(/:(.*)/s)
+            const pseudo = pseudos[part]
             const actual =
               kind === 'slot'
                 ? slotValue(probe, slotPrefix, name, expected)
-                : propertyValue(element, name, expected)
+                : pseudo
+                  ? getComputedStyle(pseudo.element, pseudo.pseudo).getPropertyValue(name)
+                  : propertyValue(element, name, expected)
             if (actual === null) continue
             checked++
             const why = drift(expected, actual)

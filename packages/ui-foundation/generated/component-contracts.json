@@ -3278,7 +3278,7 @@
       "description": "Where a task stands in a short, fixed sequence of steps. Each step is done, current or still to do. `segments` draws one equal bar per step, compact enough for a list row; `labelled` draws a numbered marker and a label per step, for a header. Neutral by default; `tone=\"accent\"` when the current step is one of the view's accent cues.",
       "axes": [
         { "name": "variants", "values": ["segments", "labelled"], "default": "segments" },
-        { "name": "stepStates", "values": ["done", "current", "todo"] },
+        { "name": "stepStates", "values": ["done", "current", "todo"], "default": "todo" },
         { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
       ],
       "slots": ["steps", "steps-item", "steps-segment", "steps-marker", "steps-label"],
