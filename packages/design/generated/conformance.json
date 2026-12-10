@@ -27,6 +27,30 @@
         }
       }
     },
+    "alert": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "tone-is-not-conveyed-by-color-alone": "tested",
+          "message-remains-readable": "tested",
+          "action-does-not-obscure-status": "tested",
+          "announces-semantic-tone": "tested",
+          "text-does-not-rely-on-color": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "tone-is-not-conveyed-by-color-alone": "untested",
+          "message-remains-readable": "untested",
+          "action-does-not-obscure-status": "untested",
+          "announces-semantic-tone": "untested",
+          "text-does-not-rely-on-color": "untested"
+        }
+      }
+    },
     "alert-dialog": {
       "react": {
         "role": "product",
@@ -50,6 +74,48 @@
           "exposes-alert-dialog-title": "untested",
           "exposes-consequence-description": "untested",
           "identifies-cancel-and-confirm-actions": "untested"
+        }
+      }
+    },
+    "avatar": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "accessible-name-is-preserved": "tested",
+          "fallback-preserves-identity": "tested",
+          "loading-does-not-expose-empty-image": "tested",
+          "exposes-accessible-name": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "accessible-name-is-preserved": "untested",
+          "fallback-preserves-identity": "untested",
+          "loading-does-not-expose-empty-image": "untested",
+          "exposes-accessible-name": "untested"
+        }
+      }
+    },
+    "badge": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "label-remains-readable-without-color": "tested",
+          "semantic-tone-retains-meaning": "tested",
+          "text-does-not-rely-on-color": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "label-remains-readable-without-color": "untested",
+          "semantic-tone-retains-meaning": "untested",
+          "text-does-not-rely-on-color": "untested"
         }
       }
     },
@@ -115,6 +181,56 @@
         }
       }
     },
+    "card": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "content-order-is-preserved": "tested",
+          "static-card-does-not-imply-action": "tested",
+          "interactive-card-has-one-primary-action": "tested",
+          "preserves-content-order": "tested",
+          "does-not-imply-action-when-static": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "content-order-is-preserved": "untested",
+          "static-card-does-not-imply-action": "untested",
+          "interactive-card-has-one-primary-action": "untested",
+          "preserves-content-order": "untested",
+          "does-not-imply-action-when-static": "untested"
+        }
+      }
+    },
+    "destination-link": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "internal-destination-preserves-application-navigation": "tested",
+          "external-destination-uses-platform-external-navigation": "tested",
+          "destination-kind-remains-distinguishable": "tested",
+          "exposes-link-label": "tested",
+          "announces-external-destination-behavior": "tested",
+          "preserves-native-link-semantics": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "internal-destination-preserves-application-navigation": "untested",
+          "external-destination-uses-platform-external-navigation": "untested",
+          "destination-kind-remains-distinguishable": "untested",
+          "exposes-link-label": "untested",
+          "announces-external-destination-behavior": "untested",
+          "preserves-native-link-semantics": "untested"
+        }
+      }
+    },
     "dialog": {
       "react": {
         "role": "product",
@@ -169,6 +285,32 @@
         }
       }
     },
+    "empty": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "heading-explains-state": "tested",
+          "supporting-copy-provides-context": "tested",
+          "recovery-action-remains-available": "tested",
+          "exposes-heading": "tested",
+          "exposes-recovery-action": "tested",
+          "preserves-reading-order": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "heading-explains-state": "untested",
+          "supporting-copy-provides-context": "untested",
+          "recovery-action-remains-available": "untested",
+          "exposes-heading": "untested",
+          "exposes-recovery-action": "untested",
+          "preserves-reading-order": "untested"
+        }
+      }
+    },
     "field": {
       "react": {
         "role": "product",
@@ -218,6 +360,30 @@
           "exposes-label": "untested",
           "exposes-value": "untested",
           "announces-invalid": "untested"
+        }
+      }
+    },
+    "progress": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "label-identifies-operation": "tested",
+          "determinate-value-is-exposed": "tested",
+          "completion-is-distinguishable": "tested",
+          "exposes-label": "tested",
+          "announces-progress-value": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "label-identifies-operation": "untested",
+          "determinate-value-is-exposed": "untested",
+          "completion-is-distinguishable": "untested",
+          "exposes-label": "untested",
+          "announces-progress-value": "untested"
         }
       }
     },
@@ -326,6 +492,30 @@
           "exposes-label": "untested",
           "exposes-selected-value": "untested",
           "preserves-single-selection-semantics": "untested"
+        }
+      }
+    },
+    "skeleton": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "placeholder-is-hidden-from-assistive-technology": "tested",
+          "interaction-is-blocked-while-loading": "tested",
+          "reduced-motion-result-is-static": "tested",
+          "hidden-from-accessibility-tree": "tested",
+          "blocks-interaction-while-active": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "placeholder-is-hidden-from-assistive-technology": "untested",
+          "interaction-is-blocked-while-loading": "untested",
+          "reduced-motion-result-is-static": "untested",
+          "hidden-from-accessibility-tree": "untested",
+          "blocks-interaction-while-active": "untested"
         }
       }
     },

@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "card",
+  "intent": "Group related content and optionally expose one primary action.",
+  "anatomy": {
+    "root": {
+      "role": "The surface that groups the content: its fill, border or shadow, and radius; an interactive card is one link or button as a whole.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The top row: the label, the title and the action.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "A small eyebrow above the title, such as a category.",
+      "presence": "optional"
+    },
+    "media": {
+      "role": "A picture or video at the top, clipped to the card’s corners.",
+      "presence": "optional"
+    },
+    "media-overlay": {
+      "role": "Content laid over the media: a scrim and controls at its corners.",
+      "presence": "optional"
+    },
+    "media-overlay-image": {
+      "role": "The picture under the overlay.",
+      "presence": "optional"
+    },
+    "media-overlay-scrim": {
+      "role": "The gradient that keeps text over the picture legible.",
+      "presence": "optional"
+    },
+    "media-overlay-top-end": {
+      "role": "Controls at the top-end corner of the media.",
+      "presence": "optional"
+    },
+    "media-overlay-top-right": {
+      "role": "Controls at the top-right corner of the media, for a corner that does not mirror.",
+      "presence": "optional"
+    },
+    "media-overlay-bottom": {
+      "role": "Text along the bottom of the media.",
+      "presence": "optional"
+    },
+    "media-overlay-icon-button": {
+      "role": "An icon button over the media, in the media control colours.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The body: the title, the description and anything else.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "The card’s heading.",
+      "presence": "optional"
+    },
+    "description": {
+      "role": "The text under the title.",
+      "presence": "optional"
+    },
+    "tags": {
+      "role": "A row of tags about the content.",
+      "presence": "optional"
+    },
+    "footer": {
+      "role": "The bottom row, for meta text or secondary actions.",
+      "presence": "optional"
+    },
+    "action": {
+      "role": "A secondary action in the header, apart from the card’s own action.",
+      "presence": "optional"
+    },
+    "cursor-label": {
+      "role": "The label that follows the pointer over an interactive card, such as “Open”.",
+      "presence": "state",
+      "states": ["cursor-active"]
+    }
+  },
+  "states": {
+    "precedence": ["pressed", "focus-visible", "cursor-active", "hover", "interactive", "rest"],
+    "values": {
+      "rest": {
+        "description": "A static card: content with no action of its own.",
+        "drawn": "base",
+        "required": true
+      },
+      "interactive": {
+        "description": "The whole card is one link or button; it lifts on hover to say so.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over an interactive card; it lifts.",
+        "drawn": "recipe",
+        "implies": ["interactive"]
+      },
+      "pressed": {
+        "description": "An interactive card is being activated; it settles back.",
+        "drawn": "recipe",
+        "implies": ["interactive"]
+      },
+      "focus-visible": {
+        "description": "An interactive card has keyboard focus, shown by the focus ring around it.",
+        "drawn": "recipe",
+        "required": true,
+        "implies": ["interactive"]
+      },
+      "cursor-active": {
+        "description": "The pointer label shows and follows the pointer over the card.",
+        "drawn": "recipe",
+        "implies": ["interactive"]
+      }
+    }
+  },
+  "behavior": {
+    "read": {
+      "description": "Its content reads in order, title first, and a static card offers no action.",
+      "states": ["rest"],
+      "outcomes": [
+        "content-order-is-preserved",
+        "static-card-does-not-imply-action",
+        "preserves-content-order",
+        "does-not-imply-action-when-static"
+      ]
+    },
+    "activate": {
+      "description": "An interactive card has exactly one primary action, the card itself; its own controls stay separate.",
+      "states": ["interactive", "hover", "pressed", "focus-visible", "cursor-active"],
+      "outcomes": ["interactive-card-has-one-primary-action"]
+    }
+  },
+  "outcomes": {
+    "content-order-is-preserved": {
+      "kind": "shared",
+      "description": "The content keeps the order it is written in.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies static and single-action card semantics"
+        }
+      ]
+    },
+    "static-card-does-not-imply-action": {
+      "kind": "shared",
+      "description": "A static card does not look or behave as if it can be activated.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies static and single-action card semantics"
+        }
+      ]
+    },
+    "interactive-card-has-one-primary-action": {
+      "kind": "shared",
+      "description": "An interactive card has one primary action.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies static and single-action card semantics"
+        }
+      ]
+    },
+    "preserves-content-order": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the content in its visual order.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies static and single-action card semantics"
+        }
+      ]
+    },
+    "does-not-imply-action-when-static": {
+      "kind": "accessibility",
+      "description": "Assistive technology does not announce a static card as a control.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies static and single-action card semantics"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}

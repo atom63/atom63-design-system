@@ -628,8 +628,7 @@ export const crossRendererContracts = [
       "loading-does-not-expose-empty-image"
     ],
     "accessibilityOutcomes": [
-      "exposes-accessible-name",
-      "fallback-preserves-identity"
+      "exposes-accessible-name"
     ],
     "platformAdaptations": {
       "react": [

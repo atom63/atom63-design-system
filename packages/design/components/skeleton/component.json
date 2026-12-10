@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "skeleton",
+  "intent": "Preserve layout while content loads without exposing placeholder content as real content.",
+  "anatomy": {
+    "root": {
+      "role": "The placeholder block in the shape of the content to come, with the shimmer over it.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["reduced-motion", "loading"],
+    "values": {
+      "loading": {
+        "description": "Content is loading: the block holds its place and the shimmer sweeps across it.",
+        "drawn": "base",
+        "required": true
+      },
+      "reduced-motion": {
+        "description": "Under reduced motion the shimmer stops and the block stays still.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "hold": {
+      "description": "It keeps the layout while content loads, out of the accessibility tree and out of reach of the pointer.",
+      "states": ["loading", "reduced-motion"],
+      "outcomes": [
+        "placeholder-is-hidden-from-assistive-technology",
+        "interaction-is-blocked-while-loading",
+        "reduced-motion-result-is-static",
+        "hidden-from-accessibility-tree",
+        "blocks-interaction-while-active"
+      ]
+    }
+  },
+  "outcomes": {
+    "placeholder-is-hidden-from-assistive-technology": {
+      "kind": "shared",
+      "description": "The placeholder is not presented as content.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies skeleton placeholders stay outside the accessibility tree"
+        }
+      ]
+    },
+    "interaction-is-blocked-while-loading": {
+      "kind": "shared",
+      "description": "The placeholder takes no clicks or focus.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies skeleton placeholders stay outside the accessibility tree"
+        }
+      ]
+    },
+    "reduced-motion-result-is-static": {
+      "kind": "shared",
+      "description": "Under reduced motion it does not move.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies skeleton placeholders stay outside the accessibility tree"
+        }
+      ]
+    },
+    "hidden-from-accessibility-tree": {
+      "kind": "accessibility",
+      "description": "Assistive technology does not read it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies skeleton placeholders stay outside the accessibility tree"
+        }
+      ]
+    },
+    "blocks-interaction-while-active": {
+      "kind": "accessibility",
+      "description": "Nothing in it can be focused while it shows.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies skeleton placeholders stay outside the accessibility tree"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "shimmer": {
+      "description": "A light band sweeps across the block toward the inline end, again and again, while content loads.",
+      "states": ["loading"],
+      "duration": {
+        "ref": "a63.motion.skeleton.shimmer.duration"
+      },
+      "easing": {
+        "keyword": "linear"
+      },
+      "direction": "leading-to-trailing",
+      "reducedMotion": "static"
+    }
+  }
+}

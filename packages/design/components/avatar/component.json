@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "avatar",
+  "intent": "Represent a person or entity with an image and identity-preserving fallback.",
+  "anatomy": {
+    "root": {
+      "role": "The round frame that clips the picture or the fallback.",
+      "presence": "always"
+    },
+    "image": {
+      "role": "The person’s or entity’s picture, shown once it has loaded.",
+      "presence": "state",
+      "states": ["loaded"]
+    },
+    "fallback": {
+      "role": "Initials or an icon in place of a missing or failed picture.",
+      "presence": "state",
+      "states": ["fallback"]
+    },
+    "badge": {
+      "role": "A status dot at the frame’s edge, such as online.",
+      "presence": "optional"
+    },
+    "group": {
+      "role": "A row of avatars that overlap.",
+      "presence": "optional"
+    },
+    "group-count": {
+      "role": "The count of avatars a group leaves out, such as +3.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["fallback", "loaded", "loading"],
+    "values": {
+      "loading": {
+        "description": "The picture is loading: the frame shows its quiet fill, no broken image.",
+        "drawn": "base",
+        "required": true
+      },
+      "loaded": {
+        "description": "The picture shows.",
+        "drawn": "structure",
+        "required": true
+      },
+      "fallback": {
+        "description": "No picture, or it failed: the initials or icon show instead.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "identify": {
+      "description": "It names the person or entity whether the picture shows, loads or fails; a failed picture falls back to initials.",
+      "states": ["loading", "loaded", "fallback"],
+      "outcomes": [
+        "accessible-name-is-preserved",
+        "fallback-preserves-identity",
+        "loading-does-not-expose-empty-image",
+        "exposes-accessible-name"
+      ]
+    }
+  },
+  "outcomes": {
+    "accessible-name-is-preserved": {
+      "kind": "shared",
+      "description": "It keeps the same name in every state.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies avatar fallback preserves the accessible identity"
+        }
+      ]
+    },
+    "fallback-preserves-identity": {
+      "kind": "shared",
+      "description": "The fallback still says who it is, and reads the same to assistive technology as the picture.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies avatar fallback preserves the accessible identity"
+        }
+      ]
+    },
+    "loading-does-not-expose-empty-image": {
+      "kind": "shared",
+      "description": "While loading, no empty or broken image shows or is announced.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies avatar fallback preserves the accessible identity"
+        }
+      ]
+    },
+    "exposes-accessible-name": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads its name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies avatar fallback preserves the accessible identity"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

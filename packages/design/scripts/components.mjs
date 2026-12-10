@@ -106,7 +106,7 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
         at(`state "${state}" is in the contract, so it is not external`)
       if (recipe && !recipe.externalStates?.[state])
         at(`external state "${state}" is not in the recipe's externalStates`)
-    } else if (!contractStates.includes(state)) {
+    } else if (listed && !contractStates.includes(state)) {
       at(`state "${state}" is not in the contract; mark it external if the caller sets it`)
     }
     for (const implied of value.implies ?? [])

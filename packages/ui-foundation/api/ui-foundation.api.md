@@ -2182,7 +2182,7 @@ export const crossRendererContracts: readonly [{
     readonly intent: "Represent a person or entity with an image and identity-preserving fallback.";
     readonly requiredStates: readonly ["loading", "loaded", "fallback"];
     readonly sharedOutcomes: readonly ["accessible-name-is-preserved", "fallback-preserves-identity", "loading-does-not-expose-empty-image"];
-    readonly accessibilityOutcomes: readonly ["exposes-accessible-name", "fallback-preserves-identity"];
+    readonly accessibilityOutcomes: readonly ["exposes-accessible-name"];
     readonly platformAdaptations: {
         readonly react: readonly ["Uses browser image loading and DOM fallback composition.", "The square shape, the ring and the fallback hue are web-only for now."];
     };

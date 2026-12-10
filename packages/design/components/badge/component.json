@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "badge",
+  "intent": "Communicate a compact label or semantic status alongside primary content.",
+  "requiredVariants": ["neutral", "primary", "success", "warning", "error"],
+  "anatomy": {
+    "root": {
+      "role": "The pill: its fill, text and radius, which says the label’s tone.",
+      "presence": "always"
+    },
+    "dot": {
+      "role": "A coloured dot before the text, for a status.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "focus-visible", "interactive", "rest"],
+    "values": {
+      "rest": {
+        "description": "A static label in the fill of its variant.",
+        "drawn": "base"
+      },
+      "interactive": {
+        "description": "The badge is a link or button; it answers the pointer.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "An interactive badge that cannot be activated, drawn quieter.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "An interactive badge has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "label": {
+      "description": "Its text always says what the badge means; the tone adds to it, never replaces it.",
+      "states": ["rest", "interactive"],
+      "outcomes": [
+        "label-remains-readable-without-color",
+        "semantic-tone-retains-meaning",
+        "text-does-not-rely-on-color"
+      ]
+    }
+  },
+  "outcomes": {
+    "label-remains-readable-without-color": {
+      "kind": "shared",
+      "description": "The label reads without its colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies semantic badges retain readable text labels"
+        }
+      ]
+    },
+    "semantic-tone-retains-meaning": {
+      "kind": "shared",
+      "description": "A semantic tone (success, warning, error) keeps the same meaning wherever it is used.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies semantic badges retain readable text labels"
+        }
+      ]
+    },
+    "text-does-not-rely-on-color": {
+      "kind": "accessibility",
+      "description": "Assistive technology gets the meaning from the text, not the colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
+          "name": "verifies semantic badges retain readable text labels"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}
