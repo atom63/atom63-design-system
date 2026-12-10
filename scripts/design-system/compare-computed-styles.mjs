@@ -1,0 +1,254 @@
+#!/usr/bin/env node
+/**
+ * Compares the computed styles of a component between a git ref and the working tree
+ * (ADR 0010, Phase 3: "zero visual difference on the web, measured by computed styles per
+ * variant, size, state and look"). It renders the same matrix of the component against both
+ * trees' CSS in Chromium, forces :hover, :active and :focus-visible through the DevTools
+ * protocol, reads every computed property of every part and pseudo-element, and lists each
+ * difference. Exit code 1 when anything differs.
+ *
+ *   node scripts/design-system/compare-computed-styles.mjs [--base origin/main] [--component button] [--custom]
+ *
+ * Custom properties are left out unless --custom is given: they are how a recipe is written,
+ * and a regenerated recipe may write them differently while drawing the same thing.
+ *
+ * Set PW_CHROMIUM to a Chromium binary where Playwright's own is missing.
+ */
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+
+import { chromium } from 'playwright'
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+
+function option(name, fallback) {
+  const index = process.argv.indexOf(`--${name}`)
+  return index === -1 ? fallback : process.argv[index + 1]
+}
+
+/** The looks every case is drawn in: theme × mode, on the default brand. */
+const THEMES = ['default', 'aqua', 'modern', 'retro', 'terminal']
+const MODES = ['light', 'dark']
+const BRANDS = ['blue', 'orange', 'green', 'pink', 'violet', 'rose']
+
+/**
+ * How each component is drawn: its markup for one case, and the parts and pseudo-elements
+ * to read. Only Button so far (the Phase 3 pilot).
+ */
+const COMPONENTS = {
+  button: {
+    contract: 'packages/ui-foundation/contracts/components/button.json',
+    markup({ variant, size, shape, tone, state }) {
+      const disabled = state === 'disabled' || state === 'loading'
+      const attributes = [
+        'class="a63-Button"',
+        'data-slot="button"',
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        `data-shape="${shape}"`,
+        `data-tone="${tone}"`,
+        state === 'pressed' ? 'data-pressed=""' : '',
+        disabled ? 'data-disabled=""' : '',
+        state === 'disabled' ? 'disabled' : '',
+        state === 'loading' ? 'data-loading="" aria-busy="true" aria-disabled="true"' : '',
+        'type="button"',
+      ]
+      const label = size.startsWith('icon')
+        ? '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>'
+        : 'Continue'
+      const spinner =
+        state === 'loading' ? '<span aria-hidden="true" class="a63-Button-spinner"></span>' : ''
+      return `<button ${attributes.filter(Boolean).join(' ')}><span class="a63-Button-label" data-slot="button-label">${label}</span>${spinner}</button>`
+    },
+    /** [selector within the case, pseudo-element] pairs to read. */
+    parts: [
+      ['.a63-Button', null],
+      ['.a63-Button', '::before'],
+      ['.a63-Button', '::after'],
+      ['.a63-Button-label', null],
+      ['.a63-Button-spinner', null],
+      ['.a63-Button-spinner', '::before'],
+      ['svg', null],
+    ],
+    /** The DevTools pseudo-classes a state forces on the component's root. */
+    forced: {
+      hover: ['hover'],
+      pressed: ['hover', 'active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * The matrix: every variant in every state, every size, the round shape, the muted tone;
+     * each in every theme × mode, and the brand-coloured variants in every brand.
+     */
+    cases(lists) {
+      const base = {
+        variant: 'default',
+        size: 'md',
+        shape: 'default',
+        tone: 'neutral',
+        state: 'rest',
+      }
+      const states = lists.states.values
+      const list = []
+      for (const variant of lists.variants)
+        for (const state of states) list.push({ ...base, variant, state })
+      for (const size of lists.sizes)
+        for (const variant of ['default', 'ghost', 'outline']) list.push({ ...base, variant, size })
+      for (const variant of lists.variants) list.push({ ...base, variant, shape: 'round' })
+      for (const state of states) list.push({ ...base, variant: 'ghost', tone: 'muted', state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const state of ['rest', 'hover'])
+          out.push({ ...base, variant: 'primary', state, ...look })
+      return out
+    },
+  },
+}
+
+/** Properties whose value is the running clock, not the design. */
+const IGNORED = new Set(['transition-duration', 'transition-delay', 'animation-play-state'])
+
+function page(root, component, cases) {
+  const fileUrl = file => `file://${path.join(root, file)}`
+  const rows = cases.map((c, index) => {
+    const lookAttributes = [
+      c.theme === 'default' ? '' : `data-a63-theme="${c.theme}"`,
+      `data-a63-mode="${c.mode}"`,
+      `data-a63-brand="${c.brand}"`,
+      `class="${c.mode}"`,
+    ].join(' ')
+    return `<div data-case="${index}" ${lookAttributes} style="padding:8px">${component.markup(c)}</div>`
+  })
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+@import url('${fileUrl('packages/styles/src/index.css')}');
+@import url('${fileUrl('packages/ui-react/src/styles/reset.css')}');
+@import url('${fileUrl('packages/ui-react/src/styles/recipes.css')}');
+*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-play-state: paused !important; }
+</style></head><body>${rows.join('\n')}</body></html>`
+}
+
+async function measure(browser, root, component, cases) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'a63-computed-'))
+  const file = path.join(dir, 'index.html')
+  writeFileSync(file, page(root, component, cases))
+  const context = await browser.newContext({ viewport: { width: 1200, height: 900 } })
+  const tab = await context.newPage()
+  await tab.goto(`file://${file}`, { waitUntil: 'load' })
+  await tab.evaluate(async () => {
+    await document.fonts.ready
+  })
+  const session = await context.newCDPSession(tab)
+  await session.send('DOM.enable')
+  await session.send('CSS.enable')
+  const { root: documentNode } = await session.send('DOM.getDocument', { depth: 0 })
+  for (const [index, c] of cases.entries()) {
+    const forced = component.forced[c.state]
+    if (!forced) continue
+    const { nodeId } = await session.send('DOM.querySelector', {
+      nodeId: documentNode.nodeId,
+      selector: `[data-case="${index}"] > *`,
+    })
+    await session.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: forced })
+  }
+  // Read in batches: every property of every part of a thousand cases at once is more than
+  // one evaluate() result carries.
+  const styles = []
+  for (let start = 0; start < cases.length; start += 50) {
+    styles.push(
+      ...(await tab.evaluate(
+        ([parts, from, to]) => {
+          const out = []
+          for (let index = from; index < to; index++) {
+            const row = document.querySelector(`[data-case="${index}"]`)
+            const caseStyles = {}
+            for (const [selector, pseudo] of parts) {
+              const element = row.querySelector(selector)
+              if (!element) continue
+              const computed = getComputedStyle(element, pseudo)
+              const values = {}
+              for (const property of computed)
+                values[property] = computed.getPropertyValue(property)
+              caseStyles[`${selector}${pseudo ?? ''}`] = values
+            }
+            out.push(caseStyles)
+          }
+          return out
+        },
+        [component.parts, start, Math.min(start + 50, cases.length)]
+      ))
+    )
+  }
+  await context.close()
+  rmSync(dir, { recursive: true, force: true })
+  return styles
+}
+
+const describe = c =>
+  `${c.theme}/${c.mode}/${c.brand} variant=${c.variant} size=${c.size} shape=${c.shape} tone=${c.tone} state=${c.state}`
+
+async function main() {
+  const base = option('base', 'origin/main')
+  const name = option('component', 'button')
+  const includeCustom = process.argv.includes('--custom')
+  const component = COMPONENTS[name]
+  if (!component) throw new Error(`No computed-style matrix for "${name}" yet.`)
+  const lists = JSON.parse(readFileSync(path.join(repoRoot, component.contract), 'utf8')).lists
+  const cases = component.cases(lists)
+
+  const worktree = mkdtempSync(path.join(tmpdir(), 'a63-base-'))
+  execFileSync('git', ['worktree', 'add', '--detach', worktree, base], {
+    cwd: repoRoot,
+    stdio: 'ignore',
+  })
+  const browser = await chromium.launch(
+    process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}
+  )
+  let differences = []
+  try {
+    const [before, after] = [
+      await measure(browser, worktree, component, cases),
+      await measure(browser, repoRoot, component, cases),
+    ]
+    cases.forEach((c, index) => {
+      for (const part of new Set([...Object.keys(before[index]), ...Object.keys(after[index])])) {
+        const [a, b] = [before[index][part] ?? {}, after[index][part] ?? {}]
+        for (const property of new Set([...Object.keys(a), ...Object.keys(b)])) {
+          if (IGNORED.has(property) || a[property] === b[property]) continue
+          // Custom properties are how a recipe is written, not what it draws; --custom keeps them.
+          if (property.startsWith('--') && !includeCustom) continue
+          differences.push(
+            `${describe(c)} ${part} ${property}: ${a[property] ?? '(none)'} → ${b[property] ?? '(none)'}`
+          )
+        }
+      }
+    })
+  } finally {
+    await browser.close()
+    execFileSync('git', ['worktree', 'remove', '--force', worktree], {
+      cwd: repoRoot,
+      stdio: 'ignore',
+    })
+  }
+  const parts = component.parts.length
+  if (differences.length) {
+    const shown = differences.slice(0, 200)
+    console.error(
+      `${name}: ${differences.length} computed-style difference(s) from ${base} across ${cases.length} cases:\n${shown.map(d => `  ${d}`).join('\n')}${differences.length > shown.length ? `\n  … and ${differences.length - shown.length} more` : ''}`
+    )
+    process.exit(1)
+  }
+  console.log(
+    `${name}: no computed-style difference from ${base} across ${cases.length} cases × ${parts} parts.`
+  )
+}
+
+await main()

@@ -222,6 +222,11 @@ pnpm check:api-report            # after building the packages
 pnpm check:package-correctness   # publint and arethetypeswrong on the packed packages
 ```
 
+A change that should not change how Button looks (a refactor of `button.css`, a token rename, a
+recipe moved into `packages/design`) is proved with `pnpm compare:computed --base origin/main`. It
+renders every variant, size, shape, tone and state in every theme and mode against both trees in
+Chromium and lists each computed style that differs. CI does not run it.
+
 ## Changesets
 
 A change that affects a published package needs a changeset. The published packages are listed in

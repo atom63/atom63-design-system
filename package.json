@@ -50,7 +50,8 @@
     "vibe": "node scripts/design-system/vibe.mjs",
     "check:release-set": "node scripts/design-system/smoke-packed-ui-react.mjs --release-set",
     "check:changesets-consumed": "node scripts/design-system/check-changesets-consumed.mjs",
-    "generate:design": "pnpm --filter @atom63/design generate"
+    "generate:design": "pnpm --filter @atom63/design generate",
+    "compare:computed": "node scripts/design-system/compare-computed-styles.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
