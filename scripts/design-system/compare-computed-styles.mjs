@@ -326,6 +326,191 @@ const COMPONENTS = {
     },
   },
 
+  badge: {
+    contract: 'packages/ui-foundation/contracts/components/badge.json',
+    markup({ variant, size, state, dot }) {
+      const tag = state === 'rest' || state === 'aria-disabled' ? 'span' : 'button'
+      const attributes = [
+        'class="a63-Badge"',
+        'data-slot="badge"',
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        state === 'disabled' ? 'disabled' : '',
+        state === 'aria-disabled' ? 'aria-disabled="true"' : '',
+        tag === 'button' ? 'type="button"' : '',
+      ]
+      const dotMark = dot
+        ? `<span class="a63-Badge-dot" data-slot="badge-dot" ${dot === 'text' ? '' : `data-color="${dot}"`}></span>`
+        : ''
+      return `<${tag} ${attributes.filter(Boolean).join(' ')}>${dotMark}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg><span class="a63-Badge-label">Label</span></${tag}>`
+    },
+    parts: [
+      ['.a63-Badge', null],
+      ['.a63-Badge', '::after'],
+      ['.a63-Badge-label', null],
+      ['.a63-Badge svg', null],
+      ['.a63-Badge-dot', null],
+    ],
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * Every variant at rest, as a button, hovered, focused and disabled; every size at rest and
+     * as a button; a dot in the text colour and in each category hue; in every look.
+     */
+    cases(lists) {
+      const variants = [
+        ...lists.solidVariants.values,
+        ...lists.semanticVariants.values,
+        ...lists.paletteVariants.values,
+      ]
+      const list = []
+      for (const variant of variants)
+        for (const state of [
+          'rest',
+          'interactive',
+          'hover',
+          'focus-visible',
+          'disabled',
+          'aria-disabled',
+        ])
+          list.push({ variant, size: 'md', state, dot: null })
+      for (const size of lists.sizes)
+        for (const state of ['rest', 'interactive'])
+          list.push({ variant: 'default', size, state, dot: null })
+      for (const dot of ['text', ...lists.dotColors])
+        list.push({ variant: 'outline', size: 'md', state: 'rest', dot })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const state of ['rest', 'interactive', 'focus-visible'])
+          out.push({ variant: 'primary', size: 'md', state, dot: null, ...look })
+      return out
+    },
+  },
+  progress: {
+    contract: 'packages/ui-foundation/contracts/components/progress.json',
+    markup({ tone, valueTone, state }) {
+      const indicator =
+        state === 'indeterminate'
+          ? 'data-indeterminate=""'
+          : `data-${state}="" style="width:${state === 'complete' ? 100 : 42}%"`
+      return `<div class="a63-Progress" data-slot="progress" data-tone="${tone}" role="progressbar"><span class="a63-Progress-label" data-slot="progress-label">Uploading</span><div class="a63-Progress-track" data-slot="progress-track"><div class="a63-Progress-indicator" data-slot="progress-indicator" ${indicator}></div></div><span class="a63-Progress-value" data-slot="progress-value" data-tone="${valueTone}">42%</span></div>`
+    },
+    parts: [
+      ['.a63-Progress', null],
+      ['.a63-Progress-label', null],
+      ['.a63-Progress-track', null],
+      ['.a63-Progress-indicator', null],
+      ['.a63-Progress-value', null],
+    ],
+    forced: {},
+    /**
+     * Every tone and value tone in every state, and every state under reduced motion and forced
+     * colours; in every look.
+     */
+    cases(lists) {
+      const states = ['progressing', 'indeterminate', 'complete']
+      const list = []
+      for (const tone of lists.tones)
+        for (const valueTone of lists.valueTones)
+          for (const state of states) list.push({ tone, valueTone, state })
+      for (const media of Object.keys(MEDIA))
+        for (const tone of lists.tones)
+          for (const state of states) list.push({ tone, valueTone: 'neutral', state, media })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const state of states)
+          out.push({ tone: 'accent', valueTone: 'neutral', state, ...look })
+      return out
+    },
+  },
+  'destination-link': {
+    contract: 'packages/ui-foundation/contracts/components/destination-link.json',
+    markup({ variant, tone, kind }) {
+      const attributes = [
+        'class="a63-DestinationLink"',
+        'data-slot="destination-link"',
+        `data-destination-kind="${kind}"`,
+        `data-tone="${tone}"`,
+        variant ? `data-variant="${variant}"` : '',
+        'href="#"',
+      ]
+      const indicator =
+        kind === 'external'
+          ? '<svg data-slot="destination-indicator" data-destination-kind="external" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6"/></svg>'
+          : ''
+      return `<p>Read <a ${attributes.filter(Boolean).join(' ')}>the guide${indicator}</a> first.</p>`
+    },
+    parts: [
+      ['.a63-DestinationLink', null],
+      ['.a63-DestinationLink svg', null],
+    ],
+    target: '.a63-DestinationLink',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every variant (and none) and tone in every state, internal and external; in every look. */
+    cases(lists) {
+      const list = []
+      for (const variant of [null, ...lists.variants])
+        for (const tone of lists.tones)
+          for (const kind of lists.kinds.values)
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              list.push({ variant, tone, kind, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          out.push({ variant: 'inline', tone: 'neutral', kind: 'internal', state, ...look })
+      return out
+    },
+  },
+  amount: {
+    contract: 'packages/ui-foundation/contracts/components/amount.json',
+    markup({ size, fraction, strong }) {
+      const attributes = [
+        'class="a63-Amount"',
+        'data-slot="amount"',
+        `data-size="${size}"`,
+        `data-fraction="${fraction}"`,
+        strong ? 'data-strong=""' : '',
+      ]
+      return `<span ${attributes.filter(Boolean).join(' ')}><span aria-hidden="true">$13<span class="a63-AmountFraction" data-slot="amount-fraction">.25</span></span><span class="a63-Amount-label">$13.25</span></span>`
+    },
+    parts: [
+      ['.a63-Amount', null],
+      ['.a63-AmountFraction', null],
+      ['.a63-Amount-label', null],
+    ],
+    forced: {},
+    /** Every size and fraction placement, regular and strong; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const fraction of lists.fractions.values)
+          for (const strong of [false, true]) list.push({ size, fraction, strong, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {
@@ -371,12 +556,36 @@ function page(root, component, cases) {
 </style></head><body>${rows.join('\n')}</body></html>`
 }
 
-async function measure(browser, root, component, cases) {
+/** The media a case's `media` names, emulated for the whole page it is drawn on. */
+const MEDIA = {
+  'reduced-motion': { reducedMotion: 'reduce' },
+  'forced-colors': { forcedColors: 'active' },
+}
+
+/** Measures every case, each group of cases with the same `media` on a page of its own. */
+async function measureAll(browser, root, component, cases) {
+  const out = Array.from({ length: cases.length })
+  for (const media of new Set(cases.map(c => c.media ?? null))) {
+    const indices = [...cases.keys()].filter(index => (cases[index].media ?? null) === media)
+    const styles = await measure(
+      browser,
+      root,
+      component,
+      indices.map(index => cases[index]),
+      media
+    )
+    indices.forEach((index, at) => (out[index] = styles[at]))
+  }
+  return out
+}
+
+async function measure(browser, root, component, cases, media) {
   const dir = mkdtempSync(path.join(tmpdir(), 'a63-computed-'))
   const file = path.join(dir, 'index.html')
   writeFileSync(file, page(root, component, cases))
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 } })
   const tab = await context.newPage()
+  if (media) await tab.emulateMedia(MEDIA[media])
   await tab.goto(`file://${file}`, { waitUntil: 'load' })
   await tab.evaluate(async () => {
     await document.fonts.ready
@@ -454,8 +663,8 @@ async function main() {
   let differences = []
   try {
     const [before, after] = [
-      await measure(browser, worktree, component, cases),
-      await measure(browser, repoRoot, component, cases),
+      await measureAll(browser, worktree, component, cases),
+      await measureAll(browser, repoRoot, component, cases),
     ]
     cases.forEach((c, index) => {
       for (const part of new Set([...Object.keys(before[index]), ...Object.keys(after[index])])) {

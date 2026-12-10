@@ -13,7 +13,7 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
-import { contractDefault, contractList } from './recipes.mjs'
+import { axisValues, contractDefault } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
@@ -59,20 +59,30 @@ export function cellsOf(name) {
     cells.set(id, cell)
   }
   add({}, []) // The default instance at rest comes first: the base the others are told against.
-  for (const value of primary ? lists[contractList(primary)] : [undefined]) {
+  for (const value of primary ? axisValues(lists, primary) : [undefined]) {
     const axes = primary ? { [primary]: value } : {}
     add(axes, [])
     for (const state of ownStates) add(axes, [state])
   }
   const named = (rule, axis) => [].concat(rule.when[axis] ?? [])
   for (const axis of others)
-    for (const value of lists[contractList(axis)]) {
+    for (const value of axisValues(lists, axis)) {
       const primaries = new Set(
         recipe.rules
           .filter(rule => value !== base[axis] && named(rule, axis).includes(value))
           .flatMap(rule => named(rule, primary))
       )
       if (primaries.size === 0) add({ [axis]: value }, [])
+      // A rule that names the value with a state but no primary value (DestinationLink's muted
+      // hover) draws it on the default primary in each state.
+      const stated = recipe.rules.some(
+        rule =>
+          value !== base[axis] &&
+          named(rule, axis).includes(value) &&
+          named(rule, primary).length === 0 &&
+          rule.when.state !== undefined
+      )
+      if (stated) for (const state of states) add({ [axis]: value }, [state])
       for (const p of primaries) {
         add({ [primary]: p, [axis]: value }, [])
         for (const state of states) add({ [primary]: p, [axis]: value }, [state])

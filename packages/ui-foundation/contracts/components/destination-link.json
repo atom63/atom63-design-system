@@ -10,7 +10,7 @@
     },
     "variants": ["plain", "inline"],
     "tones": ["neutral", "muted"],
-    "states": ["rest", "focus-visible"],
+    "states": ["rest", "hover", "focus-visible"],
     "slots": ["destination-link", "destination-indicator"],
     "visualArchetypes": ["action"]
   },

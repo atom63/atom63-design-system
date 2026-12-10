@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "amount",
+  "description": "How Amount looks at each size and with each fraction placement: the value of each slot and, where a value is drawn straight onto a part, that property. The surface archetype: it reads the display text roles, so it follows the type scale, the window size and the phone form factor. A raised fraction matches the `amount-fraction` utility and iOS AtomTokens.AmountFraction (half size, raised 0.8em, with no line height of its own so the line keeps the role's); a baseline fraction stays half size on the baseline. The web renderer prints it as the custom properties and rules of amount.css; amount.native.css holds the layout, the strong weight and the label for assistive technology.",
+  "axes": ["size", "fraction"],
+  "rules": [
+    {
+      "description": "md: the display role, with tabular figures.",
+      "when": {},
+      "slots": {
+        "font-size": {
+          "var": "--a63-type-display-font-size"
+        },
+        "line-height": {
+          "var": "--a63-type-display-line-height"
+        },
+        "font-weight": {
+          "var": "--a63-type-display-font-weight"
+        },
+        "font-weight-strong": {
+          "var": "--a63-type-display-font-weight-strong"
+        }
+      },
+      "properties": {
+        "font-size": {
+          "ref": "amount.font-size"
+        },
+        "font-variant-numeric": {
+          "keyword": "tabular-nums"
+        },
+        "font-weight": {
+          "ref": "amount.font-weight"
+        },
+        "line-height": {
+          "ref": "amount.line-height"
+        }
+      }
+    },
+    {
+      "description": "lg: the large display role.",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "font-size": {
+          "var": "--a63-type-display-large-font-size"
+        },
+        "line-height": {
+          "var": "--a63-type-display-large-line-height"
+        },
+        "font-weight": {
+          "var": "--a63-type-display-large-font-weight"
+        },
+        "font-weight-strong": {
+          "var": "--a63-type-display-large-font-weight-strong"
+        }
+      }
+    },
+    {
+      "description": "The fraction, raised: half size, 0.8em up, with no line height of its own.",
+      "part": "fraction",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "dim": [0.5, "em"]
+        },
+        "line-height": 0,
+        "vertical-align": {
+          "dim": [0.8, "em"]
+        }
+      }
+    },
+    {
+      "description": "fraction=\"baseline\": the same size, on the baseline of the integer digits.",
+      "part": "fraction",
+      "when": {
+        "fraction": "baseline"
+      },
+      "properties": {
+        "vertical-align": {
+          "keyword": "baseline"
+        }
+      }
+    }
+  ]
+}

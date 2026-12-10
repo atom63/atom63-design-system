@@ -1,0 +1,19 @@
+{
+  "$comment": "How the web renderer draws DestinationLink's recipe (packages/design/components/destination-link/recipe.json): the root class, the attribute of each axis and the selectors of each state. `pnpm generate:design` reads it to write destination-link.css.",
+  "recipe": "packages/design/components/destination-link/recipe.json",
+  "native": "destination-link.native.css",
+  "output": "destination-link.css",
+  "root": ".a63-DestinationLink",
+  "slotPrefix": "--destination-link-",
+  "parts": {
+    "root": ""
+  },
+  "axes": {
+    "variant": "data-variant",
+    "tone": "data-tone"
+  },
+  "states": {
+    "hover": [":hover"],
+    "focus-visible": [":focus-visible"]
+  }
+}

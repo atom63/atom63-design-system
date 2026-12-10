@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "progress",
+  "description": "How Progress looks in each tone and each value tone, and while the amount is unknown: the value of each slot and, where a value is drawn straight onto a part, that property. A recessed track (the track inset shadow and a hairline) with a filled indicator in the brand accent, or the primary text colour with tone=\"neutral\"; the indicator takes the control sheen where a theme has one. The web renderer prints it as the custom properties and rules of progress.css; progress.native.css holds the layout, the width transition, the sweep of the indeterminate band, the stripes that replace it under reduced motion and the forced-colours fill.",
+  "axes": ["tone", "valueTone"],
+  "rules": [
+    {
+      "description": "The fill of the indicator and the fill of the track: the brand accent over the field well.",
+      "when": {},
+      "slots": {
+        "fill": {
+          "var": "--a63-action-primary"
+        },
+        "track": {
+          "var": "--a63-field-background",
+          "fallback": {
+            "var": "--a63-border-control"
+          }
+        }
+      }
+    },
+    {
+      "description": "The label: medium control text in the primary text colour.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "font-weight": 500,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The track: a 0.375rem recessed rail with a subtle hairline.",
+      "part": "track",
+      "when": {},
+      "properties": {
+        "height": {
+          "dim": [0.375, "rem"]
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "background-color": {
+          "ref": "progress.track"
+        },
+        "box-shadow": {
+          "var": "--a63-track-shadow"
+        }
+      }
+    },
+    {
+      "description": "The indicator: the fill, with the control sheen where the theme has one.",
+      "part": "indicator",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "ref": "progress.fill"
+        },
+        "background-image": {
+          "var": "--a63-control-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      }
+    },
+    {
+      "description": "The value: control text with tabular figures, in the primary text colour.",
+      "part": "value",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "tone=\"neutral\": the primary text colour on a muted track.",
+      "when": {
+        "tone": "neutral"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-text-primary"
+        },
+        "track": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "valueTone=\"muted\": a quiet count beside the bar, in the secondary text colour.",
+      "part": "value",
+      "when": {
+        "valueTone": "muted"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Indeterminate: a band 40% of the track wide, which the native sweep moves along it.",
+      "part": "indicator",
+      "when": {
+        "state": "indeterminate"
+      },
+      "properties": {
+        "width": {
+          "dim": [40, "%"]
+        }
+      }
+    }
+  ]
+}

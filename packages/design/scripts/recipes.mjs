@@ -31,6 +31,23 @@ export const recipeBindings = readdirSync(path.join(root, componentsDir), { with
 /** The contract list of an axis (`variant` → `variants`) and the contract field of its default. */
 export const contractList = axis => `${axis}s`
 export const contractDefault = axis => `default${axis[0].toUpperCase()}${axis.slice(1)}`
+/**
+ * The values of an axis from the contract's lists: a plain list, a `{ values }` list or a
+ * `{ concat }` of other lists (Badge's variants); undefined when the contract has none.
+ */
+export function axisValues(lists, axis) {
+  const valuesOf = name => {
+    const list = lists?.[name]
+    if (Array.isArray(list)) return list
+    if (Array.isArray(list?.values)) return list.values
+    if (Array.isArray(list?.concat)) {
+      const parts = list.concat.map(valuesOf)
+      return parts.every(Array.isArray) ? parts.flat() : undefined
+    }
+    return undefined
+  }
+  return valuesOf(contractList(axis))
+}
 const RECIPE_MARK = '/* @recipe: the generated recipe rules go here. */'
 
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
@@ -59,7 +76,7 @@ export function recipeProblems(recipe, file) {
     ...Object.keys(recipe.externalStates ?? {}),
   ])
   for (const axis of recipe.axes) {
-    if (!Array.isArray(contract[contractList(axis)]))
+    if (!axisValues(contract, axis))
       problems.push(`${file}: axis "${axis}" has no ${contractList(axis)} list in its contract`)
     if (defaults?.[contractDefault(axis)] === undefined)
       problems.push(`${file}: axis "${axis}" has no ${contractDefault(axis)} in its contract`)
@@ -73,7 +90,7 @@ export function recipeProblems(recipe, file) {
         continue
       }
       for (const value of asList(rule.when[axis]))
-        if (!contract[contractList(axis)].includes(value))
+        if (!axisValues(contract, axis).includes(value))
           problems.push(`${at}: ${axis} "${value}" is not in the ${recipe.component} contract`)
     }
     for (const state of [...asList(rule.when.state), ...asList(rule.when.except?.state)])

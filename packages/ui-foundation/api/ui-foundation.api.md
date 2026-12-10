@@ -2434,7 +2434,7 @@ export const destinationLinkContract: {
     tones: readonly ["neutral", "muted"];
     kinds: readonly ["internal", "external"];
     slots: readonly ["destination-link", "destination-indicator"];
-    states: readonly ["rest", "focus-visible"];
+    states: readonly ["rest", "hover", "focus-visible"];
     visualArchetypes: readonly ["action"];
 };
 
@@ -2448,7 +2448,7 @@ export const destinationLinkSlots: readonly ["destination-link", "destination-in
 export type DestinationLinkState = (typeof destinationLinkStates)[number];
 
 // @public (undocumented)
-export const destinationLinkStates: readonly ["rest", "focus-visible"];
+export const destinationLinkStates: readonly ["rest", "hover", "focus-visible"];
 
 // @public (undocumented)
 export type DestinationLinkTone = (typeof destinationLinkTones)[number];
