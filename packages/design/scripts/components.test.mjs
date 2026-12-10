@@ -48,7 +48,7 @@ test('a state drawn by the recipe needs a recipe cell, and one with cells must s
   )
 })
 
-test('precedence must match the order the recipe resolves overlapping states in', () => {
+test('precedence must match how the recipe resolves overlapping states', () => {
   reports(
     problemsOf(
       spec => (spec.states.precedence = ['disabled', 'loading', ...spec.states.precedence.slice(2)])
@@ -60,7 +60,7 @@ test('precedence must match the order the recipe resolves overlapping states in'
       spec.states.values.loading.implies = []
       spec.states.precedence = ['disabled', 'loading', ...spec.states.precedence.slice(2)]
     }),
-    'recipe rule 7 (loading) comes after rule 4 (disabled)'
+    'recipe rule 7 (loading) wins over rule 4 (disabled)'
   )
 })
 

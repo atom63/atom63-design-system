@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 
 import { print } from '../lib/expression.mjs'
+import { effectiveOrder } from '../lib/recipe.mjs'
 import { recipeBindings } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -129,31 +130,32 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
         if (!states[state]) at(`the recipe conditions on unknown state "${state}"`)
 
     // Precedence: where two state rules can hold together and set the same slot or property on the
-    // same part, the later rule wins (a renderer's cascade); it must not be the weaker state's.
+    // same part, the one that takes effect last wins (lib/recipe.mjs: more conditions, then later
+    // in the recipe); it must not be the weaker state's.
     const strength = state => precedence.length - precedence.indexOf(state)
     const implied = state => new Set([state, ...(states[state]?.implies ?? [])])
-    const stateRules = recipe.rules
-      .map((rule, index) => ({ rule, index, states: asList(rule.when.state) }))
+    const stateRules = effectiveOrder(recipe)
+      .map(entry => ({ ...entry, states: asList(entry.rule.when.state) }))
       .filter(entry => entry.states.length)
-    for (const [i, earlier] of stateRules.entries())
-      for (const later of stateRules.slice(i + 1)) {
-        if ((earlier.rule.part ?? 'root') !== (later.rule.part ?? 'root')) continue
-        if (!axesOverlap(earlier.rule, later.rule)) continue
+    for (const [i, loser] of stateRules.entries())
+      for (const winner of stateRules.slice(i + 1)) {
+        if ((loser.rule.part ?? 'root') !== (winner.rule.part ?? 'root')) continue
+        if (!axesOverlap(loser.rule, winner.rule)) continue
         const keys = rule => [
           ...Object.keys(rule.slots ?? {}),
           ...Object.keys(rule.properties ?? {}),
         ]
-        const shared = keys(earlier.rule).filter(key => keys(later.rule).includes(key))
+        const shared = keys(loser.rule).filter(key => keys(winner.rule).includes(key))
         if (!shared.length) continue
-        for (const strong of earlier.states)
-          for (const weak of later.states) {
+        for (const strong of loser.states)
+          for (const weak of winner.states) {
             if (strong === weak || strength(strong) <= strength(weak)) continue
-            // The weaker rule steps aside where it excludes the stronger state, or a state it implies.
-            const excluded = asList(later.rule.except?.state)
+            // The winning rule steps aside where it excludes the stronger state, or a state it implies.
+            const excluded = asList(winner.rule.except?.state)
             if (excluded.some(state => implied(strong).has(state))) continue
-            if (asList(earlier.rule.except?.state).some(state => implied(weak).has(state))) continue
+            if (asList(loser.rule.except?.state).some(state => implied(weak).has(state))) continue
             at(
-              `recipe rule ${later.index} (${weak}) comes after rule ${earlier.index} (${strong}) and overrides ${shared.join(', ')}, though "${strong}" takes precedence`
+              `recipe rule ${winner.index} (${weak}) wins over rule ${loser.index} (${strong}) on ${shared.join(', ')}, though "${strong}" takes precedence`
             )
           }
       }

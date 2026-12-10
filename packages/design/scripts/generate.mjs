@@ -18,6 +18,7 @@ import * as prettier from 'prettier'
 import { parse, print } from '../lib/expression.mjs'
 import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
 import { contractFile, crossRendererProjection, specComponents } from './components.mjs'
+import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
 import { renderRecipes } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -220,7 +221,20 @@ async function main() {
       )
     else writeFileSync(file, next)
   }
-  const generatedCount = targets.length + 1 + recipes.length + specs.length
+  // The golden cells every renderer of a recipe must reach, from the reference interpreter.
+  if (!problems.length)
+    for (const name of cellComponents) {
+      const file = path.join(root, cellsOutput(name))
+      const next = renderCellTable(name, cellTable(name))
+      let current = null
+      try {
+        current = readFileSync(file, 'utf8')
+      } catch {}
+      if (current === next) continue
+      if (checkOnly) stale.push(`${cellsOutput(name)} (from components/${name}/recipe.json)`)
+      else writeFileSync(file, next)
+    }
+  const generatedCount = targets.length + 1 + recipes.length + specs.length + cellComponents.length
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`

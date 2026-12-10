@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+
+import { applies, cellIn, declarations, holding, weight } from '../lib/recipe.mjs'
+import { cellsOf, cellTable } from './recipe-values.mjs'
+
+const cell = { variant: 'primary', size: 'md', shape: 'default', tone: 'neutral', states: ['rest'] }
+
+test('a rule applies when its part, axes, states and except all hold', () => {
+  assert.ok(applies({ when: { variant: ['ghost', 'primary'] } }, cell))
+  assert.ok(!applies({ when: { variant: 'ghost' } }, cell))
+  assert.ok(!applies({ part: 'label', when: {} }, cell))
+  const disabled = { ...cell, states: ['disabled'] }
+  assert.ok(applies({ when: { state: ['hover', 'disabled'] } }, disabled))
+  assert.ok(
+    !applies(
+      { when: { state: 'disabled', except: { state: 'loading' } } },
+      {
+        ...cell,
+        states: ['loading', 'disabled'],
+      }
+    )
+  )
+})
+
+test('more conditions win, then the later rule', () => {
+  const recipe = {
+    component: 'button',
+    rules: [
+      {
+        when: { variant: 'primary', state: 'disabled' },
+        slots: { background: { keyword: 'none' } },
+      },
+      { when: { variant: 'primary' }, slots: { background: { keyword: 'transparent' } } },
+      { when: { variant: 'primary' }, slots: { foreground: { keyword: 'white' } } },
+      { when: { variant: 'primary' }, slots: { foreground: { keyword: 'black' } } },
+    ],
+  }
+  assert.equal(weight(recipe.rules[0]), 2)
+  const { slots } = declarations(recipe, { ...cell, states: ['disabled'] })
+  assert.deepEqual(slots.background, { keyword: 'none' })
+  assert.deepEqual(slots.foreground, { keyword: 'black' })
+})
+
+test('a state brings the states it implies', () => {
+  const spec = { states: { values: { loading: { implies: ['disabled'] } } } }
+  assert.deepEqual(holding(['loading'], spec), ['loading', 'disabled'])
+  assert.deepEqual(holding([], spec), ['rest'])
+})
+
+test('the cell table round-trips through its diffs', () => {
+  const table = cellTable('button')
+  const ids = [...cellsOf('button').keys()]
+  assert.equal(table.base, ids[0])
+  const hover = cellIn(table, 'primary/md/default/neutral/hover', table.looks[0])
+  const rest = cellIn(table, 'primary/md/default/neutral/rest', table.looks[0])
+  assert.notEqual(hover.root['property:background-color'], rest.root['property:background-color'])
+  assert.equal(hover.root['slot:height'], rest.root['slot:height'])
+})
