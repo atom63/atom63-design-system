@@ -1,5 +1,13 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.25
+
+### Patch Changes
+
+- [#684](https://github.com/atom63/atom63-design-system/pull/684) [`5412c03`](https://github.com/atom63/atom63-design-system/commit/5412c03721b3c3934c899df0f8d526748cabd7b5) Thanks [@atom63](https://github.com/atom63)! - Avatar's cross-renderer contract lists `fallback-preserves-identity` once, as a shared outcome; it was also listed as an accessibility outcome.
+
+- [#673](https://github.com/atom63/atom63-design-system/pull/673) [`649cd21`](https://github.com/atom63/atom63-design-system/commit/649cd219e1b9b1491e4b3bd7fa4ce0065d00f824) Thanks [@atom63](https://github.com/atom63)! - Button's cross-renderer contract is now generated from its spec in `packages/design` (ADR 0010, Phase 3). Its motion now names what the web draws: `easing` is `control-feedback-ease` (was `ease-out`) and `reducedMotion` is `static` (was `none`), since the press feedback stops under reduced motion.
+
 ## 0.2.0-beta.24
 
 ### Minor Changes
