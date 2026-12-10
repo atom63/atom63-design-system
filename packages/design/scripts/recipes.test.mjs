@@ -109,3 +109,46 @@ test('an axis takes its values from a plain, a `values` or a `concat` list of th
   assert.equal(axisValues(lists, 'tone'), undefined)
   assert.equal(axisValues(lists, 'shape'), undefined)
 })
+
+test('a part inside another part carries the conditions of that part on its segment', () => {
+  const binding = {
+    file: 'steps.binding.json',
+    root: '.a63-Steps',
+    parts: {
+      root: '',
+      item: ' .a63-Steps-item',
+      segment: { in: 'item', selector: ' .a63-Steps-segment' },
+    },
+    axes: { variant: 'data-variant', stepState: { part: 'item', attribute: 'data-state' } },
+    states: {},
+  }
+  assert.equal(
+    selectorOf(
+      { part: 'segment', when: { variant: 'segments', stepState: ['done', 'current'] } },
+      binding
+    ),
+    ".a63-Steps[data-variant='segments'] .a63-Steps-item[data-state='done'] .a63-Steps-segment,\n" +
+      ".a63-Steps[data-variant='segments'] .a63-Steps-item[data-state='current'] .a63-Steps-segment"
+  )
+  assert.throws(
+    () =>
+      selectorOf(
+        { part: 'item', when: { stepState: 'done' } },
+        { ...binding, axes: { stepState: { part: 'segment', attribute: 'data-state' } } }
+      ),
+    /cannot test it/
+  )
+})
+
+test('an axis that is not a prop takes its default from the recipe, which must be one of its values', () => {
+  const steps = JSON.parse(
+    readFileSync(path.join(root, 'packages/design/components/steps/recipe.json'), 'utf8')
+  )
+  assert.deepEqual(recipeProblems(steps, 'steps'), [])
+  const { axisDefaults: _, ...without } = steps
+  assert.ok(
+    recipeProblems(without, 'steps').some(p => p.includes('no defaultStepState in its contract'))
+  )
+  const wrong = recipeProblems({ ...steps, axisDefaults: { stepState: 'skipped' } }, 'steps')
+  assert.ok(wrong.some(p => p.includes('the default of axis "stepState" is not one of its values')))
+})

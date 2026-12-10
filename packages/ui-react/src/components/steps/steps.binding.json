@@ -1,0 +1,22 @@
+{
+  "$comment": "How the web renderer draws Steps' recipe (packages/design/components/steps/recipe.json): the root class, each part's selector (the segment, marker, label and connector inside a step, so a step's state goes on the step), the attribute of each axis, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write steps.css.",
+  "recipe": "packages/design/components/steps/recipe.json",
+  "native": "steps.native.css",
+  "output": "steps.css",
+  "root": ".a63-Steps",
+  "slotPrefix": "--steps-",
+  "parts": {
+    "root": "",
+    "item": " .a63-Steps-item",
+    "segment": { "in": "item", "selector": " .a63-Steps-segment" },
+    "marker": { "in": "item", "selector": " .a63-Steps-marker" },
+    "label": { "in": "item", "selector": " .a63-Steps-label" },
+    "connector": { "in": "item", "selector": ":not(:first-child)::before" }
+  },
+  "axes": {
+    "variant": "data-variant",
+    "tone": "data-tone",
+    "stepState": { "part": "item", "attribute": "data-state" }
+  },
+  "states": {}
+}

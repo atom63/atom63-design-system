@@ -13,7 +13,7 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
-import { axisValues, contractDefault } from './recipes.mjs'
+import { axisDefault, axisValues } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
@@ -49,7 +49,9 @@ export function cellsOf(name) {
   const recipe = readJson(`components/${name}/recipe.json`)
   const { lists, contract: defaults } = contract
   const [primary, ...others] = recipe.axes
-  const base = Object.fromEntries(recipe.axes.map(axis => [axis, defaults[contractDefault(axis)]]))
+  const base = Object.fromEntries(
+    recipe.axes.map(axis => [axis, axisDefault(recipe, defaults, axis)])
+  )
   const states = spec.states.precedence.filter(state => state !== 'rest').reverse()
   const ownStates = states.filter(state => !spec.states.values[state].external)
   const cells = new Map()
@@ -72,7 +74,12 @@ export function cellsOf(name) {
           .filter(rule => value !== base[axis] && named(rule, axis).includes(value))
           .flatMap(rule => named(rule, primary))
       )
-      if (primaries.size === 0) add({ [axis]: value }, [])
+      // On the default primary value too where a rule names the value alone (a done Steps
+      // segment, while only the labelled connector names the variant).
+      const alone = recipe.rules.some(
+        rule => named(rule, axis).includes(value) && named(rule, primary).length === 0
+      )
+      if (primaries.size === 0 || alone) add({ [axis]: value }, [])
       // A rule that names the value with a state but no primary value (DestinationLink's muted
       // hover) draws it on the default primary in each state.
       const stated = recipe.rules.some(

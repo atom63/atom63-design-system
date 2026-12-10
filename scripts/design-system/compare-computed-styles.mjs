@@ -664,6 +664,52 @@ const COMPONENTS = {
       return out
     },
   },
+  steps: {
+    contract: 'packages/ui-foundation/contracts/components/steps.json',
+    markup({ variant, tone }) {
+      const states = ['done', 'done', 'current', 'todo']
+      const items = states
+        .map((state, index) => {
+          const mark =
+            variant === 'labelled'
+              ? `<span aria-hidden="true" class="a63-Steps-marker" data-slot="steps-marker">${state === 'done' ? '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3 3 7-7"/></svg>' : index + 1}</span><span class="a63-Steps-label" data-slot="steps-label">Step ${index + 1}</span>`
+              : '<span aria-hidden="true" class="a63-Steps-segment" data-slot="steps-segment"></span><span class="a63-Steps-sr-only">Step</span>'
+          return `<li class="a63-Steps-item" data-slot="steps-item" data-state="${state}" ${state === 'current' ? 'aria-current="step"' : ''}>${mark}</li>`
+        })
+        .join('')
+      return `<ol class="a63-Steps" data-slot="steps" data-tone="${tone}" data-variant="${variant}" aria-label="Step 3 of 4" style="width:320px">${items}</ol>`
+    },
+    parts: [
+      ['.a63-Steps', null],
+      ...[1, 2, 3, 4].flatMap(n => [
+        [`.a63-Steps-item:nth-child(${n})`, null],
+        [`.a63-Steps-item:nth-child(${n})`, '::before'],
+        [`.a63-Steps-item:nth-child(${n}) .a63-Steps-segment`, null],
+        [`.a63-Steps-item:nth-child(${n}) .a63-Steps-marker`, null],
+        [`.a63-Steps-item:nth-child(${n}) .a63-Steps-label`, null],
+      ]),
+    ],
+    forced: {},
+    /** Every variant and tone (each list a done, a current and a to-do step); under forced colours; in every look. */
+    cases(lists) {
+      const list = []
+      for (const variant of lists.variants)
+        for (const tone of lists.tones) {
+          list.push({ variant, tone, state: 'rest' })
+          list.push({ variant, tone, state: 'rest', media: 'forced-colors' })
+        }
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const variant of lists.variants)
+          out.push({ variant, tone: 'accent', state: 'rest', ...look })
+      return out
+    },
+  },
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {

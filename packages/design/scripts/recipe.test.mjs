@@ -84,3 +84,9 @@ test('a value a rule names with a state, and no primary value, is drawn in every
   for (const state of ['rest', 'hover', 'focus-visible'])
     assert.ok(ids.includes(`plain/muted/${state}`), `plain/muted/${state}`)
 })
+
+test('a value one rule names alone is drawn on the default primary value too', () => {
+  const ids = [...cellsOf('steps').keys()]
+  for (const id of ['segments/neutral/done/rest', 'labelled/neutral/done/rest'])
+    assert.ok(ids.includes(id), id)
+})

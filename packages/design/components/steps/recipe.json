@@ -1,0 +1,238 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "steps",
+  "description": "How Steps looks in each variant and tone, and for each step's state: the value of each slot and, where a value is drawn straight onto a part, that property. The marker archetype: a done step and the current one take the tone's fill (the neutral or primary action fill); a step still to do sits on the muted surface tinted with the fill, so an empty step still reads as a step on the page and on a panel. The current segment is the fill mixed half into the track, so done, current and to-do read as three levels; in labelled, the current marker is a ring of the fill on the page and the line to a reached step takes the fill. The web renderer prints it as the custom properties and rules of steps.css; steps.native.css holds the list, the layout of each variant, the connector's geometry, the marker's size and the forced-colours states.",
+  "axes": ["variant", "tone", "stepState"],
+  "axisDefaults": {
+    "stepState": "todo"
+  },
+  "rules": [
+    {
+      "description": "The fill and the to-do track: the neutral action fill, and the muted surface with 12% of it.",
+      "when": {},
+      "slots": {
+        "fill": {
+          "var": "--a63-action-neutral"
+        },
+        "on-fill": {
+          "var": "--a63-action-neutral-foreground"
+        },
+        "track": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "steps.fill"
+                },
+                "weight": {
+                  "dim": [12, "%"]
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A segment: a 0.25rem pill on the track.",
+      "part": "segment",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [0.25, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-full"
+        },
+        "background-color": {
+          "ref": "steps.track"
+        }
+      }
+    },
+    {
+      "description": "A marker: a numbered disc on the track, in xs strong secondary text, with a ring that waits for the current step.",
+      "part": "marker",
+      "when": {},
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "border-radius": {
+          "var": "--radius-full"
+        },
+        "background-color": {
+          "ref": "steps.track"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--text-xs"
+        },
+        "font-weight": 600
+      }
+    },
+    {
+      "description": "A label: xs secondary text.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--text-xs"
+        },
+        "line-height": {
+          "var": "--text-xs--line-height"
+        }
+      }
+    },
+    {
+      "description": "tone=\"accent\": the primary action fill.",
+      "when": {
+        "tone": "accent"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-action-primary"
+        },
+        "on-fill": {
+          "var": "--a63-action-primary-foreground"
+        }
+      }
+    },
+    {
+      "description": "segments: equal bars a tight step apart, sized for a list row.",
+      "when": {
+        "variant": "segments"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-tight"
+        }
+      }
+    },
+    {
+      "description": "labelled: the line to the step before, on the track.",
+      "part": "connector",
+      "when": {
+        "variant": "labelled"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-full"
+        },
+        "background-color": {
+          "ref": "steps.track"
+        }
+      }
+    },
+    {
+      "description": "A done segment: the fill.",
+      "part": "segment",
+      "when": {
+        "stepState": "done"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "steps.fill"
+        }
+      }
+    },
+    {
+      "description": "The current segment: the fill mixed half into the track.",
+      "part": "segment",
+      "when": {
+        "stepState": "current"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "steps.fill"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "ref": "steps.track"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A done marker: the fill, with its text on it.",
+      "part": "marker",
+      "when": {
+        "stepState": "done"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "steps.fill"
+        },
+        "color": {
+          "ref": "steps.on-fill"
+        }
+      }
+    },
+    {
+      "description": "The current marker: a ring of the fill on the page, in primary text.",
+      "part": "marker",
+      "when": {
+        "stepState": "current"
+      },
+      "properties": {
+        "border-color": {
+          "ref": "steps.fill"
+        },
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The current label: primary text, strong.",
+      "part": "label",
+      "when": {
+        "stepState": "current"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-weight": 600
+      }
+    },
+    {
+      "description": "labelled: the line to a done or the current step takes the fill.",
+      "part": "connector",
+      "when": {
+        "variant": "labelled",
+        "stepState": ["done", "current"]
+      },
+      "properties": {
+        "background-color": {
+          "ref": "steps.fill"
+        }
+      }
+    }
+  ]
+}

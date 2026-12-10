@@ -58,6 +58,10 @@
         "tab-bar": {
           "file": "packages/styles/src/recipe-cells/tab-bar.browser.test.ts",
           "name": "TabBar golden cells match Chromium"
+        },
+        "steps": {
+          "file": "packages/styles/src/recipe-cells/steps.browser.test.ts",
+          "name": "Steps golden cells match Chromium"
         }
       }
     },

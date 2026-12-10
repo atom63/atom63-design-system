@@ -27,6 +27,12 @@
       },
       "uniqueItems": true
     },
+    "axisDefaults": {
+      "description": "The value a cell starts from on an axis that is not a prop of the component, so its contract has no `default<Axis>`: a value each sub-part carries for itself (a Steps item's state).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
     "externalStates": {
       "description": "States the recipe reads that the component's contract does not list (a state another component sets on it), each with what it means.",
       "type": "object",
