@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/renderers.schema.json",
+  "title": "Renderers of the design source",
+  "description": "Each renderer of the design source (ADR 0010), whether its proof is required, and where it proves each recipe's golden cells. Outcome tests are named in each component's component.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["renderers"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "renderers": {
+      "type": "object",
+      "propertyNames": { "enum": ["react", "rune", "swiftui"] },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "role", "required", "cells"],
+        "properties": {
+          "description": { "type": "string", "minLength": 10 },
+          "role": {
+            "description": "product: draws what people use. conformance: draws only to prove the source complete.",
+            "enum": ["product", "conformance"]
+          },
+          "required": {
+            "description": "true: check:completeness fails when this renderer leaves an outcome or a recipe's cells unproved. false: the matrix reports its gaps.",
+            "type": "boolean"
+          },
+          "repository": {
+            "description": "Where its checks live, when not in this repository. Their results are recorded under passed.",
+            "type": "string",
+            "pattern": "^[\\w.-]+/[\\w.-]+$"
+          },
+          "cells": {
+            "description": "By component: the check that this renderer reaches the component's golden cells.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "name"],
+              "properties": {
+                "file": {
+                  "description": "Path of the test file, in its repository.",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "The test's exact title (or its describe block's).",
+                  "type": "string"
+                },
+                "passed": {
+                  "description": "For a check in another repository: the last run that passed, and the cells file it read.",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["commit", "cellsSha256", "values"],
+                  "properties": {
+                    "commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+                    "cellsSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                    "values": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

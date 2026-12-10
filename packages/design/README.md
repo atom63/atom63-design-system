@@ -86,6 +86,23 @@ with the tests that do, and its motion (or `"none"`). `pnpm generate:design` wri
 - an outcome with no behaviour, or a test that its file does not define;
 - motion of `"none"` on a stylesheet that animates, or a motion value the stylesheet does not draw.
 
+## Conformance matrix
+
+`renderers.json` (`schema/renderers.schema.json`) lists the renderers of the source: the web
+(`react`, the product renderer) and Rune (`rune`, a conformance renderer in atom63/atom63-rust that
+reads only the source). For each, it says whether its proof is required and which check proves that
+it reaches each recipe's golden cells. Outcome tests stay in each `component.json`.
+
+`pnpm generate:design` writes `generated/conformance.json`: for every component, every renderer and
+every outcome, whether that renderer proves it, and the status of its golden-cell check. A check in
+this repository is `checked` when its file defines the test. A check in another repository is
+recorded with the commit that passed and the SHA-256 of the cells file it read. It is `passed` while
+that file is unchanged and `stale` once the cells change, until a new run is recorded.
+
+`pnpm check:completeness` fails on a check this repository should hold and does not, and on any gap
+on a required renderer: an outcome with no test for it, or cells that are not `checked` or `passed`.
+Other renderers are reported with their gaps (Rune draws Button's cells but proves no outcome yet).
+
 More layers move here phase by phase (ADR 0010, Consequences); until a layer moves, its current
 location stays its source.
 
@@ -95,5 +112,5 @@ location stays its source.
 - `pnpm check:generated`: fail when a source breaks its schema or a committed file differs from
   what its source generates. CI runs it.
 - `pnpm check:completeness`: fail when a component spec leaves a state, part, outcome test or motion
-  unaccounted for. CI runs it.
+  unaccounted for, or a required renderer leaves an outcome or golden cells unproved. CI runs it.
 - `pnpm --filter @atom63/design test`: the schema and generator tests.

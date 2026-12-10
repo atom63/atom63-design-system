@@ -19,6 +19,7 @@ import { parse, print } from '../lib/expression.mjs'
 import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
 import { contractFile, crossRendererProjection, specComponents } from './components.mjs'
 import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
+import { conformanceOutput, renderConformance, renderersProblems } from './conformance.mjs'
 import { renderRecipes } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -234,7 +235,26 @@ async function main() {
       if (checkOnly) stale.push(`${cellsOutput(name)} (from components/${name}/recipe.json)`)
       else writeFileSync(file, next)
     }
-  const generatedCount = targets.length + 1 + recipes.length + specs.length + cellComponents.length
+  // The conformance matrix: component × renderer × outcome, from renderers.json and the specs.
+  problems.push(...renderersProblems())
+  if (!problems.length) {
+    const file = path.join(root, conformanceOutput)
+    const next = await prettier.format(renderConformance(), {
+      ...((await prettier.resolveConfig(file)) ?? {}),
+      filepath: file,
+    })
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
+    if (current !== next) {
+      if (checkOnly)
+        stale.push(`${conformanceOutput} (from renderers.json and the component specs)`)
+      else writeFileSync(file, next)
+    }
+  }
+  const generatedCount =
+    targets.length + 1 + recipes.length + specs.length + cellComponents.length + 1
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`
