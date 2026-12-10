@@ -123,8 +123,8 @@ const problemsOfSpec = (name, edit) => {
 
 test('without a recipe binding, the component stylesheet decides none and deferred motion', () => {
   reports(
-    problemsOfSpec('switch', spec => (spec.motion = 'none')),
-    'motion is "none", but packages/ui-react/src/components/switch/switch.css animates'
+    problemsOfSpec('toggle', spec => (spec.motion = 'none')),
+    'motion is "none", but packages/ui-react/src/components/toggle/toggle.css animates'
   )
   reports(
     problemsOfSpec('toggle-group', spec => (spec.motion = 'deferred')),

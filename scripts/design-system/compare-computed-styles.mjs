@@ -37,7 +37,8 @@ const BRANDS = ['blue', 'orange', 'green', 'pink', 'violet', 'rose']
 
 /**
  * How each component is drawn: its markup for one case, and the parts and pseudo-elements
- * to read. Only Button so far (the Phase 3 pilot).
+ * to read. A case's `state` is the pseudo-class state forced through DevTools; anything else
+ * it carries (an axis value, `on`, `dir`) is the markup's.
  */
 const COMPONENTS = {
   button: {
@@ -109,6 +110,53 @@ const COMPONENTS = {
       for (const look of brandLooks)
         for (const state of ['rest', 'hover'])
           out.push({ ...base, variant: 'primary', state, ...look })
+      return out
+    },
+  },
+
+  switch: {
+    contract: 'packages/ui-foundation/contracts/components/switch.json',
+    markup({ size, on, state, dir }) {
+      const attributes = [
+        'class="a63-Switch"',
+        'data-slot="switch"',
+        `data-size="${size}"`,
+        on ? 'data-checked=""' : 'data-unchecked=""',
+        state === 'disabled' ? 'data-disabled=""' : '',
+        'role="switch"',
+        `aria-checked="${on}"`,
+        'tabindex="0"',
+        dir ? `dir="${dir}"` : '',
+      ]
+      return `<span ${attributes.filter(Boolean).join(' ')}><span class="a63-Switch-thumb" data-slot="switch-thumb"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg></span></span>`
+    },
+    parts: [
+      ['.a63-Switch', null],
+      ['.a63-Switch', '::after'],
+      ['.a63-Switch-thumb', null],
+      ['svg', null],
+    ],
+    forced: {
+      hover: ['hover'],
+      pressed: ['hover', 'active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every size, off and on, in every state, left to right and right to left; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const on of [false, true])
+          for (const state of ['rest', 'hover', 'pressed', 'focus-visible', 'disabled'])
+            for (const dir of [null, 'rtl']) list.push({ size, on, state, dir })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const on of [false, true])
+          out.push({ size: 'md', on, state: 'rest', dir: null, ...look })
       return out
     },
   },
@@ -192,8 +240,12 @@ async function measure(browser, root, component, cases) {
   return styles
 }
 
+const LOOK_KEYS = new Set(['theme', 'mode', 'brand'])
 const describe = c =>
-  `${c.theme}/${c.mode}/${c.brand} variant=${c.variant} size=${c.size} shape=${c.shape} tone=${c.tone} state=${c.state}`
+  `${c.theme}/${c.mode}/${c.brand} ${Object.entries(c)
+    .filter(([key, value]) => !LOOK_KEYS.has(key) && value !== null)
+    .map(([key, value]) => `${key}=${value}`)
+    .join(' ')}`
 
 async function main() {
   const base = option('base', 'origin/main')

@@ -162,7 +162,7 @@
         "cells": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › button_reaches_the_golden_cells",
-          "commit": "9012cf23",
+          "commit": "9cf8f30",
           "values": 19680
         },
         "outcomes": {
@@ -709,6 +709,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/switch.browser.test.ts › Switch golden cells match Chromium"
+        },
         "outcomes": {
           "value-is-boolean": "tested",
           "activation-toggles-value": "tested",
@@ -721,6 +725,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "value-is-boolean": "untested",
           "activation-toggles-value": "untested",

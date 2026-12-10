@@ -1,0 +1,278 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "switch",
+  "description": "How Switch looks at each size and in each state: the value of each slot and, where a value is drawn straight onto the track or the thumb, that property. The web renderer prints it as the custom properties and rules of switch.css; switch.native.css holds the geometry and the motion that paint them. Off, the track takes the quiet fill at the input border's contrast; on, the selection accent, and the thumb slides one thumb width to the end.",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The default look: the md size, off. Selection tokens resolve here, at the use site, so mode, theme and brand read from the switch's own scope; consumers override --switch-track, --switch-accent, --switch-border, --switch-focus-ring, --switch-thumb-bg or --switch-thumb-fg on the root.",
+      "when": {},
+      "slots": {
+        "thumb": {
+          "var": "--a63-switch-thumb-size"
+        },
+        "thumb-aspect": {
+          "var": "--a63-switch-thumb-aspect",
+          "fallback": 1
+        },
+        "track": {
+          "var": "--a63-selection-track-off",
+          "fallback": {
+            "var": "--a63-border-input"
+          }
+        },
+        "border": {
+          "var": "--a63-selection-border",
+          "fallback": {
+            "ref": "switch.track"
+          }
+        },
+        "accent": {
+          "var": "--a63-selection-accent",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        },
+        "focus-ring": {
+          "var": "--a63-selection-focus-ring",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "thumb-bg": {
+          "var": "--a63-selection-thumb"
+        },
+        "thumb-fg": {
+          "var": "--a63-selection-thumb-fg",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "keyword": "black"
+                  },
+                  "weight": {
+                    "dim": [78, "%"]
+                  }
+                },
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "shadow": {
+          "var": "--a63-choice-box-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "shadow-checked": {
+          "var": "--a63-choice-box-shadow-checked",
+          "fallback": {
+            "ref": "switch.shadow"
+          }
+        },
+        "current-shadow": {
+          "ref": "switch.shadow"
+        },
+        "gloss-checked": {
+          "var": "--a63-choice-indicator-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      },
+      "properties": {
+        "border-color": {
+          "ref": "switch.border"
+        },
+        "background-color": {
+          "ref": "switch.track"
+        },
+        "background-image": {
+          "keyword": "none"
+        },
+        "box-shadow": {
+          "ref": "switch.current-shadow"
+        }
+      },
+      "notes": {
+        "track": "The off track is a solid fill at the input border's contrast (3:1 on the surface, WCAG 1.4.11) with its border in the same colour, so off and on are the same filled pill and only the colour changes.",
+        "thumb-fg": "craft-allow: raw-color — the selection contract's own default, for hosts that skip the contracts"
+      }
+    },
+    {
+      "description": "The thumb at rest: at the start of the track, unsquashed.",
+      "part": "thumb",
+      "when": {},
+      "slots": {
+        "thumb-x": 0,
+        "thumb-sx": 1
+      }
+    },
+    {
+      "description": "On: the accent fills the track and its edge.",
+      "when": {
+        "state": "on"
+      },
+      "slots": {
+        "current-shadow": {
+          "ref": "switch.shadow-checked"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "ref": "switch.accent"
+        },
+        "background-image": {
+          "ref": "switch.gloss-checked"
+        },
+        "border-color": {
+          "ref": "switch.accent"
+        }
+      }
+    },
+    {
+      "description": "On: the thumb slides one thumb width to the end, and a press squashes it from that end.",
+      "part": "thumb",
+      "when": {
+        "state": "on"
+      },
+      "slots": {
+        "thumb-x": {
+          "ref": "switch.thumb"
+        }
+      },
+      "properties": {
+        "transform-origin": {
+          "seq": [
+            {
+              "keyword": "right"
+            },
+            {
+              "keyword": "center"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Hover while off: the track and its edge move 20% toward the text colour.",
+      "when": {
+        "state": "hover",
+        "except": {
+          "state": "on"
+        }
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "switch.border"
+                }
+              },
+              {
+                "color": {
+                  "ref": "a63.text.primary"
+                },
+                "weight": {
+                  "dim": [20, "%"]
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "switch.track"
+                }
+              },
+              {
+                "color": {
+                  "ref": "a63.text.primary"
+                },
+                "weight": {
+                  "dim": [20, "%"]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Pressed: the thumb gives, 12% wider.",
+      "part": "thumb",
+      "when": {
+        "state": "pressed"
+      },
+      "slots": {
+        "thumb-sx": 1.12
+      }
+    },
+    {
+      "description": "Focus: an outline, not an extra shadow layer; a theme without a shadow has `none`, which cannot join a shadow list.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "ref": "switch.focus-ring"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Disabled: quieter, and the pointer says it cannot change.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": 0.56
+      }
+    },
+    {
+      "description": "The sm size: a thumb 80% of the token.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "thumb": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-switch-thumb-size"
+              },
+              0.8
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -10,6 +10,10 @@
         "button": {
           "file": "packages/styles/src/recipe-cells/button.browser.test.ts",
           "name": "Button golden cells match Chromium"
+        },
+        "switch": {
+          "file": "packages/styles/src/recipe-cells/switch.browser.test.ts",
+          "name": "Switch golden cells match Chromium"
         }
       }
     },
@@ -23,8 +27,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "button_reaches_the_golden_cells",
           "passed": {
-            "commit": "9012cf23",
-            "cellsSha256": "765b11c1b3903738a308ef32b21c3c9ab003cc3cb792303975612bd9f6b0308f",
+            "commit": "9cf8f30",
+            "cellsSha256": "015f92a1312844b599a60ccd45c4e7519e0825695c0d09fffe7c794ea4b0cd99",
             "values": 19680
           }
         }

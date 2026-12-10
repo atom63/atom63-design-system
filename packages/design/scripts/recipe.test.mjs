@@ -70,3 +70,11 @@ test('any axis a rule names counts, not only the four Button has', () => {
   assert.ok(!applies({ when: { orientation: 'horizontal' } }, vertical))
   assert.equal(weight({ when: { orientation: 'vertical', mode: 'range', state: 'hover' } }), 3)
 })
+
+test('a variable only hand-written CSS sets is unevaluable, not its fallback', () => {
+  const { unevaluable } = cellTable('switch')
+  assert.equal(
+    unevaluable['root slot:gloss-checked'],
+    '--a63-choice-indicator-gloss is set only in native CSS'
+  )
+})
