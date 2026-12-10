@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/recipe.schema.json",
+  "title": "Atom63 component recipe",
+  "description": "How a component looks for every axis value and state (ADR 0010, Phase 3): an ordered list of rules, each setting slot values and part properties when its conditions hold. Later rules win over earlier ones where both apply, as a renderer's cascade would order them. Values are expression trees (expression.schema.json); a slot is read as {<component>.<slot>}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["component", "description", "rules"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "externalStates": {
+      "description": "States the recipe reads that the component's contract does not list (a state another component sets on it), each with what it means.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "values": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when"],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part": {
+          "description": "The part the properties apply to; the root when absent. Slots always belong to the root.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "when": {
+          "description": "Every condition must hold. A list holds when any of its values does. An empty object is the default look.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "variant": {
+              "$ref": "#/$defs/values"
+            },
+            "size": {
+              "$ref": "#/$defs/values"
+            },
+            "shape": {
+              "$ref": "#/$defs/values"
+            },
+            "tone": {
+              "$ref": "#/$defs/values"
+            },
+            "state": {
+              "$ref": "#/$defs/values"
+            },
+            "except": {
+              "description": "A state that keeps the rule from applying.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["state"],
+              "properties": {
+                "state": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "slots": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "expression.schema.json"
+          }
+        },
+        "properties": {
+          "description": "Values drawn straight onto the part, by CSS property name.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "expression.schema.json"
+          }
+        },
+        "notes": {
+          "description": "Why a slot or property has its value, by its name; printed beside it.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": ["slots"]
+        },
+        {
+          "required": ["properties"]
+        }
+      ]
+    }
+  }
+}

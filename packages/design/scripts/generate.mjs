@@ -17,6 +17,7 @@ import * as prettier from 'prettier'
 
 import { parse, print } from '../lib/expression.mjs'
 import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
+import { renderRecipes } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
@@ -182,6 +183,23 @@ async function main() {
       else writeFileSync(file, next)
     }
   }
+  // ADR 0010 Phase 3: component recipes printed as each component's web stylesheet.
+  const recipes = renderRecipes()
+  for (const recipe of recipes) {
+    problems.push(...recipe.problems)
+    if (recipe.css === null) continue
+    const file = path.join(root, recipe.output)
+    const options = (await prettier.resolveConfig(file)) ?? {}
+    const next = await prettier.format(recipe.css, { ...options, filepath: file })
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
+    if (current === next) continue
+    if (checkOnly) stale.push(`${recipe.output} (from its recipe and native structure)`)
+    else writeFileSync(file, next)
+  }
+  const generatedCount = targets.length + 1 + recipes.length
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`
@@ -196,8 +214,8 @@ async function main() {
   }
   console.log(
     checkOnly
-      ? `check:generated: ${targets.length + 1} generated files match packages/design; ${derivations.count} derivation trees are valid.`
-      : `Generated ${targets.length + 1} files from packages/design; ${derivations.count} derivation trees are valid.`
+      ? `check:generated: ${generatedCount} generated files match packages/design; ${derivations.count} derivation trees are valid.`
+      : `Generated ${generatedCount} files from packages/design; ${derivations.count} derivation trees are valid.`
   )
 }
 

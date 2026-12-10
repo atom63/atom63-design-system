@@ -69,6 +69,10 @@ for (const sourceRoot of sourceRoots) {
   for (const absolute of walk(path.join(root, sourceRoot)).filter(isScanned)) {
     const file = path.relative(root, absolute).split(path.sep).join('/')
     if (generated.has(file)) continue
+    // A recipe's native structure is printed into the component stylesheet the recipe
+    // generates (packages/design/scripts/recipes.mjs); that output is checked, with the
+    // recipe's own values, so the native file would count every finding twice.
+    if (file.endsWith('.native.css')) continue
     sources.push({ file, text: readFileSync(absolute, 'utf8') })
   }
 }

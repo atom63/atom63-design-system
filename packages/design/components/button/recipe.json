@@ -1,0 +1,1647 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "button",
+  "description": "How Button looks for every axis value and state: the value of each slot and, where a value is drawn straight onto a part, that property. The web renderer prints it as the custom properties and rules of button.css; button.native.css holds the structure that paints the slots.",
+  "externalStates": {
+    "expanded": "The menu or popup the button controls is open (aria-expanded on the web)."
+  },
+  "rules": [
+    {
+      "description": "The default look: every slot at rest, the default variant (the neutral solid) at the md size.",
+      "when": {},
+      "slots": {
+        "background": {
+          "ref": "a63.action.neutral"
+        },
+        "tint": {
+          "ref": "button.background"
+        },
+        "border-color": {
+          "ref": "button.background"
+        },
+        "border-width": {
+          "ref": "a63.control.border.width"
+        },
+        "focus-ring": {
+          "ref": "a63.control.focus.ring.color"
+        },
+        "foreground": {
+          "ref": "a63.action.neutral.foreground"
+        },
+        "loading-foreground": {
+          "ref": "button.foreground"
+        },
+        "gap": {
+          "ref": "a63.control.gap"
+        },
+        "content-lh": {
+          "ref": "typography.sm.line.height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "button.content-lh"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "ref": "a63.space.0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "ref": "a63.control.min.size"
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.size.md"
+        },
+        "motion-press": {
+          "var": "--a63-control-press-transform"
+        },
+        "padding-inline": {
+          "ref": "a63.control.padding.inline.md"
+        },
+        "radius": {
+          "ref": "a63.control.radius"
+        },
+        "shadow": {
+          "ref": "a63.control.shadow"
+        },
+        "shadow-active": {
+          "ref": "a63.control.shadow.active"
+        },
+        "text-shadow": {
+          "ref": "a63.control.text.shadow"
+        },
+        "tint-drop": {
+          "list": [
+            {
+              "shadow": {
+                "inset": true,
+                "x": 0,
+                "y": {
+                  "dim": [-6, "px"]
+                },
+                "blur": {
+                  "dim": [9, "px"]
+                },
+                "spread": {
+                  "dim": [-3, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "ref": "button.tint"
+                        },
+                        "weight": {
+                          "ref": "a63.control.shadow.tint"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "shadow": {
+                "x": 0,
+                "y": {
+                  "dim": [2, "px"]
+                },
+                "blur": {
+                  "dim": [12, "px"]
+                },
+                "spread": {
+                  "dim": [-3, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "ref": "button.tint"
+                        },
+                        "weight": {
+                          "ref": "a63.control.shadow.tint"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "gloss": {
+          "var": "--a63-control-gloss"
+        },
+        "highlight": {
+          "var": "--a63-control-highlight"
+        },
+        "highlight-opacity": 1,
+        "state-hover-background": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.neutral"
+                },
+                "weight": {
+                  "dim": [90, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "state-hover-border-color": {
+          "ref": "button.state-hover-background"
+        },
+        "state-active-background": {
+          "ref": "button.state-hover-background"
+        },
+        "state-active-border-color": {
+          "ref": "button.state-hover-border-color"
+        },
+        "icon-opacity": 0.8,
+        "icon-filter": {
+          "keyword": "none"
+        }
+      },
+      "notes": {
+        "tint": "The fill colour, exposed so themes can tint shadows/glows per-button (a destructive button gets a red shadow, a neutral one a neutral shadow) rather than a fixed accent. Resolves to each variant's --button-background.",
+        "content-lh": "* Content floor — a control must never be shorter than the text it contains. * Height comes from the control ramp, which the DENSITY axis owns (`--a63-control-height-*` is `--a63-space-unit × N`). Font size comes from the TYPE SCALE axis (`--typography-*` × `--typography-scale`). The two are orthogonal on purpose (docs/design-system/personalization-axes.md), so nothing stops them moving in opposite directions — and measured on this recipe they already do. At `type-scale: large` + `density: compact` the internal padding is 0.15px per side at `xl`, 0.37px at `lg`, and exactly 0 at `icon-sm`. A taller font (`--a63-font: serif | mono | pixel`) or a locale with taller glyphs tips those into visible clipping. * The fix is NOT to make the space unit follow `--typography-scale` — that would hand one axis a token group another axis owns, which the ownership rule forbids. Instead the control reads its own line box and refuses to go below it, the same content-driven-height-with-a-ramp-floor pattern `contracts/control.css` already documents for rows. * `--button-content-lh` is set per SIZE STEP (not read from `1lh`) so a text button and the icon button of the same step always resolve to the identical floor and stay aligned in a toolbar row — the sibling-alignment rule the icon-size block below depends on. It also avoids `1lh`, whose absence would make the whole `max()` invalid at computed-value time and drop the height. * 2 × `--a63-space-0_5` is a minimum, not a comfortable padding: it is chosen so the floor is INERT in every shipping combination of type-scale × density today, and only engages when a control would otherwise crowd its own text. It deliberately does not restore the ramp's proportions at large type scales; that is a ramp question, not a clipping question.",
+        "tint-drop": "Depth tinted by the button's own fill (strength from the theme), composed here at the use-site so --button-tint resolves per variant: an inner bounce glowing up from the bottom (the \"lit glass\" look) + a soft outer glow halo."
+      }
+    },
+    {
+      "description": "Disabled buttons keep their resting look under the pointer. `:where()` keeps the specificity of a plain `:hover`, so the rules that override it still do.",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "button.state-hover-background"
+        },
+        "border-color": {
+          "ref": "button.state-hover-border-color"
+        }
+      }
+    },
+    {
+      "when": {
+        "state": "pressed"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "button.state-active-background"
+        },
+        "border-color": {
+          "ref": "button.state-active-border-color"
+        },
+        "box-shadow": {
+          "ref": "button.shadow-active"
+        },
+        "transform": {
+          "ref": "button.motion-press"
+        }
+      }
+    },
+    {
+      "description": "The ring is an outline, not a box-shadow layer: recipes that set a Button's box-shadow (ButtonGroup cells, ScrollableList chevrons, ConnectedPanel triggers) would otherwise replace it, and forced-colors mode drops shadows.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "ref": "a63.control.focus.ring.width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "ref": "button.focus-ring"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "transform": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "A disabled button with a fill or a border swaps to the neutral disabled tokens: a grey fill, a subtle border and muted text, so a disabled primary reads as unavailable rather than as a paler accent. Gloss, highlight and tinted depth go with the fill. Ghost and link have no fill to replace, and overlay and glass sit over media, where theme greys mean nothing, so those fade only the label, by --a63-action-disabled-opacity's 0.56. Loading also disables the button but keeps its own look. Each selector names its variant and state, so it outranks the variant rules below; :where() keeps loading out without adding specificity.",
+      "when": {
+        "variant": [
+          "default",
+          "primary",
+          "secondary",
+          "raised",
+          "destructive",
+          "destructive-outline",
+          "outline",
+          "dashed"
+        ],
+        "state": "disabled",
+        "except": {
+          "state": "loading"
+        }
+      },
+      "slots": {
+        "background": {
+          "ref": "a63.action.disabled.background"
+        },
+        "border-color": {
+          "ref": "a63.action.disabled.border"
+        },
+        "foreground": {
+          "ref": "a63.action.disabled.foreground"
+        },
+        "state-active-background": {
+          "ref": "button.background"
+        },
+        "state-active-border-color": {
+          "ref": "button.border-color"
+        },
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "shadow": {
+          "ref": "a63.control.shadow.flat"
+        },
+        "shadow-active": {
+          "ref": "button.shadow"
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "text-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "part": "label",
+      "when": {
+        "variant": ["ghost", "link", "overlay", "glass"],
+        "state": "disabled",
+        "except": {
+          "state": "loading"
+        }
+      },
+      "properties": {
+        "opacity": 0.56
+      }
+    },
+    {
+      "when": {
+        "state": "loading"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "progress"
+        }
+      }
+    },
+    {
+      "part": "label",
+      "when": {
+        "state": "loading"
+      },
+      "properties": {
+        "color": {
+          "keyword": "transparent"
+        },
+        "text-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "── Variants ────────────────────────────────────────────────────────── Base rule above is the `default` variant (neutral inverted). Each variant maps --button-* onto the canonical --a63-* semantic tokens; `primary`/ `destructive` are brand/status-aware via their hover tokens. No literals.",
+      "when": {
+        "variant": "primary"
+      },
+      "slots": {
+        "background": {
+          "ref": "a63.action.primary"
+        },
+        "border-color": {
+          "ref": "button.background"
+        },
+        "foreground": {
+          "ref": "a63.action.primary.foreground"
+        },
+        "text-shadow": {
+          "var": "--a63-action-primary-text-shadow",
+          "fallback": {
+            "ref": "a63.control.text.shadow"
+          }
+        },
+        "state-hover-background": {
+          "ref": "a63.action.primary.hover"
+        },
+        "state-hover-border-color": {
+          "ref": "button.state-hover-background"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "secondary"
+      },
+      "slots": {
+        "background": {
+          "ref": "a63.surface.muted"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "foreground": {
+          "ref": "a63.text.secondary"
+        },
+        "state-hover-background": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.surface.muted"
+                },
+                "weight": {
+                  "dim": [90, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "state-hover-border-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "Raised: a light button lifted off its ground. The panel fill, primary text and a soft shadow, no border. With shape=\"round\" at an icon size it is the floating button over a map or a light photo; over dark media use overlay. The fill stays opaque on hover so the map does not show through.",
+      "when": {
+        "variant": "raised"
+      },
+      "slots": {
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "background": {
+          "ref": "a63.surface.panel"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "foreground": {
+          "ref": "a63.text.primary"
+        },
+        "shadow": {
+          "ref": "a63.surface.raised.shadow"
+        },
+        "shadow-active": {
+          "ref": "a63.surface.raised.shadow"
+        },
+        "state-hover-background": {
+          "ref": "a63.surface.muted"
+        },
+        "state-hover-border-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "destructive"
+      },
+      "slots": {
+        "background": {
+          "ref": "a63.action.danger"
+        },
+        "border-color": {
+          "ref": "button.background"
+        },
+        "foreground": {
+          "ref": "a63.action.danger.foreground"
+        },
+        "state-hover-background": {
+          "ref": "a63.action.danger.hover"
+        },
+        "state-hover-border-color": {
+          "ref": "button.state-hover-background"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "destructive-outline"
+      },
+      "slots": {
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "shadow": {
+          "ref": "a63.control.shadow.flat"
+        },
+        "background": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.danger"
+                },
+                "weight": {
+                  "dim": [10, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.danger"
+                },
+                "weight": {
+                  "dim": [20, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "foreground": {
+          "ref": "a63.action.danger.subtle.foreground"
+        },
+        "state-hover-background": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.danger"
+                },
+                "weight": {
+                  "dim": [15, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "state-hover-border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.danger"
+                },
+                "weight": {
+                  "dim": [30, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "state-active-background": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.danger"
+                },
+                "weight": {
+                  "dim": [15, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "state-active-border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.danger"
+                },
+                "weight": {
+                  "dim": [30, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "notes": {
+        "foreground": "The text colour made for the danger tint: AA on it in both modes, where --a63-action-danger falls to 2.65:1 on the dark tint."
+      }
+    },
+    {
+      "when": {
+        "variant": "outline"
+      },
+      "slots": {
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "shadow": {
+          "ref": "a63.control.shadow.flat"
+        },
+        "background": {
+          "ref": "a63.control.outline.background"
+        },
+        "border-color": {
+          "ref": "a63.border.control"
+        },
+        "foreground": {
+          "ref": "a63.text.primary"
+        },
+        "state-hover-background": {
+          "ref": "a63.control.outline.hover-background"
+        },
+        "state-hover-border-color": {
+          "ref": "a63.control.outline.hover-border"
+        },
+        "state-active-background": {
+          "ref": "a63.control.outline.hover-background"
+        },
+        "state-active-border-color": {
+          "ref": "a63.control.outline.hover-border"
+        }
+      }
+    },
+    {
+      "description": "Round: a pill radius (--radius-pill), so icon sizes become circles and labelled sizes pills. Variants that set their own radius (dashed) already are round.",
+      "when": {
+        "shape": "round"
+      },
+      "slots": {
+        "radius": {
+          "ref": "radius.pill"
+        }
+      }
+    },
+    {
+      "description": "Dashed: an outline pill with a dashed border, for add and filter affordances (\"+ Status\"). It shares the outline colors.",
+      "when": {
+        "variant": "dashed"
+      },
+      "slots": {
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "shadow": {
+          "keyword": "none"
+        },
+        "radius": {
+          "ref": "radius.pill"
+        },
+        "background": {
+          "keyword": "transparent"
+        },
+        "border-color": {
+          "ref": "a63.border.control"
+        },
+        "foreground": {
+          "ref": "a63.text.primary"
+        },
+        "state-hover-background": {
+          "ref": "a63.control.outline.hover-background"
+        },
+        "state-hover-border-color": {
+          "ref": "a63.control.outline.hover-border"
+        },
+        "state-active-background": {
+          "ref": "a63.control.outline.hover-background"
+        },
+        "state-active-border-color": {
+          "ref": "a63.control.outline.hover-border"
+        }
+      },
+      "properties": {
+        "border-style": {
+          "keyword": "dashed"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "ghost"
+      },
+      "slots": {
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "background": {
+          "keyword": "transparent"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "foreground": {
+          "ref": "a63.text.primary"
+        },
+        "shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "state-hover-background": {
+          "ref": "a63.surface.control.hover"
+        },
+        "state-hover-border-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "Muted tone: a quiet secondary action (toolbar, row and card-header actions). The glyph and label rest in the secondary text colour and go to full contrast under the pointer, on keyboard focus, while pressed and while its menu is open. Only ghost reads the tone.",
+      "when": {
+        "variant": "ghost",
+        "tone": "muted"
+      },
+      "slots": {
+        "foreground": {
+          "ref": "a63.text.secondary"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "ghost",
+        "tone": "muted",
+        "state": ["hover", "focus-visible", "pressed", "expanded"]
+      },
+      "slots": {
+        "foreground": {
+          "ref": "a63.text.primary"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "link"
+      },
+      "slots": {
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "background": {
+          "keyword": "transparent"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "foreground": {
+          "ref": "a63.text.primary"
+        },
+        "shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "state-hover-background": {
+          "keyword": "transparent"
+        },
+        "state-hover-border-color": {
+          "keyword": "transparent"
+        }
+      },
+      "properties": {
+        "text-underline-offset": {
+          "dim": [4, "px"]
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "link",
+        "state": ["hover", "pressed"]
+      },
+      "properties": {
+        "text-decoration": {
+          "keyword": "underline"
+        }
+      }
+    },
+    {
+      "description": "Frosted dark-glass buttons for use OVER media (hero art, video). `overlay` and `glass` are the same treatment (kept as two ids for prod parity): a translucent dark fill + light hairline + backdrop blur, theme-agnostic so it reads over any imagery. No aqua gloss/gel; the icon gets a drop-shadow.",
+      "when": {
+        "variant": ["overlay", "glass"]
+      },
+      "slots": {
+        "gloss": {
+          "keyword": "none"
+        },
+        "highlight": {
+          "keyword": "none"
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "background": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "surface.dark.1"
+                },
+                "weight": {
+                  "dim": [26, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "surface.light.1"
+                },
+                "weight": {
+                  "dim": [14, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "foreground": {
+          "ref": "surface.light.1"
+        },
+        "shadow": {
+          "shadow": {
+            "x": 0,
+            "y": {
+              "dim": [1, "px"]
+            },
+            "blur": {
+              "dim": [3, "px"]
+            },
+            "color": {
+              "mix": {
+                "space": "oklch",
+                "stops": [
+                  {
+                    "color": {
+                      "ref": "surface.dark.1"
+                    },
+                    "weight": {
+                      "dim": [18, "%"]
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "state-hover-background": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "surface.dark.1"
+                },
+                "weight": {
+                  "dim": [30, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "state-hover-border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "surface.light.1"
+                },
+                "weight": {
+                  "dim": [22, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "icon-filter": {
+          "fn": "drop-shadow",
+          "args": [
+            {
+              "shadow": {
+                "x": 0,
+                "y": {
+                  "dim": [1, "px"]
+                },
+                "blur": {
+                  "dim": [1, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "ref": "surface.dark.1"
+                        },
+                        "weight": {
+                          "dim": [64, "%"]
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "properties": {
+        "backdrop-filter": {
+          "seq": [
+            {
+              "fn": "blur",
+              "args": [
+                {
+                  "dim": [12, "px"]
+                }
+              ]
+            },
+            {
+              "fn": "saturate",
+              "args": [1.25]
+            }
+          ]
+        },
+        "text-shadow": {
+          "shadow": {
+            "x": 0,
+            "y": {
+              "dim": [1, "px"]
+            },
+            "blur": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "mix": {
+                "space": "oklch",
+                "stops": [
+                  {
+                    "color": {
+                      "ref": "surface.dark.1"
+                    },
+                    "weight": {
+                      "dim": [64, "%"]
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "Pressed: matches prod's overlay active fill + brighter hairline.",
+      "when": {
+        "variant": ["overlay", "glass"],
+        "state": "pressed"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "surface.dark.1"
+                },
+                "weight": {
+                  "dim": [34, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "surface.light.1"
+                },
+                "weight": {
+                  "dim": [18, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "── Sizes ───────────────────────────────────────────────────────────── Base rule is `md`. Heights/padding/font come from the control ramp, so design language (web/iOS) reshapes every size through the tokens.",
+      "when": {
+        "size": "xs"
+      },
+      "slots": {
+        "content-lh": {
+          "ref": "typography.xs.line.height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.xs"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "ref": "a63.control.min.size"
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "ref": "a63.control.padding.inline.xs"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.size.xs"
+        }
+      },
+      "properties": {
+        "font-size": {
+          "ref": "a63.control.font.size.xs"
+        },
+        "line-height": {
+          "ref": "typography.xs.line.height"
+        }
+      }
+    },
+    {
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "ref": "typography.xs.line.height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "ref": "a63.control.min.size"
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "ref": "a63.control.padding.inline.sm"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.size.sm"
+        },
+        "gap": {
+          "ref": "a63.space.1_5"
+        }
+      },
+      "properties": {
+        "font-size": {
+          "ref": "a63.control.font.size.sm"
+        },
+        "line-height": {
+          "ref": "typography.xs.line.height"
+        }
+      },
+      "notes": {
+        "gap": "Tighter icon↔label than md — sm toolbars read loose at space-2."
+      }
+    },
+    {
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "ref": "typography.base.line.height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "ref": "a63.control.min.size"
+              }
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "ref": "a63.control.padding.inline.lg"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.size.lg"
+        }
+      },
+      "properties": {
+        "min-width": {
+          "var": "--a63-control-min-target-lg",
+          "fallback": {
+            "ref": "a63.control.min.target"
+          }
+        },
+        "font-size": {
+          "ref": "a63.control.font.size.lg"
+        },
+        "line-height": {
+          "ref": "typography.base.line.height"
+        }
+      }
+    },
+    {
+      "when": {
+        "size": "xl"
+      },
+      "slots": {
+        "content-lh": {
+          "ref": "typography.lg.line.height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.xl"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-xl",
+              "fallback": {
+                "ref": "a63.control.min.size"
+              }
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "ref": "a63.control.padding.inline.xl"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.size.xl"
+        }
+      },
+      "properties": {
+        "min-width": {
+          "var": "--a63-control-min-target-xl",
+          "fallback": {
+            "ref": "a63.control.min.target"
+          }
+        },
+        "font-size": {
+          "ref": "a63.control.font.size.xl"
+        },
+        "line-height": {
+          "ref": "typography.lg.line.height"
+        }
+      }
+    },
+    {
+      "description": "Tile — tall, full-width, icon-over-label shape for launcher grids and app tiles (ported from the legacy @atom63/ui `tile` size). Composes with any variant; the glyph stacks over a wrapping, centered caption.",
+      "when": {
+        "size": "tile"
+      },
+      "slots": {
+        "icon-size": {
+          "dim": [1.5, "rem"]
+        }
+      },
+      "properties": {
+        "width": {
+          "dim": [100, "%"]
+        },
+        "height": {
+          "keyword": "auto"
+        },
+        "min-height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "dim": [5, "rem"]
+              },
+              {
+                "var": "--a63-density-scale",
+                "fallback": 1
+              }
+            ]
+          }
+        },
+        "padding": {
+          "ref": "a63.space.3"
+        },
+        "font-size": {
+          "ref": "a63.control.font.size.md"
+        },
+        "line-height": {
+          "ref": "typography.sm.line.height"
+        },
+        "white-space": {
+          "keyword": "normal"
+        }
+      }
+    },
+    {
+      "description": "The label span is a row flex by default; stack it so the icon sits above the caption (matches the legacy tile + the os63 launcher tile).",
+      "part": "label",
+      "when": {
+        "size": "tile"
+      },
+      "properties": {
+        "flex-direction": {
+          "keyword": "column"
+        },
+        "gap": {
+          "dim": [0.375, "rem"]
+        },
+        "text-align": {
+          "keyword": "center"
+        }
+      }
+    },
+    {
+      "description": "Icon-only sizes — square, centered glyph, no inline padding",
+      "when": {
+        "size": ["icon-xs", "icon-sm", "icon", "icon-lg", "icon-xl"]
+      },
+      "properties": {
+        "width": {
+          "ref": "button.height"
+        },
+        "min-width": {
+          "ref": "button.height"
+        },
+        "min-height": {
+          "ref": "button.height"
+        },
+        "padding-inline": 0,
+        "aspect-ratio": 1
+      },
+      "notes": {
+        "width": "Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-target instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the \"small in both axes\" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead."
+      }
+    },
+    {
+      "when": {
+        "size": "icon-xs"
+      },
+      "slots": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.xs"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "ref": "a63.control.min.size"
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "content-lh": {
+          "ref": "typography.xs.line.height"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.only.size.xs"
+        }
+      },
+      "notes": {
+        "content-lh": "Same step as `xs`, so the two resolve to an identical floor and stay aligned in a mixed toolbar row. Declared after `--button-height` only to keep the `--button-height: max(` guard in recipes.test.ts matching; custom property order within a rule does not affect resolution."
+      }
+    },
+    {
+      "when": {
+        "size": "icon-sm"
+      },
+      "slots": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "ref": "a63.control.min.size"
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "content-lh": {
+          "ref": "typography.xs.line.height"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.only.size.sm"
+        }
+      }
+    },
+    {
+      "when": {
+        "size": "icon"
+      },
+      "slots": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "ref": "a63.control.min.size"
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.only.size.md"
+        }
+      }
+    },
+    {
+      "when": {
+        "size": "icon-lg"
+      },
+      "slots": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "ref": "a63.control.min.size"
+              }
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "content-lh": {
+          "ref": "typography.base.line.height"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.only.size.lg"
+        }
+      }
+    },
+    {
+      "when": {
+        "size": "icon-xl"
+      },
+      "slots": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "a63.control.height.xl"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-xl",
+              "fallback": {
+                "ref": "a63.control.min.size"
+              }
+            },
+            {
+              "ref": "button.content-floor"
+            }
+          ]
+        },
+        "content-lh": {
+          "ref": "typography.lg.line.height"
+        },
+        "icon-size": {
+          "ref": "a63.control.icon.only.size.xl"
+        }
+      }
+    }
+  ]
+}
