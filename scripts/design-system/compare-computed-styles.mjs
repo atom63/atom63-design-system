@@ -266,6 +266,87 @@ const COMPONENTS = {
       return out
     },
   },
+
+  slider: {
+    contract: 'packages/ui-foundation/contracts/components/slider.json',
+    markup({ tone, orientation, state, color }) {
+      const root = [
+        'class="a63-Slider"',
+        'data-slot="slider"',
+        `data-tone="${tone}"`,
+        `data-orientation="${orientation}"`,
+        state === 'disabled' ? 'data-disabled=""' : '',
+        state === 'dragging' ? 'data-dragging=""' : '',
+        `style="${orientation === 'vertical' ? 'height:120px' : 'width:240px'}"`,
+      ]
+      const thumb = [
+        'class="a63-Slider-thumb"',
+        'data-slot="slider-thumb"',
+        state === 'dragging' ? 'data-dragging=""' : '',
+      ]
+      const slider = `<div ${root.filter(Boolean).join(' ')}><div class="a63-Slider-control" data-slot="slider-control"><div class="a63-Slider-track" data-slot="slider-track"><div class="a63-Slider-indicator" data-slot="slider-indicator" style="inset-inline-start:0;width:40%"></div><div ${thumb.filter(Boolean).join(' ')} style="position:absolute;inset-inline-start:40%"><input type="range" aria-label="Value" style="opacity:0;position:absolute;width:1px;height:1px"></div></div></div><output class="a63-Slider-value" data-slot="slider-value">40</output></div>`
+      return color ? `<div class="a63-ColorSlider">${slider}</div>` : slider
+    },
+    parts: [
+      ['.a63-Slider', null],
+      ['.a63-Slider-control', null],
+      ['.a63-Slider-track', null],
+      ['.a63-Slider-indicator', null],
+      ['.a63-Slider-thumb', null],
+      ['.a63-Slider-thumb', '::after'],
+      ['.a63-Slider-value', null],
+    ],
+    target: 'input',
+    forced: {
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every tone and orientation in every state, and inside the appearance colour slider; in every look. */
+    cases(lists) {
+      const list = []
+      for (const color of [false, true])
+        for (const tone of lists.tones)
+          for (const orientation of lists.orientations)
+            for (const state of ['rest', 'focus-visible', 'dragging', 'disabled'])
+              list.push({ tone, orientation, state, color })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        out.push({
+          tone: 'accent',
+          orientation: 'horizontal',
+          state: 'rest',
+          color: false,
+          ...look,
+        })
+      return out
+    },
+  },
+
+  skeleton: {
+    contract: 'packages/ui-foundation/contracts/components/skeleton.json',
+    markup({ shape, dir }) {
+      return `<div class="a63-Skeleton" data-slot="skeleton" data-shape="${shape}" ${dir ? `dir="${dir}"` : ''} style="width:120px;height:40px"></div>`
+    },
+    parts: [
+      ['.a63-Skeleton', null],
+      ['.a63-Skeleton', '::after'],
+    ],
+    forced: {},
+    /** Every shape, left to right and right to left; in every look. */
+    cases(lists) {
+      const list = []
+      for (const shape of lists.shapes)
+        for (const dir of [null, 'rtl']) list.push({ shape, dir, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
 }
 
 /** Properties whose value is the running clock, not the design. */

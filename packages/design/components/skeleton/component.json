@@ -18,7 +18,7 @@
       },
       "reduced-motion": {
         "description": "Under reduced motion the shimmer stops and the block stays still.",
-        "drawn": "recipe",
+        "drawn": "structure",
         "required": true
       }
     }

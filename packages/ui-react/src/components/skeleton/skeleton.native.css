@@ -1,0 +1,57 @@
+/*
+ * Skeleton structure — a loading placeholder: the muted surface + a light shimmer
+ * that sweeps across via a ::after gradient (brighter in light mode, faint in
+ * dark). Disabled under reduced-motion. Presentational; consumer sizes it.
+ * The recipe (the fill and the corner of each shape) is design data in
+ * packages/design/components/skeleton/recipe.json; `pnpm generate:design` writes
+ * skeleton.css from the two. Edit structure here and values there; never edit skeleton.css.
+ */
+
+.a63-Skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+.a63-Skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 200%;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--a63-skeleton-highlight) 50%,
+    transparent 100%
+  );
+  animation: a63-skeleton-shimmer var(--a63-motion-skeleton-shimmer-duration) linear infinite;
+}
+
+@keyframes a63-skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* The shimmer sweeps toward the inline end. */
+.a63-Skeleton:dir(rtl)::after {
+  scale: -1 1;
+}
+
+/* Forced colors paint the fill as Canvas, so the placeholder keeps a faint edge. */
+@media (forced-colors: active) {
+  .a63-Skeleton {
+    border: 1px solid GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Skeleton::after {
+    animation: none;
+  }
+}

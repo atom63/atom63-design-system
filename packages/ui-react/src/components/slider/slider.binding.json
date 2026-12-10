@@ -1,0 +1,24 @@
+{
+  "$comment": "How the web renderer draws Slider's recipe (packages/design/components/slider/recipe.json): the root class, each part's selector, the attribute of each axis, the selectors of each state (on the thumb for focus and drag), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write slider.css.",
+  "recipe": "packages/design/components/slider/recipe.json",
+  "native": "slider.native.css",
+  "output": "slider.css",
+  "root": ".a63-Slider",
+  "slotPrefix": "--slider-",
+  "parts": {
+    "root": "",
+    "control": " .a63-Slider-control",
+    "track": " .a63-Slider-track",
+    "indicator": " .a63-Slider-indicator",
+    "thumb": " .a63-Slider-thumb"
+  },
+  "axes": {
+    "tone": "data-tone",
+    "orientation": "data-orientation"
+  },
+  "states": {
+    "focus-visible": { "part": "thumb", "selectors": [":has(:focus-visible)"] },
+    "dragging": { "part": "thumb", "selectors": ["[data-dragging]"] },
+    "disabled": ["[data-disabled]"]
+  }
+}

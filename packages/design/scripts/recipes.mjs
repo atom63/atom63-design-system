@@ -86,35 +86,66 @@ export function recipeProblems(recipe, file) {
   return problems
 }
 
-/** The selector list of one rule: every combination of its axis values and state selectors. */
+/**
+ * The selector list of one rule: every combination of its axis values and state selectors. An
+ * axis or state the binding marks on the root (a string or a list) goes on the root; one marked
+ * on a part (`{ part, attribute }` or `{ part, selectors }`) goes on that part's element, and only
+ * a rule on that part can test it.
+ */
 export function selectorOf(rule, binding) {
-  let alternatives = [binding.root]
-  for (const axis of axesOf(rule))
-    if (!binding.axes[axis]) throw new Error(`${binding.file}: no attribute for axis "${axis}"`)
+  const rulePart = rule.part ?? 'root'
+  const part = binding.parts[rulePart]
+  if (part === undefined) throw new Error(`${binding.file}: no selector for part "${rule.part}"`)
+  let head = [binding.root]
+  let tail = ['']
+  const add = (on, suffixes, what) => {
+    if (on === 'root') head = head.flatMap(prefix => suffixes.map(s => `${prefix}${s}`))
+    else if (on === rulePart) tail = tail.flatMap(prefix => suffixes.map(s => `${prefix}${s}`))
+    else
+      throw new Error(
+        `${binding.file}: ${what} is drawn on part "${on}"; a rule on part "${rulePart}" cannot test it`
+      )
+  }
+  const axisOf = axis => {
+    const entry = binding.axes[axis]
+    if (!entry) throw new Error(`${binding.file}: no attribute for axis "${axis}"`)
+    return typeof entry === 'string' ? { part: 'root', attribute: entry } : entry
+  }
+  const stateOf = state => {
+    const entry = binding.states[state]
+    if (!entry) throw new Error(`${binding.file}: no selector for state "${state}"`)
+    return Array.isArray(entry) ? { part: 'root', selectors: entry } : entry
+  }
+  for (const axis of axesOf(rule)) axisOf(axis)
   // In the binding's axis order, so a selector reads the same whatever order the rule names them.
   for (const axis of Object.keys(binding.axes)) {
     const values = asList(rule.when[axis])
     if (values.length === 0) continue
-    alternatives = alternatives.flatMap(prefix =>
-      values.map(value => `${prefix}[${binding.axes[axis]}='${value}']`)
+    const { part: on, attribute } = axisOf(axis)
+    add(
+      on,
+      values.map(value => `[${attribute}='${value}']`),
+      `axis "${axis}"`
     )
   }
-  const states = asList(rule.when.state)
-  if (states.length > 0)
-    alternatives = alternatives.flatMap(prefix =>
-      states.flatMap(state => {
-        const selectors = binding.states[state]
-        if (!selectors) throw new Error(`${binding.file}: no selector for state "${state}"`)
-        return selectors.map(selector => `${prefix}${selector}`)
-      })
+  const states = asList(rule.when.state).map(state => ({ state, ...stateOf(state) }))
+  if (states.length > 0) {
+    const on = states[0].part
+    if (states.some(s => s.part !== on))
+      throw new Error(
+        `${binding.file}: the states ${states.map(s => s.state).join(', ')} are drawn on different parts`
+      )
+    add(
+      on,
+      states.flatMap(s => s.selectors),
+      `state "${states.map(s => s.state).join('" or "')}"`
     )
+  }
   if (rule.when.except) {
-    const excluded = binding.states[rule.when.except.state]
-    alternatives = alternatives.map(prefix => `${prefix}:where(:not(${excluded.join(', ')}))`)
+    const { part: on, selectors } = stateOf(rule.when.except.state)
+    add(on, [`:where(:not(${selectors.join(', ')}))`], `state "${rule.when.except.state}"`)
   }
-  const part = binding.parts[rule.part ?? 'root']
-  if (part === undefined) throw new Error(`${binding.file}: no selector for part "${rule.part}"`)
-  return alternatives.map(selector => `${selector}${part}`).join(',\n')
+  return head.flatMap(prefix => tail.map(suffix => `${prefix}${part}${suffix}`)).join(',\n')
 }
 
 const comment = (text, indent = '') => `${indent}/* ${text.replaceAll('*/', '* /')} */\n`
