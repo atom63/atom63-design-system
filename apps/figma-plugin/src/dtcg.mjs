@@ -95,7 +95,8 @@ function formatDerive(expression, plain) {
 
 /**
  * Walks a DTCG group, inheriting `$type`; yields one token per leaf:
- * { name (CSS name without --), path (group keys), type, value, derive, description }.
+ * { name (CSS name without --), path (group keys), type, value, derive (CSS text), tree (the
+ * derive expression tree), description }.
  */
 /** A token's derivation as CSS text: the expression tree printed (ADR 0010). */
 function deriveOf(node) {
@@ -116,6 +117,7 @@ export function* walk(group, trail = [], inheritedType) {
         type: node.$type || type,
         value: node.$value,
         derive: deriveOf(node),
+        tree: node.$extensions ? node.$extensions['io.atom63.derive'] : undefined,
         description: node.$description,
       }
     } else yield* walk(node, path, type)
@@ -134,6 +136,8 @@ function declaration(token) {
       plain,
       alias: alias ? aliasTarget(alias[1]) : undefined,
       derive: token.derive,
+      tree: token.tree,
+      value: token.value,
       description: token.description,
     },
   }

@@ -9,92 +9,22 @@
  * `Object.hasOwn`) and no regex features esbuild can't lower to es2017.
  */
 
-/** Thrown when a value uses something this evaluator does not compute (vw, gradients…). */
-export class Unevaluable extends Error {
-  /** @param {string} message @param {boolean} [viewport] true when only a viewport or font size is missing */
-  constructor(message, viewport = false) {
-    super(message)
-    this.viewport = viewport
-  }
-}
+import {
+  fromOklab,
+  fromOklch,
+  fromSrgb,
+  mixColors,
+  namedColor,
+  oklabToSrgb,
+  parseHex,
+  srgbToOklab,
+  toOklch,
+  toRgba,
+  Unevaluable,
+} from '../../../packages/design/lib/color.mjs'
 
-// ---------------------------------------------------------------- colors (oklab inside)
-
-const toLinear = c =>
-  Math.abs(c) <= 0.04045 ? c / 12.92 : Math.sign(c) * ((Math.abs(c) + 0.055) / 1.055) ** 2.4
-const toGamma = c =>
-  Math.abs(c) <= 0.0031308 ? c * 12.92 : Math.sign(c) * (1.055 * Math.abs(c) ** (1 / 2.4) - 0.055)
-
-/** sRGB (0–1, gamma encoded) → { L, a, b } (Björn Ottosson's matrices, as CSS Color 4). */
-export function srgbToOklab(r, g, b) {
-  const [lr, lg, lb] = [toLinear(r), toLinear(g), toLinear(b)]
-  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb)
-  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb)
-  const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb)
-  return {
-    L: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-    a: 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-    b: 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
-  }
-}
-
-export function oklabToSrgb(L, a, b) {
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
-  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
-  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3
-  return [
-    toGamma(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
-    toGamma(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
-    toGamma(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
-  ]
-}
-
-/** A color: oklab coordinates plus alpha; `hue` keeps an explicit oklch hue (null = powerless). */
-function fromOklab(L, a, b, alpha = 1) {
-  return { kind: 'color', L, a, b, alpha }
-}
-function fromOklch(L, C, H, alpha = 1) {
-  const h = H === null ? 0 : (H * Math.PI) / 180
-  const color = fromOklab(L, C * Math.cos(h), C * Math.sin(h), alpha)
-  color.hue = H === null ? null : H
-  return color
-}
-function fromSrgb(r, g, b, alpha = 1) {
-  const { L, a, b: bb } = srgbToOklab(r, g, b)
-  return fromOklab(L, a, bb, alpha)
-}
-/** oklch of a color; hue is null when the color is achromatic (CSS: powerless, then missing). */
-export function toOklch(color) {
-  const C = Math.hypot(color.a, color.b)
-  let H = color.hue !== undefined ? color.hue : null
-  if (H === null && C > 1e-4) {
-    H = (Math.atan2(color.b, color.a) * 180) / Math.PI
-    if (H < 0) H += 360
-  }
-  if (C <= 1e-4 && color.hue === undefined) H = null
-  return { L: color.L, C, H }
-}
-
-/** The color as Figma stores it: sRGB 0–1, clipped to the gamut. */
-export function toRgba(color) {
-  const clip = v => Math.min(1, Math.max(0, v))
-  const [r, g, b] = oklabToSrgb(color.L, color.a, color.b)
-  return { r: clip(r), g: clip(g), b: clip(b), a: clip(color.alpha) }
-}
-
-const NAMED = { black: [0, 0, 0, 1], white: [1, 1, 1, 1], transparent: [0, 0, 0, 0] }
-
-function parseHex(hex) {
-  let h = hex.slice(1)
-  if (h.length === 3 || h.length === 4)
-    h = h
-      .split('')
-      .map(c => c + c)
-      .join('')
-  if (h.length !== 6 && h.length !== 8) throw new Unevaluable(`bad hex #${hex}`)
-  const n = i => parseInt(h.slice(i, i + 2), 16) / 255
-  return fromSrgb(n(0), n(2), n(4), h.length === 8 ? n(6) : 1)
-}
+// The colour engine is shared with the expression evaluator in packages/design.
+export { oklabToSrgb, srgbToOklab, toOklch, toRgba, Unevaluable }
 
 // ---------------------------------------------------------------- tokenizer and parser
 
@@ -398,52 +328,16 @@ function colorMix(args) {
     if (pct && pct.unit !== '%') throw new Unevaluable('color-mix percentage')
     return { color: evalColor([group[0]]), p: pct ? pct.v : null }
   })
-  let [p1, p2] = [items[0].p, items[1].p]
-  if (p1 === null && p2 === null) p1 = p2 = 50
-  else if (p1 === null) p1 = 100 - p2
-  else if (p2 === null) p2 = 100 - p1
-  const sum = p1 + p2
-  if (sum <= 0) throw new Unevaluable('color-mix percentages sum to 0')
-  const alphaScale = sum < 100 ? sum / 100 : 1
-  const [w1, w2] = [p1 / sum, p2 / sum]
-  const [c1, c2] = [items[0].color, items[1].color]
-  const alpha = c1.alpha * w1 + c2.alpha * w2
-  const premix = (x1, x2) => (alpha === 0 ? 0 : (x1 * c1.alpha * w1 + x2 * c2.alpha * w2) / alpha)
-  let mixed
-  if (space === 'oklab') {
-    mixed = fromOklab(premix(c1.L, c2.L), premix(c1.a, c2.a), premix(c1.b, c2.b), alpha)
-  } else if (space === 'oklch') {
-    const [l1, l2] = [toOklch(c1), toOklch(c2)]
-    // A missing (powerless) hue takes the other color's.
-    let [h1, h2] = [l1.H, l2.H]
-    if (h1 === null) h1 = h2
-    if (h2 === null) h2 = h1
-    let H = null
-    if (h1 !== null) {
-      if (hueMethod !== 'shorter') throw new Unevaluable(`hue method ${hueMethod}`)
-      const d = h2 - h1
-      if (d > 180) h1 += 360
-      else if (d < -180) h2 += 360
-      H = (h1 * w1 + h2 * w2) % 360
-      if (H < 0) H += 360
-    }
-    // Chroma of an achromatic color with a missing hue still mixes as a number.
-    mixed = fromOklch(premix(l1.L, l2.L), premix(l1.C, l2.C), H, alpha)
-  } else if (space === 'srgb') {
-    const [s1, s2] = [oklabToSrgb(c1.L, c1.a, c1.b), oklabToSrgb(c2.L, c2.a, c2.b)]
-    mixed = fromSrgb(premix(s1[0], s2[0]), premix(s1[1], s2[1]), premix(s1[2], s2[2]), alpha)
-  } else throw new Unevaluable(`color-mix space ${space}`)
-  mixed.alpha *= alphaScale
-  return mixed
+  return mixColors(space, items[0].color, items[0].p, items[1].color, items[1].p, hueMethod)
 }
 
 function evalColor(nodes) {
   if (nodes.length !== 1) throw new Unevaluable('not a single color')
   const node = nodes[0]
   if (node.t === 'ident') {
-    const named = NAMED[node.v.toLowerCase()]
+    const named = namedColor(node.v)
     if (!named) throw new Unevaluable(`color keyword ${node.v}`)
-    return fromSrgb(...named)
+    return named
   }
   if (node.t === 'hash') return parseHex(node.v)
   if (node.t === 'fn') return evalColorFn(node)

@@ -34,7 +34,10 @@ designers.
    derived value is written as a DTCG token whose `$value` is its main input (an alias). The formula
    goes in `$extensions["io.atom63.derive"]` as an expression tree (since ADR 0010 Phase 2; it was a
    CSS string before), with inputs referenced by token path. `packages/design/lib/expression.mjs`
-   prints the tree as CSS for the CSS generator, and `schema/expression.schema.json` there defines it. The Figma generator keeps resolving in Chromium, marks
+   prints the tree as CSS for the CSS generator, and `schema/expression.schema.json` there defines it.
+   `lib/evaluate.mjs` computes a tree without CSS, and `pnpm generate:design` stores every derived
+   token's value for every theme × brand × mode in `packages/design/generated/derivations.json`,
+   which `derivations.browser.test.ts` checks against Chromium. The Figma generator keeps resolving in Chromium, marks
    the variable as derived (read-only in the plugin), and records its inputs, so a designer knows to
    edit the input instead.
 4. **Runtime values stay runtime.** The `auto` brand ramp is written by JavaScript at runtime, and the
