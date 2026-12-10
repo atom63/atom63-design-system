@@ -1,0 +1,105 @@
+/*
+ * Radio structure — the SELECTION archetype's 3rd consumer (after Switch + Checkbox).
+ * `.a63-Radio` is the circular box; `.a63-Radio-indicator` fills with the shared
+ * --a63-selection-accent and shows a centered dot. Circular (`--radius-pill`) with a
+ * dot is the only difference from Checkbox. `.a63-RadioGroup` stacks items.
+ * The recipe (every value keyed by size or state) is design data in
+ * packages/design/components/radio/recipe.json; `pnpm generate:design` writes radio.css
+ * from the two. Edit structure here and values there; never edit radio.css.
+ */
+
+.a63-RadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-3);
+}
+
+.a63-Radio {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  margin: max(0px, calc((var(--a63-control-min-target) - var(--radio-size)) / 2));
+  border: var(--a63-control-border-width) solid;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* indicator="hidden": a choice card shows the state, so the control stays in
+   the accessibility tree and the tab order but draws nothing. The card draws
+   the focus ring (field.css). */
+.a63-Radio[data-indicator='hidden'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.a63-Radio::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+.a63-Radio-indicator {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+}
+.a63-Radio-indicator[data-unchecked] {
+  display: none;
+}
+.a63-Radio-indicator::before {
+  content: '';
+  width: var(--radio-dot-size);
+  height: var(--radio-dot-size);
+  border-radius: var(--radius-pill);
+  background-color: var(--a63-action-primary-foreground);
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Hover is not a state of the Radio contract, and only a device that hovers shows it. */
+@media (hover: hover) {
+  .a63-Radio:hover:not([data-disabled]):not([data-checked]) {
+    border-color: color-mix(in oklch, var(--radio-border), var(--a63-text-primary) 20%);
+  }
+}
+
+/* Forced colors turn the accent fill and the dot into the same system colour as
+   an unchecked radio, so a checked radio takes the system selection colours. */
+@media (forced-colors: active) {
+  .a63-Radio[data-checked] {
+    border-color: Highlight;
+  }
+  .a63-Radio[data-checked] .a63-Radio-indicator {
+    background-color: Highlight;
+  }
+  .a63-Radio-indicator::before {
+    background-color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Radio {
+    transition: none;
+  }
+}

@@ -160,6 +160,112 @@ const COMPONENTS = {
       return out
     },
   },
+
+  radio: {
+    contract: 'packages/ui-foundation/contracts/components/radio.json',
+    markup({ size, indicator, checked, state }) {
+      const attributes = [
+        'class="a63-Radio"',
+        'data-slot="radio"',
+        `data-size="${size}"`,
+        `data-indicator="${indicator}"`,
+        checked ? 'data-checked=""' : 'data-unchecked=""',
+        state === 'disabled' ? 'data-disabled=""' : '',
+        state === 'invalid' ? 'aria-invalid="true"' : '',
+        'role="radio"',
+        `aria-checked="${checked}"`,
+        'tabindex="0"',
+      ]
+      const mark = checked ? 'data-checked=""' : 'data-unchecked=""'
+      return `<span ${attributes.filter(Boolean).join(' ')}><span class="a63-Radio-indicator" data-slot="radio-indicator" ${mark}></span></span>`
+    },
+    parts: [
+      ['.a63-Radio', null],
+      ['.a63-Radio', '::after'],
+      ['.a63-Radio-indicator', null],
+      ['.a63-Radio-indicator', '::before'],
+    ],
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every size and indicator, unchecked and checked, in every state; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const indicator of lists.indicators)
+          for (const checked of [false, true])
+            for (const state of ['rest', 'hover', 'focus-visible', 'disabled', 'invalid'])
+              list.push({ size, indicator, checked, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        out.push({ size: 'md', indicator: 'visible', checked: true, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  toggle: {
+    contract: 'packages/ui-foundation/contracts/components/toggle.json',
+    markup({ tone, size, on, state, group }) {
+      const attributes = [
+        'class="a63-Toggle"',
+        'data-slot="toggle"',
+        `data-tone="${tone}"`,
+        `data-size="${size}"`,
+        on ? 'data-pressed=""' : '',
+        state === 'disabled' ? 'data-disabled="" disabled' : '',
+        `aria-pressed="${on}"`,
+        'type="button"',
+      ]
+      const toggle = `<button ${attributes.filter(Boolean).join(' ')}><span class="a63-Toggle-content" data-slot="toggle-content"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>Bold</span></button>`
+      // In a group, the toggle is the middle one of three, so the joined corners apply.
+      return group
+        ? `<div class="a63-ToggleGroup" data-slot="toggle-group" data-variant="${group}" data-orientation="horizontal"><button class="a63-Toggle" data-tone="${tone}" data-size="${size}" type="button"></button>${toggle}<button class="a63-Toggle" data-tone="${tone}" data-size="${size}" type="button"></button></div>`
+        : toggle
+    },
+    parts: [
+      ['.a63-Toggle[aria-pressed]', null],
+      ['.a63-Toggle[aria-pressed]', '::before'],
+      ['.a63-Toggle[aria-pressed] .a63-Toggle-content', null],
+      ['.a63-Toggle[aria-pressed] svg', null],
+    ],
+    target: '.a63-Toggle[aria-pressed]',
+    forced: {
+      hover: ['hover'],
+      pressed: ['hover', 'active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * Every tone off and on in every state, every size at rest; standalone and in each
+     * ToggleGroup variant; in every look.
+     */
+    cases(lists) {
+      const list = []
+      for (const group of [null, 'default', 'pills', 'ghost']) {
+        for (const tone of lists.tones)
+          for (const on of [false, true])
+            for (const state of ['rest', 'hover', 'pressed', 'focus-visible', 'disabled'])
+              list.push({ tone, size: 'md', on, state, group })
+        for (const size of lists.sizes)
+          for (const on of [false, true])
+            list.push({ tone: 'neutral', size, on, state: 'rest', group })
+      }
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        out.push({ tone: 'accent', size: 'md', on: true, state: 'rest', group: null, ...look })
+      return out
+    },
+  },
 }
 
 /** Properties whose value is the running clock, not the design. */
@@ -203,7 +309,7 @@ async function measure(browser, root, component, cases) {
     if (!forced) continue
     const { nodeId } = await session.send('DOM.querySelector', {
       nodeId: documentNode.nodeId,
-      selector: `[data-case="${index}"] > *`,
+      selector: `[data-case="${index}"] ${component.target ?? '> *'}`,
     })
     await session.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: forced })
   }

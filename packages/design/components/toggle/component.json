@@ -35,7 +35,7 @@
       },
       "pressed": {
         "description": "A pointer or key is down on it; its content gives under the press.",
-        "drawn": "recipe"
+        "drawn": "structure"
       },
       "focus-visible": {
         "description": "It has keyboard focus, shown by the focus ring.",

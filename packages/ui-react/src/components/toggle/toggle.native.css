@@ -1,0 +1,97 @@
+/*
+ * Toggle structure — a quiet bistate pressable: layout, the hit area, the press on the
+ * content and the icons, which paint the slots the recipe sets. The recipe itself (every
+ * value keyed by tone, size or state) is design data in
+ * packages/design/components/toggle/recipe.json; `pnpm generate:design` writes toggle.css
+ * from the two. Edit structure here and values there; never edit toggle.css.
+ * Joined gel styling lives on ToggleGroup (`.a63-ToggleGroup .a63-Toggle`), not here.
+ */
+
+.a63-Toggle {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a63-toggle-gap, var(--a63-control-gap));
+  padding-inline: var(--toggle-padding-inline);
+  height: var(--toggle-height);
+  padding-block: 0;
+  appearance: none;
+  border: var(--toggle-border-width) solid transparent;
+  border-radius: var(--toggle-radius);
+  font-family: var(--a63-control-font-family);
+  font-weight: var(--a63-control-font-weight);
+  line-height: 1;
+  text-shadow: var(--a63-toggle-text-shadow, none);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-image var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Toggle-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  /* Was `overflow: hidden` on the root, which clipped the hit-area pseudo below.
+     The root's background/gloss is already clipped by its own border-radius, so
+     only the label ever needed clipping. */
+  overflow: hidden;
+  transition: transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Interaction floor without inflating the rendered box — the same pattern
+   checkbox/radio/switch use. Absolutely positioned so it stays out of the
+   inline-flex layout; a tap on it still hits the toggle, since it is a child. */
+.a63-Toggle::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+.a63-Toggle:active:not([data-disabled]) .a63-Toggle-content {
+  transform: scale(0.96);
+}
+
+.a63-Toggle :where(svg) {
+  width: var(--toggle-icon-size);
+  height: var(--toggle-icon-size);
+  flex: none;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.a63-Toggle[data-pressed] :where(svg) {
+  opacity: 1;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Forced colors replace fills and text colours with the same system colours,
+   so a pressed toggle of any tone takes the system selection colours. */
+@media (forced-colors: active) {
+  .a63-Toggle[data-pressed][data-tone] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Toggle,
+  .a63-Toggle-content {
+    transition: none;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$comment": "How the web renderer draws Toggle's recipe (packages/design/components/toggle/recipe.json): the root class, each part's selector, the attribute of each axis, the selectors of each state, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write toggle.css.",
+  "recipe": "packages/design/components/toggle/recipe.json",
+  "native": "toggle.native.css",
+  "output": "toggle.css",
+  "root": ".a63-Toggle",
+  "slotPrefix": "--toggle-",
+  "parts": {
+    "root": "",
+    "content": " .a63-Toggle-content"
+  },
+  "axes": {
+    "tone": "data-tone",
+    "size": "data-size"
+  },
+  "states": {
+    "off": [":where(:not([data-pressed]))"],
+    "on": ["[data-pressed]"],
+    "hover": [":where(:not([data-disabled])):hover"],
+    "pressed": [":where(:not([data-disabled])):active"],
+    "focus-visible": [":focus-visible"],
+    "disabled": ["[data-disabled]"]
+  }
+}
