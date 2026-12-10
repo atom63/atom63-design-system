@@ -1,5 +1,32 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.41
+
+### Patch Changes
+
+- [#672](https://github.com/atom63/atom63-design-system/pull/672) [`905a47b`](https://github.com/atom63/atom63-design-system/commit/905a47b79936fd1f7ec0febb91cf638961796a17) Thanks [@atom63](https://github.com/atom63)! - Button's stylesheet is now generated from its recipe in `packages/design` (ADR 0010, Phase 3): `button.css` is printed from `components/button/recipe.json`, the web binding `button.binding.json` and the native structure `button.native.css`. Computed styles are unchanged for every variant, size, shape, tone and state.
+
+- [#687](https://github.com/atom63/atom63-design-system/pull/687) [`fc43e9a`](https://github.com/atom63/atom63-design-system/commit/fc43e9a479b7b181a57176988823dbf9fbc2be8b) Thanks [@atom63](https://github.com/atom63)! - Radio's and Toggle's stylesheets are now generated from their recipes in `packages/design` (ADR 0010, Phase 4): `radio.css` and `toggle.css` are printed from `components/<name>/recipe.json`, the web binding `<name>.binding.json` and the native structure `<name>.native.css`. Computed styles are unchanged for every size, tone and state, and for Toggle inside each ToggleGroup variant. Radio's dot size is now the internal custom property `--radio-dot-size`.
+
+- [#686](https://github.com/atom63/atom63-design-system/pull/686) [`da6d87c`](https://github.com/atom63/atom63-design-system/commit/da6d87c111aa90deaa259175141ede5892557a41) Thanks [@atom63](https://github.com/atom63)! - Switch's stylesheet is now generated from its recipe in `packages/design` (ADR 0010, Phase 4): `switch.css` is printed from `components/switch/recipe.json`, the web binding `switch.binding.json` and the native structure `switch.native.css`. Computed styles are unchanged at every size, on and off, in every state and in both directions. The thumb's internal custom properties are now `--switch-thumb-x` and `--switch-thumb-sx`; the documented overrides (`--switch-track`, `--switch-accent`, `--switch-border`, `--switch-focus-ring`, `--switch-thumb-bg`, `--switch-thumb-fg`) are unchanged.
+
+- [#659](https://github.com/atom63/atom63-design-system/pull/659) [`a9facdc`](https://github.com/atom63/atom63-design-system/commit/a9facdc4206c1c6e261cbc9bcf7a215d1c459bda) Thanks [@atom63](https://github.com/atom63)! - **Breaking:** the Tailwind theme (`@atom63/styles/tailwind`) exposes semantic colour roles only, and the default entry no longer loads the Tailwind palette.
+  
+  Removed:
+  
+  - Tailwind's default colours: `bg-red-500`, `text-white`, `bg-black/50` and every other `<hue>-<stop>`, `white` and `black` utility.
+  - The Atom63 primitive ramps as utilities: `bg-brand-<hue>-<stop>`, `bg-surface-<family>-light|dark-<step>`, `bg-success|warning|info|danger-<stop>` and the `white-<n>` / `black-<n>` alpha steps.
+  - `tokens/foundation/palette.css` (`--color-<hue>-<stop>`) from `@atom63/styles` and `@atom63/styles/tokens/foundation`. The `--a63-category-*` and weather tokens that read it now carry its values, so they render the same. Overriding a palette variable (`--color-blue-500`) no longer restyles the category and weather tokens; override the `--a63-category-*` token instead.
+  
+  Migrate to the semantic role: `bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `bg-success` / `bg-success-subtle`, `text-success-text`, `bg-category-<hue>` (with `-subtle` and `-subtle-foreground`), `text-on-media-foreground` and `bg-media-stage` over pictures.
+  
+  Escape hatch: a prototype that needs the primitives imports `@atom63/styles/tailwind/open` instead of `@atom63/styles/tailwind`. It loads the full palette and restores all of the colour utilities above, including Tailwind 4.3's `mauve`, `olive`, `mist` and `taupe`, which the palette now carries too. It replaces the locked entry: never import both, since an `@atom63/styles/tailwind` imported after it resets the colours and drops the primitives again.
+  
+  `@atom63/ui-react`'s prebuilt `utilities.css`, the lint rule data and the CLI index are regenerated against the locked theme.
+- Updated dependencies [[`806cf9e`](https://github.com/atom63/atom63-design-system/commit/806cf9ef426f6533e442dfd5c6b14ff321d5ae2f), [`5412c03`](https://github.com/atom63/atom63-design-system/commit/5412c03721b3c3934c899df0f8d526748cabd7b5), [`649cd21`](https://github.com/atom63/atom63-design-system/commit/649cd219e1b9b1491e4b3bd7fa4ce0065d00f824), [`96b4f89`](https://github.com/atom63/atom63-design-system/commit/96b4f891443fda21a21b722ce7342f02a975f1a3), [`a9facdc`](https://github.com/atom63/atom63-design-system/commit/a9facdc4206c1c6e261cbc9bcf7a215d1c459bda), [`cac8642`](https://github.com/atom63/atom63-design-system/commit/cac86424b63efdd49da6a06a2dfc6dcfd3a449e3)]:
+  - @atom63/styles@0.1.0-beta.29
+  - @atom63/ui-foundation@0.2.0-beta.25
+
 ## 0.2.0-beta.40
 
 ### Patch Changes

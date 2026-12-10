@@ -1,5 +1,29 @@
 # @atom63/cli
 
+## 0.1.0-beta.24
+
+### Patch Changes
+
+- [#662](https://github.com/atom63/atom63-design-system/pull/662) [`806cf9e`](https://github.com/atom63/atom63-design-system/commit/806cf9ef426f6533e442dfd5c6b14ff321d5ae2f) Thanks [@atom63](https://github.com/atom63)! - The agent index includes ADR 0010 (one code source of truth carrying the design point of view) and the docs pages it amends. The `@atom63/styles` README describes the system as platform-agnostic instead of React-first.
+
+- [#667](https://github.com/atom63/atom63-design-system/pull/667) [`4a2e2db`](https://github.com/atom63/atom63-design-system/commit/4a2e2db2b8ad166cd0eb9e1e174f777df446e197) Thanks [@atom63](https://github.com/atom63)! - New command `atom63 gap <what is missing>` (also an MCP tool). When the system has no token, component, variant or pattern for what a screen needs, it drafts an issue labelled `source-gap` in atom63-design-system (title, body, a prefilled link and a `gh` command) instead of a local value. The `tokens-only` rule and the AGENTS.md block now point agents to it.
+
+- [#663](https://github.com/atom63/atom63-design-system/pull/663) [`cf925fd`](https://github.com/atom63/atom63-design-system/commit/cf925fdc41fcd56fa2c4a67fbe4bb41ab53e45d1) Thanks [@atom63](https://github.com/atom63)! - The agent rules (`atom63 rules`, `atom63 agents`) are now generated from `packages/design/rules/agent-rules.json`, the design source that ADR 0010 sets up. Their text is unchanged. The `atom63:agents` start marker now names that file as the place to edit.
+
+- [#659](https://github.com/atom63/atom63-design-system/pull/659) [`a9facdc`](https://github.com/atom63/atom63-design-system/commit/a9facdc4206c1c6e261cbc9bcf7a215d1c459bda) Thanks [@atom63](https://github.com/atom63)! - **Breaking:** the Tailwind theme (`@atom63/styles/tailwind`) exposes semantic colour roles only, and the default entry no longer loads the Tailwind palette.
+  
+  Removed:
+  
+  - Tailwind's default colours: `bg-red-500`, `text-white`, `bg-black/50` and every other `<hue>-<stop>`, `white` and `black` utility.
+  - The Atom63 primitive ramps as utilities: `bg-brand-<hue>-<stop>`, `bg-surface-<family>-light|dark-<step>`, `bg-success|warning|info|danger-<stop>` and the `white-<n>` / `black-<n>` alpha steps.
+  - `tokens/foundation/palette.css` (`--color-<hue>-<stop>`) from `@atom63/styles` and `@atom63/styles/tokens/foundation`. The `--a63-category-*` and weather tokens that read it now carry its values, so they render the same. Overriding a palette variable (`--color-blue-500`) no longer restyles the category and weather tokens; override the `--a63-category-*` token instead.
+  
+  Migrate to the semantic role: `bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `bg-success` / `bg-success-subtle`, `text-success-text`, `bg-category-<hue>` (with `-subtle` and `-subtle-foreground`), `text-on-media-foreground` and `bg-media-stage` over pictures.
+  
+  Escape hatch: a prototype that needs the primitives imports `@atom63/styles/tailwind/open` instead of `@atom63/styles/tailwind`. It loads the full palette and restores all of the colour utilities above, including Tailwind 4.3's `mauve`, `olive`, `mist` and `taupe`, which the palette now carries too. It replaces the locked entry: never import both, since an `@atom63/styles/tailwind` imported after it resets the colours and drops the primitives again.
+  
+  `@atom63/ui-react`'s prebuilt `utilities.css`, the lint rule data and the CLI index are regenerated against the locked theme.
+
 ## 0.1.0-beta.23
 
 ### Minor Changes
