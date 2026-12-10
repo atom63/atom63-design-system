@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "load-more-trigger",
+  "description": "How LoadMoreTrigger looks in each variant and state: the value of each slot and, where a value is drawn straight onto a part, that property. The sentinel row at the end of a list: its message rests in secondary text; minimal is smaller and prominent sits on a muted pill. The state sets the accent the spinner, the icon and the retry focus ring take: info while loading, danger once it fails, success once the list is complete. The web renderer prints it as the custom properties and rules of load-more-trigger.css; load-more-trigger.native.css holds the layout, the reserved height, the spinner and its turn, the retry hit area and its focus ring.",
+  "axes": ["variant"],
+  "rules": [
+    {
+      "description": "The row: the secondary text as its accent, with room above and below.",
+      "when": {},
+      "slots": {
+        "accent": {
+          "var": "--a63-text-secondary"
+        }
+      },
+      "properties": {
+        "padding-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The message: control text in the secondary text colour.",
+      "part": "message",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        }
+      }
+    },
+    {
+      "description": "The spinner, in the accent.",
+      "part": "spinner",
+      "when": {},
+      "properties": {
+        "color": {
+          "ref": "load-more-trigger.accent"
+        }
+      }
+    },
+    {
+      "description": "The status icon, in the accent.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "color": {
+          "ref": "load-more-trigger.accent"
+        }
+      }
+    },
+    {
+      "description": "Retry shows only in the failed row: text, so the danger text role (4.5:1), not the 3:1 accent the icon uses.",
+      "part": "action",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        },
+        "font-weight": 600
+      }
+    },
+    {
+      "description": "minimal: a smaller message.",
+      "part": "message",
+      "when": {
+        "variant": "minimal"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "prominent: the message on a muted pill, medium weight.",
+      "part": "message",
+      "when": {
+        "variant": "prominent"
+      },
+      "properties": {
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "Exhausted: the success accent.",
+      "when": {
+        "state": "exhausted"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-success"
+        }
+      }
+    },
+    {
+      "description": "Loading: the info accent.",
+      "when": {
+        "state": "loading"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-info"
+        }
+      }
+    },
+    {
+      "description": "Failed: the danger accent.",
+      "when": {
+        "state": "failed"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "Hidden: only the empty live region stays mounted, and it takes no space.",
+      "when": {
+        "state": "hidden"
+      },
+      "properties": {
+        "padding-block": 0
+      }
+    }
+  ]
+}

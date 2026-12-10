@@ -1,0 +1,22 @@
+{
+  "$comment": "How the web renderer draws PageTitle's recipe (packages/design/components/page-title/recipe.json): the root class, each part's selector, the attribute of each axis, the selectors of each state, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write page-title.css.",
+  "recipe": "packages/design/components/page-title/recipe.json",
+  "native": "page-title.native.css",
+  "output": "page-title.css",
+  "root": ".a63-PageTitle",
+  "slotPrefix": "--page-title-",
+  "parts": {
+    "root": "",
+    "bar": " > .a63-PageTitle-bar",
+    "bar-title": " .a63-PageTitle-bar-title",
+    "large": " .a63-PageTitle-large",
+    "heading": " .a63-PageTitle-heading",
+    "meta": " .a63-PageTitle-meta"
+  },
+  "axes": {
+    "display": "data-display"
+  },
+  "states": {
+    "collapsed": ["[data-collapsed]"]
+  }
+}

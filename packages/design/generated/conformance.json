@@ -454,6 +454,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/load-more-trigger.browser.test.ts › LoadMoreTrigger golden cells match Chromium"
+        },
         "outcomes": {
           "loading-is-announced": "tested",
           "failure-provides-retry": "tested",
@@ -467,6 +471,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "loading-is-announced": "untested",
           "failure-provides-retry": "untested",
@@ -506,6 +513,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/page-title.browser.test.ts › PageTitle golden cells match Chromium"
+        },
         "outcomes": {
           "title-is-the-page-heading": "tested",
           "back-returns-to-the-parent": "tested",
@@ -517,6 +528,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "title-is-the-page-heading": "untested",
           "back-returns-to-the-parent": "untested",
@@ -791,6 +805,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/tab-bar.browser.test.ts › TabBar golden cells match Chromium"
+        },
         "outcomes": {
           "one-destination-is-current": "tested",
           "a-badge-shows-a-count-on-its-destination": "tested",
@@ -803,6 +821,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "one-destination-is-current": "untested",
           "a-badge-shows-a-count-on-its-destination": "untested",

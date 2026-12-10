@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "page-title",
+  "description": "How PageTitle looks in each display and once it collapses: where a value is drawn straight onto a part, that property. The surface archetype: the bar sits on the page surface and reads the phone type steps (large title, headline, subhead) and the page gutter. Collapsed, the bar draws its bottom edge, and with display=\"large\" the compact title fades in. The web renderer prints it as the rules of page-title.css; page-title.native.css holds the layout, the sticky bar and its top safe-area inset, the transitions and the back link, which is a control of its own (PageTitleBack can stand outside a PageTitle).",
+  "axes": ["display"],
+  "rules": [
+    {
+      "description": "The bar: the page surface and primary text, with a bottom edge that waits for the collapse.",
+      "part": "bar",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-page-gutter"
+        },
+        "border-block-end-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-block-end-color": {
+          "keyword": "transparent"
+        },
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The compact title: the headline step, strong.",
+      "part": "bar-title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--a63-type-headline-font-size"
+        },
+        "font-weight": {
+          "var": "--a63-type-headline-font-weight-strong"
+        },
+        "line-height": {
+          "var": "--a63-type-headline-line-height"
+        }
+      }
+    },
+    {
+      "description": "The large title block: the page gutter, a tight step above and a group step below.",
+      "part": "large",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "seq": [
+            {
+              "var": "--a63-space-1"
+            },
+            {
+              "var": "--a63-space-4"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-page-gutter"
+        }
+      }
+    },
+    {
+      "description": "The heading: the large title step, strong, in primary text.",
+      "part": "heading",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "var": "--a63-type-large-title-font-size"
+        },
+        "font-weight": {
+          "var": "--a63-type-large-title-font-weight-strong"
+        },
+        "line-height": {
+          "var": "--a63-type-large-title-line-height"
+        }
+      }
+    },
+    {
+      "description": "The meta line: the subhead step in secondary text.",
+      "part": "meta",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-type-subhead-font-size"
+        },
+        "line-height": {
+          "var": "--a63-type-subhead-line-height"
+        }
+      }
+    },
+    {
+      "description": "Collapsed: the bar draws its bottom edge.",
+      "part": "bar",
+      "when": {
+        "state": "collapsed"
+      },
+      "properties": {
+        "border-block-end-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "display=\"large\": the compact title waits, hidden, until the large one scrolls away.",
+      "part": "bar-title",
+      "when": {
+        "display": "large"
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "display=\"large\", collapsed: the compact title shows.",
+      "part": "bar-title",
+      "when": {
+        "display": "large",
+        "state": "collapsed"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    }
+  ]
+}

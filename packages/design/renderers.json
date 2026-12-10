@@ -46,6 +46,18 @@
         "amount": {
           "file": "packages/styles/src/recipe-cells/amount.browser.test.ts",
           "name": "Amount golden cells match Chromium"
+        },
+        "page-title": {
+          "file": "packages/styles/src/recipe-cells/page-title.browser.test.ts",
+          "name": "PageTitle golden cells match Chromium"
+        },
+        "load-more-trigger": {
+          "file": "packages/styles/src/recipe-cells/load-more-trigger.browser.test.ts",
+          "name": "LoadMoreTrigger golden cells match Chromium"
+        },
+        "tab-bar": {
+          "file": "packages/styles/src/recipe-cells/tab-bar.browser.test.ts",
+          "name": "TabBar golden cells match Chromium"
         }
       }
     },

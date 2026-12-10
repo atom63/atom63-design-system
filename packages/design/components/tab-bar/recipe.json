@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "tab-bar",
+  "description": "How TabBar looks in each tone and in each state of a destination: where a value is drawn straight onto a part, that property. The segment archetype as a phone's bottom navigation: the bar is the page surface with a hairline above it; a destination rests in secondary text, comes to full contrast under the pointer, and when current takes the selected text colour (tone neutral) or the accent text colour (tone accent). A badge is a primary-filled pill cut out of the icon by a ring in the bar's surface colour, as iOS draws .badge(_:); its colours do not follow the item, so a count stays legible either way. The web renderer prints it as the rules of tab-bar.css; tab-bar.native.css holds the layout, the 56px destinations, the icon size, the badge's place and the dot, the transition and the forced-colours cues.",
+  "axes": ["tone"],
+  "rules": [
+    {
+      "description": "The bar: the page surface under a subtle hairline.",
+      "when": {},
+      "properties": {
+        "border-block-start": {
+          "seq": [
+            {
+              "dim": [1, "px"]
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-border-subtle"
+            }
+          ]
+        },
+        "background-color": {
+          "var": "--a63-surface-page"
+        }
+      }
+    },
+    {
+      "description": "A destination at rest: xs medium text in the secondary text colour.",
+      "part": "item",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "font-weight": 500,
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        }
+      }
+    },
+    {
+      "description": "The badge: a primary-filled pill, ringed in the surface colour so it cuts out of the icon.",
+      "part": "badge",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-pill"
+        },
+        "background-color": {
+          "var": "--a63-action-primary"
+        },
+        "box-shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [2, "px"]
+            },
+            "color": {
+              "var": "--a63-surface-page"
+            }
+          }
+        },
+        "color": {
+          "var": "--a63-action-primary-foreground"
+        },
+        "font-size": {
+          "var": "--typography-2xs-font-size"
+        },
+        "font-weight": 600
+      }
+    },
+    {
+      "description": "Hover: full contrast.",
+      "part": "item",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Focus: a focus-ring outline inset into the destination, on the control radius.",
+      "part": "item",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "dim": [2, "px"]
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-focus-ring"
+            }
+          ]
+        },
+        "outline-offset": {
+          "dim": [-2, "px"]
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        }
+      }
+    },
+    {
+      "description": "Current, neutral: the selected text colour.",
+      "part": "item",
+      "when": {
+        "state": "current"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-selected-foreground"
+        }
+      }
+    },
+    {
+      "description": "Current, accent: the accent text colour.",
+      "part": "item",
+      "when": {
+        "tone": "accent",
+        "state": "current"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-accent"
+        }
+      }
+    }
+  ]
+}
