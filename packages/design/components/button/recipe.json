@@ -2,6 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "button",
   "description": "How Button looks for every axis value and state: the value of each slot and, where a value is drawn straight onto a part, that property. The web renderer prints it as the custom properties and rules of button.css; button.native.css holds the structure that paints the slots.",
+  "axes": ["variant", "size", "shape", "tone"],
   "externalStates": {
     "expanded": "The menu or popup the button controls is open (aria-expanded on the web)."
   },

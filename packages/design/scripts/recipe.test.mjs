@@ -63,3 +63,10 @@ test('the cell table carries every token the recipe reads directly', () => {
   assert.ok('--a63-action-primary' in table.tokens)
   for (const name of Object.keys(table.tokens)) assert.match(name, /^--[a-z]/)
 })
+
+test('any axis a rule names counts, not only the four Button has', () => {
+  const vertical = { orientation: 'vertical', states: ['rest'] }
+  assert.ok(applies({ when: { orientation: 'vertical' } }, vertical))
+  assert.ok(!applies({ when: { orientation: 'horizontal' } }, vertical))
+  assert.equal(weight({ when: { orientation: 'vertical', mode: 'range', state: 'hover' } }), 3)
+})

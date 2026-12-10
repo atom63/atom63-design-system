@@ -7,22 +7,30 @@
  * that paints the slots (layout, pseudo-elements, keyframes); the recipe rules go where it
  * says `@recipe`.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import Ajv2020 from 'ajv/dist/2020.js'
 
 import { parse, print } from '../lib/expression.mjs'
+import { axesOf } from '../lib/recipe.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
 
-/** Every web binding of a recipe, by repository path. */
-export const recipeBindings = ['packages/ui-react/src/components/button/button.binding.json']
+const componentsDir = 'packages/ui-react/src/components'
 
-const AXES = ['variant', 'size', 'shape', 'tone']
-const CONTRACT_LISTS = { variant: 'variants', size: 'sizes', shape: 'shapes', tone: 'tones' }
+/** Every web binding of a recipe (`<name>/<name>.binding.json` in @atom63/ui-react), by repository path. */
+export const recipeBindings = readdirSync(path.join(root, componentsDir), { withFileTypes: true })
+  .filter(e => e.isDirectory())
+  .map(e => `${componentsDir}/${e.name}/${e.name}.binding.json`)
+  .filter(file => existsSync(path.join(root, file)))
+  .sort()
+
+/** The contract list of an axis (`variant` → `variants`) and the contract field of its default. */
+export const contractList = axis => `${axis}s`
+export const contractDefault = axis => `default${axis[0].toUpperCase()}${axis.slice(1)}`
 const RECIPE_MARK = '/* @recipe: the generated recipe rules go here. */'
 
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
@@ -42,16 +50,32 @@ export function recipeProblems(recipe, file) {
       ({ instancePath, message }) => `${file}: ${message} at ${instancePath || '/'}`
     )
   const problems = []
-  const contract = readJson(
+  const { lists: contract, contract: defaults } = readJson(
     `packages/ui-foundation/contracts/components/${recipe.component}.json`
-  ).lists
-  const states = new Set([...contract.states.values, ...Object.keys(recipe.externalStates ?? {})])
+  )
+  const listed = contract.states ?? []
+  const states = new Set([
+    ...(Array.isArray(listed) ? listed : listed.values),
+    ...Object.keys(recipe.externalStates ?? {}),
+  ])
+  for (const axis of recipe.axes) {
+    if (!Array.isArray(contract[contractList(axis)]))
+      problems.push(`${file}: axis "${axis}" has no ${contractList(axis)} list in its contract`)
+    if (defaults?.[contractDefault(axis)] === undefined)
+      problems.push(`${file}: axis "${axis}" has no ${contractDefault(axis)} in its contract`)
+  }
+  if (problems.length) return problems
   recipe.rules.forEach((rule, index) => {
     const at = `${file} rule ${index}`
-    for (const axis of AXES)
+    for (const axis of axesOf(rule)) {
+      if (!recipe.axes.includes(axis)) {
+        problems.push(`${at}: axis "${axis}" is not one of the recipe's axes`)
+        continue
+      }
       for (const value of asList(rule.when[axis]))
-        if (!contract[CONTRACT_LISTS[axis]].includes(value))
+        if (!contract[contractList(axis)].includes(value))
           problems.push(`${at}: ${axis} "${value}" is not in the ${recipe.component} contract`)
+    }
     for (const state of [...asList(rule.when.state), ...asList(rule.when.except?.state)])
       if (!states.has(state))
         problems.push(`${at}: state "${state}" is neither in the contract nor in externalStates`)
@@ -65,7 +89,10 @@ export function recipeProblems(recipe, file) {
 /** The selector list of one rule: every combination of its axis values and state selectors. */
 export function selectorOf(rule, binding) {
   let alternatives = [binding.root]
-  for (const axis of AXES) {
+  for (const axis of axesOf(rule))
+    if (!binding.axes[axis]) throw new Error(`${binding.file}: no attribute for axis "${axis}"`)
+  // In the binding's axis order, so a selector reads the same whatever order the rule names them.
+  for (const axis of Object.keys(binding.axes)) {
     const values = asList(rule.when[axis])
     if (values.length === 0) continue
     alternatives = alternatives.flatMap(prefix =>

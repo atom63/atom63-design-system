@@ -5,7 +5,7 @@
   "description": "How a component looks for every axis value and state (ADR 0010, Phase 3): an ordered list of rules, each setting slot values and part properties when its conditions hold. Later rules win over earlier ones where both apply, as a renderer's cascade would order them. Values are expression trees (expression.schema.json); a slot is read as {<component>.<slot>}.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["component", "description", "rules"],
+  "required": ["component", "description", "axes", "rules"],
   "properties": {
     "$schema": {
       "type": "string"
@@ -17,6 +17,15 @@
     "description": {
       "type": "string",
       "minLength": 1
+    },
+    "axes": {
+      "description": "The axes the recipe varies by, in the order a cell id names them (the first is the primary axis, drawn in every state). Each is a list in the component's contract, named by the axis plus `s` (`variant` → `variants`), with its default under `default<Axis>`. Empty for a component with no axes.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-zA-Z]*$"
+      },
+      "uniqueItems": true
     },
     "externalStates": {
       "description": "States the recipe reads that the component's contract does not list (a state another component sets on it), each with what it means.",
@@ -65,22 +74,10 @@
           "pattern": "^[a-z][a-z0-9-]*$"
         },
         "when": {
-          "description": "Every condition must hold. A list holds when any of its values does. An empty object is the default look.",
+          "description": "Every condition must hold. An axis (any of the recipe's `axes`) or `state` holds when the instance has one of its values. An empty object is the default look.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "variant": {
-              "$ref": "#/$defs/values"
-            },
-            "size": {
-              "$ref": "#/$defs/values"
-            },
-            "shape": {
-              "$ref": "#/$defs/values"
-            },
-            "tone": {
-              "$ref": "#/$defs/values"
-            },
             "state": {
               "$ref": "#/$defs/values"
             },
@@ -94,6 +91,11 @@
                   "type": "string"
                 }
               }
+            }
+          },
+          "patternProperties": {
+            "^(?!state$|except$)[a-z][a-zA-Z]*$": {
+              "$ref": "#/$defs/values"
             }
           }
         },

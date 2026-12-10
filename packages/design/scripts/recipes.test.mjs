@@ -53,3 +53,24 @@ test('selectors expand axes, then states and their alternatives, then except and
     ].join(',\n')
   )
 })
+
+test('a recipe varies only by the axes it declares, each a list in its contract', () => {
+  const undeclared = recipeProblems(
+    {
+      ...button,
+      rules: [{ when: { orientation: 'vertical' }, slots: { bg: { keyword: 'none' } } }],
+    },
+    'button'
+  )
+  assert.ok(undeclared.some(p => p.includes(`axis "orientation" is not one of the recipe's axes`)))
+  const unlisted = recipeProblems({ ...button, axes: [...button.axes, 'orientation'] }, 'button')
+  assert.ok(unlisted.some(p => p.includes('axis "orientation" has no orientations list')))
+  assert.ok(unlisted.some(p => p.includes('has no defaultOrientation')))
+})
+
+test('a selector names its axes in the binding order, whatever order the rule gives them', () => {
+  assert.equal(
+    selectorOf({ when: { tone: 'muted', variant: 'ghost' } }, binding),
+    selectorOf({ when: { variant: 'ghost', tone: 'muted' } }, binding)
+  )
+})

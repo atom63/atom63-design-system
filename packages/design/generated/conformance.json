@@ -145,7 +145,7 @@
         "required": true,
         "cells": {
           "status": "checked",
-          "check": "packages/styles/src/tokens/recipe-cells.browser.test.ts › Button golden cells match Chromium"
+          "check": "packages/styles/src/recipe-cells/button.browser.test.ts › Button golden cells match Chromium"
         },
         "outcomes": {
           "action-fires-once": "tested",

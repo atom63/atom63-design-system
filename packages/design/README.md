@@ -30,12 +30,13 @@ Chromium computes a different value from the generated CSS for any look.
 
 ## Component recipes
 
-A component's look (which slot takes which value for each variant, size, shape, tone and state)
-is design data in `components/<name>/recipe.json` (`schema/recipe.schema.json`): ordered rules,
-each a `when` (axis values and states, with `except` for a state that must not hold), the `slots`
+A component's look (which slot takes which value for each axis value and state) is design data in
+`components/<name>/recipe.json` (`schema/recipe.schema.json`). It declares its `axes` (Button's are
+variant, size, shape and tone; any list the contract keeps as `<axis>s`, with a `default<Axis>`,
+can be one), then ordered rules, each a `when` (axis values and states, with `except` for a state that must not hold), the `slots`
 it sets and the `properties` it sets on a part. Values are expression trees; `{button.bg}` reads
 a slot and `{a63.surface.page}` a token. `pnpm check:generated` fails on an axis value or state
-the component's contract does not list (`externalStates` names the few the contract leaves to the
+the component's contract does not list, or on an axis the recipe does not declare (`externalStates` names the few the contract leaves to the
 caller, such as `expanded`).
 
 A renderer draws a recipe through its binding. The web binding
@@ -43,30 +44,33 @@ A renderer draws a recipe through its binding. The web binding
 selector, the attribute of each axis and the selectors of each state, and names the native
 stylesheet (`<name>.native.css`): the structure that paints the slots (layout, pseudo-elements,
 keyframes, forced-colors and reduced-motion blocks), with an `@recipe` line where the rules go.
-`pnpm generate:design` prints `<name>.css` from the three. Button is the first component here
+`pnpm generate:design` prints `<name>.css` from the three for every binding it finds. Button is the first component here
 (ADR 0010, Phase 3); `pnpm compare:computed --component button` showed no computed-style
 difference from the hand-written stylesheet across every axis and state.
 
 ## Recipe semantics and golden cells
 
 `lib/recipe.mjs` is a recipe's meaning without CSS, for a renderer that is not a browser. A rule
-applies to a part of a cell (`{ variant, size, shape, tone, states }`) when every axis it names lists
+applies to a part of a cell (a value for each of the recipe's axes, and `states`) when every axis it names lists
 the cell's value, the cell holds one of the states it names and none of its `except` states. Where
 two rules set the same slot or property, the one with more conditions wins (one per axis it names,
 one for naming a state); between equals, the later one. A part other than the root inherits the
 root's computed slots. The web prints each condition as one attribute or pseudo-class, so its
 cascade orders the rules the same way.
 
-`pnpm generate:design` runs that interpreter over the Button recipe and writes
-`generated/button.cells.json`. It holds 90 cells: every variant in every state, every size and
-shape, and the muted tone. Each cell is given in every theme, in light and dark. The base cell is
+`pnpm generate:design` runs that interpreter over every recipe and writes
+`generated/<name>.cells.json`. The recipe's first axis is drawn in every own state, every value of
+the other axes at rest, and a value the rules name together with primary values on those in every
+state: for Button, 90 cells (every variant in every state, every size and shape, and the muted
+tone). Each cell is given in every theme, in light and dark. The base cell is
 listed in full, a cell at rest as what differs from the base, and a cell in a state as what differs
 from the same instance at rest (`cellIn()` expands one). `tokens` holds, in each look, the value
 of every token the recipe reads directly, so a renderer without the token cascade can evaluate the
 recipe's trees itself and check that it reaches the cells. `unevaluable` names what a native renderer
 cannot compute yet: shadows, lists and three control tokens that live only in CSS.
-`recipe-cells.browser.test.ts` in `@atom63/styles` fails when Chromium computes anything else from
-`button.css`. A native renderer checks itself against the same file.
+`src/recipe-cells/<name>.browser.test.ts` in `@atom63/styles` draws the cells the way the web
+binding does and fails when Chromium computes anything else from `<name>.css`; `renderers.json`
+names it for each component. A native renderer checks itself against the same file.
 
 ## Component specs
 
