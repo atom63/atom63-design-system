@@ -12,21 +12,39 @@
                   "$type": "color",
                   "$value": "{a63.surface.overlay}",
                   "$extensions": {
-                    "io.atom63.derive": "color-mix(in oklab, {a63.surface.overlay} 82%, transparent)"
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "a63.surface.overlay" },
+                            "weight": { "dim": [82, "%"] }
+                          },
+                          { "color": { "keyword": "transparent" } }
+                        ]
+                      }
+                    }
                   }
                 },
                 "image": {
                   "$type": "color",
                   "$value": "{a63.overlay.gloss}",
                   "$extensions": {
-                    "io.atom63.derive": "{a63.overlay.gloss}, {a63.overlay.texture.image}"
+                    "io.atom63.derive": {
+                      "list": [
+                        { "ref": "a63.overlay.gloss" },
+                        { "ref": "a63.overlay.texture.image" }
+                      ]
+                    }
                   }
                 },
                 "blend": {
                   "$type": "color",
                   "$value": "{a63.overlay.texture.blend}",
                   "$extensions": {
-                    "io.atom63.derive": "normal, {a63.overlay.texture.blend}"
+                    "io.atom63.derive": {
+                      "list": [{ "keyword": "normal" }, { "ref": "a63.overlay.texture.blend" }]
+                    }
                   }
                 }
               },
@@ -56,7 +74,10 @@
                 "$type": "dimension",
                 "$value": "{radius.xl}",
                 "$extensions": {
-                  "io.atom63.derive": "var(--a63-overlay-radius, {radius.xl})"
+                  "io.atom63.derive": {
+                    "var": "--a63-overlay-radius",
+                    "fallback": { "ref": "radius.xl" }
+                  }
                 }
               },
               "shadow": {
@@ -86,7 +107,7 @@
                       "alpha": 0
                     },
                     "$extensions": {
-                      "io.atom63.derive": "transparent"
+                      "io.atom63.derive": { "keyword": "transparent" }
                     },
                     "$description": "Per-side rim color. The rim is a border, so this mitres around the corner\n   arc at ANY radius — which is how a bevel theme lights top+left and darkens\n   bottom+right without breaking when the radius axis is turned up. Transparent\n   by default so gradient rims show through from --a63-widget-rim-image."
                   }
@@ -103,7 +124,7 @@
                     "alpha": 0
                   },
                   "$extensions": {
-                    "io.atom63.derive": "transparent"
+                    "io.atom63.derive": { "keyword": "transparent" }
                   },
                   "$description": "Weather defaults preserve live condition color in the neutral theme."
                 }
@@ -112,7 +133,7 @@
                 "$type": "color",
                 "$value": "{color.white.100}",
                 "$extensions": {
-                  "io.atom63.derive": "white"
+                  "io.atom63.derive": { "keyword": "white" }
                 }
               },
               "muted": {
@@ -120,11 +141,11 @@
                   "$type": "color",
                   "$value": {
                     "colorSpace": "srgb",
-                    "components": [1.0, 1.0, 1.0],
+                    "components": [1, 1, 1],
                     "alpha": 0.7
                   },
                   "$extensions": {
-                    "io.atom63.derive": "rgb(255 255 255 / 0.7)"
+                    "io.atom63.derive": { "rgb": [255, 255, 255], "alpha": 0.7 }
                   }
                 }
               },
@@ -133,11 +154,11 @@
                   "$type": "color",
                   "$value": {
                     "colorSpace": "srgb",
-                    "components": [1.0, 1.0, 1.0],
+                    "components": [1, 1, 1],
                     "alpha": 0.2
                   },
                   "$extensions": {
-                    "io.atom63.derive": "rgb(255 255 255 / 0.2)"
+                    "io.atom63.derive": { "rgb": [255, 255, 255], "alpha": 0.2 }
                   }
                 }
               },
@@ -156,7 +177,7 @@
                     "alpha": 0
                   },
                   "$extensions": {
-                    "io.atom63.derive": "transparent"
+                    "io.atom63.derive": { "keyword": "transparent" }
                   }
                 }
               },
@@ -170,7 +191,7 @@
                       "alpha": 0
                     },
                     "$extensions": {
-                      "io.atom63.derive": "transparent"
+                      "io.atom63.derive": { "keyword": "transparent" }
                     }
                   }
                 },
@@ -179,7 +200,7 @@
                     "$type": "number",
                     "$value": 100,
                     "$extensions": {
-                      "io.atom63.derive": "100%"
+                      "io.atom63.derive": { "dim": [100, "%"] }
                     }
                   }
                 }
@@ -299,7 +320,90 @@
                       }
                     ],
                     "$extensions": {
-                      "io.atom63.derive": "0 0 0 1px color-mix(in oklch, black 8%, transparent), 0 1px 0 color-mix(in oklch, white 45%, transparent) inset, 0 10px 16px -10px color-mix(in oklch, black 22%, transparent), 0 22px 34px -16px color-mix(in oklch, black 26%, transparent)"
+                      "io.atom63.derive": {
+                        "list": [
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": { "dim": [1, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [8, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "inset": true,
+                              "x": 0,
+                              "y": { "dim": [1, "px"] },
+                              "blur": 0,
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "white" },
+                                      "weight": { "dim": [45, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [10, "px"] },
+                              "blur": { "dim": [16, "px"] },
+                              "spread": { "dim": [-10, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [22, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [22, "px"] },
+                              "blur": { "dim": [34, "px"] },
+                              "spread": { "dim": [-16, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [26, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   },
                   "raised": {
@@ -423,7 +527,109 @@
                       }
                     ],
                     "$extensions": {
-                      "io.atom63.derive": "0 0 0 1px color-mix(in oklch, black 12%, transparent), 0 1px 0 color-mix(in oklch, white 60%, transparent) inset, 0 1px 1px color-mix(in oklch, black 12%, transparent), 0 14px 22px -10px color-mix(in oklch, black 26%, transparent), 0 32px 48px -18px color-mix(in oklch, black 30%, transparent)"
+                      "io.atom63.derive": {
+                        "list": [
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": { "dim": [1, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [12, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "inset": true,
+                              "x": 0,
+                              "y": { "dim": [1, "px"] },
+                              "blur": 0,
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "white" },
+                                      "weight": { "dim": [60, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [1, "px"] },
+                              "blur": { "dim": [1, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [12, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [14, "px"] },
+                              "blur": { "dim": [22, "px"] },
+                              "spread": { "dim": [-10, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [26, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [32, "px"] },
+                              "blur": { "dim": [48, "px"] },
+                              "spread": { "dim": [-18, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [30, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   }
                 }
@@ -543,7 +749,90 @@
                       }
                     ],
                     "$extensions": {
-                      "io.atom63.derive": "0 0 0 1px color-mix(in oklch, white 10%, transparent), 0 1px 0 color-mix(in oklch, white 8%, transparent) inset, 0 10px 16px -10px color-mix(in oklch, black 50%, transparent), 0 22px 34px -16px color-mix(in oklch, black 62%, transparent)"
+                      "io.atom63.derive": {
+                        "list": [
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": { "dim": [1, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "white" },
+                                      "weight": { "dim": [10, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "inset": true,
+                              "x": 0,
+                              "y": { "dim": [1, "px"] },
+                              "blur": 0,
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "white" },
+                                      "weight": { "dim": [8, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [10, "px"] },
+                              "blur": { "dim": [16, "px"] },
+                              "spread": { "dim": [-10, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [50, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [22, "px"] },
+                              "blur": { "dim": [34, "px"] },
+                              "spread": { "dim": [-16, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [62, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   },
                   "raised": {
@@ -667,7 +956,109 @@
                       }
                     ],
                     "$extensions": {
-                      "io.atom63.derive": "0 0 0 1px color-mix(in oklch, white 16%, transparent), 0 1px 0 color-mix(in oklch, white 12%, transparent) inset, 0 1px 1px color-mix(in oklch, black 35%, transparent), 0 14px 22px -10px color-mix(in oklch, black 58%, transparent), 0 32px 48px -18px color-mix(in oklch, black 72%, transparent)"
+                      "io.atom63.derive": {
+                        "list": [
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": { "dim": [1, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "white" },
+                                      "weight": { "dim": [16, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "inset": true,
+                              "x": 0,
+                              "y": { "dim": [1, "px"] },
+                              "blur": 0,
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "white" },
+                                      "weight": { "dim": [12, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [1, "px"] },
+                              "blur": { "dim": [1, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [35, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [14, "px"] },
+                              "blur": { "dim": [22, "px"] },
+                              "spread": { "dim": [-10, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [58, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [32, "px"] },
+                              "blur": { "dim": [48, "px"] },
+                              "spread": { "dim": [-18, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [72, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   }
                 }
@@ -696,7 +1087,10 @@
                   "$type": "color",
                   "$value": "{a63.weather.condition.background.image}",
                   "$extensions": {
-                    "io.atom63.derive": "var( --a63-weather-background-image, {a63.weather.condition.background.image} )"
+                    "io.atom63.derive": {
+                      "var": "--a63-weather-background-image",
+                      "fallback": { "ref": "a63.weather.condition.background.image" }
+                    }
                   }
                 },
                 "blend": {
@@ -716,7 +1110,42 @@
                     "$type": "color",
                     "$value": "{a63.weather.condition.start}",
                     "$extensions": {
-                      "io.atom63.derive": "linear-gradient( 135deg, color-mix( in oklch, {a63.weather.condition.start} {a63.weather.condition.color.strength}, {a63.weather.condition.mode.color} ), color-mix( in oklch, {a63.weather.condition.end} {a63.weather.condition.color.strength}, {a63.weather.condition.mode.color} ) )"
+                      "io.atom63.derive": {
+                        "gradient": {
+                          "kind": "linear",
+                          "prelude": [{ "dim": [135, "deg"] }],
+                          "stops": [
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "ref": "a63.weather.condition.start" },
+                                      "weight": { "ref": "a63.weather.condition.color.strength" }
+                                    },
+                                    { "color": { "ref": "a63.weather.condition.mode.color" } }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "ref": "a63.weather.condition.end" },
+                                      "weight": { "ref": "a63.weather.condition.color.strength" }
+                                    },
+                                    { "color": { "ref": "a63.weather.condition.mode.color" } }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 }
@@ -967,7 +1396,7 @@
                     "$type": "color",
                     "$value": "{color.white.100}",
                     "$extensions": {
-                      "io.atom63.derive": "white"
+                      "io.atom63.derive": { "keyword": "white" }
                     }
                   }
                 },
@@ -976,7 +1405,7 @@
                     "$type": "number",
                     "$value": 82,
                     "$extensions": {
-                      "io.atom63.derive": "82%"
+                      "io.atom63.derive": { "dim": [82, "%"] }
                     }
                   }
                 }
@@ -1002,7 +1431,7 @@
                     "$type": "color",
                     "$value": "{color.black.100}",
                     "$extensions": {
-                      "io.atom63.derive": "black"
+                      "io.atom63.derive": { "keyword": "black" }
                     }
                   }
                 },
@@ -1011,7 +1440,7 @@
                     "$type": "number",
                     "$value": 88,
                     "$extensions": {
-                      "io.atom63.derive": "88%"
+                      "io.atom63.derive": { "dim": [88, "%"] }
                     }
                   }
                 }

@@ -22,7 +22,27 @@
                   "$value": "{a63.action.primary}",
                   "$description": "Auto-contrast foreground: near-white on dark primaries, near-black on bright\nones (light brand picks / wallpaper golds). oklch `l` is the proxy; the steep\nclamp is a light/dark STEP at l≈0.57, about where near-white and near-black\ngive the same contrast (WCAG Y≈0.18), so each fill gets whichever reads\nbetter. The old step at 0.665 matched large-text 3:1 and left mid-lightness\ncustom brands on white text at 2.8–4:1. Chroma ×0.06 keeps a faint brand\ntint. Supersedes JS --color-auto-foreground for components.",
                   "$extensions": {
-                    "io.atom63.derive": "oklch(from {a63.action.primary} clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h)"
+                    "io.atom63.derive": {
+                      "relative": {
+                        "space": "oklch",
+                        "from": { "ref": "a63.action.primary" },
+                        "channels": [
+                          {
+                            "fn": "clamp",
+                            "args": [
+                              0.15,
+                              {
+                                "op": "*",
+                                "args": [{ "op": "-", "args": [0.57, { "channel": "l" }] }, 1000]
+                              },
+                              0.985
+                            ]
+                          },
+                          { "calc": { "op": "*", "args": [{ "channel": "c" }, 0.06] } },
+                          { "channel": "h" }
+                        ]
+                      }
+                    }
                   }
                 },
                 "text-shadow": {
@@ -45,7 +65,16 @@
                 "$value": "{a63.brand.500}",
                 "$description": "The brand as a gradient for heroes and banners: ramp 500 to 700 at 135deg. Declared with the ramp so a nested brand gets its own.",
                 "$extensions": {
-                  "io.atom63.derive": "linear-gradient(135deg, {a63.brand.500}, {a63.brand.700})"
+                  "io.atom63.derive": {
+                    "gradient": {
+                      "kind": "linear",
+                      "prelude": [{ "dim": [135, "deg"] }],
+                      "stops": [
+                        { "color": { "ref": "a63.brand.500" } },
+                        { "color": { "ref": "a63.brand.700" } }
+                      ]
+                    }
+                  }
                 }
               },
               "brand-subtle": {
@@ -53,7 +82,16 @@
                 "$value": "{a63.brand.50}",
                 "$description": "A quiet brand gradient for illustration backgrounds and cards: ramp 50 to 100 at 135deg.",
                 "$extensions": {
-                  "io.atom63.derive": "linear-gradient(135deg, {a63.brand.50}, {a63.brand.100})"
+                  "io.atom63.derive": {
+                    "gradient": {
+                      "kind": "linear",
+                      "prelude": [{ "dim": [135, "deg"] }],
+                      "stops": [
+                        { "color": { "ref": "a63.brand.50" } },
+                        { "color": { "ref": "a63.brand.100" } }
+                      ]
+                    }
+                  }
                 }
               }
             }

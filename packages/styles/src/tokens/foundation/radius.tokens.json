@@ -18,7 +18,15 @@
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 0.8 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.8] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       },
       "$description": "Tailwind default: `rounded` class (matches md)"
     },
@@ -26,7 +34,15 @@
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 0.2 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.2] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       },
       "$description": "Lower scale"
     },
@@ -34,28 +50,57 @@
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 0.4 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.4] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       }
     },
     "sm": {
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 0.6 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.6] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       }
     },
     "md": {
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 0.8 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.8] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       }
     },
     "lg": {
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [{ "ref": "corner.radius" }, { "ref": "radius.multiplier" }]
+          }
+        }
       },
       "$description": "The anchor"
     },
@@ -63,7 +108,15 @@
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 1.4 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 1.4] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       },
       "$description": "Upper scale"
     },
@@ -71,28 +124,52 @@
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 1.8 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 1.8] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       }
     },
     "3xl": {
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 2.2 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 2.2] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       }
     },
     "4xl": {
       "$type": "dimension",
       "$value": "{corner.radius}",
       "$extensions": {
-        "io.atom63.derive": "calc({corner.radius} * 2.6 * {radius.multiplier})"
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 2.6] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
       }
     },
     "full": {
       "$type": "dimension",
       "$value": "{radius.xl}",
       "$extensions": {
-        "io.atom63.derive": "calc({radius.xl} * 2)"
+        "io.atom63.derive": { "calc": { "op": "*", "args": [{ "ref": "radius.xl" }, 2] } }
       },
       "$description": "Soft “full” = 2× md (already includes the multiplier). Stays on the same\npersonalization curve as the rest of the scale instead of a fixed 9999px\npill that ignores subtle/none/round wrap."
     },

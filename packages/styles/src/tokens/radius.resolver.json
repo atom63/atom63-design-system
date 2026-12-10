@@ -11,7 +11,7 @@
                 "$type": "number",
                 "$value": 50,
                 "$extensions": {
-                  "io.atom63.derive": "50%"
+                  "io.atom63.derive": { "dim": [50, "%"] }
                 }
               }
             },
@@ -88,7 +88,7 @@
                   "$type": "number",
                   "$value": 50,
                   "$extensions": {
-                    "io.atom63.derive": "50%"
+                    "io.atom63.derive": { "dim": [50, "%"] }
                   }
                 }
               }
@@ -109,7 +109,7 @@
                   "$type": "number",
                   "$value": 50,
                   "$extensions": {
-                    "io.atom63.derive": "50%"
+                    "io.atom63.derive": { "dim": [50, "%"] }
                   }
                 }
               }

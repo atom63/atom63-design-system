@@ -45,10 +45,12 @@
  *
  * A token whose value is computed in CSS keeps a plain DTCG `$value` (its main
  * input, usually an alias, which is what other readers see) and puts
- * the CSS expression in `$extensions["io.atom63.derive"]`. `{token.path}`
- * placeholders in the expression become `var(--token-path)`, and each must name
- * an existing token. Example: the auto brand ramp,
- * `"var(--color-auto-50, {color.brand.blue.50})"` over `$value` `"{color.brand.blue.50}"`.
+ * how it is computed in `$extensions["io.atom63.derive"]`, as an expression tree
+ * (ADR 0010; `packages/design/lib/expression.mjs` and its schema). The build prints
+ * the tree as CSS; `{ "ref": "token.path" }` becomes `var(--token-path)` and must
+ * name an existing token. Example: the auto brand ramp,
+ * `{ "var": "--color-auto-50", "fallback": { "ref": "color.brand.blue.50" } }` over
+ * `$value` `"{color.brand.blue.50}"`.
  *
  * `$extensions["io.atom63.css"].carry` (`{ group, suffix, selector? }`) carries the plain
  * value of every token in `group` whose derive expression reads `{$value}`: each rule
@@ -73,6 +75,8 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import prettier from 'prettier'
+
+import { print, references as readsOf } from '../../design/lib/expression.mjs'
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const tokensRoot = path.join(packageRoot, 'src/tokens')
@@ -182,15 +186,18 @@ function formatValue(type, value, name, knownNames) {
 }
 
 /**
- * Expands an `io.atom63.derive` expression: `{a.b}` → `var(--a-b)`, and
+ * Expands an `io.atom63.derive` expression tree, printed as CSS by
+ * `packages/design/lib/expression.mjs`: `{a.b}` → `var(--a-b)`, and
  * `{$value}` → the token's own `$value`, so a formula over a literal does not
  * repeat it (`calc({$value} * var(--typography-scale, 1))`).
  */
 function formatDerive(expression, name, knownNames, plain) {
-  if (typeof expression !== 'string') {
-    throw new Error(`${name}: $extensions["io.atom63.derive"] must be a CSS expression string`)
+  if (expression === null || typeof expression !== 'object') {
+    throw new Error(
+      `${name}: $extensions["io.atom63.derive"] must be an expression tree (packages/design/lib/expression.mjs)`
+    )
   }
-  return expression.replaceAll(/\{([^{}]+)\}/g, (_, reference) => {
+  return print(expression).replaceAll(/\{([^{}]+)\}/g, (_, reference) => {
     if (reference === '$value') return plain
     const target = aliasTarget(reference)
     if (!knownNames.has(target))
@@ -494,8 +501,8 @@ function render(sourcePath, document, rules, knownNames) {
   const carried = (name, derive) =>
     carry !== undefined &&
     (name === carry.group || name.startsWith(`${carry.group}-`)) &&
-    typeof derive === 'string' &&
-    derive.includes('{$value}')
+    derive !== undefined &&
+    print(derive).includes('{$value}')
   /** name → derive expression of every carried token, for the carry rule. */
   const carriedExpressions = new Map()
   const blocks = rules.map(rule => {
@@ -618,9 +625,12 @@ function fillRederivedRules(sources) {
     for (const rule of rules) {
       if (rule.selector !== ':root' || rule.atRule) continue
       for (const [name, $type, $value, derive] of tokensOf([rule])) {
-        const references = [$value, derive]
-          .filter(text => typeof text === 'string')
-          .flatMap(text => [...text.matchAll(/\{([^{}]+)\}/g)].map(([, reference]) => reference))
+        const references = [
+          ...(typeof $value === 'string'
+            ? [...$value.matchAll(/\{([^{}]+)\}/g)].map(([, reference]) => reference)
+            : []),
+          ...(derive === undefined ? [] : readsOf(derive)),
+        ]
           .filter(reference => reference !== '$value')
           .map(aliasTarget)
         const node = { $type, $value }

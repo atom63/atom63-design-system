@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/expression.schema.json",
+  "title": "Atom63 derivation expression",
+  "description": "How a token's value is computed from other tokens (ADR 0010, Phase 2): the tree in a DTCG token's $extensions[\"io.atom63.derive\"]. lib/expression.mjs prints it as CSS; other renderers evaluate it.",
+  "$ref": "#/$defs/expr",
+  "$defs": {
+    "expr": {
+      "oneOf": [
+        { "type": "number" },
+        { "$ref": "#/$defs/dim" },
+        { "$ref": "#/$defs/ref" },
+        { "$ref": "#/$defs/self" },
+        { "$ref": "#/$defs/keyword" },
+        { "$ref": "#/$defs/channel" },
+        { "$ref": "#/$defs/hex" },
+        { "$ref": "#/$defs/var" },
+        { "$ref": "#/$defs/calc" },
+        { "$ref": "#/$defs/op" },
+        { "$ref": "#/$defs/fn" },
+        { "$ref": "#/$defs/mix" },
+        { "$ref": "#/$defs/relative" },
+        { "$ref": "#/$defs/rgb" },
+        { "$ref": "#/$defs/gradient" },
+        { "$ref": "#/$defs/shadow" },
+        { "$ref": "#/$defs/seq" },
+        { "$ref": "#/$defs/list" }
+      ]
+    },
+    "dim": {
+      "description": "A dimension or percentage: [number, unit].",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dim"],
+      "properties": {
+        "dim": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number" },
+            { "enum": ["px", "rem", "em", "%", "deg", "vw", "vh", "ms", "s"] }
+          ],
+          "items": false,
+          "minItems": 2
+        }
+      }
+    },
+    "ref": {
+      "description": "Another token, by DTCG path.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref"],
+      "properties": { "ref": { "type": "string", "pattern": "^[\\w-]+(\\.[\\w$-]+)*$" } }
+    },
+    "self": {
+      "description": "The token's own plain $value.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["self"],
+      "properties": { "self": { "const": true } }
+    },
+    "keyword": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyword"],
+      "properties": {
+        "keyword": {
+          "enum": [
+            "transparent",
+            "black",
+            "white",
+            "currentColor",
+            "normal",
+            "none",
+            "up",
+            "down",
+            "nearest",
+            "to",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "at",
+            "center",
+            "circle",
+            "ellipse"
+          ]
+        }
+      }
+    },
+    "channel": {
+      "description": "A channel of the origin colour in a relative colour.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channel"],
+      "properties": { "channel": { "enum": ["l", "c", "h", "a", "b", "alpha"] } }
+    },
+    "hex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hex"],
+      "properties": { "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" } }
+    },
+    "var": {
+      "description": "A runtime custom property that is not a token, such as --typography-scale.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["var"],
+      "properties": {
+        "var": { "type": "string", "pattern": "^--[\\w-]+$" },
+        "fallback": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "calc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["calc"],
+      "properties": { "calc": { "$ref": "#/$defs/expr" } }
+    },
+    "op": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "op": { "enum": ["+", "-", "*", "/"] },
+        "args": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/expr" },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "fn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fn", "args"],
+      "properties": {
+        "fn": {
+          "enum": ["clamp", "min", "max", "round", "blur", "brightness", "contrast", "saturate"]
+        },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/expr" }, "minItems": 1 }
+      }
+    },
+    "mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mix"],
+      "properties": {
+        "mix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["space", "stops"],
+          "properties": {
+            "space": { "enum": ["oklch", "oklab", "srgb"] },
+            "stops": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["color"],
+                "properties": {
+                  "color": { "$ref": "#/$defs/expr" },
+                  "weight": { "$ref": "#/$defs/expr" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relative"],
+      "properties": {
+        "relative": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["space", "from", "channels"],
+          "properties": {
+            "space": { "enum": ["oklch", "oklab"] },
+            "from": { "$ref": "#/$defs/expr" },
+            "channels": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/expr" },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "alpha": { "$ref": "#/$defs/expr" }
+          }
+        }
+      }
+    },
+    "rgb": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rgb"],
+      "properties": {
+        "rgb": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/expr" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "alpha": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "gradient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gradient"],
+      "properties": {
+        "gradient": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "stops"],
+          "properties": {
+            "kind": { "enum": ["linear", "radial", "repeating-linear"] },
+            "prelude": { "type": "array", "items": { "$ref": "#/$defs/expr" }, "minItems": 1 },
+            "stops": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["color"],
+                "properties": {
+                  "color": { "$ref": "#/$defs/expr" },
+                  "position": { "$ref": "#/$defs/expr" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shadow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shadow"],
+      "properties": {
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "color"],
+          "properties": {
+            "inset": { "const": true },
+            "x": { "$ref": "#/$defs/expr" },
+            "y": { "$ref": "#/$defs/expr" },
+            "blur": { "$ref": "#/$defs/expr" },
+            "spread": { "$ref": "#/$defs/expr" },
+            "color": { "$ref": "#/$defs/expr" }
+          }
+        }
+      }
+    },
+    "seq": {
+      "description": "Terms separated by spaces.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq"],
+      "properties": {
+        "seq": { "type": "array", "items": { "$ref": "#/$defs/expr" }, "minItems": 2 }
+      }
+    },
+    "list": {
+      "description": "Items separated by commas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["list"],
+      "properties": {
+        "list": { "type": "array", "items": { "$ref": "#/$defs/expr" }, "minItems": 2 }
+      }
+    }
+  }
+}

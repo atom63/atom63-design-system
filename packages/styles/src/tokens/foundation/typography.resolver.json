@@ -14,7 +14,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -25,7 +30,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -38,7 +48,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -49,7 +64,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -62,7 +82,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -73,7 +98,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -86,7 +116,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -97,7 +132,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -110,7 +150,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -121,7 +166,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -134,7 +184,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -145,7 +200,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -158,7 +218,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -169,7 +234,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -182,7 +252,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -193,7 +268,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -206,7 +286,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -217,7 +302,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -230,7 +320,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -241,7 +336,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -254,7 +354,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -265,7 +370,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -278,7 +388,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -289,7 +404,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -302,7 +422,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -313,7 +438,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -326,7 +456,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -337,7 +472,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -350,7 +490,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -361,7 +506,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -374,7 +524,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               },
@@ -385,7 +540,12 @@
                     "unit": "px"
                   },
                   "$extensions": {
-                    "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
                   }
                 }
               }
@@ -489,7 +649,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -500,7 +665,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -513,7 +683,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -524,7 +699,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -537,7 +717,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -548,7 +733,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -561,7 +751,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -572,7 +767,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -585,7 +785,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -596,7 +801,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -609,7 +819,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -620,7 +835,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -633,7 +853,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -644,7 +869,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -657,7 +887,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -668,7 +903,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -681,7 +921,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -692,7 +937,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -712,7 +962,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -723,7 +978,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -736,7 +996,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -747,7 +1012,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -760,7 +1030,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -771,7 +1046,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -784,7 +1064,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -795,7 +1080,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -808,7 +1098,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -819,7 +1114,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -832,7 +1132,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -843,7 +1148,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -856,7 +1166,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -867,7 +1182,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -880,7 +1200,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -891,7 +1216,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -904,7 +1234,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -915,7 +1250,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }
@@ -928,7 +1268,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 },
@@ -939,7 +1284,12 @@
                       "unit": "px"
                     },
                     "$extensions": {
-                      "io.atom63.derive": "calc({$value} * var(--typography-scale, 1))"
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                        }
+                      }
                     }
                   }
                 }

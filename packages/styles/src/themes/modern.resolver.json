@@ -37,7 +37,23 @@
                     }
                   ],
                   "$extensions": {
-                    "io.atom63.derive": "inset 0 1px 0 color-mix(in oklch, white 16%, transparent)"
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "inset": true,
+                        "x": 0,
+                        "y": { "dim": [1, "px"] },
+                        "blur": 0,
+                        "color": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              { "color": { "keyword": "white" }, "weight": { "dim": [16, "%"] } },
+                              { "color": { "keyword": "transparent" } }
+                            ]
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 "active": {
@@ -69,21 +85,39 @@
                     }
                   ],
                   "$extensions": {
-                    "io.atom63.derive": "inset 0 1px 0 color-mix(in oklch, black 8%, transparent)"
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "inset": true,
+                        "x": 0,
+                        "y": { "dim": [1, "px"] },
+                        "blur": 0,
+                        "color": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              { "color": { "keyword": "black" }, "weight": { "dim": [8, "%"] } },
+                              { "color": { "keyword": "transparent" } }
+                            ]
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 "tint": {
                   "$type": "number",
                   "$value": 24,
                   "$extensions": {
-                    "io.atom63.derive": "24%"
+                    "io.atom63.derive": { "dim": [24, "%"] }
                   }
                 },
                 "flat": {
                   "$type": "shadow",
                   "$value": [],
                   "$extensions": {
-                    "io.atom63.derive": "0 0 #0000"
+                    "io.atom63.derive": {
+                      "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } }
+                    }
                   },
                   "$description": "Flat/bordered controls (outline, and field-like triggers built on it) drop the\n   bright top rim — it reads as a raised plate on something that should sit flush,\n   and outline already nulls the other two raised cues (gloss, highlight). The\n   recipe's tinted inset + drop still supply the gentle lift."
                 }
@@ -119,7 +153,23 @@
                   }
                 ],
                 "$extensions": {
-                  "io.atom63.derive": "inset 0 1px 2px color-mix(in oklch, black 8%, transparent)"
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "inset": true,
+                      "x": 0,
+                      "y": { "dim": [1, "px"] },
+                      "blur": { "dim": [2, "px"] },
+                      "color": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            { "color": { "keyword": "black" }, "weight": { "dim": [8, "%"] } },
+                            { "color": { "keyword": "transparent" } }
+                          ]
+                        }
+                      }
+                    }
+                  }
                 },
                 "$description": "Recessed field — a restrained inset, the inverse of the raised highlight."
               }
@@ -228,7 +278,68 @@
                     }
                   ],
                   "$extensions": {
-                    "io.atom63.derive": "inset 0 1px 0 color-mix(in oklch, white 70%, transparent), 0 1px 2px color-mix(in oklch, black 12%, transparent), 0 1px 1px color-mix(in oklch, black 6%, transparent)"
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "inset": true,
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": 0,
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "white" },
+                                    "weight": { "dim": [70, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [12, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [1, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [6, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
                   },
                   "$description": "Quiet raised plate on the muted track — inset-only control shadow vanishes\n   on a light fill, so the selected cell needs a soft drop."
                 }
@@ -294,7 +405,49 @@
                     }
                   ],
                   "$extensions": {
-                    "io.atom63.derive": "inset 0 1px 0 color-mix(in oklch, white 30%, transparent), 0 1px 2px color-mix(in oklch, black 16%, transparent)"
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "inset": true,
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": 0,
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "white" },
+                                    "weight": { "dim": [30, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [16, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -318,7 +471,18 @@
                   "$type": "color",
                   "$value": "{a63.surface.panel}",
                   "$extensions": {
-                    "io.atom63.derive": "color-mix(in oklab, {a63.surface.panel} 90%, transparent)"
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "a63.surface.panel" },
+                            "weight": { "dim": [90, "%"] }
+                          },
+                          { "color": { "keyword": "transparent" } }
+                        ]
+                      }
+                    }
                   },
                   "$description": "Keep the expressive directional rim, but seat the face on the darker panel\n   tier so modern widgets do not read as luminous slabs in dark mode."
                 }

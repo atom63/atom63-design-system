@@ -8,12 +8,14 @@
  * formats it with the repository's Prettier config, so the result is the same
  * byte for byte on every machine.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import Ajv2020 from 'ajv/dist/2020.js'
 import * as prettier from 'prettier'
+
+import { parse, print } from '../lib/expression.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
@@ -88,6 +90,59 @@ export async function render(target, data) {
   return prettier.format(target.render(data), { ...options, filepath: file })
 }
 
+/**
+ * The token sources that still live in @atom63/styles (ADR 0010: a layer's
+ * current location stays its source until it moves here) hold their
+ * derivations as expression trees. Every tree must pass the expression schema
+ * and print to CSS that parses back to the same tree.
+ */
+export const derivationRoots = ['packages/styles/src']
+
+function* tokenSources(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name)
+    if (entry.isDirectory()) yield* tokenSources(file)
+    else if (/\.(resolver|tokens)\.json$/.test(entry.name)) yield file
+  }
+}
+
+/** Problems in every derivation tree under `derivationRoots`, as `<file> <token path>: <message>`. */
+export function derivationProblems() {
+  const check = new Ajv2020({ allErrors: true }).compile(readJson('schema/expression.schema.json'))
+  const problems = []
+  let count = 0
+  for (const sourceRoot of derivationRoots) {
+    for (const file of tokenSources(path.join(root, sourceRoot))) {
+      const where = path.relative(root, file)
+      const visit = (node, trail) => {
+        if (node === null || typeof node !== 'object') return
+        const tree = node.$extensions?.['io.atom63.derive']
+        if (tree !== undefined) {
+          count++
+          const at = `${where} ${trail.join('.')}`
+          if (typeof tree === 'string') {
+            problems.push(
+              `${at}: is CSS text; write it as an expression tree (parse() in lib/expression.mjs converts it)`
+            )
+          } else if (!check(tree)) {
+            const [{ instancePath, message }] = check.errors
+            problems.push(
+              `${at}: ${message} at ${instancePath || '/'} (see schema/expression.schema.json)`
+            )
+          } else if (JSON.stringify(parse(print(tree))) !== JSON.stringify(tree)) {
+            problems.push(`${at}: does not survive printing; write it as parse() would`)
+          }
+        }
+        for (const [key, value] of Object.entries(node)) {
+          if (key !== '$extensions') visit(value, [...trail, key])
+        }
+      }
+      visit(JSON.parse(readFileSync(file, 'utf8')), [])
+    }
+  }
+  return { count, problems }
+}
+
 async function main() {
   const checkOnly = process.argv.includes('--check')
   const problems = []
@@ -108,6 +163,8 @@ async function main() {
     if (checkOnly) stale.push(`${target.output} (from packages/design/${target.source})`)
     else writeFileSync(file, next)
   }
+  const derivations = derivationProblems()
+  problems.push(...derivations.problems)
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`
@@ -122,8 +179,8 @@ async function main() {
   }
   console.log(
     checkOnly
-      ? `check:generated: ${targets.length} generated files match packages/design.`
-      : `Generated ${targets.length} files from packages/design.`
+      ? `check:generated: ${targets.length} generated files match packages/design; ${derivations.count} derivation trees are valid.`
+      : `Generated ${targets.length} files from packages/design; ${derivations.count} derivation trees are valid.`
   )
 }
 

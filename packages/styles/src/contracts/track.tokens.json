@@ -31,7 +31,23 @@
           }
         ],
         "$extensions": {
-          "io.atom63.derive": "inset 0 1px 1px color-mix(in oklch, black 6%, transparent)"
+          "io.atom63.derive": {
+            "shadow": {
+              "inset": true,
+              "x": 0,
+              "y": { "dim": [1, "px"] },
+              "blur": { "dim": [1, "px"] },
+              "color": {
+                "mix": {
+                  "space": "oklch",
+                  "stops": [
+                    { "color": { "keyword": "black" }, "weight": { "dim": [6, "%"] } },
+                    { "color": { "keyword": "transparent" } }
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
