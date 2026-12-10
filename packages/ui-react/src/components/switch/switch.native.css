@@ -1,0 +1,105 @@
+/*
+ * Switch structure — the selection archetype (bistable on/off). `.a63-Switch` is the
+ * track, `.a63-Switch-thumb` the knob: the geometry, the hit area, the thumb's motion
+ * and the right-to-left mirror, which paint the slots the recipe sets. The recipe itself
+ * (every value keyed by size or state) is design data in
+ * packages/design/components/switch/recipe.json; `pnpm generate:design` writes switch.css
+ * from the two. Edit structure here and values there; never edit switch.css.
+ *
+ * Geometry is driven by --switch-thumb (from --a63-switch-thumb-size), so design language
+ * reshapes it for free (iOS enlarges the token → a bigger pill), and --switch-thumb-aspect,
+ * the knob's width over its height (1 = round; the phone form factor widens it to an
+ * iOS 26 pill). With border-box + 1px border + 2px padding, the content box is the knob
+ * plus one thumb height of travel wide and thumb tall, so the checked travel is a clean
+ * translateX(thumb).
+ */
+
+.a63-Switch {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: calc(var(--switch-thumb) * (1 + var(--switch-thumb-aspect)) + 6px);
+  height: calc(var(--switch-thumb) + 6px);
+  padding: 2px;
+  border: 1px solid;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Interaction floor, using the same pattern as Checkbox/Radio/Button. The old
+   arithmetic form (`inset: calc((min-target - track-height) / -2)`) subtracted
+   the border-box track height, but an absolutely positioned pseudo-element is
+   laid out against the PADDING box, so the 1px borders were double-counted and
+   the target resolved to 42px instead of 44px. Sizing the pseudo directly can't
+   drift. */
+.a63-Switch::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+.a63-Switch-thumb {
+  /* 1 slides the checked thumb right; -1 under dir="rtl", where the track starts
+     on the right. */
+  --thumb-dir: 1;
+
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  aspect-ratio: var(--switch-thumb-aspect);
+  border: 1px solid color-mix(in oklch, var(--a63-shadow-color) 8%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--switch-thumb-bg);
+  color: var(--switch-thumb-fg);
+  box-shadow: 0 1px 2px color-mix(in oklch, var(--a63-shadow-color) 20%, transparent);
+  transform: translateX(calc(var(--switch-thumb-x) * var(--thumb-dir)))
+    scaleX(var(--switch-thumb-sx));
+  transform-origin: left center;
+  transition:
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  overflow: hidden;
+}
+
+/* Keep thumb children optically round when the press squash runs on the knob. */
+.a63-Switch-thumb > * {
+  display: grid;
+  place-items: center;
+  transform: scaleX(calc(1 / var(--switch-thumb-sx)));
+  transition: transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Right-to-left: the thumb starts on the right and slides left, and the press
+   squash grows away from whichever edge it rests on. */
+.a63-Switch-thumb:dir(rtl) {
+  --thumb-dir: -1;
+
+  transform-origin: right center;
+}
+
+.a63-Switch[data-checked] .a63-Switch-thumb:dir(rtl) {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Switch,
+  .a63-Switch-thumb,
+  .a63-Switch-thumb > * {
+    transition: none;
+  }
+}

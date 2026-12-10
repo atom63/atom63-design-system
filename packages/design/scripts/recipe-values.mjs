@@ -32,7 +32,7 @@ export const cellComponents = readdirSync(path.join(designDir, 'components'), {
 export const cellsOutput = name => `packages/design/generated/${name}.cells.json`
 
 /**
- * The cells. The recipe's first axis is its primary one: each of its values at rest and in each
+ * The cells. The default instance at rest comes first. The recipe's first axis is its primary one: each of its values at rest and in each
  * of the component's own states, the others at their defaults. Each value of every other axis at
  * rest; where the recipe's rules name that value together with primary values, on each of those
  * in every state instead. A component with no axes is drawn at rest and in each own state. Cell
@@ -58,6 +58,7 @@ export function cellsOf(name) {
     const id = [...recipe.axes.map(axis => cell[axis]), [...cell.states].sort().join('+')].join('/')
     cells.set(id, cell)
   }
+  add({}, []) // The default instance at rest comes first: the base the others are told against.
   for (const value of primary ? lists[contractList(primary)] : [undefined]) {
     const axes = primary ? { [primary]: value } : {}
     add(axes, [])
@@ -78,6 +79,26 @@ export function cellsOf(name) {
       }
     }
   return cells
+}
+
+/**
+ * The custom properties a hand-written stylesheet of @atom63/styles (`*.native.css`) declares.
+ * The design dataset does not hold them, so where a look's tokens leave one unset, a recipe's
+ * `var(--x, fallback)` cannot know whether the fallback or that stylesheet draws.
+ */
+function nativeProperties() {
+  const names = new Set()
+  const walk = dir => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name)
+      if (entry.isDirectory()) walk(file)
+      else if (entry.name.endsWith('.native.css'))
+        for (const [, name] of readFileSync(file, 'utf8').matchAll(/(--a63-[\w-]+)\s*:/g))
+          names.add(name)
+    }
+  }
+  walk(path.join(root, 'packages/styles/src'))
+  return names
 }
 
 /**
@@ -103,10 +124,17 @@ export function cellTable(name, all = cellLooks()) {
   const recipe = readJson(`components/${name}/recipe.json`)
   const parts = [...new Set(recipe.rules.map(rule => rule.part ?? 'root'))]
   const cells = cellsOf(name)
+  const nativeOnly = nativeProperties()
   const tokensOf = all.map(look => {
     const resolve = tokenResolver(look.winners)
-    return reference =>
-      reference.startsWith('--') ? resolve(reference.slice(2)) : resolve(aliasTarget(reference))
+    return reference => {
+      if (!reference.startsWith('--')) return resolve(aliasTarget(reference))
+      const value = resolve(reference.slice(2))
+      // Unset in the dataset but set by hand-written CSS: its fallback is not what draws.
+      if (value === undefined && nativeOnly.has(reference))
+        throw new Unevaluable(`${reference} is set only in native CSS`)
+      return value
+    }
   })
   const unevaluable = {}
   const table = {}

@@ -6,7 +6,7 @@
 // `checkCells`; a native renderer (Rune) checks itself against the same files. A difference means
 // the interpreter, the recipe or the web binding disagree.
 import { afterEach, expect, it } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { cdp, userEvent } from 'vitest/browser'
 
 import { fromOklab, fromOklch, fromSrgb, toRgba } from '../../../design/lib/color.mjs'
 import { cellIn } from '../../../design/lib/recipe.mjs'
@@ -109,6 +109,40 @@ function propertyValue(element: HTMLElement, name: string, expected: string): st
   if (expected === 'auto' || expected.endsWith('%'))
     return element.computedStyleMap().get(name)?.toString() ?? ''
   return getComputedStyle(element).getPropertyValue(name)
+}
+
+/**
+ * Forces pseudo-classes on `element` through DevTools, for a state no input can hold still
+ * (`:active` lasts only while the pointer is down). Cleared when the next cell is drawn.
+ */
+export async function force(element: HTMLElement, pseudoClasses: string[]) {
+  const session = cdp()
+  const mark = `f${Math.random().toString(36).slice(2)}`
+  element.dataset.forced = mark
+  await session.send('DOM.enable')
+  await session.send('CSS.enable')
+  // The test runs in a frame, which a plain querySelector from the top document cannot reach.
+  const { root: top } = await session.send('DOM.getDocument', { depth: -1, pierce: true })
+  type Node = { nodeId: number; attributes?: string[]; children?: Node[]; contentDocument?: Node }
+  const find = (node: Node): Node | undefined => {
+    const attributes = node.attributes ?? []
+    for (let i = 0; i < attributes.length; i += 2)
+      if (attributes[i] === 'data-forced' && attributes[i + 1] === mark) return node
+    for (const child of [
+      ...(node.children ?? []),
+      ...(node.contentDocument ? [node.contentDocument] : []),
+    ]) {
+      const found = find(child)
+      if (found) return found
+    }
+    return undefined
+  }
+  const target = find(top as Node)
+  if (!target) throw new Error('the element to force is not in the DevTools tree')
+  await session.send('CSS.forcePseudoState', {
+    nodeId: target.nodeId,
+    forcedPseudoClasses: pseudoClasses,
+  })
 }
 
 export const host = document.createElement('div')
