@@ -16,6 +16,8 @@ import { print } from '../lib/expression.mjs'
 import { effectiveOrder } from '../lib/recipe.mjs'
 import { recipeBindings } from './recipes.mjs'
 
+import { conformanceProblems, renderersProblems } from './conformance.mjs'
+
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
 
@@ -298,6 +300,8 @@ export function completenessProblems() {
   const check = validator()
   const names = specComponents()
   const problems = names.flatMap(name => componentProblems(name, { tokens, check }))
+  const renderers = renderersProblems()
+  problems.push(...(renderers.length ? renderers : conformanceProblems()))
   const contracts = readdirSync(
     path.join(root, 'packages/ui-foundation/contracts/components')
   ).filter(file => file.endsWith('.json')).length
