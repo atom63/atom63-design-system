@@ -1,0 +1,392 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "toggle",
+  "description": "How Toggle looks in each tone, at each size and in each state: the value of each slot and, where a value is drawn straight onto the toggle, that property. A quiet bistate pressable: geometry reuses --a63-control-*, and the on fill comes from the segment and toggle contracts, not Button chrome. The web renderer prints it as the custom properties and rules of toggle.css; toggle.native.css holds the layout, the hit area, the press on the content and the icons.",
+  "axes": ["tone", "size"],
+  "rules": [
+    {
+      "description": "The default look: neutral, md, off. Content floor: the line height plus the content padding, as on Button.",
+      "when": {},
+      "slots": {
+        "content-lh": {
+          "var": "--typography-sm-line-height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "toggle.content-lh"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-space-0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "toggle.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-md"
+        },
+        "icon-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "background": {
+          "var": "--a63-toggle-background",
+          "fallback": {
+            "keyword": "transparent"
+          }
+        },
+        "foreground": {
+          "var": "--a63-toggle-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        },
+        "hover-background": {
+          "var": "--a63-toggle-hover-background",
+          "fallback": {
+            "var": "--a63-segment-hover-background",
+            "fallback": {
+              "var": "--a63-surface-control-hover"
+            }
+          }
+        },
+        "on-background": {
+          "var": "--a63-toggle-on-background",
+          "fallback": {
+            "var": "--a63-action-neutral"
+          }
+        },
+        "on-foreground": {
+          "var": "--a63-toggle-on-foreground",
+          "fallback": {
+            "var": "--a63-action-neutral-foreground"
+          }
+        },
+        "primary-background": {
+          "var": "--a63-toggle-primary-background",
+          "fallback": {
+            "var": "--a63-segment-primary-background",
+            "fallback": {
+              "var": "--a63-selection-accent",
+              "fallback": {
+                "var": "--a63-action-primary"
+              }
+            }
+          }
+        },
+        "primary-foreground": {
+          "var": "--a63-toggle-primary-foreground",
+          "fallback": {
+            "var": "--a63-segment-primary-foreground",
+            "fallback": {
+              "var": "--a63-action-primary-foreground"
+            }
+          }
+        },
+        "border-width": {
+          "var": "--a63-toggle-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
+        },
+        "radius": {
+          "var": "--a63-toggle-radius",
+          "fallback": {
+            "var": "--radius-md"
+          }
+        },
+        "gloss": {
+          "keyword": "none"
+        },
+        "shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "color": {
+              "keyword": "transparent"
+            }
+          }
+        }
+      },
+      "properties": {
+        "min-width": {
+          "ref": "toggle.height"
+        },
+        "background-color": {
+          "ref": "toggle.background"
+        },
+        "background-image": {
+          "ref": "toggle.gloss"
+        },
+        "box-shadow": {
+          "ref": "toggle.shadow"
+        },
+        "color": {
+          "ref": "toggle.foreground"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        }
+      },
+      "notes": {
+        "on-background": "A standalone pressed toggle sits on the page, not on a segment track, so it takes the high-emphasis neutral solid (Button `default`, the pressed pill) rather than the segment plate, which matches the page in several themes."
+      }
+    },
+    {
+      "description": "Hover while off: the hover plate of the segment contract.",
+      "when": {
+        "state": "hover",
+        "except": {
+          "state": "on"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "ref": "toggle.hover-background"
+        },
+        "color": {
+          "var": "--a63-segment-hover-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "Focus: an outline, not an extra shadow layer; a pressed toggle's theme shadow is `none` where a theme has none, which cannot join a shadow list.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-control-focus-ring-color",
+              "fallback": {
+                "var": "--a63-focus-ring"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "On, neutral: the high-emphasis neutral solid.",
+      "when": {
+        "tone": "neutral",
+        "state": "on"
+      },
+      "slots": {
+        "shadow": {
+          "var": "--a63-toggle-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      },
+      "properties": {
+        "background-color": {
+          "ref": "toggle.on-background"
+        },
+        "color": {
+          "ref": "toggle.on-foreground"
+        }
+      }
+    },
+    {
+      "description": "On, accent: the selection accent.",
+      "when": {
+        "tone": "accent",
+        "state": "on"
+      },
+      "slots": {
+        "shadow": {
+          "var": "--a63-toggle-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      },
+      "properties": {
+        "background-color": {
+          "ref": "toggle.primary-background"
+        },
+        "color": {
+          "ref": "toggle.primary-foreground"
+        }
+      }
+    },
+    {
+      "description": "On, subtle: a pressed icon toggle in a toolbar or player bar shows its state in the accent colour alone, with no fill.",
+      "when": {
+        "tone": "subtle",
+        "state": "on"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-accent"
+        }
+      }
+    },
+    {
+      "description": "Disabled: quieter, and the pointer says it cannot change.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": {
+          "var": "--a63-toggle-disabled-opacity",
+          "fallback": {
+            "var": "--a63-segment-disabled-opacity",
+            "fallback": 0.56
+          }
+        }
+      }
+    },
+    {
+      "description": "The sm size.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "toggle.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "icon-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "The lg size, with the large hit target where a form factor sets one.",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-base-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            },
+            {
+              "ref": "toggle.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-lg"
+        },
+        "icon-size": {
+          "var": "--a63-control-font-size-lg"
+        }
+      },
+      "properties": {
+        "min-width": {
+          "var": "--a63-control-min-target-lg",
+          "fallback": {
+            "var": "--a63-control-min-target"
+          }
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-lg"
+        }
+      }
+    }
+  ]
+}

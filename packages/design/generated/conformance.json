@@ -533,6 +533,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/radio.browser.test.ts › Radio golden cells match Chromium"
+        },
         "outcomes": {
           "exactly-one-option-may-be-selected": "tested",
           "activation-moves-selection-to-the-chosen-option": "tested",
@@ -545,6 +549,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "exactly-one-option-may-be-selected": "untested",
           "activation-moves-selection-to-the-chosen-option": "untested",
@@ -844,6 +851,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/toggle.browser.test.ts › Toggle golden cells match Chromium"
+        },
         "outcomes": {
           "selected-state-is-visible": "tested",
           "activation-toggles-selection": "tested",
@@ -856,6 +867,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "selected-state-is-visible": "untested",
           "activation-toggles-selection": "untested",

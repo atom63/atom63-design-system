@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "radio",
+  "description": "How Radio looks at each size and in each state: the value of each slot and, where a value is drawn straight onto the box or the indicator, that property. The web renderer prints it as the custom properties and rules of radio.css; radio.native.css holds the hit area, the dot, the hidden indicator, the hover cue and the forced-colors block. A circular box; checked, the indicator fills with the selection accent and shows a centred dot.",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The default look: the md size, unchecked. Selection tokens resolve here, at the use site, via var(--a63-selection-X, <semantic>).",
+      "when": {},
+      "slots": {
+        "size": {
+          "dim": [1.125, "rem"]
+        },
+        "dot-size": {
+          "dim": [0.5, "rem"]
+        },
+        "accent": {
+          "var": "--a63-selection-accent",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        },
+        "border": {
+          "var": "--a63-selection-border",
+          "fallback": {
+            "var": "--a63-border-input"
+          }
+        },
+        "focus-ring": {
+          "var": "--a63-selection-focus-ring",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "shadow": {
+          "var": "--a63-choice-box-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "shadow-checked": {
+          "var": "--a63-choice-box-shadow-checked",
+          "fallback": {
+            "ref": "radio.shadow"
+          }
+        },
+        "indicator-gloss": {
+          "var": "--a63-choice-indicator-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      },
+      "properties": {
+        "border-color": {
+          "ref": "radio.border"
+        },
+        "background-color": {
+          "var": "--a63-surface-control"
+        },
+        "box-shadow": {
+          "ref": "radio.shadow"
+        }
+      }
+    },
+    {
+      "description": "Checked: the box edge takes the accent.",
+      "when": {
+        "state": "checked"
+      },
+      "properties": {
+        "border-color": {
+          "ref": "radio.accent"
+        },
+        "box-shadow": {
+          "ref": "radio.shadow-checked"
+        }
+      }
+    },
+    {
+      "description": "Checked: the indicator fills with the accent.",
+      "part": "indicator",
+      "when": {
+        "state": "checked"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "radio.accent"
+        },
+        "background-image": {
+          "ref": "radio.indicator-gloss"
+        }
+      }
+    },
+    {
+      "description": "Focus: an outline in the selection focus colour.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "ref": "radio.focus-ring"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Disabled: quieter, and the pointer says it cannot change.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": 0.56
+      }
+    },
+    {
+      "description": "Invalid: the danger edge, over the checked one.",
+      "when": {
+        "state": "invalid"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-border-danger"
+        }
+      }
+    },
+    {
+      "description": "The sm size: a 1rem box and a 0.4375rem dot.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "size": {
+          "dim": [1, "rem"]
+        },
+        "dot-size": {
+          "dim": [0.4375, "rem"]
+        }
+      }
+    }
+  ]
+}

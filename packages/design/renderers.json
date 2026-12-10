@@ -14,6 +14,14 @@
         "switch": {
           "file": "packages/styles/src/recipe-cells/switch.browser.test.ts",
           "name": "Switch golden cells match Chromium"
+        },
+        "radio": {
+          "file": "packages/styles/src/recipe-cells/radio.browser.test.ts",
+          "name": "Radio golden cells match Chromium"
+        },
+        "toggle": {
+          "file": "packages/styles/src/recipe-cells/toggle.browser.test.ts",
+          "name": "Toggle golden cells match Chromium"
         }
       }
     },
