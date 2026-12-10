@@ -511,6 +511,159 @@ const COMPONENTS = {
       return out
     },
   },
+  'page-title': {
+    contract: 'packages/ui-foundation/contracts/components/page-title.json',
+    markup({ display, collapsed, first, back }) {
+      const backLink = back
+        ? `<a class="a63-PageTitle-back" data-slot="page-title-back" href="#"><svg class="a63-PageTitle-back-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="a63-PageTitle-back-label">Settings</span></a>`
+        : ''
+      const barTitle = `<span class="a63-PageTitle-bar-title" data-slot="page-title-bar-title" ${display === 'large' ? 'aria-hidden="true"' : ''}>Wi-Fi</span>`
+      const large =
+        display === 'large'
+          ? '<div class="a63-PageTitle-large" data-slot="page-title-large"><h1 class="a63-PageTitle-heading" data-slot="page-title-heading">Wi-Fi</h1><p class="a63-PageTitle-meta" data-slot="page-title-meta">3 networks</p></div>'
+          : ''
+      const title = `<header class="a63-PageTitle" data-slot="page-title" data-display="${display}" ${collapsed ? 'data-collapsed=""' : ''}><div class="a63-PageTitle-bar" data-slot="page-title-bar"><div class="a63-PageTitle-leading" data-slot="page-title-leading">${backLink}</div>${barTitle}<div class="a63-PageTitle-trailing" data-slot="page-title-trailing"></div></div>${large}</header>`
+      return first ? title : `<p>Before</p>${title}`
+    },
+    parts: [
+      ['.a63-PageTitle-bar', null],
+      ['.a63-PageTitle-leading', null],
+      ['.a63-PageTitle-bar-title', null],
+      ['.a63-PageTitle-trailing', null],
+      ['.a63-PageTitle-large', null],
+      ['.a63-PageTitle-heading', null],
+      ['.a63-PageTitle-meta', null],
+      ['.a63-PageTitle-back', null],
+      ['.a63-PageTitle-back-icon', null],
+    ],
+    target: '.a63-PageTitle-back',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * Every display at rest and collapsed, first in its page and not; the back link at rest,
+     * hovered and focused; under reduced motion; in every look.
+     */
+    cases(lists) {
+      const list = []
+      for (const display of lists.displays)
+        for (const collapsed of [false, true])
+          for (const first of [true, false])
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              list.push({ display, collapsed, first, back: true, state })
+      for (const display of lists.displays)
+        for (const collapsed of [false, true])
+          list.push({
+            display,
+            collapsed,
+            first: true,
+            back: true,
+            state: 'rest',
+            media: 'reduced-motion',
+          })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+  'load-more-trigger': {
+    contract: 'packages/ui-foundation/contracts/components/load-more-trigger.json',
+    markup({ variant, row }) {
+      const tones = { rest: 'neutral', loading: 'info', failed: 'error', exhausted: 'success' }
+      if (row === 'hidden')
+        return `<div class="a63-LoadMoreTrigger" data-state="hidden" data-slot="load-more-trigger" data-variant="${variant}" role="status"></div>`
+      if (row === 'custom')
+        return `<div class="a63-LoadMoreTrigger" data-state="custom" data-slot="load-more-trigger" data-variant="${variant}"><span>Custom</span></div>`
+      const icon =
+        '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>'
+      const lead =
+        row === 'loading'
+          ? `<span aria-hidden="true" class="a63-LoadMoreTrigger-spinner" data-slot="load-more-trigger-spinner">${icon}</span>`
+          : row === 'failed' || row === 'exhausted'
+            ? `<svg class="a63-LoadMoreTrigger-icon" data-slot="load-more-trigger-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>`
+            : ''
+      const retry =
+        row === 'failed'
+          ? '<button class="a63-LoadMoreTrigger-action" data-slot="load-more-trigger-action" type="button">Retry</button>'
+          : ''
+      return `<div class="a63-LoadMoreTrigger" data-has-message="" data-state="${row}" data-slot="load-more-trigger" data-tone="${tones[row]}" data-variant="${variant}" role="status"><div class="a63-LoadMoreTrigger-message" data-slot="load-more-trigger-message" data-variant="${variant}">${lead}<span>Message</span>${retry}</div></div>`
+    },
+    parts: [
+      ['.a63-LoadMoreTrigger', null],
+      ['.a63-LoadMoreTrigger-message', null],
+      ['.a63-LoadMoreTrigger-spinner', null],
+      ['.a63-LoadMoreTrigger-icon', null],
+      ['.a63-LoadMoreTrigger-action', null],
+      ['.a63-LoadMoreTrigger-action', '::before'],
+    ],
+    target: '.a63-LoadMoreTrigger-action',
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    /** Every variant in every row state, the retry focused; under reduced motion; in every look. */
+    cases(lists) {
+      const list = []
+      for (const variant of lists.variants) {
+        for (const row of lists.states.values) list.push({ variant, row, state: 'rest' })
+        list.push({ variant, row: 'failed', state: 'focus-visible' })
+        list.push({ variant, row: 'loading', state: 'rest', media: 'reduced-motion' })
+      }
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+  'tab-bar': {
+    contract: 'packages/ui-foundation/contracts/components/tab-bar.json',
+    markup({ tone, current, badge }) {
+      const icon =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const badgeMark = badge
+        ? `<span class="a63-TabBar-badge" data-slot="tab-bar-badge" ${badge === 'dot' ? 'data-kind="dot"' : 'data-kind="count"'} aria-hidden="true">${badge === 'dot' ? '' : '3'}</span>`
+        : ''
+      const item = (label, isCurrent, mark) =>
+        `<li><a class="a63-TabBar-item" data-slot="tab-bar-item" href="#" ${isCurrent ? 'aria-current="page"' : ''}><span class="a63-TabBar-icon" data-slot="tab-bar-icon">${icon}${mark}</span><span class="a63-TabBar-label" data-slot="tab-bar-label">${label}</span></a></li>`
+      return `<nav class="a63-TabBar" data-slot="tab-bar" data-tone="${tone}"><ul class="a63-TabBar-list" data-slot="tab-bar-list">${item('Home', current, badgeMark)}${item('Search', !current, '')}</ul></nav>`
+    },
+    parts: [
+      ['.a63-TabBar', null],
+      ['.a63-TabBar-list', null],
+      ['.a63-TabBar-item', null],
+      ['.a63-TabBar-icon', null],
+      ['.a63-TabBar-badge', null],
+      ['.a63-TabBar-label', null],
+    ],
+    target: '.a63-TabBar-item',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * Every tone with the first destination current and not, in every state, with a count, a
+     * dot and no badge; under forced colours; in every look.
+     */
+    cases(lists) {
+      const list = []
+      for (const tone of lists.tones)
+        for (const current of [false, true]) {
+          for (const state of ['rest', 'hover', 'focus-visible'])
+            list.push({ tone, current, badge: 'count', state })
+          list.push({ tone, current, badge: 'dot', state: 'rest' })
+          list.push({ tone, current, badge: null, state: 'rest' })
+          list.push({ tone, current, badge: 'count', state: 'rest', media: 'forced-colors' })
+        }
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        out.push({ tone: 'accent', current: true, badge: 'count', state: 'rest', ...look })
+      return out
+    },
+  },
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {

@@ -51,7 +51,7 @@
       },
       "hidden": {
         "description": "Nothing shows, for a list that loads on scroll alone.",
-        "drawn": "structure"
+        "drawn": "recipe"
       },
       "custom": {
         "description": "The caller draws its own content in the row.",
