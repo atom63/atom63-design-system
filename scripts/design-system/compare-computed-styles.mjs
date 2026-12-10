@@ -435,6 +435,82 @@ const COMPONENTS = {
       return out
     },
   },
+  'destination-link': {
+    contract: 'packages/ui-foundation/contracts/components/destination-link.json',
+    markup({ variant, tone, kind }) {
+      const attributes = [
+        'class="a63-DestinationLink"',
+        'data-slot="destination-link"',
+        `data-destination-kind="${kind}"`,
+        `data-tone="${tone}"`,
+        variant ? `data-variant="${variant}"` : '',
+        'href="#"',
+      ]
+      const indicator =
+        kind === 'external'
+          ? '<svg data-slot="destination-indicator" data-destination-kind="external" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6"/></svg>'
+          : ''
+      return `<p>Read <a ${attributes.filter(Boolean).join(' ')}>the guide${indicator}</a> first.</p>`
+    },
+    parts: [
+      ['.a63-DestinationLink', null],
+      ['.a63-DestinationLink svg', null],
+    ],
+    target: '.a63-DestinationLink',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every variant (and none) and tone in every state, internal and external; in every look. */
+    cases(lists) {
+      const list = []
+      for (const variant of [null, ...lists.variants])
+        for (const tone of lists.tones)
+          for (const kind of lists.kinds.values)
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              list.push({ variant, tone, kind, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          out.push({ variant: 'inline', tone: 'neutral', kind: 'internal', state, ...look })
+      return out
+    },
+  },
+  amount: {
+    contract: 'packages/ui-foundation/contracts/components/amount.json',
+    markup({ size, fraction, strong }) {
+      const attributes = [
+        'class="a63-Amount"',
+        'data-slot="amount"',
+        `data-size="${size}"`,
+        `data-fraction="${fraction}"`,
+        strong ? 'data-strong=""' : '',
+      ]
+      return `<span ${attributes.filter(Boolean).join(' ')}><span aria-hidden="true">$13<span class="a63-AmountFraction" data-slot="amount-fraction">.25</span></span><span class="a63-Amount-label">$13.25</span></span>`
+    },
+    parts: [
+      ['.a63-Amount', null],
+      ['.a63-AmountFraction', null],
+      ['.a63-Amount-label', null],
+    ],
+    forced: {},
+    /** Every size and fraction placement, regular and strong; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const fraction of lists.fractions.values)
+          for (const strong of [false, true]) list.push({ size, fraction, strong, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {

@@ -92,7 +92,9 @@
             "HighlightText",
             "solid",
             "column",
-            "linear"
+            "linear",
+            "baseline",
+            "tabular-nums"
           ]
         }
       }

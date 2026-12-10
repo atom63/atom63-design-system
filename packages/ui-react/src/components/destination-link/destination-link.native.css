@@ -1,0 +1,15 @@
+/*
+ * DestinationLink structure: the spacing of the destination indicator. The recipe (the text
+ * colour, the underline of `inline`, the hover and the focus ring of each variant and tone) is
+ * design data in packages/design/components/destination-link/recipe.json; `pnpm generate:design`
+ * writes destination-link.css from the two. Edit structure here and values there; never edit
+ * destination-link.css. An unset variant is `plain`, so only `[data-variant='inline']` draws the
+ * underline.
+ */
+
+.a63-DestinationLink [data-slot='destination-indicator'] {
+  margin-inline-start: var(--a63-space-1);
+  vertical-align: -0.125em;
+}
+
+/* @recipe: the generated recipe rules go here. */

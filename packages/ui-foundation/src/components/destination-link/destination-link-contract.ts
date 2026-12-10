@@ -6,7 +6,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 export const destinationKinds = ['internal', 'external'] as const
 export const destinationLinkVariants = ['plain', 'inline'] as const
 export const destinationLinkTones = ['neutral', 'muted'] as const
-export const destinationLinkStates = ['rest', 'focus-visible'] as const
+export const destinationLinkStates = ['rest', 'hover', 'focus-visible'] as const
 export const destinationLinkSlots = ['destination-link', 'destination-indicator'] as const
 export const destinationLinkVisualArchetypes = [
   'action',

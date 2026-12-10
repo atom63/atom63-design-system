@@ -81,6 +81,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/amount.browser.test.ts › Amount golden cells match Chromium"
+        },
         "outcomes": {
           "amount-is-formatted-for-the-locale": "tested",
           "fraction-is-drawn-at-half-size": "tested",
@@ -90,6 +94,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "amount-is-formatted-for-the-locale": "untested",
           "fraction-is-drawn-at-half-size": "untested",
@@ -260,6 +267,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/destination-link.browser.test.ts › DestinationLink golden cells match Chromium"
+        },
         "outcomes": {
           "internal-destination-preserves-application-navigation": "tested",
           "external-destination-uses-platform-external-navigation": "tested",
@@ -272,6 +283,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "internal-destination-preserves-application-navigation": "untested",
           "external-destination-uses-platform-external-navigation": "untested",

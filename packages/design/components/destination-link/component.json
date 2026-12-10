@@ -13,8 +13,12 @@
     }
   },
   "states": {
-    "precedence": ["focus-visible", "rest"],
+    "precedence": ["focus-visible", "hover", "rest"],
     "values": {
+      "hover": {
+        "description": "The pointer is over it: the text comes to the accent, or a muted link to full contrast.",
+        "drawn": "recipe"
+      },
       "rest": {
         "description": "A link with no focus on it, internal or external.",
         "drawn": "base",
@@ -30,7 +34,7 @@
   "behavior": {
     "navigate": {
       "description": "An internal link goes to its destination in the app; an external one opens it outside, and the two always look different.",
-      "states": ["rest", "focus-visible"],
+      "states": ["rest", "hover", "focus-visible"],
       "outcomes": [
         "internal-destination-preserves-application-navigation",
         "external-destination-uses-platform-external-navigation",

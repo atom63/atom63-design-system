@@ -78,3 +78,9 @@ test('a variable only hand-written CSS sets is unevaluable, not its fallback', (
     '--a63-choice-indicator-gloss is set only in native CSS'
   )
 })
+
+test('a value a rule names with a state, and no primary value, is drawn in every state', () => {
+  const ids = [...cellsOf('destination-link').keys()]
+  for (const state of ['rest', 'hover', 'focus-visible'])
+    assert.ok(ids.includes(`plain/muted/${state}`), `plain/muted/${state}`)
+})

@@ -1,0 +1,34 @@
+/*
+ * Amount structure: the layout, the strong weight and the label for assistive technology. The
+ * recipe (the display role of each size and the size and placement of the fraction) is design
+ * data in packages/design/components/amount/recipe.json; `pnpm generate:design` writes amount.css
+ * from the two. Edit structure here and values there; never edit amount.css.
+ */
+
+.a63-Amount {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* `strong` takes the strong weight of the size's display role, which the recipe sets. */
+.a63-Amount[data-strong] {
+  font-weight: var(--amount-font-weight-strong);
+}
+
+/* The whole amount as one label for assistive technology; the drawn parts are
+   aria-hidden. Not selectable, so copying the amount copies it once. */
+.a63-Amount-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+  user-select: none;
+}
+
+/* @recipe: the generated recipe rules go here. */

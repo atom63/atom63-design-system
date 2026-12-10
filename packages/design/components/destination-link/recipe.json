@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "destination-link",
+  "description": "How DestinationLink looks in each variant and tone and in each state: where a value is drawn straight onto the link, that property. `plain` draws no underline: the link behind a card, a title, an icon button or a destination indicator, where the surface around it carries the cue. `inline` is a text link in running prose, underlined like the system's other links. Both rest in primary text, come to the accent on hover and take an outline focus ring; `tone=\"muted\"` rests in secondary text and comes to full contrast on hover. The web renderer prints it as the rules of destination-link.css; destination-link.native.css holds the spacing of the indicator.",
+  "axes": ["variant", "tone"],
+  "rules": [
+    {
+      "description": "The default look: plain, neutral, primary text with no underline.",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "text-decoration-line": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "inline: underlined, like the system's other text links.",
+      "when": {
+        "variant": "inline"
+      },
+      "properties": {
+        "text-decoration-line": {
+          "keyword": "underline"
+        },
+        "text-underline-offset": {
+          "dim": [4, "px"]
+        }
+      }
+    },
+    {
+      "description": "Hover: the accent text.",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-accent"
+        }
+      }
+    },
+    {
+      "description": "tone=\"muted\": rests with the text around it, in secondary text.",
+      "when": {
+        "tone": "muted"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Muted on hover: full contrast, like a muted ghost Button, rather than a jump to the accent.",
+      "when": {
+        "tone": "muted",
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Focus: the control focus ring as an outline, 2px off the text.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-control-focus-ring-color",
+              "fallback": {
+                "var": "--a63-focus-ring"
+              }
+            }
+          ]
+        },
+        "outline-offset": {
+          "dim": [2, "px"]
+        }
+      }
+    }
+  ]
+}

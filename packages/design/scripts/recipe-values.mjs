@@ -73,6 +73,16 @@ export function cellsOf(name) {
           .flatMap(rule => named(rule, primary))
       )
       if (primaries.size === 0) add({ [axis]: value }, [])
+      // A rule that names the value with a state but no primary value (DestinationLink's muted
+      // hover) draws it on the default primary in each state.
+      const stated = recipe.rules.some(
+        rule =>
+          value !== base[axis] &&
+          named(rule, axis).includes(value) &&
+          named(rule, primary).length === 0 &&
+          rule.when.state !== undefined
+      )
+      if (stated) for (const state of states) add({ [axis]: value }, [state])
       for (const p of primaries) {
         add({ [primary]: p, [axis]: value }, [])
         for (const state of states) add({ [primary]: p, [axis]: value }, [state])

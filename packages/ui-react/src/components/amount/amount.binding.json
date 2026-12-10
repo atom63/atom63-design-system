@@ -1,0 +1,17 @@
+{
+  "$comment": "How the web renderer draws Amount's recipe (packages/design/components/amount/recipe.json): the root class, each part's selector, the attribute of each axis and the custom-property prefix of the slots. `pnpm generate:design` reads it to write amount.css.",
+  "recipe": "packages/design/components/amount/recipe.json",
+  "native": "amount.native.css",
+  "output": "amount.css",
+  "root": ".a63-Amount",
+  "slotPrefix": "--amount-",
+  "parts": {
+    "root": "",
+    "fraction": " .a63-AmountFraction"
+  },
+  "axes": {
+    "size": "data-size",
+    "fraction": "data-fraction"
+  },
+  "states": {}
+}

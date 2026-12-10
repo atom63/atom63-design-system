@@ -1400,7 +1400,7 @@
         { "name": "kinds", "values": ["internal", "external"] }
       ],
       "slots": ["destination-link", "destination-indicator"],
-      "states": ["rest", "focus-visible"],
+      "states": ["rest", "hover", "focus-visible"],
       "tokenSlots": [],
       "visualArchetypes": ["action"],
       "intent": {
