@@ -184,6 +184,19 @@ run('internal-primitive', {
   valid: [{ code: "export const c = 'bg-danger text-(--a63-text-primary)'" }],
   invalid: [
     {
+      // In-component sibling order: a plain z-10, not a public layer (#702).
+      code: "export const c = 'relative z-[var(--z-layer-base)]'",
+      errors: [
+        {
+          messageId: 'finding',
+          data: {
+            match: '--z-layer-base',
+            hint: ' Inside a component, order siblings with a plain `z-10` (`z-index: 10` in CSS), the same value; public layers are for stacking across components.',
+          },
+        },
+      ],
+    },
+    {
       code: "export const c = 'bg-danger-500 z-(--z-layer-modal)'",
       output: "export const c = 'bg-danger-500 z-(--a63-layer-modal)'",
       errors: [{ messageId: 'finding' }, { messageId: 'finding' }],
