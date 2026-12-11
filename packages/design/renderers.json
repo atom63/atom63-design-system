@@ -109,11 +109,11 @@
       "cells": {
         "button": {
           "file": "crates/atom63-design/tests/golden.rs",
-          "name": "button_reaches_the_golden_cells",
+          "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "9cf8f30",
-            "cellsSha256": "015f92a1312844b599a60ccd45c4e7519e0825695c0d09fffe7c794ea4b0cd99",
-            "values": 19680
+            "commit": "359855c",
+            "cellsSha256": "f3f8dc631be6356cf0e6f311fac9bcbc7e2245c44230dd6c6ca9ad268a1a23cd",
+            "values": 22770
           }
         }
       }

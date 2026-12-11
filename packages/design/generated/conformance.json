@@ -188,10 +188,10 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "stale",
-          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › button_reaches_the_golden_cells",
-          "commit": "9cf8f30",
-          "values": 19680
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "359855c",
+          "values": 22770
         },
         "outcomes": {
           "action-fires-once": "untested",
