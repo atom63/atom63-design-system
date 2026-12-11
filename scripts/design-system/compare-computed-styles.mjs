@@ -288,7 +288,7 @@ const COMPONENTS = {
      */
     cases(lists) {
       const list = []
-      for (const group of [null, 'default', 'pills', 'ghost']) {
+      for (const group of [null, 'segmented', 'pills', 'ghost']) {
         for (const tone of lists.tones)
           for (const on of [false, true])
             for (const state of ['rest', 'hover', 'pressed', 'focus-visible', 'disabled'])
@@ -705,6 +705,618 @@ const COMPONENTS = {
               mode,
               brand,
             })
+      return out
+    },
+  },
+  textarea: {
+    contract: 'packages/ui-foundation/contracts/components/textarea.json',
+    markup({ variant, size, invalid, disabled, unstyled, flat }) {
+      const marks = [
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        invalid === 'box' ? 'data-invalid=""' : '',
+        disabled ? 'data-disabled=""' : '',
+        unstyled ? 'data-unstyled=""' : '',
+        flat ? 'data-shadow="false"' : '',
+      ]
+      return `<div class="a63-Textarea" data-slot="textarea-control" ${marks.filter(Boolean).join(' ')}><textarea class="a63-Textarea-field" data-slot="textarea" aria-label="Notes" placeholder="Write a note" ${invalid === 'field' ? 'aria-invalid="true"' : ''} ${disabled ? 'disabled' : ''}></textarea></div>`
+    },
+    parts: [
+      ['.a63-Textarea', null],
+      ['.a63-Textarea-field', null],
+      ['.a63-Textarea-field', '::placeholder'],
+    ],
+    target: '.a63-Textarea',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus-within'],
+      'hover-focus': ['hover', 'focus-within'],
+    },
+    /**
+     * In the default look: every variant and size, valid and invalid (marked on the box or by
+     * aria-invalid on the field), at rest, hovered, focused, hovered while focused; disabled;
+     * unstyled; without its shadow; under reduced motion. In every other look: each variant
+     * valid and invalid in every state.
+     */
+    cases(lists) {
+      const states = ['rest', 'hover', 'focus-visible', 'hover-focus']
+      const full = []
+      for (const variant of lists.variants.values)
+        for (const size of lists.sizes) {
+          for (const invalid of [null, 'box', 'field'])
+            for (const state of states) full.push({ variant, size, invalid, state })
+          full.push({ variant, size, disabled: true, state: 'rest' })
+          full.push({ variant, size, unstyled: true, state: 'rest' })
+          full.push({ variant, size, unstyled: true, disabled: true, state: 'rest' })
+          full.push({ variant, size, flat: true, state: 'rest' })
+        }
+      full.push({ variant: 'default', size: 'md', state: 'focus-visible', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants.values)
+            for (const invalid of [null, 'box'])
+              for (const state of states)
+                out.push({ variant, size: 'md', invalid, state, theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
+  'alert-dialog': {
+    contract: 'packages/ui-foundation/contracts/components/alert-dialog.json',
+    markup({ variant, size, footer, motion, stick }) {
+      const motionAttribute = motion ? `data-${motion}-style=""` : ''
+      return `<div class="a63-AlertDialog-backdrop" data-slot="alert-dialog-backdrop" ${motionAttribute}></div><div class="a63-AlertDialog-viewport" data-slot="alert-dialog-viewport" ${stick ? 'data-stick-bottom=""' : ''}><div class="a63-AlertDialog-popup" data-slot="alert-dialog-popup" role="alertdialog" data-variant="${variant}" data-size="${size}" ${stick ? 'data-stick-bottom=""' : ''} ${motionAttribute}><div class="a63-AlertDialog-header" data-slot="alert-dialog-header"><div class="a63-AlertDialog-media" data-slot="alert-dialog-media"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/></svg></div><h2 class="a63-AlertDialog-title" data-slot="alert-dialog-title">Delete file?</h2><p class="a63-AlertDialog-description" data-slot="alert-dialog-description">This cannot be undone.</p></div><div class="a63-AlertDialog-footer" data-slot="alert-dialog-footer" data-variant="${footer}"><button type="button" data-slot="alert-dialog-cancel">Cancel</button><button type="button" data-slot="alert-dialog-action">Delete</button></div></div></div>`
+    },
+    parts: [
+      ['.a63-AlertDialog-backdrop', null],
+      ['.a63-AlertDialog-viewport', null],
+      ['.a63-AlertDialog-popup', null],
+      ['.a63-AlertDialog-header', null],
+      ['.a63-AlertDialog-media', null],
+      ['.a63-AlertDialog-media svg', null],
+      ['.a63-AlertDialog-title', null],
+      ['.a63-AlertDialog-description', null],
+      ['.a63-AlertDialog-footer', null],
+      ['.a63-AlertDialog-footer > button', null],
+    ],
+    forced: {},
+    /**
+     * In the default look: every variant, size and footer at rest, entering and leaving, and as a
+     * phone's bottom sheet and centred; under forced colours and reduced motion. In every other
+     * look: every variant and footer at rest.
+     */
+    cases(lists) {
+      const full = []
+      for (const variant of lists.variants.values)
+        for (const size of lists.sizes.values)
+          for (const footer of lists.footerVariants) {
+            for (const motion of [null, 'starting', 'ending'])
+              full.push({ variant, size, footer, motion, state: 'rest' })
+            for (const stick of [false, true])
+              full.push({ variant, size, footer, stick, state: 'rest', media: 'phone' })
+            full.push({
+              variant,
+              size,
+              footer,
+              stick: true,
+              motion: 'ending',
+              state: 'rest',
+              media: 'phone',
+            })
+          }
+      full.push({
+        variant: 'error',
+        size: 'md',
+        footer: 'default',
+        state: 'rest',
+        media: 'forced-colors',
+      })
+      full.push({
+        variant: 'error',
+        size: 'md',
+        footer: 'default',
+        state: 'rest',
+        media: 'reduced-motion',
+      })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants.values)
+            for (const footer of lists.footerVariants)
+              out.push({ variant, size: 'md', footer, state: 'rest', theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
+  dialog: {
+    contract: 'packages/ui-foundation/contracts/components/dialog.json',
+    markup({ size, footer, close, panel, motion, stick }) {
+      const motionAttribute = motion ? `data-${motion}-style=""` : ''
+      const closeButton = close
+        ? '<button type="button" class="a63-Dialog-close-button" data-slot="dialog-close-button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
+        : ''
+      const body = panel
+        ? '<div class="a63-Dialog-panel" data-slot="dialog-panel" data-scroll-fade="">Body text.</div>'
+        : ''
+      return `<div class="a63-Dialog-backdrop" data-slot="dialog-backdrop" ${motionAttribute}></div><div class="a63-Dialog-viewport" data-slot="dialog-viewport" data-mobile-placement="${stick ? 'bottom' : 'center'}"><div class="a63-Dialog-popup" data-slot="dialog-popup" role="dialog" data-size="${size}" ${stick ? 'data-stick-bottom=""' : ''} ${motionAttribute}>${closeButton}<div class="a63-Dialog-header" data-slot="dialog-header"><h2 class="a63-Dialog-title" data-slot="dialog-title">Rename file</h2><p class="a63-Dialog-description" data-slot="dialog-description">Choose a new name.</p></div>${body}<div class="a63-Dialog-footer" data-slot="dialog-footer" data-variant="${footer}"><button type="button">Cancel</button><button type="button">Save</button></div></div></div>`
+    },
+    parts: [
+      ['.a63-Dialog-backdrop', null],
+      ['.a63-Dialog-viewport', null],
+      ['.a63-Dialog-popup', null],
+      ['.a63-Dialog-close-button', null],
+      ['.a63-Dialog-close-button', '::before'],
+      ['.a63-Dialog-close-button svg', null],
+      ['.a63-Dialog-header', null],
+      ['.a63-Dialog-title', null],
+      ['.a63-Dialog-description', null],
+      ['.a63-Dialog-panel', null],
+      ['.a63-Dialog-footer', null],
+      ['.a63-Dialog-footer > button', null],
+    ],
+    target: '.a63-Dialog-close-button',
+    forced: {
+      hover: ['hover'],
+      pressed: ['active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: every size and footer, with and without the close button and the
+     * panel, the close button in every state, entering and leaving; the same as a phone's bottom
+     * sheet and centred; under forced colours and reduced motion. In every other look: each size
+     * and footer at rest, and the close button's states.
+     */
+    cases(lists) {
+      const full = []
+      for (const size of lists.sizes.values)
+        for (const footer of lists.footerVariants)
+          for (const close of [false, true])
+            for (const panel of [false, true]) {
+              full.push({ size, footer, close, panel, state: 'rest' })
+              for (const motion of ['starting', 'ending'])
+                full.push({ size, footer, close, panel, motion, state: 'rest' })
+              if (close)
+                for (const state of ['hover', 'pressed', 'focus-visible'])
+                  full.push({ size, footer, close, panel, state })
+              for (const stick of [false, true])
+                full.push({ size, footer, close, panel, stick, state: 'rest', media: 'phone' })
+              full.push({
+                size,
+                footer,
+                close,
+                panel,
+                stick: true,
+                motion: 'starting',
+                state: 'rest',
+                media: 'phone',
+              })
+            }
+      full.push({
+        size: 'md',
+        footer: 'default',
+        close: true,
+        panel: true,
+        state: 'rest',
+        media: 'forced-colors',
+      })
+      full.push({
+        size: 'md',
+        footer: 'default',
+        close: true,
+        panel: true,
+        state: 'hover',
+        media: 'reduced-motion',
+      })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const size of lists.sizes.values)
+            for (const footer of lists.footerVariants)
+              out.push({
+                size,
+                footer,
+                close: true,
+                panel: true,
+                state: 'rest',
+                theme,
+                mode,
+                brand: 'blue',
+              })
+          for (const state of ['hover', 'pressed', 'focus-visible'])
+            out.push({
+              size: 'md',
+              footer: 'default',
+              close: true,
+              panel: false,
+              state,
+              theme,
+              mode,
+              brand: 'blue',
+            })
+        }
+      return out
+    },
+  },
+  card: {
+    contract: 'packages/ui-foundation/contracts/components/card.json',
+    markup({
+      variant,
+      padding,
+      header,
+      content,
+      footer,
+      labelTone,
+      titleSize,
+      clamp,
+      linked,
+      wide,
+      cursor,
+      pressed,
+    }) {
+      const svg =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const sm = wide ? ` data-padding-sm="${wide}"` : ''
+      const card = `<div class="a63-Card" data-slot="card" data-variant="${variant}" data-padding="${padding}" ${linked ? '' : 'tabindex="0" data-compare-target=""'} ${cursor ? 'data-cursor-active=""' : ''} ${pressed ? 'data-pressed=""' : ''}><div class="a63-Card-header" data-slot="card-header" data-padding="${header}"><span class="a63-Card-label" data-slot="card-label" data-tone="${labelTone}">Case study</span><div class="a63-Card-action" data-slot="card-action">${svg}</div></div><div class="a63-Card-media" data-slot="card-media" data-hover-scale="" style="aspect-ratio: 16 / 9"><div class="a63-Card-media-overlay" data-slot="card-media-overlay"><div class="a63-Card-media-overlay-image" data-slot="card-media-overlay-image"></div><div class="a63-Card-media-overlay-scrim" data-slot="card-media-overlay-scrim"></div><div class="a63-Card-media-overlay-top-end" data-slot="card-media-overlay-top-end">${svg}</div><div class="a63-Card-media-overlay-bottom" data-slot="card-media-overlay-bottom">Bottom</div></div></div><div class="a63-Card-content" data-slot="card-content" data-padding="${content}"${sm}><h3 class="a63-Card-title" data-slot="card-title" data-size="${titleSize}" ${clamp ? `data-line-clamp="${clamp}"` : ''}>Spatial audio for a small room</h3><p class="a63-Card-description" data-slot="card-description" ${clamp ? `data-line-clamp="${clamp}"` : ''}>A study of sound in space.</p><div class="a63-Card-tags" data-slot="card-tags"><span>Audio</span></div></div><div class="a63-Card-footer" data-slot="card-footer" data-padding="${footer}"${sm}>Footer</div><span class="a63-Card-cursor-label" data-slot="card-cursor-label">${svg}Open</span></div>`
+      const box = wide ? 'inline-size: 30rem' : 'inline-size: 18rem'
+      return `<div style="${box}">${linked ? `<a class="a63-CardLink" data-slot="card-link" href="#" data-compare-target="">${card}</a>` : card}</div>`
+    },
+    parts: [
+      ['.a63-CardLink', null],
+      ['.a63-Card', null],
+      ['.a63-Card', '::before'],
+      ['.a63-Card-header', null],
+      ['.a63-Card-label', null],
+      ['.a63-Card-action', null],
+      ['.a63-Card-media', null],
+      ['.a63-Card-media-overlay', null],
+      ['.a63-Card-media-overlay-image', null],
+      ['.a63-Card-media-overlay-scrim', null],
+      ['.a63-Card-media-overlay-top-end', null],
+      ['.a63-Card-media-overlay-bottom', null],
+      ['.a63-Card-content', null],
+      ['.a63-Card-title', null],
+      ['.a63-Card-description', null],
+      ['.a63-Card-tags', null],
+      ['.a63-Card-footer', null],
+      ['.a63-Card-cursor-label', null],
+      ['.a63-Card-cursor-label svg', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+      pressed: ['active'],
+    },
+    /**
+     * In the default look: every variant and padding at rest, hovered, focused and pressed, inside
+     * a link and not; the pointer label; every header, content and footer padding, narrow and wide
+     * (its sm step); each label tone, title size and line clamp; under reduced motion. In every
+     * other look: each variant in every state.
+     */
+    cases(lists) {
+      const base = {
+        variant: 'default',
+        padding: 'md',
+        header: 'md',
+        content: 'md',
+        footer: 'md',
+        labelTone: 'neutral',
+        titleSize: 'md',
+        state: 'rest',
+      }
+      const states = ['rest', 'hover', 'focus-visible', 'pressed']
+      const full = []
+      for (const variant of lists.variants) {
+        for (const padding of lists.paddings)
+          for (const state of states) full.push({ ...base, variant, padding, state })
+        for (const state of states) full.push({ ...base, variant, linked: true, state })
+        full.push({ ...base, variant, cursor: true, state: 'hover' })
+        full.push({ ...base, variant, pressed: true })
+      }
+      for (const header of lists.paddings) full.push({ ...base, header })
+      for (const step of lists.contentPaddings) {
+        full.push({ ...base, content: step, footer: step })
+        full.push({ ...base, wide: step })
+        full.push({ ...base, content: step, footer: step, wide: step === 'none' ? 'lg' : 'none' })
+      }
+      for (const labelTone of lists.labelTones)
+        for (const titleSize of lists.titleSizes) full.push({ ...base, labelTone, titleSize })
+      for (const clamp of lists.lineClamps) full.push({ ...base, clamp })
+      full.push({ ...base, variant: 'interactive', state: 'hover', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants)
+            for (const state of states)
+              out.push({ ...base, variant, state, theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
+  item: {
+    contract: 'packages/ui-foundation/contracts/components/item.json',
+    markup({
+      variant,
+      size,
+      tone,
+      mark,
+      lockup,
+      aspect,
+      hue,
+      groupVariant,
+      surface,
+      stretched,
+      context,
+      disabled,
+    }) {
+      const svg =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const mediaPart =
+        lockup === 'image'
+          ? `<div class="a63-ItemMedia" data-slot="item-media" data-variant="image" data-aspect="${aspect}"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" /></div>`
+          : `<div class="a63-ItemMedia" data-slot="item-media" data-variant="${lockup}" data-aspect="square" ${hue ? `data-hue="${hue}"` : ''}>${svg}</div>`
+      const marks = [
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        `data-tone="${tone}"`,
+        mark === 'selected' ? 'data-selected=""' : '',
+        mark === 'current' ? 'aria-current="page"' : '',
+        disabled ? 'data-disabled="" aria-disabled="true"' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const title = stretched
+        ? '<a class="a63-ItemTitle" data-slot="item-title" href="#" data-compare-target="">Notifications</a>'
+        : '<div class="a63-ItemTitle" data-slot="item-title">Notifications</div>'
+      const row = (target, label) =>
+        `<${stretched ? 'div' : 'button type="button"'} class="a63-Item" data-slot="item" ${marks} ${target && !stretched ? 'data-compare-target=""' : ''}><div class="a63-ItemHeader" data-slot="item-header">Header</div>${mediaPart}<div class="a63-ItemContent" data-slot="item-content">${target ? title : `<div class="a63-ItemTitle" data-slot="item-title">${label}</div>`}<span class="a63-ItemMeta" data-slot="item-meta">3</span><p class="a63-ItemDescription" data-slot="item-description">Alerts and sounds. <a href="#">Settings</a></p></div><div class="a63-ItemActions" data-slot="item-actions">${svg}</div><div class="a63-ItemFooter" data-slot="item-footer">Footer</div></${stretched ? 'div' : 'button'}>`
+      const group = `<div class="a63-ItemGroupLabel" data-slot="item-group-label">Account</div><div class="a63-ItemGroup" data-slot="item-group" data-variant="${groupVariant}" data-surface="${surface}" role="list">${row(true)}${groupVariant === 'inset' ? '' : '<div class="a63-ItemSeparator" data-slot="item-separator" role="separator"></div>'}${row(false, 'Sounds')}</div><p class="a63-ItemGroupDescription" data-slot="item-group-description">Shown to you only.</p>`
+      if (context === 'sidebar') return `<div data-slot="sidebar">${group}</div>`
+      if (context === 'menu') return `<div data-slot="dropdown-menu-content">${group}</div>`
+      return group
+    },
+    parts: [
+      ['.a63-ItemGroupLabel', null],
+      ['.a63-ItemGroup', null],
+      ['.a63-ItemGroupDescription', null],
+      ['.a63-ItemSeparator', null],
+      ['.a63-Item', null],
+      ['.a63-Item + .a63-Item, .a63-ItemSeparator + .a63-Item', null],
+      ['.a63-Item + .a63-Item, .a63-ItemSeparator + .a63-Item', '::before'],
+      ['.a63-ItemHeader', null],
+      ['.a63-ItemMedia', null],
+      ['.a63-ItemMedia svg, .a63-ItemMedia img', null],
+      ['.a63-ItemContent', null],
+      ['.a63-ItemTitle', null],
+      ['.a63-ItemTitle', '::after'],
+      ['.a63-ItemMeta', null],
+      ['.a63-ItemDescription', null],
+      ['.a63-ItemDescription a', null],
+      ['.a63-ItemActions', null],
+      ['.a63-ItemActions svg', null],
+      ['.a63-ItemFooter', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: every variant, size and tone, at rest, hovered, focused, selected and
+     * current; disabled; every media variant (each image aspect, an icon tile in two hues); every
+     * group variant and surface; a stretched title link; in a sidebar and a menu; under forced
+     * colours. In every other look: each variant and tone in every state, and an inset group.
+     */
+    cases(lists) {
+      const base = {
+        variant: 'default',
+        size: 'md',
+        tone: 'neutral',
+        mark: null,
+        lockup: 'icon',
+        aspect: 'square',
+        hue: null,
+        groupVariant: 'default',
+        surface: 'card',
+        state: 'rest',
+      }
+      const states = [
+        { state: 'rest' },
+        { state: 'hover' },
+        { state: 'focus-visible' },
+        { mark: 'selected' },
+        { mark: 'current' },
+        { mark: 'selected', state: 'hover' },
+      ]
+      const full = []
+      for (const variant of lists.variants)
+        for (const size of lists.sizes.values)
+          for (const tone of lists.tones) {
+            for (const s of states) full.push({ ...base, variant, size, tone, ...s })
+            full.push({ ...base, variant, size, tone, disabled: true, state: 'hover' })
+          }
+      for (const size of lists.sizes.values) {
+        for (const aspect of lists.mediaAspects)
+          full.push({ ...base, size, lockup: 'image', aspect })
+        full.push({ ...base, size, lockup: 'default' })
+        for (const hue of ['red', 'neutral']) full.push({ ...base, size, hue })
+        for (const groupVariant of lists.groupVariants)
+          for (const surface of lists.groupSurfaces)
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              full.push({ ...base, size, groupVariant, surface, state })
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          full.push({ ...base, size, stretched: true, state })
+        full.push({ ...base, size, stretched: true, mark: 'selected', state: 'hover' })
+        full.push({ ...base, size, stretched: true, groupVariant: 'inset', state: 'focus-visible' })
+        for (const tone of ['neutral', 'accent'])
+          for (const mark of ['selected', 'current'])
+            full.push({ ...base, size, tone, mark, context: 'sidebar' })
+        full.push({ ...base, size, context: 'menu' })
+      }
+      for (const groupVariant of lists.groupVariants)
+        full.push({ ...base, groupVariant, mark: 'selected', media: 'forced-colors' })
+      full.push({ ...base, state: 'hover', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants)
+            for (const tone of lists.tones)
+              for (const s of states)
+                out.push({ ...base, variant, tone, ...s, theme, mode, brand: 'blue' })
+          for (const surface of lists.groupSurfaces)
+            out.push({
+              ...base,
+              groupVariant: 'inset',
+              surface,
+              state: 'hover',
+              theme,
+              mode,
+              brand: 'blue',
+            })
+          out.push({ ...base, hue: 'red', theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
+  avatar: {
+    contract: 'packages/ui-foundation/contracts/components/avatar.json',
+    markup({ size, shape, ring, hue, image, groupSize }) {
+      const glyph =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>'
+      const attrs = [
+        'class="a63-Avatar"',
+        'data-slot="avatar"',
+        `data-size="${size}"`,
+        `data-shape="${shape}"`,
+        ring ? `data-ring="${ring}"` : '',
+        hue ? `data-hue="${hue}"` : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const face = image
+        ? '<img class="a63-Avatar-image" data-slot="avatar-image" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">'
+        : '<span class="a63-Avatar-fallback" data-slot="avatar-fallback">YZ</span>'
+      const badge = `<span class="a63-Avatar-badge" data-slot="avatar-badge">${glyph}<span class="a63-Avatar-sr-only">Online</span></span>`
+      const icon = `<span ${attrs}><span class="a63-Avatar-fallback" data-slot="avatar-fallback">${glyph}</span></span>`
+      const sized = groupSize ? ` data-size="${groupSize}"` : ''
+      return `<div><span ${attrs} data-compare-target="">${face}${badge}</span>${icon}<div class="a63-Avatar-group" data-slot="avatar-group"><span class="a63-Avatar" data-slot="avatar"${sized}><span class="a63-Avatar-fallback" data-slot="avatar-fallback">AB</span></span><div class="a63-Avatar-group-count" data-slot="avatar-group-count">+3</div><div class="a63-Avatar-group-count" data-slot="avatar-group-count">${glyph}</div></div></div>`
+    },
+    parts: [
+      ['[data-compare-target]', null],
+      ['[data-compare-target]', '::before'],
+      ['[data-compare-target]', '::after'],
+      ['[data-compare-target] .a63-Avatar-fallback', null],
+      ['[data-compare-target] .a63-Avatar-image', null],
+      ['[data-compare-target] .a63-Avatar-badge', null],
+      ['[data-compare-target] .a63-Avatar-badge svg', null],
+      ['[data-compare-target] + .a63-Avatar .a63-Avatar-fallback svg', null],
+      ['.a63-Avatar-group > .a63-Avatar', null],
+      ['.a63-Avatar-group-count', null],
+      ['.a63-Avatar-group-count:last-child svg', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {},
+    /** Every size and shape, every ring and hue, a picture, and a group beside each size; in every look; under forced colours. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes.values)
+        for (const shape of lists.shapes) {
+          list.push({ size, shape, state: 'rest' })
+          list.push({ size, shape, image: true, state: 'rest' })
+          list.push({ size, shape, groupSize: size, state: 'rest' })
+          for (const ring of lists.rings) list.push({ size, shape, ring, state: 'rest' })
+        }
+      for (const hue of lists.hues) list.push({ size: 'md', shape: 'circle', hue, state: 'rest' })
+      list.push({ size: 'xs', shape: 'square', hue: 'blue', ring: 'unseen', state: 'rest' })
+      const out = []
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      out.push({
+        size: 'md',
+        shape: 'circle',
+        ring: 'seen',
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
+  carousel: {
+    contract: 'packages/ui-foundation/contracts/components/carousel.json',
+    markup({ shape, tone, orientation, on, state, current, cursor }) {
+      const target = 'data-compare-target=""'
+      const nav = direction =>
+        `<button type="button" class="a63-Carousel-nav" data-slot="carousel-${direction === 'prev' ? 'previous' : 'next'}" data-direction="${direction}" data-orientation="${orientation}" ${on === direction ? target : ''} ${on === direction && state === 'disabled' ? 'disabled' : ''}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4 6 8l4 4"/></svg><span class="a63-Carousel-sr-only">Slide</span></button>`
+      const dot = index =>
+        `<button type="button" class="a63-Carousel-dot" aria-label="Slide ${index + 1}" ${index === 1 && current ? 'aria-current="true"' : ''} ${index === 1 && on === 'dot' ? target : ''}></button>`
+      const item = `<div class="a63-Carousel-item" data-slot="carousel-item" data-orientation="${orientation}" role="group">Slide</div>`
+      return `<div class="a63-Carousel${cursor ? ' a63-Carousel--cursor-indicator a63-Carousel--cursor-hidden' : ''}" data-slot="carousel" data-orientation="${orientation}" role="region"><div class="a63-Carousel-viewport" data-slot="carousel-content"><div class="a63-Carousel-track" data-orientation="${orientation}">${item}${item}</div></div>${nav('prev')}${nav('next')}${cursor ? '<div class="a63-Carousel-cursor" data-side="next"><svg class="a63-Carousel-cursor-icon" viewBox="0 0 16 16" aria-hidden="true"></svg></div>' : ''}<div class="a63-Carousel-dots" data-slot="carousel-dots" data-orientation="${orientation}" data-shape="${shape}" data-tone="${tone}">${dot(0)}${dot(1)}${dot(2)}</div></div>`
+    },
+    parts: [
+      ['.a63-Carousel', null],
+      ['.a63-Carousel-track', null],
+      ['.a63-Carousel-item', null],
+      ['.a63-Carousel-nav[data-direction="prev"]', null],
+      ['.a63-Carousel-nav[data-direction="next"]', null],
+      ['.a63-Carousel-cursor', null],
+      ['.a63-Carousel-cursor-icon', null],
+      ['.a63-Carousel-dots', null],
+      ['.a63-Carousel-dot:nth-child(2)', null],
+      ['.a63-Carousel-dot:nth-child(2)', '::before'],
+      ['.a63-Carousel-dot:nth-child(1)', '::before'],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /**
+     * Each button in every state and each dot shape, tone and orientation with its middle dot
+     * current or not, at rest and focused; the pointer label; under reduced motion and forced
+     * colours; in every look.
+     */
+    cases(lists) {
+      const list = []
+      for (const orientation of lists.orientations) {
+        for (const on of ['prev', 'next'])
+          for (const state of ['rest', 'hover', 'focus-visible', 'disabled'])
+            list.push({ shape: 'dot', tone: 'neutral', orientation, on, state, current: true })
+        for (const shape of lists.dotShapes.values)
+          for (const tone of lists.dotTones.values)
+            for (const current of [false, true])
+              for (const state of ['rest', 'focus-visible'])
+                list.push({ shape, tone, orientation, on: 'dot', state, current })
+      }
+      list.push({
+        shape: 'dot',
+        tone: 'neutral',
+        orientation: 'horizontal',
+        on: 'dot',
+        state: 'rest',
+        current: true,
+        cursor: true,
+      })
+      const out = []
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      const plain = { theme: 'default', mode: 'light', brand: 'blue' }
+      for (const media of ['reduced-motion', 'forced-colors'])
+        out.push({
+          shape: 'pill',
+          tone: 'accent',
+          orientation: 'horizontal',
+          on: 'prev',
+          state: 'hover',
+          current: true,
+          media,
+          ...plain,
+        })
       return out
     },
   },
@@ -1292,10 +1904,14 @@ function page(root, component, cases) {
 </style></head><body>${rows.join('\n')}</body></html>`
 }
 
-/** The media a case's `media` names, emulated for the whole page it is drawn on. */
+/**
+ * The media a case's `media` names, emulated for the whole page it is drawn on; `phone` draws the
+ * page in a phone-wide viewport instead.
+ */
 const MEDIA = {
   'reduced-motion': { reducedMotion: 'reduce' },
   'forced-colors': { forcedColors: 'active' },
+  phone: { viewport: { width: 390, height: 844 } },
 }
 
 /** Measures every case, each group of cases with the same `media` on a page of its own. */
@@ -1319,9 +1935,10 @@ async function measure(browser, root, component, cases, media) {
   const dir = mkdtempSync(path.join(tmpdir(), 'a63-computed-'))
   const file = path.join(dir, 'index.html')
   writeFileSync(file, page(root, component, cases))
-  const context = await browser.newContext({ viewport: { width: 1200, height: 900 } })
+  const { viewport = { width: 1200, height: 900 }, ...emulated } = media ? MEDIA[media] : {}
+  const context = await browser.newContext({ viewport })
   const tab = await context.newPage()
-  if (media) await tab.emulateMedia(MEDIA[media])
+  if (Object.keys(emulated).length > 0) await tab.emulateMedia(emulated)
   await tab.goto(`file://${file}`, { waitUntil: 'load' })
   await tab.evaluate(async () => {
     await document.fonts.ready

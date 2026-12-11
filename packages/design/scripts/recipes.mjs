@@ -60,6 +60,22 @@ export function axisValues(lists, axis, recipe) {
 const RECIPE_MARK = '/* @recipe: the generated recipe rules go here. */'
 
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
+
+const contractsDir = 'packages/ui-foundation/contracts/components'
+/**
+ * A component contract's lists, with the lists its contract takes from another component's
+ * contract by `$ref` (ToggleGroup's tones are Toggle's) resolved beside its own.
+ */
+export function contractLists(component) {
+  const { lists = {}, contract = {} } = readJson(`${contractsDir}/${component}.json`)
+  const borrowed = {}
+  for (const [name, value] of Object.entries(contract)) {
+    const match = /^\.\/([\w-]+)\.json#\/lists\/([\w-]+)$/.exec(value?.$ref ?? '')
+    if (match && !(name in lists))
+      borrowed[name] = readJson(`${contractsDir}/${match[1]}.json`).lists[match[2]]
+  }
+  return { ...borrowed, ...lists }
+}
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
 
 /** `{a.b-c}` → `var(--a-b-c)`, the way the token build prints a reference. */
@@ -76,9 +92,8 @@ export function recipeProblems(recipe, file) {
       ({ instancePath, message }) => `${file}: ${message} at ${instancePath || '/'}`
     )
   const problems = []
-  const { lists: contract, contract: defaults } = readJson(
-    `packages/ui-foundation/contracts/components/${recipe.component}.json`
-  )
+  const { contract: defaults } = readJson(`${contractsDir}/${recipe.component}.json`)
+  const contract = contractLists(recipe.component)
   const listed = contract.states ?? []
   const states = new Set([
     ...(Array.isArray(listed) ? listed : listed.values),
@@ -89,7 +104,14 @@ export function recipeProblems(recipe, file) {
       problems.push(
         `${file}: axis "${axis}" has no ${contractList(axis, recipe)} list in its contract`
       )
-    if (axisDefault(recipe, defaults, axis) === undefined)
+    if (recipe.optionalAxes?.includes(axis)) {
+      if (!recipe.axes.includes(axis))
+        problems.push(`${file}: optional axis "${axis}" is not one of the recipe's axes`)
+      if (axisDefault(recipe, defaults, axis) !== undefined)
+        problems.push(
+          `${file}: optional axis "${axis}" has a default; an unset axis is its default`
+        )
+    } else if (axisDefault(recipe, defaults, axis) === undefined)
       problems.push(
         `${file}: axis "${axis}" has no ${contractDefault(axis)} in its contract or default in axisDefaults`
       )
@@ -116,6 +138,34 @@ export function recipeProblems(recipe, file) {
         problems.push(`${at}: ${name} does not survive printing; write it as parse() would`)
   })
   return problems
+}
+
+/**
+ * Where a state is drawn for a rule on `rulePart`: a list of selectors on the root; one
+ * `{ part, selectors, media }`; or a list of those, one per part, for a state that shows on
+ * several elements (a Dialog's popup and its backdrop both enter). From a list, a rule takes the
+ * entry of its own part, else of the nearest part it sits in, else the root's.
+ */
+export function stateEntry(state, rulePart, binding) {
+  const entry = binding.states[state]
+  if (!entry) throw new Error(`${binding.file}: no selector for state "${state}"`)
+  if (!Array.isArray(entry)) return { part: 'root', ...entry }
+  if (entry.every(item => typeof item === 'string')) return { part: 'root', selectors: entry }
+  const entries = entry.map(item => ({ part: 'root', ...item }))
+  // The rule's own part, then each part it sits in (a Carousel dot's mark is inside the dot).
+  const around = [rulePart]
+  for (let name = rulePart; name && name !== 'root';) {
+    const part = binding.parts[name]
+    name = typeof part === 'string' ? 'root' : part?.at !== undefined ? null : part?.in
+    if (name) around.push(name)
+  }
+  if (!around.includes('root')) around.push('root')
+  const own = around.map(name => entries.find(item => item.part === name)).find(Boolean)
+  if (!own)
+    throw new Error(
+      `${binding.file}: state "${state}" is drawn on no part a rule on "${rulePart}" can test`
+    )
+  return own
 }
 
 /**
@@ -160,11 +210,7 @@ export function selectorOf(rule, binding) {
     if (!entry) throw new Error(`${binding.file}: no attribute for axis "${axis}"`)
     return typeof entry === 'string' ? { part: 'root', attribute: entry } : entry
   }
-  const stateOf = state => {
-    const entry = binding.states[state]
-    if (!entry) throw new Error(`${binding.file}: no selector for state "${state}"`)
-    return Array.isArray(entry) ? { part: 'root', selectors: entry } : { part: 'root', ...entry }
-  }
+  const stateOf = state => stateEntry(state, rulePart, binding)
   for (const axis of axesOf(rule)) axisOf(axis)
   // In the binding's axis order, so a selector reads the same whatever order the rule names them.
   for (const axis of Object.keys(binding.axes)) {
@@ -240,10 +286,7 @@ function ruleCss(rule, binding) {
  */
 export function mediaOf(rule, binding) {
   const queries = new Set(
-    asList(rule.when.state).map(state => {
-      const entry = binding.states[state]
-      return Array.isArray(entry) ? undefined : entry?.media
-    })
+    asList(rule.when.state).map(state => stateEntry(state, rule.part ?? 'root', binding).media)
   )
   if (queries.size > 1)
     throw new Error(`${binding.file}: the states of one rule are drawn under different media`)

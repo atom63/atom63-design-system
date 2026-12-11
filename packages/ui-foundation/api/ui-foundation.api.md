@@ -240,7 +240,7 @@ export const alertDialogContract: {
     footerVariants: readonly ["default", "bare"];
     sizes: readonly ["md", "sm"];
     slots: readonly ["alert-dialog-portal", "alert-dialog-trigger", "alert-dialog-backdrop", "alert-dialog-viewport", "alert-dialog-popup", "alert-dialog-header", "alert-dialog-footer", "alert-dialog-media", "alert-dialog-title", "alert-dialog-description", "alert-dialog-close", "alert-dialog-action", "alert-dialog-cancel"];
-    states: readonly ["closed", "open"];
+    states: readonly ["closed", "open", "starting", "ending"];
     variants: readonly ["default", "error", "info", "success", "warning"];
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
@@ -278,7 +278,7 @@ export const alertDialogSlots: readonly ["alert-dialog-portal", "alert-dialog-tr
 export type AlertDialogState = (typeof alertDialogStates)[number];
 
 // @public (undocumented)
-export const alertDialogStates: readonly ["closed", "open"];
+export const alertDialogStates: readonly ["closed", "open", "starting", "ending"];
 
 // @public (undocumented)
 export type AlertDialogVariant = (typeof alertDialogVariants)[number];
@@ -1241,7 +1241,7 @@ export const carouselContract: {
     defaultDotTone: "neutral";
     dotTones: readonly ["neutral", "accent", "on-media"];
     slots: readonly ["carousel", "carousel-content", "carousel-item", "carousel-previous", "carousel-next", "carousel-cursor", "carousel-dots", "carousel-dot"];
-    states: readonly ["rest", "hover", "focus-visible", "disabled", "cursor-active", "can-scroll"];
+    states: readonly ["rest", "hover", "focus-visible", "disabled", "current", "cursor-active", "can-scroll"];
     visualArchetypes: readonly ["surface", "overlay", "action"];
 };
 
@@ -1273,7 +1273,7 @@ export const carouselSlots: readonly ["carousel", "carousel-content", "carousel-
 export type CarouselState = (typeof carouselStates)[number];
 
 // @public (undocumented)
-export const carouselStates: readonly ["rest", "hover", "focus-visible", "disabled", "cursor-active", "can-scroll"];
+export const carouselStates: readonly ["rest", "hover", "focus-visible", "disabled", "current", "cursor-active", "can-scroll"];
 
 // @public (undocumented)
 export type CarouselVisualArchetype = (typeof carouselVisualArchetypes)[number];
@@ -2567,7 +2567,7 @@ export const dialogContract: {
     mobilePlacements: readonly ["bottom", "center"];
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["dialog-portal", "dialog-trigger", "dialog-backdrop", "dialog-viewport", "dialog-popup", "dialog-close", "dialog-close-button", "dialog-header", "dialog-title", "dialog-description", "dialog-panel", "dialog-footer"];
-    states: readonly ["closed", "open", "starting", "ending", "focus-visible"];
+    states: readonly ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"];
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
 
@@ -2610,7 +2610,7 @@ export const dialogSlots: readonly ["dialog-portal", "dialog-trigger", "dialog-b
 export type DialogState = (typeof dialogStates)[number];
 
 // @public (undocumented)
-export const dialogStates: readonly ["closed", "open", "starting", "ending", "focus-visible"];
+export const dialogStates: readonly ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"];
 
 // @public (undocumented)
 export type DialogVisualArchetype = (typeof dialogVisualArchetypes)[number];

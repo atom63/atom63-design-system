@@ -1,0 +1,39 @@
+{
+  "$comment": "How the web renderer draws Carousel's recipe (packages/design/components/carousel/recipe.json): the root class, each part's selector (the page dots are an element of their own, each mark the ::before of its dot), the attribute of each axis (the dots carry their shape, tone and orientation), the selectors of each state (on the part that has it), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write carousel.css.",
+  "recipe": "packages/design/components/carousel/recipe.json",
+  "native": "carousel.native.css",
+  "output": "carousel.css",
+  "root": ".a63-Carousel",
+  "slotPrefix": "--carousel-",
+  "parts": {
+    "root": "",
+    "previous": " .a63-Carousel-nav[data-direction='prev']",
+    "next": " .a63-Carousel-nav[data-direction='next']",
+    "cursor": " .a63-Carousel-cursor",
+    "dots": { "at": ".a63-Carousel-dots" },
+    "dot": { "in": "dots", "selector": " .a63-Carousel-dot" },
+    "mark": { "in": "dot", "selector": "::before" }
+  },
+  "axes": {
+    "dotShape": { "part": "dots", "attribute": "data-shape" },
+    "dotTone": { "part": "dots", "attribute": "data-tone" },
+    "orientation": { "part": "dots", "attribute": "data-orientation" }
+  },
+  "states": {
+    "cursor-active": [".a63-Carousel--cursor-hidden"],
+    "hover": [
+      { "part": "previous", "selectors": [":where(:not(:disabled)):hover"] },
+      { "part": "next", "selectors": [":where(:not(:disabled)):hover"] }
+    ],
+    "focus-visible": [
+      { "part": "previous", "selectors": [":focus-visible"] },
+      { "part": "next", "selectors": [":focus-visible"] },
+      { "part": "dot", "selectors": [":focus-visible"] }
+    ],
+    "disabled": [
+      { "part": "previous", "selectors": [":disabled"] },
+      { "part": "next", "selectors": [":disabled"] }
+    ],
+    "current": [{ "part": "dot", "selectors": ["[aria-current='true']"] }]
+  }
+}

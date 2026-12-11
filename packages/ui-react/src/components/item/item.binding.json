@@ -1,0 +1,51 @@
+{
+  "$comment": "How the web renderer draws Item's recipe (packages/design/components/item/recipe.json): the row as the root, each part's selector (a glyph is any icon in the row, the media's glyph an icon not sized by its caller, the group, its caption and note and the separator stand outside the row), the attribute of each axis (the media's and the group's axes go on those parts), the selectors of each state (hover and focus belong to a row rendered as a link or button, or to its stretched title link; a description link has its own hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write item.css.",
+  "recipe": "packages/design/components/item/recipe.json",
+  "native": "item.native.css",
+  "output": "item.css",
+  "root": ".a63-Item",
+  "slotPrefix": "--item-",
+  "parts": {
+    "root": "",
+    "glyph": " svg",
+    "media": " .a63-ItemMedia",
+    "media-glyph": { "in": "media", "selector": " svg:not([class*='size-'])" },
+    "content": " .a63-ItemContent",
+    "title": " .a63-ItemTitle",
+    "meta": " .a63-ItemMeta",
+    "description": " .a63-ItemDescription",
+    "description-link": { "in": "description", "selector": " a" },
+    "actions": " .a63-ItemActions",
+    "header": " .a63-ItemHeader",
+    "footer": " .a63-ItemFooter",
+    "group": { "at": ".a63-ItemGroup" },
+    "group-label": { "at": ".a63-ItemGroupLabel" },
+    "group-description": { "at": ".a63-ItemGroupDescription" },
+    "separator": { "at": ".a63-ItemSeparator" }
+  },
+  "axes": {
+    "variant": "data-variant",
+    "size": "data-size",
+    "tone": "data-tone",
+    "mediaVariant": { "part": "media", "attribute": "data-variant" },
+    "mediaAspect": { "part": "media", "attribute": "data-aspect" },
+    "mediaHue": { "part": "media", "attribute": "data-hue" },
+    "groupVariant": { "part": "group", "attribute": "data-variant" },
+    "groupSurface": { "part": "group", "attribute": "data-surface" }
+  },
+  "states": {
+    "hover": [
+      {
+        "part": "root",
+        "selectors": [
+          ":where(a, button, [role='button'], [role='link']):where(:not(:disabled, [aria-disabled='true'], [data-disabled])):hover",
+          ":has(:where(.a63-ItemTitle:is(a, button))):hover"
+        ]
+      },
+      { "part": "description-link", "selectors": [":hover"] }
+    ],
+    "focus-visible": [":focus-visible", ":has(:where(.a63-ItemTitle:is(a, button)):focus-visible)"],
+    "selected": ["[data-selected]:where(:not([data-selected='false']))"],
+    "current": ["[aria-current]:where(:not([aria-current='false']))"]
+  }
+}

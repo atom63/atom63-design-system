@@ -33,6 +33,12 @@
       "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
       "additionalProperties": { "type": "string", "minLength": 1 }
     },
+    "optionalAxes": {
+      "description": "Axes an instance may leave unset, so they have no default: unset is the default, and a rule that names one of their values holds only where the instance sets it (an Avatar's ring and hue). A cell id writes an unset axis as `-`.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" },
+      "uniqueItems": true
+    },
     "axisLists": {
       "description": "The contract list an axis takes its values from, where it is not the axis name plus `s`: a value a sub-part carries for itself from a list the component already has (a Tabs tab's own size takes `sizes`).",
       "type": "object",

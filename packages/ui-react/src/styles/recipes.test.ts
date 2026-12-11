@@ -224,7 +224,12 @@ describe('recipes.css cascade layering', () => {
 
     it.each(['filled', 'plain'])('textarea draws the %s variant as Input does', variant => {
       expect(readRecipe('input')).toContain(`.a63-Input[data-variant='${variant}']`)
-      expect(readRecipe('textarea')).toContain(`.a63-Textarea[data-variant='${variant}']`)
+      // Textarea's generated root keeps an unstyled box out of every variant.
+      expect(readRecipe('textarea')).toMatch(
+        new RegExp(
+          String.raw`\.a63-Textarea(?::not\(\[data-unstyled\]\))?\[data-variant='${variant}'\]`
+        )
+      )
     })
 
     it('never floors a rendered height ramp with the interaction target', () => {

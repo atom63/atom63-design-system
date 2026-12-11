@@ -1,0 +1,219 @@
+/*
+ * Dialog: what the recipe does not carry. The recipe (packages/design/components/dialog/
+ * recipe.json, printed below the marker) paints the popup, backdrop, close button, header, title,
+ * description, panel and footer; this file holds the layout, the viewport and stacking, the
+ * entrance and exit transitions and the popup's scale, the mobile sheet, the close button's
+ * target, the scroll fade and the reduced-motion state. Base UI sets data-starting-style /
+ * data-ending-style on the backdrop and popup.
+ */
+
+.a63-Dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-scrim, 500);
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    backdrop-filter var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Dialog-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-modal, 600);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto 3fr;
+  justify-items: center;
+  block-size: var(--a63-viewport-height, 100vh);
+  max-block-size: var(--a63-viewport-height, 100vh);
+  padding-block: max(var(--a63-space-4), var(--a63-safe-area-top, 0px))
+    max(var(--a63-space-4), var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
+  padding-inline: max(var(--a63-space-4), var(--a63-safe-area-left, 0px))
+    max(var(--a63-space-4), var(--a63-safe-area-right, 0px));
+}
+
+.a63-Dialog-popup {
+  position: relative;
+  grid-row-start: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-height: 100%;
+  min-height: 0;
+  transform-origin: center;
+  outline: none;
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+.a63-Dialog-popup[data-starting-style],
+.a63-Dialog-popup[data-ending-style] {
+  transform: scale(0.98);
+}
+
+/* ── Close button ──────────────────────────────────────────────────────── */
+.a63-Dialog-close-button {
+  position: absolute;
+  inset-inline-end: var(--a63-space-2);
+  top: var(--a63-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dialog-close-size);
+  height: var(--dialog-close-size);
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+/* Interaction floor without inflating the 32px glyph box, as Button does: 44px
+   on coarse pointers. The close button sits inside the popup's padding, so the
+   popup does not clip the pseudo. */
+.a63-Dialog-close-button::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+/* ── Header / footer / title / panel ───────────────────────────────────── */
+.a63-Dialog-header {
+  display: flex;
+  flex-direction: column;
+}
+.a63-Dialog-popup:has(.a63-Dialog-close-button) .a63-Dialog-header {
+  padding-inline-end: calc(var(--a63-space-4) + var(--dialog-close-size));
+}
+/* Collapse the header's bottom padding when a scrolling panel follows it
+   (prod in-[[data-slot=dialog-popup]:has([data-slot=dialog-panel])]:pb-3). */
+.a63-Dialog-popup:has(.a63-Dialog-panel) .a63-Dialog-header {
+  padding-bottom: var(--a63-space-3);
+}
+
+.a63-Dialog-footer {
+  display: flex;
+  flex-direction: column-reverse;
+}
+/* A bare footer sitting under a scrolling panel tightens its top padding
+   (prod bare-footer in-[…:has([data-slot=dialog-panel])]:pt-3). */
+.a63-Dialog-popup:has(.a63-Dialog-panel) .a63-Dialog-footer[data-variant='bare'] {
+  padding-top: var(--a63-space-3);
+}
+@media (min-width: 640px) {
+  .a63-Dialog-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+    border-end-start-radius: calc(var(--a63-overlay-radius, var(--radius-2xl)) - 1px);
+    border-end-end-radius: calc(var(--a63-overlay-radius, var(--radius-2xl)) - 1px);
+  }
+}
+
+.a63-Dialog-title {
+  /* Even lines when a title wraps, not a last word on its own. */
+  text-wrap: balance;
+}
+
+.a63-Dialog-panel {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* scrollFade: the panel's edge fades where more content is scrolled out of view,
+   as ScrollArea's mask does. The panel is its own scroller, so the fade sizes come
+   from a scroll-driven animation on it: the top fade grows over the first 1.5rem
+   of scroll and the bottom one shrinks over the last. A panel that does not
+   scroll has no active timeline and no fade; browsers without scroll timelines
+   draw no fade. */
+@property --a63-dialog-panel-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --a63-dialog-panel-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes a63-dialog-panel-fade-start {
+  from {
+    --a63-dialog-panel-fade-start: 0px;
+  }
+  to {
+    --a63-dialog-panel-fade-start: 1.5rem;
+  }
+}
+@keyframes a63-dialog-panel-fade-end {
+  from {
+    --a63-dialog-panel-fade-end: 1.5rem;
+  }
+  to {
+    --a63-dialog-panel-fade-end: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .a63-Dialog-panel[data-scroll-fade] {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--a63-dialog-panel-fade-start),
+      #000 calc(100% - var(--a63-dialog-panel-fade-end)),
+      transparent 100%
+    );
+    animation:
+      a63-dialog-panel-fade-start linear both,
+      a63-dialog-panel-fade-end linear both;
+    animation-range:
+      0 1.5rem,
+      calc(100% - 1.5rem) 100%;
+    animation-timeline: scroll(self block);
+  }
+}
+/* When the panel is composed with a header and/or a borderless (bare) footer,
+   collapse the abutting padding so sections don't double their gaps (prod
+   in-[…:has([data-slot=dialog-header])]:pt-1 /
+   in-[…:has([data-slot=dialog-footer]:not(.border-t))]:pb-1). */
+.a63-Dialog-popup:has(.a63-Dialog-header) .a63-Dialog-panel {
+  padding-top: var(--a63-space-1);
+}
+.a63-Dialog-popup:has(.a63-Dialog-footer[data-variant='bare']) .a63-Dialog-panel {
+  padding-bottom: var(--a63-space-1);
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* ── Mobile: stick the sheet to the bottom edge (prod bottomStickOnMobile) ──
+   After the recipe, so the sheet's full width, square corners and open sides
+   beat the popup's width step and border. */
+@media (max-width: 639px) {
+  .a63-Dialog-viewport[data-mobile-placement='bottom'] {
+    grid-template-rows: 1fr auto;
+    padding: max(3rem, var(--a63-safe-area-top, 0px)) 0 0;
+  }
+  .a63-Dialog-popup[data-stick-bottom] {
+    max-width: none;
+    transform-origin: bottom;
+    border-inline-width: 0;
+    border-block-end-width: 0;
+    border-radius: 0;
+    padding-bottom: max(var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
+  }
+  .a63-Dialog-popup[data-stick-bottom][data-starting-style],
+  .a63-Dialog-popup[data-stick-bottom][data-ending-style] {
+    transform: translateY(1rem);
+  }
+  .a63-Dialog-footer > :where(button, [role='button']) {
+    width: 100%;
+  }
+  .a63-Dialog-popup .a63-Dialog-header {
+    padding-bottom: var(--a63-space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Dialog-backdrop,
+  .a63-Dialog-popup {
+    transition: none;
+  }
+}

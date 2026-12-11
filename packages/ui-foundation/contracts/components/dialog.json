@@ -11,7 +11,7 @@
     },
     "mobilePlacements": ["bottom", "center"],
     "footerVariants": ["default", "bare"],
-    "states": ["closed", "open", "starting", "ending", "focus-visible"],
+    "states": ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"],
     "slots": [
       "dialog-portal",
       "dialog-trigger",

@@ -19,8 +19,16 @@
       "role": "One row, a link or button when it acts.",
       "presence": "always"
     },
+    "glyph": {
+      "role": "An icon anywhere in the row, which a destructive row draws in the danger colour.",
+      "presence": "optional"
+    },
     "media": {
       "role": "An icon, avatar or picture at the row’s start.",
+      "presence": "optional"
+    },
+    "media-glyph": {
+      "role": "The icon in an icon media, sized by the row unless its caller sizes it.",
       "presence": "optional"
     },
     "content": {
@@ -37,6 +45,10 @@
     },
     "description": {
       "role": "Text under the title.",
+      "presence": "optional"
+    },
+    "description-link": {
+      "role": "A link inside the description.",
       "presence": "optional"
     },
     "actions": {

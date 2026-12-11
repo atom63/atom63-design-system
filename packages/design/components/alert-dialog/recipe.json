@@ -1,0 +1,379 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "alert-dialog",
+  "description": "How an AlertDialog looks: its popup, backdrop, header, media chip, title, description and footer, by variant, width step and footer chrome, and how the popup and backdrop enter and leave. The popup is the raised overlay surface (overlay fill, gloss, texture, backdrop and shadow, a subtle border at the overlay width and radius) at a width step of 24 or 32rem; the backdrop is the scrim, blurred 4px. The variant picks the accent the media chip is tinted with: the brand action, or the danger, info, success or warning status. The chip is a 40px square at the control radius, the accent at 8% under a hairline of the accent at 32%, its 24px glyph in the accent. The title is semibold at the xl type step on one line height, the description secondary at the sm type step; the header sits a section step in. The default footer is a band of the muted surface at 72% under a subtle hairline; the bare footer has none. Entering and leaving, the popup and backdrop are transparent. Its transparent mixes are in oklab, so Chromium keeps their hue. The web renderer prints it as the rules of alert-dialog.css; alert-dialog.native.css holds the layout, the viewport, the alignment, the transitions and the popup’s scale, the mobile sheet and the reduced-motion state.",
+  "axes": ["variant", "size", "footerVariant"],
+  "rules": [
+    {
+      "description": "The popup: the raised overlay surface in primary text.",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-2xl"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The default variant tints the media chip with the brand action.",
+      "when": {
+        "variant": "default"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "The error variant tints the media chip with danger.",
+      "when": {
+        "variant": "error"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "The info variant tints the media chip with info.",
+      "when": {
+        "variant": "info"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-info"
+        }
+      }
+    },
+    {
+      "description": "The success variant tints the media chip with success.",
+      "when": {
+        "variant": "success"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-success"
+        }
+      }
+    },
+    {
+      "description": "The warning variant tints the media chip with warning.",
+      "when": {
+        "variant": "warning"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-warning"
+        }
+      }
+    },
+    {
+      "description": "The sm width step: 24rem.",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "max-width": {
+          "dim": [24, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The md width step: 32rem.",
+      "when": {
+        "size": "md"
+      },
+      "properties": {
+        "max-width": {
+          "dim": [32, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Entering and leaving, the popup is transparent.",
+      "when": {
+        "state": ["starting", "ending"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The backdrop: the scrim, blurred 4px.",
+      "part": "backdrop",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-scrim"
+        },
+        "backdrop-filter": {
+          "fn": "blur",
+          "args": [
+            {
+              "dim": [4, "px"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Entering and leaving, the backdrop is transparent.",
+      "part": "backdrop",
+      "when": {
+        "state": ["starting", "ending"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The header: an item step between its lines, a section step in.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-top": {
+          "var": "--a63-space-5"
+        },
+        "padding-inline": {
+          "var": "--a63-space-5"
+        },
+        "padding-bottom": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "The media chip: a 40px square at the control radius, the accent at 8% under a hairline of the accent at 32%, in the accent.",
+      "part": "media",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [2.5, "rem"]
+        },
+        "height": {
+          "dim": [2.5, "rem"]
+        },
+        "border-radius": {
+          "var": "--a63-radius-control"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "ref": "alert-dialog.accent"
+                },
+                "weight": {
+                  "dim": [32, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "ref": "alert-dialog.accent"
+                },
+                "weight": {
+                  "dim": [8, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "ref": "alert-dialog.accent"
+        }
+      }
+    },
+    {
+      "description": "The chip’s glyph: 24px.",
+      "part": "media-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1.5, "rem"]
+        },
+        "height": {
+          "dim": [1.5, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The title: semibold at the xl type step on one line height, in primary text.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xl-font-size"
+        },
+        "font-weight": 600,
+        "line-height": 1,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The description: the sm type step in secondary text.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The footer: an item step between its actions, a section step at the sides.",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "The default footer: a band of the muted surface at 72% under a subtle hairline, a group step above and below.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default"
+      },
+      "properties": {
+        "padding-top": {
+          "var": "--a63-space-3"
+        },
+        "padding-bottom": {
+          "var": "--a63-space-3"
+        },
+        "border-top-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-top-style": {
+          "keyword": "solid"
+        },
+        "border-top-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "dim": [72, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The bare footer: no band, a section step below.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "bare"
+      },
+      "properties": {
+        "padding-bottom": {
+          "var": "--a63-space-5"
+        }
+      }
+    }
+  ]
+}

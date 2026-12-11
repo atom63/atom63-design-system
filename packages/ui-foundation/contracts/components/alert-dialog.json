@@ -16,7 +16,7 @@
         "default": "md"
       }
     },
-    "states": ["closed", "open"],
+    "states": ["closed", "open", "starting", "ending"],
     "slots": [
       "alert-dialog-portal",
       "alert-dialog-trigger",

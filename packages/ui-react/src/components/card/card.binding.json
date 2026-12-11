@@ -1,0 +1,43 @@
+{
+  "$comment": "How the web renderer draws Card's recipe (packages/design/components/card/recipe.json): the surface as the root, each part's selector (the ghost wash is the surface's ::before, the link wrapper stands outside the card), the attribute of each axis (the header, content, footer, label and title carry their own), the selectors of each state (hover holds only where a fine pointer can hover; focus shows on the card or on the link around it), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write card.css.",
+  "recipe": "packages/design/components/card/recipe.json",
+  "native": "card.native.css",
+  "output": "card.css",
+  "root": ".a63-Card",
+  "slotPrefix": "--card-",
+  "parts": {
+    "root": "",
+    "wash": "::before",
+    "header": " .a63-Card-header",
+    "label": " .a63-Card-label",
+    "media": " .a63-Card-media",
+    "media-overlay-scrim": " .a63-Card-media-overlay-scrim",
+    "media-overlay-bottom": " .a63-Card-media-overlay-bottom",
+    "content": " .a63-Card-content",
+    "title": " .a63-Card-title",
+    "description": " .a63-Card-description",
+    "tags": " .a63-Card-tags",
+    "footer": " .a63-Card-footer",
+    "action": " .a63-Card-action",
+    "cursor-label": " .a63-Card-cursor-label",
+    "cursor-label-glyph": { "in": "cursor-label", "selector": " svg" },
+    "link": { "at": ".a63-CardLink" }
+  },
+  "axes": {
+    "variant": "data-variant",
+    "padding": "data-padding",
+    "headerPadding": { "part": "header", "attribute": "data-padding" },
+    "contentPadding": { "part": "content", "attribute": "data-padding" },
+    "footerPadding": { "part": "footer", "attribute": "data-padding" },
+    "labelTone": { "part": "label", "attribute": "data-tone" },
+    "titleSize": { "part": "title", "attribute": "data-size" }
+  },
+  "states": {
+    "hover": { "selectors": [":hover"], "media": "(hover: hover) and (pointer: fine)" },
+    "focus-visible": [
+      { "part": "root", "selectors": [":focus-visible"] },
+      { "part": "link", "selectors": [":focus-visible"] }
+    ],
+    "cursor-active": ["[data-cursor-active]"]
+  }
+}

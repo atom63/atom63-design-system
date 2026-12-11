@@ -1,0 +1,483 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "toggle-group",
+  "description": "How a ToggleGroup and its items look in each variant, and how an item looks in each tone and state: the value of each slot and, where a value is drawn straight onto a part, that property. segmented welds the items into one bar on the segment gel: each item is a square cell on the segment background behind the track border, its label lifted by a faint drop shadow, and the selected cell takes the selected plate (neutral) or the primary plate (accent). pills draws each item as a capsule on the muted surface, with a gap, and the selected pill takes the neutral or the primary solid. ghost leaves the items as plain secondary text with a small gap, and only the selected one takes the soft selection fill. The items are Toggles, so what a variant does not set (the size, the focus ring, the disabled look, a subtle item in pills or ghost) is the Toggle recipe’s. The web renderer prints it as the custom properties and rules of toggle-group.css; toggle-group.native.css holds the layout, the welded corners and seams of a segmented bar, the focused cell’s stacking, the separator’s size and forced colours.",
+  "axes": ["variant", "tone"],
+  "rules": [
+    {
+      "description": "The group draws no box of its own: no fill and no shadow.",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "An item’s label carries a faint drop shadow, the lift of the segment gel, in every variant.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "filter": {
+          "fn": "drop-shadow",
+          "args": [
+            {
+              "shadow": {
+                "x": 0,
+                "y": {
+                  "dim": [1, "px"]
+                },
+                "blur": 0,
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-shadow-color"
+                        },
+                        "weight": {
+                          "dim": [5, "%"]
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "A separator is a hairline in the segment seam colour.",
+      "part": "separator",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-segment-seam",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        }
+      }
+    },
+    {
+      "description": "segmented: the cells touch, and the bar takes the segment radius at its ends.",
+      "when": {
+        "variant": "segmented"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-segment-gap",
+          "fallback": 0
+        },
+        "border-radius": {
+          "var": "--a63-segment-radius",
+          "fallback": {
+            "var": "--radius-md"
+          }
+        }
+      }
+    },
+    {
+      "description": "A segmented cell: square corners (the bar’s ends are rounded by the layout), the segment background and gloss behind the track border, in the segment foreground, with no filter of its own.",
+      "part": "item",
+      "when": {
+        "variant": "segmented"
+      },
+      "properties": {
+        "border-radius": 0,
+        "border-color": {
+          "var": "--a63-segment-track-border",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        },
+        "background-color": {
+          "var": "--a63-segment-background",
+          "fallback": {
+            "var": "--a63-surface-muted"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "color": {
+          "var": "--a63-segment-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "filter": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Hover on a segmented cell that is not selected: the text goes to the segment hover foreground; the fill stays the segment background, with no hover plate.",
+      "part": "item",
+      "when": {
+        "variant": "segmented",
+        "state": "hover",
+        "except": {
+          "state": "selected"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-segment-background",
+          "fallback": {
+            "var": "--a63-surface-muted"
+          }
+        },
+        "color": {
+          "var": "--a63-segment-hover-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A selected neutral cell: the selected plate, with its gloss and shadow.",
+      "part": "item",
+      "when": {
+        "variant": "segmented",
+        "tone": "neutral",
+        "state": "selected"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-segment-selected-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-selected-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-segment-selected-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "color": {
+          "var": "--a63-segment-selected-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A selected accent cell: the primary plate, with the selected gloss and the primary shadow.",
+      "part": "item",
+      "when": {
+        "variant": "segmented",
+        "tone": "accent",
+        "state": "selected"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-segment-primary-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-selected-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-segment-primary-shadow",
+          "fallback": {
+            "var": "--a63-segment-selected-shadow",
+            "fallback": {
+              "keyword": "none"
+            }
+          }
+        },
+        "color": {
+          "var": "--a63-segment-primary-foreground",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        }
+      }
+    },
+    {
+      "description": "A selected subtle cell keeps the cell’s fill and shows its state in the accent text colour alone, as a subtle Toggle does.",
+      "part": "item",
+      "when": {
+        "variant": "segmented",
+        "tone": "subtle",
+        "state": "selected"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-accent"
+        }
+      }
+    },
+    {
+      "description": "pills: separate capsules that wrap, with an item gap between them.",
+      "when": {
+        "variant": "pills"
+      },
+      "properties": {
+        "flex-wrap": {
+          "keyword": "wrap"
+        },
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": 0
+      }
+    },
+    {
+      "description": "A pill is drawn by its fill alone: the muted surface in primary text, with a transparent control border that keeps every pill the same size.",
+      "part": "item",
+      "when": {
+        "variant": "pills"
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-radius": {
+          "var": "--radius-pill"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "background-image": {
+          "keyword": "none"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Hover on a pill that is not selected: the control hover surface.",
+      "part": "item",
+      "when": {
+        "variant": "pills",
+        "state": "hover",
+        "except": {
+          "state": "selected"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        }
+      }
+    },
+    {
+      "description": "A selected neutral pill: the high-emphasis neutral solid, with the theme’s selected segment shadow.",
+      "part": "item",
+      "when": {
+        "variant": "pills",
+        "tone": "neutral",
+        "state": "selected"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "box-shadow": {
+          "var": "--a63-segment-selected-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "background-color": {
+          "var": "--a63-action-neutral"
+        },
+        "color": {
+          "var": "--a63-action-neutral-foreground"
+        }
+      }
+    },
+    {
+      "description": "A selected accent pill: the primary solid, with the theme’s primary segment shadow.",
+      "part": "item",
+      "when": {
+        "variant": "pills",
+        "tone": "accent",
+        "state": "selected"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "box-shadow": {
+          "var": "--a63-segment-primary-shadow",
+          "fallback": {
+            "var": "--a63-segment-selected-shadow",
+            "fallback": {
+              "keyword": "none"
+            }
+          }
+        },
+        "background-color": {
+          "var": "--a63-action-primary"
+        },
+        "color": {
+          "var": "--a63-action-primary-foreground"
+        }
+      }
+    },
+    {
+      "description": "A selected subtle pill keeps the muted fill, in the accent text colour.",
+      "part": "item",
+      "when": {
+        "variant": "pills",
+        "tone": "subtle",
+        "state": "selected"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-accent"
+        }
+      }
+    },
+    {
+      "description": "ghost: plain items that wrap, with a tight gap between them.",
+      "when": {
+        "variant": "ghost"
+      },
+      "properties": {
+        "flex-wrap": {
+          "keyword": "wrap"
+        },
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "border-radius": 0
+      }
+    },
+    {
+      "description": "A ghost item is plain secondary text: a transparent control border, no fill, gloss or shadow, the Toggle’s own corners.",
+      "part": "item",
+      "when": {
+        "variant": "ghost"
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-radius": {
+          "var": "--toggle-radius"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "background-image": {
+          "keyword": "none"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Hover on a ghost item that is not selected: the control hover surface, in primary text.",
+      "part": "item",
+      "when": {
+        "variant": "ghost",
+        "state": "hover",
+        "except": {
+          "state": "selected"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A selected neutral ghost item: the soft selection fill.",
+      "part": "item",
+      "when": {
+        "variant": "ghost",
+        "tone": "neutral",
+        "state": "selected"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-selected-background"
+        },
+        "color": {
+          "var": "--a63-selected-foreground"
+        }
+      }
+    },
+    {
+      "description": "A selected subtle ghost item takes the same soft selection fill.",
+      "part": "item",
+      "when": {
+        "variant": "ghost",
+        "tone": "subtle",
+        "state": "selected"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-selected-background"
+        },
+        "color": {
+          "var": "--a63-selected-foreground"
+        }
+      }
+    },
+    {
+      "description": "A selected accent ghost item: the soft accent selection fill.",
+      "part": "item",
+      "when": {
+        "variant": "ghost",
+        "tone": "accent",
+        "state": "selected"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-selected-accent-background"
+        },
+        "color": {
+          "var": "--a63-selected-accent-foreground"
+        }
+      }
+    }
+  ]
+}
