@@ -34,6 +34,9 @@ function fakeFigma() {
     return n
   }
   const root = node('DOCUMENT')
+  const data = new Map()
+  root.setSharedPluginData = (ns, key, value) => data.set(`${ns}/${key}`, value)
+  root.getSharedPluginData = (ns, key) => data.get(`${ns}/${key}`) ?? ''
   root.appendChild(node('PAGE'))
   return {
     root,
@@ -65,6 +68,9 @@ test('every sheet script fits a use_figma call an agent can read', () => {
 test('each component draws every cell once per look', async () => {
   for (const name of SHEETS) {
     const figma = fakeFigma()
+    // The stored drawer runs through `new Function`, which sees globals only, as in Figma.
+    globalThis.figma = figma
+    await new AsyncFunction('figma', scripts[0][1])(figma)
     for (const [file, text] of scripts.filter(([f]) => f.startsWith(`${name}-`))) {
       const result = await new AsyncFunction('figma', text)(figma)
       assert.deepEqual(result.failedFonts, [], file)
@@ -82,6 +88,12 @@ test('each component draws every cell once per look', async () => {
     assert.deepEqual(tiles.toSorted(), expected.toSorted(), name)
     for (const tile of tiles) assert.ok(parseTarget(tile)?.cell, tile)
   }
+})
+
+test('a sheet script refuses to run against another drawer', async () => {
+  const figma = fakeFigma()
+  const [, text] = scripts.find(([f]) => f === 'radio-01.js')
+  await assert.rejects(new AsyncFunction('figma', text)(figma), /00-drawer\.js/)
 })
 
 test('feedback maps a comment on a tile to a draft with the cell values', () => {

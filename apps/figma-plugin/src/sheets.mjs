@@ -20,7 +20,31 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const generated = path.join(repo, 'packages/design/generated')
 
 /** The components with a drawer, in sheet order. */
-export const SHEETS = ['button', 'badge', 'switch', 'radio']
+export const SHEETS = [
+  'button',
+  'badge',
+  'switch',
+  'radio',
+  'accordion',
+  'alert',
+  'amount',
+  'chat-message',
+  'destination-link',
+  'empty',
+  'field',
+  'load-more-trigger',
+  'message',
+  'page-title',
+  'progress',
+  'segmented-control',
+  'select',
+  'skeleton',
+  'slider',
+  'steps',
+  'tab-bar',
+  'tabs',
+  'toggle',
+]
 
 /** Values a drawer uses that the cells table does not carry, per component. */
 export const NOT_IN_CELLS = {
@@ -35,6 +59,16 @@ export const NOT_IN_CELLS = {
     'thumb shadow and stretch origin',
   ],
   radio: ['1px border width (native CSS)'],
+}
+/** What every drawer after the first four adds itself: the layout and the sample text. */
+const DRAWN =
+  'layout, sample text and placeholder icons are the drawer’s; colours, sizes, radii and type come from the cells'
+const EXTRA = {
+  amount: ['text colour: inherited from the page, not in the cells'],
+  slider: [
+    'thumb fill white with an indicator-coloured border (thumb colours are not in the cells)',
+  ],
+  skeleton: ['sizes of the block, text and circle samples'],
 }
 
 export function loadTable(name) {
@@ -246,7 +280,634 @@ function radio(table, cell, id, look) {
   }
 }
 
-const DRAWERS = { button, badge, switch: switchDrawer, radio }
+// ------------------------------------------------- shared parts for the other drawers
+
+const WEIGHTS = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }
+const weight = (value, fallback = 'Regular') => WEIGHTS[Number(value)] ?? fallback
+
+/** A text colour for parts the cells leave uncoloured (they inherit it from the page). */
+const ink = look =>
+  lookParts(look).mode === 'dark' ? [0.95, 0.95, 0.95, 1] : [0.14, 0.14, 0.14, 1]
+
+/** Line height in px: `20px`, or a ratio of the font size. */
+function lineHeight(value, size) {
+  const abs = px(value)
+  if (abs !== undefined) return abs
+  const ratio = num(value)
+  return ratio !== undefined && !Number.isNaN(ratio) && ratio > 0
+    ? Math.round(ratio * size * 10) / 10
+    : undefined
+}
+
+/** A text box from a part's type properties, falling back to `inherit` (another part). */
+function text(look, c, part = {}, inherit = {}, { size = 13, wt = 'Regular' } = {}) {
+  const z = px(part['property:font-size']) ?? px(inherit['property:font-size']) ?? size
+  return {
+    shape: 'text',
+    c,
+    f: rgba(part['property:color'] ?? inherit['property:color']) ?? ink(look),
+    z,
+    lh: lineHeight(part['property:line-height'] ?? inherit['property:line-height'], z),
+    font: fontFor(look),
+    wt: weight(part['property:font-weight'] ?? inherit['property:font-weight'], wt),
+    u: (part['property:text-decoration-line'] ?? part['property:text-decoration']) === 'underline',
+    o: num(part['property:opacity']),
+  }
+}
+
+/** The radius of a part: one value, or four when the corners differ (logical, LTR). */
+function radius(part) {
+  const corners = [
+    part['property:border-start-start-radius'],
+    part['property:border-start-end-radius'],
+    part['property:border-end-end-radius'],
+    part['property:border-end-start-radius'],
+  ].map(px)
+  if (corners.some(v => v !== undefined)) {
+    const all = corners.map(v => v ?? px(part['property:border-radius']) ?? 0)
+    return all.every(v => v === all[0]) ? { r: all[0] } : { rr: all }
+  }
+  return { r: px(part['property:border-radius']) }
+}
+
+/** A focus ring from any part's outline, or the root's focus-ring slot. */
+function ringOf(table, cell, id, look, part) {
+  if (!focused(id)) return undefined
+  const p = cell[part] ?? {}
+  const color =
+    p['property:outline-color'] ?? p['slot:focus-ring'] ?? cell.root?.['slot:focus-ring']
+  if (!color) return undefined
+  const width =
+    px(p['property:outline-width']) ??
+    px(tokenIn(table, '--a63-control-focus-ring-width', look)) ??
+    2
+  return { c: rgba(color), w: width }
+}
+
+/** A box from a part's fill, border, radius, padding and opacity. */
+function surface(part = {}, extra = {}) {
+  const bottom = px(part['property:border-bottom-width'] ?? part['property:border-block-end-width'])
+  const all = px(part['property:border-width'])
+  const stroke = rgba(
+    part['property:border-color'] ??
+      part['property:border-bottom-color'] ??
+      part['property:border-block-end-color'] ??
+      part['slot:border']
+  )
+  const pad = px(part['property:padding'])
+  return {
+    shape: 'box',
+    lay: 'row',
+    f: rgba(part['property:background-color']),
+    s: stroke,
+    ...(bottom !== undefined && all === undefined
+      ? { sb: [0, 0, bottom, 0] }
+      : { sw: all === 0 ? undefined : (all ?? 1) }),
+    ...(all === 0 && bottom === undefined ? { s: undefined } : {}),
+    px: px(part['property:padding-inline']) ?? pad,
+    py: px(part['property:padding-block']) ?? pad,
+    gap: px(part['property:gap']),
+    h: px(part['property:height']) ?? px(part['property:block-size']),
+    minW: px(part['property:min-width']),
+    o: num(part['property:opacity']),
+    ...radius(part),
+    ...extra,
+  }
+}
+
+const stateOf = id => id.split('/').at(-1)
+const has = (id, state) => stateOf(id).split('+').includes(state)
+
+// ---------------------------------------------------------------- more drawers
+
+function accordion(table, cell, id, look) {
+  const t = cell.trigger ?? {}
+  const inner = cell['content-inner'] ?? {}
+  const kids = [
+    surface(t, {
+      w: 280,
+      al: 'SPACE_BETWEEN',
+      ring: ringOf(table, cell, id, look, 'trigger'),
+      k: [
+        text(look, 'Section title', t, cell.root),
+        {
+          shape: 'icon',
+          w: px(cell.indicator?.['property:width']) ?? 16,
+          h: 16,
+          s: rgba(cell.indicator?.['property:color']),
+        },
+      ],
+    }),
+  ]
+  if (has(id, 'open'))
+    kids.push({
+      shape: 'box',
+      lay: 'row',
+      al: 'MIN',
+      w: 280,
+      px: px(inner['property:padding-inline']),
+      pt: px(inner['property:padding-top']),
+      pb: px(inner['property:padding-bottom']),
+      k: [text(look, 'The answer, shown when open.', cell.content, cell.root)],
+    })
+  return { ...surface(cell.item), lay: 'col', ca: 'MIN', k: kids }
+}
+
+function alert(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const icon = px(r['slot:icon-size']) ?? 16
+  return surface(r, {
+    lay: 'row',
+    ca: 'MIN',
+    px: px(r['slot:padding-inline']),
+    py: px(r['slot:padding-block']),
+    gap: px(r['slot:gap-x']),
+    k: [
+      {
+        shape: 'icon',
+        w: icon,
+        h: icon,
+        s: rgba(cell.icon?.['property:color'] ?? r['slot:accent']),
+      },
+      {
+        shape: 'box',
+        lay: 'col',
+        ca: 'MIN',
+        gap: px(r['slot:gap-y']),
+        k: [
+          text(look, 'Alert title', cell.title, r, { wt: 'Medium' }),
+          text(look, 'A line that explains what happened.', cell.description, r),
+        ],
+      },
+    ],
+  })
+}
+
+function amount(table, cell, id, look) {
+  const r = cell.root ?? {}
+  return { shape: 'box', lay: 'row', k: [text(look, '1,234.56', r, {}, { wt: 'SemiBold' })] }
+}
+
+function chatMessage(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const c = cell.content ?? {}
+  const bubble = c['property:background-color'] !== undefined
+  const kids = [
+    {
+      ...surface(c),
+      px: px(c['property:padding-inline']) ?? (bubble ? px(r['slot:bubble-padding-inline']) : 0),
+      py: px(c['property:padding-block']) ?? (bubble ? px(r['slot:bubble-padding-block']) : 0),
+      r: px(c['property:border-radius']) ?? (bubble ? px(r['slot:bubble-radius']) : 0),
+      k: [text(look, has(id, 'streaming') ? 'Writing a reply…' : 'A message in the chat.', c, r)],
+    },
+  ]
+  if (has(id, 'error')) kids.push(text(look, 'Couldn’t send. Retry', cell.error, r))
+  return {
+    shape: 'box',
+    lay: 'col',
+    ca: id.startsWith('user/') ? 'MAX' : 'MIN',
+    w: 280,
+    gap: px(cell.body?.['property:gap']),
+    k: kids,
+  }
+}
+
+function destinationLink(table, cell, id, look) {
+  const r = cell.root ?? {}
+  return {
+    ...surface(r),
+    px: 2,
+    ring: ringOf(table, cell, id, look, 'root'),
+    k: [text(look, 'Destination', r)],
+  }
+}
+
+function empty(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const kids = []
+  if (cell.icon?.['property:width'])
+    kids.push(
+      surface(cell.icon, {
+        w: px(cell.icon['property:width']),
+        h: px(cell.icon['property:height']),
+        k: [{ shape: 'icon', w: 20, h: 20, s: rgba(cell.icon['property:color']) }],
+      })
+    )
+  kids.push({
+    shape: 'box',
+    lay: 'col',
+    gap: 4,
+    k: [
+      text(look, 'Nothing here yet', cell.title, r),
+      text(look, 'Items you add show up here.', cell.description, r),
+    ],
+  })
+  if (has(id, 'error') && !has(id, 'collapsed'))
+    kids.push(
+      surface(cell['error-box'], {
+        px: 12,
+        k: [text(look, 'Error: request timed out', cell['error-text'], r)],
+      })
+    )
+  return surface(r, { lay: 'col', w: 280, k: kids })
+}
+
+function field(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const legend = id.startsWith('legend/')
+  const kids = [
+    legend
+      ? text(look, 'Legend', cell.legend, r)
+      : text(look, 'Label', cell.title, { ...r, ...cell.label }, { wt: 'Medium' }),
+    text(look, 'Helper text under the control.', cell.description, r),
+  ]
+  if (has(id, 'invalid')) kids.push(text(look, 'This field is required.', cell.error, r))
+  return {
+    shape: 'box',
+    lay: 'col',
+    ca: 'MIN',
+    gap: px((cell.content ?? {})['property:gap']) ?? 2,
+    o: num(cell.label?.['property:opacity']),
+    k: kids,
+  }
+}
+
+function loadMore(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const state = stateOf(id)
+  const msg = cell.message ?? {}
+  const box = {
+    shape: 'box',
+    lay: 'row',
+    py: px(r['property:padding-block']),
+    gap: 8,
+    w: 240,
+    k: [],
+  }
+  if (state === 'hidden') return { ...box, s: ink(look), dash: true, o: 0.3 }
+  if (state === 'loading')
+    box.k.push({ shape: 'spinner', w: 16, h: 16, f: rgba(cell.spinner?.['property:color']) })
+  if (state === 'exhausted' || state === 'failed')
+    box.k.push({ shape: 'icon', w: 16, h: 16, s: rgba(cell.icon?.['property:color']) })
+  const words = {
+    loading: 'Loading more',
+    exhausted: 'You’re all caught up',
+    failed: 'Couldn’t load',
+    custom: 'Custom message',
+  }
+  box.k.push({ ...surface(msg), k: [text(look, words[state] ?? 'Load more', msg)] })
+  if (state === 'failed') box.k.push(text(look, 'Retry', cell.action, msg))
+  return box
+}
+
+function message(table, cell, id, look) {
+  const b = cell.bubble ?? {}
+  const c = cell.content ?? {}
+  const out = id.startsWith('outgoing/')
+  return {
+    shape: 'box',
+    lay: 'col',
+    ca: out ? 'MAX' : 'MIN',
+    w: 240,
+    gap: 4,
+    k: [
+      surface(b, {
+        px: px(c['property:padding-inline']),
+        py: px(c['property:padding-block']),
+        k: [text(look, 'A message', b, cell.root)],
+      }),
+      text(look, '9:41', cell.meta, cell.root),
+    ],
+  }
+}
+
+function pageTitle(table, cell, id, look) {
+  const bar = cell.bar ?? {}
+  const kids = [surface(bar, { w: 320, h: 44, k: [text(look, 'Title', cell['bar-title'], bar)] })]
+  if (id.startsWith('large/'))
+    kids.push({
+      shape: 'box',
+      lay: 'col',
+      ca: 'MIN',
+      w: 320,
+      px: px(cell.large?.['property:padding-inline']),
+      py: 8,
+      k: [text(look, 'Title', cell.heading), text(look, 'A line under the title', cell.meta)],
+    })
+  return { shape: 'box', lay: 'col', ca: 'MIN', k: kids }
+}
+
+function progress(table, cell, id, look) {
+  const t = cell.track ?? {}
+  const state = stateOf(id)
+  const h = px(t['property:height']) ?? 6
+  const w = 200
+  const [from, to] =
+    state === 'indeterminate' ? [0.35, 0.65] : state === 'complete' ? [0, 1] : [0, 0.6]
+  return {
+    shape: 'box',
+    lay: 'col',
+    gap: 6,
+    k: [
+      {
+        shape: 'box',
+        lay: 'row',
+        al: 'SPACE_BETWEEN',
+        w,
+        k: [
+          text(look, 'Uploading', cell.label),
+          text(look, state === 'complete' ? '100%' : '60%', cell.value),
+        ],
+      },
+      {
+        ...surface(t),
+        lay: 'abs',
+        w,
+        h,
+        k: [
+          {
+            shape: 'box',
+            lay: 'abs',
+            x: w * from,
+            y: 0,
+            w: w * (to - from),
+            h,
+            r: px(t['property:border-radius']),
+            f: rgba(cell.indicator?.['property:background-color']),
+          },
+        ],
+      },
+    ],
+  }
+}
+
+function segmented(table, cell, id, look) {
+  const t = cell.track ?? {}
+  const it = cell.item ?? {}
+  const selected = has(id, 'selected')
+  const icon = id.split('/')[1] === 'icon'
+  const item = surface(it, {
+    f: selected
+      ? rgba(cell.indicator?.['property:background-color'])
+      : rgba(it['property:background-color']),
+    s: undefined,
+    h:
+      (px(t['property:height']) ?? 32) -
+      2 * ((px(t['property:padding']) ?? 3) + (px(t['property:border-width']) ?? 1)),
+    ring: ringOf(table, cell, id, look, 'item'),
+    k: [
+      icon
+        ? { shape: 'icon', w: 16, h: 16, s: rgba(it['property:color']) }
+        : text(look, 'Week', it, {}, { wt: 'Medium' }),
+    ],
+  })
+  const other = surface(
+    { ...it, 'property:opacity': undefined },
+    {
+      s: undefined,
+      f: undefined,
+      h: item.h,
+      k: [text(look, icon ? '·' : 'Day', it, {}, { wt: 'Medium' })],
+    }
+  )
+  return surface(t, { k: [other, item] })
+}
+
+function select(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const state = stateOf(id)
+  if (state.endsWith('-item')) {
+    const ind = cell['item-indicator'] ?? {}
+    return {
+      shape: 'box',
+      lay: 'row',
+      al: 'SPACE_BETWEEN',
+      w: 160,
+      h: px(r['property:height']),
+      px: 8,
+      o: num(cell.item?.['property:opacity']),
+      k: [
+        text(look, 'Option', cell.item, r),
+        {
+          shape: 'icon',
+          w: px(ind['property:width']) ?? 14,
+          h: 14,
+          s: rgba(ind['property:color']),
+        },
+      ],
+    }
+  }
+  const glyph = px(cell['icon-glyph']?.['property:width']) ?? 16
+  return surface(r, {
+    w: 160,
+    al: 'SPACE_BETWEEN',
+    ring: ringOf(table, cell, id, look, 'root'),
+    k: [
+      text(look, state === 'placeholder' ? 'Choose one' : 'Option', cell.value, r),
+      { shape: 'icon', w: glyph, h: glyph, s: rgba(cell.icon?.['property:color']) },
+    ],
+  })
+}
+
+function skeleton(table, cell, id, look) {
+  const kind = id.split('/')[0]
+  const [w, h] = kind === 'circle' ? [40, 40] : kind === 'text' ? [160, 12] : [120, 48]
+  const r = px(cell.root?.['property:border-radius'])
+  return surface(cell.root, {
+    lay: 'abs',
+    w,
+    h,
+    r: r !== undefined ? Math.min(r, h / 2) : undefined,
+    s: undefined,
+  })
+}
+
+function slider(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const rail = px(r['slot:rail']) ?? 4
+  const thumb = (px(r['slot:thumb']) ?? 16) * (num(cell.thumb?.['property:scale']) ?? 1)
+  const vertical = id.split('/')[1] === 'vertical'
+  const len = 160
+  const at = len * 0.6
+  const fill = rgba(cell.indicator?.['property:background-color'])
+  const [W, H] = vertical ? [thumb, len] : [len, thumb]
+  const railBox = vertical
+    ? { x: (thumb - rail) / 2, y: 0, w: rail, h: len }
+    : { x: 0, y: (thumb - rail) / 2, w: len, h: rail }
+  const fillBox = vertical
+    ? { x: railBox.x, y: len - at, w: rail, h: at }
+    : { x: 0, y: railBox.y, w: at, h: rail }
+  const t = vertical ? { x: 0, y: len - at - thumb / 2 } : { x: at - thumb / 2, y: (H - thumb) / 2 }
+  return {
+    shape: 'box',
+    lay: 'abs',
+    w: W,
+    h: H,
+    o: num(r['property:opacity']),
+    k: [
+      {
+        shape: 'box',
+        lay: 'abs',
+        ...railBox,
+        r: rail / 2,
+        f: rgba(cell.track?.['property:background-color']),
+      },
+      { shape: 'box', lay: 'abs', ...fillBox, r: rail / 2, f: fill },
+      {
+        shape: 'box',
+        lay: 'abs',
+        ...t,
+        w: thumb,
+        h: thumb,
+        r: thumb / 2,
+        f: [1, 1, 1, 1],
+        s: fill,
+        sw: has(id, 'focus-visible') ? 3 : 1,
+      },
+    ],
+  }
+}
+
+function steps(table, cell, id, look) {
+  const r = cell.root ?? {}
+  if (id.startsWith('segments/')) return surface(cell.segment, { lay: 'abs', w: 64, s: undefined })
+  const m = cell.marker ?? {}
+  return {
+    shape: 'box',
+    lay: 'row',
+    gap: px(r['property:gap']) ?? 8,
+    k: [
+      surface(m, {
+        w: 24,
+        h: 24,
+        px: 0,
+        k: [text(look, '2', m, {}, { size: 12, wt: 'SemiBold' })],
+      }),
+      text(look, 'Step', cell.label),
+      surface(cell.connector, { lay: 'abs', w: 32, h: 2, s: undefined }),
+    ],
+  }
+}
+
+function tabBar(table, cell, id, look) {
+  const it = cell.item ?? {}
+  const badge = cell.badge ?? {}
+  return surface(cell.root, {
+    w: 96,
+    py: 8,
+    k: [
+      {
+        ...surface(it),
+        lay: 'col',
+        gap: 2,
+        px: 8,
+        ring: ringOf(table, cell, id, look, 'item'),
+        k: [
+          { shape: 'icon', w: 24, h: 24, s: rgba(it['property:color']) },
+          text(look, 'Home', it),
+          surface(badge, {
+            abs: true,
+            x: 40,
+            y: 0,
+            h: 16,
+            minW: 16,
+            px: 4,
+            k: [text(look, '3', badge, {}, { size: 11 })],
+          }),
+        ],
+      },
+    ],
+  })
+}
+
+function tabs(table, cell, id, look) {
+  const root = cell.root ?? {}
+  const t = cell.tab ?? {}
+  const ind = cell.indicator ?? {}
+  const selected = has(id, 'selected')
+  const underline = id.startsWith('underline/')
+  const tab = surface(t, {
+    s: undefined,
+    sb: undefined,
+    h: px(t['property:height']) ?? px(t['property:min-height']),
+    py: px(t['property:padding-block']) ?? 0,
+    f:
+      selected && !underline
+        ? rgba(ind['property:background-color'])
+        : rgba(t['property:background-color']),
+    ring: ringOf(table, cell, id, look, 'tab'),
+    k: [text(look, 'Overview', t, {}, { wt: 'Medium' })],
+  })
+  if (selected && underline)
+    tab.k.push({
+      shape: 'box',
+      lay: 'abs',
+      abs: true,
+      x: 0,
+      y: (tab.h ?? 32) - 2,
+      w: 72,
+      h: 2,
+      r: 1,
+      f: rgba(ind['property:background-color']),
+    })
+  const other = {
+    ...tab,
+    f: rgba(t['property:background-color']),
+    ring: undefined,
+    o: undefined,
+    k: [
+      text(
+        look,
+        'Activity',
+        { ...t, 'property:color': cell.tab?.['property:color'] },
+        {},
+        { wt: 'Medium' }
+      ),
+    ],
+  }
+  return surface(root, { k: [tab, other] })
+}
+
+function toggle(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const h = px(r['property:height']) ?? px(r['slot:height'])
+  return surface(r, {
+    h,
+    f: rgba(r['property:background-color'] ?? r['slot:background']),
+    s: rgba(r['property:border-color']),
+    sw: px(r['slot:border-width']) ?? 1,
+    px: px(r['property:padding-inline']) ?? px(r['slot:padding-inline']),
+    r: Math.min(px(r['property:border-radius']) ?? px(r['slot:radius']) ?? 0, (h ?? 0) / 2),
+    ring: ringOf(table, cell, id, look, 'root'),
+    k: [text(look, 'Bold', r, {}, { wt: 'Medium' })],
+  })
+}
+
+const DRAWERS = {
+  button,
+  badge,
+  switch: switchDrawer,
+  radio,
+  accordion,
+  alert,
+  amount,
+  'chat-message': chatMessage,
+  'destination-link': destinationLink,
+  empty,
+  field,
+  'load-more-trigger': loadMore,
+  message,
+  'page-title': pageTitle,
+  progress,
+  'segmented-control': segmented,
+  select,
+  skeleton,
+  slider,
+  steps,
+  'tab-bar': tabBar,
+  tabs,
+  toggle,
+}
 
 // ---------------------------------------------------------------- sheet
 
@@ -293,7 +954,7 @@ export function buildSheet(name, { stamp = sourceStamp(), pageColors = {} } = {}
     rows,
     cols,
     notProjected: Object.keys(table.unevaluable ?? {}),
-    notInCells: NOT_IN_CELLS[name] ?? [],
+    notInCells: NOT_IN_CELLS[name] ?? [DRAWN, ...(EXTRA[name] ?? [])],
     boards,
   }
 }

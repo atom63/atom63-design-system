@@ -8,6 +8,7 @@
  *   node scripts/build-sheets.mjs [component…]   # dist/sheets/<component>-NN.js
  */
 import { build } from 'esbuild'
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -165,12 +166,32 @@ const LABELS = { button: 'Button', badge: 'Badge' }
 
 const title = name => name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase())
 
+/**
+ * The drawer is stored in the file once (`sheets-00-drawer.js`, shared plugin data on the
+ * document) and each sheet script loads it by its hash, so a sheet script carries data only.
+ */
+export const DRAWER_KEY = ['atom63', 'sheets-drawer']
+
+export function loaderFor(code) {
+  const hash = createHash('sha256').update(code).digest('hex').slice(0, 12)
+  const [ns, key] = DRAWER_KEY
+  const install =
+    `// Atom63 review sheets: stores the drawer (${hash}) in this file. Run once per drawer change.\n` +
+    `figma.root.setSharedPluginData(${JSON.stringify(ns)}, ${JSON.stringify(key)}, ${JSON.stringify(`${hash}\n${code}`)});\n` +
+    `return { drawer: ${JSON.stringify(hash)} };\n`
+  const load =
+    `const stored = figma.root.getSharedPluginData(${JSON.stringify(ns)}, ${JSON.stringify(key)});\n` +
+    `if (!stored.startsWith(${JSON.stringify(`${hash}\n`)})) throw new Error('Run dist/sheets/00-drawer.js first: this file holds another drawer');\n` +
+    `const a63Sheets = new Function(stored.slice(${hash.length + 1}) + '\\nreturn a63Sheets')();\n`
+  return { hash, install, load }
+}
+
 export async function buildSheetScripts(names = SHEETS) {
-  const code = await drawer()
+  const { install, load: code } = loaderFor(await drawer())
   const stamp = sourceStamp()
   const date = new Date().toISOString().slice(0, 10)
   const colors = pageColors()
-  const out = []
+  const out = [['00-drawer.js', install, []]]
   for (const name of names) {
     const sheet = buildSheet(name, { stamp, pageColors: colors })
     const recipe = JSON.parse(
