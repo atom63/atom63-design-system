@@ -63,6 +63,17 @@ if [ -n "${HARNESS_CHECK:-}" ]; then
   else note "check not run (add --run-check to prove it passes)"; fi
 else problem "HARNESS_CHECK is empty" "set the repo's full check in .harness.conf"; fi
 if [ -n "${HARNESS_KIT_URL:-}" ]; then ok "kit comes from: $HARNESS_KIT_URL"; else note "HARNESS_KIT_URL is empty: an update has to ask where the kit lives (SETUP.md step 3)"; fi
+# Is this repo's copy the kit's latest? The last subtree pull on main records the kit commit it took.
+if [ -n "${HARNESS_KIT_URL:-}" ] && [ -n "$main" ]; then
+  prefix=$(git -C "$HARNESS_DIR" rev-parse --show-prefix 2>/dev/null) prefix=${prefix%/}
+  have=$(git -C "$main" log -1 --format=%B --grep="^git-subtree-dir: $prefix\$" "$HARNESS_MAIN" 2>/dev/null | sed -n 's/^git-subtree-split: //p')
+  latest=$(GIT_TERMINAL_PROMPT=0 git ls-remote "$HARNESS_KIT_URL" refs/heads/main 2>/dev/null | cut -f1)
+  if [ -z "$have" ]; then note "no subtree pull of $prefix on $HARNESS_MAIN: can't tell whether the kit is current"
+  elif [ -z "$latest" ]; then note "couldn't reach $HARNESS_KIT_URL: kit version not checked"
+  elif [ "$have" = "$latest" ]; then ok "kit $(cat "$HARNESS_DIR/VERSION") is the kit's latest"
+  else problem "kit $(cat "$HARNESS_DIR/VERSION") on $HARNESS_MAIN is behind the kit's main (${latest%"${latest#???????}"})" \
+    "git subtree pull --prefix=$prefix \"\$HARNESS_KIT_URL\" main --squash, then copy the skills and install the Herdr app mods again (README, \"Getting and updating the kit\")"; fi
+fi
 if [ -n "${HARNESS_SETUP:-}" ]; then ok "setup: $HARNESS_SETUP"; else note "HARNESS_SETUP is empty: fresh worktrees get no setup"; fi
 if [ -n "${HARNESS_USER_FILES:-}" ]; then ok "user-only files: $HARNESS_USER_FILES"; else note "HARNESS_USER_FILES is empty: the lead may merge any branch with no visible change"; fi
 for kv in "DECISIONS:${HARNESS_DECISIONS:-}" "ROADMAP:${HARNESS_ROADMAP:-}"; do
@@ -76,7 +87,7 @@ app=${HERDR_APP_HOME:-$HOME/.config/herdr-app}
 if command -v herdr-app >/dev/null 2>&1 && [ -d "$app/mods" ]; then
   for m in lead-inbox say; do
     if [ ! -d "$app/mods/$m" ]; then note "Herdr app mod $m not installed (optional: docs/harness/bin/run-herdr-ui, SETUP.md step 9)"
-    elif diff -rq -x '*.test.js' -x '*.test.mjs' -x gpui-kit.d.ts -x jsconfig.json -x .DS_Store "$HARNESS_DIR/herdr-app/$m" "$app/mods/$m" >/dev/null 2>&1; then ok "Herdr app mod $m installed, same as the kit's"
+    elif diff -rq -x '*.test.js' -x '*.test.mjs' -x gpui-kit.d.ts -x jsconfig.json -x .lead-harness-version -x .DS_Store "$HARNESS_DIR/herdr-app/$m" "$app/mods/$m" >/dev/null 2>&1; then ok "Herdr app mod $m installed, same as the kit's"
     else problem "Herdr app mod $m differs from the kit's" "docs/harness/bin/run-herdr-ui (after a kit update)"; fi
   done
 fi

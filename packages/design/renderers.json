@@ -67,6 +67,10 @@
           "file": "packages/styles/src/recipe-cells/tabs.browser.test.ts",
           "name": "Tabs golden cells match Chromium"
         },
+        "select": {
+          "file": "packages/styles/src/recipe-cells/select.browser.test.ts",
+          "name": "Select golden cells match Chromium"
+        },
         "page-title": {
           "file": "packages/styles/src/recipe-cells/page-title.browser.test.ts",
           "name": "PageTitle golden cells match Chromium"

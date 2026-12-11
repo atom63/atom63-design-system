@@ -5,7 +5,8 @@
 //                 tab bar (inbox-tabs) with an Inbox button, and of the sidebar (inbox-side), whose Agents list
 //                 shows a pane's name where it would show a tab number. Switches the window to main-inbox.
 //   --refresh     with --panel: re-clone the tab bar and sidebar from this Herdr version (after a Herdr update)
-//   --force       replace a folder of the same name the kit didn't install (no .lead-harness file, or no patch)
+//   --force       replace a folder of the same name the kit didn't install (no .lead-harness file, or no patch),
+//                 or mods installed from a newer kit than this one
 //   --key <chord> bind the chord (e.g. cmd-shift-m) to Message a session. Editing keys.json makes it personal:
 //                 Herdr stops adding new default shortcuts to it on upgrade.
 // Safe to run again. Needs the Herdr app (herdr-app) on PATH; --panel needs its window open.
@@ -110,7 +111,22 @@ function clonePatched({ from, as, file, mark, patch, what }) {
 
 if (!fs.existsSync(path.join(home, "mods"))) die(`no Herdr app home at ${home}: open the Herdr app once first`);
 
-// 1. The kit's mods: the kit is their source, so they're replaced whole (tests stay in the kit).
+// 1. The kit's mods: the kit is their source, so they're replaced whole (tests stay in the kit). Each records the
+// kit version it came from, so an older copy of the kit (a repo's docs/harness not yet updated) can't downgrade them.
+const VERSION_FILE = ".lead-harness-version";
+const version = fs.readFileSync(path.join(kit, "..", "VERSION"), "utf8").trim();
+const newer = (a, b) => {
+  const [x, y] = [a, b].map((v) => v.split(".").map(Number));
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+};
+for (const name of MODS) {
+  const f = path.join(home, "mods", name, VERSION_FILE);
+  const had = fs.existsSync(f) ? fs.readFileSync(f, "utf8").trim() : null;
+  if (had && newer(had, version) && !opt.force) {
+    die(`${name} is installed from kit ${had}, newer than this kit (${version}): run the installer from the newer kit, or again with --force to go back to ${version}`);
+  }
+}
 for (const name of MODS) {
   const from = path.join(kit, name);
   const to = path.join(home, "mods", name);
@@ -121,8 +137,9 @@ for (const name of MODS) {
   fs.rmSync(to, { recursive: true, force: true });
   // Not the tests, nor what `herdr-app check` writes into a folder it checks (its type files).
   fs.cpSync(from, to, { recursive: true, filter: (p) => !/(\.test\.m?js|gpui-kit\.d\.ts|jsconfig\.json)$/.test(p) });
+  fs.writeFileSync(path.join(to, VERSION_FILE), `${version}\n`);
   check(to);
-  say(`mod ${name}: installed from the kit`);
+  say(`mod ${name}: installed from kit ${version}`);
 }
 
 // 2. The side panel.

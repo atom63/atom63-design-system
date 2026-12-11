@@ -1,0 +1,186 @@
+/*
+ * Select: what the recipe does not hold. The look of the trigger in every size
+ * and state, the placeholder, the chevron and an option's check is generated
+ * from packages/design/components/select/recipe.json into select.css
+ * (ADR 0010). The popup chrome is the shared menu recipe (`.a63-Menu-popup` on
+ * the surface; `.a63-Menu-item`, label and separator on rows). This file holds
+ * the trigger's layout and tap target, the value's truncation, the popup's
+ * position, entry and scrolling, the scroll arrows, the option grid, the
+ * accent menu tone and the reduced-motion state.
+ */
+
+.a63-Select-trigger {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 9rem;
+  text-align: start;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  outline: none;
+  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Interaction floor without inflating the rendered box, as Button and Input do:
+   on a coarse pointer the 32px trigger still takes a 44px tap. */
+.a63-Select-trigger::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
+.a63-Select-trigger[data-disabled] {
+  cursor: not-allowed;
+}
+
+.a63-Select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-Select-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* ── Popup shell (motion + arrows; paint is on .a63-Menu-popup surface) ── */
+
+.a63-Select-positioner {
+  z-index: var(--z-layer-menu, 960);
+}
+
+.a63-Select-popup {
+  box-sizing: border-box;
+  /* No overflow:hidden — the surface owns clipping; clipping here would cut
+     the shared Menu-popup elevation (box-shadow) on the child plate. */
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Select-popup[data-starting-style],
+.a63-Select-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/*
+ * Surface hosts `.a63-Menu-popup` for shared menu chrome (padding, gap, paint).
+ * Only override scroll ownership — the List scrolls; arrows stay outside.
+ */
+.a63-Select-surface.a63-Menu-popup {
+  position: relative;
+  max-height: var(--available-height);
+  min-width: var(--anchor-width);
+  /* Grow past the trigger for longer options, up to 20rem and never past the
+     viewport; beyond that an option wraps (.a63-Select-item-text). */
+  max-width: min(var(--available-width), max(var(--anchor-width), 20rem));
+  overflow: hidden;
+}
+
+.a63-Select-scroll-arrow {
+  z-index: var(--z-layer-menu, 960);
+  display: flex;
+  width: 100%;
+  height: max(
+    calc(var(--a63-control-height-xs) * var(--a63-density-scale, 1)),
+    var(--a63-control-min-size)
+  );
+  align-items: center;
+  justify-content: center;
+  color: var(--a63-menu-label-foreground, var(--a63-text-secondary));
+  cursor: default;
+}
+
+.a63-Select-scroll-arrow[data-direction='up'] {
+  top: 0;
+}
+
+.a63-Select-scroll-arrow[data-direction='down'] {
+  bottom: 0;
+}
+
+.a63-Select-scroll-arrow svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* List scrolls inside the padded Menu surface — no second padding inset. */
+.a63-Select-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--a63-menu-gap, 0.125rem);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ── Item (grid check column; chrome from .a63-Menu-item) ──────────────── */
+
+.a63-Select-item {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: var(--a63-menu-item-gap, var(--a63-space-2));
+  /* Menu-item uses flex; Select needs the indicator column. */
+  align-items: center;
+  /* An option is a full-width row in a clipping list, so its own height is the
+     target: 44px on a coarse pointer, the menu-item floor elsewhere. */
+  min-height: max(
+    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    var(--a63-row-min-size, var(--a63-control-min-size))
+  );
+  padding-inline-end: var(--a63-space-4);
+  cursor: pointer;
+}
+
+.a63-Select-item-indicator {
+  display: inline-flex;
+  grid-column: 1;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.a63-Select-item-text {
+  grid-column: 2;
+  min-width: 0;
+  /* Long or translated options wrap so they read in full; the trigger value
+     still truncates to one line. */
+  overflow-wrap: anywhere;
+}
+
+/* Group label / separator: Menu recipe owns chrome; Select keeps the slot class. */
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Select-popup {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* The accent menu tone: a highlighted option's check takes the primary
+   action's foreground over the accent highlight. */
+.a63-Menu-popup[data-tone='accent'] .a63-Select-item[data-highlighted] .a63-Select-item-indicator,
+.a63-Menu-popup[data-tone='accent']
+  .a63-Select-item[data-highlighted]
+  .a63-Select-item-indicator
+  svg {
+  color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
+}

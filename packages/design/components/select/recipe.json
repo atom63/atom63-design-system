@@ -1,0 +1,464 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "select",
+  "description": "How a Select trigger looks in each size and state, and how an option’s check looks: the value of each slot and, where a value is drawn straight onto a part, that property. The field archetype: the trigger is a field (the field background, border, radius and shadow, on the control surface by default) that grows to the control height of its size and to the content floor. Its border strengthens on hover and takes a blend of the primary action on focus, with the focus ring; invalid takes the danger border, focus border and ring. The placeholder is quieter than a value and the chevron sits in secondary text. An option’s check is in the menu’s selected-indicator colour and follows the highlight foreground on a highlighted option; a disabled option takes the menu’s disabled opacity. The popup, its rows and their highlight are the menu’s. The web renderer prints it as the custom properties and rules of select.css; select.native.css holds the trigger’s layout and tap target, the value’s truncation, the popup’s position, entry and scrolling, the option grid, the accent menu tone and the reduced-motion state.",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The field: its background, border, radius and shadow (the field tokens, on the control surface and the input border by default); the focus ring and a focus border mixing 62% primary action into the input border; the md control height grown to the content floor, side padding, font size, icon size and gap.",
+      "when": {},
+      "slots": {
+        "background": {
+          "var": "--a63-field-background",
+          "fallback": {
+            "var": "--a63-surface-control"
+          }
+        },
+        "border": {
+          "var": "--a63-field-border",
+          "fallback": {
+            "var": "--a63-border-input"
+          }
+        },
+        "radius": {
+          "var": "--a63-field-radius",
+          "fallback": {
+            "var": "--a63-control-radius"
+          }
+        },
+        "shadow": {
+          "var": "--a63-field-shadow"
+        },
+        "focus-ring": {
+          "var": "--a63-field-focus-ring",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "focus-border": {
+          "var": "--a63-field-focus-border",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-action-primary"
+                  },
+                  "weight": {
+                    "dim": [62, "%"]
+                  }
+                },
+                {
+                  "color": {
+                    "var": "--a63-border-input"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "content-lh": {
+          "var": "--typography-sm-line-height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "select.content-lh"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-space-0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "select.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-md"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "icon-size": {
+          "var": "--a63-control-icon-size-md"
+        },
+        "gap": {
+          "var": "--a63-control-gap"
+        }
+      },
+      "properties": {
+        "gap": {
+          "ref": "select.gap"
+        },
+        "height": {
+          "ref": "select.height"
+        },
+        "min-height": {
+          "ref": "select.height"
+        },
+        "padding-inline": {
+          "ref": "select.padding-inline"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "ref": "select.border"
+        },
+        "border-radius": {
+          "ref": "select.radius"
+        },
+        "background-color": {
+          "ref": "select.background"
+        },
+        "box-shadow": {
+          "ref": "select.shadow"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "fn": "max",
+          "args": [
+            {
+              "ref": "select.font-size"
+            },
+            {
+              "var": "--a63-editable-font-size-min",
+              "fallback": {
+                "dim": [0, "px"]
+              }
+            }
+          ]
+        },
+        "font-weight": {
+          "var": "--a63-control-font-weight"
+        },
+        "line-height": 1
+      }
+    },
+    {
+      "description": "The chevron: secondary text, at the size’s icon size.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The chevron’s glyph, at the size’s icon size.",
+      "part": "icon-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "ref": "select.icon-size"
+        },
+        "height": {
+          "ref": "select.icon-size"
+        }
+      }
+    },
+    {
+      "description": "An option’s check: 14px, in the menu’s selected-indicator colour (the primary action by default).",
+      "part": "item-indicator",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [0.875, "rem"]
+        },
+        "height": {
+          "dim": [0.875, "rem"]
+        },
+        "color": {
+          "var": "--a63-menu-selected-indicator",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "The check’s glyph, the same size and colour.",
+      "part": "item-indicator-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [0.875, "rem"]
+        },
+        "height": {
+          "dim": [0.875, "rem"]
+        },
+        "color": {
+          "var": "--a63-menu-selected-indicator",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": the sm control height, side padding, font size and icon size, with a 6px gap.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "select.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "icon-size": {
+          "var": "--a63-control-icon-size-sm"
+        },
+        "gap": {
+          "var": "--a63-space-1_5"
+        }
+      }
+    },
+    {
+      "description": "size=\"lg\": the lg control height, side padding, font size and icon size.",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-base-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            },
+            {
+              "ref": "select.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-lg"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-lg"
+        },
+        "icon-size": {
+          "var": "--a63-control-icon-size-lg"
+        }
+      }
+    },
+    {
+      "description": "Placeholder: the value in tertiary text, quieter than a chosen value.",
+      "part": "value",
+      "when": {
+        "state": "placeholder"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-tertiary"
+        }
+      }
+    },
+    {
+      "description": "Invalid: the danger border, and the danger status colour for the focus border and ring.",
+      "when": {
+        "state": "invalid"
+      },
+      "slots": {
+        "border": {
+          "var": "--a63-border-danger"
+        },
+        "focus-border": {
+          "var": "--a63-status-danger"
+        },
+        "focus-ring": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "Hover, where a fine pointer can hover: the border takes 18% of the primary text.",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "select.border"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "dim": [18, "%"]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Focus: the focus border and the focus ring outside the trigger.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-color": {
+          "ref": "select.focus-border"
+        },
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "ref": "select.focus-ring"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the trigger is drawn quieter.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.56
+      }
+    },
+    {
+      "description": "A highlighted option: its check follows the menu’s highlight foreground.",
+      "part": "item-indicator",
+      "when": {
+        "state": "highlighted-item"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-highlight-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A highlighted option: the check’s glyph follows it too.",
+      "part": "item-indicator-glyph",
+      "when": {
+        "state": "highlighted-item"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-highlight-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A disabled option: the menu’s disabled opacity.",
+      "part": "item",
+      "when": {
+        "state": "disabled-item"
+      },
+      "properties": {
+        "opacity": {
+          "var": "--a63-menu-disabled-opacity"
+        }
+      }
+    }
+  ]
+}
