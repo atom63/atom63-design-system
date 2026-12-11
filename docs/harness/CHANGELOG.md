@@ -4,6 +4,15 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.21 (2026-12-11)
+
+- Inbox panel: a Repos group under the cards, one row per repo the panel reads: its lead and what its inbox holds
+  (`lead t1x · 7 resolved`), `no inbox.md yet`, or `no lead yet` in the working colour (an answer would have
+  nowhere to go); then how many live terminals are in folders without the harness. Open while nothing needs you or
+  waits, folded otherwise, until you fold or open it; hidden while searching. An empty panel looked the same
+  whether it read nothing, read a repo with no inbox, or had only resolved cards (YZ picked this over a one-line
+  note, 2026-12-11). Test: `repoState`.
+
 ## 4.20 (2026-12-10)
 
 - Doctor: says when the repo's kit is behind the kit's main. It compares the kit commit the last `git subtree pull`
