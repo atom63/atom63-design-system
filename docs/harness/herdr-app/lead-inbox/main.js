@@ -27,6 +27,8 @@ const ICON = (name) => `mods/workspace-chrome/${name}.svg`;
 const SEEN_KEY = "lead-inbox.seen";
 const TAB_KEY = "lead-inbox.tab";
 const onMachine = (machine) => (machine ? { on: machine } : {});
+// The live terminals and their folders, as one string: when it changes, which repos to read may have too.
+const liveWhere = () => terminals().filter((x) => x.state === "live").map((x) => `${x.address}\t${x.cwd}`).sort().join("\n");
 // Bytes: the largest image whose base64 (4/3 the size) still fits exec's 8 MiB of output, with room for the size line.
 const MAX_REMOTE_IMAGE = 6200000;
 const UNDO_MS = 5000; // Done and Drop wait this long, with Undo, before anything is written or sent
@@ -123,6 +125,8 @@ export default class Inbox extends View {
       this.reload(cx);
     });
     cx.timer.every(5000, (cx) => { if (window()?.visible && this.boxes.some((b) => b.machine)) this.reload(cx); });
+    // A terminal opened, closed or moved folder: read again now, not at the next 15 s reload.
+    cx.timer.every(1000, (cx) => { if (this.where !== liveWhere()) this.reload(cx); });
   }
 
   async close() {
@@ -239,6 +243,7 @@ export default class Inbox extends View {
   async readAll(cx) {
     {
       // The repos the live terminals are in, here and on other machines, by main checkout (a pane's worktree counts).
+      this.where = liveWhere();
       const where = new Map();
       for (const x of terminals()) {
         if (x.state !== "live" || !x.cwd) continue;
