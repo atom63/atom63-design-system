@@ -128,7 +128,7 @@ export const Streaming: Story = {
       }, 80)
     }
 
-    const lastUser = turns.findLast(turn => turn.from === 'user')?.text
+    const lastUser = [...turns].reverse().find(turn => turn.from === 'user')?.text
 
     return (
       <Column>
