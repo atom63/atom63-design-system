@@ -930,9 +930,10 @@ describe('contrast invariants: the domain', () => {
         p.fg === 'var(--a63-segment-hover-foreground, var(--a63-text-primary))' &&
         p.bg === 'var(--a63-segment-background, var(--a63-surface-muted))'
     )
-    expect(hover?.source).toMatch(
-      /toggle-group\.css .*:hover:not\(\[data-pressed\]\):not\(\[data-disabled\]\)/
-    )
+    // The generated hover rule leaves out a disabled and a pressed item, in whichever order.
+    expect(hover?.source).toMatch(/toggle-group\.css .*:hover/)
+    expect(hover?.source).toContain(':not([data-disabled])')
+    expect(hover?.source).toContain(':not([data-pressed])')
     expect(hover?.floor).toBe(FLOOR.text)
   })
 
