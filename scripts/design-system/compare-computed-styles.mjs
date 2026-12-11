@@ -847,6 +847,72 @@ const COMPONENTS = {
       return out
     },
   },
+  select: {
+    contract: 'packages/ui-foundation/contracts/components/select.json',
+    markup({ size, placeholder, invalid, disabled, tone, highlighted, itemDisabled }) {
+      const chevron =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+      const check =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+      const trigger = `<button type="button" class="a63-Select-trigger" data-slot="select-trigger" data-size="${size}" ${invalid ? 'data-invalid=""' : ''} ${disabled ? 'data-disabled="" disabled' : ''}><span class="a63-Select-value" data-slot="select-value" ${placeholder ? 'data-placeholder=""' : ''}>${placeholder ? 'Pick a fruit' : 'Apple'}</span><span class="a63-Select-icon" data-slot="select-icon">${chevron}</span></button>`
+      const item = (label, selected, on, off) =>
+        `<div role="option" class="a63-Menu-item a63-Select-item" data-slot="select-item" ${on ? 'data-highlighted=""' : ''} ${off ? 'data-disabled=""' : ''}>${selected ? `<span class="a63-Select-item-indicator" data-slot="select-item-indicator">${check}</span>` : ''}<span class="a63-Select-item-text" data-slot="select-item-text">${label}</span></div>`
+      const popup = `<div class="a63-Select-positioner" data-slot="select-positioner"><div class="a63-Select-popup" data-slot="select-popup"><div class="a63-Select-surface a63-Menu-popup" data-slot="select-surface" data-tone="${tone}" style="--anchor-width: 160px; --available-width: 400px; --available-height: 300px"><div class="a63-Select-list" data-slot="select-list" role="listbox">${item('Apple', true, highlighted, itemDisabled)}${item('Banana', false, false, false)}</div></div></div></div>`
+      return `${trigger}${popup}`
+    },
+    parts: [
+      ['.a63-Select-trigger', null],
+      ['.a63-Select-trigger', '::before'],
+      ['.a63-Select-value', null],
+      ['.a63-Select-icon', null],
+      ['.a63-Select-icon svg', null],
+      ['.a63-Select-surface', null],
+      ['.a63-Select-list', null],
+      ['.a63-Select-item', null],
+      ['.a63-Select-item-indicator', null],
+      ['.a63-Select-item-indicator svg', null],
+      ['.a63-Select-item-text', null],
+      ['.a63-Select-item:nth-child(2)', null],
+    ],
+    target: '.a63-Select-trigger',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /**
+     * In the default look: every size with a value and a placeholder, valid, invalid and
+     * disabled, in every state; the first option highlighted or disabled, in each menu tone;
+     * under forced colours and reduced motion. In every other look: each size at rest, hovered
+     * and focused, valid and invalid, with a highlighted option.
+     */
+    cases(lists) {
+      const full = []
+      for (const size of lists.sizes)
+        for (const placeholder of [false, true])
+          for (const [invalid, disabled] of [
+            [false, false],
+            [true, false],
+            [false, true],
+          ])
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              full.push({ size, placeholder, invalid, disabled, tone: 'neutral', state })
+      for (const size of lists.sizes)
+        for (const tone of ['neutral', 'accent'])
+          for (const [highlighted, itemDisabled] of [
+            [true, false],
+            [false, true],
+          ])
+            full.push({ size, tone, highlighted, itemDisabled, state: 'rest' })
+      full.push({ size: 'md', tone: 'neutral', state: 'rest', media: 'forced-colors' })
+      full.push({ size: 'md', tone: 'neutral', state: 'hover', media: 'reduced-motion' })
+      const short = []
+      for (const size of lists.sizes)
+        for (const invalid of [false, true])
+          for (const state of ['rest', 'hover', 'focus-visible'])
+            short.push({ size, invalid, tone: 'neutral', highlighted: true, state })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks.slice(1)) for (const c of short) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'page-title': {
     contract: 'packages/ui-foundation/contracts/components/page-title.json',
     markup({ display, collapsed, first, back }) {

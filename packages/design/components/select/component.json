@@ -15,6 +15,10 @@
       "role": "The chevron at the end of the trigger that says it opens a list.",
       "presence": "always"
     },
+    "icon-glyph": {
+      "role": "The chevron’s glyph, at the size’s icon size.",
+      "presence": "always"
+    },
     "positioner": {
       "role": "Places the popup against the trigger and keeps it on screen.",
       "presence": "state",
@@ -54,6 +58,11 @@
       "presence": "state",
       "states": ["selected-item"]
     },
+    "item-indicator-glyph": {
+      "role": "The check’s glyph inside the item indicator.",
+      "presence": "state",
+      "states": ["selected-item"]
+    },
     "item-text": {
       "role": "An option’s text, which the trigger repeats once it is chosen.",
       "presence": "always"
@@ -77,6 +86,7 @@
       "invalid",
       "open",
       "focus-visible",
+      "hover",
       "disabled-item",
       "highlighted-item",
       "selected-item",
@@ -102,6 +112,10 @@
         "description": "The trigger has keyboard focus, shown by the focus ring.",
         "drawn": "recipe"
       },
+      "hover": {
+        "description": "A pointer is over the trigger and it can open; the border strengthens.",
+        "drawn": "recipe"
+      },
       "disabled": {
         "description": "The trigger cannot open; it is drawn quieter.",
         "drawn": "recipe",
@@ -113,7 +127,7 @@
       },
       "selected-item": {
         "description": "The option that is the value, marked with the check.",
-        "drawn": "recipe",
+        "drawn": "structure",
         "required": true
       },
       "disabled-item": {
