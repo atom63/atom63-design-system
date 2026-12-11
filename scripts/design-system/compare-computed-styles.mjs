@@ -1135,6 +1135,86 @@ const COMPONENTS = {
       return out
     },
   },
+  input: {
+    contract: 'packages/ui-foundation/contracts/components/input.json',
+    markup({ variant, size, invalid, disabled, group, flat, context }) {
+      const marks = [
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        invalid === 'box' ? 'data-invalid=""' : '',
+        disabled ? 'data-disabled=""' : '',
+        flat ? 'data-shadow="false"' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const field = `<input class="a63-Input-field" data-slot="input" aria-label="Site" placeholder="Search" ${invalid === 'field' ? 'aria-invalid="true"' : ''} ${disabled ? 'disabled' : ''} />`
+      const svg =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const box = group
+        ? `<div class="a63-InputGroup${context === 'composer' ? ' a63-ChatComposer-group' : ''}" data-slot="input-group" role="group" ${marks}><div class="a63-InputGroup-addon" data-slot="input-group-addon" data-align="inline-start">${svg}</div><span class="a63-InputGroup-text">https://</span><div class="a63-Input" data-slot="input-control" data-unstyled="">${field}</div></div>`
+        : `<div class="a63-Input" data-slot="input-control" ${marks}>${field}</div>`
+      if (context === 'sidebar') return `<div data-slot="sidebar">${box}</div>`
+      if (context === 'composer')
+        return `<div class="a63-ChatComposer" data-layout="inline">${box}</div>`
+      return box
+    },
+    parts: [
+      ['.a63-Input, .a63-InputGroup', null],
+      ['.a63-Input:not([data-unstyled])', '::before'],
+      ['.a63-Input-field', null],
+      ['.a63-Input-field', '::placeholder'],
+      ['.a63-InputGroup-addon', null],
+      ['.a63-InputGroup-addon svg', null],
+      ['.a63-InputGroup-text', null],
+    ],
+    target: '.a63-Input-field',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: every variant and size of an Input and an InputGroup, valid and invalid
+     * (on the box or by aria-invalid on the field), at rest, hovered and focused; disabled;
+     * without its shadow; a filled field in a sidebar; a group in ChatComposer; under reduced
+     * motion. In every other look: each variant valid and invalid in every state.
+     */
+    cases(lists) {
+      const states = ['rest', 'hover', 'focus-visible']
+      const full = []
+      for (const group of [false, true])
+        for (const variant of lists.variants.values)
+          for (const size of lists.sizes) {
+            for (const invalid of [null, 'box', 'field'])
+              for (const state of states) full.push({ variant, size, invalid, group, state })
+            full.push({ variant, size, group, disabled: true, state: 'rest' })
+            full.push({ variant, size, group, flat: true, state: 'rest' })
+          }
+      for (const group of [false, true])
+        full.push({ variant: 'filled', size: 'md', group, context: 'sidebar', state: 'rest' })
+      for (const state of states)
+        full.push({ variant: 'default', size: 'md', group: true, context: 'composer', state })
+      full.push({ variant: 'default', size: 'md', state: 'focus-visible', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants.values)
+            for (const invalid of [null, 'box'])
+              for (const state of states)
+                out.push({
+                  variant,
+                  size: 'md',
+                  invalid,
+                  group: true,
+                  state,
+                  theme,
+                  mode,
+                  brand: 'blue',
+                })
+        }
+      return out
+    },
+  },
   item: {
     contract: 'packages/ui-foundation/contracts/components/item.json',
     markup({

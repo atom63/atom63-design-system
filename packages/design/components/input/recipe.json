@@ -1,0 +1,632 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "input",
+  "description": "How an Input’s box (and an InputGroup’s, which shares it) looks, by variant and size, and in each state: the slots it resolves (the field’s fill, border, radius, shadow, focus ring and focus border, its height, padding and font size) and the properties it draws from them. The default box is the outlined form field: the field fill under a hairline of the input border, at the control radius (or the radius a composing component such as ChatComposer sets), with the field’s recessed shadow, as tall as the control step and never shorter than its own line of text. Filled is a muted well whose border is transparent at rest and shows on hover and focus; plain has no fill, radius or shadow and only a subtle separator below, for a field inside a menu, popover or command palette. Each size steps the height, padding and font size with the control scale. Under a pointer the border strengthens toward the primary text by 18%, or to the control border when filled; with focus the border takes the focus border and the box draws the focus ring as an outline, inset on plain. An invalid field swaps its border, focus border and ring to danger, and keeps that edge at rest when filled or plain. Disabled, the box fades to 0.56. A group’s addons and text read in secondary text, their icons scaled with the field’s type. The web renderer prints it as the rules of input.css; input.native.css holds the layout, the tap floor, the text field inside, the placeholder, autofill and type polish, the unstyled form, the group’s addon and block layout, the in-field button’s hooks, the dropped shadow, side surfaces and reduced motion.",
+  "axes": ["variant", "size"],
+  "rules": [
+    {
+      "description": "The box: the field slots at md (its height never under its own line of text), and the outlined form field drawn from them. The radius reads the one a composing component sets (ChatComposer’s pill and block) before the field token.",
+      "part": "control",
+      "when": {},
+      "slots": {
+        "background": {
+          "var": "--a63-field-background",
+          "fallback": {
+            "var": "--a63-surface-control"
+          }
+        },
+        "border": {
+          "var": "--a63-field-border",
+          "fallback": {
+            "var": "--a63-border-input"
+          }
+        },
+        "radius": {
+          "var": "--field-radius",
+          "fallback": {
+            "var": "--a63-field-radius",
+            "fallback": {
+              "var": "--a63-control-radius"
+            }
+          }
+        },
+        "shadow": {
+          "var": "--a63-field-shadow"
+        },
+        "focus-ring": {
+          "var": "--a63-field-focus-ring",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "focus-border": {
+          "var": "--a63-field-focus-border",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-action-primary"
+                  },
+                  "weight": {
+                    "dim": [62, "%"]
+                  }
+                },
+                {
+                  "color": {
+                    "var": "--a63-border-input"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "content-lh": {
+          "var": "--typography-sm-line-height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "input.content-lh"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-space-0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "input.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-md"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        }
+      },
+      "properties": {
+        "height": {
+          "ref": "input.height"
+        },
+        "padding-block": 0,
+        "padding-inline": {
+          "ref": "input.padding-inline"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "ref": "input.border"
+        },
+        "border-inline-end-color": {
+          "ref": "input.border"
+        },
+        "border-block-end-color": {
+          "ref": "input.border"
+        },
+        "border-inline-start-color": {
+          "ref": "input.border"
+        },
+        "border-radius": {
+          "ref": "input.radius"
+        },
+        "background-color": {
+          "ref": "input.background"
+        },
+        "box-shadow": {
+          "ref": "input.shadow"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "fn": "max",
+          "args": [
+            {
+              "ref": "input.font-size"
+            },
+            {
+              "var": "--a63-editable-font-size-min",
+              "fallback": {
+                "dim": [0, "px"]
+              }
+            }
+          ]
+        },
+        "cursor": {
+          "keyword": "text"
+        }
+      }
+    },
+    {
+      "description": "The sm size: the sm control height, padding and font size, its floor on the xs line height.",
+      "part": "control",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "input.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "The lg size: the lg control height (never under the lg minimum), padding and font size, its floor on the base line height.",
+      "part": "control",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-base-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            },
+            {
+              "ref": "input.content-floor"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-lg"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-lg"
+        }
+      }
+    },
+    {
+      "description": "Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move.",
+      "part": "control",
+      "when": {
+        "variant": "filled"
+      },
+      "slots": {
+        "background": {
+          "var": "--a63-surface-muted"
+        },
+        "shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        }
+      },
+      "properties": {
+        "border-block-start-color": {
+          "keyword": "transparent"
+        },
+        "border-inline-end-color": {
+          "keyword": "transparent"
+        },
+        "border-block-end-color": {
+          "keyword": "transparent"
+        },
+        "border-inline-start-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "Plain: no fill, radius or shadow, and only a subtle separator below.",
+      "part": "control",
+      "when": {
+        "variant": "plain"
+      },
+      "slots": {
+        "background": {
+          "keyword": "transparent"
+        },
+        "radius": 0,
+        "shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        }
+      },
+      "properties": {
+        "border-block-start-color": {
+          "keyword": "transparent"
+        },
+        "border-inline-end-color": {
+          "keyword": "transparent"
+        },
+        "border-block-end-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-inline-start-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "Under a pointer, the border strengthens toward the primary text by 18%.",
+      "part": "control",
+      "when": {
+        "state": "hover"
+      },
+      "slots": {
+        "hover-border": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "input.border"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "dim": [18, "%"]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "border-block-start-color": {
+          "ref": "input.hover-border"
+        },
+        "border-inline-end-color": {
+          "ref": "input.hover-border"
+        },
+        "border-block-end-color": {
+          "ref": "input.hover-border"
+        },
+        "border-inline-start-color": {
+          "ref": "input.hover-border"
+        }
+      }
+    },
+    {
+      "description": "Filled, under a pointer: the control border shows (with focus, the focus border).",
+      "part": "control",
+      "when": {
+        "variant": "filled",
+        "state": "hover",
+        "except": {
+          "state": "focus-visible"
+        }
+      },
+      "properties": {
+        "border-block-start-color": {
+          "var": "--a63-border-control"
+        },
+        "border-inline-end-color": {
+          "var": "--a63-border-control"
+        },
+        "border-block-end-color": {
+          "var": "--a63-border-control"
+        },
+        "border-inline-start-color": {
+          "var": "--a63-border-control"
+        }
+      }
+    },
+    {
+      "description": "With focus, the border takes the focus border and the box draws the focus ring as an outline.",
+      "part": "control",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-block-start-color": {
+          "ref": "input.focus-border"
+        },
+        "border-inline-end-color": {
+          "ref": "input.focus-border"
+        },
+        "border-block-end-color": {
+          "ref": "input.focus-border"
+        },
+        "border-inline-start-color": {
+          "ref": "input.focus-border"
+        },
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "ref": "input.focus-ring"
+        }
+      }
+    },
+    {
+      "description": "Filled, with focus: the focus border.",
+      "part": "control",
+      "when": {
+        "variant": "filled",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-block-start-color": {
+          "ref": "input.focus-border"
+        },
+        "border-inline-end-color": {
+          "ref": "input.focus-border"
+        },
+        "border-block-end-color": {
+          "ref": "input.focus-border"
+        },
+        "border-inline-start-color": {
+          "ref": "input.focus-border"
+        }
+      }
+    },
+    {
+      "description": "Plain keeps its separator under a pointer (with focus, the rule below).",
+      "part": "control",
+      "when": {
+        "variant": "plain",
+        "state": "hover",
+        "except": {
+          "state": "focus-visible"
+        }
+      },
+      "properties": {
+        "border-block-start-color": {
+          "keyword": "transparent"
+        },
+        "border-inline-end-color": {
+          "keyword": "transparent"
+        },
+        "border-block-end-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-inline-start-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "Plain, with focus: the separator stays, and the ring is inset, so a menu or popover does not clip it.",
+      "part": "control",
+      "when": {
+        "variant": "plain",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-block-start-color": {
+          "keyword": "transparent"
+        },
+        "border-inline-end-color": {
+          "keyword": "transparent"
+        },
+        "border-block-end-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-inline-start-color": {
+          "keyword": "transparent"
+        },
+        "outline-offset": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-control-focus-ring-width"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Invalid: the border, focus border and ring turn to danger.",
+      "part": "control",
+      "when": {
+        "state": "invalid"
+      },
+      "slots": {
+        "border": {
+          "var": "--a63-border-danger"
+        },
+        "focus-border": {
+          "var": "--a63-status-danger"
+        },
+        "focus-ring": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "An invalid filled field keeps its danger edge at rest and under a pointer; with focus it takes the danger focus border.",
+      "part": "control",
+      "when": {
+        "variant": "filled",
+        "state": "invalid",
+        "except": {
+          "state": "focus-visible"
+        }
+      },
+      "properties": {
+        "border-block-start-color": {
+          "ref": "input.border"
+        },
+        "border-inline-end-color": {
+          "ref": "input.border"
+        },
+        "border-block-end-color": {
+          "ref": "input.border"
+        },
+        "border-inline-start-color": {
+          "ref": "input.border"
+        }
+      }
+    },
+    {
+      "description": "An invalid plain field keeps its danger separator.",
+      "part": "control",
+      "when": {
+        "variant": "plain",
+        "state": "invalid"
+      },
+      "properties": {
+        "border-block-end-color": {
+          "ref": "input.border"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the box fades to 0.56 and does not take the caret.",
+      "part": "control",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.56,
+        "cursor": {
+          "keyword": "not-allowed"
+        }
+      }
+    },
+    {
+      "description": "A group’s addons: secondary text, a unit and a half between their pieces.",
+      "part": "addon",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5",
+          "fallback": {
+            "dim": [0.375, "rem"]
+          }
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "An addon’s icon scales with the field’s font size, so it tracks the size ramp.",
+      "part": "addon-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1.25, "em"]
+        },
+        "height": {
+          "dim": [1.25, "em"]
+        }
+      }
+    },
+    {
+      "description": "Text in a group: secondary, a unit and a half between its pieces.",
+      "part": "text",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5",
+          "fallback": {
+            "dim": [0.375, "rem"]
+          }
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    }
+  ]
+}

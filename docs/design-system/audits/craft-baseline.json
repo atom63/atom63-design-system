@@ -202,7 +202,7 @@
   "raw-mix-weight | packages/ui-react/src/components/file-dropzone/file-dropzone.css | --file-dropzone-border: color-mix 18%": 1,
   "raw-mix-weight | packages/ui-react/src/components/frame/frame.css | border-color: color-mix 20%": 1,
   "raw-mix-weight | packages/ui-react/src/components/input/input.css | --button-state-hover-background: color-mix 55%": 1,
-  "raw-mix-weight | packages/ui-react/src/components/input/input.css | border-color: color-mix 18%": 1,
+  "raw-mix-weight | packages/ui-react/src/components/input/input.css | --input-hover-border: color-mix 18%": 1,
   "raw-mix-weight | packages/ui-react/src/components/item/item.css | background-color: color-mix 50%": 2,
   "raw-mix-weight | packages/ui-react/src/components/item/item.css | background-color: color-mix 6%": 1,
   "raw-mix-weight | packages/ui-react/src/components/item/item.css | outline-color: color-mix 50%": 1,
