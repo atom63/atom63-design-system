@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-steps",
+  "intent": "Show the steps an assistant took for a reply, folded under a disclosure, each with its status as an icon and as text.",
+  "anatomy": {
+    "root": {
+      "role": "The disclosure that holds the steps.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The button that folds and unfolds the steps, with its expanded state.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The ordered list of steps.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "step": {
+      "role": "One step: its icon, its title and its status as text.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The step’s status icon, hidden from assistive technology; the host can replace it.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "A line of detail under the step’s title.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["open", "closed"],
+    "values": {
+      "closed": {
+        "description": "The steps are folded under the trigger.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The steps show as an ordered list under the trigger.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "disclose": {
+      "description": "The trigger folds and unfolds the list; every step says its status in words.",
+      "states": ["closed", "open"],
+      "outcomes": [
+        "steps-fold-under-a-disclosure",
+        "icon-and-description-are-replaceable",
+        "status-is-text"
+      ]
+    }
+  },
+  "outcomes": {
+    "steps-fold-under-a-disclosure": {
+      "kind": "shared",
+      "description": "The steps fold under a button that opens and closes them.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-steps/chat-steps.test.tsx",
+          "name": "folds the steps under a disclosure button"
+        }
+      ]
+    },
+    "icon-and-description-are-replaceable": {
+      "kind": "shared",
+      "description": "The host can replace a step’s icon and give it a description.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-steps/chat-steps.test.tsx",
+          "name": "takes a replacement icon and a description"
+        }
+      ]
+    },
+    "status-is-text": {
+      "kind": "accessibility",
+      "description": "Every step gives its status as text, not only as an icon.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-steps/chat-steps.test.tsx",
+          "name": "gives every step its status as text"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

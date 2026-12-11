@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-suggestions",
+  "intent": "Offer a few prompts the person can send with one tap, as a named group of buttons above the composer.",
+  "anatomy": {
+    "root": {
+      "role": "The named group that wraps the suggestions onto new lines.",
+      "presence": "always"
+    },
+    "suggestion": {
+      "role": "One prompt, as a round outline button.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "The suggestions waiting to be picked.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "The pointer is over a suggestion, drawn by its Button.",
+        "drawn": "structure"
+      },
+      "focus-visible": {
+        "description": "A suggestion has keyboard focus, shown by its Button’s focus ring.",
+        "drawn": "structure",
+        "required": true
+      },
+      "disabled": {
+        "description": "Every suggestion is disabled, such as while a reply streams.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "suggest": {
+      "description": "Picking a suggestion hands its prompt to the host; with none, nothing renders.",
+      "states": ["rest", "hover", "focus-visible"],
+      "outcomes": ["picking-hands-over-the-prompt", "empty-renders-nothing", "group-is-named"]
+    },
+    "disable": {
+      "description": "Disabled suggestions cannot be picked.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-suggestions-cannot-be-picked"]
+    }
+  },
+  "outcomes": {
+    "picking-hands-over-the-prompt": {
+      "kind": "shared",
+      "description": "Each suggestion is a button that hands its prompt to onSelect.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.test.tsx",
+          "name": "is a named group of buttons that hand their prompt to onSelect"
+        }
+      ]
+    },
+    "empty-renders-nothing": {
+      "kind": "shared",
+      "description": "With no suggestions the group does not render.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.test.tsx",
+          "name": "renders nothing without suggestions"
+        }
+      ]
+    },
+    "disabled-suggestions-cannot-be-picked": {
+      "kind": "shared",
+      "description": "disabled disables every suggestion.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.test.tsx",
+          "name": "disables every suggestion"
+        }
+      ]
+    },
+    "group-is-named": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the suggestions as a named group, with a name the host can replace.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.test.tsx",
+          "name": "is a named group of buttons that hand their prompt to onSelect"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.test.tsx",
+          "name": "takes a name of the host"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

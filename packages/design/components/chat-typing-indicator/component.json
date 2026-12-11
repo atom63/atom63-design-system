@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-typing-indicator",
+  "intent": "Say that the assistant is working before its reply has any text: three pulsing dots, read once as a polite status.",
+  "anatomy": {
+    "root": {
+      "role": "A polite status that carries the label as text.",
+      "presence": "always"
+    },
+    "dot": {
+      "role": "One of three dots that pulse in turn.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The assistant is working and no text has arrived yet.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "announce": {
+      "description": "The status mounts empty and then fills with its label, so a screen reader reads it once, even inside a streaming ChatMessage.",
+      "states": ["rest"],
+      "outcomes": ["announces-once", "label-is-replaceable", "not-held-back-by-a-busy-turn"]
+    }
+  },
+  "outcomes": {
+    "announces-once": {
+      "kind": "accessibility",
+      "description": "The status mounts empty, then fills with its label as text.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-typing-indicator/chat-typing-indicator.test.tsx",
+          "name": "mounts an empty polite status, then fills it with the label as text"
+        }
+      ]
+    },
+    "label-is-replaceable": {
+      "kind": "shared",
+      "description": "The host can replace the label.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-typing-indicator/chat-typing-indicator.test.tsx",
+          "name": "takes a custom label"
+        }
+      ]
+    },
+    "not-held-back-by-a-busy-turn": {
+      "kind": "accessibility",
+      "description": "A streaming ChatMessage around the indicator does not hold back its announcement, and keeps aria-busy once text replaces it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-typing-indicator/chat-typing-indicator.test.tsx",
+          "name": "is not held back by a streaming ChatMessage around it"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-typing-indicator/chat-typing-indicator.test.tsx",
+          "name": "leaves aria-busy on a streaming ChatMessage once text replaces the indicator"
+        }
+      ]
+    }
+  },
+  "motion": "deferred"
+}
