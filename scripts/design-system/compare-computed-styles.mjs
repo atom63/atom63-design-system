@@ -941,6 +941,152 @@ const COMPONENTS = {
       return out
     },
   },
+  item: {
+    contract: 'packages/ui-foundation/contracts/components/item.json',
+    markup({
+      variant,
+      size,
+      tone,
+      mark,
+      lockup,
+      aspect,
+      hue,
+      groupVariant,
+      surface,
+      stretched,
+      context,
+      disabled,
+    }) {
+      const svg =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const mediaPart =
+        lockup === 'image'
+          ? `<div class="a63-ItemMedia" data-slot="item-media" data-variant="image" data-aspect="${aspect}"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" /></div>`
+          : `<div class="a63-ItemMedia" data-slot="item-media" data-variant="${lockup}" data-aspect="square" ${hue ? `data-hue="${hue}"` : ''}>${svg}</div>`
+      const marks = [
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        `data-tone="${tone}"`,
+        mark === 'selected' ? 'data-selected=""' : '',
+        mark === 'current' ? 'aria-current="page"' : '',
+        disabled ? 'data-disabled="" aria-disabled="true"' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const title = stretched
+        ? '<a class="a63-ItemTitle" data-slot="item-title" href="#" data-compare-target="">Notifications</a>'
+        : '<div class="a63-ItemTitle" data-slot="item-title">Notifications</div>'
+      const row = (target, label) =>
+        `<${stretched ? 'div' : 'button type="button"'} class="a63-Item" data-slot="item" ${marks} ${target && !stretched ? 'data-compare-target=""' : ''}><div class="a63-ItemHeader" data-slot="item-header">Header</div>${mediaPart}<div class="a63-ItemContent" data-slot="item-content">${target ? title : `<div class="a63-ItemTitle" data-slot="item-title">${label}</div>`}<span class="a63-ItemMeta" data-slot="item-meta">3</span><p class="a63-ItemDescription" data-slot="item-description">Alerts and sounds. <a href="#">Settings</a></p></div><div class="a63-ItemActions" data-slot="item-actions">${svg}</div><div class="a63-ItemFooter" data-slot="item-footer">Footer</div></${stretched ? 'div' : 'button'}>`
+      const group = `<div class="a63-ItemGroupLabel" data-slot="item-group-label">Account</div><div class="a63-ItemGroup" data-slot="item-group" data-variant="${groupVariant}" data-surface="${surface}" role="list">${row(true)}${groupVariant === 'inset' ? '' : '<div class="a63-ItemSeparator" data-slot="item-separator" role="separator"></div>'}${row(false, 'Sounds')}</div><p class="a63-ItemGroupDescription" data-slot="item-group-description">Shown to you only.</p>`
+      if (context === 'sidebar') return `<div data-slot="sidebar">${group}</div>`
+      if (context === 'menu') return `<div data-slot="dropdown-menu-content">${group}</div>`
+      return group
+    },
+    parts: [
+      ['.a63-ItemGroupLabel', null],
+      ['.a63-ItemGroup', null],
+      ['.a63-ItemGroupDescription', null],
+      ['.a63-ItemSeparator', null],
+      ['.a63-Item', null],
+      ['.a63-Item + .a63-Item, .a63-ItemSeparator + .a63-Item', null],
+      ['.a63-Item + .a63-Item, .a63-ItemSeparator + .a63-Item', '::before'],
+      ['.a63-ItemHeader', null],
+      ['.a63-ItemMedia', null],
+      ['.a63-ItemMedia svg, .a63-ItemMedia img', null],
+      ['.a63-ItemContent', null],
+      ['.a63-ItemTitle', null],
+      ['.a63-ItemTitle', '::after'],
+      ['.a63-ItemMeta', null],
+      ['.a63-ItemDescription', null],
+      ['.a63-ItemDescription a', null],
+      ['.a63-ItemActions', null],
+      ['.a63-ItemActions svg', null],
+      ['.a63-ItemFooter', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: every variant, size and tone, at rest, hovered, focused, selected and
+     * current; disabled; every media variant (each image aspect, an icon tile in two hues); every
+     * group variant and surface; a stretched title link; in a sidebar and a menu; under forced
+     * colours. In every other look: each variant and tone in every state, and an inset group.
+     */
+    cases(lists) {
+      const base = {
+        variant: 'default',
+        size: 'md',
+        tone: 'neutral',
+        mark: null,
+        lockup: 'icon',
+        aspect: 'square',
+        hue: null,
+        groupVariant: 'default',
+        surface: 'card',
+        state: 'rest',
+      }
+      const states = [
+        { state: 'rest' },
+        { state: 'hover' },
+        { state: 'focus-visible' },
+        { mark: 'selected' },
+        { mark: 'current' },
+        { mark: 'selected', state: 'hover' },
+      ]
+      const full = []
+      for (const variant of lists.variants)
+        for (const size of lists.sizes.values)
+          for (const tone of lists.tones) {
+            for (const s of states) full.push({ ...base, variant, size, tone, ...s })
+            full.push({ ...base, variant, size, tone, disabled: true, state: 'hover' })
+          }
+      for (const size of lists.sizes.values) {
+        for (const aspect of lists.mediaAspects)
+          full.push({ ...base, size, lockup: 'image', aspect })
+        full.push({ ...base, size, lockup: 'default' })
+        for (const hue of ['red', 'neutral']) full.push({ ...base, size, hue })
+        for (const groupVariant of lists.groupVariants)
+          for (const surface of lists.groupSurfaces)
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              full.push({ ...base, size, groupVariant, surface, state })
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          full.push({ ...base, size, stretched: true, state })
+        full.push({ ...base, size, stretched: true, mark: 'selected', state: 'hover' })
+        full.push({ ...base, size, stretched: true, groupVariant: 'inset', state: 'focus-visible' })
+        for (const tone of ['neutral', 'accent'])
+          for (const mark of ['selected', 'current'])
+            full.push({ ...base, size, tone, mark, context: 'sidebar' })
+        full.push({ ...base, size, context: 'menu' })
+      }
+      for (const groupVariant of lists.groupVariants)
+        full.push({ ...base, groupVariant, mark: 'selected', media: 'forced-colors' })
+      full.push({ ...base, state: 'hover', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants)
+            for (const tone of lists.tones)
+              for (const s of states)
+                out.push({ ...base, variant, tone, ...s, theme, mode, brand: 'blue' })
+          for (const surface of lists.groupSurfaces)
+            out.push({
+              ...base,
+              groupVariant: 'inset',
+              surface,
+              state: 'hover',
+              theme,
+              mode,
+              brand: 'blue',
+            })
+          out.push({ ...base, hue: 'red', theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
   avatar: {
     contract: 'packages/ui-foundation/contracts/components/avatar.json',
     markup({ size, shape, ring, hue, image, groupSize }) {

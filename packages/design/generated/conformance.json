@@ -639,6 +639,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/item.browser.test.ts › Item golden cells match Chromium"
+        },
         "outcomes": {
           "rows-keep-reading-order": "tested",
           "dividers-are-decorative": "tested",
@@ -649,6 +653,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "rows-keep-reading-order": "untested",
           "dividers-are-decorative": "untested",
