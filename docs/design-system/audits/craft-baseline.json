@@ -193,7 +193,7 @@
   "raw-mix-weight | packages/ui-react/src/components/connected-panel/connected-panel.css | border-inline-end-color: color-mix 65%": 1,
   "raw-mix-weight | packages/ui-react/src/components/connected-panel/connected-panel.css | border-inline-end: color-mix 45%": 1,
   "raw-mix-weight | packages/ui-react/src/components/connected-panel/connected-panel.css | border-top: color-mix 70%": 1,
-  "raw-mix-weight | packages/ui-react/src/components/dialog/dialog.css | background: color-mix 72%": 1,
+  "raw-mix-weight | packages/ui-react/src/components/dialog/dialog.css | background-color: color-mix 72%": 1,
   "raw-mix-weight | packages/ui-react/src/components/drawer/drawer.css | background: color-mix 72%": 1,
   "raw-mix-weight | packages/ui-react/src/components/empty/empty.css | background-color: color-mix 38%": 1,
   "raw-mix-weight | packages/ui-react/src/components/empty/empty.css | background-color: color-mix 50%": 1,

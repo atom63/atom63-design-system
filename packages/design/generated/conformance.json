@@ -465,6 +465,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/dialog.browser.test.ts › Dialog golden cells match Chromium"
+        },
         "outcomes": {
           "opening-presents-a-modal-context": "tested",
           "background-interaction-is-blocked-while-open": "tested",
@@ -477,6 +481,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "opening-presents-a-modal-context": "untested",
           "background-interaction-is-blocked-while-open": "untested",

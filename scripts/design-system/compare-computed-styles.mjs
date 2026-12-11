@@ -708,6 +708,116 @@ const COMPONENTS = {
       return out
     },
   },
+  dialog: {
+    contract: 'packages/ui-foundation/contracts/components/dialog.json',
+    markup({ size, footer, close, panel, motion, stick }) {
+      const motionAttribute = motion ? `data-${motion}-style=""` : ''
+      const closeButton = close
+        ? '<button type="button" class="a63-Dialog-close-button" data-slot="dialog-close-button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
+        : ''
+      const body = panel
+        ? '<div class="a63-Dialog-panel" data-slot="dialog-panel" data-scroll-fade="">Body text.</div>'
+        : ''
+      return `<div class="a63-Dialog-backdrop" data-slot="dialog-backdrop" ${motionAttribute}></div><div class="a63-Dialog-viewport" data-slot="dialog-viewport" data-mobile-placement="${stick ? 'bottom' : 'center'}"><div class="a63-Dialog-popup" data-slot="dialog-popup" role="dialog" data-size="${size}" ${stick ? 'data-stick-bottom=""' : ''} ${motionAttribute}>${closeButton}<div class="a63-Dialog-header" data-slot="dialog-header"><h2 class="a63-Dialog-title" data-slot="dialog-title">Rename file</h2><p class="a63-Dialog-description" data-slot="dialog-description">Choose a new name.</p></div>${body}<div class="a63-Dialog-footer" data-slot="dialog-footer" data-variant="${footer}"><button type="button">Cancel</button><button type="button">Save</button></div></div></div>`
+    },
+    parts: [
+      ['.a63-Dialog-backdrop', null],
+      ['.a63-Dialog-viewport', null],
+      ['.a63-Dialog-popup', null],
+      ['.a63-Dialog-close-button', null],
+      ['.a63-Dialog-close-button', '::before'],
+      ['.a63-Dialog-close-button svg', null],
+      ['.a63-Dialog-header', null],
+      ['.a63-Dialog-title', null],
+      ['.a63-Dialog-description', null],
+      ['.a63-Dialog-panel', null],
+      ['.a63-Dialog-footer', null],
+      ['.a63-Dialog-footer > button', null],
+    ],
+    target: '.a63-Dialog-close-button',
+    forced: {
+      hover: ['hover'],
+      pressed: ['active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: every size and footer, with and without the close button and the
+     * panel, the close button in every state, entering and leaving; the same as a phone's bottom
+     * sheet and centred; under forced colours and reduced motion. In every other look: each size
+     * and footer at rest, and the close button's states.
+     */
+    cases(lists) {
+      const full = []
+      for (const size of lists.sizes.values)
+        for (const footer of lists.footerVariants)
+          for (const close of [false, true])
+            for (const panel of [false, true]) {
+              full.push({ size, footer, close, panel, state: 'rest' })
+              for (const motion of ['starting', 'ending'])
+                full.push({ size, footer, close, panel, motion, state: 'rest' })
+              if (close)
+                for (const state of ['hover', 'pressed', 'focus-visible'])
+                  full.push({ size, footer, close, panel, state })
+              for (const stick of [false, true])
+                full.push({ size, footer, close, panel, stick, state: 'rest', media: 'phone' })
+              full.push({
+                size,
+                footer,
+                close,
+                panel,
+                stick: true,
+                motion: 'starting',
+                state: 'rest',
+                media: 'phone',
+              })
+            }
+      full.push({
+        size: 'md',
+        footer: 'default',
+        close: true,
+        panel: true,
+        state: 'rest',
+        media: 'forced-colors',
+      })
+      full.push({
+        size: 'md',
+        footer: 'default',
+        close: true,
+        panel: true,
+        state: 'hover',
+        media: 'reduced-motion',
+      })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const size of lists.sizes.values)
+            for (const footer of lists.footerVariants)
+              out.push({
+                size,
+                footer,
+                close: true,
+                panel: true,
+                state: 'rest',
+                theme,
+                mode,
+                brand: 'blue',
+              })
+          for (const state of ['hover', 'pressed', 'focus-visible'])
+            out.push({
+              size: 'md',
+              footer: 'default',
+              close: true,
+              panel: false,
+              state,
+              theme,
+              mode,
+              brand: 'blue',
+            })
+        }
+      return out
+    },
+  },
   accordion: {
     contract: 'packages/ui-foundation/contracts/components/accordion.json',
     markup({ icon, open, disabled }) {
@@ -1292,10 +1402,14 @@ function page(root, component, cases) {
 </style></head><body>${rows.join('\n')}</body></html>`
 }
 
-/** The media a case's `media` names, emulated for the whole page it is drawn on. */
+/**
+ * The media a case's `media` names, emulated for the whole page it is drawn on; `phone` draws the
+ * page in a phone-wide viewport instead.
+ */
 const MEDIA = {
   'reduced-motion': { reducedMotion: 'reduce' },
   'forced-colors': { forcedColors: 'active' },
+  phone: { viewport: { width: 390, height: 844 } },
 }
 
 /** Measures every case, each group of cases with the same `media` on a page of its own. */
@@ -1319,9 +1433,10 @@ async function measure(browser, root, component, cases, media) {
   const dir = mkdtempSync(path.join(tmpdir(), 'a63-computed-'))
   const file = path.join(dir, 'index.html')
   writeFileSync(file, page(root, component, cases))
-  const context = await browser.newContext({ viewport: { width: 1200, height: 900 } })
+  const { viewport = { width: 1200, height: 900 }, ...emulated } = media ? MEDIA[media] : {}
+  const context = await browser.newContext({ viewport })
   const tab = await context.newPage()
-  if (media) await tab.emulateMedia(MEDIA[media])
+  if (Object.keys(emulated).length > 0) await tab.emulateMedia(emulated)
   await tab.goto(`file://${file}`, { waitUntil: 'load' })
   await tab.evaluate(async () => {
     await document.fonts.ready

@@ -1500,7 +1500,7 @@
         "dialog-panel",
         "dialog-footer"
       ],
-      "states": ["closed", "open", "starting", "ending", "focus-visible"],
+      "states": ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"],
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
       "accessibility": { "pattern": "dialog-modal" },

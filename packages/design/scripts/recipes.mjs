@@ -119,6 +119,27 @@ export function recipeProblems(recipe, file) {
 }
 
 /**
+ * Where a state is drawn for a rule on `rulePart`: a list of selectors on the root; one
+ * `{ part, selectors, media }`; or a list of those, one per part, for a state that shows on
+ * several elements (a Dialog's popup and its backdrop both enter). From a list, a rule takes the
+ * entry of its own part, else the root's.
+ */
+export function stateEntry(state, rulePart, binding) {
+  const entry = binding.states[state]
+  if (!entry) throw new Error(`${binding.file}: no selector for state "${state}"`)
+  if (!Array.isArray(entry)) return { part: 'root', ...entry }
+  if (entry.every(item => typeof item === 'string')) return { part: 'root', selectors: entry }
+  const entries = entry.map(item => ({ part: 'root', ...item }))
+  const own =
+    entries.find(item => item.part === rulePart) ?? entries.find(item => item.part === 'root')
+  if (!own)
+    throw new Error(
+      `${binding.file}: state "${state}" is drawn on no part a rule on "${rulePart}" can test`
+    )
+  return own
+}
+
+/**
  * The selector list of one rule: every combination of its axis values and state selectors. An
  * axis or state the binding marks on the root (a string or a list) goes on the root; one marked
  * on a part (`{ part, attribute }` or `{ part, selectors }`) goes on that part's element, and only
@@ -160,11 +181,7 @@ export function selectorOf(rule, binding) {
     if (!entry) throw new Error(`${binding.file}: no attribute for axis "${axis}"`)
     return typeof entry === 'string' ? { part: 'root', attribute: entry } : entry
   }
-  const stateOf = state => {
-    const entry = binding.states[state]
-    if (!entry) throw new Error(`${binding.file}: no selector for state "${state}"`)
-    return Array.isArray(entry) ? { part: 'root', selectors: entry } : { part: 'root', ...entry }
-  }
+  const stateOf = state => stateEntry(state, rulePart, binding)
   for (const axis of axesOf(rule)) axisOf(axis)
   // In the binding's axis order, so a selector reads the same whatever order the rule names them.
   for (const axis of Object.keys(binding.axes)) {
@@ -240,10 +257,7 @@ function ruleCss(rule, binding) {
  */
 export function mediaOf(rule, binding) {
   const queries = new Set(
-    asList(rule.when.state).map(state => {
-      const entry = binding.states[state]
-      return Array.isArray(entry) ? undefined : entry?.media
-    })
+    asList(rule.when.state).map(state => stateEntry(state, rule.part ?? 'root', binding).media)
   )
   if (queries.size > 1)
     throw new Error(`${binding.file}: the states of one rule are drawn under different media`)

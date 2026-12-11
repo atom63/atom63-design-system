@@ -195,6 +195,39 @@ test('a state can hold only under a media query, which wraps every rule that nam
   )
 })
 
+test('a state can show on several parts, each rule taking the entry of its own part', () => {
+  const dialog = {
+    file: 'dialog.binding.json',
+    root: '.a63-Dialog-popup',
+    parts: { root: '', backdrop: { at: '.a63-Dialog-backdrop' }, title: ' .a63-Dialog-title' },
+    axes: {},
+    states: {
+      starting: [
+        { part: 'root', selectors: ['[data-starting-style]'] },
+        { part: 'backdrop', selectors: ['[data-starting-style]'] },
+      ],
+      hover: [{ part: 'backdrop', selectors: [':hover'], media: '(hover: hover)' }],
+    },
+  }
+  assert.equal(
+    selectorOf({ when: { state: 'starting' } }, dialog),
+    '.a63-Dialog-popup[data-starting-style]'
+  )
+  assert.equal(
+    selectorOf({ part: 'backdrop', when: { state: 'starting' } }, dialog),
+    '.a63-Dialog-backdrop[data-starting-style]'
+  )
+  assert.equal(
+    selectorOf({ part: 'title', when: { state: 'starting' } }, dialog),
+    '.a63-Dialog-popup[data-starting-style] .a63-Dialog-title'
+  )
+  assert.equal(mediaOf({ part: 'backdrop', when: { state: 'hover' } }, dialog), '(hover: hover)')
+  assert.throws(
+    () => selectorOf({ when: { state: 'hover' } }, dialog),
+    /state "hover" is drawn on no part a rule on "root" can test/
+  )
+})
+
 test('a part of its own stands alone, or inside the root when a rule tests the root', () => {
   const field = {
     file: 'field.binding.json',

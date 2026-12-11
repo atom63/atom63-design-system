@@ -2567,7 +2567,7 @@ export const dialogContract: {
     mobilePlacements: readonly ["bottom", "center"];
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["dialog-portal", "dialog-trigger", "dialog-backdrop", "dialog-viewport", "dialog-popup", "dialog-close", "dialog-close-button", "dialog-header", "dialog-title", "dialog-description", "dialog-panel", "dialog-footer"];
-    states: readonly ["closed", "open", "starting", "ending", "focus-visible"];
+    states: readonly ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"];
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
 
@@ -2610,7 +2610,7 @@ export const dialogSlots: readonly ["dialog-portal", "dialog-trigger", "dialog-b
 export type DialogState = (typeof dialogStates)[number];
 
 // @public (undocumented)
-export const dialogStates: readonly ["closed", "open", "starting", "ending", "focus-visible"];
+export const dialogStates: readonly ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"];
 
 // @public (undocumented)
 export type DialogVisualArchetype = (typeof dialogVisualArchetypes)[number];
