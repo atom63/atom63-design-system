@@ -1059,7 +1059,15 @@
         "carousel-dots",
         "carousel-dot"
       ],
-      "states": ["rest", "hover", "focus-visible", "disabled", "cursor-active", "can-scroll"],
+      "states": [
+        "rest",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "current",
+        "cursor-active",
+        "can-scroll"
+      ],
       "tokenSlots": [],
       "visualArchetypes": ["surface", "overlay", "action"],
       "intent": {

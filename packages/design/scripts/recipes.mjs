@@ -137,7 +137,7 @@ export function recipeProblems(recipe, file) {
  * Where a state is drawn for a rule on `rulePart`: a list of selectors on the root; one
  * `{ part, selectors, media }`; or a list of those, one per part, for a state that shows on
  * several elements (a Dialog's popup and its backdrop both enter). From a list, a rule takes the
- * entry of its own part, else the root's.
+ * entry of its own part, else of the nearest part it sits in, else the root's.
  */
 export function stateEntry(state, rulePart, binding) {
   const entry = binding.states[state]
@@ -145,8 +145,15 @@ export function stateEntry(state, rulePart, binding) {
   if (!Array.isArray(entry)) return { part: 'root', ...entry }
   if (entry.every(item => typeof item === 'string')) return { part: 'root', selectors: entry }
   const entries = entry.map(item => ({ part: 'root', ...item }))
-  const own =
-    entries.find(item => item.part === rulePart) ?? entries.find(item => item.part === 'root')
+  // The rule's own part, then each part it sits in (a Carousel dot's mark is inside the dot).
+  const around = [rulePart]
+  for (let name = rulePart; name && name !== 'root';) {
+    const part = binding.parts[name]
+    name = typeof part === 'string' ? 'root' : part?.at !== undefined ? null : part?.in
+    if (name) around.push(name)
+  }
+  if (!around.includes('root')) around.push('root')
+  const own = around.map(name => entries.find(item => item.part === name)).find(Boolean)
   if (!own)
     throw new Error(
       `${binding.file}: state "${state}" is drawn on no part a rule on "${rulePart}" can test`

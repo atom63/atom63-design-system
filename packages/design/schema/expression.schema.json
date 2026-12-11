@@ -97,7 +97,8 @@
             "tabular-nums",
             "hidden",
             "text",
-            "wrap"
+            "wrap",
+            "pointer"
           ]
         }
       }

@@ -269,3 +269,26 @@ test('a list a contract takes from another contract by $ref is resolved beside i
   assert.deepEqual(axisValues(lists, 'tone'), ['neutral', 'accent', 'subtle'])
   assert.deepEqual(lists.variants, ['segmented', 'pills', 'ghost'])
 })
+
+test('a rule on a part inside another takes the state entry of the part it sits in', () => {
+  const carousel = {
+    file: 'carousel.binding.json',
+    root: '.a63-Carousel',
+    parts: {
+      root: '',
+      dots: { at: '.a63-Carousel-dots' },
+      dot: { in: 'dots', selector: ' .a63-Carousel-dot' },
+      mark: { in: 'dot', selector: '::before' },
+    },
+    axes: { dotTone: { part: 'dots', attribute: 'data-tone' } },
+    states: { current: [{ part: 'dot', selectors: ["[aria-current='true']"] }] },
+  }
+  assert.equal(
+    selectorOf({ part: 'mark', when: { dotTone: 'accent', state: 'current' } }, carousel),
+    ".a63-Carousel-dots[data-tone='accent'] .a63-Carousel-dot[aria-current='true']::before"
+  )
+  assert.throws(
+    () => selectorOf({ part: 'dots', when: { state: 'current' } }, carousel),
+    /state "current" is drawn on no part a rule on "dots" can test/
+  )
+})

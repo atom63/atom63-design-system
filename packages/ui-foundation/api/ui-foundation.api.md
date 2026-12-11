@@ -1241,7 +1241,7 @@ export const carouselContract: {
     defaultDotTone: "neutral";
     dotTones: readonly ["neutral", "accent", "on-media"];
     slots: readonly ["carousel", "carousel-content", "carousel-item", "carousel-previous", "carousel-next", "carousel-cursor", "carousel-dots", "carousel-dot"];
-    states: readonly ["rest", "hover", "focus-visible", "disabled", "cursor-active", "can-scroll"];
+    states: readonly ["rest", "hover", "focus-visible", "disabled", "current", "cursor-active", "can-scroll"];
     visualArchetypes: readonly ["surface", "overlay", "action"];
 };
 
@@ -1273,7 +1273,7 @@ export const carouselSlots: readonly ["carousel", "carousel-content", "carousel-
 export type CarouselState = (typeof carouselStates)[number];
 
 // @public (undocumented)
-export const carouselStates: readonly ["rest", "hover", "focus-visible", "disabled", "cursor-active", "can-scroll"];
+export const carouselStates: readonly ["rest", "hover", "focus-visible", "disabled", "current", "cursor-active", "can-scroll"];
 
 // @public (undocumented)
 export type CarouselVisualArchetype = (typeof carouselVisualArchetypes)[number];

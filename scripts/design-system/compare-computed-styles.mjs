@@ -941,6 +941,76 @@ const COMPONENTS = {
       return out
     },
   },
+  carousel: {
+    contract: 'packages/ui-foundation/contracts/components/carousel.json',
+    markup({ shape, tone, orientation, on, state, current, cursor }) {
+      const target = 'data-compare-target=""'
+      const nav = direction =>
+        `<button type="button" class="a63-Carousel-nav" data-slot="carousel-${direction === 'prev' ? 'previous' : 'next'}" data-direction="${direction}" data-orientation="${orientation}" ${on === direction ? target : ''} ${on === direction && state === 'disabled' ? 'disabled' : ''}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4 6 8l4 4"/></svg><span class="a63-Carousel-sr-only">Slide</span></button>`
+      const dot = index =>
+        `<button type="button" class="a63-Carousel-dot" aria-label="Slide ${index + 1}" ${index === 1 && current ? 'aria-current="true"' : ''} ${index === 1 && on === 'dot' ? target : ''}></button>`
+      const item = `<div class="a63-Carousel-item" data-slot="carousel-item" data-orientation="${orientation}" role="group">Slide</div>`
+      return `<div class="a63-Carousel${cursor ? ' a63-Carousel--cursor-indicator a63-Carousel--cursor-hidden' : ''}" data-slot="carousel" data-orientation="${orientation}" role="region"><div class="a63-Carousel-viewport" data-slot="carousel-content"><div class="a63-Carousel-track" data-orientation="${orientation}">${item}${item}</div></div>${nav('prev')}${nav('next')}${cursor ? '<div class="a63-Carousel-cursor" data-side="next"><svg class="a63-Carousel-cursor-icon" viewBox="0 0 16 16" aria-hidden="true"></svg></div>' : ''}<div class="a63-Carousel-dots" data-slot="carousel-dots" data-orientation="${orientation}" data-shape="${shape}" data-tone="${tone}">${dot(0)}${dot(1)}${dot(2)}</div></div>`
+    },
+    parts: [
+      ['.a63-Carousel', null],
+      ['.a63-Carousel-track', null],
+      ['.a63-Carousel-item', null],
+      ['.a63-Carousel-nav[data-direction="prev"]', null],
+      ['.a63-Carousel-nav[data-direction="next"]', null],
+      ['.a63-Carousel-cursor', null],
+      ['.a63-Carousel-cursor-icon', null],
+      ['.a63-Carousel-dots', null],
+      ['.a63-Carousel-dot:nth-child(2)', null],
+      ['.a63-Carousel-dot:nth-child(2)', '::before'],
+      ['.a63-Carousel-dot:nth-child(1)', '::before'],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /**
+     * Each button in every state and each dot shape, tone and orientation with its middle dot
+     * current or not, at rest and focused; the pointer label; under reduced motion and forced
+     * colours; in every look.
+     */
+    cases(lists) {
+      const list = []
+      for (const orientation of lists.orientations) {
+        for (const on of ['prev', 'next'])
+          for (const state of ['rest', 'hover', 'focus-visible', 'disabled'])
+            list.push({ shape: 'dot', tone: 'neutral', orientation, on, state, current: true })
+        for (const shape of lists.dotShapes.values)
+          for (const tone of lists.dotTones.values)
+            for (const current of [false, true])
+              for (const state of ['rest', 'focus-visible'])
+                list.push({ shape, tone, orientation, on: 'dot', state, current })
+      }
+      list.push({
+        shape: 'dot',
+        tone: 'neutral',
+        orientation: 'horizontal',
+        on: 'dot',
+        state: 'rest',
+        current: true,
+        cursor: true,
+      })
+      const out = []
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      const plain = { theme: 'default', mode: 'light', brand: 'blue' }
+      for (const media of ['reduced-motion', 'forced-colors'])
+        out.push({
+          shape: 'pill',
+          tone: 'accent',
+          orientation: 'horizontal',
+          on: 'prev',
+          state: 'hover',
+          current: true,
+          media,
+          ...plain,
+        })
+      return out
+    },
+  },
   accordion: {
     contract: 'packages/ui-foundation/contracts/components/accordion.json',
     markup({ icon, open, disabled }) {
