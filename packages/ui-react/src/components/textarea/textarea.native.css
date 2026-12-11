@@ -1,0 +1,64 @@
+/*
+ * Textarea: what the recipe does not carry. The recipe (packages/design/components/textarea/
+ * recipe.json, printed below the marker) paints the box of a styled Textarea and resolves its
+ * field slots; this file holds the box's layout and transition, the text field inside it (which
+ * auto-grows to maxRows and reads the box's minimum height), the placeholder, the unstyled form
+ * that nests in a parent's chrome, the dropped shadow and the reduced-motion state.
+ */
+
+.a63-Textarea:not([data-unstyled]) {
+  display: inline-flex;
+  min-width: 0;
+  width: 100%;
+  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Chrome-less field for nesting: the wrapper collapses so the inner <textarea>
+   participates directly in the parent's layout. */
+.a63-Textarea[data-unstyled] {
+  display: contents;
+}
+
+.a63-Textarea-field {
+  flex: 1 1 auto;
+  field-sizing: content;
+  min-width: 0;
+  min-height: var(--textarea-min-height);
+  /* Auto-grow stops at maxRows (12 by default); longer or pasted text scrolls
+     inside the field instead of pushing the page or a dialog's actions away. */
+  max-block-size: calc(var(--textarea-max-rows, 12) * 1lh);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.4;
+  resize: vertical;
+  outline: none;
+}
+
+.a63-Textarea-field::placeholder {
+  color: var(--a63-text-tertiary);
+  opacity: 1;
+}
+
+.a63-Textarea[data-disabled] .a63-Textarea-field {
+  cursor: not-allowed;
+  resize: none;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* shadow={false}: no recessed shadow, for a field on a translucent or flat surface. After the
+   recipe, so it beats the box's own shadow slot. */
+.a63-Textarea[data-shadow='false']:not([data-unstyled]) {
+  --textarea-shadow: 0 0 #0000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Textarea:not([data-unstyled]) {
+    transition: none;
+  }
+}

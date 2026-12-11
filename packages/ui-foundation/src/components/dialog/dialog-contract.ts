@@ -7,7 +7,15 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 export const dialogSizes = ['sm', 'md', 'lg'] as const
 export const dialogMobilePlacements = ['bottom', 'center'] as const
 export const dialogFooterVariants = ['default', 'bare'] as const
-export const dialogStates = ['closed', 'open', 'starting', 'ending', 'focus-visible'] as const
+export const dialogStates = [
+  'closed',
+  'open',
+  'hover',
+  'pressed',
+  'starting',
+  'ending',
+  'focus-visible',
+] as const
 export const dialogSlots = [
   'dialog-portal',
   'dialog-trigger',

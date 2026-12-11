@@ -1,0 +1,608 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "carousel",
+  "description": "How a Carousel looks: its gutter, its previous and next buttons, its pointer label and its page dots, in each dot shape, dot tone and orientation, and in each state. The previous and next buttons and the pointer label are round pills on the overlay surface (its fill, gloss, texture, backdrop, border and shadow); a button goes to the control hover fill on hover and dims at the end of the slides. A page dot is a small round mark in a transparent target: every mark rests in a faint secondary text mix, and the current one takes the primary text colour (neutral), the primary action colour (accent) or full white over pictures (on-media); a pill dot stretches the current mark along the row. The web renderer prints it as the custom properties and rules of carousel.css; carousel.native.css holds the layout (viewport, track, items and their gutter), the placement of the buttons, the pointer label’s tracking, the screen-reader text, the transitions and reduced motion.",
+  "axes": ["dotShape", "dotTone", "orientation"],
+  "rules": [
+    {
+      "description": "The gutter between slides; the size of the previous and next buttons and the pointer label, at least the minimum target; and the colour of the current neutral page dot.",
+      "when": {},
+      "slots": {
+        "gutter": {
+          "dim": [1, "rem"]
+        },
+        "nav-size": {
+          "fn": "max",
+          "args": [
+            {
+              "dim": [2.5, "rem"]
+            },
+            {
+              "var": "--a63-control-min-target"
+            }
+          ]
+        },
+        "dot-current": {
+          "var": "--a63-text-primary"
+        }
+      },
+      "notes": {
+        "dot-current": "The current page dot is a mark the size of a full stop, read like text: it takes the primary text colour, the colour the page’s text has, not a fill."
+      }
+    },
+    {
+      "description": "The pointer label is showing: the system pointer hides over the slides, which the label replaces.",
+      "when": {
+        "state": "cursor-active"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "A button: an overlay pill of the button size (previous)",
+      "part": "previous",
+      "when": {},
+      "properties": {
+        "width": {
+          "ref": "carousel.nav-size"
+        },
+        "height": {
+          "ref": "carousel.nav-size"
+        },
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "cursor": {
+          "keyword": "pointer"
+        }
+      }
+    },
+    {
+      "description": "A button: an overlay pill of the button size (next)",
+      "part": "next",
+      "when": {},
+      "properties": {
+        "width": {
+          "ref": "carousel.nav-size"
+        },
+        "height": {
+          "ref": "carousel.nav-size"
+        },
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "cursor": {
+          "keyword": "pointer"
+        }
+      }
+    },
+    {
+      "description": "Hover on a button that can be used: the control hover fill, without the gloss (previous)",
+      "part": "previous",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        },
+        "background-image": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Hover on a button that can be used: the control hover fill, without the gloss (next)",
+      "part": "next",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        },
+        "background-image": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Focus on a button: the control focus ring (previous)",
+      "part": "previous",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    },
+    {
+      "description": "Focus on a button: the control focus ring (next)",
+      "part": "next",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    },
+    {
+      "description": "A button at the end of the slides: dimmed, and the pointer says it cannot move (previous)",
+      "part": "previous",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": 0.5
+      }
+    },
+    {
+      "description": "A button at the end of the slides: dimmed, and the pointer says it cannot move (next)",
+      "part": "next",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": 0.5
+      }
+    },
+    {
+      "description": "The pointer label: the same overlay pill as a button, at the button size.",
+      "part": "cursor",
+      "when": {},
+      "properties": {
+        "width": {
+          "ref": "carousel.nav-size"
+        },
+        "height": {
+          "ref": "carousel.nav-size"
+        },
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The page dots sit in a row with an item step above and below.",
+      "part": "dots",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "In a column, the item step goes on either side instead.",
+      "part": "dots",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "padding-block": 0,
+        "padding-inline": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A dot is a transparent target the minimum target square, so a pill dot meets the target size on its own.",
+      "part": "dot",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-control-min-target"
+        },
+        "height": {
+          "var": "--a63-control-min-target"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "cursor": {
+          "keyword": "pointer"
+        }
+      }
+    },
+    {
+      "description": "Round dots sit closer: a 24px column each, which still meets the WCAG 2.5.8 target spacing.",
+      "part": "dot",
+      "when": {
+        "dotShape": "dot"
+      },
+      "properties": {
+        "width": {
+          "dim": [1.5, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Round dots in a column: the 24px pitch runs down the column, the minimum target across it.",
+      "part": "dot",
+      "when": {
+        "dotShape": "dot",
+        "orientation": "vertical"
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-control-min-target"
+        },
+        "height": {
+          "dim": [1.5, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The mark: a small round dot in a faint mix of the secondary text colour.",
+      "part": "mark",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [0.5, "rem"]
+        },
+        "height": {
+          "dim": [0.5, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-pill"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-secondary"
+                },
+                "weight": {
+                  "dim": [35, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Over pictures, every mark rests in a half-transparent white.",
+      "part": "mark",
+      "when": {
+        "dotTone": "on-media"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-on-media-foreground"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The current mark, neutral: the dot-current colour.",
+      "part": "mark",
+      "when": {
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "carousel.dot-current"
+        }
+      }
+    },
+    {
+      "description": "The current mark, accent: the primary action colour.",
+      "part": "mark",
+      "when": {
+        "dotTone": "accent",
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "The current mark over pictures: full white.",
+      "part": "mark",
+      "when": {
+        "dotTone": "on-media",
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-on-media-foreground"
+        }
+      }
+    },
+    {
+      "description": "A pill dot stretches the current mark along the row.",
+      "part": "mark",
+      "when": {
+        "dotShape": "pill",
+        "state": "current"
+      },
+      "properties": {
+        "width": {
+          "dim": [1.25, "rem"]
+        }
+      }
+    },
+    {
+      "description": "In a column, a pill dot stretches the current mark down it.",
+      "part": "mark",
+      "when": {
+        "dotShape": "pill",
+        "orientation": "vertical",
+        "state": "current"
+      },
+      "properties": {
+        "width": {
+          "dim": [0.5, "rem"]
+        },
+        "height": {
+          "dim": [1.25, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Focus on a dot: the control focus ring, drawn around the mark.",
+      "part": "mark",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "outline-offset": {
+          "dim": [2, "px"]
+        }
+      }
+    },
+    {
+      "description": "Focus on a dot over pictures: the on-media ring.",
+      "part": "mark",
+      "when": {
+        "dotTone": "on-media",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-color": {
+          "var": "--a63-on-media-ring"
+        }
+      }
+    }
+  ]
+}

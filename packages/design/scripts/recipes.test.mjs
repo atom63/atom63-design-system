@@ -4,7 +4,14 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { axisValues, mediaOf, recipeProblems, renderRecipes, selectorOf } from './recipes.mjs'
+import {
+  axisValues,
+  contractLists,
+  mediaOf,
+  recipeProblems,
+  renderRecipes,
+  selectorOf,
+} from './recipes.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const button = JSON.parse(
@@ -195,6 +202,39 @@ test('a state can hold only under a media query, which wraps every rule that nam
   )
 })
 
+test('a state can show on several parts, each rule taking the entry of its own part', () => {
+  const dialog = {
+    file: 'dialog.binding.json',
+    root: '.a63-Dialog-popup',
+    parts: { root: '', backdrop: { at: '.a63-Dialog-backdrop' }, title: ' .a63-Dialog-title' },
+    axes: {},
+    states: {
+      starting: [
+        { part: 'root', selectors: ['[data-starting-style]'] },
+        { part: 'backdrop', selectors: ['[data-starting-style]'] },
+      ],
+      hover: [{ part: 'backdrop', selectors: [':hover'], media: '(hover: hover)' }],
+    },
+  }
+  assert.equal(
+    selectorOf({ when: { state: 'starting' } }, dialog),
+    '.a63-Dialog-popup[data-starting-style]'
+  )
+  assert.equal(
+    selectorOf({ part: 'backdrop', when: { state: 'starting' } }, dialog),
+    '.a63-Dialog-backdrop[data-starting-style]'
+  )
+  assert.equal(
+    selectorOf({ part: 'title', when: { state: 'starting' } }, dialog),
+    '.a63-Dialog-popup[data-starting-style] .a63-Dialog-title'
+  )
+  assert.equal(mediaOf({ part: 'backdrop', when: { state: 'hover' } }, dialog), '(hover: hover)')
+  assert.throws(
+    () => selectorOf({ when: { state: 'hover' } }, dialog),
+    /state "hover" is drawn on no part a rule on "root" can test/
+  )
+})
+
 test('a part of its own stands alone, or inside the root when a rule tests the root', () => {
   const field = {
     file: 'field.binding.json',
@@ -220,5 +260,50 @@ test('a part of its own stands alone, or inside the root when a rule tests the r
   assert.equal(
     selectorOf({ part: 'description', when: {} }, field),
     '.a63-Field .a63-FieldDescription'
+  )
+})
+
+test('a list a contract takes from another contract by $ref is resolved beside its own lists', () => {
+  const lists = contractLists('toggle-group')
+  assert.deepEqual(lists.tones, contractLists('toggle').tones)
+  assert.deepEqual(axisValues(lists, 'tone'), ['neutral', 'accent', 'subtle'])
+  assert.deepEqual(lists.variants, ['segmented', 'pills', 'ghost'])
+})
+
+test('a rule on a part inside another takes the state entry of the part it sits in', () => {
+  const carousel = {
+    file: 'carousel.binding.json',
+    root: '.a63-Carousel',
+    parts: {
+      root: '',
+      dots: { at: '.a63-Carousel-dots' },
+      dot: { in: 'dots', selector: ' .a63-Carousel-dot' },
+      mark: { in: 'dot', selector: '::before' },
+    },
+    axes: { dotTone: { part: 'dots', attribute: 'data-tone' } },
+    states: { current: [{ part: 'dot', selectors: ["[aria-current='true']"] }] },
+  }
+  assert.equal(
+    selectorOf({ part: 'mark', when: { dotTone: 'accent', state: 'current' } }, carousel),
+    ".a63-Carousel-dots[data-tone='accent'] .a63-Carousel-dot[aria-current='true']::before"
+  )
+  assert.throws(
+    () => selectorOf({ part: 'dots', when: { state: 'current' } }, carousel),
+    /state "current" is drawn on no part a rule on "dots" can test/
+  )
+})
+
+test('an optional axis has no default: unset is its default, and one with a default is a problem', () => {
+  const avatar = JSON.parse(
+    readFileSync(path.join(root, 'packages/design/components/avatar/recipe.json'), 'utf8')
+  )
+  assert.deepEqual(recipeProblems(avatar, 'avatar'), [])
+  const required = { ...avatar, optionalAxes: ['hue'] }
+  assert.ok(
+    recipeProblems(required, 'avatar').some(p => p.includes('axis "ring" has no defaultRing'))
+  )
+  const defaulted = { ...avatar, optionalAxes: ['ring', 'hue', 'size'] }
+  assert.ok(
+    recipeProblems(defaulted, 'avatar').some(p => p.includes('optional axis "size" has a default'))
   )
 })

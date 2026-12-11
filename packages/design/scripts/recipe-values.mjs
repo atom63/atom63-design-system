@@ -13,7 +13,7 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
-import { axisDefault, axisValues } from './recipes.mjs'
+import { axisDefault, axisValues, contractLists } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
@@ -36,7 +36,8 @@ export const cellsOutput = name => `packages/design/generated/${name}.cells.json
  * of the component's own states, the others at their defaults. Each value of every other axis at
  * rest; where the recipe's rules name that value together with primary values, on each of those
  * in every state instead. A component with no axes is drawn at rest and in each own state. Cell
- * ids read the axis values in the recipe's order, then the states: `primary/…/state+state`.
+ * ids read the axis values in the recipe's order (`-` for an optional axis left unset), then the
+ * states: `primary/…/state+state`.
  */
 export function cellsOf(name) {
   const contract = JSON.parse(
@@ -47,7 +48,8 @@ export function cellsOf(name) {
   )
   const spec = readJson(`components/${name}/component.json`)
   const recipe = readJson(`components/${name}/recipe.json`)
-  const { lists, contract: defaults } = contract
+  const { contract: defaults } = contract
+  const lists = contractLists(name)
   const [primary, ...others] = recipe.axes
   const base = Object.fromEntries(
     recipe.axes.map(axis => [axis, axisDefault(recipe, defaults, axis)])
@@ -57,7 +59,10 @@ export function cellsOf(name) {
   const cells = new Map()
   const add = (axes, asked) => {
     const cell = { ...base, ...axes, states: holding(asked, spec) }
-    const id = [...recipe.axes.map(axis => cell[axis]), [...cell.states].sort().join('+')].join('/')
+    const id = [
+      ...recipe.axes.map(axis => cell[axis] ?? '-'),
+      [...cell.states].sort().join('+'),
+    ].join('/')
     cells.set(id, cell)
   }
   add({}, []) // The default instance at rest comes first: the base the others are told against.

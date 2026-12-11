@@ -64,7 +64,7 @@ const axesOverlap = (a, b) =>
   })
 
 /** Problems with one component's spec, in the light of everything it is bound to. */
-export function componentProblems(name, { tokens, check = validator(), spec } = {}) {
+export function componentProblems(name, { tokens, check = validator(), spec, contract } = {}) {
   const file = specFile(name)
   spec ??= readJson(file)
   if (!check(spec))
@@ -79,7 +79,7 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
     at(`has no contract at ${contractFile(name)}`)
     return problems
   }
-  const contract = readJson(contractFile(name))
+  contract ??= readJson(contractFile(name))
   const recipe = existsSync(path.join(root, recipeFile(name))) ? readJson(recipeFile(name)) : null
   const bindingFile = recipeBindings.find(b => readJson(b).recipe === recipeFile(name))
   const binding = bindingFile ? readJson(bindingFile) : null
@@ -160,9 +160,10 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
           for (const weak of winner.states) {
             if (strong === weak || strength(strong) <= strength(weak)) continue
             // The winning rule steps aside where it excludes the stronger state, or a state it implies.
-            const excluded = asList(winner.rule.except?.state)
+            const excluded = asList(winner.rule.when.except?.state)
             if (excluded.some(state => implied(strong).has(state))) continue
-            if (asList(loser.rule.except?.state).some(state => implied(weak).has(state))) continue
+            if (asList(loser.rule.when.except?.state).some(state => implied(weak).has(state)))
+              continue
             at(
               `recipe rule ${winner.index} (${weak}) wins over rule ${loser.index} (${strong}) on ${shared.join(', ')}, though "${strong}" takes precedence`
             )

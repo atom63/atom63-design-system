@@ -7,6 +7,14 @@
       "role": "The round frame that clips the picture or the fallback.",
       "presence": "always"
     },
+    "ring": {
+      "role": "The story ring behind the frame, set off from the face by a gap of the page surface, where a ring is asked for.",
+      "presence": "optional"
+    },
+    "edge": {
+      "role": "A hairline over the face that keeps a light picture from bleeding into a light page.",
+      "presence": "always"
+    },
     "image": {
       "role": "The person’s or entity’s picture, shown once it has loaded.",
       "presence": "state",
@@ -17,16 +25,32 @@
       "presence": "state",
       "states": ["fallback"]
     },
+    "fallback-glyph": {
+      "role": "An icon in the fallback, such as an assistant's sparkle or an app glyph, in place of initials.",
+      "presence": "optional"
+    },
     "badge": {
       "role": "A status dot at the frame’s edge, such as online.",
+      "presence": "optional"
+    },
+    "badge-glyph": {
+      "role": "A glyph inside the badge, shown from the md size.",
       "presence": "optional"
     },
     "group": {
       "role": "A row of avatars that overlap.",
       "presence": "optional"
     },
+    "group-face": {
+      "role": "Each avatar in a group, ringed against the page so the overlapping faces stay apart.",
+      "presence": "optional"
+    },
     "group-count": {
       "role": "The count of avatars a group leaves out, such as +3.",
+      "presence": "optional"
+    },
+    "group-count-glyph": {
+      "role": "An icon in the group count in place of a number.",
       "presence": "optional"
     }
   },

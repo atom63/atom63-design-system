@@ -7,7 +7,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 export const alertDialogVariants = ['default', 'error', 'info', 'success', 'warning'] as const
 export const alertDialogFooterVariants = ['default', 'bare'] as const
 export const alertDialogSizes = ['md', 'sm'] as const
-export const alertDialogStates = ['closed', 'open'] as const
+export const alertDialogStates = ['closed', 'open', 'starting', 'ending'] as const
 export const alertDialogSlots = [
   'alert-dialog-portal',
   'alert-dialog-trigger',

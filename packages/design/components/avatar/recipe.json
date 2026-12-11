@@ -1,0 +1,847 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "avatar",
+  "description": "How an Avatar looks at each size and shape, with and without a ring and a hue: the value of each slot and, where a value is drawn straight onto a part, that property. A round frame (the avatar radius, or a medium corner when square) of eight space units at md, with a hairline edge in the subtle border colour laid over the face. The fallback is the muted fill in secondary text, its initials 40% of the frame and an icon at the control icon size of the size step; a hue tints it with that category hue’s subtle fill, laid over the page surface, and its text. A ring sets the face off with a gap of the page surface: unseen draws the ring fill (the accent unless a product sets one), seen a thinner ring in the control border colour. The status badge is a dot in the primary action colour, ringed against the page, that grows with the frame and shows its glyph from md. A group rings each face against the page, and its count is a muted face in secondary text. The web renderer prints it as the custom properties and rules of avatar.css; avatar.native.css holds the layout, the ring and edge pseudo-elements, the cap-height centring of initials, the badge position, the group overlap, the group count’s size from its siblings and forced colours.",
+  "axes": ["size", "shape", "ring", "hue"],
+  "optionalAxes": ["ring", "hue"],
+  "rules": [
+    {
+      "description": "The md frame: eight space units across, with the avatar radius.",
+      "when": {},
+      "slots": {
+        "size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "radius": {
+          "var": "--a63-avatar-radius",
+          "fallback": {
+            "var": "--radius-pill"
+          }
+        }
+      },
+      "properties": {
+        "width": {
+          "ref": "avatar.size"
+        },
+        "height": {
+          "ref": "avatar.size"
+        },
+        "border-radius": {
+          "ref": "avatar.radius"
+        }
+      }
+    },
+    {
+      "description": "The xs frame: five space units.",
+      "when": {
+        "size": "xs"
+      },
+      "slots": {
+        "size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The sm frame: six space units.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The lg frame: ten space units.",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A square frame takes the medium corner in every theme.",
+      "when": {
+        "shape": "square"
+      },
+      "slots": {
+        "radius": {
+          "var": "--radius-md"
+        }
+      }
+    },
+    {
+      "description": "The red hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "red"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-red-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-red-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The orange hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "orange"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-orange-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-orange-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The amber hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "amber"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-amber-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-amber-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The yellow hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "yellow"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-yellow-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-yellow-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The lime hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "lime"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-lime-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-lime-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The green hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "green"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-green-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-green-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The emerald hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "emerald"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-emerald-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-emerald-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The teal hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "teal"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-teal-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-teal-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The cyan hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "cyan"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-cyan-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-cyan-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The sky hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "sky"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-sky-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-sky-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The blue hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "blue"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-blue-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-blue-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The indigo hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "indigo"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-indigo-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-indigo-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The violet hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "violet"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-violet-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-violet-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The purple hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "purple"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-purple-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-purple-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The fuchsia hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "fuchsia"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-fuchsia-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-fuchsia-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The pink hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "pink"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-pink-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-pink-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The rose hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "rose"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-rose-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-rose-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The neutral hue: its subtle fill and the text that reads on it.",
+      "when": {
+        "hue": "neutral"
+      },
+      "slots": {
+        "hue": {
+          "var": "--a63-category-neutral-subtle"
+        },
+        "hue-foreground": {
+          "var": "--a63-category-neutral-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "A ring sets the face off from the ring with a gap of the page surface, drawn as an outline above the ring.",
+      "when": {
+        "ring": ["unseen", "seen"]
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-surface-page"
+        }
+      }
+    },
+    {
+      "description": "The unseen ring, four pixels out from the face. Its fill is the ring fill a product may set (a colour or a gradient, which no single longhand holds), else the accent; avatar.native.css paints it.",
+      "part": "ring",
+      "when": {
+        "ring": "unseen"
+      },
+      "properties": {
+        "inset": {
+          "dim": [-4, "px"]
+        },
+        "border-radius": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "avatar.radius"
+              },
+              {
+                "dim": [4, "px"]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The seen ring: thinner, in the control border colour.",
+      "part": "ring",
+      "when": {
+        "ring": "seen"
+      },
+      "properties": {
+        "inset": {
+          "dim": [-3, "px"]
+        },
+        "border-radius": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "avatar.radius"
+              },
+              {
+                "dim": [4, "px"]
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "var": "--a63-border-control"
+        },
+        "background-image": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The edge: a control-width hairline in the subtle border colour, over the face.",
+      "part": "edge",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "ref": "avatar.radius"
+        }
+      }
+    },
+    {
+      "description": "The picture fills the frame, in its corner.",
+      "part": "image",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "ref": "avatar.radius"
+        }
+      }
+    },
+    {
+      "description": "The fallback: the muted fill in secondary text; initials scale with the frame at 40% of its diameter, so two letters keep clear space at every size and form factor.",
+      "part": "fallback",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "ref": "avatar.radius"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "ref": "avatar.size"
+              },
+              0.4
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "At xs the initials take a step under the xs control size, so they still fit.",
+      "part": "fallback",
+      "when": {
+        "size": "xs"
+      },
+      "properties": {
+        "font-size": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-control-font-size-xs"
+              },
+              {
+                "dim": [2, "px"]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A hue tints the fallback with its subtle fill, laid over the page surface so the initials keep their contrast on a selected or hovered row, and its text.",
+      "part": "fallback",
+      "when": {
+        "hue": [
+          "red",
+          "orange",
+          "amber",
+          "yellow",
+          "lime",
+          "green",
+          "emerald",
+          "teal",
+          "cyan",
+          "sky",
+          "blue",
+          "indigo",
+          "violet",
+          "purple",
+          "fuchsia",
+          "pink",
+          "rose",
+          "neutral"
+        ]
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "background-image": {
+          "gradient": {
+            "kind": "linear",
+            "stops": [
+              {
+                "color": {
+                  "ref": "avatar.hue"
+                }
+              },
+              {
+                "color": {
+                  "ref": "avatar.hue"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "ref": "avatar.hue-foreground"
+        }
+      }
+    },
+    {
+      "description": "An icon fallback sits at the control icon size of the md step.",
+      "part": "fallback-glyph",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-control-icon-size-md"
+        },
+        "block-size": {
+          "var": "--a63-control-icon-size-md"
+        }
+      }
+    },
+    {
+      "description": "An icon fallback at the xs control icon size.",
+      "part": "fallback-glyph",
+      "when": {
+        "size": "xs"
+      },
+      "properties": {
+        "inline-size": {
+          "var": "--a63-control-icon-size-xs"
+        },
+        "block-size": {
+          "var": "--a63-control-icon-size-xs"
+        }
+      }
+    },
+    {
+      "description": "An icon fallback at the sm control icon size.",
+      "part": "fallback-glyph",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "inline-size": {
+          "var": "--a63-control-icon-size-sm"
+        },
+        "block-size": {
+          "var": "--a63-control-icon-size-sm"
+        }
+      }
+    },
+    {
+      "description": "An icon fallback at the lg control icon size.",
+      "part": "fallback-glyph",
+      "when": {
+        "size": "lg"
+      },
+      "properties": {
+        "inline-size": {
+          "var": "--a63-control-icon-size-lg"
+        },
+        "block-size": {
+          "var": "--a63-control-icon-size-lg"
+        }
+      }
+    },
+    {
+      "description": "The status badge: a dot in the primary action colour, in the frame’s corner, ringed against the page (or the colour a product sets behind it).",
+      "part": "badge",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "ref": "avatar.radius"
+        },
+        "background-color": {
+          "var": "--a63-action-primary"
+        },
+        "color": {
+          "var": "--a63-action-primary-foreground"
+        },
+        "box-shadow": {
+          "seq": [
+            0,
+            0,
+            0,
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-border-width"
+                  },
+                  2
+                ]
+              }
+            },
+            {
+              "var": "--a63-avatar-badge-ring",
+              "fallback": {
+                "var": "--a63-surface-page"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "At xs and sm the badge is a plain two-unit dot, too small for a glyph.",
+      "part": "badge",
+      "when": {
+        "size": ["xs", "sm"]
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-space-2"
+        },
+        "height": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "At md the badge grows to two and a half units.",
+      "part": "badge",
+      "when": {
+        "size": "md"
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-space-2_5"
+        },
+        "height": {
+          "var": "--a63-space-2_5"
+        }
+      }
+    },
+    {
+      "description": "At lg the badge grows to three units.",
+      "part": "badge",
+      "when": {
+        "size": "lg"
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-space-3"
+        },
+        "height": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "At xs and sm the badge hides its glyph.",
+      "part": "badge-glyph",
+      "when": {
+        "size": ["xs", "sm"]
+      },
+      "properties": {
+        "display": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "From md the badge’s glyph is two units.",
+      "part": "badge-glyph",
+      "when": {
+        "size": ["md", "lg"]
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-space-2"
+        },
+        "height": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "In a group each face is ringed against the page (or the colour a product sets behind the group).",
+      "part": "group-face",
+      "when": {},
+      "properties": {
+        "box-shadow": {
+          "seq": [
+            0,
+            0,
+            0,
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-border-width"
+                  },
+                  2
+                ]
+              }
+            },
+            {
+              "var": "--a63-avatar-group-ring",
+              "fallback": {
+                "var": "--a63-surface-page"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "The group count: a muted face of the md frame, ringed like the faces, its count in secondary text at the sm control size.",
+      "part": "group-count",
+      "when": {},
+      "properties": {
+        "width": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "border-radius": {
+          "var": "--a63-avatar-radius",
+          "fallback": {
+            "var": "--radius-pill"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "box-shadow": {
+          "seq": [
+            0,
+            0,
+            0,
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-border-width"
+                  },
+                  2
+                ]
+              }
+            },
+            {
+              "var": "--a63-avatar-group-ring",
+              "fallback": {
+                "var": "--a63-surface-page"
+              }
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "The group count’s icon is four units.",
+      "part": "group-count-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-space-4"
+        },
+        "height": {
+          "var": "--a63-space-4"
+        }
+      }
+    }
+  ]
+}

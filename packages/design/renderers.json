@@ -63,6 +63,18 @@
           "file": "packages/styles/src/recipe-cells/accordion.browser.test.ts",
           "name": "Accordion golden cells match Chromium"
         },
+        "alert-dialog": {
+          "file": "packages/styles/src/recipe-cells/alert-dialog.browser.test.ts",
+          "name": "AlertDialog golden cells match Chromium"
+        },
+        "textarea": {
+          "file": "packages/styles/src/recipe-cells/textarea.browser.test.ts",
+          "name": "Textarea golden cells match Chromium"
+        },
+        "dialog": {
+          "file": "packages/styles/src/recipe-cells/dialog.browser.test.ts",
+          "name": "Dialog golden cells match Chromium"
+        },
         "field": {
           "file": "packages/styles/src/recipe-cells/field.browser.test.ts",
           "name": "Field golden cells match Chromium"
@@ -70,6 +82,26 @@
         "tabs": {
           "file": "packages/styles/src/recipe-cells/tabs.browser.test.ts",
           "name": "Tabs golden cells match Chromium"
+        },
+        "card": {
+          "file": "packages/styles/src/recipe-cells/card.browser.test.ts",
+          "name": "Card golden cells match Chromium"
+        },
+        "item": {
+          "file": "packages/styles/src/recipe-cells/item.browser.test.ts",
+          "name": "Item golden cells match Chromium"
+        },
+        "avatar": {
+          "file": "packages/styles/src/recipe-cells/avatar.browser.test.ts",
+          "name": "Avatar golden cells match Chromium"
+        },
+        "carousel": {
+          "file": "packages/styles/src/recipe-cells/carousel.browser.test.ts",
+          "name": "Carousel golden cells match Chromium"
+        },
+        "toggle-group": {
+          "file": "packages/styles/src/recipe-cells/toggle-group.browser.test.ts",
+          "name": "ToggleGroup golden cells match Chromium"
         },
         "select": {
           "file": "packages/styles/src/recipe-cells/select.browser.test.ts",

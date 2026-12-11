@@ -1,0 +1,1068 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "item",
+  "description": "How an Item row, its parts and its group look in each variant, size, tone and state: the value of each slot and, where a value is drawn straight onto a part, that property. A row is a large-cornered box with a transparent hairline edge, its title at body size and weight 500, its description and meta in secondary text. default draws no chrome, outline the subtle border, muted half the muted fill. A row that acts takes half the selected fill on hover and a focus ring (the focus colour on its edge, a half-strength outline); a selected or current row takes the selected fill and text, or the accent wash with tone accent, and tone destructive draws its title and icons in the danger text colour. md, sm and xs step the gap, the padding (block padding from the row contract) and, at xs, the type down to the control ramp. Media is transparent by default, an icon is sized at four units, an image is a small-cornered frame whose height steps with the row and whose aspect sets its width, and an icon with a hue is a filled tile in that category hue’s subtle pair. An inset group is one panel card with a hairline in light mode, or a muted card; its caption and note sit outside in secondary footnote text. The web renderer prints it as the custom properties and rules of item.css; item.native.css holds the layout, the group’s gaps and joined rows with their dividers and row heights, the floor of a row that acts, the stretched title link, the meta column, the unread mark, the disabled fade, the line heights, rows in a side surface or a menu, and forced colours.",
+  "axes": [
+    "variant",
+    "size",
+    "tone",
+    "mediaVariant",
+    "mediaAspect",
+    "mediaHue",
+    "groupVariant",
+    "groupSurface"
+  ],
+  "optionalAxes": ["mediaHue"],
+  "rules": [
+    {
+      "description": "The row: a large-cornered box with a transparent hairline edge, its text at body size.",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "font-size": {
+          "var": "--a63-type-body-font-size"
+        }
+      }
+    },
+    {
+      "description": "Hover on a row that acts: half the neutral selected fill, so a selected row stays visibly stronger than a hovered one.",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-selected-background"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Focus on a row that acts: the focus colour on its edge and a half-strength focus outline.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-focus-ring"
+        },
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-focus-ring"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "default: no chrome.",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "outline: the subtle border.",
+      "when": {
+        "variant": "outline"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "muted: half the muted fill, with no edge.",
+      "when": {
+        "variant": "muted"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "tone destructive: a row that does something irreversible (Sign out, Delete account) draws its text in the danger colour. Selected, it keeps the neutral fill and text.",
+      "when": {
+        "tone": "destructive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "Selected: the row the user picked takes the neutral selected fill and its text.",
+      "when": {
+        "state": "selected"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-selected-background"
+        },
+        "color": {
+          "var": "--a63-selected-foreground"
+        }
+      }
+    },
+    {
+      "description": "Current: the row for the page the user is on takes the neutral selected fill and its text.",
+      "when": {
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-selected-background"
+        },
+        "color": {
+          "var": "--a63-selected-foreground"
+        }
+      }
+    },
+    {
+      "description": "Selected with tone accent: the primary wash (current draws the same).",
+      "when": {
+        "tone": "accent",
+        "state": "selected",
+        "except": {
+          "state": "current"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-selected-accent-background"
+        },
+        "color": {
+          "var": "--a63-selected-accent-foreground"
+        }
+      }
+    },
+    {
+      "description": "Current with tone accent: the primary wash.",
+      "when": {
+        "tone": "accent",
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-selected-accent-background"
+        },
+        "color": {
+          "var": "--a63-selected-accent-foreground"
+        }
+      }
+    },
+    {
+      "description": "md: four units between the parts; the block padding comes from the row contract, so the design language can retune row density.",
+      "when": {
+        "size": "md"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4"
+        },
+        "padding-block": {
+          "var": "--a63-row-padding-block-md"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "sm: a tighter gap, the sm row padding.",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "gap": {
+          "dim": [0.625, "rem"]
+        },
+        "padding-block": {
+          "var": "--a63-row-padding-block-sm"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "xs: two units between the parts, a narrow inline padding, and the text on the sm control size for dense menus.",
+      "when": {
+        "size": "xs"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block": {
+          "var": "--a63-row-padding-block-xs"
+        },
+        "padding-inline": {
+          "dim": [0.625, "rem"]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "tone destructive draws every icon in the row in the danger colour.",
+      "part": "glyph",
+      "when": {
+        "tone": "destructive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "The media lockup: two units between its pieces.",
+      "part": "media",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "Default media draws no fill.",
+      "part": "media",
+      "when": {
+        "mediaVariant": "default"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "An icon the caller has not sized is four units.",
+      "part": "media-glyph",
+      "when": {
+        "mediaVariant": "icon"
+      },
+      "properties": {
+        "width": {
+          "dim": [1, "rem"]
+        },
+        "height": {
+          "dim": [1, "rem"]
+        }
+      }
+    },
+    {
+      "description": "An image: a small-cornered square frame ten units tall; its aspect sets the width from the height.",
+      "part": "media",
+      "when": {
+        "mediaVariant": "image"
+      },
+      "properties": {
+        "height": {
+          "dim": [2.5, "rem"]
+        },
+        "aspect-ratio": 1,
+        "border-radius": {
+          "var": "--radius-sm"
+        }
+      }
+    },
+    {
+      "description": "A portrait image is three wide by four tall.",
+      "part": "media",
+      "when": {
+        "mediaVariant": "image",
+        "mediaAspect": "portrait"
+      },
+      "properties": {
+        "aspect-ratio": {
+          "op": "/",
+          "args": [3, 4]
+        }
+      }
+    },
+    {
+      "description": "A landscape image is four wide by three tall.",
+      "part": "media",
+      "when": {
+        "mediaVariant": "image",
+        "mediaAspect": "landscape"
+      },
+      "properties": {
+        "aspect-ratio": {
+          "op": "/",
+          "args": [4, 3]
+        }
+      }
+    },
+    {
+      "description": "In an md row a portrait cover takes the next rung up, so its width stays close to a square’s and the row keeps its rhythm.",
+      "part": "media",
+      "when": {
+        "size": "md",
+        "mediaVariant": "image",
+        "mediaAspect": "portrait"
+      },
+      "properties": {
+        "height": {
+          "dim": [3, "rem"]
+        }
+      }
+    },
+    {
+      "description": "In an sm row an image is eight units tall.",
+      "part": "media",
+      "when": {
+        "size": "sm",
+        "mediaVariant": "image"
+      },
+      "properties": {
+        "height": {
+          "dim": [2, "rem"]
+        }
+      }
+    },
+    {
+      "description": "In an sm row a portrait cover is ten units tall.",
+      "part": "media",
+      "when": {
+        "size": "sm",
+        "mediaVariant": "image",
+        "mediaAspect": "portrait"
+      },
+      "properties": {
+        "height": {
+          "dim": [2.5, "rem"]
+        }
+      }
+    },
+    {
+      "description": "In an xs row an image is six units tall.",
+      "part": "media",
+      "when": {
+        "size": "xs",
+        "mediaVariant": "image"
+      },
+      "properties": {
+        "height": {
+          "dim": [1.5, "rem"]
+        }
+      }
+    },
+    {
+      "description": "In an xs row a portrait cover is eight units tall.",
+      "part": "media",
+      "when": {
+        "size": "xs",
+        "mediaVariant": "image",
+        "mediaAspect": "portrait"
+      },
+      "properties": {
+        "height": {
+          "dim": [2, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The red hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "red"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-red-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-red-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The orange hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "orange"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-orange-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-orange-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The amber hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "amber"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-amber-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-amber-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The yellow hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "yellow"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-yellow-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-yellow-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The lime hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "lime"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-lime-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-lime-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The green hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "green"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-green-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-green-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The emerald hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "emerald"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-emerald-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-emerald-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The teal hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "teal"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-teal-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-teal-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The cyan hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "cyan"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-cyan-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-cyan-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The sky hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "sky"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-sky-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-sky-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The blue hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "blue"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-blue-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-blue-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The indigo hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "indigo"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-indigo-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-indigo-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The violet hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "violet"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-violet-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-violet-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The purple hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "purple"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-purple-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-purple-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The fuchsia hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "fuchsia"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-fuchsia-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-fuchsia-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The pink hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "pink"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-pink-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-pink-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The rose hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "rose"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-rose-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-rose-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "The neutral hue: its subtle fill and the text that reads on it.",
+      "part": "media",
+      "when": {
+        "mediaHue": "neutral"
+      },
+      "slots": {
+        "media-fill": {
+          "var": "--a63-category-neutral-subtle"
+        },
+        "media-ink": {
+          "var": "--a63-category-neutral-subtle-foreground"
+        }
+      }
+    },
+    {
+      "description": "An icon with a hue is a medium-cornered tile of seven units, in the hue’s subtle fill and text.",
+      "part": "media",
+      "when": {
+        "mediaVariant": "icon",
+        "mediaHue": [
+          "red",
+          "orange",
+          "amber",
+          "yellow",
+          "lime",
+          "green",
+          "emerald",
+          "teal",
+          "cyan",
+          "sky",
+          "blue",
+          "indigo",
+          "violet",
+          "purple",
+          "fuchsia",
+          "pink",
+          "rose",
+          "neutral"
+        ]
+      },
+      "properties": {
+        "inline-size": {
+          "dim": [1.75, "rem"]
+        },
+        "block-size": {
+          "dim": [1.75, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "background-color": {
+          "ref": "item.media-fill"
+        },
+        "color": {
+          "ref": "item.media-ink"
+        }
+      }
+    },
+    {
+      "description": "In an md row the tile is eight units.",
+      "part": "media",
+      "when": {
+        "size": "md",
+        "mediaVariant": "icon",
+        "mediaHue": [
+          "red",
+          "orange",
+          "amber",
+          "yellow",
+          "lime",
+          "green",
+          "emerald",
+          "teal",
+          "cyan",
+          "sky",
+          "blue",
+          "indigo",
+          "violet",
+          "purple",
+          "fuchsia",
+          "pink",
+          "rose",
+          "neutral"
+        ]
+      },
+      "properties": {
+        "inline-size": {
+          "dim": [2, "rem"]
+        },
+        "block-size": {
+          "dim": [2, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The content column: a space unit between the title and the lines under it.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-unit"
+        }
+      }
+    },
+    {
+      "description": "In an xs row the lines sit together.",
+      "part": "content",
+      "when": {
+        "size": "xs"
+      },
+      "properties": {
+        "gap": 0
+      }
+    },
+    {
+      "description": "The title: body size, weight 500.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--a63-type-body-font-size"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "In an xs row the title is at the sm control size.",
+      "part": "title",
+      "when": {
+        "size": "xs"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "tone destructive draws the title in the danger colour, selected or not.",
+      "part": "title",
+      "when": {
+        "tone": "destructive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "The meta: secondary text at the xs control size, a space unit between its pieces.",
+      "part": "meta",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "The description: secondary text at the secondary control size (the subheadline where a product sets none), regular weight.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-secondary",
+          "fallback": {
+            "var": "--a63-type-subhead-font-size"
+          }
+        },
+        "font-weight": 400
+      }
+    },
+    {
+      "description": "In an xs row the description is at the xs control size.",
+      "part": "description",
+      "when": {
+        "size": "xs"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "A link in the description turns to the accent text colour under the pointer.",
+      "part": "description-link",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-accent"
+        }
+      }
+    },
+    {
+      "description": "Actions: two units apart.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The header band: two units apart.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The footer band: two units apart.",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "An inset group: one large-cornered card (or the corner a product sets) on the panel fill. In light mode the panel sits within a hair of the page, so an inset hairline in the subtle border colour draws its edge; dark mode has the contrast in the fill and keeps no edge. The mode switch comes from the if-light and if-dark tokens, not a selector.",
+      "part": "group",
+      "when": {
+        "groupVariant": "inset"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--a63-inset-group-radius",
+          "fallback": {
+            "var": "--radius-lg"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        },
+        "box-shadow": {
+          "seq": [
+            {
+              "var": "--a63-if-light",
+              "fallback": {
+                "seq": [
+                  {
+                    "keyword": "inset"
+                  },
+                  0,
+                  0,
+                  0,
+                  {
+                    "var": "--a63-control-border-width"
+                  },
+                  {
+                    "var": "--a63-border-subtle"
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-if-dark",
+              "fallback": {
+                "keyword": "none"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "A muted inset group: the grey card for a white page, with no edge.",
+      "part": "group",
+      "when": {
+        "groupVariant": "inset",
+        "groupSurface": "muted"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The group caption: outside the card, in line with the row text, in secondary footnote text, upper case, two units above the card.",
+      "part": "group-label",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-4"
+        },
+        "padding-block-end": {
+          "var": "--a63-space-2"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-type-footnote-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-xs"
+          }
+        },
+        "font-weight": 400,
+        "line-height": {
+          "var": "--a63-type-footnote-line-height",
+          "fallback": 1.4
+        },
+        "text-transform": {
+          "keyword": "uppercase"
+        }
+      }
+    },
+    {
+      "description": "The group note: in line with the row text, in secondary footnote text, two units under the card.",
+      "part": "group-description",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-4"
+        },
+        "padding-block-start": {
+          "var": "--a63-space-2"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-type-footnote-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-xs"
+          }
+        },
+        "line-height": {
+          "var": "--a63-type-footnote-line-height",
+          "fallback": 1.4
+        }
+      }
+    },
+    {
+      "description": "A separator between rows keeps two units above and below.",
+      "part": "separator",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-2"
+        }
+      }
+    }
+  ]
+}

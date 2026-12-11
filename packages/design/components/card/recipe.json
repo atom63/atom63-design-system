@@ -1,0 +1,908 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "card",
+  "description": "How a Card and its parts look in each variant, padding, label tone and title size, and in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The surface reads the surface levers: the panel fill under the surface gloss and texture, the subtle border at the surface border width and style, the surface radius (else the card radius, three extra-large steps; two for overlay), its inner shadow and resting shadow, in primary text. filled trades the border and shadow for the muted fill, elevated the border for the raised shadow, ghost draws no shell and shows a wash in half the muted fill on hover and focus. An interactive or overlay card lifts on hover and focus: the control border and the resting shadow with a soft drop under it. The padding steps the card’s inset, which the media frame subtracts from the card radius so its corners stay concentric. The header, content and footer step their own padding and gaps; the title is bold at the xl type step (the heading face at 2xl when lg), the description secondary at sm, the label primary or secondary. The cursor label is a pill in the on-media colours. The web renderer prints it as the custom properties and rules of card.css; card.native.css holds the layout, the lift’s translation and stacking, the wash’s box and scale, the media frames and overlay positions, the line clamps, the link wrapper, the padding a wide card steps up to, the media zoom, the cursor label’s position and reduced motion.",
+  "axes": [
+    "variant",
+    "padding",
+    "headerPadding",
+    "contentPadding",
+    "footerPadding",
+    "labelTone",
+    "titleSize"
+  ],
+  "axisDefaults": {
+    "padding": "md",
+    "headerPadding": "md",
+    "contentPadding": "md",
+    "footerPadding": "md"
+  },
+  "axisLists": {
+    "headerPadding": "paddings",
+    "footerPadding": "contentPaddings"
+  },
+  "rules": [
+    {
+      "description": "The surface: the card radius and the md inset, the panel fill under the surface gloss and texture, the subtle border, the surface inner and resting shadows, in primary text. Lifted, it takes the control border and the resting shadow with a soft drop under it.",
+      "when": {},
+      "slots": {
+        "radius": {
+          "var": "--radius-3xl"
+        },
+        "pad": {
+          "dim": [0.375, "rem"]
+        },
+        "lift-border": {
+          "var": "--a63-border-control"
+        },
+        "lift-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-shadow"
+            },
+            {
+              "shadow": {
+                "x": 0,
+                "y": {
+                  "dim": [12, "px"]
+                },
+                "blur": {
+                  "dim": [24, "px"]
+                },
+                "spread": {
+                  "dim": [-8, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-shadow-color"
+                        },
+                        "weight": {
+                          "dim": [22, "%"]
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "properties": {
+        "padding": {
+          "ref": "card.pad"
+        },
+        "border-width": {
+          "var": "--a63-surface-border-width"
+        },
+        "border-style": {
+          "var": "--a63-surface-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "ref": "card.radius"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-surface-gloss"
+            },
+            {
+              "var": "--a63-surface-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-surface-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-surface-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-surface-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "padding none: no inset.",
+      "when": {
+        "padding": "none"
+      },
+      "slots": {
+        "pad": {
+          "dim": [0, "px"]
+        }
+      }
+    },
+    {
+      "description": "padding sm: a one-unit inset.",
+      "when": {
+        "padding": "sm"
+      },
+      "slots": {
+        "pad": {
+          "dim": [0.25, "rem"]
+        }
+      }
+    },
+    {
+      "description": "padding md: a one-and-a-half-unit inset.",
+      "when": {
+        "padding": "md"
+      },
+      "slots": {
+        "pad": {
+          "dim": [0.375, "rem"]
+        }
+      }
+    },
+    {
+      "description": "padding lg: a three-unit inset.",
+      "when": {
+        "padding": "lg"
+      },
+      "slots": {
+        "pad": {
+          "dim": [0.75, "rem"]
+        }
+      }
+    },
+    {
+      "description": "filled: one boundary, the fill. The muted surface with no border or resting shadow, for a card on a white page.",
+      "when": {
+        "variant": "filled"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "box-shadow": {
+          "var": "--a63-surface-inner-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      }
+    },
+    {
+      "description": "elevated: one boundary, the shadow. The panel fill with a soft lift and no border, for a white card on a tinted or grey ground.",
+      "when": {
+        "variant": "elevated"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-surface-raised-shadow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "overlay: a step smaller corner.",
+      "when": {
+        "variant": "overlay"
+      },
+      "slots": {
+        "radius": {
+          "var": "--radius-2xl"
+        }
+      }
+    },
+    {
+      "description": "ghost: no shell, only the wash under the pointer.",
+      "when": {
+        "variant": "ghost"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "An interactive or overlay card lifts under a fine pointer: the lifted edge and shadow.",
+      "when": {
+        "variant": ["interactive", "overlay"],
+        "state": "hover"
+      },
+      "properties": {
+        "border-color": {
+          "ref": "card.lift-border"
+        },
+        "box-shadow": {
+          "ref": "card.lift-shadow"
+        }
+      }
+    },
+    {
+      "description": "An interactive or overlay card lifts the same way with keyboard focus.",
+      "when": {
+        "variant": ["interactive", "overlay"],
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-color": {
+          "ref": "card.lift-border"
+        },
+        "box-shadow": {
+          "ref": "card.lift-shadow"
+        }
+      }
+    },
+    {
+      "description": "Focus: the focus ring, two pixels out.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        },
+        "outline-offset": {
+          "dim": [2, "px"]
+        }
+      }
+    },
+    {
+      "description": "While the pointer label shows, it reads as the cursor: the system cursor hides.",
+      "when": {
+        "state": "cursor-active"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The ghost wash: half the muted fill, two extra-large corners, hidden at rest.",
+      "part": "wash",
+      "when": {
+        "variant": "ghost"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-2xl"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The wash shows under a fine pointer.",
+      "part": "wash",
+      "when": {
+        "variant": "ghost",
+        "state": "hover"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "The wash shows with keyboard focus.",
+      "part": "wash",
+      "when": {
+        "variant": "ghost",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "The header: a space unit between the label and the action, four units of padding at md.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The header at padding none.",
+      "part": "header",
+      "when": {
+        "headerPadding": "none"
+      },
+      "properties": {
+        "padding": 0
+      }
+    },
+    {
+      "description": "The header at padding sm.",
+      "part": "header",
+      "when": {
+        "headerPadding": "sm"
+      },
+      "properties": {
+        "padding": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The header at padding md.",
+      "part": "header",
+      "when": {
+        "headerPadding": "md"
+      },
+      "properties": {
+        "padding": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The header at padding lg.",
+      "part": "header",
+      "when": {
+        "headerPadding": "lg"
+      },
+      "properties": {
+        "padding": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "The label: primary text at a small size.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "dim": [0.875, "rem"]
+        }
+      }
+    },
+    {
+      "description": "A muted label rests in the secondary text colour, for a kicker or meta line.",
+      "part": "label",
+      "when": {
+        "labelTone": "muted"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The media frame: its corner is the card radius less the inset, so it stays concentric; half the muted fill shows while it loads.",
+      "part": "media",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "ref": "card.radius"
+              },
+              {
+                "ref": "card.pad"
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "With no inset the media runs full bleed: its own corners are square, and the card’s rounded clip draws the outer ones.",
+      "part": "media",
+      "when": {
+        "padding": "none"
+      },
+      "properties": {
+        "border-radius": 0
+      }
+    },
+    {
+      "description": "The scrim: the media stage colour fading up from three quarters at the bottom to nothing, so text over a picture stays legible.",
+      "part": "media-overlay-scrim",
+      "when": {},
+      "properties": {
+        "background-image": {
+          "gradient": {
+            "kind": "linear",
+            "prelude": [
+              {
+                "keyword": "to"
+              },
+              {
+                "keyword": "top"
+              }
+            ],
+            "stops": [
+              {
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-media-stage"
+                        },
+                        "weight": {
+                          "dim": [75, "%"]
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-media-stage"
+                        },
+                        "weight": {
+                          "dim": [25, "%"]
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "position": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The text along the bottom of the media: three units apart, four units in.",
+      "part": "media-overlay-bottom",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The content at padding none.",
+      "part": "content",
+      "when": {
+        "contentPadding": "none"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding": 0
+      }
+    },
+    {
+      "description": "The content at padding xs.",
+      "part": "content",
+      "when": {
+        "contentPadding": "xs"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The content at padding sm.",
+      "part": "content",
+      "when": {
+        "contentPadding": "sm"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The content at padding md (its default): two units between its pieces, four units in.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The content at padding lg.",
+      "part": "content",
+      "when": {
+        "contentPadding": "lg"
+      },
+      "properties": {
+        "gap": {
+          "dim": [0.875, "rem"]
+        },
+        "padding": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "The title: bold primary text at the xl type step, set tight.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "var": "--typography-xl-font-size"
+        },
+        "font-weight": 700,
+        "line-height": 1.2
+      }
+    },
+    {
+      "description": "A page-level title, such as a sign-in card’s heading: the heading face, one step up.",
+      "part": "title",
+      "when": {
+        "titleSize": "lg"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-heading",
+          "fallback": {
+            "var": "--a63-font-app"
+          }
+        },
+        "font-size": {
+          "var": "--typography-2xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-2xl-line-height"
+        }
+      }
+    },
+    {
+      "description": "The description: secondary text at the sm type step.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.4
+      }
+    },
+    {
+      "description": "Tags: a unit and a half apart.",
+      "part": "tags",
+      "when": {},
+      "properties": {
+        "gap": {
+          "dim": [0.375, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The footer: two units apart, four units in at md, with no padding above (the content’s padding already separates them).",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block-start": 0,
+        "padding-block-end": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The footer at padding none.",
+      "part": "footer",
+      "when": {
+        "footerPadding": "none"
+      },
+      "properties": {
+        "padding-block-end": 0,
+        "padding-inline": 0
+      }
+    },
+    {
+      "description": "The footer at padding xs.",
+      "part": "footer",
+      "when": {
+        "footerPadding": "xs"
+      },
+      "properties": {
+        "padding-block-end": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The footer at padding sm.",
+      "part": "footer",
+      "when": {
+        "footerPadding": "sm"
+      },
+      "properties": {
+        "padding-block-end": {
+          "var": "--a63-space-3"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The footer at padding md.",
+      "part": "footer",
+      "when": {
+        "footerPadding": "md"
+      },
+      "properties": {
+        "padding-block-end": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The footer at padding lg.",
+      "part": "footer",
+      "when": {
+        "footerPadding": "lg"
+      },
+      "properties": {
+        "padding-block-end": {
+          "var": "--a63-space-5"
+        },
+        "padding-inline": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "The header action: two units between its controls.",
+      "part": "action",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The cursor label: a pill in the strong on-media surface with the on-media edge, its text in the on-media foreground, small and medium weight.",
+      "part": "cursor-label",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding-block": {
+          "var": "--a63-space-1"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-on-media-border"
+        },
+        "border-radius": {
+          "var": "--radius-pill"
+        },
+        "background-color": {
+          "var": "--a63-on-media-surface-strong"
+        },
+        "color": {
+          "var": "--a63-on-media-foreground"
+        },
+        "font-size": {
+          "dim": [0.75, "rem"]
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "The cursor label’s icon: three units.",
+      "part": "cursor-label-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [0.75, "rem"]
+        },
+        "height": {
+          "dim": [0.75, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The link around a card: the card’s corner, in primary text.",
+      "part": "link",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-3xl"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The link with keyboard focus: the focus ring.",
+      "part": "link",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        }
+      }
+    }
+  ]
+}
