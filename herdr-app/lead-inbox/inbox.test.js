@@ -1,7 +1,7 @@
 // node --test herdr-app/lead-inbox/inbox.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parse, update, transition, CardChanged, message, recipient, counts, repoState, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
+import { parse, update, transition, CardChanged, message, recipient, counts, repoState, leadStatus, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
 
 const FILE = `# Inbox
 lead: t12
@@ -70,12 +70,29 @@ test("a message is one line, tagged with the card", () => {
   assert.equal(message(c, "comment", "wait for the mobile shot"), "User: [l1] comment on your draft: wait for the mobile shot");
 });
 
+test("leadStatus", () => {
+  const live = { address: "t1x", state: "live" };
+  const claude = { address: "t1x", app: "claude-code", tab_name: "2", title: "atom63-tools 开发", pane_name: null };
+  assert.deepEqual(leadStatus(null, null, null), { warn: "no lead yet" });
+  assert.deepEqual(leadStatus("t4", undefined, undefined), { address: "t4", warn: "lead t4 is gone" });
+  assert.deepEqual(leadStatus("t4", { address: "t4", state: "finished" }, undefined), { address: "t4", warn: "lead t4 is gone" });
+  assert.deepEqual(leadStatus("t1x", live, undefined), { address: "t1x", warn: "lead t1x has no agent" });
+  assert.deepEqual(leadStatus("t1x", live, { ...claude, app: null }), { address: "t1x", warn: "lead t1x has no agent" });
+  assert.deepEqual(leadStatus("t1x", live, claude), { address: "t1x", name: "atom63-tools 开发" });
+  assert.deepEqual(leadStatus("t1x", live, { ...claude, title: "", pane_name: "website-nav" }), { address: "t1x", name: "website-nav" });
+  assert.deepEqual(leadStatus("t1x", live, { ...claude, title: "" }), { address: "t1x", name: null }, "a tab number is no name");
+  assert.deepEqual(leadStatus("t1x", live, { ...claude, title: "", tab_name: "tools" }), { address: "t1x", name: "tools" });
+});
+
 test("repoState", () => {
-  assert.deepEqual(repoState(parse(null), null), [null, "no inbox.md yet"]);
-  assert.deepEqual(repoState(parse("# Inbox\n\nlead:\n"), "# Inbox\n\nlead:\n"), ["no lead yet", "no cards"]);
-  assert.deepEqual(repoState(parse(FILE), FILE), [null, "lead t12 · 2 need you"]);
+  const ok = { address: "t12", name: "website 开发" };
+  assert.deepEqual(repoState(parse(null), null, ok), [null, "no inbox.md yet"]);
+  assert.deepEqual(repoState(parse("lead:\n"), "lead:\n", { warn: "no lead yet" }), ["no lead yet", "no cards"]);
+  assert.deepEqual(repoState(parse(FILE), FILE, ok), [null, "website 开发 · t12 · 2 need you"]);
+  assert.deepEqual(repoState(parse(FILE), FILE, { address: "t12" }), [null, "lead t12 · 2 need you"]);
+  assert.deepEqual(repoState(parse(FILE), FILE, { address: "t12", warn: "lead t12 is gone" }), ["lead t12 is gone", "2 need you"]);
   const one = "lead: t1x\n\n## l1 A?\nstatus: open\n\n## l2 B?\nstatus: sent\n\n## l3 C?\nstatus: done\n\n## l4 D?\nstatus: dropped\n";
-  assert.deepEqual(repoState(parse(one), one), [null, "lead t1x · 1 needs you · 1 waiting · 2 resolved"]);
+  assert.deepEqual(repoState(parse(one), one, { address: "t1x" }), [null, "lead t1x · 1 needs you · 1 waiting · 2 resolved"]);
 });
 
 test("counts", () => {

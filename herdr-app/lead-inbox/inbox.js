@@ -187,14 +187,31 @@ export function counts(inbox) {
   return { open: n("open"), waiting: n("revise") + n("sent"), closed: n("done") + n("dropped") };
 }
 
-// A repo's line in the Repos group: [warning or null, the rest]. text is inbox.md's content, null if unreadable.
-// No lead means an answer has nowhere to go, so that part is the warning.
-export function repoState(inbox, text) {
+// Is the inbox's lead someone an answer can reach? address: inbox.md's `lead:` (as this computer reaches it);
+// terminal: the live-or-not terminal at that address; agent: Herdr's agent entry for it. A live lead is named by
+// its session title (what the person recognises), since a terminal id alone can't say which session it is.
+export function leadStatus(address, terminal, agent) {
+  if (!address) return { warn: "no lead yet" };
+  if (!terminal || terminal.state !== "live") return { address, warn: `lead ${address} is gone` };
+  if (!agent?.app) return { address, warn: `lead ${address} has no agent` };
+  return { address, name: agentName(agent) };
+}
+
+// What the Agents list calls a session: its own title (Claude Code's topic, or /rename), else its pane's name,
+// else its tab's name unless that's only the tab's number.
+export function agentName(agent) {
+  return agent.title || agent.pane_name || (/^\d*$/.test(agent.tab_name ?? "") ? null : agent.tab_name);
+}
+
+// A repo's line in the Repos group: [warning or null, the rest]. text is inbox.md's content, null if unreadable;
+// lead is leadStatus() for its lead.
+export function repoState(inbox, text, lead) {
   if (text === null) return [null, "no inbox.md yet"];
   const { open, waiting, closed } = counts(inbox);
   const tally = [open && `${open} need${open === 1 ? "s" : ""} you`, waiting && `${waiting} waiting`, closed && `${closed} resolved`]
     .filter(Boolean).join(" · ") || "no cards";
-  return inbox.lead ? [null, `lead ${inbox.lead} · ${tally}`] : ["no lead yet", tally];
+  if (lead.warn) return [lead.warn, tally];
+  return [null, `${lead.name ? `${lead.name} · ${lead.address}` : `lead ${lead.address}`} · ${tally}`];
 }
 
 // The card's one-line gist under its title: the first sentence of its detail, else who asked.
