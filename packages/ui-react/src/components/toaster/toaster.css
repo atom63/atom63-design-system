@@ -133,6 +133,30 @@
   --toast-button-margin-end: 0;
 }
 
+/* Text and button colours of a default toast. Sonner paints the description, the
+   cancel and the close button from its own light or dark palette, chosen by the
+   host's `theme` prop, which a host that follows the system's mode leaves unset:
+   in a dark region its light palette nearly hides them. Tokens follow the mode,
+   theme and brand instead. Sonner's sheet is unlayered, so each is !important. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-description] {
+  color: var(--a63-text-secondary) !important;
+}
+
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-cancel] {
+  background: var(--a63-surface-muted) !important;
+  color: var(--a63-text-primary) !important;
+}
+
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-close-button] {
+  background: var(--normal-bg) !important;
+  border-color: var(--normal-border) !important;
+  color: var(--normal-text) !important;
+}
+
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-close-button]:hover {
+  background: var(--a63-surface-control-hover) !important;
+}
+
 .a63-Toast-status {
   position: absolute;
   width: 1px;

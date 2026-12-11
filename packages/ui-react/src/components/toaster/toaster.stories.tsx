@@ -474,6 +474,60 @@ async function expectActionLayout(root: HTMLElement, host: ActionHost) {
   }
 }
 
+/*
+ * Dark mode with no `theme` prop on the host, the usual setup when the app
+ * follows the system's mode: the description, the cancel and the close button
+ * take the system's colours, not Sonner's light palette. The play function
+ * compares each with the token it reads.
+ */
+export const DarkParts: Story = {
+  render: () => (
+    <ToastStage
+      height={720}
+      label="dark, no theme prop"
+      providerProps={{ mode: 'dark' }}
+      toasterId="dark-parts"
+      toasterProps={{ closeButton: true }}
+      toasts="actions"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const toastElement = await findActionToast(canvasElement, 'pointer', ACTION_CASES.cancel)
+    const expectColour = (
+      selector: string,
+      property: 'backgroundColor' | 'color',
+      token: string
+    ) => {
+      const part = toastElement.querySelector<HTMLElement>(selector)
+      if (!part) throw new Error(`Expected ${selector}`)
+      const expected = resolvedColour(part, token, property)
+      const actual = getComputedStyle(part)[property]
+      if (actual !== expected) {
+        throw new Error(`${selector} ${property}: expected ${token} (${expected}), got ${actual}`)
+      }
+    }
+    expectColour('[data-description]', 'color', 'var(--a63-text-secondary)')
+    expectColour('[data-cancel]', 'backgroundColor', 'var(--a63-surface-muted)')
+    expectColour('[data-cancel]', 'color', 'var(--a63-text-primary)')
+    expectColour('[data-close-button]', 'backgroundColor', 'var(--a63-surface-overlay)')
+    expectColour('[data-close-button]', 'color', 'var(--a63-text-primary)')
+  },
+}
+
+/* A colour value as the system resolves it at this element. */
+function resolvedColour(
+  element: HTMLElement,
+  value: string,
+  property: 'backgroundColor' | 'color'
+) {
+  const probe = document.createElement('span')
+  probe.style[property] = value
+  element.append(probe)
+  const colour = getComputedStyle(probe)[property]
+  probe.remove()
+  return colour
+}
+
 /* At phone width on touch: bottom-centre, clear of the home indicator's
    safe-area inset. The play function checks the 44px hit area of the action and
    the close button. */
