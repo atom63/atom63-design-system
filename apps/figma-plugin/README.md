@@ -2,7 +2,7 @@
 
 A one-way sync of the Atom63 tokens to a Figma file's local variables and styles: code is the
 source of truth, Figma follows. Tokens only: no Figma components, and nothing comes back from
-Figma. Private; not published.
+Figma. The [review sheets](#review-sheets) draw component cells as plain frames for review. Private; not published.
 
 This first slice is the script an agent runs through the Figma MCP's `use_figma`. There is no
 plugin window yet.
@@ -84,6 +84,40 @@ surface gray, surface tint 0%, no theme attribute (modern), font sans, type scal
   `clamp(…, calc(1.5rem + 3.4vw), …)` in CSS; Figma holds its 72px `$value` (a `test.todo`).
 - **Alias opacity**: a color mixed with `transparent` is written as the computed color, not as an
   alias at an opacity (Figma's composed colors could hold one; not built).
+
+## Review sheets
+
+The second projection: the golden cells of `packages/design` (`generated/<name>.cells.json`)
+drawn as plain frames, one board per look, so a person can review the look of a component in
+Figma and leave comments on a cell. The frames are not Figma components and nothing is read
+back (ADR 0010): a comment becomes a change to `packages/design`, and the sheet is regenerated.
+
+```sh
+pnpm --filter @atom63/figma-plugin build:sheets [component…]   # dist/sheets/<component>-NN.js
+pnpm --filter @atom63/figma-plugin feedback comments.json names.json --file <fileKey>
+```
+
+- `src/sheets.mjs` turns each cell into a box tree through a small drawer per component (Button,
+  Badge, Switch, Radio so far). A value the drawer needs that the cells do not hold (font family
+  and weight, the switch track formula) is listed in `NOT_IN_CELLS` and printed on the sheet as
+  a source gap; parts the cells mark unevaluable (shadows, gloss, backdrop blur) are listed as
+  not drawn.
+- `scripts/build-sheets.mjs` packs the boards into scripts of at most 30000 characters (an
+  agent reads each one before it sends it): the drawer (`scripts/sheets-entry.mjs`, about 8k
+  characters) plus the boards that fit, colours shared through a palette. Run a component's
+  scripts in order; the first draws the header and clears the page's previous `a63-sheet/<component>/…`
+  frames, later ones replace only their own boards.
+- Names: a board is `a63-sheet/<component>/<theme>/<brand>/<mode>`, a tile
+  `<component> · <cell id> · <look>`. The header carries the source commit (`-dirty` when
+  `packages/design` has local changes).
+- Looks: the 10 the cells tables hold (5 themes × light and dark, brand blue).
+- `scripts/feedback.mjs` turns `get_comments` output into Markdown drafts of source-gap issues,
+  one per unresolved thread, each with the cell's current values for that look. It needs the
+  layer name under each comment: `feedback.mjs --snippet <nodeId…>` prints a `use_figma` script
+  that walks up from each pinned node to its tile or board.
+
+`test/sheets.test.mjs` builds every sheet, checks each script's size, runs them against a fake
+Figma and checks that every cell is drawn once per look, and runs the feedback mapping.
 
 ## Tests
 

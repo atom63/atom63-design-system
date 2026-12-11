@@ -1,0 +1,235 @@
+/**
+ * Builds the review-sheet scripts an agent runs through the Figma MCP's `use_figma`
+ * (src/sheets.mjs computes the boxes, scripts/sheets-entry.mjs draws them). use_figma takes at
+ * most 50000 characters and has no network, so each script is the drawer plus the boards that
+ * fit, colours shared through a palette. Run a component's scripts in order: the first one
+ * clears the page's previous sheet and draws the header.
+ *
+ *   node scripts/build-sheets.mjs [component…]   # dist/sheets/<component>-NN.js
+ */
+import { build } from 'esbuild'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+import { buildSheet, pageColors, SHEETS, sourceStamp } from '../src/sheets.mjs'
+
+/**
+ * Characters per script. use_figma takes 50000, but an agent reads each script before it sends
+ * it and tool output is cut near 30000, so the sheets stay under that.
+ */
+export const SHEET_CHARS = 30000
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const repo = path.resolve(root, '../..')
+
+async function drawer() {
+  const result = await build({
+    entryPoints: [path.join(root, 'scripts/sheets-entry.mjs')],
+    bundle: true,
+    format: 'iife',
+    globalName: 'a63Sheets',
+    target: 'es2017',
+    platform: 'neutral',
+    minify: true,
+    legalComments: 'none',
+    write: false,
+  })
+  return result.outputFiles[0].text
+}
+
+/**
+ * Packs boards for a script: colours become indexes into one palette, defaults are dropped (text
+ * `c`, `font`, `wt`; box `lay: row`), and each distinct tile is listed once in `boxes`,
+ * tiles naming it by index.
+ */
+function encode(boards, { label }) {
+  const palette = []
+  const index = new Map()
+  const color = c => {
+    if (!c) return undefined
+    const key = c.join(',')
+    if (!index.has(key)) index.set(key, palette.push(c) - 1)
+    return index.get(key)
+  }
+  const SHAPES = { text: 'T', icon: 'I', spinner: 'S' }
+  const visit = (box, font) => {
+    const out = { ...box }
+    for (const key of ['f', 's']) if (key in out) out[key] = color(out[key])
+    if (out.ring) out.ring = [color(out.ring.c), out.ring.w]
+    if (out.k) out.k = out.k.map(k => visit(k, font))
+    if (out.shape === 'box') delete out.shape
+    else if (out.shape) out.shape = SHAPES[out.shape]
+    if (out.c === label) delete out.c
+    if (out.font === font) delete out.font
+    if (out.wt === 'Medium') delete out.wt
+    if (out.lay === 'row') delete out.lay
+    for (const [k, v] of Object.entries(out)) if (v === undefined || v === false) delete out[k]
+    return out
+  }
+  return boards
+    .map(b => {
+      const font = b.look.startsWith('terminal/') ? 'Geist Mono' : 'Geist'
+      return {
+        look: b.look,
+        bg: color(b.bg),
+        font,
+        tiles: b.tiles.map(([row, col, , box]) => [row, col, visit(box, font)]),
+      }
+    })
+    .map(b => ({ ...b, palette }))
+}
+
+/**
+ * The most common value of each key over a sheet's tile boxes (`box`) and their text parts
+ * (`text`); `pack` leaves those out of every box and the drawer puts them back.
+ */
+function defaultsOf(boards) {
+  const tally = { box: {}, text: {} }
+  const totals = { box: 0, text: 0 }
+  const count = (kind, box) => {
+    totals[kind]++
+    for (const [k, v] of Object.entries(box)) {
+      if (k === 'k' || k === 'shape') continue
+      const key = JSON.stringify(v)
+      tally[kind][k] ??= {}
+      tally[kind][k][key] = (tally[kind][k][key] ?? 0) + 1
+    }
+  }
+  for (const b of boards)
+    for (const [, , box] of b.tiles) {
+      count('box', box)
+      for (const child of box.k ?? []) if (child.shape === 'T') count('text', child)
+    }
+  const pick = kind =>
+    Object.fromEntries(
+      Object.entries(tally[kind]).flatMap(([k, values]) => {
+        const [best, n] = Object.entries(values).sort((x, y) => y[1] - x[1])[0]
+        // Only a value most boxes hold: a rare key as a default costs a `_` in every other box.
+        return n * 2 > totals[kind] ? [[k, JSON.parse(best)]] : []
+      })
+    )
+  return { box: pick('box'), text: pick('text') }
+}
+
+const NONE = '_'
+
+/** A box without the keys that hold the default value; a default the box lacks is `_`. */
+function strip(box, defaults) {
+  const d = box.shape === 'T' ? defaults.text : box.shape ? {} : defaults.box
+  const out = {}
+  for (const [k, v] of Object.entries(box)) {
+    if (k === 'k') out.k = v.map(child => strip(child, defaults))
+    else if (!(k in d) || JSON.stringify(d[k]) !== JSON.stringify(v)) out[k] = v
+  }
+  for (const k of Object.keys(d)) if (!(k in box)) out[k] = NONE
+  return out
+}
+
+/** One script's boards: the distinct tile boxes once, tiles as [row, col, box index]. */
+function pack(boards, defaults) {
+  const boxes = []
+  const seen = new Map()
+  const out = boards.map(({ palette, ...b }) => ({
+    ...b,
+    tiles: b.tiles.map(([row, col, full]) => {
+      const box = strip(full, defaults)
+      const key = JSON.stringify(box)
+      if (!seen.has(key)) seen.set(key, boxes.push(box) - 1)
+      return [row, col, seen.get(key)]
+    }),
+  }))
+  return { defaults, boxes, boards: out }
+}
+
+/** A generous width for one column: the widest tile, estimated from its text. */
+function columnWidth(boards) {
+  const width = box => {
+    if (box.shape === 'text') return box.c.length * (box.z || 13) * 0.62
+    if (box.shape === 'icon' || box.shape === 'spinner') return box.w
+    const kids = (box.k || []).filter(k => !k.abs && k.shape !== undefined)
+    const inner =
+      box.lay === 'col'
+        ? Math.max(0, ...kids.map(width))
+        : kids.reduce((n, k) => n + width(k), 0) + (box.gap || 0) * Math.max(0, kids.length - 1)
+    const w = box.w ?? inner + 2 * (box.px || 0)
+    return Math.max(w, box.minW || 0) + (box.ring ? 2 * box.ring.w : 0)
+  }
+  let max = 0
+  for (const b of boards) for (const [, , , box] of b.tiles) max = Math.max(max, width(box))
+  return Math.max(96, Math.ceil((max + 32) / 8) * 8)
+}
+
+/** The text a component's label shows. */
+const LABELS = { button: 'Button', badge: 'Badge' }
+
+const title = name => name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase())
+
+export async function buildSheetScripts(names = SHEETS) {
+  const code = await drawer()
+  const stamp = sourceStamp()
+  const date = new Date().toISOString().slice(0, 10)
+  const colors = pageColors()
+  const out = []
+  for (const name of names) {
+    const sheet = buildSheet(name, { stamp, pageColors: colors })
+    const recipe = JSON.parse(
+      readFileSync(path.join(repo, `packages/design/components/${name}/recipe.json`), 'utf8')
+    )
+    const meta = {
+      component: name,
+      page: title(name),
+      title: `${title(name)} — golden cells`,
+      source: sheet.source,
+      stamp,
+      date,
+      rows: sheet.rows,
+      cols: sheet.cols,
+      colW: columnWidth(sheet.boards),
+      label: LABELS[name],
+      axisNames: (recipe.axes ?? []).join(' / ') || 'axes',
+      notProjected: sheet.notProjected,
+      notInCells: sheet.notInCells,
+    }
+    const boards = encode(sheet.boards, { label: LABELS[name] })
+    const palette = boards[0]?.palette ?? []
+    const defaults = defaultsOf(boards)
+    const script = (part, total, packed, header) =>
+      `// Atom63 review sheet: ${name} ${part}/${total} from ${sheet.source} at ${stamp}. Generated by apps/figma-plugin/scripts/build-sheets.mjs; run in order.\n` +
+      code +
+      `return await a63Sheets.run(${JSON.stringify(meta)},${JSON.stringify(packed)},${JSON.stringify(palette)},${JSON.stringify({ header })});\n`
+    const budget = SHEET_CHARS - script(0, 0, pack([], defaults), true).length - 200
+    const chunks = [[]]
+    for (const board of boards) {
+      const last = chunks[chunks.length - 1]
+      if (last.length && JSON.stringify(pack([...last, board], defaults)).length > budget)
+        chunks.push([board])
+      else last.push(board)
+    }
+    for (const chunk of chunks)
+      if (JSON.stringify(pack(chunk, defaults)).length > budget)
+        throw new Error(`${name}: one board is larger than a script`)
+    chunks.forEach((chunk, i) => {
+      const n = String(i + 1).padStart(2, '0')
+      out.push([
+        `${name}-${n}.js`,
+        script(i + 1, chunks.length, pack(chunk, defaults), i === 0),
+        chunk,
+      ])
+    })
+  }
+  return out
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const dist = path.join(root, 'dist/sheets')
+  rmSync(dist, { recursive: true, force: true })
+  mkdirSync(dist, { recursive: true })
+  const names = process.argv.slice(2)
+  for (const [file, text, chunk] of await buildSheetScripts(names.length ? names : SHEETS)) {
+    writeFileSync(path.join(dist, file), text)
+    process.stdout.write(
+      `dist/sheets/${file}: ${text.length} chars — ${chunk.map(b => b.look).join(', ')}\n`
+    )
+  }
+}
