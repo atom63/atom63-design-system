@@ -57,6 +57,9 @@
 
 .a63-Toaster [data-sonner-toast] [data-button] {
   position: relative;
+  /* Sonner gives the action and cancel a fixed 4px corner (unlayered, hence
+     !important); they round like any control, so a square theme squares them. */
+  border-radius: var(--a63-control-radius) !important;
 }
 
 .a63-Toaster [data-sonner-toast] :is([data-button], [data-close-button])::before {
