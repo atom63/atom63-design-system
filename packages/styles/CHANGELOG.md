@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.30
+
+### Patch Changes
+
+- [#718](https://github.com/atom63/atom63-design-system/pull/718) [`4dc19b9`](https://github.com/atom63/atom63-design-system/commit/4dc19b9531ac9434622b91256952e8cce26196b4) Thanks [@atom63](https://github.com/atom63)! - The recipe cell checks (`src/recipe-cells/cells.ts`) read box sizes after layout, unitless line heights as numbers, a zero letter or word spacing as `0px`, and parts drawn as pseudo-elements. No token or stylesheet changes.
+
 ## 0.1.0-beta.29
 
 ### Minor Changes

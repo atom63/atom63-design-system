@@ -1,6 +1,6 @@
 {
   "name": "@atom63/demo-recorder",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Scripted UI demo videos for any web project: Playwright drives the real UI, a fake cursor shows it, one standard camera move pushes in, ffmpeg writes the MP4. With the SOP and a Claude skill.",
   "license": "MIT",
   "repository": {

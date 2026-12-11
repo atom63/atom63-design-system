@@ -1,5 +1,13 @@
 # @atom63/demo-recorder
 
+## 0.1.0-beta.3
+
+### Patch Changes
+
+- [#716](https://github.com/atom63/atom63-design-system/pull/716) [`9e45110`](https://github.com/atom63/atom63-design-system/commit/9e4511074487d79a76d53b15e9d20b49d5437cb1) Thanks [@atom63](https://github.com/atom63)! - Scenes can set where the cursor rests when filming starts (`cursor: { x, y }`), so the first move is short.
+
+- [#712](https://github.com/atom63/atom63-design-system/pull/712) [`e554bcc`](https://github.com/atom63/atom63-design-system/commit/e554bcc0fed21558173ec3840e126c2d85e690bd) Thanks [@atom63](https://github.com/atom63)! - The video ends where the scene ends: the encode is capped at the computed length, since ffmpeg 9 held the concat list's repeated last frame for a second full duration (a 20 s scene came out 29.9 s, frozen for the last 10).
+
 ## 0.1.0-beta.2
 
 ### Minor Changes
