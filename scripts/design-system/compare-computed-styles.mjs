@@ -288,7 +288,7 @@ const COMPONENTS = {
      */
     cases(lists) {
       const list = []
-      for (const group of [null, 'default', 'pills', 'ghost']) {
+      for (const group of [null, 'segmented', 'pills', 'ghost']) {
         for (const tone of lists.tones)
           for (const on of [false, true])
             for (const state of ['rest', 'hover', 'pressed', 'focus-visible', 'disabled'])

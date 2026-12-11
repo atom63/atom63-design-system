@@ -96,7 +96,8 @@
             "baseline",
             "tabular-nums",
             "hidden",
-            "text"
+            "text",
+            "wrap"
           ]
         }
       }

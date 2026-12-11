@@ -11,6 +11,10 @@
       "role": "One option, a toggle that the group selects and clears.",
       "presence": "always"
     },
+    "content": {
+      "role": "An item's label and icons, which carry the faint drop shadow of the segment gel.",
+      "presence": "always"
+    },
     "separator": {
       "role": "A line between items, where the caller puts one.",
       "presence": "optional"
@@ -29,8 +33,8 @@
         "drawn": "recipe"
       },
       "focus-visible": {
-        "description": "An item has keyboard focus, shown by the focus ring.",
-        "drawn": "recipe"
+        "description": "An item has keyboard focus, shown by the item's own Toggle focus ring; the focused cell is lifted above its welded neighbours so they do not cover the ring.",
+        "drawn": "structure"
       },
       "selected": {
         "description": "An item is part of the selection, drawn with the fill of its variant and tone.",
@@ -38,8 +42,8 @@
         "required": true
       },
       "disabled": {
-        "description": "An item, or the whole group, cannot be changed; it is drawn quieter.",
-        "drawn": "recipe",
+        "description": "An item, or the whole group, cannot be changed; the item's own Toggle recipe draws it quieter, in every variant.",
+        "drawn": "structure",
         "required": true
       }
     }

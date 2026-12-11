@@ -162,7 +162,8 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
             // The winning rule steps aside where it excludes the stronger state, or a state it implies.
             const excluded = asList(winner.rule.when.except?.state)
             if (excluded.some(state => implied(strong).has(state))) continue
-            if (asList(loser.rule.when.except?.state).some(state => implied(weak).has(state))) continue
+            if (asList(loser.rule.when.except?.state).some(state => implied(weak).has(state)))
+              continue
             at(
               `recipe rule ${winner.index} (${weak}) wins over rule ${loser.index} (${strong}) on ${shared.join(', ')}, though "${strong}" takes precedence`
             )

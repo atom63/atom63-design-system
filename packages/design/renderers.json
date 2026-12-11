@@ -83,6 +83,10 @@
           "file": "packages/styles/src/recipe-cells/tabs.browser.test.ts",
           "name": "Tabs golden cells match Chromium"
         },
+        "toggle-group": {
+          "file": "packages/styles/src/recipe-cells/toggle-group.browser.test.ts",
+          "name": "ToggleGroup golden cells match Chromium"
+        },
         "select": {
           "file": "packages/styles/src/recipe-cells/select.browser.test.ts",
           "name": "Select golden cells match Chromium"

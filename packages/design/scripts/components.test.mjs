@@ -127,8 +127,8 @@ test('without a recipe binding, the component stylesheet decides none and deferr
     'motion is "none", but packages/ui-react/src/components/card/card.css animates'
   )
   reports(
-    problemsOfSpec('toggle-group', spec => (spec.motion = 'deferred')),
-    'motion is "deferred", but packages/ui-react/src/components/toggle-group/toggle-group.css does not animate'
+    problemsOfSpec('avatar', spec => (spec.motion = 'deferred')),
+    'motion is "deferred", but packages/ui-react/src/components/avatar/avatar.css does not animate'
   )
 })
 

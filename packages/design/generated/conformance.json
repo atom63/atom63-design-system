@@ -1182,6 +1182,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/toggle-group.browser.test.ts › ToggleGroup golden cells match Chromium"
+        },
         "outcomes": {
           "selection-state-is-visible": "tested",
           "disabled-options-cannot-change-selection": "tested",
@@ -1192,6 +1196,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "selection-state-is-visible": "untested",
           "disabled-options-cannot-change-selection": "untested",

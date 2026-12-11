@@ -60,6 +60,22 @@ export function axisValues(lists, axis, recipe) {
 const RECIPE_MARK = '/* @recipe: the generated recipe rules go here. */'
 
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
+
+const contractsDir = 'packages/ui-foundation/contracts/components'
+/**
+ * A component contract's lists, with the lists its contract takes from another component's
+ * contract by `$ref` (ToggleGroup's tones are Toggle's) resolved beside its own.
+ */
+export function contractLists(component) {
+  const { lists = {}, contract = {} } = readJson(`${contractsDir}/${component}.json`)
+  const borrowed = {}
+  for (const [name, value] of Object.entries(contract)) {
+    const match = /^\.\/([\w-]+)\.json#\/lists\/([\w-]+)$/.exec(value?.$ref ?? '')
+    if (match && !(name in lists))
+      borrowed[name] = readJson(`${contractsDir}/${match[1]}.json`).lists[match[2]]
+  }
+  return { ...borrowed, ...lists }
+}
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
 
 /** `{a.b-c}` → `var(--a-b-c)`, the way the token build prints a reference. */
@@ -76,9 +92,8 @@ export function recipeProblems(recipe, file) {
       ({ instancePath, message }) => `${file}: ${message} at ${instancePath || '/'}`
     )
   const problems = []
-  const { lists: contract, contract: defaults } = readJson(
-    `packages/ui-foundation/contracts/components/${recipe.component}.json`
-  )
+  const { contract: defaults } = readJson(`${contractsDir}/${recipe.component}.json`)
+  const contract = contractLists(recipe.component)
   const listed = contract.states ?? []
   const states = new Set([
     ...(Array.isArray(listed) ? listed : listed.values),

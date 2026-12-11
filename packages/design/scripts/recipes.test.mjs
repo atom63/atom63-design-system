@@ -4,7 +4,14 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { axisValues, mediaOf, recipeProblems, renderRecipes, selectorOf } from './recipes.mjs'
+import {
+  axisValues,
+  contractLists,
+  mediaOf,
+  recipeProblems,
+  renderRecipes,
+  selectorOf,
+} from './recipes.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const button = JSON.parse(
@@ -254,4 +261,11 @@ test('a part of its own stands alone, or inside the root when a rule tests the r
     selectorOf({ part: 'description', when: {} }, field),
     '.a63-Field .a63-FieldDescription'
   )
+})
+
+test('a list a contract takes from another contract by $ref is resolved beside its own lists', () => {
+  const lists = contractLists('toggle-group')
+  assert.deepEqual(lists.tones, contractLists('toggle').tones)
+  assert.deepEqual(axisValues(lists, 'tone'), ['neutral', 'accent', 'subtle'])
+  assert.deepEqual(lists.variants, ['segmented', 'pills', 'ghost'])
 })
