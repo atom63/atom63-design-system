@@ -3,6 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Browser, BrowserContextOptions, Page } from 'playwright'
 import { Director, type DirectorOptions } from './director.ts'
+import { installedFilterFileOption } from './ffmpeg.ts'
 import { type CameraMotion, DEFAULT_MOTION } from './motion.ts'
 
 /** One side of a comparison: the page it records and what is written under it. */
@@ -397,7 +398,7 @@ export async function recordComparison(
       '-i',
       after.file,
       ...still(maskPng),
-      '-filter_complex_script',
+      installedFilterFileOption(),
       filterFile,
       '-map',
       '[v]',
