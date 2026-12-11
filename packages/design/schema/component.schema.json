@@ -18,6 +18,11 @@
       "type": "string",
       "minLength": 10
     },
+    "composes": {
+      "description": "The component whose recipe draws this one, for a component that is another one composed (SearchField is an InputGroup with a search icon and a clear button). It has no recipe of its own; its states drawn \"recipe\" are states that recipe draws, and it is held to that component's golden cells.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
     "requiredVariants": {
       "description": "For a component whose cross-renderer contract is kept per variant (foundationAxis \"variants\", such as Badge's tones): the variants every renderer must implement. They become the contract's requiredStates in place of the required states.",
       "type": "array",

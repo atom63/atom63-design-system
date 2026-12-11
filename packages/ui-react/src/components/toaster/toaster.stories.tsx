@@ -634,10 +634,10 @@ export const ScopedDarkRegion: Story = {
     const region = canvasElement.querySelector<HTMLElement>('[data-testid="dark-toast-region"]')
     if (!region) throw new Error('Expected the dark toast region')
     for (let attempt = 0; attempt < 50; attempt += 1) {
-      const toaster = region.querySelector<HTMLElement>('[data-sonner-toaster]')
-      if (toaster) {
-        if (toaster.style.fontFamily !== 'var(--a63-font-app, var(--font-family-sans))') {
-          throw new Error(`Expected the application font, got ${toaster.style.fontFamily}`)
+      const toastEl = region.querySelector<HTMLElement>('[data-sonner-toaster] [data-sonner-toast]')
+      if (toastEl) {
+        if (toastEl.style.fontFamily !== 'var(--a63-font-app, var(--font-family-sans))') {
+          throw new Error(`Expected the application font, got ${toastEl.style.fontFamily}`)
         }
         return
       }

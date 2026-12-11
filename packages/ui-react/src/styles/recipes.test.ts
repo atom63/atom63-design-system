@@ -223,7 +223,10 @@ describe('recipes.css cascade layering', () => {
     })
 
     it.each(['filled', 'plain'])('textarea draws the %s variant as Input does', variant => {
-      expect(readRecipe('input')).toContain(`.a63-Input[data-variant='${variant}']`)
+      // Input's generated box is an Input or an InputGroup: `:is(.a63-InputGroup, .a63-Input…)`.
+      expect(readRecipe('input')).toMatch(
+        new RegExp(String.raw`\.a63-Input[^{]*\[data-variant='${variant}'\]`)
+      )
       // Textarea's generated root keeps an unstyled box out of every variant.
       expect(readRecipe('textarea')).toMatch(
         new RegExp(
@@ -350,7 +353,9 @@ describe('recipes.css cascade layering', () => {
       expect(calendar).toContain('--a63-control-min-size')
       expect(calendar).toContain('--a63-control-icon-size-md')
       expect(slider).toContain('--slider-thumb: var(--a63-control-icon-size-md)')
-      expect(calendar).not.toMatch(/@media[\s\S]{0,200}\.a63-Calendar\s*\{[\s\S]{0,100}--cell-size/)
+      expect(calendar).not.toMatch(
+        /@media[\s\S]{0,200}\.a63-Calendar\s*\{[\s\S]{0,100}--calendar-cell-size/
+      )
       expect(slider).not.toMatch(/@media[\s\S]{0,200}\.a63-Slider\s*\{[\s\S]{0,100}--slider-thumb/)
     })
 

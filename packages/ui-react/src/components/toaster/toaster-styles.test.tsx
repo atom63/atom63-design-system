@@ -35,12 +35,15 @@ const documentedProperties = collectDefinedProperties(stylesEntry)
    (an optional theme lever such as --a63-overlay-radius) may stay unset. */
 const requiredReads = (value: string) =>
   [...value.matchAll(/var\((--[\w-]+)\s*(,)?/g)].filter(match => !match[2]).map(match => match[1])
-const SONNER_HOST_PROPERTIES = [
-  '--normal-bg',
-  '--normal-border',
-  '--normal-text',
-  '--border-radius',
-]
+const toasterCss = readFileSync(join(here, 'toaster.css'), 'utf8')
+/* Sonner paints a toast's fill, edge, text and corner from these variables; each
+   toast sets them from the slots of Toaster's recipe. */
+const SONNER_SLOTS = [
+  ['--normal-bg', '--toaster-background'],
+  ['--normal-border', '--toaster-border'],
+  ['--normal-text', '--toaster-foreground'],
+  ['--border-radius', '--toaster-radius'],
+] as const
 
 describe('Toaster with only the documented styles', () => {
   it('reaches the token stack through the documented entry', () => {
@@ -57,17 +60,32 @@ describe('Toaster with only the documented styles', () => {
       })
 
       const message = await screen.findByText(`Saved (${variant})`)
-      const list = message.closest('ol') as HTMLElement
-      for (const property of SONNER_HOST_PROPERTIES) {
-        const value = list.style.getPropertyValue(property)
-        expect(value, `${variant} ${property}`).not.toBe('')
-        for (const name of requiredReads(value)) {
-          expect(documentedProperties.has(name), `${variant} ${property} reads ${name}`).toBe(true)
-        }
+      const item = message.closest('[data-sonner-toast]') as HTMLElement
+      expect(item).toHaveClass('a63-Toast', `a63-Toast--${variant}`)
+      for (const name of requiredReads(item.getAttribute('style') ?? '')) {
+        expect(documentedProperties.has(name), `${variant} toast reads ${name}`).toBe(true)
       }
       act(() => toast.dismiss(`documented-${variant}`))
     }
   )
+
+  it('sets the inverse colours and the pill corner on an inverse toast', () => {
+    const inverse = toasterCss.match(/\.a63-Toast\.a63-Toast--inverse \{[^}]*\}/)?.[0]
+    expect(inverse).toContain('--toaster-background: var(--a63-action-neutral);')
+    expect(inverse).toContain('--toaster-foreground: var(--a63-action-neutral-foreground);')
+    expect(inverse).toContain('--toaster-radius: var(--radius-pill);')
+  })
+
+  it("feeds Sonner's colour and corner variables from the recipe's slots", () => {
+    for (const [sonner, slot] of SONNER_SLOTS) {
+      expect(toasterCss).toMatch(new RegExp(`\\.a63-Toast \\{[^}]*${sonner}: var\\(${slot}\\)`))
+    }
+    const recipe = toasterCss.slice(toasterCss.indexOf('── Recipe'))
+    for (const name of requiredReads(recipe)) {
+      if (name.startsWith('--toaster-')) continue
+      expect(documentedProperties.has(name), `toaster.css reads ${name}`).toBe(true)
+    }
+  })
 
   it('paints the default toast from the overlay contract', async () => {
     render(<Toaster />)
@@ -77,7 +95,6 @@ describe('Toaster with only the documented styles', () => {
 
     const message = await screen.findByText('Saved (overlay)')
     const item = message.closest('[data-sonner-toast]') as HTMLElement
-    const list = message.closest('ol') as HTMLElement
     const expected = {
       'backdrop-filter': '--a63-overlay-backdrop',
       'background-image': '--a63-overlay-gloss',
@@ -88,7 +105,7 @@ describe('Toaster with only the documented styles', () => {
     for (const [property, token] of Object.entries(expected)) {
       expect(item.style.getPropertyValue(property), property).toContain(token)
     }
-    expect(list.style.getPropertyValue('--border-radius')).toContain('--a63-overlay-radius')
+    expect(toasterCss).toMatch(/--toaster-radius: var\(--a63-overlay-radius/)
     for (const name of requiredReads(item.getAttribute('style') ?? '')) {
       expect(documentedProperties.has(name), `toast reads ${name}`).toBe(true)
     }

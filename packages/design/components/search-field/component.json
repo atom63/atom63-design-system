@@ -2,6 +2,7 @@
   "$schema": "../../schema/component.schema.json",
   "component": "search-field",
   "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
+  "composes": "input",
   "anatomy": {
     "root": {
       "role": "The search box: an input box with its search icon, the query, and the actions at its end.",

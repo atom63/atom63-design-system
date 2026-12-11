@@ -1,0 +1,513 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "dropdown-menu",
+  "description": "How a menu’s panel and rows look, in each tone and state. DropdownMenu, ContextMenu, Menubar, Select and Autocomplete draw their panels and rows with it. The panel is the raised overlay surface (the menu’s fill or the overlay fill, gloss, texture, backdrop and shadow, a subtle border at the overlay width and the menu’s radius), a small padding and gap in, at least 8rem wide, in primary text and the control face. A row is at least the sm control height (never under the row target), padded in, its corner the panel’s less its border and padding, at the sm control size; its icons read in the menu’s icon colour, its shortcut in secondary text at xs. Under the pointer or the keys, and while its submenu is open, a row takes the highlight: the neutral hover fill, gloss and shadow, or with tone accent the primary action fill and its foreground on the label, icons and shortcut. A destructive row reads in the danger colour, and highlighted in the neutral tone takes a tenth of the danger action as its fill; the accent highlight paints over it. A disabled row fades to the menu’s disabled opacity. A checked row shows its check, in the row’s icon colour. Group labels are uppercase secondary text at xs, semibold; a separator is a subtle hairline across the panel’s padding. The web renderer prints it as the custom properties and rules of menu.css; menu.native.css holds the layout, the popup’s motion, the inset rows, the keyboard focus ring, the disabled row’s pointer, right-to-left chevrons, reduced motion and forced colours.",
+  "axes": ["tone"],
+  "axisDefaults": {
+    "tone": "neutral"
+  },
+  "rules": [
+    {
+      "description": "The panel: the raised overlay surface (the menu’s fill and gloss where a theme sets them) with a subtle border at the overlay width and the menu’s radius, a small padding and gap in, at least 8rem wide, in primary text and the control face.",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-menu-gap",
+          "fallback": {
+            "dim": [0.125, "rem"]
+          }
+        },
+        "padding": {
+          "var": "--a63-menu-popup-padding",
+          "fallback": {
+            "dim": [0.25, "rem"]
+          }
+        },
+        "min-width": {
+          "dim": [8, "rem"]
+        },
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-menu-popup-radius",
+          "fallback": {
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-lg"
+            }
+          }
+        },
+        "background-color": {
+          "var": "--a63-menu-popup-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-menu-popup-gloss",
+              "fallback": {
+                "var": "--a63-overlay-gloss"
+              }
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        }
+      }
+    },
+    {
+      "description": "A row: at least the sm control height (scaled by density, never under the row target), padded in, its corner the panel’s less its border and padding, at the sm control size. Its text and highlight colours are slots, so a destructive row and the accent tone can change them under one highlight rule.",
+      "part": "item",
+      "when": {},
+      "slots": {
+        "foreground": {
+          "var": "--a63-menu-item-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        },
+        "highlight-background": {
+          "var": "--a63-menu-highlight-background",
+          "fallback": {
+            "var": "--a63-surface-control-hover"
+          }
+        },
+        "highlight-foreground": {
+          "var": "--a63-menu-highlight-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-menu-item-gap",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "min-height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        },
+        "padding-block": {
+          "var": "--a63-menu-item-padding-block",
+          "fallback": {
+            "dim": [0.375, "rem"]
+          }
+        },
+        "padding-inline": {
+          "var": "--a63-menu-item-padding-inline",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "border-radius": {
+          "var": "--a63-menu-item-radius",
+          "fallback": {
+            "fn": "max",
+            "args": [
+              {
+                "dim": [0, "px"]
+              },
+              {
+                "calc": {
+                  "op": "-",
+                  "args": [
+                    {
+                      "op": "-",
+                      "args": [
+                        {
+                          "var": "--a63-menu-popup-radius",
+                          "fallback": {
+                            "var": "--a63-overlay-radius",
+                            "fallback": {
+                              "var": "--radius-lg"
+                            }
+                          }
+                        },
+                        {
+                          "var": "--a63-overlay-border-width"
+                        }
+                      ]
+                    },
+                    {
+                      "var": "--a63-menu-popup-padding",
+                      "fallback": {
+                        "dim": [0.25, "rem"]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "ref": "dropdown-menu.foreground"
+        },
+        "font-size": {
+          "var": "--a63-menu-item-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
+        }
+      },
+      "notes": {
+        "min-height": "A full-width row: the whole row is the target and the panel clips an overhanging hit area, so the row itself floors at the row target (44px on touch, the control minimum on fine pointers)."
+      }
+    },
+    {
+      "description": "A destructive row reads in the danger colour, and its highlight is a tenth of the danger action under the same colour.",
+      "part": "item",
+      "when": {
+        "state": "destructive"
+      },
+      "slots": {
+        "foreground": {
+          "var": "--a63-menu-destructive-foreground",
+          "fallback": {
+            "var": "--a63-text-danger"
+          }
+        },
+        "highlight-background": {
+          "var": "--a63-menu-destructive-highlight-background",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-action-danger"
+                  },
+                  "weight": {
+                    "dim": [10, "%"]
+                  }
+                },
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "highlight-foreground": {
+          "var": "--a63-menu-destructive-foreground",
+          "fallback": {
+            "var": "--a63-text-danger"
+          }
+        }
+      }
+    },
+    {
+      "description": "tone accent: the highlight is the primary action fill and its foreground (the classic macOS menu), over a destructive row too.",
+      "part": "item",
+      "when": {
+        "tone": "accent"
+      },
+      "slots": {
+        "highlight-background": {
+          "var": "--a63-menu-highlight-primary-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        },
+        "highlight-foreground": {
+          "var": "--a63-menu-highlight-primary-foreground",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        }
+      }
+    },
+    {
+      "description": "Highlighted, or with its submenu open: the row takes its highlight fill and colour, and the theme’s highlight gloss and shadow (an aqua gel, a phosphor glow).",
+      "part": "item",
+      "when": {
+        "state": ["highlighted", "submenu-open"]
+      },
+      "properties": {
+        "background-color": {
+          "ref": "dropdown-menu.highlight-background"
+        },
+        "background-image": {
+          "var": "--a63-menu-highlight-gloss"
+        },
+        "box-shadow": {
+          "var": "--a63-menu-highlight-shadow"
+        },
+        "color": {
+          "ref": "dropdown-menu.highlight-foreground"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the row fades to the menu’s disabled opacity.",
+      "part": "item",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": {
+          "var": "--a63-menu-disabled-opacity"
+        }
+      }
+    },
+    {
+      "description": "A row’s icons, a checked row’s check among them, read in the menu’s icon colour.",
+      "part": "glyph",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-menu-item-icon",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A destructive row’s icons take the danger colour.",
+      "part": "glyph",
+      "when": {
+        "state": "destructive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-destructive-foreground",
+          "fallback": {
+            "var": "--a63-text-danger"
+          }
+        }
+      }
+    },
+    {
+      "description": "In the accent highlight, the icons take the primary action’s foreground.",
+      "part": "glyph",
+      "when": {
+        "tone": "accent",
+        "state": ["highlighted", "submenu-open"]
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-highlight-primary-foreground",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        }
+      }
+    },
+    {
+      "description": "The shortcut: secondary text at xs, a step in from the label.",
+      "part": "shortcut",
+      "when": {},
+      "properties": {
+        "padding-inline-start": {
+          "var": "--a63-space-4"
+        },
+        "color": {
+          "var": "--a63-menu-shortcut-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "letter-spacing": 0
+      }
+    },
+    {
+      "description": "A destructive row’s shortcut takes the danger colour.",
+      "part": "shortcut",
+      "when": {
+        "state": "destructive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-destructive-foreground",
+          "fallback": {
+            "var": "--a63-text-danger"
+          }
+        }
+      }
+    },
+    {
+      "description": "In the accent highlight, the shortcut takes the primary action’s foreground.",
+      "part": "shortcut",
+      "when": {
+        "tone": "accent",
+        "state": "highlighted"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-highlight-primary-foreground",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        }
+      }
+    },
+    {
+      "description": "A checkbox or radio row’s indicator column, in the menu’s selected colour.",
+      "part": "item-indicator",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-menu-selected-indicator",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A submenu trigger’s arrow, a gap in from the label, in the menu’s icon colour.",
+      "part": "sub-icon",
+      "when": {},
+      "properties": {
+        "padding-inline-start": {
+          "var": "--a63-menu-item-gap",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "color": {
+          "var": "--a63-menu-item-icon",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A group label: uppercase secondary text at xs, semibold, padded like a row.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-menu-item-padding-block",
+          "fallback": {
+            "dim": [0.375, "rem"]
+          }
+        },
+        "padding-inline": {
+          "var": "--a63-menu-item-padding-inline",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "color": {
+          "var": "--a63-menu-label-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "font-weight": 600,
+        "text-transform": {
+          "keyword": "uppercase"
+        },
+        "letter-spacing": 0,
+        "line-height": 1
+      }
+    },
+    {
+      "description": "A separator: a subtle hairline across the panel, out over its padding.",
+      "part": "separator",
+      "when": {},
+      "properties": {
+        "height": {
+          "dim": [1, "px"]
+        },
+        "margin-inline": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-menu-popup-padding",
+                "fallback": {
+                  "dim": [0.25, "rem"]
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "var": "--a63-menu-separator",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        }
+      }
+    }
+  ]
+}

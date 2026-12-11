@@ -115,16 +115,16 @@ const specOf = name =>
   JSON.parse(
     readFileSync(path.join(root, `packages/design/components/${name}/component.json`), 'utf8')
   )
-const problemsOfSpec = (name, edit) => {
+const problemsOfSpec = (name, edit, options = {}) => {
   const spec = specOf(name)
   edit(spec)
-  return componentProblems(name, { spec, tokens })
+  return componentProblems(name, { spec, tokens, ...options })
 }
 
 test('without a recipe binding, the component stylesheet decides none and deferred motion', () => {
   reports(
-    problemsOfSpec('calendar', spec => (spec.motion = 'none')),
-    'motion is "none", but packages/ui-react/src/components/calendar/calendar.css animates'
+    problemsOfSpec('card', spec => (spec.motion = 'none'), { unbound: true }),
+    'motion is "none", but packages/ui-react/src/components/card/card.css animates'
   )
   // Toaster's stylesheet does not animate (Sonner does); without the motion its contract
   // describes, a deferred motion has nothing to defer.
@@ -136,7 +136,7 @@ test('without a recipe binding, the component stylesheet decides none and deferr
   )
   delete contract.crossRenderer.motion
   reports(
-    componentProblems('toaster', { spec: specOf('toaster'), tokens, contract }),
+    componentProblems('toaster', { spec: specOf('toaster'), tokens, contract, unbound: true }),
     'motion is "deferred", but packages/ui-react/src/components/toaster/toaster.css does not animate'
   )
 })
@@ -159,4 +159,20 @@ test('a deferred motion keeps the motion its contract already describes', () => 
     )
   ).crossRenderer
   assert.deepEqual(crossRendererProjection('toaster', current, spec).motion, current.motion)
+})
+
+test('a composed component draws its recipe states with the recipe it composes', () => {
+  assert.deepEqual(componentProblems('search-field', { tokens }), [])
+  reports(
+    problemsOfSpec('search-field', spec => (spec.states.values.query.drawn = 'recipe')),
+    `state "query" is drawn by the recipe, but input's recipe does not draw it`
+  )
+  reports(
+    problemsOfSpec('search-field', spec => (spec.states.values.disabled.drawn = 'structure')),
+    `state "disabled" is drawn by input's recipe, so it is drawn "recipe", not "structure"`
+  )
+  reports(
+    problemsOfSpec('search-field', spec => (spec.composes = 'no-such-component')),
+    'composes "no-such-component", which has no recipe'
+  )
 })

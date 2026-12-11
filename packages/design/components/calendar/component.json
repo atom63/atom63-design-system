@@ -62,6 +62,11 @@
     "day-button": {
       "role": "The pressable date inside a cell: the selection fill, today’s mark and the focus ring.",
       "presence": "always"
+    },
+    "today-dot": {
+      "role": "The small dot under today’s number.",
+      "presence": "state",
+      "states": ["today"]
     }
   },
   "states": {

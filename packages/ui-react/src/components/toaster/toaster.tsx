@@ -15,6 +15,7 @@ import { type ToasterVariant, toasterContract } from '@atom63/ui-foundation'
 
 import { cn } from '../../lib/cn'
 import { usePortalContainer } from '../portal-container'
+import { toastRecipeStyle } from './toaster-style'
 
 export interface ToasterProps extends SonnerToasterProps {
   /**
@@ -52,46 +53,6 @@ function statusIcon(icon: React.ReactElement, label: string) {
       <span className="a63-Toast-status">{label}</span>
     </>
   )
-}
-
-/* Sonner reads its colours and corner from these variables on the host. They
-   read --a63-* tokens only: the shadcn compat aliases are not part of
-   `@atom63/ui-react/styles.css`, so a toast drawn from them has no fill. */
-const variantStyles: Record<ToasterVariant, React.CSSProperties> = {
-  default: {
-    '--border-radius': 'var(--a63-overlay-radius, var(--radius-lg))',
-    '--normal-bg': 'var(--a63-surface-overlay)',
-    '--normal-border': 'var(--a63-border-subtle)',
-    '--normal-text': 'var(--a63-text-primary)',
-  } as React.CSSProperties,
-  inverse: {
-    '--border-radius': 'var(--radius-pill)',
-    '--normal-bg': 'var(--a63-action-neutral)',
-    '--normal-border': 'transparent',
-    '--normal-text': 'var(--a63-action-neutral-foreground)',
-  } as React.CSSProperties,
-}
-
-/* Sonner's own sheet is unlayered and paints the toast's background, border and
-   shadow, so the overlay contract (the theme's border, gloss, texture, backdrop
-   and elevation, as Dialog, Popover and Menu read it) goes on each default
-   toast's inline style. The focus ring is an outline (toaster.css). */
-const overlayToastStyle: React.CSSProperties = {
-  backdropFilter: 'var(--a63-overlay-backdrop)',
-  backgroundBlendMode: 'normal, var(--a63-overlay-texture-blend)',
-  backgroundImage: 'var(--a63-overlay-gloss), var(--a63-overlay-texture-image)',
-  borderStyle: 'var(--a63-overlay-border-style)',
-  borderWidth: 'var(--a63-overlay-border-width)',
-  boxShadow: 'var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow)',
-}
-
-/* The compact geometry of the inverse pill goes on each toast's inline style for
-   the same reason; the rest of the pill lives in toaster.css. */
-const inverseToastStyle: React.CSSProperties = {
-  fontSize: 'var(--a63-type-subhead-font-size)',
-  gap: 'var(--a63-space-2)',
-  paddingBlock: 'var(--a63-space-2)',
-  paddingInline: 'var(--a63-space-4)',
 }
 
 /* Sonner renders each toast, its icon and its title itself and takes no data
@@ -195,12 +156,7 @@ export function Toaster({
         success: statusIcon(<CircleCheckIcon aria-hidden className="size-4" />, labels.success),
         warning: statusIcon(<TriangleAlertIcon aria-hidden className="size-4" />, labels.warning),
       }}
-      style={{
-        ...variantStyles[variant],
-        fontFamily: 'var(--a63-font-app, var(--font-family-sans))',
-        zIndex: 'var(--z-layer-toast)',
-        ...style,
-      }}
+      style={{ zIndex: 'var(--z-layer-toast)', ...style }}
       {...props}
       toastOptions={{
         ...toastOptions,
@@ -208,11 +164,17 @@ export function Toaster({
           ...toastOptions?.classNames,
           icon: toastOptions?.classNames?.icon,
           toast: cn(
-            inverse ? 'a63-Toast a63-Toast--inverse' : '!items-start',
+            'a63-Toast',
+            `a63-Toast--${variant}`,
+            !inverse && '!items-start',
             toastOptions?.classNames?.toast
           ),
         },
-        style: { ...(inverse ? inverseToastStyle : overlayToastStyle), ...toastOptions?.style },
+        /* Sonner's own sheet is unlayered and paints the toast's border, background,
+           shadow, padding and type, so the recipe's look of a toast at rest
+           (toaster-style.ts, generated from Toaster's recipe) goes on each toast's
+           inline style. Its colours and corner are slots in toaster.css. */
+        style: { ...toastRecipeStyle[variant], ...toastOptions?.style },
       }}
     />
   )

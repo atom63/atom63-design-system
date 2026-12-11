@@ -1,0 +1,32 @@
+{
+  "$comment": "How the web renderer draws Input's recipe (packages/design/components/input/recipe.json): the styled box of an Input and an InputGroup (they share one chrome; an unstyled Input draws no box) as the binding's root and the control part (two selectors, so the styled Input keeps the weight that a component's own class on it, such as SidebarInput's, has never beaten), the text field inside it as the root part, the group's addons, their icons and text (standalone, so a composing component's own addon rule keeps the weight it had over them), the attribute of each axis, the selectors of each state (focus is focus within the box; an invalid field is marked on the box or by aria-invalid on the text field), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write input.css.",
+  "recipe": "packages/design/components/input/recipe.json",
+  "native": "input.native.css",
+  "output": "input.css",
+  "root": [".a63-Input:not([data-unstyled])", ".a63-InputGroup"],
+  "slotPrefix": "--input-",
+  "parts": {
+    "root": " .a63-Input-field",
+    "control": "",
+    "addon": {
+      "at": ".a63-InputGroup-addon"
+    },
+    "addon-glyph": {
+      "in": "addon",
+      "selector": " :where(svg)"
+    },
+    "text": {
+      "at": ".a63-InputGroup-text"
+    }
+  },
+  "axes": {
+    "variant": "data-variant",
+    "size": "data-size"
+  },
+  "states": {
+    "hover": [":hover"],
+    "focus-visible": [":focus-within"],
+    "invalid": ["[data-invalid]", ":has(> :where(.a63-Input-field)[aria-invalid='true'])"],
+    "disabled": ["[data-disabled]"]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "$comment": "How the web renderer draws Calendar's recipe (packages/design/components/calendar/recipe.json): the root class, each part's selector (a day's button sits in its cell, and the today dot is the button's ::after, only on today's cell), the selectors of each state (a date's state is on its cell, rdp's modifiers; hover and focus are on the day button, the nav buttons and the dropdown), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write calendar.css.",
+  "recipe": "packages/design/components/calendar/recipe.json",
+  "native": "calendar.native.css",
+  "output": "calendar.css",
+  "root": ".a63-Calendar",
+  "slotPrefix": "--calendar-",
+  "parts": {
+    "root": "",
+    "caption-label": " .a63-Calendar-caption-label",
+    "nav-button": " .a63-Calendar-nav-button",
+    "chevron": " .a63-Calendar-chevron",
+    "dropdowns": " .a63-Calendar-dropdowns",
+    "dropdown-root": " .a63-Calendar-dropdown-root",
+    "dropdown": " .a63-Calendar-dropdown",
+    "weekday": " :is(.a63-Calendar-weekday, .a63-Calendar-week-number)",
+    "day": " .a63-Calendar-day",
+    "day-button": {
+      "in": "day",
+      "selector": " .a63-Calendar-day-button"
+    },
+    "today-dot": {
+      "in": "day",
+      "selector": ":where(.a63-Calendar-today) > .a63-Calendar-day-button::after"
+    }
+  },
+  "axes": {},
+  "states": {
+    "hover": [
+      {
+        "part": "day-button",
+        "selectors": [":hover"]
+      },
+      {
+        "part": "nav-button",
+        "selectors": [":where(:not(:disabled)):hover"]
+      }
+    ],
+    "focus-visible": [
+      {
+        "part": "day-button",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "nav-button",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "dropdown-root",
+        "selectors": [":has(:focus-visible)"]
+      }
+    ],
+    "today": {
+      "part": "day",
+      "selectors": [".a63-Calendar-today"]
+    },
+    "selected": {
+      "part": "day",
+      "selectors": ["[data-selected]"]
+    },
+    "range-start": {
+      "part": "day",
+      "selectors": [".range-start"]
+    },
+    "range-middle": {
+      "part": "day",
+      "selectors": [".range-middle"]
+    },
+    "range-end": {
+      "part": "day",
+      "selectors": [".range-end"]
+    },
+    "outside": {
+      "part": "day",
+      "selectors": [".a63-Calendar-outside"]
+    },
+    "disabled": [
+      {
+        "part": "day",
+        "selectors": ["[data-disabled]"]
+      },
+      {
+        "part": "nav-button",
+        "selectors": [":disabled"]
+      }
+    ]
+  }
+}

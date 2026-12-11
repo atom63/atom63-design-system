@@ -78,13 +78,15 @@ export function conformanceMatrix({
 } = {}) {
   const components = {}
   for (const [name, spec] of Object.entries(specs)) {
-    const hasCells = cellComponents.includes(name)
-    const cellsHash = hasCells ? sha256(cellsOutput(name)) : null
+    // A component that composes another (SearchField, an InputGroup) is held to that one's cells.
+    const drawnBy = spec.composes ?? name
+    const hasCells = cellComponents.includes(drawnBy)
+    const cellsHash = hasCells ? sha256(cellsOutput(drawnBy)) : null
     const byRenderer = {}
     for (const [id, renderer] of Object.entries(renderers)) {
       const entry = { role: renderer.role, required: renderer.required }
       if (hasCells) {
-        const check = renderer.cells?.[name]
+        const check = renderer.cells?.[drawnBy]
         let status = 'missing'
         if (check && renderer.repository)
           status = !check.passed
@@ -93,7 +95,7 @@ export function conformanceMatrix({
               ? 'passed'
               : 'stale'
         else if (check) status = defines(check.file, check.name) ? 'checked' : 'broken'
-        entry.cells = { status }
+        entry.cells = { status, ...(spec.composes ? { composes: spec.composes } : {}) }
         if (check) {
           entry.cells.check = `${renderer.repository ? `${renderer.repository}: ` : ''}${check.file} › ${check.name}`
           if (check.passed) {

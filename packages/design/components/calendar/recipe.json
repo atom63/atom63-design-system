@@ -1,0 +1,460 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "calendar",
+  "description": "How a Calendar and its dates look in each state: the value of each slot and, where a value is drawn straight onto a part, that property. A grid of square cells the size of a large control (never under the minimum target) in the control face, primary text; the caption at the sm control size, medium weight; weekdays in secondary text at xs. A date is a control-cornered button in primary text that takes the control hover surface under the pointer, and the primary action colour when selected; a range ties its ends together (the facing corners square) and tints its middle with the hover surface. Outside dates read in secondary text, disabled ones fainter and struck through. Today shows a small dot in the primary colour under the number, in the page colour on a selected end, and faint when disabled. The nav buttons are quiet square controls and the caption dropdown an outlined control, each with the focus ring. The web renderer prints it as the custom properties and rules of calendar.css; calendar.native.css holds the month layout, the caption row and nav, the cell grid, the native select over the dropdown label, the day button’s box, the today dot’s box, motion and rdp’s hidden cells.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The calendar: cells the size of a large control (scaled by density, never under the minimum target), in the control face and primary text.",
+      "when": {},
+      "slots": {
+        "cell-size": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            }
+          ]
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        }
+      }
+    },
+    {
+      "description": "The month caption: the sm control size, medium weight.",
+      "part": "caption-label",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "A nav button: a quiet square control with the control corner, in primary text.",
+      "part": "nav-button",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A nav button under the pointer: the control hover surface.",
+      "part": "nav-button",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        }
+      }
+    },
+    {
+      "description": "A nav button with keyboard focus: the control focus ring.",
+      "part": "nav-button",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    },
+    {
+      "description": "A nav button with no month to go to: faded.",
+      "part": "nav-button",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.64
+      }
+    },
+    {
+      "description": "A chevron: the md control icon size.",
+      "part": "chevron",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-control-icon-size-md"
+        },
+        "height": {
+          "var": "--a63-control-icon-size-md"
+        }
+      }
+    },
+    {
+      "description": "The caption dropdowns: the sm control size.",
+      "part": "dropdowns",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A caption dropdown: an outlined control with the control corner.",
+      "part": "dropdown-root",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-control"
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        }
+      }
+    },
+    {
+      "description": "A caption dropdown with keyboard focus: the focus colour on its edge and the control focus ring.",
+      "part": "dropdown-root",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-focus-ring"
+        },
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    },
+    {
+      "description": "The native select behind the label: the overlay surface, for its open list.",
+      "part": "dropdown",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        }
+      }
+    },
+    {
+      "description": "Weekdays and week numbers: secondary text at the xs control size, medium weight.",
+      "part": "weekday",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "A date cell: the sm control size.",
+      "part": "day",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A date: a control-cornered button with no fill, in primary text.",
+      "part": "day-button",
+      "when": {},
+      "properties": {
+        "border-start-start-radius": {
+          "var": "--a63-control-radius"
+        },
+        "border-start-end-radius": {
+          "var": "--a63-control-radius"
+        },
+        "border-end-start-radius": {
+          "var": "--a63-control-radius"
+        },
+        "border-end-end-radius": {
+          "var": "--a63-control-radius"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "An outside date reads in the secondary text colour, which keeps AA contrast.",
+      "part": "day-button",
+      "when": {
+        "state": "outside"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A date under the pointer, unless selected: the control hover surface.",
+      "part": "day-button",
+      "when": {
+        "state": "hover",
+        "except": {
+          "state": "selected"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        }
+      }
+    },
+    {
+      "description": "A date with keyboard focus: a half-strength focus ring.",
+      "part": "day-button",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-focus-ring"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A selected date: the primary action colour.",
+      "part": "day-button",
+      "when": {
+        "state": "selected"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-action-primary"
+        },
+        "color": {
+          "var": "--a63-action-primary-foreground"
+        }
+      }
+    },
+    {
+      "description": "The middle of a range: square, tinted with the hover surface, in primary text.",
+      "part": "day-button",
+      "when": {
+        "state": "range-middle"
+      },
+      "properties": {
+        "border-start-start-radius": 0,
+        "border-start-end-radius": 0,
+        "border-end-start-radius": 0,
+        "border-end-end-radius": 0,
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The start of a range of more than one date: its end corners square, to join the middle.",
+      "part": "day-button",
+      "when": {
+        "state": "range-start",
+        "except": {
+          "state": "range-end"
+        }
+      },
+      "properties": {
+        "border-start-end-radius": 0,
+        "border-end-end-radius": 0
+      }
+    },
+    {
+      "description": "The end of a range of more than one date: its start corners square.",
+      "part": "day-button",
+      "when": {
+        "state": "range-end",
+        "except": {
+          "state": "range-start"
+        }
+      },
+      "properties": {
+        "border-start-start-radius": 0,
+        "border-end-start-radius": 0
+      }
+    },
+    {
+      "description": "A disabled date is fainter than an outside one (inactive controls have no contrast floor) and struck through.",
+      "part": "day-button",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-secondary"
+                },
+                "weight": {
+                  "dim": [72, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "text-decoration-line": {
+          "keyword": "line-through"
+        }
+      }
+    },
+    {
+      "description": "Today’s dot: the primary action colour, a pill.",
+      "part": "today-dot",
+      "when": {
+        "state": "today"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "On a selected end the dot turns to the page colour, to show on the primary fill.",
+      "part": "today-dot",
+      "when": {
+        "state": "selected",
+        "except": {
+          "state": "range-middle"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        }
+      }
+    },
+    {
+      "description": "On a disabled date the dot fades.",
+      "part": "today-dot",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "dim": [30, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

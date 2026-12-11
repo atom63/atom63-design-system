@@ -34,8 +34,8 @@ describe('Toaster', () => {
       toast.info('Scoped notification', { id: 'scoped-font' })
     })
     const message = await screen.findByText('Scoped notification')
-    const toaster = message.closest<HTMLElement>('[data-sonner-toaster]')
-    expect(toaster?.style.fontFamily).toBe('var(--a63-font-app, var(--font-family-sans))')
+    const item = message.closest<HTMLElement>('[data-sonner-toast]')
+    expect(item?.style.fontFamily).toBe('var(--a63-font-app, var(--font-family-sans))')
     act(() => toast.dismiss('scoped-font'))
     portalHost.remove()
   })
@@ -50,9 +50,8 @@ describe('Toaster', () => {
     const item = message.closest('li') as HTMLElement
     expect(item).toHaveClass('a63-Toast--inverse')
     expect(item.style.getPropertyValue('padding-inline')).toBe('var(--a63-space-4)')
-    const list = item.closest('ol') as HTMLElement
-    expect(list.style.getPropertyValue('--normal-bg')).toBe('var(--a63-action-neutral)')
-    expect(list.style.getPropertyValue('--border-radius')).toBe('var(--radius-pill)')
+    /* The inverse colours and the pill corner are the recipe's slots for that
+       class (toaster.css; toaster-styles.test.tsx reads them). */
   })
 
   it('stamps the contract slots on the toast, its icon and its message', async () => {
