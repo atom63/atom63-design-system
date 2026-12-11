@@ -1,7 +1,7 @@
 // node --test herdr-app/lead-inbox/inbox.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parse, update, transition, CardChanged, message, recipient, counts, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
+import { parse, update, transition, CardChanged, message, recipient, counts, repoState, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
 
 const FILE = `# Inbox
 lead: t12
@@ -68,6 +68,14 @@ test("a message is one line, tagged with the card", () => {
   const c = parse(FILE).cards[0];
   assert.equal(message(c, "send", c.draft), "User: [l1] Land website-nav at 3f2a1c, / as reviewed.");
   assert.equal(message(c, "comment", "wait for the mobile shot"), "User: [l1] comment on your draft: wait for the mobile shot");
+});
+
+test("repoState", () => {
+  assert.deepEqual(repoState(parse(null), null), [null, "no inbox.md yet"]);
+  assert.deepEqual(repoState(parse("# Inbox\n\nlead:\n"), "# Inbox\n\nlead:\n"), ["no lead yet", "no cards"]);
+  assert.deepEqual(repoState(parse(FILE), FILE), [null, "lead t12 · 2 need you"]);
+  const one = "lead: t1x\n\n## l1 A?\nstatus: open\n\n## l2 B?\nstatus: sent\n\n## l3 C?\nstatus: done\n\n## l4 D?\nstatus: dropped\n";
+  assert.deepEqual(repoState(parse(one), one), [null, "lead t1x · 1 needs you · 1 waiting · 2 resolved"]);
 });
 
 test("counts", () => {
