@@ -143,6 +143,10 @@
      "chatComposerStates",
      "chatComposerStatuses",
      "chatComposerVisualArchetypes",
+     "chatConversationContract",
+     "chatConversationSlots",
+     "chatConversationStates",
+     "chatConversationVisualArchetypes",
      "chatMessageAppearances",
      "chatMessageContract",
      "chatMessageRoles",
@@ -154,6 +158,10 @@
      "chatStepsStates",
      "chatStepsStatuses",
      "chatStepsVisualArchetypes",
+     "chatSuggestionsContract",
+     "chatSuggestionsSlots",
+     "chatSuggestionsStates",
+     "chatSuggestionsVisualArchetypes",
      "chatTypingIndicatorContract",
      "chatTypingIndicatorSlots",
      "chatTypingIndicatorStates",
@@ -720,10 +728,12 @@
      "CarouselNext",
      "CarouselPrevious",
      "ChatComposer",
+     "ChatConversation",
      "ChatMessage",
      "ChatMessageList",
      "ChatStep",
      "ChatSteps",
+     "ChatSuggestions",
      "ChatTypingIndicator",
      "Checkbox",
      "Collapsible",
@@ -1075,6 +1085,7 @@
      "useButtonGroupContext",
      "useCardCursor",
      "useCarousel",
+     "useChatAutoScroll",
      "useExtractColor",
      "useFormField",
      "usePortalContainer",
@@ -2591,13 +2602,13 @@
     "title": "Forms and selection"
    },
    "guidance": [
-    "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty.",
+    "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
     "Pair controls with persistent labels and explain errors beside the affected field.",
     "Validate focus visibility, disabled state, invalid state, and touch input together."
    ],
    "importPath": "@atom63/ui-react",
    "label": "Chat Composer",
-   "markdown": "# Chat Composer\n\nChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { ChatComposer } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatComposer`\n\n**Types:** `ChatComposerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-composer.json` (`chatComposerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `statuses` | `idle`, `submitted`, `streaming` | — |\n| `layouts` | `inline`, `stacked` | `inline` |\n\n**Slots:** `chat-composer`, `chat-composer-field`, `chat-composer-attach`, `chat-composer-actions`, `chat-composer-submit`, `chat-composer-footnote`\n\n**States:** `rest`, `focus-visible`, `disabled`, `streaming`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.\n\n## Related components\n\n- [Textarea](/components/textarea)\n- [Input](/components/input)\n- [Button](/components/button)\n",
+   "markdown": "# Chat Composer\n\nChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { ChatComposer } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatComposer`\n\n**Types:** `ChatComposerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-composer.json` (`chatComposerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `statuses` | `idle`, `submitted`, `streaming` | — |\n| `layouts` | `inline`, `stacked` | `inline` |\n\n**Slots:** `chat-composer`, `chat-composer-field`, `chat-composer-attach`, `chat-composer-actions`, `chat-composer-submit`, `chat-composer-footnote`\n\n**States:** `rest`, `focus-visible`, `disabled`, `streaming`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.\n\n## Related components\n\n- [Textarea](/components/textarea)\n- [Input](/components/input)\n- [Button](/components/button)\n",
    "related": [
     "textarea",
     "input",
@@ -2625,7 +2636,7 @@
     "source": "import { chatComposerLayouts, chatComposerStatuses } from '@atom63/ui-foundation'\nimport { Button, ChatComposer, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Mic, Plus } from 'lucide-react'\nimport { useState } from 'react'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/ChatComposer',\n  component: ChatComposer,\n  argTypes: {\n    layout: { control: 'inline-radio', options: chatComposerLayouts },\n    status: { control: 'inline-radio', options: chatComposerStatuses },\n  },\n  args: {\n    footnote: 'AI can make mistakes. Check important info.',\n    placeholder: 'Ask anything',\n    status: 'idle',\n  },\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 640, maxInlineSize: '100%' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof ChatComposer>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst attach = (\n  <Button aria-label=\"Attach a file\" shape=\"round\" size=\"icon-sm\" variant=\"ghost\">\n    <Plus aria-hidden />\n  </Button>\n)\n\nconst mic = (\n  <Button aria-label=\"Dictate\" shape=\"round\" size=\"icon-sm\" variant=\"ghost\">\n    <Mic aria-hidden />\n  </Button>\n)\n\nexport const Playground: Story = {\n  args: { actions: mic, attach },\n}\n\n/* With onVoice, an empty composer shows a voice button where send goes; it\n   becomes the send button once there is text. */\nexport const Voice: Story = {\n  args: { actions: mic, attach, onVoice: () => {} },\n}\n\n/* While a reply streams the send button is a stop button. */\nexport const Streaming: Story = {\n  args: { actions: mic, attach, defaultValue: '', status: 'streaming' },\n}\n\n/* Text with a line break (or text that wraps) turns the inline row into a\n   block: the field on top, the controls in a row under it. */\nexport const WithText: Story = {\n  args: {\n    attach,\n    defaultValue:\n      'Draft a short note to my landlord asking to move the inspection to next Tuesday.\\nKeep it friendly.',\n  },\n}\n\n/* The stacked layout keeps the controls in a row under the field, for a\n   composer with several actions such as a model picker. */\nexport const Stacked: Story = {\n  args: { actions: mic, attach, layout: 'stacked' },\n}\n\nexport const Disabled: Story = {\n  args: { attach, disabled: true, placeholder: 'Chat is unavailable' },\n}\n\n/* The host owns the text: it can prefill it from a suggestion and clear it\n   after sending. */\nfunction ControlledComposer(args: React.ComponentProps<typeof ChatComposer>) {\n  const [value, setValue] = useState('')\n  const [sent, setSent] = useState<string[]>([])\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <ChatComposer\n        {...args}\n        onSubmit={text => {\n          setSent(previous => [...previous, text])\n          setValue('')\n        }}\n        onValueChange={setValue}\n        value={value}\n      />\n      <output aria-label=\"Sent messages\" style={{ color: 'var(--a63-text-secondary)' }}>\n        {sent.length ? sent.join(' · ') : 'Nothing sent yet'}\n      </output>\n    </div>\n  )\n}\n\nexport const Controlled: Story = {\n  render: args => <ControlledComposer {...args} />,\n}\n\nexport const RightToLeft: Story = {\n  args: {\n    attach,\n    footnote: 'قد يخطئ الذكاء الاصطناعي. تحقق من المعلومات المهمة.',\n    label: 'الرسالة',\n    placeholder: 'اسأل أي شيء',\n    sendLabel: 'إرسال',\n  },\n  render: args => (\n    <div dir=\"rtl\" lang=\"ar\">\n      <ChatComposer {...args} />\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: args => (\n    <ThemeMatrix>\n      <div style={{ display: 'grid', gap: 12 }}>\n        <ChatComposer {...args} attach={attach} footnote={undefined} />\n        <ChatComposer {...args} attach={attach} footnote={undefined} status=\"streaming\" />\n        <ChatComposer\n          {...args}\n          attach={attach}\n          defaultValue=\"Summarise this thread\"\n          footnote={undefined}\n          layout=\"stacked\"\n        />\n      </div>\n    </ThemeMatrix>\n  ),\n}\n\n/** On a phone the soft keyboard has no Shift+Enter, so Enter adds a line (its key reads\n *  \"return\") and the send button sends. `submitOnEnter={false}` forces that here. */\nexport const Phone: Story = {\n  args: { attach, submitOnEnter: false },\n  decorators: [\n    Story => (\n      <UIProvider input=\"touch\">\n        <div style={{ inlineSize: 343 }}>\n          <Story />\n        </div>\n      </UIProvider>\n    ),\n  ],\n  play: async ({ canvasElement }) => {\n    const field = canvasElement.querySelector('textarea')\n    if (field?.getAttribute('enterkeyhint') !== 'enter') {\n      throw new Error('Expected Enter to add a line on a phone')\n    }\n    for (const button of canvasElement.querySelectorAll<HTMLElement>('.a63-Button')) {\n      const hitArea = getComputedStyle(button, '::before')\n      const [width, height] = [parseFloat(hitArea.width), parseFloat(hitArea.height)]\n      if (!(width >= 44 && height >= 44)) {\n        throw new Error(`${button.getAttribute('aria-label')} hit area is ${width}×${height}px`)\n      }\n    }\n  },\n}\n\n/* The field's focus ring (InputGroup :focus-within) when the keyboard reaches the\n   textarea. */\nexport const FocusVisible: Story = {\n  args: { actions: mic, attach },\n  parameters: { visualState: { focusVisible: 'textarea' } },\n}\n\n/* The pointer resting on the send button, with text so it is enabled. */\nexport const Hover: Story = {\n  args: { attach, defaultValue: 'Summarise this thread' },\n  parameters: { visualState: { hover: '[data-trigger-slot=\"chat-composer-submit\"]' } },\n}\n"
    },
    "summary": "ChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.",
-   "usage": "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty.",
+   "usage": "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
    "usageExports": [
     "ChatComposer"
    ]
@@ -9298,6 +9309,79 @@
       "label": "Static content surfaces"
      }
     ],
+    "axes": [],
+    "exportName": "chatConversationContract",
+    "requiredParts": [],
+    "slots": [
+     "chat-conversation",
+     "chat-conversation-viewport",
+     "chat-conversation-content",
+     "chat-conversation-jump"
+    ],
+    "source": "packages/ui-foundation/contracts/components/chat-conversation.json",
+    "states": [
+     "following",
+     "scrolled-up",
+     "reduced-motion"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ChatAutoScroll",
+     "ChatConversationProps"
+    ],
+    "values": [
+     "ChatConversation",
+     "useChatAutoScroll"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Chat Conversation",
+   "markdown": "# Chat Conversation\n\nChatConversation is the scrolling viewport of an assistant chat: it follows the newest turn as replies stream in and offers a jump-to-latest button once the reader scrolls up.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatConversation, useChatAutoScroll } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatConversation`, `useChatAutoScroll`\n\n**Types:** `ChatAutoScroll`, `ChatConversationProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-conversation.json` (`chatConversationContract` in `@atom63/ui-foundation`).\n\n**Slots:** `chat-conversation`, `chat-conversation-viewport`, `chat-conversation-content`, `chat-conversation-jump`\n\n**States:** `following`, `scrolled-up`, `reduced-motion`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Chat Message](/components/chat-message)\n- [Chat Composer](/components/chat-composer)\n- [Scroll Area](/components/scroll-area)\n",
+   "related": [
+    "chat-message",
+    "chat-composer",
+    "scroll-area"
+   ],
+   "route": "/components/chat-conversation",
+   "slug": "chat-conversation",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/chat-conversation/chat-conversation.stories.tsx",
+    "names": [
+     "Playground",
+     "Streaming",
+     "Themes"
+    ],
+    "source": "import {\n  Avatar,\n  AvatarFallback,\n  ChatComposer,\n  ChatConversation,\n  ChatMessage,\n  ChatMessageList,\n  ChatSuggestions,\n  CopyButton,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Sparkles } from 'lucide-react'\nimport * as React from 'react'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/ChatConversation',\n  component: ChatConversation,\n} satisfies Meta<typeof ChatConversation>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/* A chat column: the conversation takes the height the column leaves it. */\nfunction Column({ children }: { children: React.ReactNode }) {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: 'var(--a63-spacing-item)',\n        height: '30rem',\n        maxWidth: '100%',\n        width: '40rem',\n      }}\n    >\n      {children}\n    </div>\n  )\n}\n\nconst assistantAvatar = (\n  <Avatar size=\"sm\">\n    <AvatarFallback>\n      <Sparkles aria-hidden />\n    </AvatarFallback>\n  </Avatar>\n)\n\nconst history = [\n  ['user', 'What did I spend on groceries this month?'],\n  ['assistant', 'You spent 412 on groceries, 9% less than last month.'],\n  ['user', 'And restaurants?'],\n  ['assistant', 'Restaurants came to 286, mostly from three weekend dinners.'],\n  ['user', 'Which week was the most expensive?'],\n  [\n    'assistant',\n    'The second week, at 231. It had the train ticket on the 14th and two of the dinners. The other three weeks stayed between 120 and 160.',\n  ],\n  ['user', 'Set a restaurant budget of 300 for next month.'],\n  [\n    'assistant',\n    'Done. I will tell you when you reach 240, which is 80% of the budget, and again if you go over.',\n  ],\n] as const\n\n/* A full chat column: the transcript scrolls, starting at the newest turn, and\n   the composer stays under it. Scroll up and the jump-to-latest button rises in\n   above the bottom edge; press it to return. */\nexport const Playground: Story = {\n  render: () => (\n    <Column>\n      <ChatConversation>\n        <ChatMessageList aria-label=\"Conversation\">\n          {history.map(([from, text]) => (\n            <ChatMessage\n              actions={\n                from === 'assistant' ? (\n                  <CopyButton size=\"icon-xs\" value={text} variant=\"ghost\" />\n                ) : undefined\n              }\n              avatar={from === 'assistant' ? assistantAvatar : undefined}\n              from={from}\n              key={text}\n            >\n              {text}\n            </ChatMessage>\n          ))}\n        </ChatMessageList>\n      </ChatConversation>\n      <ChatComposer placeholder=\"Ask about your spending\" />\n    </Column>\n  ),\n}\n\nconst reply =\n  'Your spending is up 18% on last month. Most of it comes from restaurants and one train ticket. Groceries went down, and your subscriptions stayed the same. If you keep the restaurant budget, next month should land close to the month before.'\n\n/* Send a message, or pick a suggestion, and a canned reply streams in word by\n   word. The view follows it while you are at the bottom; scroll up during the\n   reply and it stays where you are reading. */\nexport const Streaming: Story = {\n  render: function StreamingStory() {\n    const [turns, setTurns] = React.useState<{ from: 'assistant' | 'user'; text: string }[]>([])\n    const [streaming, setStreaming] = React.useState(false)\n    const timer = React.useRef<ReturnType<typeof setInterval>>(undefined)\n    React.useEffect(() => () => clearInterval(timer.current), [])\n\n    const stop = () => {\n      clearInterval(timer.current)\n      setStreaming(false)\n    }\n\n    const send = (text: string) => {\n      const words = reply.split(' ')\n      let count = 0\n      setTurns(previous => [...previous, { from: 'user', text }, { from: 'assistant', text: '' }])\n      setStreaming(true)\n      timer.current = setInterval(() => {\n        count += 1\n        setTurns(previous => [\n          ...previous.slice(0, -1),\n          { from: 'assistant', text: words.slice(0, count).join(' ') },\n        ])\n        if (count >= words.length) stop()\n      }, 80)\n    }\n\n    const lastUser = [...turns].reverse().find(turn => turn.from === 'user')?.text\n\n    return (\n      <Column>\n        <ChatConversation>\n          <ChatMessageList aria-label=\"Conversation\">\n            {turns.map((turn, index) => (\n              <ChatMessage\n                from={turn.from}\n                key={index}\n                streaming={streaming && index === turns.length - 1}\n              >\n                {turn.text}\n              </ChatMessage>\n            ))}\n          </ChatMessageList>\n        </ChatConversation>\n        {turns.length === 0 ? (\n          <ChatSuggestions\n            onSelect={send}\n            suggestions={['Why did I spend more?', 'Summarize my week', 'Plan next month']}\n          />\n        ) : null}\n        <ChatComposer\n          onStop={stop}\n          onSubmit={send}\n          recallValue={lastUser}\n          status={streaming ? 'streaming' : 'idle'}\n        />\n      </Column>\n    )\n  },\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <ThemeMatrix>\n      <div style={{ display: 'flex', flexDirection: 'column', height: '14rem' }}>\n        <ChatConversation>\n          <ChatMessageList aria-label=\"Conversation\">\n            {history.slice(0, 4).map(([from, text]) => (\n              <ChatMessage from={from} key={text}>\n                {text}\n              </ChatMessage>\n            ))}\n          </ChatMessageList>\n        </ChatConversation>\n      </div>\n    </ThemeMatrix>\n  ),\n}\n"
+   },
+   "summary": "ChatConversation is the scrolling viewport of an assistant chat: it follows the newest turn as replies stream in and offers a jump-to-latest button once the reader scrolls up.",
+   "usage": "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.",
+   "usageExports": [
+    "ChatConversation",
+    "useChatAutoScroll"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
     "axes": [
      {
       "name": "roles",
@@ -9469,6 +9553,77 @@
    "usageExports": [
     "ChatSteps",
     "ChatStep"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Momentary controls that perform an action now.",
+      "id": "action",
+      "label": "Action controls"
+     }
+    ],
+    "axes": [],
+    "exportName": "chatSuggestionsContract",
+    "requiredParts": [],
+    "slots": [
+     "chat-suggestions",
+     "chat-suggestion"
+    ],
+    "source": "packages/ui-foundation/contracts/components/chat-suggestions.json",
+    "states": [
+     "rest",
+     "hover",
+     "focus-visible",
+     "disabled"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ChatSuggestionsProps"
+    ],
+    "values": [
+     "ChatSuggestions"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Chat Suggestions",
+   "markdown": "# Chat Suggestions\n\nChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatSuggestions } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatSuggestions`\n\n**Types:** `ChatSuggestionsProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-suggestions.json` (`chatSuggestionsContract` in `@atom63/ui-foundation`).\n\n**Slots:** `chat-suggestions`, `chat-suggestion`\n\n**States:** `rest`, `hover`, `focus-visible`, `disabled`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Chat Composer](/components/chat-composer)\n- [Chat Message](/components/chat-message)\n- [Button](/components/button)\n",
+   "related": [
+    "chat-composer",
+    "chat-message",
+    "button"
+   ],
+   "route": "/components/chat-suggestions",
+   "slug": "chat-suggestions",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.stories.tsx",
+    "names": [
+     "Playground",
+     "AboveComposer",
+     "Narrow",
+     "Disabled",
+     "Themes"
+    ],
+    "source": "import { ChatComposer, ChatSuggestions } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst suggestions = ['Why did I spend more?', 'Summarize my week', 'Plan next month']\n\nconst meta = {\n  title: 'UI React/ChatSuggestions',\n  component: ChatSuggestions,\n  args: { disabled: false, onSelect: () => {}, suggestions },\n  decorators: [\n    Story => (\n      <div style={{ maxWidth: '40rem' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof ChatSuggestions>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\n/* Above the composer of an empty conversation, an item step apart. */\nexport const AboveComposer: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      <ChatSuggestions {...args} />\n      <ChatComposer placeholder=\"Ask about your spending\" />\n    </div>\n  ),\n}\n\n/* In a narrow column the pills wrap onto more rows. */\nexport const Narrow: Story = {\n  render: args => (\n    <div style={{ maxWidth: '16rem' }}>\n      <ChatSuggestions {...args} />\n    </div>\n  ),\n}\n\nexport const Disabled: Story = { args: { disabled: true } }\n\nexport const Themes: Story = {\n  render: args => (\n    <ThemeMatrix>\n      <ChatSuggestions {...args} />\n    </ThemeMatrix>\n  ),\n}\n"
+   },
+   "summary": "ChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.",
+   "usage": "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+   "usageExports": [
+    "ChatSuggestions"
    ]
   },
   {

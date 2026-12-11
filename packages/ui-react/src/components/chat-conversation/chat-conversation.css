@@ -1,0 +1,56 @@
+/*
+ * ChatConversation recipe — the SURFACE archetype, with no edge of its own: it
+ * sits inside the chat's panel. The viewport fills the height the parent
+ * gives; the content pads the transcript by 16px top and bottom. The jump button
+ * is a raised round Button centred over the bottom edge. It enters with a
+ * fade and a rise of one 4px step and leaves with a shorter fade, both on
+ * the standard curve; with reduced motion it only appears and disappears.
+ */
+
+.a63-ChatConversation {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.a63-ChatConversation-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.a63-ChatConversation-content {
+  padding-block: var(--a63-space-4);
+}
+
+.a63-ChatConversation-jump {
+  position: absolute;
+  inset-block-end: var(--a63-space-4);
+  inset-inline: 0;
+  inline-size: fit-content;
+  margin-inline: auto;
+  transition:
+    opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+    translate var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+    visibility 0s;
+}
+
+.a63-ChatConversation[data-state='following'] .a63-ChatConversation-jump {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 var(--a63-space-1);
+  pointer-events: none;
+  transition:
+    opacity var(--a63-motion-duration-fast) var(--a63-motion-ease-standard),
+    translate var(--a63-motion-duration-fast) var(--a63-motion-ease-standard),
+    visibility 0s var(--a63-motion-duration-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-ChatConversation-jump,
+  .a63-ChatConversation[data-state='following'] .a63-ChatConversation-jump {
+    transition: none;
+  }
+}

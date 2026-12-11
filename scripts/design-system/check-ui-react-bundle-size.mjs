@@ -185,7 +185,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // and VideoThumbnail's poster (#576) to 122.4, so it moves to 123.
 // PageTitle (a new component: the sticky bar, the large title and its
 // collapse observer) takes it to 123.2, so it moves to 125.
-const gzipBudgetBytes = 125 * 1024
+// ChatConversation and ChatSuggestions (two new components: the transcript's
+// follow-the-bottom scroll and jump button, and the suggestion pills) take it
+// to 125.6, so it moves to 127.
+const gzipBudgetBytes = 127 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

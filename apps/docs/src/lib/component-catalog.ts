@@ -245,8 +245,16 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     summary:
       'ChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.',
     usage:
-      'Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout="stacked" when several actions need their own row. Pass onVoice for a voice button while the field is empty.',
+      'Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout="stacked" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.',
     usageExports: ['ChatComposer'],
+  },
+  'chat-conversation': {
+    relatedSlugs: ['chat-message', 'chat-composer', 'scroll-area'],
+    summary:
+      'ChatConversation is the scrolling viewport of an assistant chat: it follows the newest turn as replies stream in and offers a jump-to-latest button once the reader scrolls up.',
+    usage:
+      'Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.',
+    usageExports: ['ChatConversation', 'useChatAutoScroll'],
   },
   'chat-message': {
     relatedSlugs: ['avatar', 'copy-button', 'card'],
@@ -263,6 +271,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage:
       "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running.",
     usageExports: ['ChatSteps', 'ChatStep'],
+  },
+  'chat-suggestions': {
+    relatedSlugs: ['chat-composer', 'chat-message', 'button'],
+    summary:
+      'ChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.',
+    usage:
+      "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+    usageExports: ['ChatSuggestions'],
   },
   'chat-typing-indicator': {
     relatedSlugs: ['spinner', 'skeleton'],
@@ -980,8 +996,10 @@ export const componentCatalogGroups = [
       'card',
       'carousel',
       'chart',
+      'chat-conversation',
       'chat-message',
       'chat-steps',
+      'chat-suggestions',
       'collapsible',
       'connected-panel',
       'empty',

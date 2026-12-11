@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "chat-conversation",
+  "maturity": "preview",
+  "description": "The scrolling viewport of an assistant chat. It follows the newest turn while a reply streams in, stops following as soon as the reader scrolls up, and then offers a jump-to-latest button above the bottom edge.",
+  "lists": {
+    "slots": [
+      "chat-conversation",
+      "chat-conversation-viewport",
+      "chat-conversation-content",
+      "chat-conversation-jump"
+    ],
+    "states": ["following", "scrolled-up", "reduced-motion"],
+    "visualArchetypes": ["surface"]
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}
