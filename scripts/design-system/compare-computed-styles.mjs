@@ -708,6 +708,61 @@ const COMPONENTS = {
       return out
     },
   },
+  textarea: {
+    contract: 'packages/ui-foundation/contracts/components/textarea.json',
+    markup({ variant, size, invalid, disabled, unstyled, flat }) {
+      const marks = [
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        invalid === 'box' ? 'data-invalid=""' : '',
+        disabled ? 'data-disabled=""' : '',
+        unstyled ? 'data-unstyled=""' : '',
+        flat ? 'data-shadow="false"' : '',
+      ]
+      return `<div class="a63-Textarea" data-slot="textarea-control" ${marks.filter(Boolean).join(' ')}><textarea class="a63-Textarea-field" data-slot="textarea" aria-label="Notes" placeholder="Write a note" ${invalid === 'field' ? 'aria-invalid="true"' : ''} ${disabled ? 'disabled' : ''}></textarea></div>`
+    },
+    parts: [
+      ['.a63-Textarea', null],
+      ['.a63-Textarea-field', null],
+      ['.a63-Textarea-field', '::placeholder'],
+    ],
+    target: '.a63-Textarea',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus-within'],
+      'hover-focus': ['hover', 'focus-within'],
+    },
+    /**
+     * In the default look: every variant and size, valid and invalid (marked on the box or by
+     * aria-invalid on the field), at rest, hovered, focused, hovered while focused; disabled;
+     * unstyled; without its shadow; under reduced motion. In every other look: each variant
+     * valid and invalid in every state.
+     */
+    cases(lists) {
+      const states = ['rest', 'hover', 'focus-visible', 'hover-focus']
+      const full = []
+      for (const variant of lists.variants.values)
+        for (const size of lists.sizes) {
+          for (const invalid of [null, 'box', 'field'])
+            for (const state of states) full.push({ variant, size, invalid, state })
+          full.push({ variant, size, disabled: true, state: 'rest' })
+          full.push({ variant, size, unstyled: true, state: 'rest' })
+          full.push({ variant, size, unstyled: true, disabled: true, state: 'rest' })
+          full.push({ variant, size, flat: true, state: 'rest' })
+        }
+      full.push({ variant: 'default', size: 'md', state: 'focus-visible', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants.values)
+            for (const invalid of [null, 'box'])
+              for (const state of states)
+                out.push({ variant, size: 'md', invalid, state, theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
   'alert-dialog': {
     contract: 'packages/ui-foundation/contracts/components/alert-dialog.json',
     markup({ variant, size, footer, motion, stick }) {

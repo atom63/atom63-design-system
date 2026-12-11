@@ -67,6 +67,10 @@
           "file": "packages/styles/src/recipe-cells/alert-dialog.browser.test.ts",
           "name": "AlertDialog golden cells match Chromium"
         },
+        "textarea": {
+          "file": "packages/styles/src/recipe-cells/textarea.browser.test.ts",
+          "name": "Textarea golden cells match Chromium"
+        },
         "dialog": {
           "file": "packages/styles/src/recipe-cells/dialog.browser.test.ts",
           "name": "Dialog golden cells match Chromium"

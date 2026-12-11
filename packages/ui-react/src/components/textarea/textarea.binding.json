@@ -1,0 +1,22 @@
+{
+  "$comment": "How the web renderer draws Textarea's recipe (packages/design/components/textarea/recipe.json): the styled box as the binding's root and the control part (an unstyled Textarea draws no box), the text field inside it as the root part, the attribute of each axis, the selectors of each state (focus is focus within the box; an invalid field is marked on the box or by aria-invalid on the text field), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write textarea.css.",
+  "recipe": "packages/design/components/textarea/recipe.json",
+  "native": "textarea.native.css",
+  "output": "textarea.css",
+  "root": ".a63-Textarea:not([data-unstyled])",
+  "slotPrefix": "--textarea-",
+  "parts": {
+    "root": " .a63-Textarea-field",
+    "control": ""
+  },
+  "axes": {
+    "variant": "data-variant",
+    "size": "data-size"
+  },
+  "states": {
+    "hover": [":hover"],
+    "focus-visible": [":focus-within"],
+    "invalid": ["[data-invalid]", ":has(> .a63-Textarea-field[aria-invalid='true'])"],
+    "disabled": ["[data-disabled]"]
+  }
+}

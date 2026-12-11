@@ -1092,6 +1092,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/textarea.browser.test.ts › Textarea golden cells match Chromium"
+        },
         "outcomes": {
           "multi-line-value-remains-editable": "tested",
           "focus-is-visible": "tested",
@@ -1104,6 +1108,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "multi-line-value-remains-editable": "untested",
           "focus-is-visible": "untested",

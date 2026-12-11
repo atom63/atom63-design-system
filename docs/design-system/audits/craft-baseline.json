@@ -240,7 +240,7 @@
   "raw-mix-weight | packages/ui-react/src/components/table/table.css | background: color-mix 50%": 1,
   "raw-mix-weight | packages/ui-react/src/components/table/table.css | background: color-mix 72%": 1,
   "raw-mix-weight | packages/ui-react/src/components/tabs/tabs.css | background-color: color-mix 60%": 1,
-  "raw-mix-weight | packages/ui-react/src/components/textarea/textarea.css | border-color: color-mix 18%": 1,
+  "raw-mix-weight | packages/ui-react/src/components/textarea/textarea.css | --textarea-hover-border: color-mix 18%": 1,
   "raw-mix-weight | packages/ui-react/src/components/toggle-group/toggle-group.css | filter: color-mix 5%": 1,
   "raw-mix-weight | packages/ui-react/src/media/image.css | outline: color-mix 10%": 1,
   "raw-mix-weight | packages/ui-react/src/media/video-modal.tsx | from-[color-mix(in_oklch,var(--a63-on-media-foreground)_10%,transparent)]": 1,
