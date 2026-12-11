@@ -1151,7 +1151,7 @@ const COMPONENTS = {
       const svg =
         '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
       const box = group
-        ? `<div class="a63-InputGroup${context === 'composer' ? ' a63-ChatComposer-group' : ''}" data-slot="input-group" role="group" ${marks}><div class="a63-InputGroup-addon" data-slot="input-group-addon" data-align="inline-start">${svg}</div><span class="a63-InputGroup-text">https://</span><div class="a63-Input" data-slot="input-control" data-unstyled="">${field}</div></div>`
+        ? `<div class="a63-InputGroup${context === 'composer' ? ' a63-ChatComposer-group' : ''}" data-slot="input-group" role="group" ${marks}><div class="a63-InputGroup-addon${context === 'composer' ? ' a63-ChatComposer-attach' : ''}" data-slot="input-group-addon" data-align="inline-start">${svg}</div><span class="a63-InputGroup-text">https://</span><div class="a63-Input" data-slot="input-control" data-unstyled="">${field}</div></div>`
         : `<div class="a63-Input" data-slot="input-control" ${marks}>${field}</div>`
       if (context === 'sidebar') return `<div data-slot="sidebar">${box}</div>`
       if (context === 'composer')

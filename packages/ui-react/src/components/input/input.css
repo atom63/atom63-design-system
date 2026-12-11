@@ -383,19 +383,19 @@
 }
 
 /* A group’s addons: secondary text, a unit and a half between their pieces. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled]))) .a63-InputGroup-addon {
+.a63-InputGroup-addon {
   gap: var(--a63-space-1_5, 0.375rem);
   color: var(--a63-text-secondary);
 }
 
 /* An addon’s icon scales with the field’s font size, so it tracks the size ramp. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled]))) .a63-InputGroup-addon :where(svg) {
+.a63-InputGroup-addon :where(svg) {
   width: 1.25em;
   height: 1.25em;
 }
 
 /* Text in a group: secondary, a unit and a half between its pieces. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled]))) .a63-InputGroup-text {
+.a63-InputGroup-text {
   gap: var(--a63-space-1_5, 0.375rem);
   color: var(--a63-text-secondary);
 }
