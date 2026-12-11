@@ -98,6 +98,7 @@ function MinusIcon() {
 }
 
 export function Accordion({
+  className,
   collapsible: _collapsible,
   defaultValue,
   onValueChange,
@@ -116,7 +117,7 @@ export function Accordion({
   return (
     <AccordionRootContext.Provider value={rootContext}>
       <AccordionPrimitive.Root
-        className={cn('a63-Accordion')}
+        className={cn('a63-Accordion', className)}
         data-slot="accordion"
         defaultValue={toValueArray(defaultValue)}
         hiddenUntilFound={hiddenUntilFound}
