@@ -208,7 +208,9 @@ export function selectorOf(rule, binding) {
   const axisOf = axis => {
     const entry = binding.axes[axis]
     if (!entry) throw new Error(`${binding.file}: no attribute for axis "${axis}"`)
-    return typeof entry === 'string' ? { part: 'root', attribute: entry } : entry
+    return typeof entry === 'string'
+      ? { part: 'root', attribute: entry }
+      : { part: 'root', ...entry }
   }
   const stateOf = state => stateEntry(state, rulePart, binding)
   for (const axis of axesOf(rule)) axisOf(axis)
@@ -216,10 +218,14 @@ export function selectorOf(rule, binding) {
   for (const axis of Object.keys(binding.axes)) {
     const values = asList(rule.when[axis])
     if (values.length === 0) continue
-    const { part: on, attribute } = axisOf(axis)
+    // An axis is an attribute, or a class with the value at its end (`{ class: 'a63-Toast--' }`)
+    // where the element takes no attribute of ours (Sonner renders the toast).
+    const { part: on, attribute, class: prefix } = axisOf(axis)
     add(
       on,
-      values.map(value => `[${attribute}='${value}']`),
+      values.map(value =>
+        prefix === undefined ? `[${attribute}='${value}']` : `.${prefix}${value}`
+      ),
       `axis "${axis}"`
     )
   }
@@ -260,6 +266,17 @@ export function selectorOf(rule, binding) {
 
 const comment = (text, indent = '') => `${indent}/* ${text.replaceAll('*/', '* /')} */\n`
 
+/**
+ * Whether a rule's properties go on the element's inline style instead of the stylesheet: the
+ * binding's `inline` part, at rest (no state), where a third-party sheet that is not in a cascade
+ * layer paints the same properties (Sonner's toast). Its slots stay in the stylesheet.
+ */
+const inlined = (rule, binding) =>
+  binding.inline !== undefined &&
+  (rule.part ?? 'root') === binding.inline.part &&
+  rule.when.state === undefined &&
+  rule.when.except === undefined
+
 /** One rule as CSS: its description, then the slots and the properties, each with its note. */
 function ruleCss(rule, binding) {
   const notes = rule.notes ?? {}
@@ -268,10 +285,15 @@ function ruleCss(rule, binding) {
     if (notes[slot]) lines.push(comment(notes[slot], '  ').trimEnd())
     lines.push(`  ${binding.slotPrefix}${slot}: ${cssOf(tree)};`)
   }
-  for (const [property, tree] of Object.entries(rule.properties ?? {})) {
+  // A part the binding lists as `important` is painted by a sheet outside the cascade layers
+  // (Sonner's), which a layered rule beats only with !important.
+  const important = binding.important?.includes(rule.part ?? 'root') ? ' !important' : ''
+  const properties = inlined(rule, binding) ? {} : (rule.properties ?? {})
+  for (const [property, tree] of Object.entries(properties)) {
     if (notes[property]) lines.push(comment(notes[property], '  ').trimEnd())
-    lines.push(`  ${property}: ${cssOf(tree)};`)
+    lines.push(`  ${property}: ${cssOf(tree)}${important};`)
   }
+  if (lines.length === 0) return ''
   const head = rule.description ? comment(rule.description) : ''
   const css = `${selectorOf(rule, binding)} {\n${lines.join('\n')}\n}\n`
   const media = mediaOf(rule, binding)
@@ -314,8 +336,68 @@ export function renderRecipes() {
       ' */',
       '',
     ].join('\n')
-    const rules = recipe.rules.map(rule => ruleCss(rule, binding)).join('\n')
+    const rules = recipe.rules
+      .map(rule => ruleCss(rule, binding))
+      .filter(Boolean)
+      .join('\n')
     const recipeBlock = `/* ── Recipe: ${binding.recipe} ── */\n\n${rules}`
-    return { output, css: banner + native.replace(RECIPE_MARK, recipeBlock), problems }
+    const inline = binding.inline ? inlineStyles(recipe, binding, dir) : null
+    if (inline?.problems.length) return { output, css: null, problems: inline.problems }
+    return {
+      output,
+      css: banner + native.replace(RECIPE_MARK, recipeBlock),
+      problems,
+      ...(inline ? { inline: { output: inline.output, ts: inline.ts } } : {}),
+    }
   })
+}
+
+const camel = property => property.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
+
+/**
+ * The inline output of a binding with `inline: { part, axis, output, export }`: the properties
+ * its part takes at rest in each value of one axis, as a TypeScript module the component spreads
+ * on the element's style (Toaster passes it to Sonner's toastOptions.style). The rules resolve as
+ * the interpreter resolves them: more conditions win, then the later rule.
+ */
+function inlineStyles(recipe, binding, dir) {
+  const { part, axis, output, export: name } = binding.inline
+  const file = `${binding.file}: inline`
+  const problems = []
+  const rules = recipe.rules.filter(rule => inlined(rule, binding) && rule.properties)
+  for (const rule of rules)
+    for (const other of axesOf(rule))
+      if (other !== axis)
+        problems.push(`${file}: a rule on "${part}" names axis "${other}", not "${axis}"`)
+  const values = axisValues(contractLists(recipe.component), axis, recipe)
+  if (!values) problems.push(`${file}: axis "${axis}" has no values`)
+  if (problems.length) return { problems }
+  const styles = {}
+  for (const value of values) {
+    const holding = rules
+      .map((rule, index) => ({ rule, index, weight: axesOf(rule).length }))
+      .filter(
+        ({ rule }) => rule.when[axis] === undefined || asList(rule.when[axis]).includes(value)
+      )
+      .sort((a, b) => a.weight - b.weight || a.index - b.index)
+    const style = {}
+    for (const { rule } of holding)
+      for (const [property, tree] of Object.entries(rule.properties))
+        style[camel(property)] = cssOf(tree)
+    styles[value] = Object.fromEntries(Object.entries(style).sort(([a], [b]) => a.localeCompare(b)))
+  }
+  // A module only a client component imports carries its directive, so the build keeps that
+  // component's 'use client' boundary in the file they share (scripts/design-system/lib/use-client.mjs).
+  const ts = [
+    ...(binding.inline.directive ? [`'${binding.inline.directive}'`, ''] : []),
+    '/*',
+    ` * GENERATED by \`pnpm generate:design\` from ${binding.recipe} through`,
+    ` * ${path.basename(binding.file)}: the properties of the ${part} at rest, per ${axis}, for its`,
+    ' * inline style. Never edit this file; `pnpm check:generated` fails when it differs.',
+    ' */',
+    '',
+    `export const ${name} = ${JSON.stringify(styles, null, 2)} as const satisfies Record<string, Record<string, string>>`,
+    '',
+  ].join('\n')
+  return { output: path.join(dir, output), ts, problems: [] }
 }

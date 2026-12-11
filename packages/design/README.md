@@ -45,6 +45,11 @@ selector, the attribute of each axis and the selectors of each state (on the roo
 with `{ "part", "selectors" }`, as Slider's thumb takes its focus and drag), and names the native
 stylesheet (`<name>.native.css`): the structure that paints the slots (layout, pseudo-elements,
 keyframes, forced-colors and reduced-motion blocks), with an `@recipe` line where the rules go.
+Where a third-party sheet outside the cascade layers renders the element (Sonner's toasts), an axis
+can be a class with the value at its end (`{ "class": "a63-Toast--" }`), `important` lists the parts
+whose properties print with `!important`, and `inline` sends one part's properties at rest, per value
+of one axis, to a generated TypeScript module the component spreads on the element's style
+(Toaster's `toaster-style.ts`).
 `pnpm generate:design` prints `<name>.css` from the three for every binding it finds. Button is the first component here
 (ADR 0010, Phase 3); `pnpm compare:computed --component button` showed no computed-style
 difference from the hand-written stylesheet across every axis and state.

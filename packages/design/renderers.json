@@ -95,6 +95,10 @@
           "file": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts",
           "name": "DropdownMenu golden cells match Chromium"
         },
+        "toaster": {
+          "file": "packages/styles/src/recipe-cells/toaster.browser.test.ts",
+          "name": "Toaster golden cells match Chromium"
+        },
         "input": {
           "file": "packages/styles/src/recipe-cells/input.browser.test.ts",
           "name": "Input golden cells match Chromium"

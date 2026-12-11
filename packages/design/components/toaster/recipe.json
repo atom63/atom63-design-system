@@ -1,0 +1,234 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "toaster",
+  "description": "How a toast looks in each variant and tone. A toast reads its fill, edge, text colour and corner from four slots, which Sonner paints. default is a card on the overlay surface: the overlay fill, a subtle border at the overlay width and style, the overlay radius, gloss, texture, backdrop and shadow, in primary text; its icon takes the status colour of its tone, its description reads in secondary text, its cancel is a muted button in primary text and its close button sits on the toast’s own fill and edge. inverse is a compact pill in the inverse colours (the neutral action and its foreground, no edge, the pill radius) at the subhead size, a tight step around and between. Every toast is in the app face, and its action button rounds at the control radius. The web renderer prints it as the custom properties and rules of toaster.css and, for what Sonner’s unlayered sheet paints on the toast, as the inline style in toaster-style.ts; toaster.native.css holds the pill’s width and placement, the icon order and alignment, the focus ring, the touch targets, the button rows, the close button’s hover and the status word.",
+  "axes": ["variant", "tone"],
+  "axisDefaults": {
+    "tone": "neutral"
+  },
+  "rules": [
+    {
+      "description": "A toast: the overlay fill, subtle edge, primary text and overlay radius for Sonner to paint, in the app face.",
+      "part": "toast",
+      "when": {},
+      "slots": {
+        "background": {
+          "var": "--a63-surface-overlay"
+        },
+        "border": {
+          "var": "--a63-border-subtle"
+        },
+        "foreground": {
+          "var": "--a63-text-primary"
+        },
+        "radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-lg"
+          }
+        }
+      },
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-app",
+          "fallback": {
+            "var": "--font-family-sans"
+          }
+        }
+      }
+    },
+    {
+      "description": "default: the rest of the overlay contract, as Dialog, Popover and Menu read it: the border at the overlay width and style, the gloss and texture, the backdrop and the shadow.",
+      "part": "toast",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "inverse: a compact pill in the inverse colours (the neutral action and its foreground, no edge, the pill radius) at the subhead size, a tight step around and between.",
+      "part": "toast",
+      "when": {
+        "variant": "inverse"
+      },
+      "slots": {
+        "background": {
+          "var": "--a63-action-neutral"
+        },
+        "border": {
+          "keyword": "transparent"
+        },
+        "foreground": {
+          "var": "--a63-action-neutral-foreground"
+        },
+        "radius": {
+          "var": "--radius-pill"
+        }
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-type-subhead-font-size"
+        },
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "A default error toast’s icon: the danger status colour (3:1 or more on the overlay surface).",
+      "part": "icon",
+      "when": {
+        "variant": "default",
+        "tone": "error"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "A default success toast’s icon: the success status colour (3:1 or more on the overlay surface).",
+      "part": "icon",
+      "when": {
+        "variant": "default",
+        "tone": "success"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-status-success"
+        }
+      }
+    },
+    {
+      "description": "A default warning toast’s icon: the warning status colour (3:1 or more on the overlay surface).",
+      "part": "icon",
+      "when": {
+        "variant": "default",
+        "tone": "warning"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-status-warning"
+        }
+      }
+    },
+    {
+      "description": "A default info toast’s icon: the info status colour (3:1 or more on the overlay surface).",
+      "part": "icon",
+      "when": {
+        "variant": "default",
+        "tone": "info"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-status-info"
+        }
+      }
+    },
+    {
+      "description": "A default toast’s description reads in secondary text, in the mode, theme and brand of the page rather than Sonner’s own palette.",
+      "part": "description",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A default toast’s cancel: a muted button in primary text.",
+      "part": "cancel",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A default toast’s close button sits on the overlay fill and subtle edge of the toast, in primary text.",
+      "part": "close-button",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The action rounds like any control (Sonner gives it a fixed 4px corner), so a square theme squares it.",
+      "part": "action",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--a63-control-radius"
+        }
+      }
+    }
+  ]
+}

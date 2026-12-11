@@ -172,7 +172,7 @@ test('a composed component draws its recipe states with the recipe it composes',
     `state "disabled" is drawn by input's recipe, so it is drawn "recipe", not "structure"`
   )
   reports(
-    problemsOfSpec('search-field', spec => (spec.composes = 'toaster')),
-    'composes "toaster", which has no recipe'
+    problemsOfSpec('search-field', spec => (spec.composes = 'no-such-component')),
+    'composes "no-such-component", which has no recipe'
   )
 })

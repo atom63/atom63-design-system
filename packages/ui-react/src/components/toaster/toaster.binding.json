@@ -1,0 +1,51 @@
+{
+  "$comment": "How the web renderer draws Toaster's recipe (packages/design/components/toaster/recipe.json) on Sonner: the host list as the root, each part's selector (a toast, and inside it Sonner's icon, description, cancel, close and action buttons), the variant as the toast's class (Sonner takes a class for a toast but no attribute of ours) and the tone as Sonner's data-type, the parts whose properties beat Sonner's unlayered sheet only with !important, the toast's properties at rest as an inline style (toaster-style.ts, for toastOptions.style, a client module like the Toaster that imports it), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write toaster.css and toaster-style.ts.",
+  "recipe": "packages/design/components/toaster/recipe.json",
+  "native": "toaster.native.css",
+  "output": "toaster.css",
+  "root": ".a63-Toaster",
+  "slotPrefix": "--toaster-",
+  "parts": {
+    "root": "",
+    "toast": " .a63-Toast",
+    "icon": {
+      "in": "toast",
+      "selector": " [data-icon]"
+    },
+    "description": {
+      "in": "toast",
+      "selector": " [data-description]"
+    },
+    "cancel": {
+      "in": "toast",
+      "selector": " [data-cancel]"
+    },
+    "close-button": {
+      "in": "toast",
+      "selector": " [data-close-button]"
+    },
+    "action": {
+      "in": "toast",
+      "selector": " [data-button]"
+    }
+  },
+  "axes": {
+    "variant": {
+      "part": "toast",
+      "class": "a63-Toast--"
+    },
+    "tone": {
+      "part": "toast",
+      "attribute": "data-type"
+    }
+  },
+  "states": {},
+  "important": ["description", "cancel", "close-button", "action"],
+  "inline": {
+    "part": "toast",
+    "axis": "variant",
+    "output": "toaster-style.ts",
+    "export": "toastRecipeStyle",
+    "directive": "use client"
+  }
+}

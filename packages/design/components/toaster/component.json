@@ -19,6 +19,22 @@
     "message": {
       "role": "The notice’s text.",
       "presence": "always"
+    },
+    "description": {
+      "role": "A second line under the message, in quieter text.",
+      "presence": "optional"
+    },
+    "cancel": {
+      "role": "A button that dismisses the toast without acting.",
+      "presence": "optional"
+    },
+    "action": {
+      "role": "A button that acts on what the toast says, such as Undo.",
+      "presence": "optional"
+    },
+    "close-button": {
+      "role": "The button that dismisses the toast, at its corner.",
+      "presence": "optional"
     }
   },
   "states": {

@@ -1183,6 +1183,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/toaster.browser.test.ts › Toaster golden cells match Chromium"
+        },
         "outcomes": {
           "message-is-announced": "tested",
           "focus-is-not-trapped": "tested",
@@ -1194,6 +1198,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "message-is-announced": "untested",
           "focus-is-not-trapped": "untested",

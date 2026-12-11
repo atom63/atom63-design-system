@@ -1,0 +1,157 @@
+/*
+ * Toaster structure. Sonner positions each toast and draws its fill, text and
+ * corner from --normal-* and --border-radius, which each toast here reads from
+ * the slots of Toaster's recipe (packages/design/components/toaster/recipe.json,
+ * ADR 0010). The recipe's look of a toast at rest goes on its inline style
+ * (toaster-style.ts) and the rest into toaster.css, with !important where
+ * Sonner's unlayered sheet paints the same property. This file holds the pill's
+ * width and placement, the icon order and alignment, the focus ring, the touch
+ * targets, the button rows, the close button's hover and the status word.
+ */
+
+/* Sonner reads its colours and corner from these variables; the recipe's slots
+   set them on each toast, over the host's (Sonner's light or dark palette). */
+.a63-Toast {
+  --normal-bg: var(--toaster-background);
+  --normal-border: var(--toaster-border);
+  --normal-text: var(--toaster-foreground);
+  --border-radius: var(--toaster-radius);
+}
+
+.a63-Toast--inverse {
+  /* Sonner sizes a toast by --width (356px on the host); the pill hugs its text. */
+  --width: fit-content;
+  --toast-icon-margin-start: 0;
+  --toast-icon-margin-end: 0;
+  --toast-svg-margin-start: 0;
+  --toast-svg-margin-end: 0;
+
+  max-width: 100%;
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+/* Sonner's x-positions are screen edges, the same in right-to-left, so the
+   margins that push the pill to an edge are physical too. */
+.a63-Toast--inverse[data-x-position='left'] {
+  margin-left: 0; /* craft-allow: physical-properties — Sonner's left is a screen edge */
+  margin-right: auto; /* craft-allow: physical-properties — Sonner's left is a screen edge */
+}
+
+.a63-Toast--inverse[data-x-position='right'] {
+  margin-left: auto; /* craft-allow: physical-properties — Sonner's right is a screen edge */
+  margin-right: 0; /* craft-allow: physical-properties — Sonner's right is a screen edge */
+}
+
+/* The status icon (a spinner, a check) follows the message. */
+.a63-Toast--inverse [data-icon] {
+  order: 1;
+}
+
+/* Keyboard focus: an outline on the toast and its buttons. Sonner draws its ring
+   as a box-shadow, which forced-colors mode drops, and its unlayered sheet sets
+   `outline: none` on the toast and the action. An unlayered rule beats this
+   layered one, so the outline is !important (a layered !important beats an
+   unlayered normal declaration). */
+.a63-Toaster [data-sonner-toast]:focus-visible,
+.a63-Toaster [data-sonner-toast] :is([data-button], [data-close-button]):focus-visible {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring)) !important;
+  outline-offset: 2px !important;
+}
+
+/* Sonner's close (20px) and action (24px) buttons reach the control floor, and a
+   hit-area pseudo takes their target to 44px on coarse pointers, as Button's
+   does. */
+.a63-Toaster [data-sonner-toast] :is([data-button], [data-close-button]) {
+  min-width: var(--a63-control-min-size);
+  min-height: var(--a63-control-min-size);
+}
+
+.a63-Toaster [data-sonner-toast] [data-button] {
+  position: relative;
+}
+
+.a63-Toaster [data-sonner-toast] :is([data-button], [data-close-button])::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+/* Icon and actions on a default toast. Sonner lays the icon, the text and the
+   buttons in one row, top-aligned here, and sets the title's line at 1.5em: the
+   icon (16px) sits centred on that first line. A button is taller than the line
+   (24px, or the control floor on touch), so on a toast with buttons the icon and
+   the text move down by half the difference and the first line centres on the
+   buttons. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) > [data-icon] {
+  /* Sonner's title line (1.5em) and icon box (16px). */
+  --a63-toast-icon-inset: calc((1.5em - 16px) / 2);
+
+  margin-block-start: calc(var(--a63-toast-icon-inset) + var(--a63-toast-line-offset, 0px));
+}
+
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-button]) {
+  --a63-toast-line-offset: calc((max(24px, var(--a63-control-min-size)) - 1.5em) / 2);
+
+  flex-wrap: wrap;
+  row-gap: var(--a63-spacing-item);
+}
+
+/* The text keeps at least 60% of the row. When the buttons need more, they wrap
+   below it and Sonner's auto margin keeps them at the end edge. The basis is
+   !important because Sonner's unlayered `flex: 1` sets it too. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-button]) > [data-content] {
+  flex-basis: 60% !important;
+  margin-block-start: var(--a63-toast-line-offset);
+}
+
+/* With a cancel and an action, the two buttons always sit below the text, as
+   one row: flex wraps one item at a time, so letting them wrap by width could
+   leave the cancel beside the text and the action below it. The text takes the
+   row beside the icon, and the first line no longer meets a button. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-cancel]) {
+  --a63-toast-line-offset: 0px;
+}
+
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-cancel]) > [data-content] {
+  flex-basis: calc(100% - 1.5em - var(--a63-space-2)) !important;
+}
+
+/* Sonner gives the cancel and the action each an auto margin on the start side
+   (from these variables, in either direction); on a row of their own that would
+   split them apart, so the action after a cancel takes none. */
+.a63-Toaster [data-sonner-toast] > [data-cancel] + [data-button] {
+  --toast-button-margin-start: 0;
+  --toast-button-margin-end: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* The close button of a default toast takes the control hover fill under a
+   pointer. Sonner's sheet is unlayered, hence !important. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-close-button]:hover {
+  background: var(--a63-surface-control-hover) !important;
+}
+
+.a63-Toast-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Once toast.promise settles, Sonner fades its loader out (data-visible=false)
+   but keeps it in the DOM beside the result icon, so its status word would be
+   read too ("Loading: Success: Saved"). The faded loader's word goes with it. */
+.a63-Toaster .sonner-loader[data-visible='false'] .a63-Toast-status {
+  display: none;
+}
