@@ -1,0 +1,103 @@
+/*
+ * Alert structure — a status callout, faithful to prod @atom63/ui alert.tsx: the grid that
+ * re-flows its columns for a leading icon slot and a trailing action slot, the icon box, the
+ * action's place, and the ghost and link Buttons in the action slot, which read the recipe's
+ * accent and action slots (controls there keep their own action styling otherwise). The recipe
+ * (the surface, the text, the geometry and each variant's accent, border and fill) is design data
+ * in packages/design/components/alert/recipe.json; `pnpm generate:design` writes alert.css from
+ * the two. Edit structure here and values there; never edit alert.css.
+ */
+
+.a63-Alert {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  width: 100%;
+}
+
+/* Leading icon: reserve a fixed first column. Direct-child SVG is kept as a
+   compatibility path; prefer AlertIcon. */
+.a63-Alert:has(> [data-slot='alert-icon']),
+.a63-Alert:has(> svg) {
+  grid-template-columns: var(--alert-icon-size) 1fr;
+}
+
+/* Trailing action: its own auto column, as wide as its label, so a long or
+   translated label, or two actions, narrow the text instead of covering it. */
+.a63-Alert:has(> [data-slot='alert-action']) {
+  grid-template-columns: 1fr auto;
+}
+.a63-Alert:has(> [data-slot='alert-icon'], > svg):has(> [data-slot='alert-action']) {
+  grid-template-columns: var(--alert-icon-size) 1fr auto;
+}
+
+.a63-Alert-icon {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: var(--alert-icon-size);
+  height: 1lh;
+  pointer-events: none;
+}
+
+.a63-Alert-icon > svg {
+  width: var(--alert-icon-size);
+  height: 1lh;
+}
+
+/* A direct-child SVG (the compatibility path) takes the accent, as AlertIcon does. */
+.a63-Alert > svg {
+  width: var(--alert-icon-size);
+  height: 1lh;
+  color: var(--alert-accent);
+  pointer-events: none;
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────────── */
+/* When an icon precedes the title, keep title in the content column. */
+.a63-Alert > [data-slot='alert-icon'] ~ .a63-Alert-title,
+.a63-Alert > svg ~ .a63-Alert-title {
+  grid-column-start: 2;
+}
+
+.a63-Alert-description {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.a63-Alert > [data-slot='alert-icon'] ~ .a63-Alert-description,
+.a63-Alert > svg ~ .a63-Alert-description {
+  grid-column-start: 2;
+}
+
+.a63-Alert-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--a63-space-1);
+  grid-column: -2 / -1;
+  grid-row: 1 / span 2;
+  /* Sit --alert-action-inset from the corner, as the button's own padding
+     already spaces its label from the alert's edge. */
+  margin-block: calc(var(--alert-action-inset) - var(--alert-padding-block));
+  margin-inline-end: calc(var(--alert-action-inset) - var(--alert-padding-inline));
+}
+
+.a63-Alert .a63-Alert-action .a63-Button[data-variant='ghost'],
+.a63-Alert .a63-Alert-action .a63-Button[data-variant='link'] {
+  --button-background: transparent;
+  --button-border-color: transparent;
+  --button-focus-ring: var(--alert-accent);
+  --button-foreground: var(--alert-action-foreground);
+  --button-gloss: none;
+  --button-highlight: none;
+  --button-shadow: 0 0 #0000;
+  --button-state-active-background: var(--alert-action-hover-background);
+  --button-state-active-border-color: transparent;
+  --button-state-hover-background: var(--alert-action-hover-background);
+  --button-state-hover-border-color: transparent;
+  --button-tint-drop: 0 0 transparent;
+}
+
+/* @recipe: the generated recipe rules go here. */

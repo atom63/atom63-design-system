@@ -1,0 +1,219 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "empty",
+  "description": "How Empty looks, with each media variant: where a value is drawn straight onto a part, that property. A centred, low-emphasis surface with a dashed edge: the panel surface at 38% with the theme's gloss, texture, backdrop and inner shadow, so it reads as a place for content rather than content. The title is the heading face at the base step; the description is secondary text at the small step; an icon in the `icon` variant sits in a muted chip. An error adds its detail, folded away behind a muted ghost Button, in a half-muted box of small secondary text. The web renderer prints it as the rules of empty.css; empty.native.css holds the layout, the icon sizes, the description links, the content block, the error toggle (sized against Button's own recipe) and the copy button's place.",
+  "axes": ["mediaVariant"],
+  "rules": [
+    {
+      "description": "The surface: the panel at 38% behind a dashed subtle edge, with the theme's gloss, texture, backdrop and inner shadow.",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4"
+        },
+        "padding": {
+          "var": "--a63-space-6"
+        },
+        "border": {
+          "seq": [
+            {
+              "var": "--a63-surface-border-width"
+            },
+            {
+              "keyword": "dashed"
+            },
+            {
+              "var": "--a63-border-subtle"
+            }
+          ]
+        },
+        "border-radius": {
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "var": "--radius-xl"
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-panel"
+                },
+                "weight": {
+                  "dim": [38, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-surface-gloss"
+            },
+            {
+              "var": "--a63-surface-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-surface-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-surface-backdrop"
+        },
+        "box-shadow": {
+          "var": "--a63-surface-inner-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The title: the heading face (the app face where no heading is skinned) at the base step, strong.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-heading",
+          "fallback": {
+            "var": "--a63-font-app"
+          }
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "font-weight": 600,
+        "letter-spacing": 0,
+        "line-height": {
+          "var": "--typography-base-line-height"
+        }
+      }
+    },
+    {
+      "description": "The description: secondary text at the small step.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "The error box: the muted surface at half, on a medium radius.",
+      "part": "error-box",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-3"
+        },
+        "padding-inline": {
+          "seq": [
+            {
+              "var": "--a63-space-3"
+            },
+            {
+              "calc": {
+                "op": "+",
+                "args": [
+                  {
+                    "var": "--a63-space-5"
+                  },
+                  {
+                    "var": "--a63-control-min-target"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "dim": [50, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The error text: small secondary text with room between its lines.",
+      "part": "error-text",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "dim": [0.75, "rem"]
+        },
+        "line-height": 1.625
+      }
+    },
+    {
+      "description": "mediaVariant=\"icon\": a 2rem muted chip on a large radius.",
+      "part": "icon",
+      "when": {
+        "mediaVariant": "icon"
+      },
+      "properties": {
+        "width": {
+          "dim": [2, "rem"]
+        },
+        "height": {
+          "dim": [2, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    }
+  ]
+}

@@ -55,6 +55,10 @@
           "file": "packages/styles/src/recipe-cells/segmented-control.browser.test.ts",
           "name": "SegmentedControl golden cells match Chromium"
         },
+        "alert": {
+          "file": "packages/styles/src/recipe-cells/alert.browser.test.ts",
+          "name": "Alert golden cells match Chromium"
+        },
         "page-title": {
           "file": "packages/styles/src/recipe-cells/page-title.browser.test.ts",
           "name": "PageTitle golden cells match Chromium"
@@ -70,6 +74,10 @@
         "steps": {
           "file": "packages/styles/src/recipe-cells/steps.browser.test.ts",
           "name": "Steps golden cells match Chromium"
+        },
+        "empty": {
+          "file": "packages/styles/src/recipe-cells/empty.browser.test.ts",
+          "name": "Empty golden cells match Chromium"
         }
       }
     },
