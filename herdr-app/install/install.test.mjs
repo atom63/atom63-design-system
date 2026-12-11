@@ -72,6 +72,27 @@ test("a folder the kit didn't install is refused and left alone; --force replace
   fs.rmSync(app.root, { recursive: true, force: true });
 });
 
+test("mods record the kit version; an older kit is refused, --force goes back", () => {
+  const app = fakeApp("");
+  const version = fs.readFileSync(path.join(here, "../../VERSION"), "utf8").trim();
+  const stamp = (m) => path.join(app.home, "mods", m, ".lead-harness-version");
+  const first = app.run();
+  assert.equal(first.status, 0, first.stderr);
+  assert.equal(fs.readFileSync(stamp("say"), "utf8").trim(), version);
+  assert.equal(app.run().status, 0, "the same version installs again");
+  // As if a newer kit had installed lead-inbox: this kit must not replace either mod.
+  fs.writeFileSync(stamp("lead-inbox"), "999.0\n");
+  fs.writeFileSync(path.join(app.home, "mods/say/main.js"), "newer\n");
+  const r = app.run();
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /lead-inbox is installed from kit 999\.0, newer than this kit/);
+  assert.equal(fs.readFileSync(path.join(app.home, "mods/say/main.js"), "utf8"), "newer\n", "nothing replaced");
+  const forced = app.run("--force");
+  assert.equal(forced.status, 0, forced.stderr);
+  assert.equal(fs.readFileSync(stamp("lead-inbox"), "utf8").trim(), version);
+  fs.rmSync(app.root, { recursive: true, force: true });
+});
+
 test("--refresh whose new tab bar fails herdr-app check keeps the working one", async () => {
   const shipped = path.join(process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config/herdr-app"), "mods/sheet-tabs/main.js");
   if (!fs.existsSync(shipped)) return; // needs a real tab bar to patch
