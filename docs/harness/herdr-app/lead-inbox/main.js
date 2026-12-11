@@ -6,7 +6,7 @@
 // shows (no folder watch there) and written with a compare-and-swap run on that machine.
 // Keys with the panel focused: ↑/↓ pick, enter or s send, e edit, c comment, d done, x drop, / search; in a text
 // box, cmd+enter sends and esc cancels. Two tabs, Cards and Images, over one search box. Cards is laid out like a
-// threads list: foldable groups (Needs you, Waiting, Panes: terminals labelled run=, Resolved), one row per card with
+// threads list: foldable groups (Needs you, Waiting, Panes: terminals labelled run=, Resolved, Repos), one row per card with
 // a status mark, its title, a one-line gist and an unread dot; the picked card unfolds under its row on a rail.
 // Images shows every card's pictures under its title (open and waiting first, resolved folded); ←/→ in the viewer
 // walk them all, and a title opens its card in Cards.
@@ -21,7 +21,7 @@ import { View, div, image, svg } from "gpui-kit";
 import * as fs from "fs/promises";
 import { v_flex, h_flex, TextareaState, Textarea, InputState, Input } from "gpui-base";
 import { terminals, agents, run, hc, exec, theme, props, settings, shared, setShared, readTextFile, writeTextFile, watchFolder, notify, checking, openOverlay, closeOverlay, appHome, home, window } from "herdr";
-import { parse, transition, message, recipient, counts, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
+import { parse, transition, message, recipient, counts, repoState, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
 
 const ICON = (name) => `mods/workspace-chrome/${name}.svg`;
 const SEEN_KEY = "lead-inbox.seen";
@@ -96,6 +96,7 @@ export default class Inbox extends View {
     this.shots = new Map(); // "<box id>::<path>" -> { rel, abs, label } or { error }
     this.copying = new Set();
     this.boxes = []; // { id, machine, folder, name, dir, path, text, inbox }
+    this.outside = 0; // live terminals in no repo that uses the kit
     this.picked = null; // "<box id>#<card id>"
     this.mode = "view"; // view | edit | comment
     this.busy = false;
@@ -272,6 +273,12 @@ export default class Inbox extends View {
       const boxes = read.filter(Boolean);
       for (const b of boxes) if (!b.machine) this.watch(b.dir, cx);
       this.boxes = boxes;
+      // Live terminals in no repo that uses the kit: the Repos group says how many, so a quiet panel isn't a mystery.
+      const kept = new Set(boxes.map((b) => `${b.machine ?? ""}:${b.folder}`));
+      this.outside = terminals().filter((x) => x.state === "live" && x.cwd).filter((x) => {
+        const machine = machineOf(x.address);
+        return !kept.has(`${machine ?? ""}:${this.mainOf.get(`${machine ?? ""}\t${x.cwd}`)?.folder}`);
+      }).length;
       this.loaded = true;
       // The tab bar's Inbox badge (inbox-tabs) reads this.
       const open = boxes.reduce((n, b) => n + counts(b.inbox).open, 0);
@@ -569,7 +576,7 @@ export default class Inbox extends View {
     const since = new Map(agents().map((a) => [a.address, a.since]));
     const panes = terminals().filter((x) => x.state === "live" && x.labels?.run);
     const several = this.boxes.filter((b) => b.inbox.cards.length > 0).length > 1; // name the repo only when it tells cards apart
-    const fold = (k) => { this.folded[k] = !this.folded[k]; };
+    const fold = (k, was) => { this.folded[k] = !was; };
 
     const button = (id, text, primary, action, hint) => h_flex().id(id).h(28).px(10).gap(6).items_center().rounded(7).cursor_pointer()
       .border_1().border_color(primary ? t.solid : t.input).bg(primary ? t.solid : t.raised)
@@ -578,11 +585,21 @@ export default class Inbox extends View {
       .child(text).when(Boolean(hint), (el) => el.child(div().text_size(10.5).opacity(0.6).child(hint)));
 
     // "Needs you · 2 ⌄": click folds the group.
-    const group = (k, label, count) => h_flex().id(`group-${k}`).pt(14).pb(4).px(8).gap(4).items_center().cursor_pointer()
+    const group = (k, label, count, folded = this.folded[k]) => h_flex().id(`group-${k}`).pt(14).pb(4).px(8).gap(4).items_center().cursor_pointer()
       .text_size(12.5).text_color(t.dim).hover((s) => s.text_color(t.muted))
-      .on_click((_e, cx) => { fold(k); cx.notify(); })
+      .on_click((_e, cx) => { fold(k, folded); cx.notify(); })
       .child(div().child(`${label} · ${count}`))
-      .child(svg(ICON(this.folded[k] ? "chevron-right" : "chevron-down")).size(12));
+      .child(svg(ICON(folded ? "chevron-right" : "chevron-down")).size(12));
+
+    // The repos the panel reads, one row each: is there a lead, what's in its inbox.
+    const repoRow = (b) => {
+      const [warn, rest] = repoState(b.inbox, b.text);
+      return h_flex().id(`repo-${b.id}`).w_full().px(8).py(6).gap(10).items_center().justify_between()
+        .child(div().flex_none().text_size(12.5).text_color(t.foreground).child(b.name))
+        .child(h_flex().min_w(0).gap(4).text_size(11.5).text_color(t.dim)
+          .when(Boolean(warn), (el) => el.child(div().flex_none().text_color(t.working).child(warn)).child(div().child("·")))
+          .child(div().truncate().child(rest)));
+    };
 
     // The status mark left of a row, in a fixed slot so titles line up.
     const mark = (status) => {
@@ -779,6 +796,16 @@ export default class Inbox extends View {
       if (resolved.length) {
         body.child(group("resolved", "Resolved", resolved.length));
         if (!this.folded.resolved) body.children(resolved.map(item));
+      }
+      // Open while nothing needs you or waits, folded otherwise, until you fold or open it yourself.
+      if (!this.query) {
+        const folded = this.folded.repos ?? (open.length + waiting.length > 0);
+        body.child(group("repos", "Repos", this.boxes.length, folded));
+        if (!folded) {
+          body.children(this.boxes.map(repoRow));
+          if (this.outside) body.child(div().px(8).pt(6).whitespace_normal().text_size(12).text_color(t.dim)
+            .child(`${this.outside} terminal${this.outside === 1 ? " is" : "s are"} in folders without the harness.`));
+        }
       }
     }
 
