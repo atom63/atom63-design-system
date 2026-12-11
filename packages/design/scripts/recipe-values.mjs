@@ -61,14 +61,14 @@ export function cellsOf(name) {
     cells.set(id, cell)
   }
   add({}, []) // The default instance at rest comes first: the base the others are told against.
-  for (const value of primary ? axisValues(lists, primary) : [undefined]) {
+  for (const value of primary ? axisValues(lists, primary, recipe) : [undefined]) {
     const axes = primary ? { [primary]: value } : {}
     add(axes, [])
     for (const state of ownStates) add(axes, [state])
   }
   const named = (rule, axis) => [].concat(rule.when[axis] ?? [])
   for (const axis of others)
-    for (const value of axisValues(lists, axis)) {
+    for (const value of axisValues(lists, axis, recipe)) {
       const primaries = new Set(
         recipe.rules
           .filter(rule => value !== base[axis] && named(rule, axis).includes(value))

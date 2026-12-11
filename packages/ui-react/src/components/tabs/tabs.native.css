@@ -1,0 +1,244 @@
+/*
+ * Tabs: what the recipe does not hold. The look of the list, each tab and the
+ * indicator in every variant, size and state is generated from
+ * packages/design/components/tabs/recipe.json into tabs.css (ADR 0010). This
+ * file holds the container and list layout, the vertical orientation, the
+ * scrolling list, the hit area, the indicator's measured position, size and
+ * slide, the icon, the panel (its folder body in attached) and its entry, and
+ * the forced-colours and reduced-motion states.
+ */
+
+.a63-Tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-3);
+}
+
+.a63-Tabs[data-orientation='vertical'] {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--a63-space-4);
+}
+
+/* ── List (shell) ──────────────────────────────────────────────────────── */
+
+/* The list's floor uses the same pad as every other control rather than the
+   inset (see the recipe's content floor): keying it to the inset made the list
+   taller than a Button or SegmentedControl beside it. */
+.a63-Tabs-list {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  touch-action: pan-x;
+}
+.a63-Tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.a63-Tabs-list[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+  max-width: none;
+  overflow: visible;
+  scroll-snap-type: none;
+  touch-action: auto;
+}
+
+/* Vertical: the track grows with its stacked tabs instead of one row. */
+.a63-Tabs-list[data-variant='default'][data-orientation='vertical'] {
+  height: auto;
+}
+
+.a63-Tabs-list[data-variant='underline'][data-orientation='vertical'] {
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--a63-border-subtle);
+}
+
+/* attached: the folder tabs sit flush on the panel below (container gap 0),
+   so the active tab can merge into it. */
+.a63-Tabs-list[data-variant='attached'] {
+  width: 100%;
+  justify-content: flex-start;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0;
+}
+.a63-Tabs:has(> .a63-Tabs-list[data-variant='attached']) {
+  gap: 0;
+}
+
+/* ── Tab (item) ────────────────────────────────────────────────────────── */
+
+.a63-Tabs-tab {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  scroll-snap-align: start;
+}
+
+.a63-Tabs-list[data-variant='default'] .a63-Tabs-tab::after {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--tabs-inset) * -1);
+  inset-inline: 0;
+}
+/* Stacked tabs extend their hit area sideways into the inset, not into each other. */
+.a63-Tabs-list[data-variant='default'][data-orientation='vertical'] .a63-Tabs-tab::after {
+  inset-block: 0;
+  inset-inline: calc(var(--tabs-inset) * -1);
+}
+
+.a63-Tabs-list[data-orientation='vertical'] .a63-Tabs-tab {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.a63-Tabs-tab svg {
+  flex-shrink: 0;
+  width: 1.05em;
+  height: 1.05em;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.a63-Tabs-tab[data-active] svg {
+  opacity: 1;
+}
+
+.a63-Tabs-tab[data-disabled] {
+  cursor: not-allowed;
+}
+
+/* ── Sliding indicator ─────────────────────────────────────────────────── */
+
+.a63-Tabs-indicator {
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition:
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    width var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    height var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* default: the plate sits under the active tab, at its measured size */
+.a63-Tabs-list[data-variant='default'] .a63-Tabs-indicator {
+  top: 50%;
+  left: 0;
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  transform: translateX(var(--active-tab-left)) translateY(-50%);
+}
+.a63-Tabs-list[data-variant='default'][data-orientation='vertical'] .a63-Tabs-indicator {
+  inset-block-start: 0;
+  transform: translate(var(--active-tab-left), var(--active-tab-top));
+}
+
+/* underline: a 2px bar pinned to the bottom edge */
+.a63-Tabs-list[data-variant='underline'] .a63-Tabs-indicator {
+  bottom: -1px;
+  left: 0;
+  width: var(--active-tab-width);
+  height: 2px;
+  transform: translateX(var(--active-tab-left));
+}
+.a63-Tabs-list[data-variant='underline'][data-orientation='vertical'] .a63-Tabs-indicator {
+  inset-inline-end: -1px;
+  bottom: auto;
+  top: 0;
+  width: 2px;
+  height: var(--active-tab-height);
+  transform: translateY(var(--active-tab-top));
+}
+
+/* ── Panel ─────────────────────────────────────────────────────────────── */
+
+.a63-Tabs-panel {
+  flex: 1;
+  outline: none;
+}
+
+/* The panel is a tab stop, so it needs a ring too. */
+.a63-Tabs-panel:focus-visible {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+}
+
+/* attached: the panel is the folder BODY — a card surface bordered on all sides
+   with rounded bottom corners; its flat top edge meets the tab row above, and
+   the active tab merges into it. Matched via :has() so it reaches the panel
+   through any nesting (scroll areas, wrappers): Base UI keeps the panels as
+   siblings of the list, so a sibling selector can't. */
+.a63-Tabs:has(.a63-Tabs-list[data-variant='attached']) .a63-Tabs-panel {
+  padding: var(--a63-space-4);
+  border: var(--a63-surface-border-width) var(--a63-surface-border-style) var(--a63-border-subtle);
+  /* Accent seam bar: the panel's top edge is the brand-accent connector the tab
+     strip sits on; the active primary tab flows into it. */
+  border-top: 2px solid var(--a63-action-primary);
+  border-radius: var(--a63-surface-radius, 0 0 var(--radius-md) var(--radius-md));
+  background-color: var(--a63-surface-panel);
+  background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);
+  background-blend-mode: normal, var(--a63-surface-texture-blend);
+  backdrop-filter: var(--a63-surface-backdrop);
+  /* The surface contract's flush/lift/bevel lever gives the folder body each
+     theme's static-surface treatment (like Card/Frame), not a flat box. */
+  box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow);
+}
+
+.a63-Tabs-panel[data-animated] {
+  animation: a63-tabs-panel-in var(--duration-normal) var(--a63-control-feedback-ease);
+}
+
+@keyframes a63-tabs-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Tabs-tab,
+  .a63-Tabs-indicator {
+    transition: none;
+  }
+  .a63-Tabs-panel[data-animated] {
+    animation: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Forced colors drop the indicator's plate, bar and shadow and flatten both
+   text colours, so the selected tab of every variant takes the system
+   selection colours. After the recipe, so it beats the attached fill at equal
+   specificity. */
+@media (forced-colors: active) {
+  .a63-Tabs-list[data-variant] .a63-Tabs-tab[data-active] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

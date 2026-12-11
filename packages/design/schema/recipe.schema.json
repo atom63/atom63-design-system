@@ -33,6 +33,12 @@
       "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
       "additionalProperties": { "type": "string", "minLength": 1 }
     },
+    "axisLists": {
+      "description": "The contract list an axis takes its values from, where it is not the axis name plus `s`: a value a sub-part carries for itself from a list the component already has (a Tabs tab's own size takes `sizes`).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
+      "additionalProperties": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" }
+    },
     "externalStates": {
       "description": "States the recipe reads that the component's contract does not list (a state another component sets on it), each with what it means.",
       "type": "object",

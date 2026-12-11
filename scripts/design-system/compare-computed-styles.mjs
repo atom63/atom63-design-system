@@ -770,6 +770,83 @@ const COMPONENTS = {
       return out
     },
   },
+  tabs: {
+    contract: 'packages/ui-foundation/contracts/components/tabs.json',
+    markup({ variant, size, tabSize, orientation, active, disabled }) {
+      const icon =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const tab = (label, on, off, own) =>
+        `<button type="button" role="tab" class="a63-Tabs-tab" data-slot="tabs-tab" data-size="${own ?? size}" data-orientation="${orientation}" ${on ? 'data-active="" aria-selected="true"' : ''} ${off ? 'data-disabled="" disabled' : ''}>${icon}${label}</button>`
+      return `<div class="a63-Tabs" data-slot="tabs" data-orientation="${orientation}"><div class="a63-Tabs-list" data-slot="tabs-list" role="tablist" data-size="${size}" data-variant="${variant}" data-orientation="${orientation}" style="--active-tab-width: 60px; --active-tab-height: 24px; --active-tab-left: 2px; --active-tab-top: 2px">${tab('Account', active, disabled, tabSize)}${tab('Billing', !active, false)}${tab('Team', false, true)}<span class="a63-Tabs-indicator" data-slot="tab-indicator"></span></div><div class="a63-Tabs-panel" data-slot="tabs-content" role="tabpanel" tabindex="0" data-animated="">Panel</div></div>`
+    },
+    parts: [
+      ['.a63-Tabs', null],
+      ['.a63-Tabs-list', null],
+      ['.a63-Tabs-tab', null],
+      ['.a63-Tabs-tab', '::after'],
+      ['.a63-Tabs-tab svg', null],
+      ['.a63-Tabs-tab:nth-child(2)', null],
+      ['.a63-Tabs-tab:nth-child(3)', null],
+      ['.a63-Tabs-indicator', null],
+      ['.a63-Tabs-panel', null],
+    ],
+    target: '.a63-Tabs-tab',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /**
+     * In the default look: every variant, size and orientation with the first tab selected and
+     * not, in every state; a disabled first tab; a first tab with a size of its own; under forced
+     * colours and reduced motion. In every other look: each variant at rest, hovered, focused and
+     * selected.
+     */
+    cases(lists) {
+      const full = []
+      for (const variant of lists.variants)
+        for (const size of lists.sizes.values)
+          for (const orientation of lists.orientations)
+            for (const active of [false, true]) {
+              for (const state of ['rest', 'hover', 'focus-visible'])
+                full.push({ variant, size, orientation, active, state })
+              full.push({ variant, size, orientation, active, disabled: true, state: 'hover' })
+              full.push({
+                variant,
+                size,
+                orientation,
+                active,
+                state: 'rest',
+                media: 'forced-colors',
+              })
+              full.push({
+                variant,
+                size,
+                orientation,
+                active,
+                state: 'hover',
+                media: 'reduced-motion',
+              })
+            }
+      for (const variant of lists.variants)
+        for (const size of lists.sizes.values)
+          for (const tabSize of lists.sizes.values)
+            if (tabSize !== size)
+              full.push({
+                variant,
+                size,
+                tabSize,
+                orientation: 'horizontal',
+                active: true,
+                state: 'rest',
+              })
+      const short = []
+      for (const variant of lists.variants)
+        for (const active of [false, true])
+          for (const state of ['rest', 'hover', 'focus-visible'])
+            short.push({ variant, size: 'md', orientation: 'horizontal', active, state })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks.slice(1)) for (const c of short) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'page-title': {
     contract: 'packages/ui-foundation/contracts/components/page-title.json',
     markup({ display, collapsed, first, back }) {

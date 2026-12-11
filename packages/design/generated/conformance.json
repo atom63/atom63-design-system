@@ -880,6 +880,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/tabs.browser.test.ts › Tabs golden cells match Chromium"
+        },
         "outcomes": {
           "one-tab-is-selected-at-a-time": "tested",
           "selection-reveals-the-associated-content": "tested",
@@ -892,6 +896,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "one-tab-is-selected-at-a-time": "untested",
           "selection-reveals-the-associated-content": "untested",
