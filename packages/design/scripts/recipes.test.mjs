@@ -347,3 +347,14 @@ test('Toaster prints !important where Sonner paints, and its toast at rest as an
     /"default": \{[^}]*"borderWidth": "var\(--a63-overlay-border-width\)"/
   )
 })
+
+test('a root can be a list, each selector keeping its own weight', () => {
+  const input = renderRecipes().find(({ output }) => output.endsWith('input/input.css'))
+  assert.deepEqual(input.problems, [])
+  // Each root selector stands on its own, never merged into one :is() that takes the larger weight.
+  assert.match(input.css, /\n\.a63-Input:not\(\[data-unstyled\]\),\n\.a63-InputGroup \{/)
+  assert.match(
+    input.css,
+    /\.a63-Input:not\(\[data-unstyled\]\)\[data-variant='filled'\],\n\.a63-InputGroup\[data-variant='filled'\] \{/
+  )
+})

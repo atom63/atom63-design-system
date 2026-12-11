@@ -205,7 +205,8 @@
 /* ── Recipe: packages/design/components/input/recipe.json ── */
 
 /* The box: the field slots at md (its height never under its own line of text), and the outlined form field drawn from them. The radius reads the one a composing component sets (ChatComposer’s pill and block) before the field token. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled]))) {
+.a63-Input:not([data-unstyled]),
+.a63-InputGroup {
   --input-background: var(--a63-field-background, var(--a63-surface-control));
   --input-border: var(--a63-field-border, var(--a63-border-input));
   --input-radius: var(--field-radius, var(--a63-field-radius, var(--a63-control-radius)));
@@ -243,7 +244,8 @@
 }
 
 /* The sm size: the sm control height, padding and font size, its floor on the xs line height. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-size='sm'] {
+.a63-Input:not([data-unstyled])[data-size='sm'],
+.a63-InputGroup[data-size='sm'] {
   --input-content-lh: var(--typography-xs-line-height);
   --input-height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
@@ -255,7 +257,8 @@
 }
 
 /* The lg size: the lg control height (never under the lg minimum), padding and font size, its floor on the base line height. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-size='lg'] {
+.a63-Input:not([data-unstyled])[data-size='lg'],
+.a63-InputGroup[data-size='lg'] {
   --input-content-lh: var(--typography-base-line-height);
   --input-height: max(
     calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
@@ -267,7 +270,8 @@
 }
 
 /* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='filled'] {
+.a63-Input:not([data-unstyled])[data-variant='filled'],
+.a63-InputGroup[data-variant='filled'] {
   --input-background: var(--a63-surface-muted);
   --input-shadow: 0 0 #0000;
   border-block-start-color: transparent;
@@ -277,7 +281,8 @@
 }
 
 /* Plain: no fill, radius or shadow, and only a subtle separator below. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='plain'] {
+.a63-Input:not([data-unstyled])[data-variant='plain'],
+.a63-InputGroup[data-variant='plain'] {
   --input-background: transparent;
   --input-radius: 0;
   --input-shadow: 0 0 #0000;
@@ -288,7 +293,8 @@
 }
 
 /* Under a pointer, the border strengthens toward the primary text by 18%. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled]))):hover {
+.a63-Input:not([data-unstyled]):hover,
+.a63-InputGroup:hover {
   --input-hover-border: color-mix(in oklch, var(--input-border), var(--a63-text-primary) 18%);
   border-block-start-color: var(--input-hover-border);
   border-inline-end-color: var(--input-hover-border);
@@ -297,9 +303,8 @@
 }
 
 /* Filled, under a pointer: the control border shows (with focus, the focus border). */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='filled']:hover:where(
-    :not(:focus-within)
-  ) {
+.a63-Input:not([data-unstyled])[data-variant='filled']:hover:where(:not(:focus-within)),
+.a63-InputGroup[data-variant='filled']:hover:where(:not(:focus-within)) {
   border-block-start-color: var(--a63-border-control);
   border-inline-end-color: var(--a63-border-control);
   border-block-end-color: var(--a63-border-control);
@@ -307,7 +312,8 @@
 }
 
 /* With focus, the border takes the focus border and the box draws the focus ring as an outline. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled]))):focus-within {
+.a63-Input:not([data-unstyled]):focus-within,
+.a63-InputGroup:focus-within {
   border-block-start-color: var(--input-focus-border);
   border-inline-end-color: var(--input-focus-border);
   border-block-end-color: var(--input-focus-border);
@@ -318,7 +324,8 @@
 }
 
 /* Filled, with focus: the focus border. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='filled']:focus-within {
+.a63-Input:not([data-unstyled])[data-variant='filled']:focus-within,
+.a63-InputGroup[data-variant='filled']:focus-within {
   border-block-start-color: var(--input-focus-border);
   border-inline-end-color: var(--input-focus-border);
   border-block-end-color: var(--input-focus-border);
@@ -326,9 +333,8 @@
 }
 
 /* Plain keeps its separator under a pointer (with focus, the rule below). */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='plain']:hover:where(
-    :not(:focus-within)
-  ) {
+.a63-Input:not([data-unstyled])[data-variant='plain']:hover:where(:not(:focus-within)),
+.a63-InputGroup[data-variant='plain']:hover:where(:not(:focus-within)) {
   border-block-start-color: transparent;
   border-inline-end-color: transparent;
   border-block-end-color: var(--a63-border-subtle);
@@ -336,7 +342,8 @@
 }
 
 /* Plain, with focus: the separator stays, and the ring is inset, so a menu or popover does not clip it. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='plain']:focus-within {
+.a63-Input:not([data-unstyled])[data-variant='plain']:focus-within,
+.a63-InputGroup[data-variant='plain']:focus-within {
   border-block-start-color: transparent;
   border-inline-end-color: transparent;
   border-block-end-color: var(--a63-border-subtle);
@@ -345,23 +352,24 @@
 }
 
 /* Invalid: the border, focus border and ring turn to danger. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-invalid],
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled]))):has(
-  > :where(.a63-Input-field)[aria-invalid='true']
-) {
+.a63-Input:not([data-unstyled])[data-invalid],
+.a63-Input:not([data-unstyled]):has(> :where(.a63-Input-field)[aria-invalid='true']),
+.a63-InputGroup[data-invalid],
+.a63-InputGroup:has(> :where(.a63-Input-field)[aria-invalid='true']) {
   --input-border: var(--a63-border-danger);
   --input-focus-border: var(--a63-status-danger);
   --input-focus-ring: var(--a63-status-danger);
 }
 
 /* An invalid filled field keeps its danger edge at rest and under a pointer; with focus it takes the danger focus border. */
-:is(
-    .a63-InputGroup,
-    .a63-Input:where(:not([data-unstyled]))
-  )[data-variant='filled'][data-invalid]:where(:not(:focus-within)),
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='filled']:has(
+.a63-Input:not([data-unstyled])[data-variant='filled'][data-invalid]:where(:not(:focus-within)),
+.a63-Input:not([data-unstyled])[data-variant='filled']:has(
     > :where(.a63-Input-field)[aria-invalid='true']
-  ):where(:not(:focus-within)) {
+  ):where(:not(:focus-within)),
+.a63-InputGroup[data-variant='filled'][data-invalid]:where(:not(:focus-within)),
+.a63-InputGroup[data-variant='filled']:has(> :where(.a63-Input-field)[aria-invalid='true']):where(
+    :not(:focus-within)
+  ) {
   border-block-start-color: var(--input-border);
   border-inline-end-color: var(--input-border);
   border-block-end-color: var(--input-border);
@@ -369,15 +377,18 @@
 }
 
 /* An invalid plain field keeps its danger separator. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='plain'][data-invalid],
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-variant='plain']:has(
+.a63-Input:not([data-unstyled])[data-variant='plain'][data-invalid],
+.a63-Input:not([data-unstyled])[data-variant='plain']:has(
     > :where(.a63-Input-field)[aria-invalid='true']
-  ) {
+  ),
+.a63-InputGroup[data-variant='plain'][data-invalid],
+.a63-InputGroup[data-variant='plain']:has(> :where(.a63-Input-field)[aria-invalid='true']) {
   border-block-end-color: var(--input-border);
 }
 
 /* Disabled: the box fades to 0.56 and does not take the caret. */
-:is(.a63-InputGroup, .a63-Input:where(:not([data-unstyled])))[data-disabled] {
+.a63-Input:not([data-unstyled])[data-disabled],
+.a63-InputGroup[data-disabled] {
   opacity: 0.56;
   cursor: not-allowed;
 }

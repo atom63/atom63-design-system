@@ -191,7 +191,10 @@ export function selectorOf(rule, binding) {
     chain.unshift(name)
   }
   if (rulePart === 'root') entryOf('root')
-  let head = [binding.root]
+  // A root may be a list: its selectors each keep their own weight (Input's styled box outweighs a
+  // single class, as it always has; the group does not), where one :is() would give both the larger.
+  const roots = asList(binding.root)
+  let head = roots
   const tails = new Map(chain.map(name => [name, ['']]))
   const add = (on, suffixes, what) => {
     if (on === 'root') head = head.flatMap(prefix => suffixes.map(s => `${prefix}${s}`))
@@ -249,7 +252,7 @@ export function selectorOf(rule, binding) {
   // A part of its own stands alone, unless the rule tests the root: then it is the part inside
   // a root that meets those conditions (a FieldLabel inside a disabled Field).
   const standalone = chain.length > 0 && entryOf(chain[0]).in === null
-  const rootTested = head.some(prefix => prefix !== binding.root)
+  const rootTested = head.some(prefix => !roots.includes(prefix))
   let selectors = standalone
     ? rootTested
       ? head.map(prefix => `${prefix} `)
