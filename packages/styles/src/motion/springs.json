@@ -6,6 +6,11 @@
       "bounce": 0,
       "description": "A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. Settles fast, no overshoot."
     },
+    "springy": {
+      "duration": 0.25,
+      "bounce": 0.25,
+      "description": "A quick move with a light overshoot: a nav indicator, a button or label that follows the pointer, a window settling into its layout. As fast as snappy, with a little life."
+    },
     "smooth": {
       "duration": 0.45,
       "bounce": 0,

@@ -1,5 +1,22 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.44
+
+### Minor Changes
+
+- [#713](https://github.com/atom63/atom63-design-system/pull/713) [`8b12fb5`](https://github.com/atom63/atom63-design-system/commit/8b12fb50ae5c6b50d3c9a99b99d50aaba0db3a20) Thanks [@atom63](https://github.com/atom63)! - Add ChatConversation, the scrolling viewport of an assistant chat: it follows the newest turn as a reply streams in, stops following when the reader scrolls up, and then shows a jump-to-latest button. `useChatAutoScroll` gives the same behaviour to a scroll container of your own.
+
+- [#713](https://github.com/atom63/atom63-design-system/pull/713) [`8b12fb5`](https://github.com/atom63/atom63-design-system/commit/8b12fb50ae5c6b50d3c9a99b99d50aaba0db3a20) Thanks [@atom63](https://github.com/atom63)! - Add ChatSuggestions. ChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.
+
+- [#713](https://github.com/atom63/atom63-design-system/pull/713) [`8b12fb5`](https://github.com/atom63/atom63-design-system/commit/8b12fb50ae5c6b50d3c9a99b99d50aaba0db3a20) Thanks [@atom63](https://github.com/atom63)! - ChatComposer stops a submitted or streaming reply on Escape, and takes `recallValue`: Up arrow in an empty field brings it back (usually the reader's last message) to edit and send again. `UIProvider labels` gains `jumpToLatest` and `suggestions`, the words ChatConversation and ChatSuggestions add.
+
+### Patch Changes
+
+- [#727](https://github.com/atom63/atom63-design-system/pull/727) [`beb5162`](https://github.com/atom63/atom63-design-system/commit/beb51628cc1eef2ebc6db88e8ae453efa9316763) Thanks [@atom63](https://github.com/atom63)! - ChatMessage's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same: no computed-style difference across every role and appearance, with and without an avatar and an error, in every look. The duplicate error and actions rules the hand-written stylesheet carried are gone.
+- Updated dependencies [[`8b12fb5`](https://github.com/atom63/atom63-design-system/commit/8b12fb50ae5c6b50d3c9a99b99d50aaba0db3a20), [`8b12fb5`](https://github.com/atom63/atom63-design-system/commit/8b12fb50ae5c6b50d3c9a99b99d50aaba0db3a20), [`207a06b`](https://github.com/atom63/atom63-design-system/commit/207a06be3ce7907a2bbb54942fd6912a71c168d5)]:
+  - @atom63/ui-foundation@0.2.0-beta.27
+  - @atom63/styles@0.1.0-beta.31
+
 ## 0.2.0-beta.43
 
 ### Patch Changes

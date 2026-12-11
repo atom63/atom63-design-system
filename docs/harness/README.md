@@ -254,7 +254,7 @@ installed per machine from `herdr-app/` (the kit is their source; run it again a
 - **Inbox** (`lead-inbox`): the cards above, for every repo a live terminal is in, on this machine or another one
   Herdr reaches (`hc machine ls`; read every 5 s while the window shows, written on that machine), plus the
   run's live panes, laid out like a threads list: two tabs over a search box. Images shows each card's pictures
-  under its title (New until you open the card); Cards has foldable groups (Needs you, Waiting, Panes, Resolved, and Repos: each repo it reads, its lead and what its inbox holds, "no lead yet" in the working colour, and how many terminals are in folders without the harness; open while nothing needs you), one row per card with a status mark,
+  under its title (New until you open the card); Cards has foldable groups (Needs you, Waiting, Panes, Resolved, and Repos: each repo it reads, its lead (by session title) and what its inbox holds, "no lead yet" / "is gone" / "has no agent" in the working colour, and how many terminals are in folders without the harness; open while nothing needs you), one row per card with a status mark,
   its title, a one-line gist and an unread dot; the picked card unfolds under its row. Its sender links to the pane,
   and a pane shows the cards it waits on you for. Done and Drop wait 5 s with Undo (u) before anything is sent. A card's `images:` show as thumbnails; one opens a viewer window (←/→, the whole image, Open
   in the system viewer). Herdr draws images only from its own folder, so they're copied to

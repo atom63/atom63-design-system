@@ -1,5 +1,15 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.11
+
+### Patch Changes
+
+- [#720](https://github.com/atom63/atom63-design-system/pull/720) [`1be652b`](https://github.com/atom63/atom63-design-system/commit/1be652b414f685c1e4640d298c3b506d7220887a) Thanks [@atom63](https://github.com/atom63)! - `no-deprecated-value` now applies a contract's deprecated aliases only to the parts that take them (the parts whose source resolves the alias, with their exported aliases), not to every component whose name starts with the contract's. `<AlertDialogAction variant="destructive">` and `<AlertDialogCancel size="default">`, which take Button's values, are no longer reported or rewritten to an invalid value ([#698](https://github.com/ATOM63/atom63-design-system/issues/698)).
+
+- [#720](https://github.com/atom63/atom63-design-system/pull/720) [`1be652b`](https://github.com/atom63/atom63-design-system/commit/1be652b414f685c1e4640d298c3b506d7220887a) Thanks [@atom63](https://github.com/atom63)! - `unknown-token` (and `atom63-craft-css`) no longer report the `--a63-*` variables a ui-react component sets at runtime, such as AppView's `--a63-app-view-top-bar-size`, `--a63-app-view-bottom-size` and `--a63-app-view-tab-bar-size`. The rule data now collects them from the components' `style.setProperty` calls ([#697](https://github.com/ATOM63/atom63-design-system/issues/697)).
+
+- [#720](https://github.com/atom63/atom63-design-system/pull/720) [`1be652b`](https://github.com/atom63/atom63-design-system/commit/1be652b414f685c1e4640d298c3b506d7220887a) Thanks [@atom63](https://github.com/atom63)! - `internal-primitive` (and `atom63-craft-css`) now answer `--z-layer-base`, `--z-layer-default` and `--z-layer-below` with the plain value to write instead: inside a component, sibling order is a plain `z-10`, `z-0` or `-z-1`, which `raw-z-index` lets pass. The public `--a63-layer-*` order stays for stacking across components ([#702](https://github.com/ATOM63/atom63-design-system/issues/702)).
+
 ## 0.1.0-beta.10
 
 ### Patch Changes

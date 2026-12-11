@@ -143,6 +143,10 @@
      "chatComposerStates",
      "chatComposerStatuses",
      "chatComposerVisualArchetypes",
+     "chatConversationContract",
+     "chatConversationSlots",
+     "chatConversationStates",
+     "chatConversationVisualArchetypes",
      "chatMessageAppearances",
      "chatMessageContract",
      "chatMessageRoles",
@@ -154,6 +158,10 @@
      "chatStepsStates",
      "chatStepsStatuses",
      "chatStepsVisualArchetypes",
+     "chatSuggestionsContract",
+     "chatSuggestionsSlots",
+     "chatSuggestionsStates",
+     "chatSuggestionsVisualArchetypes",
      "chatTypingIndicatorContract",
      "chatTypingIndicatorSlots",
      "chatTypingIndicatorStates",
@@ -720,10 +728,12 @@
      "CarouselNext",
      "CarouselPrevious",
      "ChatComposer",
+     "ChatConversation",
      "ChatMessage",
      "ChatMessageList",
      "ChatStep",
      "ChatSteps",
+     "ChatSuggestions",
      "ChatTypingIndicator",
      "Checkbox",
      "Collapsible",
@@ -1075,6 +1085,7 @@
      "useButtonGroupContext",
      "useCardCursor",
      "useCarousel",
+     "useChatAutoScroll",
      "useExtractColor",
      "useFormField",
      "usePortalContainer",
@@ -2591,13 +2602,13 @@
     "title": "Forms and selection"
    },
    "guidance": [
-    "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty.",
+    "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
     "Pair controls with persistent labels and explain errors beside the affected field.",
     "Validate focus visibility, disabled state, invalid state, and touch input together."
    ],
    "importPath": "@atom63/ui-react",
    "label": "Chat Composer",
-   "markdown": "# Chat Composer\n\nChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { ChatComposer } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatComposer`\n\n**Types:** `ChatComposerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-composer.json` (`chatComposerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `statuses` | `idle`, `submitted`, `streaming` | — |\n| `layouts` | `inline`, `stacked` | `inline` |\n\n**Slots:** `chat-composer`, `chat-composer-field`, `chat-composer-attach`, `chat-composer-actions`, `chat-composer-submit`, `chat-composer-footnote`\n\n**States:** `rest`, `focus-visible`, `disabled`, `streaming`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.\n\n## Related components\n\n- [Textarea](/components/textarea)\n- [Input](/components/input)\n- [Button](/components/button)\n",
+   "markdown": "# Chat Composer\n\nChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { ChatComposer } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatComposer`\n\n**Types:** `ChatComposerProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-composer.json` (`chatComposerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `statuses` | `idle`, `submitted`, `streaming` | — |\n| `layouts` | `inline`, `stacked` | `inline` |\n\n**Slots:** `chat-composer`, `chat-composer-field`, `chat-composer-attach`, `chat-composer-actions`, `chat-composer-submit`, `chat-composer-footnote`\n\n**States:** `rest`, `focus-visible`, `disabled`, `streaming`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.\n\n## Related components\n\n- [Textarea](/components/textarea)\n- [Input](/components/input)\n- [Button](/components/button)\n",
    "related": [
     "textarea",
     "input",
@@ -2625,7 +2636,7 @@
     "source": "import { chatComposerLayouts, chatComposerStatuses } from '@atom63/ui-foundation'\nimport { Button, ChatComposer, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Mic, Plus } from 'lucide-react'\nimport { useState } from 'react'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/ChatComposer',\n  component: ChatComposer,\n  argTypes: {\n    layout: { control: 'inline-radio', options: chatComposerLayouts },\n    status: { control: 'inline-radio', options: chatComposerStatuses },\n  },\n  args: {\n    footnote: 'AI can make mistakes. Check important info.',\n    placeholder: 'Ask anything',\n    status: 'idle',\n  },\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 640, maxInlineSize: '100%' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof ChatComposer>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst attach = (\n  <Button aria-label=\"Attach a file\" shape=\"round\" size=\"icon-sm\" variant=\"ghost\">\n    <Plus aria-hidden />\n  </Button>\n)\n\nconst mic = (\n  <Button aria-label=\"Dictate\" shape=\"round\" size=\"icon-sm\" variant=\"ghost\">\n    <Mic aria-hidden />\n  </Button>\n)\n\nexport const Playground: Story = {\n  args: { actions: mic, attach },\n}\n\n/* With onVoice, an empty composer shows a voice button where send goes; it\n   becomes the send button once there is text. */\nexport const Voice: Story = {\n  args: { actions: mic, attach, onVoice: () => {} },\n}\n\n/* While a reply streams the send button is a stop button. */\nexport const Streaming: Story = {\n  args: { actions: mic, attach, defaultValue: '', status: 'streaming' },\n}\n\n/* Text with a line break (or text that wraps) turns the inline row into a\n   block: the field on top, the controls in a row under it. */\nexport const WithText: Story = {\n  args: {\n    attach,\n    defaultValue:\n      'Draft a short note to my landlord asking to move the inspection to next Tuesday.\\nKeep it friendly.',\n  },\n}\n\n/* The stacked layout keeps the controls in a row under the field, for a\n   composer with several actions such as a model picker. */\nexport const Stacked: Story = {\n  args: { actions: mic, attach, layout: 'stacked' },\n}\n\nexport const Disabled: Story = {\n  args: { attach, disabled: true, placeholder: 'Chat is unavailable' },\n}\n\n/* The host owns the text: it can prefill it from a suggestion and clear it\n   after sending. */\nfunction ControlledComposer(args: React.ComponentProps<typeof ChatComposer>) {\n  const [value, setValue] = useState('')\n  const [sent, setSent] = useState<string[]>([])\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <ChatComposer\n        {...args}\n        onSubmit={text => {\n          setSent(previous => [...previous, text])\n          setValue('')\n        }}\n        onValueChange={setValue}\n        value={value}\n      />\n      <output aria-label=\"Sent messages\" style={{ color: 'var(--a63-text-secondary)' }}>\n        {sent.length ? sent.join(' · ') : 'Nothing sent yet'}\n      </output>\n    </div>\n  )\n}\n\nexport const Controlled: Story = {\n  render: args => <ControlledComposer {...args} />,\n}\n\nexport const RightToLeft: Story = {\n  args: {\n    attach,\n    footnote: 'قد يخطئ الذكاء الاصطناعي. تحقق من المعلومات المهمة.',\n    label: 'الرسالة',\n    placeholder: 'اسأل أي شيء',\n    sendLabel: 'إرسال',\n  },\n  render: args => (\n    <div dir=\"rtl\" lang=\"ar\">\n      <ChatComposer {...args} />\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: args => (\n    <ThemeMatrix>\n      <div style={{ display: 'grid', gap: 12 }}>\n        <ChatComposer {...args} attach={attach} footnote={undefined} />\n        <ChatComposer {...args} attach={attach} footnote={undefined} status=\"streaming\" />\n        <ChatComposer\n          {...args}\n          attach={attach}\n          defaultValue=\"Summarise this thread\"\n          footnote={undefined}\n          layout=\"stacked\"\n        />\n      </div>\n    </ThemeMatrix>\n  ),\n}\n\n/** On a phone the soft keyboard has no Shift+Enter, so Enter adds a line (its key reads\n *  \"return\") and the send button sends. `submitOnEnter={false}` forces that here. */\nexport const Phone: Story = {\n  args: { attach, submitOnEnter: false },\n  decorators: [\n    Story => (\n      <UIProvider input=\"touch\">\n        <div style={{ inlineSize: 343 }}>\n          <Story />\n        </div>\n      </UIProvider>\n    ),\n  ],\n  play: async ({ canvasElement }) => {\n    const field = canvasElement.querySelector('textarea')\n    if (field?.getAttribute('enterkeyhint') !== 'enter') {\n      throw new Error('Expected Enter to add a line on a phone')\n    }\n    for (const button of canvasElement.querySelectorAll<HTMLElement>('.a63-Button')) {\n      const hitArea = getComputedStyle(button, '::before')\n      const [width, height] = [parseFloat(hitArea.width), parseFloat(hitArea.height)]\n      if (!(width >= 44 && height >= 44)) {\n        throw new Error(`${button.getAttribute('aria-label')} hit area is ${width}×${height}px`)\n      }\n    }\n  },\n}\n\n/* The field's focus ring (InputGroup :focus-within) when the keyboard reaches the\n   textarea. */\nexport const FocusVisible: Story = {\n  args: { actions: mic, attach },\n  parameters: { visualState: { focusVisible: 'textarea' } },\n}\n\n/* The pointer resting on the send button, with text so it is enabled. */\nexport const Hover: Story = {\n  args: { attach, defaultValue: 'Summarise this thread' },\n  parameters: { visualState: { hover: '[data-trigger-slot=\"chat-composer-submit\"]' } },\n}\n"
    },
    "summary": "ChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.",
-   "usage": "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty.",
+   "usage": "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
    "usageExports": [
     "ChatComposer"
    ]
@@ -9299,6 +9310,79 @@
       "label": "Static content surfaces"
      }
     ],
+    "axes": [],
+    "exportName": "chatConversationContract",
+    "requiredParts": [],
+    "slots": [
+     "chat-conversation",
+     "chat-conversation-viewport",
+     "chat-conversation-content",
+     "chat-conversation-jump"
+    ],
+    "source": "packages/ui-foundation/contracts/components/chat-conversation.json",
+    "states": [
+     "following",
+     "scrolled-up",
+     "reduced-motion"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ChatAutoScroll",
+     "ChatConversationProps"
+    ],
+    "values": [
+     "ChatConversation",
+     "useChatAutoScroll"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Chat Conversation",
+   "markdown": "# Chat Conversation\n\nChatConversation is the scrolling viewport of an assistant chat: it follows the newest turn as replies stream in and offers a jump-to-latest button once the reader scrolls up.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatConversation, useChatAutoScroll } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatConversation`, `useChatAutoScroll`\n\n**Types:** `ChatAutoScroll`, `ChatConversationProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-conversation.json` (`chatConversationContract` in `@atom63/ui-foundation`).\n\n**Slots:** `chat-conversation`, `chat-conversation-viewport`, `chat-conversation-content`, `chat-conversation-jump`\n\n**States:** `following`, `scrolled-up`, `reduced-motion`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Chat Message](/components/chat-message)\n- [Chat Composer](/components/chat-composer)\n- [Scroll Area](/components/scroll-area)\n",
+   "related": [
+    "chat-message",
+    "chat-composer",
+    "scroll-area"
+   ],
+   "route": "/components/chat-conversation",
+   "slug": "chat-conversation",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/chat-conversation/chat-conversation.stories.tsx",
+    "names": [
+     "Playground",
+     "Streaming",
+     "Themes"
+    ],
+    "source": "import {\n  Avatar,\n  AvatarFallback,\n  ChatComposer,\n  ChatConversation,\n  ChatMessage,\n  ChatMessageList,\n  ChatSuggestions,\n  CopyButton,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Sparkles } from 'lucide-react'\nimport * as React from 'react'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/ChatConversation',\n  component: ChatConversation,\n} satisfies Meta<typeof ChatConversation>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/* A chat column: the conversation takes the height the column leaves it. */\nfunction Column({ children }: { children: React.ReactNode }) {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: 'var(--a63-spacing-item)',\n        height: '30rem',\n        maxWidth: '100%',\n        width: '40rem',\n      }}\n    >\n      {children}\n    </div>\n  )\n}\n\nconst assistantAvatar = (\n  <Avatar size=\"sm\">\n    <AvatarFallback>\n      <Sparkles aria-hidden />\n    </AvatarFallback>\n  </Avatar>\n)\n\nconst history = [\n  ['user', 'What did I spend on groceries this month?'],\n  ['assistant', 'You spent 412 on groceries, 9% less than last month.'],\n  ['user', 'And restaurants?'],\n  ['assistant', 'Restaurants came to 286, mostly from three weekend dinners.'],\n  ['user', 'Which week was the most expensive?'],\n  [\n    'assistant',\n    'The second week, at 231. It had the train ticket on the 14th and two of the dinners. The other three weeks stayed between 120 and 160.',\n  ],\n  ['user', 'Set a restaurant budget of 300 for next month.'],\n  [\n    'assistant',\n    'Done. I will tell you when you reach 240, which is 80% of the budget, and again if you go over.',\n  ],\n] as const\n\n/* A full chat column: the transcript scrolls, starting at the newest turn, and\n   the composer stays under it. Scroll up and the jump-to-latest button rises in\n   above the bottom edge; press it to return. */\nexport const Playground: Story = {\n  render: () => (\n    <Column>\n      <ChatConversation>\n        <ChatMessageList aria-label=\"Conversation\">\n          {history.map(([from, text]) => (\n            <ChatMessage\n              actions={\n                from === 'assistant' ? (\n                  <CopyButton size=\"icon-xs\" value={text} variant=\"ghost\" />\n                ) : undefined\n              }\n              avatar={from === 'assistant' ? assistantAvatar : undefined}\n              from={from}\n              key={text}\n            >\n              {text}\n            </ChatMessage>\n          ))}\n        </ChatMessageList>\n      </ChatConversation>\n      <ChatComposer placeholder=\"Ask about your spending\" />\n    </Column>\n  ),\n}\n\nconst reply =\n  'Your spending is up 18% on last month. Most of it comes from restaurants and one train ticket. Groceries went down, and your subscriptions stayed the same. If you keep the restaurant budget, next month should land close to the month before.'\n\n/* Send a message, or pick a suggestion, and a canned reply streams in word by\n   word. The view follows it while you are at the bottom; scroll up during the\n   reply and it stays where you are reading. */\nexport const Streaming: Story = {\n  render: function StreamingStory() {\n    const [turns, setTurns] = React.useState<{ from: 'assistant' | 'user'; text: string }[]>([])\n    const [streaming, setStreaming] = React.useState(false)\n    const timer = React.useRef<ReturnType<typeof setInterval>>(undefined)\n    React.useEffect(() => () => clearInterval(timer.current), [])\n\n    const stop = () => {\n      clearInterval(timer.current)\n      setStreaming(false)\n    }\n\n    const send = (text: string) => {\n      const words = reply.split(' ')\n      let count = 0\n      setTurns(previous => [...previous, { from: 'user', text }, { from: 'assistant', text: '' }])\n      setStreaming(true)\n      timer.current = setInterval(() => {\n        count += 1\n        setTurns(previous => [\n          ...previous.slice(0, -1),\n          { from: 'assistant', text: words.slice(0, count).join(' ') },\n        ])\n        if (count >= words.length) stop()\n      }, 80)\n    }\n\n    const lastUser = [...turns].reverse().find(turn => turn.from === 'user')?.text\n\n    return (\n      <Column>\n        <ChatConversation>\n          <ChatMessageList aria-label=\"Conversation\">\n            {turns.map((turn, index) => (\n              <ChatMessage\n                from={turn.from}\n                key={index}\n                streaming={streaming && index === turns.length - 1}\n              >\n                {turn.text}\n              </ChatMessage>\n            ))}\n          </ChatMessageList>\n        </ChatConversation>\n        {turns.length === 0 ? (\n          <ChatSuggestions\n            onSelect={send}\n            suggestions={['Why did I spend more?', 'Summarize my week', 'Plan next month']}\n          />\n        ) : null}\n        <ChatComposer\n          onStop={stop}\n          onSubmit={send}\n          recallValue={lastUser}\n          status={streaming ? 'streaming' : 'idle'}\n        />\n      </Column>\n    )\n  },\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <ThemeMatrix>\n      <div style={{ display: 'flex', flexDirection: 'column', height: '14rem' }}>\n        <ChatConversation>\n          <ChatMessageList aria-label=\"Conversation\">\n            {history.slice(0, 4).map(([from, text]) => (\n              <ChatMessage from={from} key={text}>\n                {text}\n              </ChatMessage>\n            ))}\n          </ChatMessageList>\n        </ChatConversation>\n      </div>\n    </ThemeMatrix>\n  ),\n}\n"
+   },
+   "summary": "ChatConversation is the scrolling viewport of an assistant chat: it follows the newest turn as replies stream in and offers a jump-to-latest button once the reader scrolls up.",
+   "usage": "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.",
+   "usageExports": [
+    "ChatConversation",
+    "useChatAutoScroll"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
     "axes": [
      {
       "name": "roles",
@@ -9470,6 +9554,77 @@
    "usageExports": [
     "ChatSteps",
     "ChatStep"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Momentary controls that perform an action now.",
+      "id": "action",
+      "label": "Action controls"
+     }
+    ],
+    "axes": [],
+    "exportName": "chatSuggestionsContract",
+    "requiredParts": [],
+    "slots": [
+     "chat-suggestions",
+     "chat-suggestion"
+    ],
+    "source": "packages/ui-foundation/contracts/components/chat-suggestions.json",
+    "states": [
+     "rest",
+     "hover",
+     "focus-visible",
+     "disabled"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ChatSuggestionsProps"
+    ],
+    "values": [
+     "ChatSuggestions"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Chat Suggestions",
+   "markdown": "# Chat Suggestions\n\nChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatSuggestions } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatSuggestions`\n\n**Types:** `ChatSuggestionsProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-suggestions.json` (`chatSuggestionsContract` in `@atom63/ui-foundation`).\n\n**Slots:** `chat-suggestions`, `chat-suggestion`\n\n**States:** `rest`, `hover`, `focus-visible`, `disabled`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Chat Composer](/components/chat-composer)\n- [Chat Message](/components/chat-message)\n- [Button](/components/button)\n",
+   "related": [
+    "chat-composer",
+    "chat-message",
+    "button"
+   ],
+   "route": "/components/chat-suggestions",
+   "slug": "chat-suggestions",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.stories.tsx",
+    "names": [
+     "Playground",
+     "AboveComposer",
+     "Narrow",
+     "Disabled",
+     "Themes"
+    ],
+    "source": "import { ChatComposer, ChatSuggestions } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst suggestions = ['Why did I spend more?', 'Summarize my week', 'Plan next month']\n\nconst meta = {\n  title: 'UI React/ChatSuggestions',\n  component: ChatSuggestions,\n  args: { disabled: false, onSelect: () => {}, suggestions },\n  decorators: [\n    Story => (\n      <div style={{ maxWidth: '40rem' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof ChatSuggestions>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\n/* Above the composer of an empty conversation, an item step apart. */\nexport const AboveComposer: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      <ChatSuggestions {...args} />\n      <ChatComposer placeholder=\"Ask about your spending\" />\n    </div>\n  ),\n}\n\n/* In a narrow column the pills wrap onto more rows. */\nexport const Narrow: Story = {\n  render: args => (\n    <div style={{ maxWidth: '16rem' }}>\n      <ChatSuggestions {...args} />\n    </div>\n  ),\n}\n\nexport const Disabled: Story = { args: { disabled: true } }\n\nexport const Themes: Story = {\n  render: args => (\n    <ThemeMatrix>\n      <ChatSuggestions {...args} />\n    </ThemeMatrix>\n  ),\n}\n"
+   },
+   "summary": "ChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.",
+   "usage": "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+   "usageExports": [
+    "ChatSuggestions"
    ]
   },
   {
@@ -12691,7 +12846,7 @@
   {
    "area": "docs",
    "label": "Motion",
-   "markdown": "# Motion\n\nMotion in this system is feedback, not decoration. Every animation exists to confirm an action, show a spatial relationship, or guide attention. If removing an animation doesn't make the interface harder to understand, the animation shouldn't exist.\n\n## Design intent\n\nThe shipped foundation separates raw timing values, semantic aliases, and the `--a63-motion-*` contract consumed by recipes. Most interaction timings are short; overlay and swipe-dismiss timings are longer because they explain larger spatial changes.\n\n## How the scale works\n\n## Mental model\n\nMotion has three allowed jobs:\n\n| Job | Meaning | Example |\n|-----|---------|---------|\n| Feedback | Confirm an interaction happened | Button press, toggle response |\n| Continuity | Explain where something came from or went | Dialog, drawer, popover |\n| Attention | Gently guide the eye to a change | Loading pulse, new content entrance |\n\nIf motion does not do one of those jobs, it is decoration. Decoration is the first thing to cut.\n\n### Duration primitives\n\nTwelve primitives ship: `0ms` plus eleven values from `83ms` to `1500ms`. Some are frame-inspired approximations (`83`, `167`, `333`, `667`); others are product-tuned overlay and dismissal values (`400`, `450`). Recipes should not infer intent from the raw number.\n\n### Duration aliases\n\nProduct code should use semantic aliases, not raw primitives. The foundation aliases are `instant`, `fast`, `normal`, `swipe-dismiss`, `overlay`, `slow`, and `slower`; the narrower `--a63-motion-*` bridge exposes timings currently consumed by shared recipes.\n\n### Motion for your own transitions\n\nA transition of your own (a list insert, a view hand-over, a panel that opens) takes the public motion tokens, so it moves like the components and stops under reduced motion. Five durations: `--a63-motion-duration-instant`, `-fast`, `-normal`, `-slow` and `-overlay`. Three curves: `--a63-motion-ease-standard`, `-emphasized` and `-overlay`. Each has a Tailwind utility of the same name:\n\n```tsx\n<li className=\"transition-opacity duration-normal ease-standard\">…</li>\n```\n\n`fast` is for colour, opacity and press feedback and stays on under reduced motion, because nothing moves. `normal`, `slow` and `overlay` drop to 0ms there. Read these tokens; do not override them. The raw `--duration-*` and `--ease-*` primitives and the recipe-only `--a63-motion-*` timings stay internal.\n\nAn animation that runs in JavaScript (Motion, the Web Animations API, a canvas loop) reads the same set as numbers from `@atom63/styles/motion`, generated from the tokens:\n\n```tsx\nimport { MOTION_DURATION_MS, MOTION_EASE } from '@atom63/styles/motion'\n\nconst reduce = useReducedMotion()\n<motion.li\n  animate={{ opacity: 1 }}\n  transition={{ duration: reduce ? 0 : MOTION_DURATION_MS.normal / 1000, ease: MOTION_EASE.standard }}\n/>\n```\n\nNumbers do not follow reduced motion as the custom properties do, so check it yourself. Where the animation runs in CSS, pass `MOTION_CSS.duration.normal` (the `var()` string) instead.\n\nThe same module has the transitions ready to pass to Motion, and three springs:\n\n```tsx\nimport { MOTION_SPRING, MOTION_TRANSITION, motionTransition } from '@atom63/styles/motion'\n\nconst reduce = useReducedMotion()\n<motion.div layout transition={motionTransition(MOTION_SPRING.snappy, reduce)} />\n<motion.li animate={{ opacity: 1 }} transition={motionTransition(MOTION_TRANSITION.normal, reduce)} />\n```\n\n| Spring | Duration | Bounce | Use it for |\n| --- | --- | --- | --- |\n| `snappy` | 0.25s | 0 | A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. |\n| `smooth` | 0.45s | 0 | A panel, sheet or layout change, and a released drag. |\n| `bouncy` | 0.45s | 0.2 | A playful arrival that should feel physical, such as a dock item or a carousel slide. Use it sparingly. |\n\n`MOTION_TRANSITION` has `fast`, `normal` and `slow` with the matching curve, and `overlay`. `motionTransition(transition, reduce)` returns `{ duration: 0 }` when `reduce` is true.\n\n### Easing curves\n\nSix raw curves ship for general use. Four semantic curves (`standard`, `emphasized`, `overlay`, and `scrim`) sit above them for recipe intent:\n\n## Decisions worth knowing\n\n### Aliases hide mixed timing sources\n\nThe primitive ramp mixes frame-inspired and product-tuned values. Semantic aliases keep recipes from coupling themselves to that history: a control asks for `fast`, while a dialog asks for `overlay`.\n\n### Spring with restraint\n\nThe spring primitive (`cubic-bezier(0.13, 1.62, 0, 0.92)`) has visible overshoot. It is exported through the foundation and Tailwind adapter, but current `@atom63/ui-react` recipes do not consume it. Prefer the semantic `standard`, `emphasized`, `overlay`, and `scrim` curves in shared recipes; spring remains opt-in.\n\n### Semantic aliases over a generic scale\n\nSeven aliases cover the current intents without exposing every primitive. `fast`, `normal`, `slow`, and `slower` cover general cadence; `overlay` and `swipe-dismiss` name product behavior; `instant` provides the zero-duration endpoint.\n\n### Move the smallest meaningful thing\n\nMotion should confirm state without destabilizing layout. For example, a toggle can scale its icon instead of scaling the entire hit target. A button can use a tiny transform or pressed color while preserving its width and surrounding layout.\n\nThe rule: animate the smallest thing that communicates the state change.\n\n### Every element enters and exits, both ways\n\nWhen one view hands over to another inside the same container, such as a command list turning into a chat, a list opening its detail, or one tab panel replacing another, look at it element by element. Each element that leaves needs an exit, each element that arrives needs an entry, and the reverse trip needs the same care as the forward one: the way back is where a missing entry usually hides.\n\n- **Exits are short and do not stagger.** What leaves should get out of the way: fade it out on `fast` or quicker.\n- **Entries fade or rise in.** Opacity plus a small upward offset (`--a63-space-1`) on `standard`. Groups may stagger top to bottom, but cap the stagger so the last group does not wait.\n- **Overlap the exit and the entry.** Keep the leaving view mounted as a layer while the arriving one comes in, so the container is never empty. An empty frame between two views reads as a load.\n- **Reduced motion swaps instantly.** End each phase on a timer rather than `animationend`, so nothing waits for an animation that never plays.\n\nReview a transition from recorded frames of both directions, not from the forward trip alone. Turn on slow motion above and play it there and back to see each element.\n\n## Reduced motion\n\nThe shared motion bridge zeros the control feedback, normal, slow, overlay and swipe-dismiss durations under `prefers-reduced-motion: reduce`. Component recipes also provide local alternatives; meaningful activity indicators slow down rather than disappearing. Do not use a global animation kill:\n\n```css\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --a63-motion-control-feedback-duration: 0ms;\n    --a63-motion-duration-normal: 0ms;\n    --a63-motion-duration-slow: 0ms;\n    --a63-motion-duration-overlay: 0ms;\n    --a63-motion-duration-swipe-dismiss: 0ms;\n  }\n}\n```\n\nThe token behavior is shipped. Complete per-component coverage remains a review requirement; the codebase does not have a single test that proves every future animation supplies an alternative.\n\n## Anti-patterns\n\n```tsx\n// Avoid: motion that changes layout rhythm.\n<button className=\"active:scale-95 active:px-5\" />\n```\n\nThe control changes size and can disturb nearby content.\n\n```tsx\n// Prefer: stable bounds, small feedback.\n<button className=\"active:scale-[0.98] motion-reduce:transform-none\" />\n```\n\n## Review checklist\n\nWhen reviewing motion, ask:\n\n1. What state or spatial relationship does this motion explain?\n2. Does it use transform or opacity rather than layout-affecting properties?\n3. Does it respect `prefers-reduced-motion`?\n4. Is the duration short enough for repeated use?\n5. Is the smallest meaningful element moving?\n6. In a transition between views, does every element that leaves have an exit and every element that arrives have an entry, in both directions?",
+   "markdown": "# Motion\n\nMotion in this system is feedback, not decoration. Every animation exists to confirm an action, show a spatial relationship, or guide attention. If removing an animation doesn't make the interface harder to understand, the animation shouldn't exist.\n\n## Design intent\n\nThe shipped foundation separates raw timing values, semantic aliases, and the `--a63-motion-*` contract consumed by recipes. Most interaction timings are short; overlay and swipe-dismiss timings are longer because they explain larger spatial changes.\n\n## How the scale works\n\n## Mental model\n\nMotion has three allowed jobs:\n\n| Job | Meaning | Example |\n|-----|---------|---------|\n| Feedback | Confirm an interaction happened | Button press, toggle response |\n| Continuity | Explain where something came from or went | Dialog, drawer, popover |\n| Attention | Gently guide the eye to a change | Loading pulse, new content entrance |\n\nIf motion does not do one of those jobs, it is decoration. Decoration is the first thing to cut.\n\n### Duration primitives\n\nTwelve primitives ship: `0ms` plus eleven values from `83ms` to `1500ms`. Some are frame-inspired approximations (`83`, `167`, `333`, `667`); others are product-tuned overlay and dismissal values (`400`, `450`). Recipes should not infer intent from the raw number.\n\n### Duration aliases\n\nProduct code should use semantic aliases, not raw primitives. The foundation aliases are `instant`, `fast`, `normal`, `swipe-dismiss`, `overlay`, `slow`, and `slower`; the narrower `--a63-motion-*` bridge exposes timings currently consumed by shared recipes.\n\n### Motion for your own transitions\n\nA transition of your own (a list insert, a view hand-over, a panel that opens) takes the public motion tokens, so it moves like the components and stops under reduced motion. Five durations: `--a63-motion-duration-instant`, `-fast`, `-normal`, `-slow` and `-overlay`. Three curves: `--a63-motion-ease-standard`, `-emphasized` and `-overlay`. Each has a Tailwind utility of the same name:\n\n```tsx\n<li className=\"transition-opacity duration-normal ease-standard\">…</li>\n```\n\n`fast` is for colour, opacity and press feedback and stays on under reduced motion, because nothing moves. `normal`, `slow` and `overlay` drop to 0ms there. Read these tokens; do not override them. The raw `--duration-*` and `--ease-*` primitives and the recipe-only `--a63-motion-*` timings stay internal.\n\nAn animation that runs in JavaScript (Motion, the Web Animations API, a canvas loop) reads the same set as numbers from `@atom63/styles/motion`, generated from the tokens:\n\n```tsx\nimport { MOTION_DURATION_MS, MOTION_EASE } from '@atom63/styles/motion'\n\nconst reduce = useReducedMotion()\n<motion.li\n  animate={{ opacity: 1 }}\n  transition={{ duration: reduce ? 0 : MOTION_DURATION_MS.normal / 1000, ease: MOTION_EASE.standard }}\n/>\n```\n\nNumbers do not follow reduced motion as the custom properties do, so check it yourself. Where the animation runs in CSS, pass `MOTION_CSS.duration.normal` (the `var()` string) instead.\n\nThe same module has the transitions ready to pass to Motion, and three springs:\n\n```tsx\nimport { MOTION_SPRING, MOTION_TRANSITION, motionTransition } from '@atom63/styles/motion'\n\nconst reduce = useReducedMotion()\n<motion.div layout transition={motionTransition(MOTION_SPRING.snappy, reduce)} />\n<motion.li animate={{ opacity: 1 }} transition={motionTransition(MOTION_TRANSITION.normal, reduce)} />\n```\n\n| Spring | Duration | Bounce | Use it for |\n| --- | --- | --- | --- |\n| `snappy` | 0.25s | 0 | A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. |\n| `springy` | 0.25s | 0.25 | A quick move with a light overshoot: a nav indicator, a button or label that follows the pointer, a window settling into its layout. |\n| `smooth` | 0.45s | 0 | A panel, sheet or layout change, and a released drag. |\n| `bouncy` | 0.45s | 0.2 | A playful arrival that should feel physical, such as a dock item or a carousel slide. Use it sparingly. |\n\n`MOTION_TRANSITION` has `fast`, `normal` and `slow` with the matching curve, and `overlay`. `motionTransition(transition, reduce)` returns `{ duration: 0 }` when `reduce` is true.\n\n### Easing curves\n\nSix raw curves ship for general use. Four semantic curves (`standard`, `emphasized`, `overlay`, and `scrim`) sit above them for recipe intent:\n\n## Decisions worth knowing\n\n### Aliases hide mixed timing sources\n\nThe primitive ramp mixes frame-inspired and product-tuned values. Semantic aliases keep recipes from coupling themselves to that history: a control asks for `fast`, while a dialog asks for `overlay`.\n\n### Spring with restraint\n\nThe spring primitive (`cubic-bezier(0.13, 1.62, 0, 0.92)`) has visible overshoot. It is exported through the foundation and Tailwind adapter, but current `@atom63/ui-react` recipes do not consume it. Prefer the semantic `standard`, `emphasized`, `overlay`, and `scrim` curves in shared recipes; spring remains opt-in.\n\n### Semantic aliases over a generic scale\n\nSeven aliases cover the current intents without exposing every primitive. `fast`, `normal`, `slow`, and `slower` cover general cadence; `overlay` and `swipe-dismiss` name product behavior; `instant` provides the zero-duration endpoint.\n\n### Move the smallest meaningful thing\n\nMotion should confirm state without destabilizing layout. For example, a toggle can scale its icon instead of scaling the entire hit target. A button can use a tiny transform or pressed color while preserving its width and surrounding layout.\n\nThe rule: animate the smallest thing that communicates the state change.\n\n### Every element enters and exits, both ways\n\nWhen one view hands over to another inside the same container, such as a command list turning into a chat, a list opening its detail, or one tab panel replacing another, look at it element by element. Each element that leaves needs an exit, each element that arrives needs an entry, and the reverse trip needs the same care as the forward one: the way back is where a missing entry usually hides.\n\n- **Exits are short and do not stagger.** What leaves should get out of the way: fade it out on `fast` or quicker.\n- **Entries fade or rise in.** Opacity plus a small upward offset (`--a63-space-1`) on `standard`. Groups may stagger top to bottom, but cap the stagger so the last group does not wait.\n- **Overlap the exit and the entry.** Keep the leaving view mounted as a layer while the arriving one comes in, so the container is never empty. An empty frame between two views reads as a load.\n- **Reduced motion swaps instantly.** End each phase on a timer rather than `animationend`, so nothing waits for an animation that never plays.\n\nReview a transition from recorded frames of both directions, not from the forward trip alone. Turn on slow motion above and play it there and back to see each element.\n\n## Reduced motion\n\nThe shared motion bridge zeros the control feedback, normal, slow, overlay and swipe-dismiss durations under `prefers-reduced-motion: reduce`. Component recipes also provide local alternatives; meaningful activity indicators slow down rather than disappearing. Do not use a global animation kill:\n\n```css\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --a63-motion-control-feedback-duration: 0ms;\n    --a63-motion-duration-normal: 0ms;\n    --a63-motion-duration-slow: 0ms;\n    --a63-motion-duration-overlay: 0ms;\n    --a63-motion-duration-swipe-dismiss: 0ms;\n  }\n}\n```\n\nThe token behavior is shipped. Complete per-component coverage remains a review requirement; the codebase does not have a single test that proves every future animation supplies an alternative.\n\n## Anti-patterns\n\n```tsx\n// Avoid: motion that changes layout rhythm.\n<button className=\"active:scale-95 active:px-5\" />\n```\n\nThe control changes size and can disturb nearby content.\n\n```tsx\n// Prefer: stable bounds, small feedback.\n<button className=\"active:scale-[0.98] motion-reduce:transform-none\" />\n```\n\n## Review checklist\n\nWhen reviewing motion, ask:\n\n1. What state or spatial relationship does this motion explain?\n2. Does it use transform or opacity rather than layout-affecting properties?\n3. Does it respect `prefers-reduced-motion`?\n4. Is the duration short enough for repeated use?\n5. Is the smallest meaningful element moving?\n6. In a transition between views, does every element that leaves have an exit and every element that arrives have an entry, in both directions?",
    "route": "/docs/motion",
    "slug": "foundation-motion"
   },

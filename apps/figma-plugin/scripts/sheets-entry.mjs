@@ -1,0 +1,344 @@
+/**
+ * The Figma side of a review sheet (see src/sheets.mjs): draws boards of box trees on the
+ * component's page. Runs inside use_figma; `figma` is the plugin API global. Each top-level node
+ * it draws is named `a63-sheet/<component>/<what>` and is replaced on the next run, so a sheet is
+ * regenerated, never edited. Tiles are named `<component> · <cell id> · <look>`, the address a
+ * comment on a tile is mapped back to.
+ */
+
+const PREFIX = 'a63-sheet/'
+const GAP = 64
+const LABEL_W = 220
+const UI = { family: 'Inter', style: 'Regular' }
+const UI_BOLD = { family: 'Inter', style: 'Semi Bold' }
+const INK = { r: 0.09, g: 0.09, b: 0.1 }
+const MUTED = { r: 0.42, g: 0.42, b: 0.45 }
+
+const paint = (palette, index) => {
+  const c = index === undefined ? undefined : palette[index]
+  if (!c) return []
+  return [{ type: 'SOLID', color: { r: c[0], g: c[1], b: c[2] }, opacity: c[3] }]
+}
+const onDark = palette => index => {
+  const c = palette[index]
+  return c && 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.4
+}
+
+async function loadFonts(boards) {
+  const fonts = new Map([
+    ['Inter|Regular', UI],
+    ['Inter|Semi Bold', UI_BOLD],
+  ])
+  const visit = box => {
+    if (box.shape === 'text') {
+      const font = { family: box.font || 'Inter', style: box.wt || 'Regular' }
+      fonts.set(`${font.family}|${font.style}`, font)
+    }
+    for (const child of box.k || []) visit(child)
+  }
+  for (const box of boards) visit(box)
+  const failed = []
+  for (const font of fonts.values()) {
+    try {
+      await figma.loadFontAsync(font)
+    } catch (error) {
+      failed.push(`${font.family} ${font.style}`)
+    }
+  }
+  return failed
+}
+
+function uiText(characters, { size = 12, bold = false, color = INK, width } = {}) {
+  const t = figma.createText()
+  t.fontName = bold ? UI_BOLD : UI
+  t.fontSize = size
+  t.characters = characters
+  t.fills = [{ type: 'SOLID', color }]
+  if (width) {
+    t.textAutoResize = 'HEIGHT'
+    t.resize(width, t.height)
+  }
+  return t
+}
+
+/** Restores what the build packed away: shape names and the defaults it dropped. */
+function unpack(packed, ctx) {
+  const shape = { T: 'text', I: 'icon', S: 'spinner' }[packed.shape] || 'box'
+  const defaults = shape === 'text' ? ctx.defaults.text : shape === 'box' ? ctx.defaults.box : {}
+  const box = Object.assign({}, defaults, packed)
+  for (const k of Object.keys(box)) if (box[k] === '_') delete box[k]
+  const out = Object.assign({}, box, { shape })
+  if (shape === 'text') {
+    out.c = box.c || ctx.label
+    out.font = box.font || ctx.font
+    out.wt = box.wt || 'Medium'
+  }
+  if (shape === 'box') {
+    out.lay = box.lay || 'row'
+    if (box.ring) out.ring = { c: box.ring[0], w: box.ring[1] }
+  }
+  if (box.k) out.k = box.k.map(k => unpack(k, ctx))
+  return out
+}
+
+/** One box tree as Figma nodes. */
+function drawBox(box, palette) {
+  if (box.shape === 'text') {
+    const t = figma.createText()
+    t.fontName = { family: box.font || 'Inter', style: box.wt || 'Regular' }
+    t.fontSize = box.z || 13
+    if (box.lh) t.lineHeight = { unit: 'PIXELS', value: box.lh }
+    t.characters = box.c
+    t.fills = paint(palette, box.f)
+    if (box.u) t.textDecoration = 'UNDERLINE'
+    if (box.o !== undefined) t.opacity = box.o
+    return t
+  }
+  if (box.shape === 'icon') {
+    const e = figma.createEllipse()
+    const d = Math.round(box.w * 0.75)
+    e.resize(d, d)
+    e.fills = []
+    e.strokes = paint(palette, box.s)
+    e.strokeWeight = 1.5
+    if (box.o !== undefined) e.opacity = box.o
+    e.name = 'icon (placeholder)'
+    return e
+  }
+  if (box.shape === 'spinner') {
+    const e = figma.createEllipse()
+    e.resize(box.w, box.h)
+    e.fills = paint(palette, box.f)
+    e.arcData = { startingAngle: 0, endingAngle: Math.PI * 1.5, innerRadius: 0.78 }
+    e.name = 'spinner'
+    return e
+  }
+  const f =
+    box.lay === 'abs'
+      ? figma.createFrame()
+      : figma.createAutoLayout(box.lay === 'col' ? 'VERTICAL' : 'HORIZONTAL')
+  f.name = box.n || 'box'
+  f.clipsContent = false
+  if (box.lay !== 'abs') {
+    f.primaryAxisAlignItems = 'CENTER'
+    f.counterAxisAlignItems = 'CENTER'
+    f.paddingLeft = f.paddingRight = box.px || 0
+    f.paddingTop = f.paddingBottom = box.py || 0
+    f.itemSpacing = box.gap || 0
+  }
+  if (box.w !== undefined || box.h !== undefined) f.resize(box.w || 1, box.h || 1)
+  if (box.lay !== 'abs') {
+    f.primaryAxisSizingMode =
+      box.lay === 'col'
+        ? box.h === undefined
+          ? 'AUTO'
+          : 'FIXED'
+        : box.w === undefined
+          ? 'AUTO'
+          : 'FIXED'
+    f.counterAxisSizingMode =
+      box.lay === 'col'
+        ? box.w === undefined
+          ? 'AUTO'
+          : 'FIXED'
+        : box.h === undefined
+          ? 'AUTO'
+          : 'FIXED'
+    if (box.minW) f.minWidth = box.minW
+    if (box.minH) f.minHeight = box.minH
+  }
+  f.cornerRadius = box.r || 0
+  f.fills = paint(palette, box.f)
+  f.strokes = paint(palette, box.s)
+  f.strokeWeight = box.sw || 1
+  f.strokeAlign = 'INSIDE'
+  if (box.dash) f.dashPattern = [4, 3]
+  if (box.o !== undefined) f.opacity = box.o
+  if (box.x !== undefined) f.x = box.x
+  if (box.y !== undefined) f.y = box.y
+  for (const child of box.k || []) {
+    const node = drawBox(child, palette)
+    f.appendChild(node)
+    if (child.abs && f.layoutMode !== 'NONE') {
+      node.layoutPositioning = 'ABSOLUTE'
+      node.x = (f.width - node.width) / 2
+      node.y = (f.height - node.height) / 2
+    }
+  }
+  if (!box.ring) return f
+  // An outline at offset 0: a band of the ring's width around the box.
+  const wrap = figma.createAutoLayout('HORIZONTAL')
+  wrap.name = 'focus ring'
+  const w = box.ring.w
+  // The stroke takes its own width in the layout, so it is the band: no padding.
+  wrap.strokesIncludedInLayout = true
+  wrap.cornerRadius = (box.r || 0) + w
+  wrap.fills = []
+  wrap.strokes = paint(palette, box.ring.c)
+  wrap.strokeWeight = w
+  wrap.strokeAlign = 'INSIDE'
+  wrap.appendChild(f)
+  return wrap
+}
+
+function topLevel(page, name) {
+  return page.children.filter(n => n.name === name)
+}
+
+/** Where the next board goes: right of its theme's boards, below the themes drawn before it. */
+function placeBoard(page, board, theme, top) {
+  const boards = page.children.filter(
+    n => n !== board && n.name.startsWith(PREFIX) && n.name.split('/').length === 5
+  )
+  const row = boards.filter(n => n.name.split('/')[2] === theme)
+  const others = boards.filter(n => n.name.split('/')[2] !== theme)
+  board.x = row.length ? Math.max(...row.map(n => n.x + n.width)) + GAP : 0
+  board.y = row.length
+    ? row[0].y
+    : others.length
+      ? Math.max(top, ...others.map(n => n.y + n.height + GAP))
+      : top
+}
+
+async function drawHeader(page, sheet) {
+  const name = `${PREFIX}${sheet.component}/header`
+  for (const old of topLevel(page, name)) old.remove()
+  const h = figma.createAutoLayout('VERTICAL', { name, itemSpacing: 8 })
+  h.paddingLeft = h.paddingRight = h.paddingTop = h.paddingBottom = 24
+  h.cornerRadius = 12
+  h.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
+  h.strokes = [{ type: 'SOLID', color: { r: 0.88, g: 0.88, b: 0.9 } }]
+  h.appendChild(uiText(sheet.title, { size: 28, bold: true }))
+  const lines = [
+    `Generated from ${sheet.source} at ${sheet.stamp} (${sheet.date}). A projection: do not edit; regenerate.`,
+    `Rows: ${sheet.axisNames} (state left out). Columns: state. One board per look (theme / brand / mode).`,
+    'Feedback: comment on a tile (its layer name is the cell id and look). Comments become source-gap issues against packages/design.',
+  ]
+  for (const line of lines) h.appendChild(uiText(line, { size: 13, color: MUTED, width: 1100 }))
+  if (sheet.notProjected.length)
+    h.appendChild(
+      uiText(
+        `Not drawn (unevaluable in the cells: shadows, gloss, lists): ${sheet.notProjected.join(', ')}`,
+        { size: 12, color: MUTED, width: 1100 }
+      )
+    )
+  if (sheet.notInCells.length)
+    h.appendChild(
+      uiText(
+        `Not in the cells, taken from native CSS (source gaps): ${sheet.notInCells.join('; ')}`,
+        { size: 12, color: MUTED, width: 1100 }
+      )
+    )
+  h.x = 0
+  h.y = 0
+  return h
+}
+
+function drawBoard(sheet, board, packed, palette) {
+  const boxes = packed.boxes
+  const dark = onDark(palette)(board.bg)
+  const ink = dark ? { r: 0.92, g: 0.92, b: 0.94 } : INK
+  const muted = dark ? { r: 0.62, g: 0.62, b: 0.66 } : MUTED
+  const name = `${PREFIX}${sheet.component}/${board.look}`
+  const b = figma.createAutoLayout('VERTICAL', { name, itemSpacing: 0 })
+  b.paddingLeft = b.paddingRight = b.paddingTop = b.paddingBottom = 24
+  b.cornerRadius = 12
+  b.fills = paint(palette, board.bg)
+  b.strokes = [{ type: 'SOLID', color: { r: 0.5, g: 0.5, b: 0.5 }, opacity: 0.3 }]
+  const title = uiText(board.look.replace(/\//g, ' · '), { size: 16, bold: true, color: ink })
+  b.appendChild(title)
+  const spacer = figma.createFrame()
+  spacer.resize(1, 16)
+  spacer.fills = []
+  b.appendChild(spacer)
+  const header = figma.createAutoLayout('HORIZONTAL', { name: 'columns' })
+  header.fills = []
+  const corner = figma.createFrame()
+  corner.resize(LABEL_W, 24)
+  corner.fills = []
+  header.appendChild(corner)
+  for (const col of sheet.cols) {
+    const cell = figma.createAutoLayout('HORIZONTAL')
+    cell.fills = []
+    cell.resize(sheet.colW, 24)
+    cell.primaryAxisSizingMode = 'FIXED'
+    cell.primaryAxisAlignItems = 'CENTER'
+    cell.appendChild(uiText(col, { size: 11, color: muted }))
+    header.appendChild(cell)
+  }
+  b.appendChild(header)
+  const grid = sheet.rows.map(() => new Array(sheet.cols.length))
+  const ctx = { label: sheet.label, font: board.font, defaults: packed.defaults }
+  for (const [row, col, i] of board.tiles) grid[row][col] = unpack(boxes[i], ctx)
+  sheet.rows.forEach((row, r) => {
+    const line = figma.createAutoLayout('HORIZONTAL', { name: row })
+    line.fills = []
+    line.counterAxisAlignItems = 'CENTER'
+    line.minHeight = 64
+    line.clipsContent = false
+    const label = figma.createAutoLayout('HORIZONTAL')
+    label.fills = []
+    label.resize(LABEL_W, 20)
+    label.primaryAxisSizingMode = 'FIXED'
+    label.appendChild(uiText(row, { size: 11, color: muted }))
+    line.appendChild(label)
+    sheet.cols.forEach((col, c) => {
+      const slot = figma.createAutoLayout('HORIZONTAL')
+      slot.fills = []
+      slot.resize(sheet.colW, 20)
+      slot.primaryAxisSizingMode = 'FIXED'
+      slot.counterAxisSizingMode = 'AUTO'
+      slot.clipsContent = false
+      slot.primaryAxisAlignItems = 'CENTER'
+      slot.counterAxisAlignItems = 'CENTER'
+      const box = grid[r][c]
+      if (box) {
+        const node = drawBox(box, palette)
+        node.name = `${sheet.component} · ${row}/${col} · ${board.look}`
+        slot.appendChild(node)
+      }
+      line.appendChild(slot)
+    })
+    b.appendChild(line)
+  })
+  return b
+}
+
+/** Draws `boards` of `sheet` on its page; the first chunk also draws the header. */
+export async function run(sheet, packed, palette, { header }) {
+  const { boxes, boards } = packed
+  let page = figma.root.children.find(p => p.name === sheet.page)
+  if (!page) {
+    page = figma.createPage()
+    page.name = sheet.page
+  }
+  await figma.setCurrentPageAsync(page)
+  const unpacked = []
+  for (const board of boards)
+    for (const box of boxes)
+      unpacked.push(
+        unpack(box, { label: sheet.label, font: board.font, defaults: packed.defaults })
+      )
+  const failedFonts = await loadFonts(unpacked)
+  const created = []
+  let top = 0
+  const head = topLevel(page, `${PREFIX}${sheet.component}/header`)[0]
+  if (header) {
+    for (const old of page.children.filter(n => n.name.startsWith(`${PREFIX}${sheet.component}/`)))
+      old.remove()
+    const h = await drawHeader(page, sheet)
+    page.appendChild(h)
+    created.push(h.id)
+    top = h.height + GAP
+  } else if (head) top = head.y + head.height + GAP
+  for (const board of boards) {
+    const name = `${PREFIX}${sheet.component}/${board.look}`
+    for (const old of topLevel(page, name)) old.remove()
+    const node = drawBoard(sheet, board, packed, palette)
+    page.appendChild(node)
+    const theme = board.look.split('/')[0]
+    placeBoard(page, node, theme, top)
+    created.push(node.id)
+  }
+  return { page: page.id, created, failedFonts, boards: boards.map(b => b.look) }
+}

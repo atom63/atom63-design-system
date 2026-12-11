@@ -1,16 +1,13 @@
 /**
  * `no-deprecated-value`: a prop value a component contract lists as a
  * deprecated alias, such as `size="default"` on Dialog, which became `md`.
- * The values come from the contracts' `deprecatedAliases`; the fix writes the
- * value that replaced it.
+ * The values come from the contracts' `deprecatedAliases`, on the ui-react parts
+ * that resolve them; the fix writes the value that replaced it.
  */
 import ts from 'typescript'
 
 import { deprecatedValues } from '../lib/data.mjs'
 import { defineRule, perFile } from '../lib/define.mjs'
-
-/* Longest first, so AlertDialog wins over a shorter name it starts with. */
-const components = Object.keys(deprecatedValues).sort((a, b) => b.length - a.length)
 
 const findDeprecated = perFile(text => {
   const file = ts.createSourceFile(
@@ -35,15 +32,17 @@ const findDeprecated = perFile(text => {
       const [local, ...member] = node.tagName.getText(file).split('.')
       const imported = systemNames.get(local)
       const name = imported && [imported, ...member].join('')
-      const component = name && components.find(candidate => name.startsWith(candidate))
-      if (component) {
+      /* Keyed by the exact part that takes the alias: AlertDialogAction takes Button's
+         variants, so the AlertDialog popup's `destructive` alias does not apply to it. */
+      const aliases = name && Object.hasOwn(deprecatedValues, name) ? deprecatedValues[name] : null
+      if (aliases) {
         for (const attribute of node.attributes.properties) {
           if (!ts.isJsxAttribute(attribute) || !attribute.initializer) continue
           const prop = attribute.name.getText(file)
           let literal = attribute.initializer
           if (ts.isJsxExpression(literal) && literal.expression) literal = literal.expression
           if (!ts.isStringLiteral(literal)) continue
-          const replacement = deprecatedValues[component][prop]?.[literal.text]
+          const replacement = aliases[prop]?.[literal.text]
           if (!replacement) continue
           const start = literal.getStart(file)
           const quote = text[start]

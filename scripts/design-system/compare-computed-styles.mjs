@@ -591,6 +591,43 @@ const COMPONENTS = {
       return out
     },
   },
+  'chat-message': {
+    contract: 'packages/ui-foundation/contracts/components/chat-message.json',
+    markup({ role, appearance, avatar, failed }) {
+      const avatarPart = avatar
+        ? '<div class="a63-ChatMessage-avatar" data-slot="chat-message-avatar"><span style="display:block;inline-size:24px;block-size:24px"></span></div>'
+        : ''
+      const error = failed
+        ? '<div class="a63-ChatMessage-error" data-slot="chat-message-error"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>The reply stopped early.</span></div>'
+        : ''
+      return `<div class="a63-ChatMessageList" data-slot="chat-message-list"><div class="a63-ChatMessage" data-slot="chat-message" data-role="${role}" data-appearance="${appearance}" data-state="${failed ? 'error' : 'rest'}">${avatarPart}<div class="a63-ChatMessage-body" data-slot="chat-message-body"><div class="a63-ChatMessage-content" data-slot="chat-message-content"><p>Here is the summary you asked for.</p></div>${error}<div class="a63-ChatMessage-actions" data-slot="chat-message-actions"><span>Copy</span></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-ChatMessageList', null],
+      ['.a63-ChatMessage', null],
+      ['.a63-ChatMessage-avatar', null],
+      ['.a63-ChatMessage-body', null],
+      ['.a63-ChatMessage-content', null],
+      ['.a63-ChatMessage-content > p', null],
+      ['.a63-ChatMessage-error', null],
+      ['.a63-ChatMessage-error > svg', null],
+      ['.a63-ChatMessage-actions', null],
+    ],
+    forced: {},
+    /** Every role and appearance, with and without an avatar and an error; in every look. */
+    cases(lists) {
+      const list = []
+      for (const role of lists.roles)
+        for (const appearance of lists.appearances)
+          for (const avatar of [true, false])
+            for (const failed of [false, true])
+              list.push({ role, appearance, avatar, failed, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'segmented-control': {
     contract: 'packages/ui-foundation/contracts/components/segmented-control.json',
     markup({ size, variant, tone, checked, disabled, full, phone }) {

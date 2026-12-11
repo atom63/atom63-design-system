@@ -393,6 +393,18 @@ export type {
   ChatComposerVisualArchetype,
 } from './components/chat-composer/chat-composer-contract'
 export {
+  chatConversationContract,
+  chatConversationSlots,
+  chatConversationStates,
+  chatConversationVisualArchetypes,
+} from './components/chat-conversation/chat-conversation-contract'
+export type {
+  ChatConversationContract,
+  ChatConversationSlot,
+  ChatConversationState,
+  ChatConversationVisualArchetype,
+} from './components/chat-conversation/chat-conversation-contract'
+export {
   chatMessageAppearances,
   chatMessageContract,
   chatMessageRoles,
@@ -422,6 +434,18 @@ export type {
   ChatStepStatus,
   ChatStepsVisualArchetype,
 } from './components/chat-steps/chat-steps-contract'
+export {
+  chatSuggestionsContract,
+  chatSuggestionsSlots,
+  chatSuggestionsStates,
+  chatSuggestionsVisualArchetypes,
+} from './components/chat-suggestions/chat-suggestions-contract'
+export type {
+  ChatSuggestionsContract,
+  ChatSuggestionsSlot,
+  ChatSuggestionsState,
+  ChatSuggestionsVisualArchetype,
+} from './components/chat-suggestions/chat-suggestions-contract'
 export {
   chatTypingIndicatorContract,
   chatTypingIndicatorSlots,

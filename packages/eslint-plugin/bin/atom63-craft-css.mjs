@@ -32,6 +32,7 @@ import path from 'node:path'
 import process from 'node:process'
 
 import { declaredTokens, scanCss } from '../src/core/craft.mjs'
+import { PLAIN_VALUES } from '../src/data/plain-values.mjs'
 import { knownTokens, nearestPublic, publicHints, tiers } from '../src/lib/data.mjs'
 
 const args = process.argv.slice(2)
@@ -120,6 +121,9 @@ const suggestion = (rule, match) => {
     return `  (use ${nearestPublic[name]}, same value; --fix swaps it in)`
   }
   if (publicHints[name]) return `  (closest public choice: ${publicHints[name]}; its value differs)`
+  if (Object.hasOwn(PLAIN_VALUES, name)) {
+    return `  (inside a component use ${PLAIN_VALUES[name].css}, the same value)`
+  }
   return ''
 }
 

@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-conversation",
+  "intent": "Hold a conversation in a scrolling surface that follows new content at the bottom while the reader is there, lets them scroll back without being pulled down, and offers a way back to the latest turn.",
+  "anatomy": {
+    "root": {
+      "role": "The surface that holds the conversation and the jump button.",
+      "presence": "always"
+    },
+    "viewport": {
+      "role": "The scrolling element, faded at its edges.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The padded column the transcript sits in; its growth drives the follow.",
+      "presence": "always"
+    },
+    "jump": {
+      "role": "A round button that scrolls back to the latest turn.",
+      "presence": "state",
+      "states": ["scrolled-up"]
+    }
+  },
+  "states": {
+    "precedence": ["reduced-motion", "scrolled-up", "following"],
+    "values": {
+      "following": {
+        "description": "The reader is at the bottom; new content keeps them there and the jump button is hidden and inert.",
+        "drawn": "base",
+        "required": true
+      },
+      "scrolled-up": {
+        "description": "The reader has scrolled back; new content leaves them where they are and the jump button rises in.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "reduced-motion": {
+        "description": "Under reduced motion the jump is instant and the button appears without a transition.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "follow": {
+      "description": "At the bottom, the conversation follows content as it grows, and the jump button stays out of the tab order.",
+      "states": ["following"],
+      "outcomes": ["follows-new-content"]
+    },
+    "scroll-back": {
+      "description": "Scrolling up stops the follow and shows the jump button; the button scrolls back and follows again.",
+      "states": ["scrolled-up", "reduced-motion"],
+      "outcomes": ["scrolling-up-stops-following", "host-reaches-the-scroller"]
+    }
+  },
+  "outcomes": {
+    "follows-new-content": {
+      "kind": "shared",
+      "description": "New content keeps a reader at the bottom, and the hidden jump button is inert.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-conversation/chat-conversation.test.tsx",
+          "name": "follows new content at the bottom and hides the jump button"
+        }
+      ]
+    },
+    "scrolling-up-stops-following": {
+      "kind": "shared",
+      "description": "Scrolling up stops the follow; the jump button returns to the latest turn.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-conversation/chat-conversation.test.tsx",
+          "name": "stops following when the reader scrolls up and jumps back on request"
+        }
+      ]
+    },
+    "host-reaches-the-scroller": {
+      "kind": "shared",
+      "description": "The host gets the scrolling element through viewportRef.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-conversation/chat-conversation.test.tsx",
+          "name": "passes the scrolling element to viewportRef"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "jump-enter": {
+      "description": "The jump button fades in and rises into place when the reader scrolls up.",
+      "states": ["scrolled-up"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    },
+    "jump-exit": {
+      "description": "The jump button fades out and sinks, shorter than it came in, once the reader is back at the bottom.",
+      "states": ["following"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "down",
+      "reducedMotion": "static"
+    }
+  }
+}

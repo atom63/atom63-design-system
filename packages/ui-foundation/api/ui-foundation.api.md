@@ -1418,6 +1418,41 @@ export type ChatComposerVisualArchetype = (typeof chatComposerVisualArchetypes)[
 export const chatComposerVisualArchetypes: readonly ["field"];
 
 // @public (undocumented)
+export interface ChatConversationContract {
+    // (undocumented)
+    slots: readonly ChatConversationSlot[];
+    // (undocumented)
+    states: readonly ChatConversationState[];
+    // (undocumented)
+    visualArchetypes: readonly ChatConversationVisualArchetype[];
+}
+
+// @public (undocumented)
+export const chatConversationContract: {
+    slots: readonly ["chat-conversation", "chat-conversation-viewport", "chat-conversation-content", "chat-conversation-jump"];
+    states: readonly ["following", "scrolled-up", "reduced-motion"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type ChatConversationSlot = (typeof chatConversationSlots)[number];
+
+// @public (undocumented)
+export const chatConversationSlots: readonly ["chat-conversation", "chat-conversation-viewport", "chat-conversation-content", "chat-conversation-jump"];
+
+// @public (undocumented)
+export type ChatConversationState = (typeof chatConversationStates)[number];
+
+// @public (undocumented)
+export const chatConversationStates: readonly ["following", "scrolled-up", "reduced-motion"];
+
+// @public (undocumented)
+export type ChatConversationVisualArchetype = (typeof chatConversationVisualArchetypes)[number];
+
+// @public (undocumented)
+export const chatConversationVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
 export type ChatMessageAppearance = (typeof chatMessageAppearances)[number];
 
 // @public (undocumented)
@@ -1516,6 +1551,41 @@ export type ChatStepsVisualArchetype = (typeof chatStepsVisualArchetypes)[number
 
 // @public (undocumented)
 export const chatStepsVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
+export interface ChatSuggestionsContract {
+    // (undocumented)
+    slots: readonly ChatSuggestionsSlot[];
+    // (undocumented)
+    states: readonly ChatSuggestionsState[];
+    // (undocumented)
+    visualArchetypes: readonly ChatSuggestionsVisualArchetype[];
+}
+
+// @public (undocumented)
+export const chatSuggestionsContract: {
+    slots: readonly ["chat-suggestions", "chat-suggestion"];
+    states: readonly ["rest", "hover", "focus-visible", "disabled"];
+    visualArchetypes: readonly ["action"];
+};
+
+// @public (undocumented)
+export type ChatSuggestionsSlot = (typeof chatSuggestionsSlots)[number];
+
+// @public (undocumented)
+export const chatSuggestionsSlots: readonly ["chat-suggestions", "chat-suggestion"];
+
+// @public (undocumented)
+export type ChatSuggestionsState = (typeof chatSuggestionsStates)[number];
+
+// @public (undocumented)
+export const chatSuggestionsStates: readonly ["rest", "hover", "focus-visible", "disabled"];
+
+// @public (undocumented)
+export type ChatSuggestionsVisualArchetype = (typeof chatSuggestionsVisualArchetypes)[number];
+
+// @public (undocumented)
+export const chatSuggestionsVisualArchetypes: readonly ["action"];
 
 // @public (undocumented)
 export interface ChatTypingIndicatorContract {
@@ -6687,7 +6757,7 @@ export const visualArchetypes: {
         readonly id: "action";
         readonly label: "Action controls";
         readonly description: "Momentary controls that perform an action now.";
-        readonly components: readonly ["Button", "IconButton", "CopyButton", "DestinationLink", "DialogClose", "DrawerClose", "SplitButton", "ButtonGroup"];
+        readonly components: readonly ["Button", "IconButton", "CopyButton", "DestinationLink", "DialogClose", "DrawerClose", "SplitButton", "ButtonGroup", "ChatSuggestions"];
         readonly contracts: readonly ["control", "action"];
     };
     readonly toggle: {
@@ -6757,7 +6827,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle", "ChatConversation"];
         readonly contracts: readonly ["surface"];
     };
 };
