@@ -643,6 +643,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/segmented-control.browser.test.ts › SegmentedControl golden cells match Chromium"
+        },
         "outcomes": {
           "one-segment-is-selected-at-a-time": "tested",
           "activation-updates-the-selection-once": "tested",
@@ -655,6 +659,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "one-segment-is-selected-at-a-time": "untested",
           "activation-updates-the-selection-once": "untested",

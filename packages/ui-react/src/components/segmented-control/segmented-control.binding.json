@@ -1,0 +1,29 @@
+{
+  "$comment": "How the web renderer draws SegmentedControl's recipe (packages/design/components/segmented-control/recipe.json): the root class, each part's selector, the attribute of each axis, the selectors of each state (a segment's state goes on the segment; hover holds only where a pointer can hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write segmented-control.css.",
+  "recipe": "packages/design/components/segmented-control/recipe.json",
+  "native": "segmented-control.native.css",
+  "output": "segmented-control.css",
+  "root": ".a63-SegmentedControl",
+  "slotPrefix": "--segmented-control-",
+  "parts": {
+    "root": "",
+    "track": " .a63-SegmentedControl-track",
+    "item": " .a63-SegmentedControl-item",
+    "indicator": " .a63-SegmentedControl-indicator"
+  },
+  "axes": {
+    "size": "data-size",
+    "variant": "data-variant",
+    "tone": "data-tone"
+  },
+  "states": {
+    "hover": {
+      "part": "item",
+      "selectors": [":where(:not([data-disabled])):hover"],
+      "media": "(hover: hover)"
+    },
+    "focus-visible": { "part": "item", "selectors": [":focus-visible"] },
+    "selected": { "part": "item", "selectors": ["[data-checked]"] },
+    "disabled": { "part": "item", "selectors": ["[data-disabled]"] }
+  }
+}

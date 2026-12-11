@@ -1,0 +1,486 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "segmented-control",
+  "description": "How a SegmentedControl looks in each size, variant and tone, and how a segment looks in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The segment archetype: a recessed track (the --a63-segment-track-* treatment, the muted surface by default) holds the segments, and a raised plate (the overlay surface with the control shadow, or the primary action for tone=\"accent\") slides behind the selected one. A segment rests in secondary text and goes to full contrast on hover and when selected; the track grows to the control height of its size, to the content floor and, on a coarse pointer, to the touch target. The web renderer prints it as the custom properties and rules of segmented-control.css; segmented-control.native.css holds the layout, the scrolling track, the hit area, the plate’s measured position and slide, the press dip, the full-width layout, the phone touch floor and the forced-colours and reduced-motion states.",
+  "axes": ["size", "variant", "tone"],
+  "rules": [
+    {
+      "description": "The md step: the control height, grown to the touch target on a coarse pointer and to the content floor (the line height and two hairline steps); a 3px inset between the track and the plate, whose radius follows the track’s inside the inset; the md font size and side padding; the focus ring’s colour.",
+      "when": {},
+      "slots": {
+        "content-lh": {
+          "var": "--typography-sm-line-height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "segmented-control.content-lh"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-space-0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "touch-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-control-min-target"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-control-border-width"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "segmented-control.touch-floor"
+            },
+            {
+              "ref": "segmented-control.content-floor"
+            }
+          ]
+        },
+        "inset": {
+          "dim": [3, "px"]
+        },
+        "radius": {
+          "var": "--a63-control-radius"
+        },
+        "active-radius": {
+          "fn": "max",
+          "args": [
+            {
+              "dim": [0, "px"]
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "ref": "segmented-control.radius"
+                  },
+                  {
+                    "ref": "segmented-control.inset"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-md"
+        },
+        "focus-ring": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    },
+    {
+      "description": "The track: recessed, in the segment track treatment, with a hairline edge.",
+      "part": "track",
+      "when": {},
+      "properties": {
+        "height": {
+          "ref": "segmented-control.height"
+        },
+        "padding": {
+          "ref": "segmented-control.inset"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-color": {
+          "var": "--a63-segment-track-border",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        },
+        "border-radius": {
+          "ref": "segmented-control.radius"
+        },
+        "background-color": {
+          "var": "--a63-segment-track-background",
+          "fallback": {
+            "var": "--a63-surface-muted"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-track-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-segment-track-shadow",
+          "fallback": {
+            "var": "--a63-track-shadow"
+          }
+        }
+      }
+    },
+    {
+      "description": "A segment: control type in secondary text, at least the target wide, its corners inside the inset.",
+      "part": "item",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-control-gap"
+        },
+        "min-width": {
+          "var": "--a63-control-min-target"
+        },
+        "border-radius": {
+          "ref": "segmented-control.active-radius"
+        },
+        "color": {
+          "var": "--a63-segment-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "ref": "segmented-control.font-size"
+        },
+        "font-weight": {
+          "var": "--a63-control-font-weight"
+        }
+      }
+    },
+    {
+      "description": "The plate: a raised control cell in the selected treatment (the overlay surface by default), with the control shadow even where a theme insets the selected shadow.",
+      "part": "indicator",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "ref": "segmented-control.active-radius"
+        },
+        "background-color": {
+          "var": "--a63-segment-selected-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-selected-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-control-shadow"
+        }
+      }
+    },
+    {
+      "description": "variant=\"label\": the size’s side padding.",
+      "part": "item",
+      "when": {
+        "variant": "label"
+      },
+      "properties": {
+        "padding-inline": {
+          "ref": "segmented-control.item-padding"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": the sm control height and font size, a 2px inset.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "segmented-control.touch-floor"
+            },
+            {
+              "ref": "segmented-control.content-floor"
+            }
+          ]
+        },
+        "inset": {
+          "dim": [2, "px"]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-sm"
+        }
+      }
+    },
+    {
+      "description": "size=\"lg\": the lg control height, font size and touch target, a 4px inset.",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-base-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            },
+            {
+              "ref": "segmented-control.touch-floor"
+            },
+            {
+              "ref": "segmented-control.content-floor"
+            }
+          ]
+        },
+        "touch-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-control-min-target-lg",
+                "fallback": {
+                  "var": "--a63-control-min-target"
+                }
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-control-border-width"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "inset": {
+          "dim": [4, "px"]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-lg"
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-lg"
+        }
+      }
+    },
+    {
+      "description": "size=\"lg\": a segment is at least the lg target wide.",
+      "part": "item",
+      "when": {
+        "size": "lg"
+      },
+      "properties": {
+        "min-width": {
+          "var": "--a63-control-min-target-lg",
+          "fallback": {
+            "var": "--a63-control-min-target"
+          }
+        }
+      }
+    },
+    {
+      "description": "tone=\"accent\": the plate takes the primary action fill.",
+      "part": "indicator",
+      "when": {
+        "tone": "accent"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-segment-primary-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-selected-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-control-shadow"
+        }
+      }
+    },
+    {
+      "description": "Hover, where a pointer can hover: the segment goes to full contrast.",
+      "part": "item",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-segment-hover-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "Focus: a ring drawn inside the segment, since the track clips what lies outside it.",
+      "part": "item",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "ref": "segmented-control.focus-ring"
+        },
+        "outline-offset": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-control-focus-ring-width"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Selected: full contrast over the plate.",
+      "part": "item",
+      "when": {
+        "state": "selected"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-segment-selected-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "tone=\"accent\", selected: the label in the primary action’s foreground, and the focus ring in the same colour, since the accent plate would swallow the usual ring.",
+      "part": "item",
+      "when": {
+        "tone": "accent",
+        "state": "selected"
+      },
+      "slots": {
+        "focus-ring": {
+          "var": "--a63-segment-primary-foreground",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-segment-primary-foreground",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        }
+      }
+    },
+    {
+      "description": "Disabled: the segment is drawn quieter.",
+      "part": "item",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.56
+      }
+    }
+  ]
+}

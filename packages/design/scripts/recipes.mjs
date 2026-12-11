@@ -156,7 +156,7 @@ export function selectorOf(rule, binding) {
   const stateOf = state => {
     const entry = binding.states[state]
     if (!entry) throw new Error(`${binding.file}: no selector for state "${state}"`)
-    return Array.isArray(entry) ? { part: 'root', selectors: entry } : entry
+    return Array.isArray(entry) ? { part: 'root', selectors: entry } : { part: 'root', ...entry }
   }
   for (const axis of axesOf(rule)) axisOf(axis)
   // In the binding's axis order, so a selector reads the same whatever order the rule names them.
@@ -211,7 +211,27 @@ function ruleCss(rule, binding) {
     lines.push(`  ${property}: ${cssOf(tree)};`)
   }
   const head = rule.description ? comment(rule.description) : ''
-  return `${head}${selectorOf(rule, binding)} {\n${lines.join('\n')}\n}\n`
+  const css = `${selectorOf(rule, binding)} {\n${lines.join('\n')}\n}\n`
+  const media = mediaOf(rule, binding)
+  if (!media) return `${head}${css}`
+  return `${head}@media ${media} {\n${css.replace(/^(?=.)/gm, '  ')}}\n`
+}
+
+/**
+ * The media query a rule's states are drawn under, if any: a state the binding marks as
+ * `{ selectors, media }` holds only where the query matches (hover only where a pointer can
+ * hover, so a tap does not leave it behind). The states of one rule share their query.
+ */
+export function mediaOf(rule, binding) {
+  const queries = new Set(
+    asList(rule.when.state).map(state => {
+      const entry = binding.states[state]
+      return Array.isArray(entry) ? undefined : entry?.media
+    })
+  )
+  if (queries.size > 1)
+    throw new Error(`${binding.file}: the states of one rule are drawn under different media`)
+  return [...queries][0]
 }
 
 /** The web output of each binding: `{ output, css, problems }`, unformatted. */

@@ -51,6 +51,10 @@
           "file": "packages/styles/src/recipe-cells/message.browser.test.ts",
           "name": "Message golden cells match Chromium"
         },
+        "segmented-control": {
+          "file": "packages/styles/src/recipe-cells/segmented-control.browser.test.ts",
+          "name": "SegmentedControl golden cells match Chromium"
+        },
         "page-title": {
           "file": "packages/styles/src/recipe-cells/page-title.browser.test.ts",
           "name": "PageTitle golden cells match Chromium"

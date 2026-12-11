@@ -1,0 +1,194 @@
+/*
+ * SegmentedControl structure: a single-select segmented track (a Base UI radio group) with a
+ * plate that slides behind the selected segment. The recipe (the track's treatment, the plate's
+ * fill for each tone, a segment's colour in each state, the focus ring, and each size's height,
+ * inset, radius, type and padding) is design data in
+ * packages/design/components/segmented-control/recipe.json; `pnpm generate:design` writes
+ * segmented-control.css from the two. Edit structure here and values there; never edit
+ * segmented-control.css. Here: the layout, the scrolling track, each segment's hit area (which
+ * spans the inset, since the track clips anything outside it), the plate's measured position
+ * (--segment-indicator-*, set by the component) and its slide, the press dip, the full-width
+ * layout, the phone touch floor and the forced-colours and reduced-motion states.
+ *
+ * Light-mode contrast: the track falls back to --a63-surface-muted (recessed) and the plate to
+ * --a63-surface-overlay (raised). Never --a63-surface-control for the track: in light mode
+ * control, overlay and panel all resolve to the same surface and the plate would vanish.
+ */
+
+.a63-SegmentedControl {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.a63-SegmentedControl-track {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  touch-action: pan-x;
+  border-style: solid;
+}
+.a63-SegmentedControl-track::-webkit-scrollbar {
+  display: none;
+}
+
+.a63-SegmentedControl-item {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  line-height: 1;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  scroll-snap-align: start;
+}
+
+/* The hit area spans the inset above and below the segment. */
+.a63-SegmentedControl-item::after {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--segmented-control-inset) * -1);
+  inset-inline: 0;
+}
+
+/* Press feedback: the segment's content dips, as Toggle's does. The segment box
+   itself does not scale, so the plate measures it at full size. */
+.a63-SegmentedControl-item > span {
+  transition: transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+.a63-SegmentedControl-item:active:not([data-disabled]) > span {
+  transform: scale(0.96);
+}
+
+.a63-SegmentedControl-item[data-disabled] {
+  cursor: not-allowed;
+}
+
+.a63-SegmentedControl[data-variant='icon'] .a63-SegmentedControl-item {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+/* Full-width: the track fills its container and segments share the width equally.
+   The component still measures the selected segment, so the sliding plate sizes correctly. */
+.a63-SegmentedControl[data-full] {
+  display: flex;
+}
+.a63-SegmentedControl[data-full] .a63-SegmentedControl-track {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  scroll-snap-type: none;
+  touch-action: manipulation;
+}
+.a63-SegmentedControl[data-full] .a63-SegmentedControl-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.a63-SegmentedControl-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.a63-SegmentedControl-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.a63-SegmentedControl-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The sliding plate, at the offset and size the component measures. */
+.a63-SegmentedControl-indicator {
+  position: absolute;
+  top: 50%;
+  /* craft-allow: physical-properties — the component measures the plate's offset from the track's physical left edge (rect.left), in either direction */
+  left: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  width: var(--segment-indicator-width);
+  height: var(--segment-indicator-height);
+  transform: translateX(var(--segment-indicator-left)) translateY(-50%);
+  transition:
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    width var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Opt out of the sliding animation: the plate snaps instantly. */
+.a63-SegmentedControl[data-backplate-animation='off'] .a63-SegmentedControl-indicator {
+  transition: none;
+}
+
+/* A phone layout (AppView layout="phone" stamps data-a63-form-factor="phone") is a touch
+   layout even where the pointer query reads fine: a desktop preview of the phone shell, a
+   device emulator, a phone with a trackpad. There the fine-pointer target (24px) would leave
+   sm and md segments short of 44px, so the phone scope floors every segment's hit area at the
+   touch target too (#401). A larger coarse-pointer target still wins. These rules outrank the
+   recipe's touch floor by specificity. */
+[data-a63-form-factor='phone'] .a63-SegmentedControl {
+  --segment-phone-target: 2.75rem;
+  --segmented-control-touch-floor: calc(
+    max(var(--a63-control-min-target), var(--segment-phone-target)) + 2 *
+      var(--a63-control-border-width)
+  );
+}
+[data-a63-form-factor='phone'] .a63-SegmentedControl[data-size='lg'] {
+  --segmented-control-touch-floor: calc(
+    max(
+        var(--a63-control-min-target-lg, var(--a63-control-min-target)),
+        var(--segment-phone-target)
+      ) +
+      2 * var(--a63-control-border-width)
+  );
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Forced colors (Windows High Contrast) drop the plate's fill and shadow and the selected
+   label colour, so the selected segment takes the system selection colours. These come after
+   the recipe and match its specificity, so they win. */
+@media (forced-colors: active) {
+  .a63-SegmentedControl .a63-SegmentedControl-indicator,
+  .a63-SegmentedControl[data-tone='accent'] .a63-SegmentedControl-indicator {
+    background-color: Highlight;
+  }
+  .a63-SegmentedControl .a63-SegmentedControl-item[data-checked],
+  .a63-SegmentedControl[data-tone='accent'] .a63-SegmentedControl-item[data-checked] {
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-SegmentedControl-item,
+  .a63-SegmentedControl-item > span,
+  .a63-SegmentedControl-indicator {
+    transition: none;
+  }
+  .a63-SegmentedControl-item:active:not([data-disabled]) > span {
+    transform: none;
+  }
+}

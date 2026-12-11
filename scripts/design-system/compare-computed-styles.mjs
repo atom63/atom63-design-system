@@ -549,6 +549,86 @@ const COMPONENTS = {
       return out
     },
   },
+  'segmented-control': {
+    contract: 'packages/ui-foundation/contracts/components/segmented-control.json',
+    markup({ size, variant, tone, checked, disabled, full, phone }) {
+      const icon =
+        '<span class="a63-SegmentedControl-icon" data-slot="segmented-control-icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg></span>'
+      const item = (label, on, off) =>
+        `<button type="button" role="radio" class="a63-SegmentedControl-item" data-slot="segmented-control-item" ${on ? 'data-checked=""' : ''} ${off ? 'data-disabled="" disabled' : ''}><span>${variant === 'icon' ? icon : `<span class="a63-SegmentedControl-label" data-slot="segmented-control-label">${label}</span>`}</span></button>`
+      const control = `<div class="a63-SegmentedControl" data-slot="segmented-control" data-size="${size}" data-variant="${variant}" data-tone="${tone}" ${full ? 'data-full=""' : ''}><div class="a63-SegmentedControl-track" data-slot="segmented-control-track" role="radiogroup"><span class="a63-SegmentedControl-indicator" data-slot="segmented-control-indicator" style="--segment-indicator-width: 40px; --segment-indicator-height: 24px; --segment-indicator-left: 3px"></span>${item('List', checked, disabled)}${item('Grid', !checked, false)}${item('Tree', false, true)}</div></div>`
+      return phone ? `<div data-a63-form-factor="phone">${control}</div>` : control
+    },
+    parts: [
+      ['.a63-SegmentedControl', null],
+      ['.a63-SegmentedControl-track', null],
+      ['.a63-SegmentedControl-indicator', null],
+      ['.a63-SegmentedControl-item', null],
+      ['.a63-SegmentedControl-item', '::after'],
+      ['.a63-SegmentedControl-item > span', null],
+      ['.a63-SegmentedControl-item:nth-child(3)', null],
+      ['.a63-SegmentedControl-item:nth-child(4)', null],
+      ['.a63-SegmentedControl-icon', null],
+      ['.a63-SegmentedControl-label', null],
+    ],
+    target: '.a63-SegmentedControl-item',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+      pressed: ['active'],
+    },
+    /**
+     * Every size, variant and tone with the first segment selected and not, in every state; a
+     * disabled first segment; full width; in a phone layout; under forced colours and reduced
+     * motion; in every look.
+     */
+    /**
+     * In the default look: every size, variant and tone with the first segment selected and not,
+     * in every state; a disabled first segment; full width; in a phone layout; under forced
+     * colours and reduced motion. In every other look: each tone and size at rest, hovered,
+     * focused and selected.
+     */
+    cases(lists) {
+      const full = []
+      for (const size of lists.sizes)
+        for (const variant of lists.variants)
+          for (const tone of lists.tones)
+            for (const checked of [false, true]) {
+              for (const state of ['rest', 'hover', 'focus-visible', 'pressed'])
+                full.push({ size, variant, tone, checked, state })
+              full.push({ size, variant, tone, checked, disabled: true, state: 'rest' })
+              full.push({ size, variant, tone, checked, disabled: true, state: 'hover' })
+              full.push({ size, variant, tone, checked, full: true, state: 'rest' })
+              full.push({ size, variant, tone, checked, phone: true, state: 'rest' })
+              full.push({ size, variant, tone, checked, state: 'rest', media: 'forced-colors' })
+              full.push({ size, variant, tone, checked, state: 'hover', media: 'forced-colors' })
+              full.push({ size, variant, tone, checked, state: 'pressed', media: 'reduced-motion' })
+            }
+      const short = []
+      for (const size of lists.sizes)
+        for (const tone of lists.tones)
+          for (const checked of [false, true])
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              short.push({ size, variant: 'label', tone, checked, state })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks.slice(1)) for (const c of short) out.push({ ...c, ...look })
+      for (const brand of BRANDS.slice(1))
+        for (const mode of MODES)
+          for (const checked of [false, true])
+            out.push({
+              size: 'md',
+              variant: 'label',
+              tone: 'accent',
+              checked,
+              state: 'focus-visible',
+              theme: 'default',
+              mode,
+              brand,
+            })
+      return out
+    },
+  },
   'page-title': {
     contract: 'packages/ui-foundation/contracts/components/page-title.json',
     markup({ display, collapsed, first, back }) {

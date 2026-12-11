@@ -318,11 +318,11 @@ export const RightToLeft: Story = {
     /* Segments that resize after mount (a web font settling) keep the
        selection in view: grow the labels, then put them back. */
     const control = track.closest<HTMLElement>('[data-slot="segmented-control"]')
-    control?.style.setProperty('--segment-font-size', '1.25rem')
+    control?.style.setProperty('--segmented-control-font-size', '1.25rem')
     await frame()
     await frame()
     expectSelectedInView(canvasElement, 'After the segments grow')
-    control?.style.removeProperty('--segment-font-size')
+    control?.style.removeProperty('--segmented-control-font-size')
     await frame()
     await frame()
     expectSelectedInView(canvasElement, 'After the segments shrink back')
