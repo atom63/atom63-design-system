@@ -5251,7 +5251,7 @@ export const selectContract: {
     defaultSize: "md";
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["select-trigger", "select-value", "select-icon", "select-positioner", "select-popup", "select-surface", "select-list", "select-scroll-up-arrow", "select-scroll-down-arrow", "select-item", "select-item-indicator", "select-item-text", "select-group", "select-group-label", "select-separator"];
-    states: readonly ["closed", "open", "placeholder", "focus-visible", "disabled", "highlighted-item", "selected-item", "disabled-item", "invalid"];
+    states: readonly ["closed", "hover", "open", "placeholder", "focus-visible", "disabled", "highlighted-item", "selected-item", "disabled-item", "invalid"];
     tokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.height", "field.paddingInline", "field.fontSize", "field.iconSize", "field.gap"];
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
@@ -5278,7 +5278,7 @@ export const selectSlots: readonly ["select-trigger", "select-value", "select-ic
 export type SelectState = (typeof selectStates)[number];
 
 // @public (undocumented)
-export const selectStates: readonly ["closed", "open", "placeholder", "focus-visible", "disabled", "highlighted-item", "selected-item", "disabled-item", "invalid"];
+export const selectStates: readonly ["closed", "hover", "open", "placeholder", "focus-visible", "disabled", "highlighted-item", "selected-item", "disabled-item", "invalid"];
 
 // @public (undocumented)
 export type SelectTokenSlot = (typeof selectTokenSlots)[number];

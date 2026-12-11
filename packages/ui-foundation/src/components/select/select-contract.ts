@@ -7,6 +7,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 export const selectSizes = ['sm', 'md', 'lg'] as const
 export const selectStates = [
   'closed',
+  'hover',
   'open',
   'placeholder',
   'focus-visible',

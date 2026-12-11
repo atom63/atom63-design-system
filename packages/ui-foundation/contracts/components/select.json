@@ -6,6 +6,7 @@
     "sizes": ["sm", "md", "lg"],
     "states": [
       "closed",
+      "hover",
       "open",
       "placeholder",
       "focus-visible",

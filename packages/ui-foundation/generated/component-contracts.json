@@ -2908,6 +2908,7 @@
       ],
       "states": [
         "closed",
+        "hover",
         "open",
         "placeholder",
         "focus-visible",

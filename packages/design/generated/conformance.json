@@ -697,6 +697,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/select.browser.test.ts › Select golden cells match Chromium"
+        },
         "outcomes": {
           "current-selection-remains-visible": "tested",
           "activation-reveals-available-options": "tested",
@@ -710,6 +714,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "current-selection-remains-visible": "untested",
           "activation-reveals-available-options": "untested",
