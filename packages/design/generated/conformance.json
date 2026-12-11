@@ -332,6 +332,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-message.browser.test.ts › ChatMessage golden cells match Chromium"
+        },
         "outcomes": {
           "role-sets-side-and-appearance": "tested",
           "optional-parts-render-only-when-given": "tested",
@@ -343,6 +347,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "role-sets-side-and-appearance": "untested",
           "optional-parts-render-only-when-given": "untested",
