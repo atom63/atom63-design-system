@@ -221,6 +221,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/calendar.browser.test.ts › Calendar golden cells match Chromium"
+        },
         "outcomes": {
           "selection-updates-to-an-allowed-date": "tested",
           "disabled-date-prevents-selection": "tested",
@@ -233,6 +237,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "selection-updates-to-an-allowed-date": "untested",
           "disabled-date-prevents-selection": "untested",

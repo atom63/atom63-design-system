@@ -172,7 +172,7 @@
   "raw-mix-weight | packages/ui-react/src/components/button/button.css | text-shadow: color-mix 64%": 1,
   "raw-mix-weight | packages/ui-react/src/components/calendar/calendar.css | background-color: color-mix 30%": 1,
   "raw-mix-weight | packages/ui-react/src/components/calendar/calendar.css | color: color-mix 72%": 1,
-  "raw-mix-weight | packages/ui-react/src/components/calendar/calendar.css | outline: color-mix 50%": 1,
+  "raw-mix-weight | packages/ui-react/src/components/calendar/calendar.css | outline-color: color-mix 50%": 1,
   "raw-mix-weight | packages/ui-react/src/components/card/card.css | --card-lift-shadow: color-mix 22%": 1,
   "raw-mix-weight | packages/ui-react/src/components/card/card.css | background-color: color-mix 50%": 2,
   "raw-mix-weight | packages/ui-react/src/components/card/card.css | background-image: color-mix 25%": 1,

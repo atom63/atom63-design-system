@@ -63,8 +63,14 @@ const axesOverlap = (a, b) =>
     return !left.length || !right.length || left.some(value => right.includes(value))
   })
 
-/** Problems with one component's spec, in the light of everything it is bound to. */
-export function componentProblems(name, { tokens, check = validator(), spec, contract } = {}) {
+/**
+ * Problems with one component's spec, in the light of everything it is bound to. `unbound` reads
+ * the component as if no recipe binding drew it (its own hand-written stylesheet decides).
+ */
+export function componentProblems(
+  name,
+  { tokens, check = validator(), spec, contract, unbound = false } = {}
+) {
   const file = specFile(name)
   spec ??= readJson(file)
   if (!check(spec))
@@ -81,7 +87,9 @@ export function componentProblems(name, { tokens, check = validator(), spec, con
   }
   contract ??= readJson(contractFile(name))
   const recipe = existsSync(path.join(root, recipeFile(name))) ? readJson(recipeFile(name)) : null
-  const bindingFile = recipeBindings.find(b => readJson(b).recipe === recipeFile(name))
+  const bindingFile = unbound
+    ? undefined
+    : recipeBindings.find(b => readJson(b).recipe === recipeFile(name))
   const binding = bindingFile ? readJson(bindingFile) : null
   const stylesheet = binding
     ? readFileSync(path.join(root, path.dirname(bindingFile), binding.output), 'utf8')

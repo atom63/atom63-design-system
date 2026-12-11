@@ -941,6 +941,103 @@ const COMPONENTS = {
       return out
     },
   },
+  calendar: {
+    contract: 'packages/ui-foundation/contracts/components/calendar.json',
+    markup({ marks, on, navDisabled }) {
+      const t = part => (part === on ? 'data-compare-target=""' : '')
+      const chevron =
+        '<svg class="a63-Calendar-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4"/></svg>'
+      const classes = ['a63-Calendar-day']
+      for (const mark of marks) {
+        if (mark === 'today') classes.push('a63-Calendar-today')
+        if (mark === 'outside') classes.push('a63-Calendar-outside')
+        if (mark.startsWith('range-')) classes.push(mark)
+      }
+      const attrs = [
+        marks.includes('selected') ? 'data-selected="true"' : '',
+        marks.includes('disabled') ? 'data-disabled="true"' : '',
+      ].join(' ')
+      return `<div class="a63-Calendar" data-slot="calendar"><div class="a63-Calendar-months"><nav class="a63-Calendar-nav"><button type="button" class="a63-Calendar-nav-button" aria-label="Previous" ${navDisabled ? 'disabled' : ''} ${t('nav')}>${chevron}</button><button type="button" class="a63-Calendar-nav-button" aria-label="Next">${chevron}</button></nav><div class="a63-Calendar-month"><div class="a63-Calendar-month-caption"><span class="a63-Calendar-caption-label">December 2026</span><span class="a63-Calendar-dropdowns"><span class="a63-Calendar-dropdown-root"><select class="a63-Calendar-dropdown" aria-label="Month" ${t('dropdown')}><option>December</option></select><span>Dec</span>${chevron}</span></span></div><table class="a63-Calendar-month-grid"><thead><tr><th class="a63-Calendar-weekday">Fr</th><th class="a63-Calendar-week-number">49</th></tr></thead><tbody><tr><td class="${classes.join(' ')}" ${attrs}><button type="button" class="a63-Calendar-day-button" ${t('day')}>11</button></td></tr></tbody></table></div></div></div>`
+    },
+    parts: [
+      ['.a63-Calendar', null],
+      ['.a63-Calendar-months', null],
+      ['.a63-Calendar-month-caption', null],
+      ['.a63-Calendar-caption-label', null],
+      ['.a63-Calendar-nav', null],
+      ['.a63-Calendar-nav-button', null],
+      ['.a63-Calendar-chevron', null],
+      ['.a63-Calendar-dropdowns', null],
+      ['.a63-Calendar-dropdown-root', null],
+      ['.a63-Calendar-dropdown', null],
+      ['.a63-Calendar-weekday', null],
+      ['.a63-Calendar-week-number', null],
+      ['.a63-Calendar-day', null],
+      ['.a63-Calendar-day-button', null],
+      ['.a63-Calendar-day-button', '::after'],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: a date in every set of modifiers rdp combines, at rest, hovered and
+     * focused; the nav buttons enabled and disabled, hovered and focused; the dropdown focused.
+     * In every other look: the same dates at rest and hovered, and the nav and dropdown focused.
+     */
+    cases() {
+      const sets = [
+        [],
+        ['today'],
+        ['selected'],
+        ['today', 'selected'],
+        ['outside'],
+        ['outside', 'selected'],
+        ['disabled'],
+        ['today', 'disabled'],
+        ['outside', 'disabled'],
+        ['selected', 'range-start'],
+        ['selected', 'range-start', 'range-end'],
+        ['selected', 'range-middle'],
+        ['today', 'selected', 'range-middle'],
+        ['selected', 'range-end'],
+        ['today', 'selected', 'range-end'],
+      ]
+      const full = []
+      for (const marks of sets)
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          full.push({ marks, on: 'day', state })
+      for (const navDisabled of [false, true])
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          full.push({ marks: [], on: 'nav', navDisabled, state })
+      full.push({ marks: [], on: 'dropdown', state: 'focus-visible' })
+      full.push({
+        marks: ['today', 'selected'],
+        on: 'day',
+        state: 'hover',
+        media: 'reduced-motion',
+      })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const marks of sets)
+            for (const state of ['rest', 'hover'])
+              out.push({ marks, on: 'day', state, theme, mode, brand: 'blue' })
+          out.push({ marks: [], on: 'nav', state: 'focus-visible', theme, mode, brand: 'blue' })
+          out.push({
+            marks: [],
+            on: 'dropdown',
+            state: 'focus-visible',
+            theme,
+            mode,
+            brand: 'blue',
+          })
+        }
+      return out
+    },
+  },
   card: {
     contract: 'packages/ui-foundation/contracts/components/card.json',
     markup({
