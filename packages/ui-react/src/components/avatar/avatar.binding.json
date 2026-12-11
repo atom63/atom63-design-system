@@ -1,0 +1,29 @@
+{
+  "$comment": "How the web renderer draws Avatar's recipe (packages/design/components/avatar/recipe.json): the root class, each part's selector (the ring and the edge are the frame's ::before and ::after, a glyph is the svg in its part, the group and its count stand outside the frame), the attribute of each axis (ring and hue are unset unless asked), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write avatar.css.",
+  "recipe": "packages/design/components/avatar/recipe.json",
+  "native": "avatar.native.css",
+  "output": "avatar.css",
+  "root": ".a63-Avatar",
+  "slotPrefix": "--avatar-",
+  "parts": {
+    "root": "",
+    "ring": "::before",
+    "edge": "::after",
+    "image": " .a63-Avatar-image",
+    "fallback": " .a63-Avatar-fallback",
+    "fallback-glyph": { "in": "fallback", "selector": " > svg" },
+    "badge": " .a63-Avatar-badge",
+    "badge-glyph": { "in": "badge", "selector": " > svg" },
+    "group": { "at": ".a63-Avatar-group" },
+    "group-face": { "in": "group", "selector": " > [data-slot='avatar']" },
+    "group-count": { "in": "group", "selector": " .a63-Avatar-group-count" },
+    "group-count-glyph": { "in": "group-count", "selector": " > svg" }
+  },
+  "axes": {
+    "size": "data-size",
+    "shape": "data-shape",
+    "ring": "data-ring",
+    "hue": "data-hue"
+  },
+  "states": {}
+}

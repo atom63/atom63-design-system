@@ -92,6 +92,11 @@ function slotValue(
     probe.style.rotate = `var(${prefix}${name})`
     return getComputedStyle(probe).rotate
   }
+  if (unit === '%') {
+    // A corner radius keeps a percentage as computed, where a margin resolves it to pixels.
+    probe.style.borderTopLeftRadius = `var(${prefix}${name})`
+    return getComputedStyle(probe).borderTopLeftRadius
+  }
   if (unit === undefined) return null // A keyword slot has no single property to read it through.
   probe.style.marginLeft =
     unit === '' ? `calc(var(${prefix}${name}) * 1px)` : `var(${prefix}${name})`

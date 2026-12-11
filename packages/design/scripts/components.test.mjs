@@ -126,9 +126,18 @@ test('without a recipe binding, the component stylesheet decides none and deferr
     problemsOfSpec('card', spec => (spec.motion = 'none')),
     'motion is "none", but packages/ui-react/src/components/card/card.css animates'
   )
+  // Toaster's stylesheet does not animate (Sonner does); without the motion its contract
+  // describes, a deferred motion has nothing to defer.
+  const contract = JSON.parse(
+    readFileSync(
+      path.join(root, 'packages/ui-foundation/contracts/components/toaster.json'),
+      'utf8'
+    )
+  )
+  delete contract.crossRenderer.motion
   reports(
-    problemsOfSpec('avatar', spec => (spec.motion = 'deferred')),
-    'motion is "deferred", but packages/ui-react/src/components/avatar/avatar.css does not animate'
+    componentProblems('toaster', { spec: specOf('toaster'), tokens, contract }),
+    'motion is "deferred", but packages/ui-react/src/components/toaster/toaster.css does not animate'
   )
 })
 

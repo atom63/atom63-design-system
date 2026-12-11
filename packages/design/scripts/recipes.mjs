@@ -104,7 +104,14 @@ export function recipeProblems(recipe, file) {
       problems.push(
         `${file}: axis "${axis}" has no ${contractList(axis, recipe)} list in its contract`
       )
-    if (axisDefault(recipe, defaults, axis) === undefined)
+    if (recipe.optionalAxes?.includes(axis)) {
+      if (!recipe.axes.includes(axis))
+        problems.push(`${file}: optional axis "${axis}" is not one of the recipe's axes`)
+      if (axisDefault(recipe, defaults, axis) !== undefined)
+        problems.push(
+          `${file}: optional axis "${axis}" has a default; an unset axis is its default`
+        )
+    } else if (axisDefault(recipe, defaults, axis) === undefined)
       problems.push(
         `${file}: axis "${axis}" has no ${contractDefault(axis)} in its contract or default in axisDefaults`
       )

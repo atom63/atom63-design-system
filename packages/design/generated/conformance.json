@@ -129,6 +129,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/avatar.browser.test.ts › Avatar golden cells match Chromium"
+        },
         "outcomes": {
           "accessible-name-is-preserved": "tested",
           "fallback-preserves-identity": "tested",
@@ -139,6 +143,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "accessible-name-is-preserved": "untested",
           "fallback-preserves-identity": "untested",

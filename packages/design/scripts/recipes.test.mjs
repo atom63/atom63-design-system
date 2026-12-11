@@ -292,3 +292,18 @@ test('a rule on a part inside another takes the state entry of the part it sits 
     /state "current" is drawn on no part a rule on "dots" can test/
   )
 })
+
+test('an optional axis has no default: unset is its default, and one with a default is a problem', () => {
+  const avatar = JSON.parse(
+    readFileSync(path.join(root, 'packages/design/components/avatar/recipe.json'), 'utf8')
+  )
+  assert.deepEqual(recipeProblems(avatar, 'avatar'), [])
+  const required = { ...avatar, optionalAxes: ['hue'] }
+  assert.ok(
+    recipeProblems(required, 'avatar').some(p => p.includes('axis "ring" has no defaultRing'))
+  )
+  const defaulted = { ...avatar, optionalAxes: ['ring', 'hue', 'size'] }
+  assert.ok(
+    recipeProblems(defaulted, 'avatar').some(p => p.includes('optional axis "size" has a default'))
+  )
+})

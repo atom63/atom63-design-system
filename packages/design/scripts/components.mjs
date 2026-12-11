@@ -64,7 +64,7 @@ const axesOverlap = (a, b) =>
   })
 
 /** Problems with one component's spec, in the light of everything it is bound to. */
-export function componentProblems(name, { tokens, check = validator(), spec } = {}) {
+export function componentProblems(name, { tokens, check = validator(), spec, contract } = {}) {
   const file = specFile(name)
   spec ??= readJson(file)
   if (!check(spec))
@@ -79,7 +79,7 @@ export function componentProblems(name, { tokens, check = validator(), spec } = 
     at(`has no contract at ${contractFile(name)}`)
     return problems
   }
-  const contract = readJson(contractFile(name))
+  contract ??= readJson(contractFile(name))
   const recipe = existsSync(path.join(root, recipeFile(name))) ? readJson(recipeFile(name)) : null
   const bindingFile = recipeBindings.find(b => readJson(b).recipe === recipeFile(name))
   const binding = bindingFile ? readJson(bindingFile) : null

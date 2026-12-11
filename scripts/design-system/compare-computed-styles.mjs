@@ -941,6 +941,72 @@ const COMPONENTS = {
       return out
     },
   },
+  avatar: {
+    contract: 'packages/ui-foundation/contracts/components/avatar.json',
+    markup({ size, shape, ring, hue, image, groupSize }) {
+      const glyph =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>'
+      const attrs = [
+        'class="a63-Avatar"',
+        'data-slot="avatar"',
+        `data-size="${size}"`,
+        `data-shape="${shape}"`,
+        ring ? `data-ring="${ring}"` : '',
+        hue ? `data-hue="${hue}"` : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const face = image
+        ? '<img class="a63-Avatar-image" data-slot="avatar-image" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">'
+        : '<span class="a63-Avatar-fallback" data-slot="avatar-fallback">YZ</span>'
+      const badge = `<span class="a63-Avatar-badge" data-slot="avatar-badge">${glyph}<span class="a63-Avatar-sr-only">Online</span></span>`
+      const icon = `<span ${attrs}><span class="a63-Avatar-fallback" data-slot="avatar-fallback">${glyph}</span></span>`
+      const sized = groupSize ? ` data-size="${groupSize}"` : ''
+      return `<div><span ${attrs} data-compare-target="">${face}${badge}</span>${icon}<div class="a63-Avatar-group" data-slot="avatar-group"><span class="a63-Avatar" data-slot="avatar"${sized}><span class="a63-Avatar-fallback" data-slot="avatar-fallback">AB</span></span><div class="a63-Avatar-group-count" data-slot="avatar-group-count">+3</div><div class="a63-Avatar-group-count" data-slot="avatar-group-count">${glyph}</div></div></div>`
+    },
+    parts: [
+      ['[data-compare-target]', null],
+      ['[data-compare-target]', '::before'],
+      ['[data-compare-target]', '::after'],
+      ['[data-compare-target] .a63-Avatar-fallback', null],
+      ['[data-compare-target] .a63-Avatar-image', null],
+      ['[data-compare-target] .a63-Avatar-badge', null],
+      ['[data-compare-target] .a63-Avatar-badge svg', null],
+      ['[data-compare-target] + .a63-Avatar .a63-Avatar-fallback svg', null],
+      ['.a63-Avatar-group > .a63-Avatar', null],
+      ['.a63-Avatar-group-count', null],
+      ['.a63-Avatar-group-count:last-child svg', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {},
+    /** Every size and shape, every ring and hue, a picture, and a group beside each size; in every look; under forced colours. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes.values)
+        for (const shape of lists.shapes) {
+          list.push({ size, shape, state: 'rest' })
+          list.push({ size, shape, image: true, state: 'rest' })
+          list.push({ size, shape, groupSize: size, state: 'rest' })
+          for (const ring of lists.rings) list.push({ size, shape, ring, state: 'rest' })
+        }
+      for (const hue of lists.hues) list.push({ size: 'md', shape: 'circle', hue, state: 'rest' })
+      list.push({ size: 'xs', shape: 'square', hue: 'blue', ring: 'unseen', state: 'rest' })
+      const out = []
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      out.push({
+        size: 'md',
+        shape: 'circle',
+        ring: 'seen',
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
   carousel: {
     contract: 'packages/ui-foundation/contracts/components/carousel.json',
     markup({ shape, tone, orientation, on, state, current, cursor }) {
