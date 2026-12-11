@@ -13,7 +13,9 @@ if (!verifyMotion({ motion: { ease: EASE_OUT, seconds: 0.8 } }).some(f => f.incl
 // The filtergraph file option follows the ffmpeg build: the old option where it exists, `-/filter_complex` where not.
 if (filterFileOption('-filter_complex_script <filename>  deprecated') !== '-filter_complex_script')
   failures.push('filterFileOption dropped -filter_complex_script on an ffmpeg that has it')
-if (filterFileOption('-filter_complex <graph>  create a complex filtergraph') !== '-/filter_complex')
+if (
+  filterFileOption('-filter_complex <graph>  create a complex filtergraph') !== '-/filter_complex'
+)
   failures.push('filterFileOption kept -filter_complex_script on an ffmpeg without it')
 if (failures.length) {
   console.error(failures.map(f => `✗ ${f}`).join('\n'))
