@@ -202,7 +202,7 @@
       "directory": "packages/ui-foundation",
       "manifestPath": "packages/ui-foundation/package.json",
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.25",
+      "version": "0.2.0-beta.26",
       "private": false,
       "exports": {
         ".": {
@@ -231,7 +231,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.41",
+      "version": "0.2.0-beta.42",
       "private": false,
       "exports": {
         ".": {
@@ -835,7 +835,7 @@
       "directory": "packages/demo-recorder",
       "manifestPath": "packages/demo-recorder/package.json",
       "name": "@atom63/demo-recorder",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "private": false,
       "exports": {
         ".": "./src/index.ts",
