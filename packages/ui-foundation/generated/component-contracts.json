@@ -16,7 +16,7 @@
         "accordion-content",
         "accordion-content-inner"
       ],
-      "states": ["closed", "open", "focus-visible", "disabled"],
+      "states": ["closed", "hover", "open", "focus-visible", "disabled"],
       "stateAliases": { "focusVisible": "focus-visible" },
       "tokenSlots": [],
       "visualArchetypes": ["surface", "trigger"],

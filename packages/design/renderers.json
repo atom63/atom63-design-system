@@ -59,6 +59,10 @@
           "file": "packages/styles/src/recipe-cells/alert.browser.test.ts",
           "name": "Alert golden cells match Chromium"
         },
+        "accordion": {
+          "file": "packages/styles/src/recipe-cells/accordion.browser.test.ts",
+          "name": "Accordion golden cells match Chromium"
+        },
         "field": {
           "file": "packages/styles/src/recipe-cells/field.browser.test.ts",
           "name": "Field golden cells match Chromium"

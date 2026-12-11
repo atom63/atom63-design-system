@@ -5,6 +5,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/accordion.browser.test.ts › Accordion golden cells match Chromium"
+        },
         "outcomes": {
           "activation-toggles-associated-content-visibility": "tested",
           "expanded-state-matches-content-visibility": "tested",
@@ -17,6 +21,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "activation-toggles-associated-content-visibility": "untested",
           "expanded-state-matches-content-visibility": "untested",

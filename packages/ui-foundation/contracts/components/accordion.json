@@ -5,7 +5,7 @@
   "lists": {
     "iconVariants": ["chevron", "plus-minus"],
     "states": {
-      "values": ["closed", "open", "focus-visible", "disabled"],
+      "values": ["closed", "hover", "open", "focus-visible", "disabled"],
       "deprecatedAliases": {
         "focusVisible": "focus-visible"
       }

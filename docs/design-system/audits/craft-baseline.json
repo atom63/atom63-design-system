@@ -142,7 +142,7 @@
   "raw-mix-weight | packages/mdx/src/styles/base.css | box-shadow: color-mix 12%": 1,
   "raw-mix-weight | packages/mdx/src/styles/base.css | color: color-mix 70%": 1,
   "raw-mix-weight | packages/mdx/src/styles/base.css | text-decoration-color: color-mix 70%": 1,
-  "raw-mix-weight | packages/ui-react/src/components/accordion/accordion.css | border-bottom: color-mix 70%": 1,
+  "raw-mix-weight | packages/ui-react/src/components/accordion/accordion.css | border-bottom-color: color-mix 70%": 1,
   "raw-mix-weight | packages/ui-react/src/components/alert-dialog/alert-dialog.css | background: color-mix 72%": 1,
   "raw-mix-weight | packages/ui-react/src/components/alert-dialog/alert-dialog.css | background: color-mix 8%": 1,
   "raw-mix-weight | packages/ui-react/src/components/alert-dialog/alert-dialog.css | border: color-mix 32%": 1,

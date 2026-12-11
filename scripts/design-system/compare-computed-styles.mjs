@@ -671,6 +671,64 @@ const COMPONENTS = {
       return out
     },
   },
+  accordion: {
+    contract: 'packages/ui-foundation/contracts/components/accordion.json',
+    markup({ icon, open, disabled }) {
+      const glyph =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+      const indicator =
+        icon === 'chevron'
+          ? `<span class="a63-Accordion-indicator" data-slot="accordion-indicator"><span class="a63-Accordion-indicator-chevron">${glyph}</span></span>`
+          : `<span class="a63-Accordion-indicator" data-slot="accordion-indicator"><span class="a63-Accordion-indicator-plus">${glyph}</span><span class="a63-Accordion-indicator-minus">${glyph}</span></span>`
+      const item = (label, on, off) =>
+        `<div class="a63-Accordion-item" data-slot="accordion-item" ${on ? 'data-open=""' : ''}><h3 class="a63-Accordion-header"><button type="button" class="a63-Accordion-trigger" data-slot="accordion-trigger" data-icon="${icon}" ${on ? 'data-panel-open=""' : ''} ${off ? 'data-disabled="" disabled' : ''}>${label}${indicator}</button></h3>${on ? `<div class="a63-Accordion-panel" data-slot="accordion-content" data-open="" style="--accordion-panel-height: 40px"><div class="a63-Accordion-content-inner" data-slot="accordion-content-inner">Body text.</div></div>` : ''}</div>`
+      return `<div class="a63-Accordion" data-slot="accordion">${item('Shipping', open, disabled)}${item('Returns', !open, false)}${item('Warranty', false, false)}</div>`
+    },
+    parts: [
+      ['.a63-Accordion', null],
+      ['.a63-Accordion-item', null],
+      ['.a63-Accordion-item:last-child', null],
+      ['.a63-Accordion-trigger', null],
+      ['.a63-Accordion-indicator', null],
+      ['.a63-Accordion-indicator svg', null],
+      ['.a63-Accordion-indicator > span', null],
+      ['.a63-Accordion-panel', null],
+      ['.a63-Accordion-content-inner', null],
+    ],
+    target: '.a63-Accordion-trigger',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Each indicator with the first section open and closed, in every state; disabled; under forced colours and reduced motion; in every look. */
+    cases(lists) {
+      const list = []
+      for (const icon of lists.iconVariants)
+        for (const open of [false, true]) {
+          for (const state of ['rest', 'hover', 'focus-visible']) list.push({ icon, open, state })
+          list.push({ icon, open, disabled: true, state: 'rest' })
+        }
+      const out = []
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      out.push({
+        icon: 'chevron',
+        open: true,
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      out.push({
+        icon: 'chevron',
+        open: true,
+        state: 'hover',
+        media: 'reduced-motion',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
   alert: {
     contract: 'packages/ui-foundation/contracts/components/alert.json',
     markup({ variant, icon, action }) {

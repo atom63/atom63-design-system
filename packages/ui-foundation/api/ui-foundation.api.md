@@ -147,7 +147,7 @@ export const accordionContract: {
     defaultIconVariant: "chevron";
     iconVariants: readonly ["chevron", "plus-minus"];
     slots: readonly ["accordion", "accordion-item", "accordion-trigger", "accordion-indicator", "accordion-content", "accordion-content-inner"];
-    states: readonly ["closed", "open", "focus-visible", "disabled"];
+    states: readonly ["closed", "hover", "open", "focus-visible", "disabled"];
     visualArchetypes: readonly ["surface", "trigger"];
 };
 
@@ -178,7 +178,7 @@ export const accordionStateAliases: {
 };
 
 // @public (undocumented)
-export const accordionStates: readonly ["closed", "open", "focus-visible", "disabled"];
+export const accordionStates: readonly ["closed", "hover", "open", "focus-visible", "disabled"];
 
 // @public (undocumented)
 export type AccordionVisualArchetype = (typeof accordionVisualArchetypes)[number];
