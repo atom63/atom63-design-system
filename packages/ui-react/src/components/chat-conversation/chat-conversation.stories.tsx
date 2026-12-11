@@ -69,7 +69,7 @@ const history = [
 /* A full chat column: the transcript scrolls, starting at the newest turn, and
    the composer stays under it. Scroll up and the jump-to-latest button rises in
    above the bottom edge; press it to return. */
-export const Panel: Story = {
+export const Playground: Story = {
   render: () => (
     <Column>
       <ChatConversation>
