@@ -1,0 +1,12 @@
+/*
+ * ChatSuggestions recipe — the ACTION archetype, drawn by Button (outline,
+ * round, sm). The row wraps with the item step between pills, so keep each
+ * prompt short enough for one line in the narrowest column it sits in.
+ */
+
+.a63-ChatSuggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a63-spacing-item);
+  min-width: 0;
+}

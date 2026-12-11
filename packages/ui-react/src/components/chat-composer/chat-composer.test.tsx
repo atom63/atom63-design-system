@@ -151,4 +151,22 @@ describe('ChatComposer layout', () => {
     expect(onSubmit).not.toHaveBeenCalled()
     expect(field).toHaveAttribute('enterkeyhint', 'enter')
   })
+
+  it('stops a streaming reply on Escape', () => {
+    const onStop = vi.fn()
+    render(<ChatComposer onStop={onStop} status="streaming" />)
+    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Escape' })
+    expect(onStop).toHaveBeenCalledTimes(1)
+  })
+
+  it('brings back the recall value on Up arrow in an empty field only', () => {
+    render(<ChatComposer recallValue="Last question" />)
+    const field = screen.getByRole('textbox')
+    fireEvent.keyDown(field, { key: 'ArrowUp' })
+    expect(field).toHaveValue('Last question')
+
+    fireEvent.change(field, { target: { value: 'Draft' } })
+    fireEvent.keyDown(field, { key: 'ArrowUp' })
+    expect(field).toHaveValue('Draft')
+  })
 })
