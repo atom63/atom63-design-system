@@ -1,5 +1,39 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.42
+
+### Patch Changes
+
+- [#689](https://github.com/atom63/atom63-design-system/pull/689) [`427703c`](https://github.com/atom63/atom63-design-system/commit/427703cade9e2c206064323a79ef1646b02a9803) Thanks [@atom63](https://github.com/atom63)! - Badge's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same: no computed-style difference across every variant, size and state in every look.
+
+- [#689](https://github.com/atom63/atom63-design-system/pull/689) [`427703c`](https://github.com/atom63/atom63-design-system/commit/427703cade9e2c206064323a79ef1646b02a9803) Thanks [@atom63](https://github.com/atom63)! - DestinationLink's and Amount's stylesheets are now generated from their recipes in `packages/design` (ADR 0010). They draw the same: no computed-style difference in every variant, tone, size, fraction placement and state, in every look. DestinationLink's contract now lists the `hover` state its recipe draws (`destinationLinkStates` is `rest`, `hover`, `focus-visible`).
+
+- [#695](https://github.com/atom63/atom63-design-system/pull/695) [`1bc343b`](https://github.com/atom63/atom63-design-system/commit/1bc343b2b267da26158d799a23ea82e665435539) Thanks [@atom63](https://github.com/atom63)! - Empty's and Alert's stylesheets are now generated from their recipes in `packages/design` (ADR 0010). Their translucent fills now mix with `transparent` in oklab instead of oklch. Chromium dropped the hue of a nested mix in oklch and painted it with hue 0, which gave a faint red cast. Where the fill came out reddish, it now keeps the surface's own hue: Empty's block in the aqua and terminal-dark themes, and Alert's hovered action in terminal dark. Nothing else draws differently.
+
+- [#700](https://github.com/atom63/atom63-design-system/pull/700) [`8a2f09b`](https://github.com/atom63/atom63-design-system/commit/8a2f09b2e3870bd7c43d765dca9c5c276d8f1306) Thanks [@atom63](https://github.com/atom63)! - Field's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same as before.
+
+- [#693](https://github.com/atom63/atom63-design-system/pull/693) [`63b8c02`](https://github.com/atom63/atom63-design-system/commit/63b8c02a6b50cf3268f5188ffabb5f809149687c) Thanks [@atom63](https://github.com/atom63)! - Message's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same: no computed-style difference across every direction and position in every look.
+
+- [#691](https://github.com/atom63/atom63-design-system/pull/691) [`38c2699`](https://github.com/atom63/atom63-design-system/commit/38c26999af51bf94306c7789177193784c1f0ace) Thanks [@atom63](https://github.com/atom63)! - PageTitle's, LoadMoreTrigger's and TabBar's stylesheets are now generated from their recipes in `packages/design` (ADR 0010). They draw the same: no computed-style difference in every display, variant, tone and state, in every look. LoadMoreTrigger's accent custom property is now `--load-more-trigger-accent` (was `--load-more-accent`), and its colour follows the row's `data-state`.
+
+- [#689](https://github.com/atom63/atom63-design-system/pull/689) [`427703c`](https://github.com/atom63/atom63-design-system/commit/427703cade9e2c206064323a79ef1646b02a9803) Thanks [@atom63](https://github.com/atom63)! - Progress's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same: no computed-style difference in every tone, value tone and state, under reduced motion and forced colours, in every look.
+
+- [#694](https://github.com/atom63/atom63-design-system/pull/694) [`50b6232`](https://github.com/atom63/atom63-design-system/commit/50b62326f267f0d835aae0cd92ab30f326da147e) Thanks [@atom63](https://github.com/atom63)! - SegmentedControl's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It looks the same in every size, variant, tone and state in every look, with one fix: under forced colours, a hovered selected segment now keeps the system selection text colour on its plate. Before, its text turned to the hover colour. The private custom properties `--segment-*` are now `--segmented-control-*`. The plate's measured `--segment-indicator-*` keep their names.
+
+- [#705](https://github.com/atom63/atom63-design-system/pull/705) [`e6ed6cb`](https://github.com/atom63/atom63-design-system/commit/e6ed6cbe9e54fd78a6fee21842d6324b217ae353) Thanks [@atom63](https://github.com/atom63)! - Select's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same as before. Select's contract now lists `hover` among its states, as Input's does: the trigger's border strengthens under a pointer.
+
+- [#688](https://github.com/atom63/atom63-design-system/pull/688) [`b42db6f`](https://github.com/atom63/atom63-design-system/commit/b42db6fd45eb5ab82928a1d7568c6dc316e0f86d) Thanks [@atom63](https://github.com/atom63)! - Slider's and Skeleton's stylesheets are now generated from their recipes in `packages/design` (ADR 0010, Phase 4): `slider.css` and `skeleton.css` are printed from `components/<name>/recipe.json`, the web binding `<name>.binding.json` and the native structure `<name>.native.css`. Computed styles are unchanged for every tone, orientation, shape and state, and for the appearance panel's colour sliders.
+
+- [#692](https://github.com/atom63/atom63-design-system/pull/692) [`4c60a27`](https://github.com/atom63/atom63-design-system/commit/4c60a27d6a2257b979c33b37aea5f5af5d013690) Thanks [@atom63](https://github.com/atom63)! - Steps' stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same: no computed-style difference in every variant and tone, for done, current and to-do steps, under forced colours, in every look.
+
+- [#703](https://github.com/atom63/atom63-design-system/pull/703) [`0c1b737`](https://github.com/atom63/atom63-design-system/commit/0c1b7379a936457cb754b15da01a1983d26b9cd7) Thanks [@atom63](https://github.com/atom63)! - Tabs' stylesheet is now generated from its recipe in `packages/design` (ADR 0010). The hover fill of an attached tab now mixes the panel and muted surfaces in oklab instead of oklch. Chromium dropped the hue of that mix where both surfaces are near grey and painted it with hue 0, a faint red cast in the aqua theme and in terminal dark; it now keeps the surfaces' own hue. Nothing else draws differently.
+
+- [#706](https://github.com/atom63/atom63-design-system/pull/706) [`44c86a5`](https://github.com/atom63/atom63-design-system/commit/44c86a51731a345f3238dc2d5a460725f0af5439) Thanks [@atom63](https://github.com/atom63)! - Toaster: on a default toast with buttons, the first text line and the icon centre on the action, so a one-line toast's text no longer sits above the button. An action whose label needs more than 40% of the row wraps below the text at the end edge, and a cancel with an action always sits below the text as one row.
+
+- [#707](https://github.com/atom63/atom63-design-system/pull/707) [`de29c48`](https://github.com/atom63/atom63-design-system/commit/de29c487b59f6ac0c013429bda6b1f8e469404d3) Thanks [@atom63](https://github.com/atom63)! - Toaster: a default toast paints its description, cancel button and close button from tokens (`--a63-text-secondary`, `--a63-surface-muted`, the toast's own fill and text), so they stay legible in dark mode when the host has no `theme` prop.
+- Updated dependencies [[`427703c`](https://github.com/atom63/atom63-design-system/commit/427703cade9e2c206064323a79ef1646b02a9803), [`e6ed6cb`](https://github.com/atom63/atom63-design-system/commit/e6ed6cbe9e54fd78a6fee21842d6324b217ae353)]:
+  - @atom63/ui-foundation@0.2.0-beta.26
+
 ## 0.2.0-beta.41
 
 ### Patch Changes
