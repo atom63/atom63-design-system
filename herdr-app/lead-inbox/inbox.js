@@ -187,6 +187,16 @@ export function counts(inbox) {
   return { open: n("open"), waiting: n("revise") + n("sent"), closed: n("done") + n("dropped") };
 }
 
+// A repo's line in the Repos group: [warning or null, the rest]. text is inbox.md's content, null if unreadable.
+// No lead means an answer has nowhere to go, so that part is the warning.
+export function repoState(inbox, text) {
+  if (text === null) return [null, "no inbox.md yet"];
+  const { open, waiting, closed } = counts(inbox);
+  const tally = [open && `${open} need${open === 1 ? "s" : ""} you`, waiting && `${waiting} waiting`, closed && `${closed} resolved`]
+    .filter(Boolean).join(" · ") || "no cards";
+  return inbox.lead ? [null, `lead ${inbox.lead} · ${tally}`] : ["no lead yet", tally];
+}
+
 // The card's one-line gist under its title: the first sentence of its detail, else who asked.
 export function summary(card) {
   const d = card.detail.replace(/\s+/g, " ").trim();
