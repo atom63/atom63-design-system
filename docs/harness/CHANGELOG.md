@@ -4,6 +4,12 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.23 (2026-12-11)
+
+- Inbox panel follows terminals within a second. Every second it compares the live terminals and their folders with
+  the last read and reads again when they differ, so a terminal opened or closed in a repo shows in the badge, the
+  cards, Repos and the outside count at once, not at the next 15 s reload. The 15 s reload stays for everything else.
+
 ## 4.22 (2026-12-11)
 
 - Inbox panel names the lead. A live lead is shown by its session title (what the Agents list calls it), then its
