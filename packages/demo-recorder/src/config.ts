@@ -1,4 +1,5 @@
 import type { BrowserContextOptions } from 'playwright'
+import type { ComparisonScene } from './compare.ts'
 import type { Scene, UiAdapter } from './director.ts'
 import type { CameraMotion } from './motion.ts'
 
@@ -19,8 +20,8 @@ export interface StyleConfig {
 }
 
 export interface DemoConfig {
-  /** The scenes, one per feature or tool. One video each. */
-  scenes: Scene[]
+  /** The scenes, one per feature or tool, and before/after comparisons (`ComparisonScene`). One video each. */
+  scenes: (Scene | ComparisonScene)[]
   /**
    * The app to record: a URL that is already running, or a function that starts it (a Vite dev server, a static
    * server) and returns its URL. Started once per run.
