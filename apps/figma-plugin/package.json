@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:sheets": "node scripts/build-sheets.mjs",
+    "feedback": "node scripts/feedback.mjs",
     "test": "node --test \"test/*.test.mjs\""
   }
 }

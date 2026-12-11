@@ -28,7 +28,7 @@
       "directory": "packages/styles",
       "manifestPath": "packages/styles/package.json",
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.29",
+      "version": "0.1.0-beta.30",
       "private": false,
       "exports": {
         ".": "./src/index.css",
@@ -231,7 +231,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.42",
+      "version": "0.2.0-beta.43",
       "private": false,
       "exports": {
         ".": {
@@ -491,7 +491,7 @@
       "directory": "packages/mdx",
       "manifestPath": "packages/mdx/package.json",
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.33",
+      "version": "0.4.0-beta.34",
       "private": false,
       "exports": {
         ".": {
@@ -839,7 +839,7 @@
       "directory": "packages/demo-recorder",
       "manifestPath": "packages/demo-recorder/package.json",
       "name": "@atom63/demo-recorder",
-      "version": "0.1.0-beta.2",
+      "version": "0.1.0-beta.3",
       "private": false,
       "exports": {
         ".": "./src/index.ts",
