@@ -1,5 +1,13 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.27
+
+### Minor Changes
+
+- [#713](https://github.com/atom63/atom63-design-system/pull/713) [`8b12fb5`](https://github.com/atom63/atom63-design-system/commit/8b12fb50ae5c6b50d3c9a99b99d50aaba0db3a20) Thanks [@atom63](https://github.com/atom63)! - Add ChatConversation, the scrolling viewport of an assistant chat: it follows the newest turn as a reply streams in, stops following when the reader scrolls up, and then shows a jump-to-latest button. `useChatAutoScroll` gives the same behaviour to a scroll container of your own.
+
+- [#713](https://github.com/atom63/atom63-design-system/pull/713) [`8b12fb5`](https://github.com/atom63/atom63-design-system/commit/8b12fb50ae5c6b50d3c9a99b99d50aaba0db3a20) Thanks [@atom63](https://github.com/atom63)! - Add ChatSuggestions. ChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.
+
 ## 0.2.0-beta.26
 
 ### Patch Changes
