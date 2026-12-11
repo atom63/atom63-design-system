@@ -1,5 +1,27 @@
 # @atom63/demo-recorder
 
+## 0.1.0-beta.2
+
+### Minor Changes
+
+- [#709](https://github.com/atom63/atom63-design-system/pull/709) [`1278957`](https://github.com/atom63/atom63-design-system/commit/1278957aeff852fa66468d3ae9f94684e1a49297) Thanks [@atom63](https://github.com/atom63)! - Add comparison scenes: before/after videos with two panels side by side. A scene with `before` and `after`
+  setups records its one `run` script on each version of the UI and composites them on a stage with a headline
+  (plain or a mono command line), a label under each panel (a Before/After pill, or a ✕/✓ verdict) and an
+  optional code card. `mode: 'together'` plays both at once; `'sequential'` plays before, then after. Join
+  several with `--reel` as chapters. See SOP section 5.
+  
+  Every transition is eased on the `motion` token: the frame fades in while the panels rise, the sequential
+  mode's spotlight fades the side that is not playing, and the video fades back to the stage at the end, so
+  `--reel` chapters dip through it instead of cutting.
+
+### Patch Changes
+
+- [#710](https://github.com/atom63/atom63-design-system/pull/710) [`af38e1f`](https://github.com/atom63/atom63-design-system/commit/af38e1f7024d6d5b5184cd803e1d4d08d2b7b4fc) Thanks [@atom63](https://github.com/atom63)! - Encode on current ffmpeg: the filtergraph file is passed as `-/filter_complex` where ffmpeg no longer has `-filter_complex_script` (ffmpeg 9.1 here), and as `-filter_complex_script` where it does.
+
+- [#696](https://github.com/atom63/atom63-design-system/pull/696) [`f36f471`](https://github.com/atom63/atom63-design-system/commit/f36f4714045a73b1d0ae7532fd96676a7d3252c0) Thanks [@atom63](https://github.com/atom63)! - Publish `@atom63/demo-recorder` to npm on the `beta` tag, so projects install it with
+  `npm i -D --save-exact @atom63/demo-recorder@beta` and bump it to pick up changes, instead of pinning the
+  retired atom63/demo-recorder mirror by commit.
+
 ## 0.1.0-beta.1
 
 ### Minor Changes
