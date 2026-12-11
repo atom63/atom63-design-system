@@ -11,16 +11,17 @@
     "packages/cli/package.json",
     "packages/create/package.json",
     "packages/eslint-plugin/package.json",
+    "packages/demo-recorder/package.json",
     "docs/design-system/package-export-tiers.json"
   ],
   "summary": {
-    "packageCount": 10,
-    "publishableCount": 10,
+    "packageCount": 11,
+    "publishableCount": 11,
     "privateCount": 0,
-    "packagesWithExports": 9,
-    "packagesWithFilesWhitelist": 10,
-    "packagesWithPeerDependencies": 6,
-    "packagesWithPublishAccess": 10
+    "packagesWithExports": 10,
+    "packagesWithFilesWhitelist": 11,
+    "packagesWithPeerDependencies": 7,
+    "packagesWithPublishAccess": 11
   },
   "packages": [
     {
@@ -823,6 +824,33 @@
       },
       "qualityScripts": {
         "test": "node --test \"src/**/*.test.mjs\" \"test/*.test.mjs\""
+      },
+      "publishConfig": {
+        "access": "public"
+      },
+      "publishAccess": "public",
+      "exportTiers": null
+    },
+    {
+      "directory": "packages/demo-recorder",
+      "manifestPath": "packages/demo-recorder/package.json",
+      "name": "@atom63/demo-recorder",
+      "version": "0.1.0-beta.1",
+      "private": false,
+      "exports": {
+        ".": "./src/index.ts",
+        "./verify": "./src/verify.ts",
+        "./package.json": "./package.json"
+      },
+      "exportKeys": [".", "./package.json", "./verify"],
+      "files": ["bin", "src", "skills", "templates", "SOP.md", "README.md"],
+      "sideEffects": null,
+      "peerDependencies": {
+        "playwright": ">=1.45.0"
+      },
+      "qualityScripts": {
+        "test": "tsx scripts/self-check.ts",
+        "typecheck": "tsc --noEmit"
       },
       "publishConfig": {
         "access": "public"

@@ -16,7 +16,8 @@
     "@atom63/widgets",
     "@atom63/cli",
     "@atom63/create",
-    "@atom63/eslint-plugin"
+    "@atom63/eslint-plugin",
+    "@atom63/demo-recorder"
   ],
   "workspaceDependencyPolicy": {
     "publishedPackagesMustUseExactPublishedVersionsBeforeStable": true,
@@ -108,7 +109,10 @@
     "@atom63/create": {
       "@atom63/cli": "workspace-beta-internal; exact-published-before-stable"
     },
-    "@atom63/eslint-plugin": {}
+    "@atom63/eslint-plugin": {},
+    "@atom63/demo-recorder": {
+      "tsx": "compatible-range-ok"
+    }
   },
   "stableSemverPolicy": {
     "breakingChanges": [
