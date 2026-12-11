@@ -206,7 +206,7 @@ export function Toaster({
         ...toastOptions,
         classNames: {
           ...toastOptions?.classNames,
-          icon: cn(inverse ? undefined : 'mt-0.5', toastOptions?.classNames?.icon),
+          icon: toastOptions?.classNames?.icon,
           toast: cn(
             inverse ? 'a63-Toast a63-Toast--inverse' : '!items-start',
             toastOptions?.classNames?.toast
