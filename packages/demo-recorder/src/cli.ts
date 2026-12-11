@@ -6,6 +6,7 @@
  *   demo-recorder <scene…>                    # final videos, one MP4 + JPEG cover per scene
  *   demo-recorder                             # every scene
  *   demo-recorder --style spec <scene>        # another style (square, captioned beats, spec marks)
+ *   demo-recorder --reel <cmp…>               # comparison scenes, joined as chapters of one video
  *   demo-recorder --publish <dir>             # also copy the MP4s and covers there
  *   demo-recorder --reel                      # optional: also join this run's videos into reel.mp4
  *   demo-recorder sheet <video.mp4> [out.jpg] # timestamped contact sheet, to review a preview
@@ -20,6 +21,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { BUILT_IN_STYLES, type DemoConfig, type RunningServer } from './config.ts'
+import { isComparison, recordComparison } from './compare.ts'
 import { Director, SkipScene } from './director.ts'
 
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -128,11 +130,13 @@ const style = styles[styleName]
 if (!style)
   throw new Error(`unknown style ${styleName}; pick from ${Object.keys(styles).join(', ')}`)
 const scriptOf = (scene: DemoConfig['scenes'][number]) =>
-  styleName === 'default' ? scene.run : scene.styles?.[styleName]
+  isComparison(scene) ? undefined : styleName === 'default' ? scene.run : scene.styles?.[styleName]
 
 if (flags.list) {
   for (const scene of scenes) {
-    const extra = Object.keys(scene.styles ?? {})
+    const extra = isComparison(scene)
+      ? [`compare, ${scene.mode ?? 'together'}`]
+      : Object.keys(scene.styles ?? {})
     console.log(
       `${scene.id.padEnd(22)} ${scene.title}${extra.length ? `  [${extra.join(', ')}]` : ''}`
     )
@@ -168,6 +172,42 @@ const failed: string[] = []
 const recorded: string[] = []
 try {
   for (const scene of chosen) {
+    if (isComparison(scene)) {
+      // A comparison has one look of its own (a stage with two panels): it records in the default style only.
+      if (styleName !== 'default') {
+        console.log(`- ${scene.id}: skipped (a comparison has no ${styleName} style)`)
+        continue
+      }
+      const started = Date.now()
+      const file = join(outDir, fileOf(scene.id))
+      try {
+        const length = await recordComparison(browser, scene, file, {
+          baseUrl: server.url,
+          workDir: join(workRoot, scene.id),
+          context: config.context,
+          director: {
+            motion: config.motion,
+            ui: config.ui,
+            fps: config.fps,
+            maxStall: config.maxStall,
+          },
+          deviceScaleFactor: quality.deviceScaleFactor,
+          encode: quality.encode,
+        })
+        recorded.push(file)
+        console.log(
+          `✓ ${scene.id}: ${length.toFixed(1)} s comparison (${((Date.now() - started) / 1000).toFixed(0)} s total) -> ${file}`
+        )
+      } catch (error) {
+        if (error instanceof SkipScene) {
+          console.log(`- ${scene.id}: skipped (${error.message})`)
+          continue
+        }
+        failed.push(scene.id)
+        console.error(`✗ ${scene.id}: ${error instanceof Error ? error.message : error}`)
+      }
+      continue
+    }
     const script = scriptOf(scene)
     if (!script) {
       console.log(`- ${scene.id}: skipped (no ${styleName} script)`)

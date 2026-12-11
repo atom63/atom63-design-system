@@ -1,0 +1,376 @@
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { Browser, BrowserContextOptions, Page } from 'playwright'
+import { Director, type DirectorOptions } from './director.ts'
+
+/** One side of a comparison: the page it records and what is written under it. */
+export interface ComparisonSide {
+  /** Opens this side's version of the UI (a query flag, a route, a branch's preview URL). Not filmed. */
+  setup: (page: Page, baseUrl: string) => Promise<void>
+  /** Written under the panel. Default `Before` / `After`. */
+  label?: string
+  /**
+   * `bad` puts a neutral ✕ before the label, `good` an accent ✓ (a verdict such as "The drag only drags").
+   * Without one the label is a pill: neutral for before, accent for after.
+   */
+  verdict?: 'bad' | 'good'
+  /** A code card under the label (the fix, say). Lines starting with `+ ` are drawn in the accent colour. */
+  code?: string
+}
+
+/**
+ * A before/after video: the same `run` script is recorded once on each side's page, and the two recordings play
+ * in two panels on a stage, side by side, with a headline above and a label (and optional code card) under each.
+ */
+export interface ComparisonScene {
+  id: string
+  title: string
+  /** One line above the panels: what the comparison is about. */
+  headline?: string
+  /**
+   * `title` (default): a sans headline. `prompt`: a mono command line (`> /skill what is wrong`), its first word
+   * in the accent colour when it starts with `/`.
+   */
+  headlineStyle?: 'title' | 'prompt'
+  /**
+   * `together` (default): both sides play the script at the same moment, so one input shows two outcomes.
+   * `sequential`: before plays while after waits on its first frame, then after plays while before holds its last.
+   */
+  mode?: 'together' | 'sequential'
+  /** Each side's page, in CSS pixels. Default 640 × 480. */
+  panel?: { width: number; height: number }
+  /** The stage, in CSS pixels (the video keeps its aspect ratio). Default 1280 × 720. `theme` default `light`. */
+  stage?: { width?: number; height?: number; theme?: 'light' | 'dark' }
+  before: ComparisonSide
+  after: ComparisonSide
+  /** The input, played on each side in turn. Director calls work as in any scene; `d.page` is that side's page. */
+  run: (director: Director) => Promise<void>
+}
+
+/** Tells a comparison from a plain scene. */
+export function isComparison(scene: object): scene is ComparisonScene {
+  return 'before' in scene && 'after' in scene
+}
+
+export interface RecordComparisonOptions {
+  baseUrl: string
+  /** Scratch folder for this scene. */
+  workDir: string
+  /** Browser context for both sides (colour scheme, locale). Viewport and scale are set here. */
+  context?: BrowserContextOptions
+  director?: DirectorOptions
+  /** 2 for finals, 1 for previews. */
+  deviceScaleFactor: number
+  encode: { width: number; preset: string; crf: number }
+}
+
+const LEAD = 0.5 // both panels still at the start, to read the stage
+const GAP = 0.4 // sequential: between before ending and after starting
+const TAIL = 1 // both panels still at the end, the outcome side by side
+
+const THEMES = {
+  light: {
+    bg: '#f6f6f5',
+    text: '#1c1c1e',
+    muted: '#76767c',
+    card: '#ffffff',
+    edge: 'rgb(0 0 0 / .08)',
+    shadow: 'rgb(0 0 0 / .07)',
+    pill: '#e9e9e7',
+    accent: '#2f6be4',
+    accentSoft: '#e3ecfd',
+  },
+  dark: {
+    bg: '#0f0f11',
+    text: '#ececee',
+    muted: '#8e8e95',
+    card: '#1a1a1d',
+    edge: 'rgb(255 255 255 / .09)',
+    shadow: 'rgb(0 0 0 / .45)',
+    pill: '#26262a',
+    accent: '#6b9cff',
+    accentSoft: 'rgb(107 156 255 / .16)',
+  },
+}
+
+const SANS = `Inter, Geist, system-ui, 'PingFang SC', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', sans-serif`
+const MONO = `'Geist Mono', ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', monospace`
+
+function stageHtml(theme: (typeof THEMES)['light'], ratio: number) {
+  return `<!doctype html><meta charset="utf-8"><style>
+  html, body { margin: 0; height: 100%; }
+  body { box-sizing: border-box; padding: 48px 64px; background: ${theme.bg}; color: ${theme.text};
+    font-family: ${SANS}; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+  .headline { text-align: center; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  .headline[data-style=prompt] { font: 400 15px/1.4 ${MONO}; letter-spacing: 0; }
+  .headline .caret { color: ${theme.muted}; }
+  .headline .command { color: ${theme.accent}; }
+  .row { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+  .col { min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .slot { flex: none; border-radius: 16px;
+    box-shadow: 0 0 0 1px ${theme.edge}, 0 10px 30px -8px ${theme.shadow}; aspect-ratio: ${ratio}; }
+  .label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+  .label[data-pill] { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: ${theme.pill}; color: ${theme.muted}; }
+  .label[data-pill=accent] { background: ${theme.accentSoft}; color: ${theme.accent}; }
+  .mark { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: ${theme.pill}; color: ${theme.muted}; }
+  .mark[data-good] { background: ${theme.accent}; color: ${theme.card}; }
+  pre { margin: 0; padding: 12px 16px; border-radius: 10px; background: ${theme.card}; box-shadow: 0 0 0 1px ${theme.edge};
+    font: 400 12.5px/1.55 ${MONO}; color: ${theme.muted}; }
+  pre .add { color: ${theme.accent}; }
+  pre:empty { display: none; }
+  html.mask body { background: #000; }
+  html.mask * { visibility: hidden; }
+  html.mask .slot { visibility: visible; background: #fff; box-shadow: none; }
+</style>
+<div class="headline"></div>
+<div class="row"><div class="col"><div class="slot"></div></div><div class="col"><div class="slot"></div></div></div>`
+}
+
+/** Fills the stage, sizes both panels to the room left and returns their boxes in CSS pixels. */
+function layOut(input: {
+  headline: string
+  headlineStyle: 'title' | 'prompt'
+  ratio: number
+  sides: { label: string; verdict: string; code: string; pill: string }[]
+}) {
+  const headline = document.querySelector<HTMLElement>('.headline')!
+  if (!input.headline) headline.remove()
+  else if (input.headlineStyle === 'prompt') {
+    headline.dataset.style = 'prompt'
+    const [first = '', ...rest] = input.headline.replace(/^>\s*/, '').split(' ')
+    const caret = document.createElement('span')
+    caret.className = 'caret'
+    caret.textContent = '> '
+    const command = document.createElement('span')
+    if (first.startsWith('/')) command.className = 'command'
+    command.textContent = first
+    headline.append(caret, command, rest.length ? ` ${rest.join(' ')}` : '')
+  } else headline.textContent = input.headline
+
+  const cols = [...document.querySelectorAll<HTMLElement>('.col')]
+  const icons = {
+    bad: '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    good: '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.8 5.2l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  }
+  input.sides.forEach((side, i) => {
+    const label = document.createElement('div')
+    label.className = 'label'
+    if (side.verdict === 'bad' || side.verdict === 'good') {
+      const mark = document.createElement('span')
+      mark.className = 'mark'
+      if (side.verdict === 'good') mark.dataset.good = ''
+      mark.innerHTML = icons[side.verdict]
+      label.append(mark)
+    } else label.dataset.pill = side.pill
+    label.append(side.label)
+    const pre = document.createElement('pre')
+    for (const [n, line] of side.code.split('\n').entries()) {
+      if (n) pre.append('\n')
+      if (line.startsWith('+ ')) {
+        const add = document.createElement('span')
+        add.className = 'add'
+        add.textContent = `  ${line.slice(2)}`
+        pre.append(add)
+      } else pre.append(line)
+    }
+    cols[i].append(label, pre)
+  })
+
+  // The panels take the room the row has left after the labels and code cards, at the panel's aspect ratio.
+  const row = document.querySelector<HTMLElement>('.row')!
+  const slots = [...document.querySelectorAll<HTMLElement>('.slot')]
+  const below = Math.max(
+    ...cols.map(col =>
+      [...col.children]
+        .filter(el => !el.classList.contains('slot'))
+        .reduce((sum, el) => sum + (el as HTMLElement).offsetHeight + 16, 0)
+    )
+  )
+  const room = row.clientHeight - below
+  const width = Math.floor(Math.min(cols[0].clientWidth, room * input.ratio))
+  for (const slot of slots) slot.style.width = `${width}px`
+  row.style.flex = 'none'
+  return slots.map(slot => {
+    const r = slot.getBoundingClientRect()
+    return { x: r.x, y: r.y, width: r.width, height: r.height }
+  })
+}
+
+/** Records a comparison scene to `outFile` (and a JPEG cover). Returns the video length in seconds. */
+export async function recordComparison(
+  browser: Browser,
+  scene: ComparisonScene,
+  outFile: string,
+  options: RecordComparisonOptions
+) {
+  const panel = scene.panel ?? { width: 640, height: 480 }
+  const stage = { width: scene.stage?.width ?? 1280, height: scene.stage?.height ?? 720 }
+  const theme = THEMES[scene.stage?.theme ?? 'light']
+  const even = (n: number) => Math.round(n / 2) * 2
+  const scale = options.encode.width / stage.width
+  const out = { width: even(options.encode.width), height: even(stage.height * scale) }
+  rmSync(options.workDir, { recursive: true, force: true })
+  mkdirSync(options.workDir, { recursive: true })
+
+  // 1. The stage, drawn by the browser (fonts, CJK), and a mask of the two panels' rounded boxes.
+  const stageContext = await browser.newContext({
+    viewport: stage,
+    deviceScaleFactor: scale,
+  })
+  let boxes: { x: number; y: number; width: number; height: number }[]
+  const stagePng = join(options.workDir, 'stage.png')
+  const maskPng = join(options.workDir, 'mask.png')
+  try {
+    const page = await stageContext.newPage()
+    await page.setContent(stageHtml(theme, panel.width / panel.height))
+    await page.evaluate(() => document.fonts.ready)
+    const sides = [
+      { side: scene.before, label: 'Before', pill: 'neutral' },
+      { side: scene.after, label: 'After', pill: 'accent' },
+    ].map(({ side, label, pill }) => ({
+      label: side.label ?? label,
+      verdict: side.verdict ?? '',
+      code: side.code?.replace(/^\n+|\s+$/g, '') ?? '',
+      pill,
+    }))
+    const css = await page.evaluate(layOut, {
+      headline: scene.headline ?? '',
+      headlineStyle: scene.headlineStyle ?? 'title',
+      ratio: panel.width / panel.height,
+      sides,
+    })
+    boxes = css.map(box => ({
+      x: Math.round(box.x * scale),
+      y: Math.round(box.y * scale),
+      width: even(box.width * scale),
+      height: even(box.height * scale),
+    }))
+    await page.screenshot({ path: stagePng })
+    await page.evaluate(() => document.documentElement.classList.add('mask'))
+    await page.screenshot({ path: maskPng })
+  } finally {
+    await stageContext.close()
+  }
+
+  // 2. The same script on each side, one after the other so neither competes with the other for the CPU.
+  const clips: { file: string; length: number }[] = []
+  for (const [index, side] of [scene.before, scene.after].entries()) {
+    const context = await browser.newContext({
+      colorScheme: 'dark',
+      locale: 'en-US',
+      ...options.context,
+      viewport: panel,
+      deviceScaleFactor: options.deviceScaleFactor,
+    })
+    try {
+      const page = await context.newPage()
+      await Director.prepare(page, options.director?.motion)
+      await side.setup(page, options.baseUrl)
+      const director = new Director(page, join(options.workDir, `side-${index}`), options.director)
+      await director.start()
+      await scene.run(director)
+      const end = await director.stop()
+      const file = join(options.workDir, `side-${index}.mp4`)
+      const length = await director.encode(file, end, {
+        width: boxes[index].width,
+        preset: options.encode.preset,
+        crf: 12,
+        cover: false,
+      })
+      clips.push({ file, length })
+    } finally {
+      await context.close()
+    }
+  }
+
+  // 3. Timing: both panels start together, or after waits for before to finish.
+  const [before, after] = clips
+  const starts = scene.mode === 'sequential' ? [LEAD, LEAD + before.length + GAP] : [LEAD, LEAD]
+  const total = Math.max(starts[0] + before.length, starts[1] + after.length) + TAIL
+
+  // 4. Composite: each clip padded with its own first and last frame, cut to its rounded box, laid on the stage.
+  const fps = options.director?.fps ?? 30
+  const chains: string[] = []
+  clips.forEach((_clip, i) => {
+    const box = boxes[i]
+    chains.push(
+      `[${i + 1}:v]fps=${fps},scale=${box.width}:${box.height}:flags=lanczos,` +
+        `tpad=start_duration=${starts[i].toFixed(3)}:start_mode=clone:stop_duration=${total.toFixed(3)}:stop_mode=clone,` +
+        `trim=duration=${total.toFixed(3)},setpts=PTS-STARTPTS,format=rgba[p${i}]`,
+      `[mask${i}]crop=${box.width}:${box.height}:${box.x}:${box.y},format=gray,trim=duration=${total.toFixed(3)}[m${i}]`
+    )
+  })
+  chains.push(
+    '[3:v]split[mask0][mask1]',
+    '[p0][m0]alphamerge[q0]',
+    '[p1][m1]alphamerge[q1]',
+    `[0:v]scale=${out.width}:${out.height},trim=duration=${total.toFixed(3)}[s0]`,
+    `[s0][q0]overlay=${boxes[0].x}:${boxes[0].y}[s1]`,
+    `[s1][q1]overlay=${boxes[1].x}:${boxes[1].y},format=yuv420p[v]`
+  )
+  const filterFile = join(options.workDir, 'filter.txt')
+  writeFileSync(filterFile, chains.join(';\n'))
+  const still = (file: string) => [
+    '-framerate',
+    String(fps),
+    '-loop',
+    '1',
+    '-t',
+    total.toFixed(3),
+    '-i',
+    file,
+  ]
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-loglevel',
+      'error',
+      ...still(stagePng),
+      '-i',
+      before.file,
+      '-i',
+      after.file,
+      ...still(maskPng),
+      '-filter_complex_script',
+      filterFile,
+      '-map',
+      '[v]',
+      '-t',
+      total.toFixed(3),
+      '-c:v',
+      'libx264',
+      '-preset',
+      options.encode.preset,
+      '-crf',
+      String(options.encode.crf),
+      '-tune',
+      'animation',
+      '-movflags',
+      '+faststart',
+      outFile,
+    ],
+    { stdio: 'inherit' }
+  )
+  // The cover is the last frame: both outcomes side by side.
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-loglevel',
+      'error',
+      '-sseof',
+      '-0.2',
+      '-i',
+      outFile,
+      '-frames:v',
+      '1',
+      '-q:v',
+      '2',
+      outFile.replace(/\.mp4$/, '.jpg'),
+    ],
+    { stdio: 'inherit' }
+  )
+  return total
+}
