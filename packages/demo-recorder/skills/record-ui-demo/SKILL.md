@@ -1,6 +1,6 @@
 ---
 name: record-ui-demo
-description: Record or update a scripted UI demo video (fake cursor, camera push-ins, MP4) of this project's web UI with @atom63/demo-recorder. Use when asked for a demo, 录屏, screen recording or showcase video, or after a recorded feature's UI changes.
+description: Record or update a scripted UI demo video (fake cursor, camera push-ins, MP4) of this project's web UI with @atom63/demo-recorder, including before/after comparison videos. Use when asked for a demo, 录屏, screen recording, showcase or before/after (对比) video, or after a recorded feature's UI changes.
 ---
 
 # Record a UI demo video
@@ -22,6 +22,9 @@ in the file `demo.config.ts` imports (usually `demo/scenes.ts`).
 3. **Final.** `npx demo-recorder <scene>` (no args for all; run a full set in the background).
    Spec style only when asked for an annotated / captioned / "what each setting does" cut: add
    `styles.spec` to the scene (SOP section 4) and record with `--style spec`.
+   Comparison (before / after, side by side) when asked to show a fix or a tip against the old behaviour:
+   a comparison scene with `before` and `after` setups and one `run` (SOP section 5); `mode: 'sequential'`
+   for a fix, `'together'` for a tip.
 4. **Deliver.** `--publish <dir>` copies MP4s and covers out. Send each video on its own. Videos are
    gitignored; commit only scene and config changes. Keep the motion check (`verifyMotion`) green.
 

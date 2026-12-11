@@ -58,6 +58,8 @@ export const scenes: Scene[] = [{
 - **One camera move.** Every zoom and pan is point to point on one curve and one length from a motion token,
   with zoom and pan as one motion, rendered sub-pixel by ffmpeg. `verifyMotion` keeps it that way in CI.
 - **Slow apps play at true speed.** Render stalls are cut; `hold()` and `animate()` keep their timing.
+- **Before / after.** A comparison scene records one input on two versions of the UI and lays them side by
+  side with a headline and labels, played together or one after the other (SOP section 5).
 - **Styles.** The default 16:10 workbench cut, an optional square spec cut with captions and spec marks, or
   your own.
 

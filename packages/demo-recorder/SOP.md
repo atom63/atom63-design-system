@@ -21,7 +21,7 @@ Then:
 2. Pass the project's motion token as `motion` (`{ ease, seconds }`, see section 3, rule 3) if the app has one.
 3. If the app's sliders or selects are custom components, set `ui` (see "UI adapter" below).
 4. Add `"demo:record": "demo-recorder"` to `package.json` scripts and `demos/` to `.gitignore`.
-5. Add the motion check to CI (section 5).
+5. Add the motion check to CI (section 6).
 
 Needs ffmpeg on PATH. In a cloud container with a preinstalled browser, set `CHROMIUM_PATH` (Claude Code
 cloud: `/opt/pw-browsers/chromium`).
@@ -36,6 +36,7 @@ npx demo-recorder <scene>                   # final: 1920 px wide, 30 fps, MP4 +
 npx demo-recorder                           # every scene, one MP4 each
 npx demo-recorder --publish <dir>           # and copy the MP4s and covers there
 npx demo-recorder --style spec <scene>      # the optional spec style (section 4)
+npx demo-recorder --reel <cmp…>             # comparison scenes (section 5), joined as chapters
 ```
 
 A scene that throws is skipped, leaves `demos/<scene>.failed.png`, and makes the run exit 1. A scene's
@@ -113,7 +114,56 @@ Rules on top of section 3: 3 to 4 beats, 12 to 18 s; the caption title says what
 covers it); the last beat is motion. Add more styles in `demo.config.ts` (`styles: { vertical: { viewport,
 width } }`), each with its own scripts.
 
-## 5. Keep the motion rule in CI
+## 5. Comparison videos (before / after)
+
+A second kind of scene for a fix or a design tip: two panels side by side on a plain stage, the same input
+played on a before and an after version of the UI, a headline above and a label under each panel. Put it in
+`scenes` like any other scene; `--list` marks it `[compare, …]`.
+
+```ts
+{
+  id: 'details',
+  title: 'Details card',
+  headline: '/ease-ui the details card jumps open',
+  headlineStyle: 'prompt',                       // a mono command line; default 'title', a sans headline
+  mode: 'sequential',                            // or 'together' (default)
+  panel: { width: 480, height: 360 },            // each side's page, CSS px
+  before: { setup: open('/order?motion=off') },  // label 'Before', a neutral pill
+  after: { setup: open('/order') },              // label 'After', an accent pill
+  async run(d) {                                 // recorded once on each side
+    const details = d.page.getByRole('button', { name: 'Details' })
+    await d.click(details)
+    await d.hold(900)
+    await d.click(details)
+    await d.hold(900)
+  },
+}
+```
+
+- **Two versions of the real UI.** Each side's `setup` opens its version: a query flag, a route, or a
+  preview URL of the old and new build. Same content on both, so the only difference is the fix.
+- **Modes.** `together`: both sides play the input at the same moment, so one drag shows two outcomes (a
+  tip). `sequential`: before plays while after waits on its first frame, then after plays while before
+  holds its last (a fix, "watch it break, then watch it not"); the side that is not playing sits faded
+  toward the stage, like a spotlight that moves across. Both end with a second of the two outcomes side by
+  side (the cover), then fade back to the stage.
+- **Eased throughout.** The frame fades in from the stage colour while the panels rise into place, the
+  spotlight moves and the video fades out, all as one move of the `motion` token (its curve and length), so a
+  comparison moves like the camera and the app. Chapters joined with `--reel` dip through the stage colour
+  instead of cutting.
+- **Labels.** `label` overrides `Before` / `After`. `verdict: 'bad' | 'good'` turns a label into a verdict
+  with a ✕ or ✓ ("The drag selects the page" / "The drag only drags"). `code` adds a code card under it;
+  lines starting with `+ ` are drawn in the accent colour.
+- **Stage.** `stage: { width, height, theme }` in CSS px, default 1280 × 720, `light`; the video is the style's
+  width (1920 final, 960 preview) at the stage's aspect ratio. Use 1200 × 900 for a 4:3 cut.
+- **Several fixes in one video.** One comparison per scene, then join them as chapters:
+  `demo-recorder --reel share-sheet sort carousel` writes `reel.mp4` in that order.
+
+Rules on top of section 3: the panel is the component, not the app (size `panel` to the component plus a
+margin, so it reads at phone size); one input per comparison, 5 to 10 s per side; no camera moves (the two
+panels must show the same framing); the input must make the difference visible in both modes.
+
+## 6. Keep the motion rule in CI
 
 ```ts
 // scripts/verify-demo-motion.ts
@@ -128,7 +178,7 @@ differ in length or overlap, on zoom and pan running out of step, on a token who
 disagree, and on an encoder camera that differs from `cameraAt`. Pass `appBetween` (the app's own camera
 interpolation, if it has a camera track) to check the app and the videos move alike.
 
-## 6. Director API
+## 7. Director API
 
 | Call | What it does |
 | --- | --- |
@@ -162,7 +212,7 @@ ui: {
 }
 ```
 
-## 7. How it works
+## 8. How it works
 
 - **Cursor:** an init script draws a cursor and click ring in the page and moves them on real `mousemove`
   and `mousedown`. Playwright's mouse drives the UI, so what the cursor does is what happened, drags included.
@@ -178,7 +228,7 @@ ui: {
   zoom and pan shimmer), then Lanczos scales it down. The page never zooms, so hit-testing is exact.
 - **Debug:** `DEMO_DEBUG=1` prints each retimed stretch and where it lands in the video.
 
-## 8. Troubleshooting
+## 9. Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
