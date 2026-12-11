@@ -1,0 +1,221 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "accordion",
+  "description": "How an Accordion looks, and how a trigger looks in each state: where a value is drawn straight onto a part, that property. A static surface stack with disclosure triggers: items are set apart by a hairline (the subtle border at 70%); a trigger is a semibold header row on no fill that takes the trigger hover fill under a pointer and the trigger open fill and shadow while its section is open, with the trigger focus ring. The indicator sits in secondary text, and the content is set in secondary text at the control font size. The web renderer prints it as the rules of accordion.css; accordion.native.css holds the layout, the last item’s missing hairline, the indicator’s turn and cross-fade, the panel’s height animation and the reduced-motion state.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The stack: the control font in primary text.",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "An item: a hairline below, the subtle border at 70%. Mixed in oklab, so Chromium keeps the border’s hue.",
+      "part": "item",
+      "when": {},
+      "properties": {
+        "border-bottom-width": {
+          "dim": [1, "px"]
+        },
+        "border-bottom-style": {
+          "keyword": "solid"
+        },
+        "border-bottom-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "dim": [70, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A trigger: a square, unfilled, borderless header row, a group step between the label and the indicator, a group step above and below and an item step at the sides; the md control size, semibold.",
+      "part": "trigger",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4"
+        },
+        "padding-block": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": 0,
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "font-weight": 600,
+        "line-height": 1.4
+      }
+    },
+    {
+      "description": "The indicator: 16px, in secondary text.",
+      "part": "indicator",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1, "rem"]
+        },
+        "height": {
+          "dim": [1, "rem"]
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The content: the md control size in secondary text.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The content’s inset: an item step above and at the sides, a group step below.",
+      "part": "content-inner",
+      "when": {},
+      "properties": {
+        "padding-top": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "padding-bottom": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Hover: the trigger hover fill (by default the control hover surface at half strength, mixed in oklab).",
+      "part": "trigger",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-trigger-hover-background",
+          "fallback": {
+            "mix": {
+              "space": "oklab",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-surface-control-hover"
+                  },
+                  "weight": {
+                    "dim": [50, "%"]
+                  }
+                },
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "Open: the trigger open fill (by default the control hover surface at 40%, mixed in oklab) and the trigger open shadow.",
+      "part": "trigger",
+      "when": {
+        "state": "open"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-trigger-open-background",
+          "fallback": {
+            "mix": {
+              "space": "oklab",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-surface-control-hover"
+                  },
+                  "weight": {
+                    "dim": [40, "%"]
+                  }
+                },
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-trigger-open-shadow"
+        }
+      }
+    },
+    {
+      "description": "Focus: the trigger focus ring outside the trigger.",
+      "part": "trigger",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-trigger-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    },
+    {
+      "description": "Disabled: the trigger is drawn at half strength.",
+      "part": "trigger",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.5
+      }
+    }
+  ]
+}

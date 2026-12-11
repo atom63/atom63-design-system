@@ -1,0 +1,148 @@
+/*
+ * Accordion: what the recipe does not hold. The look of the stack, each item,
+ * trigger, indicator and panel, and of a trigger in each state, is generated
+ * from packages/design/components/accordion/recipe.json into accordion.css
+ * (ADR 0010). This file holds the layout, the last item's missing hairline,
+ * the indicator's turn and cross-fade, the panel's height animation (Base UI's
+ * --accordion-panel-height) and the reduced-motion state.
+ */
+
+.a63-Accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header + Trigger ──────────────────────────────────────────────────── */
+
+.a63-Accordion-header {
+  display: flex;
+  margin: 0;
+}
+
+.a63-Accordion-trigger {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
+    box-shadow var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
+    color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease);
+}
+
+.a63-Accordion-trigger[data-disabled] {
+  pointer-events: none;
+}
+
+/* ── Indicator ─────────────────────────────────────────────────────────── */
+
+.a63-Accordion-indicator {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  translate: 0 0.125rem;
+}
+
+.a63-Accordion-indicator svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+}
+
+/* chevron: rotates 180° on open */
+.a63-Accordion-indicator-chevron {
+  display: inline-flex;
+  transition: rotate 0.2s var(--a63-control-feedback-ease);
+}
+.a63-Accordion-trigger[data-panel-open][data-icon='chevron'] .a63-Accordion-indicator-chevron {
+  rotate: 180deg;
+}
+
+/* plus/minus: cross-fade + rotate on open */
+.a63-Accordion-indicator-plus,
+.a63-Accordion-indicator-minus {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.2s var(--a63-control-feedback-ease),
+    scale 0.2s var(--a63-control-feedback-ease),
+    rotate 0.2s var(--a63-control-feedback-ease);
+}
+.a63-Accordion-indicator-minus {
+  opacity: 0;
+  scale: 0;
+}
+.a63-Accordion-trigger[data-panel-open] .a63-Accordion-indicator-plus {
+  opacity: 0;
+  scale: 0;
+  rotate: 90deg;
+}
+.a63-Accordion-trigger[data-panel-open] .a63-Accordion-indicator-minus {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ── Panel ─────────────────────────────────────────────────────────────── */
+
+.a63-Accordion-panel {
+  overflow: hidden;
+}
+
+.a63-Accordion-panel[data-open] {
+  animation: a63-accordion-down 0.2s var(--a63-control-feedback-ease);
+}
+.a63-Accordion-panel[data-closed] {
+  animation: a63-accordion-up 0.2s var(--a63-control-feedback-ease);
+}
+
+@keyframes a63-accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--accordion-panel-height);
+  }
+}
+
+@keyframes a63-accordion-up {
+  from {
+    height: var(--accordion-panel-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Accordion-indicator-chevron,
+  .a63-Accordion-indicator-plus,
+  .a63-Accordion-indicator-minus,
+  .a63-Accordion-trigger {
+    transition: none;
+  }
+  .a63-Accordion-panel[data-open],
+  .a63-Accordion-panel[data-closed] {
+    animation: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* The last item needs no hairline below it. After the recipe, so it beats the
+   item's hairline at equal specificity. */
+.a63-Accordion .a63-Accordion-item:last-child {
+  border-bottom: 0;
+}

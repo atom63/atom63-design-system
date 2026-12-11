@@ -28,6 +28,20 @@ describe('Accordion', () => {
     expect(screen.getByText('First content')).toBeInTheDocument()
   })
 
+  it('keeps its root class beside a className, which its recipe rules are scoped to', () => {
+    const { container } = render(
+      <Accordion className="prose-block">
+        <AccordionItem value="a">
+          <AccordionTrigger>First</AccordionTrigger>
+          <AccordionContent>First content</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    )
+    const root = container.querySelector('[data-slot="accordion"]')
+    expect(root).toHaveClass('a63-Accordion')
+    expect(root).toHaveClass('prose-block')
+  })
+
   it('reflects the trigger icon variant', () => {
     render(<Example />)
     expect(screen.getByText('Second').closest('[data-slot="accordion-trigger"]')).toHaveAttribute(
