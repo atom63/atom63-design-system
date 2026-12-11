@@ -91,6 +91,10 @@
           "file": "packages/styles/src/recipe-cells/card.browser.test.ts",
           "name": "Card golden cells match Chromium"
         },
+        "dropdown-menu": {
+          "file": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts",
+          "name": "DropdownMenu golden cells match Chromium"
+        },
         "input": {
           "file": "packages/styles/src/recipe-cells/input.browser.test.ts",
           "name": "Input golden cells match Chromium"

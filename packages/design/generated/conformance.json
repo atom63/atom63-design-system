@@ -533,6 +533,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts › DropdownMenu golden cells match Chromium"
+        },
         "outcomes": {
           "enabled-action-executes-once-and-dismisses-the-menu": "tested",
           "disabled-action-does-not-execute": "tested",
@@ -546,6 +550,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "enabled-action-executes-once-and-dismisses-the-menu": "untested",
           "disabled-action-does-not-execute": "untested",

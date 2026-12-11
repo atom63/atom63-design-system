@@ -1731,6 +1731,108 @@ const COMPONENTS = {
       return out
     },
   },
+  'dropdown-menu': {
+    contract: 'packages/ui-foundation/contracts/components/dropdown-menu.json',
+    markup({ tone, lit, open }) {
+      const icon =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+      const on = name => (lit === name ? 'data-highlighted=""' : '')
+      const item = (name, extra, body) =>
+        `<div role="menuitem" class="a63-Menu-item${name === 'check' ? ' a63-Menu-item--indicator' : ''}${name === 'sub' ? ' a63-Menu-sub-trigger' : ''}" data-slot="dropdown-menu-item" data-row="${name}" ${on(name)} ${extra}>${body}</div>`
+      const rows = [
+        `<div class="a63-Menu-label" data-slot="dropdown-menu-label">Edit</div>`,
+        item(
+          'plain',
+          'data-variant="default" data-compare-target=""',
+          `${icon}Copy<span class="a63-Menu-shortcut" data-slot="dropdown-menu-shortcut">⌘C</span>`
+        ),
+        item(
+          'danger',
+          'data-variant="destructive"',
+          `${icon}Delete<span class="a63-Menu-shortcut" data-slot="dropdown-menu-shortcut">⌫</span>`
+        ),
+        item('off', 'data-variant="default" data-disabled=""', `${icon}Paste`),
+        `<div class="a63-Menu-separator" data-slot="dropdown-menu-separator" role="separator"></div>`,
+        `<div class="a63-Menu-label" data-slot="dropdown-menu-label" data-inset="">View</div>`,
+        item(
+          'check',
+          'data-checked=""',
+          `<span class="a63-Menu-item-indicator" data-slot="dropdown-menu-item-indicator">${icon}</span>Grid`
+        ),
+        item('inset', 'data-variant="default" data-inset=""', 'Zoom'),
+        item(
+          'sub',
+          open ? 'data-popup-open=""' : '',
+          `Share<span class="a63-Menu-sub-icon" aria-hidden="true">${icon}</span>`
+        ),
+      ]
+      return `<div class="a63-Menu-positioner" data-slot="dropdown-menu-positioner"><div class="a63-Menu-popup" role="menu" data-slot="dropdown-menu-content" ${tone === 'accent' ? 'data-tone="accent"' : ''} style="--available-width: 400px; --available-height: 600px">${rows.join('')}</div></div>`
+    },
+    parts: [
+      ['.a63-Menu-positioner', null],
+      ['.a63-Menu-popup', null],
+      ['.a63-Menu-label', null],
+      ['.a63-Menu-label[data-inset]', null],
+      ['.a63-Menu-separator', null],
+      ...['plain', 'danger', 'off', 'check', 'inset', 'sub'].flatMap(row => [
+        [`[data-row="${row}"]`, null],
+        [`[data-row="${row}"] svg`, null],
+        [`[data-row="${row}"] .a63-Menu-shortcut`, null],
+      ]),
+      ['.a63-Menu-item-indicator', null],
+      ['.a63-Menu-sub-icon', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    /**
+     * In every look: each tone at rest, with each row highlighted in turn, the submenu open, and
+     * the first row focused by the keys; in the default look also under forced colours and
+     * reduced motion.
+     */
+    cases() {
+      const short = []
+      for (const tone of ['neutral', 'accent']) {
+        for (const lit of [null, 'plain', 'danger', 'check', 'inset', 'sub'])
+          short.push({ tone, lit, open: false, state: 'rest' })
+        short.push({ tone, lit: null, open: true, state: 'rest' })
+        short.push({ tone, lit: 'plain', open: false, state: 'focus-visible' })
+      }
+      const out = short.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      out.push({
+        tone: 'neutral',
+        lit: 'plain',
+        open: true,
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      out.push({
+        tone: 'accent',
+        lit: 'danger',
+        open: true,
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      out.push({
+        tone: 'neutral',
+        lit: null,
+        open: false,
+        state: 'rest',
+        media: 'reduced-motion',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks.slice(1)) for (const c of short) out.push({ ...c, ...look })
+      return out
+    },
+  },
   select: {
     contract: 'packages/ui-foundation/contracts/components/select.json',
     markup({ size, placeholder, invalid, disabled, tone, highlighted, itemDisabled }) {

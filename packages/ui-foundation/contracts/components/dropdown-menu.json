@@ -63,6 +63,9 @@
     "states": {
       "$ref": "#/lists/states"
     },
+    "tones": {
+      "$ref": "./menu.json#/lists/tones"
+    },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"
     }

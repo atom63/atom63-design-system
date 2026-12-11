@@ -1,0 +1,29 @@
+{
+  "$comment": "How the web renderer draws DropdownMenu's recipe (packages/design/components/dropdown-menu/recipe.json), which every menu panel shares (DropdownMenu, ContextMenu, Menubar, Select and Autocomplete mount these classes): the panel as the root, each part's selector (a row, its indicator and arrow, a label and a separator stand alone, so Select's and Autocomplete's rows can refine them at one class; a row's icons and shortcut sit inside it), the attribute of the tone axis (on the panel; the neutral tone writes none), the selectors of each state (a row's states go on the row: Base UI's data-highlighted, data-disabled and a submenu trigger's data-popup-open; destructive is the item variant), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write menu.css.",
+  "recipe": "packages/design/components/dropdown-menu/recipe.json",
+  "native": "menu.native.css",
+  "output": "menu.css",
+  "root": ".a63-Menu-popup",
+  "slotPrefix": "--dropdown-menu-",
+  "parts": {
+    "root": "",
+    "item": { "at": ".a63-Menu-item" },
+    "glyph": { "in": "item", "selector": " svg" },
+    "shortcut": { "in": "item", "selector": " .a63-Menu-shortcut" },
+    "item-indicator": { "at": ".a63-Menu-item-indicator" },
+    "sub-icon": { "at": ".a63-Menu-sub-icon" },
+    "label": { "at": ".a63-Menu-label" },
+    "separator": { "at": ".a63-Menu-separator" }
+  },
+  "axes": {
+    "tone": "data-tone"
+  },
+  "states": {
+    "highlighted": [{ "part": "item", "selectors": ["[data-highlighted]"] }],
+    "submenu-open": [
+      { "part": "item", "selectors": [":where(.a63-Menu-sub-trigger)[data-popup-open]"] }
+    ],
+    "disabled": [{ "part": "item", "selectors": ["[data-disabled]"] }],
+    "destructive": [{ "part": "item", "selectors": ["[data-variant='destructive']"] }]
+  }
+}

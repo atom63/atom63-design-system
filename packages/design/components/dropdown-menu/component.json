@@ -38,6 +38,10 @@
       "role": "An action, which runs once and closes the menu.",
       "presence": "always"
     },
+    "glyph": {
+      "role": "An icon in a row, a choice's check among them.",
+      "presence": "optional"
+    },
     "checkbox-item": {
       "role": "A choice that turns on or off and shows its check.",
       "presence": "optional"
@@ -71,6 +75,10 @@
       "role": "The item that opens a submenu, with an arrow at its end.",
       "presence": "optional"
     },
+    "sub-icon": {
+      "role": "The arrow at a submenu trigger's end, pointing the way the submenu opens.",
+      "presence": "optional"
+    },
     "sub-positioner": {
       "role": "Places a submenu beside its item.",
       "presence": "state",
@@ -85,9 +93,9 @@
   "states": {
     "precedence": [
       "disabled",
-      "destructive",
       "submenu-open",
       "highlighted",
+      "destructive",
       "checked",
       "unchecked",
       "open",
@@ -114,8 +122,8 @@
         "required": true
       },
       "checked": {
-        "description": "A choice that is on, marked with its check or dot.",
-        "drawn": "recipe",
+        "description": "A choice that is on, marked with its check or dot: the indicator shows its glyph, drawn like the row’s other icons.",
+        "drawn": "structure",
         "required": true
       },
       "unchecked": {
@@ -127,7 +135,7 @@
         "drawn": "recipe"
       },
       "destructive": {
-        "description": "An action that deletes or cannot be undone, drawn in the danger colour, also while highlighted.",
+        "description": "An action that deletes or cannot be undone, drawn in the danger colour, also while highlighted in the neutral tone; the accent highlight paints over it.",
         "drawn": "recipe",
         "required": true
       }

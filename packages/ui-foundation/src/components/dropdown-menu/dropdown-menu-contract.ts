@@ -3,6 +3,7 @@
 
 import type { A11yPatternBinding } from '../../a11y/types'
 import type { VisualArchetypeId } from '../../visual-archetypes'
+import { type MenuTone, menuTones } from '../menu/menu-contract'
 
 // Items take the `itemVariants` (default, destructive). Items, labels and submenu triggers also take
 // a boolean `inset` (web only), a layout aid rather than an axis: it indents the row to the checkbox
@@ -61,6 +62,7 @@ export interface DropdownMenuContract {
   itemVariants: readonly DropdownMenuItemVariant[]
   slots: readonly DropdownMenuSlot[]
   states: readonly DropdownMenuState[]
+  tones: readonly MenuTone[]
   visualArchetypes: readonly DropdownMenuVisualArchetype[]
 }
 
@@ -70,5 +72,6 @@ export const dropdownMenuContract = {
   itemVariants: dropdownMenuItemVariants,
   slots: dropdownMenuSlots,
   states: dropdownMenuStates,
+  tones: menuTones,
   visualArchetypes: dropdownMenuVisualArchetypes,
 } satisfies DropdownMenuContract
