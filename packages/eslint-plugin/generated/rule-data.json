@@ -5707,7 +5707,7 @@
     "--z-layer-overlay": "--a63-layer-overlay"
   },
   "deprecatedValues": {
-    "AlertDialog": {
+    "AlertDialogContent": {
       "variant": {
         "destructive": "error"
       },
@@ -5715,7 +5715,15 @@
         "default": "md"
       }
     },
-    "Autocomplete": {
+    "AlertDialogPopup": {
+      "variant": {
+        "destructive": "error"
+      },
+      "size": {
+        "default": "md"
+      }
+    },
+    "AutocompleteInput": {
       "size": {
         "default": "md"
       }
@@ -5730,7 +5738,12 @@
         "default": "md"
       }
     },
-    "Dialog": {
+    "DialogContent": {
+      "size": {
+        "default": "md"
+      }
+    },
+    "DialogPopup": {
       "size": {
         "default": "md"
       }
@@ -5745,7 +5758,17 @@
         "default": "md"
       }
     },
-    "Tabs": {
+    "TabsList": {
+      "size": {
+        "default": "md"
+      }
+    },
+    "TabsTab": {
+      "size": {
+        "default": "md"
+      }
+    },
+    "TabsTrigger": {
       "size": {
         "default": "md"
       }

@@ -58,25 +58,6 @@ const pascal = slug => slug.replace(/(^|-)([a-z])/g, (_, __, letter) => letter.t
 /* A contract list and the prop that takes its values, where the contract does not say. */
 const conventionalProps = { sizes: 'size', variants: 'variant' }
 const contractsDir = path.join(repo, 'packages/ui-foundation/contracts/components')
-const deprecatedValues = {}
-for (const name of readdirSync(contractsDir)
-  .filter(f => f.endsWith('.json'))
-  .sort()) {
-  const contract = JSON.parse(readFileSync(path.join(contractsDir, name), 'utf8'))
-  const webProps = contract.intent?.platforms?.web?.props ?? {}
-  for (const [listName, list] of Object.entries(contract.lists)) {
-    const aliases = list && !Array.isArray(list) ? list.deprecatedAliases : undefined
-    if (!aliases || Object.keys(aliases).length === 0) continue
-    const prop =
-      Object.entries(webProps).find(([, spec]) => spec?.list === listName)?.[0] ??
-      conventionalProps[listName]
-    if (!prop) continue
-    const component = pascal(contract.component)
-    deprecatedValues[component] ??= {}
-    deprecatedValues[component][prop] = aliases
-  }
-}
-
 /* `export { DialogPopup as DialogContent }` and `export const SelectContent = SelectPopup`
    in ui-react: each name with its aliases. */
 const uiReact = path.join(repo, 'packages/ui-react/src/components')
@@ -103,6 +84,53 @@ const withAliases = name => {
   }
   return [name, ...(aliasesOf.get(name) ?? []).sort()]
 }
+/* Each contract's deprecated aliases, keyed by the ui-react parts that take them: the
+   exported functions in the component's source that resolve the alias
+   (`size === 'default'`). Matching by name prefix instead put the AlertDialog
+   popup's `variant` alias on AlertDialogAction, which takes Button's variants (#698). */
+const exportedFunctions = file => {
+  const text = readFileSync(file, 'utf8')
+  return [...text.matchAll(/^export function ([A-Z]\w*)\b[\s\S]*?^\}$/gm)].map(match => ({
+    name: match[1],
+    body: match[0],
+  }))
+}
+const deprecatedValues = {}
+for (const name of readdirSync(contractsDir)
+  .filter(f => f.endsWith('.json'))
+  .sort()) {
+  const contract = JSON.parse(readFileSync(path.join(contractsDir, name), 'utf8'))
+  const webProps = contract.intent?.platforms?.web?.props ?? {}
+  const source = path.join(uiReact, contract.component, `${contract.component}.tsx`)
+  for (const [listName, list] of Object.entries(contract.lists)) {
+    const aliases = list && !Array.isArray(list) ? list.deprecatedAliases : undefined
+    if (!aliases || Object.keys(aliases).length === 0) continue
+    const prop =
+      Object.entries(webProps).find(([, spec]) => spec?.list === listName)?.[0] ??
+      conventionalProps[listName]
+    if (!prop) continue
+    const literals = Object.keys(aliases).map(alias => `=== '${alias}'`)
+    const parts = exportedFunctions(source).filter(({ body }) =>
+      literals.some(literal => body.includes(literal))
+    )
+    if (parts.length === 0) {
+      throw new Error(
+        `${name} lists deprecated ${listName} aliases, but no part in ${path.relative(repo, source)} resolves them.`
+      )
+    }
+    for (const part of parts.flatMap(({ name: partName }) => [
+      partName,
+      ...(aliasesOf.get(partName) ?? []),
+    ])) {
+      deprecatedValues[part] ??= {}
+      deprecatedValues[part][prop] = aliases
+    }
+  }
+}
+const sortedDeprecatedValues = Object.fromEntries(
+  Object.entries(deprecatedValues).sort(([a], [b]) => a.localeCompare(b))
+)
+
 const requiredParts = []
 for (const name of readdirSync(contractsDir)
   .filter(f => f.endsWith('.json'))
@@ -124,7 +152,7 @@ const data = {
   tiers,
   nearestPublic,
   publicHints: hints,
-  deprecatedValues,
+  deprecatedValues: sortedDeprecatedValues,
   requiredParts,
 }
 const text = `${JSON.stringify(data, null, 2)}\n`

@@ -15,7 +15,8 @@ const tester = new RuleTester({
   },
 })
 const run = (name, tests) => tester.run(name, plugin.rules[name], tests)
-const ui = "import { Button, Card, Dialog, DialogPopup, Tabs } from '@atom63/ui-react'\n"
+const ui =
+  "import { AlertDialogAction, AlertDialogCancel, AlertDialogContent, Button, Card, Dialog, DialogPopup, Tabs, TabsList } from '@atom63/ui-react'\n"
 
 run('no-raw-control', {
   valid: [
@@ -212,6 +213,9 @@ run('no-deprecated-value', {
   valid: [
     { code: `${ui}export const A = () => <DialogPopup size="md" />` },
     { code: 'export const A = () => <DialogPopup size="default" />' },
+    // AlertDialogAction takes Button's variants; the popup's alias is not its own (#698).
+    { code: `${ui}export const A = () => <AlertDialogAction variant="destructive" />` },
+    { code: `${ui}export const A = () => <AlertDialogCancel size="default" />` },
   ],
   invalid: [
     {
@@ -225,8 +229,13 @@ run('no-deprecated-value', {
       ],
     },
     {
-      code: `${ui}export const A = () => <Tabs size={'default'} />`,
-      output: `${ui}export const A = () => <Tabs size={'md'} />`,
+      code: `${ui}export const A = () => <TabsList size={'default'} />`,
+      output: `${ui}export const A = () => <TabsList size={'md'} />`,
+      errors: [{ messageId: 'finding' }],
+    },
+    {
+      code: `${ui}export const A = () => <AlertDialogContent variant="destructive" />`,
+      output: `${ui}export const A = () => <AlertDialogContent variant="error" />`,
       errors: [{ messageId: 'finding' }],
     },
   ],
