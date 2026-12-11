@@ -251,10 +251,14 @@ as a patch, not into the repo's copy (see "Getting and updating the kit").
 The harness runs on Herdr Core (`hc`) alone. With the Herdr desktop app, `bin/run-herdr-ui` adds two mods,
 installed per machine from `herdr-app/` (the kit is their source; run it again after a kit update):
 
-- **Inbox** (`lead-inbox`): the cards above, for every repo a live terminal on this machine is in, plus the
-  run's live panes. A card's `images:` show as thumbnails; one opens a viewer window (←/→, the whole image, Open
+- **Inbox** (`lead-inbox`): the cards above, for every repo a live terminal is in, on this machine or another one
+  Herdr reaches (`hc machine ls`; read every 5 s while the window shows, written on that machine), plus the
+  run's live panes, laid out like a threads list: two tabs over a search box. Images shows each card's pictures
+  under its title (New until you open the card); Cards has foldable groups (Needs you, Waiting, Panes, Resolved), one row per card with a status mark,
+  its title, a one-line gist and an unread dot; the picked card unfolds under its row. Its sender links to the pane,
+  and a pane shows the cards it waits on you for. Done and Drop wait 5 s with Undo (u) before anything is sent. A card's `images:` show as thumbnails; one opens a viewer window (←/→, the whole image, Open
   in the system viewer). Herdr draws images only from its own folder, so they're copied to
-  `<app home>/cache/lead-inbox/` by content (safe to delete; it fills again). Keys: ↑/↓, enter send, e edit, c comment, d done, x drop; cmd+enter sends from a text box.
+  `<app home>/cache/lead-inbox/` by content (safe to delete; it fills again). Keys: ↑/↓, enter send, e edit, c comment, d done, x drop, u undo, / search; cmd+enter sends from a text box.
 - **Message a session** (`say`): pick any agent (shown or a background pane) and send it one line, as
   `User: …`. A session waiting on a dialog is refused; answer it yourself. `bin/run-say` is the same from a
   shell.

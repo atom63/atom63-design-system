@@ -4,6 +4,92 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.19 (2026-12-08)
+
+- Inbox panel, laid out like Claude Desktop's threads list: two tabs, Cards and Images, over a search box (`/`;
+  every word, in id, title, detail, draft or sender) in place of the title and counts. Images: each card's pictures
+  under its title (open and waiting first, Resolved folded), New until you open the card; a title opens the card in
+  Cards, and ←/→ in the viewer walk every image shown. The tab you were on is kept. Cards: groups
+  as "Needs you · 2 ⌄" that fold; a new Resolved group (done and dropped cards, newest first, folded) and Waiting
+  cards that open read-only; each row a status mark (spinner while the lead redrafts), the title wrapped, the
+  detail's first sentence, id · age, and an unread dot until you open the card (kept in the mod's localStorage);
+  the picked card unfolds on a rail under its row, with larger thumbnails. Panes show how long they've been in their
+  state. The footer of key hints is gone. Tests: `summary`, `cardTime`, `ago`, `matches`.
+- From an independent review (Codex), fixed before release:
+  - Writing another machine's inbox: the new text goes on stdin and the old one as its SHA-256 (a file's worth of
+    argv hit E2BIG at ~900 KB), and the check and the swap run under a lock (mkdir), so two panels can't both pass
+    it. Checked on the Mac mini: match, changed (3), locked (5), a 2 MB file.
+  - Edit / Comment send against the card as it was when you started typing; if a reload changed its draft or its
+    lead meanwhile, nothing is sent and your text stays.
+  - Keys act only on a card you can see: not while Needs you is folded. Picking a card from Panes or Images
+    unfolds its group.
+  - Undo is a bar at the bottom, outside tabs, groups and search; `u` undoes the newest; a held key doesn't queue
+    twice; a Done / Drop that runs later no longer clears a text box you're typing in, and its errors are
+    notifications, not text on another card.
+  - Reloads overlap; only the newest one started lands. A failed repo lookup is retried after a minute.
+    `.harness.conf` with CRLF reads right.
+  - A pane name resolves inside the card's repo (two repos may both have a `website-nav`); more than one match stops
+    the send. `from: lead` links to the file's `lead:` terminal.
+  - Remote images: size checked against the bytes received (exec stops at 8 MiB), over 5 MB says so; failed reads
+    are tried again; a thumbnail still loading doesn't open the viewer or mark the card read. Thumbnails show the
+    whole picture, fitted; Images titles wrap to two lines.
+  - Read marks of a machine that's away are kept; the card that unfolds on its own counts as opened.
+  - `update()` keeps each line's own ending in a file mixing LF and CRLF (it used to make them all CRLF).
+  - Lead skill: before acting on an answer takes a while, mark the card `sent` (answer received) first.
+- From Codex's second look at those fixes:
+  - The remote lock is never taken over by age (removing a "stale" lock could remove a live one): a lock left by
+    a writer that died is reported, with its path, for you to remove. Cleanup is set before the temp file is made
+    and runs on INT / TERM / HUP; the temp file keeps the inbox's mode; a failing hash command is a failure (4), not
+    a mismatch (3). Checked on the Mac mini again, old lock included.
+  - A write whose answer was lost (connection dropped after the mv) counts as done when the card's latest step is
+    the one it wrote (`landed`), so the message still goes out instead of the card staying `sent` unsent.
+  - A pane name resolves only once every live terminal of that name on the machine has its repo looked up; until
+    then the send waits ("try again in a moment"). Edit / Comment also remember the terminal they were typed for
+    and refuse if the name means another one at send time.
+  - Reloads run one at a time, with one catch-up run after, so a slow machine delays the list instead of starving
+    it. A lookup that found no repo is tried again after a minute.
+  - Undo while typing in another card keeps that card picked. A held key moves the selection but doesn't repeat
+    Send, Done, Drop or Undo.
+  - Read marks are no longer written by drawing: the unfolded card just shows no dot or New until you pick it or
+    act on it. An inbox that failed to read keeps its marks.
+  - Remote images up to 6.2 MB show (what still fits exec's 8 MiB as base64); larger ones say so once instead of
+    being retried every 15 s.
+- Known limits, not changed here: the lead edits `inbox.md` without the panel's lock; an image replaced under the
+  same path shows the old one until the panel restarts; the panel reads `inbox.md` with `readTextFile`, which stops
+  at 1 MiB; a quick answer the lead acts on at once isn't first marked received.
+- Inbox panel reads other machines: a live terminal on a machine Herdr reaches (`mini/t4`) brings in its repo's
+  inbox, named `<repo> (<machine>)`. Read with `readTextFile(…, { on })` every 5 s while the window shows (no
+  folder watch there); written with a compare-and-swap run on that machine (`sh`: replace only if the file still
+  holds the text read, through a temp file and mv); `lead: t4` and pane names resolve on the card's machine;
+  images come over as base64. Tests: `machineOf`, `qualify`, `fromBase64` (1.2 MB in a few ms).
+- Cards and panes link: a card's `from:` is a link to that pane when it's live, and a pane lists the open cards
+  it waits on you for (click: unfolds the card), with a dot.
+- Done and Drop wait 5 s with Undo (button, or `u`) before writing or sending; the card leaves the list at once. If
+  the panel closes first nothing is sent and the card stays open. A failure afterwards is a notification.
+- Image viewer: ←/→ work as soon as it opens (it takes the keyboard again once the window is up), each image titled
+  with its card.
+- The panel says Loading… until its first read, and looks the repos up all at once (each lookup on another machine
+  is a round trip).
+- Lead skill: a card the user answers in chat, without the `[<id>]` tag, is closed by the lead like any other
+  answer (`log: … user answered in chat: …`), so it doesn't stay under Needs you (from YZ, 2026-12-08).
+- Cancel and Esc in a text box clear its error line too ("Write a comment first." no longer carries over to the next
+  card that reuses the id).
+
+## 4.18.2 (2026-12-08)
+
+From the atom63-tools run `2026-12-07-image-modes`:
+
+- Lead: after a local land pushes main, wait for main's CI before reporting it landed (a pane's check passed
+  locally with Chromium; CI's job lacked it and main went red).
+- Lead: before recommending items, check the roadmap's In Progress against `git log` (it was a week stale and the
+  lead recommended two items that had shipped).
+
+## 4.18.1 (2026-12-08)
+
+- Doctor: a lead skill that a repo builds into `.claude/skills/` from its own `skills/` (atom63-vite, via
+  `skills-build`) gains a `user-invokable: true` line; doctor now counts it as the kit's copy. SETUP step 6 says
+  where the skill goes in such a repo.
+
 ## 4.18 (2026-12-08)
 
 - `HARNESS_REVIEW` in `.harness.conf` picks the independent reviewer: `claude` (a fresh subagent), `codex`, or
