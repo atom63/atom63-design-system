@@ -1,0 +1,86 @@
+/*
+ * ChatMessage structure: the layout of the transcript, the turn and its parts, and the error
+ * icon. The recipe (the bubble's fills and edges for each role and appearance, its radius and
+ * padding, the error's and the actions' colours, and the spacing and type steps) is design data
+ * in packages/design/components/chat-message/recipe.json; `pnpm generate:design` writes
+ * chat-message.css from the two. Edit structure here and values there; never edit
+ * chat-message.css. Layout is logical: the user's turn sits on the trailing side and mirrors in
+ * right-to-left scripts. ChatMessageList stays here whole: it is the transcript around the turns,
+ * not a turn.
+ */
+
+.a63-ChatMessageList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-6);
+  min-width: 0;
+}
+
+.a63-ChatMessage {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.a63-ChatMessage[data-role='user'] {
+  flex-direction: row-reverse;
+}
+
+.a63-ChatMessage-avatar {
+  display: flex;
+  flex: none;
+}
+
+.a63-ChatMessage-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.a63-ChatMessage[data-role='user'] .a63-ChatMessage-body {
+  align-items: flex-end;
+}
+
+.a63-ChatMessage-content {
+  min-width: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.a63-ChatMessage[data-appearance='bubble'] .a63-ChatMessage-content {
+  max-inline-size: min(100%, 36rem);
+}
+
+.a63-ChatMessage[data-role='user'] .a63-ChatMessage-content {
+  max-inline-size: min(85%, 36rem);
+  white-space: pre-wrap;
+}
+
+.a63-ChatMessage-content > :first-child {
+  margin-block-start: 0;
+}
+
+.a63-ChatMessage-content > :last-child {
+  margin-block-end: 0;
+}
+
+.a63-ChatMessage-error {
+  display: flex;
+  align-items: flex-start;
+}
+
+.a63-ChatMessage-error > svg {
+  flex: none;
+  width: var(--a63-space-4);
+  height: 1lh;
+  color: var(--a63-status-danger);
+}
+
+.a63-ChatMessage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* @recipe: the generated recipe rules go here. */

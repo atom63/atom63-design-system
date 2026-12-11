@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-message",
+  "description": "How a ChatMessage looks for each role and appearance: where a value is drawn straight onto a part, that property, and the slots it sets for the rest. The surface archetype: the person’s turn is a bubble on the muted surface (it carries the brand tint through --a63-surface-tint), with a transparent edge that forced colors paint; the assistant’s is plain text by default, or a bubble on the panel surface with a subtle border. Text reads the base type step, the error the small step in the danger text, the actions the secondary text. The web renderer prints it as the rules of chat-message.css; chat-message.native.css holds the layout (the turn on its side, the body column, the bubble’s width), the error icon and the list.",
+  "axes": ["role", "appearance"],
+  "axisDefaults": {
+    "role": "assistant"
+  },
+  "rules": [
+    {
+      "description": "The turn: the bubble’s radius and padding, a group step to the avatar, the base type step in primary text.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "bubble-radius": {
+          "var": "--radius-2xl"
+        },
+        "bubble-padding-block": {
+          "var": "--a63-space-2"
+        },
+        "bubble-padding-inline": {
+          "var": "--a63-space-4"
+        }
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "var": "--typography-base-line-height"
+        }
+      }
+    },
+    {
+      "description": "The body: a tight step between the content, the error and the actions.",
+      "part": "body",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "A bubble: the bubble’s padding and radius around the content.",
+      "part": "content",
+      "when": {
+        "appearance": "bubble"
+      },
+      "properties": {
+        "padding-block": {
+          "ref": "chat-message.bubble-padding-block"
+        },
+        "padding-inline": {
+          "ref": "chat-message.bubble-padding-inline"
+        },
+        "border-radius": {
+          "ref": "chat-message.bubble-radius"
+        }
+      }
+    },
+    {
+      "description": "The person’s turn: the muted surface, with an edge that stays transparent until forced colors paint it.",
+      "part": "content",
+      "when": {
+        "role": "user"
+      },
+      "properties": {
+        "border": {
+          "seq": [
+            {
+              "var": "--a63-control-border-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "keyword": "transparent"
+            }
+          ]
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "The assistant’s turn as a bubble: the panel surface with a subtle border.",
+      "part": "content",
+      "when": {
+        "role": "assistant",
+        "appearance": "bubble"
+      },
+      "properties": {
+        "border": {
+          "seq": [
+            {
+              "var": "--a63-control-border-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-border-subtle"
+            }
+          ]
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "description": "The error: the small type step in the danger text, its icon a small step before it.",
+      "part": "error",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        },
+        "color": {
+          "var": "--a63-text-danger"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "Under an assistant bubble, the error steps in a little from the bubble’s edge.",
+      "part": "error",
+      "when": {
+        "role": "assistant",
+        "appearance": "bubble"
+      },
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The actions: a tight step apart and in from the edge, in secondary text.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "padding-inline": {
+          "var": "--a63-space-1"
+        }
+      }
+    }
+  ]
+}

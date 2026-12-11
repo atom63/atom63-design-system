@@ -1,0 +1,20 @@
+{
+  "$comment": "How the web renderer draws ChatMessage's recipe (packages/design/components/chat-message/recipe.json): the root class, each part's selector, the attribute of each axis, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write chat-message.css.",
+  "recipe": "packages/design/components/chat-message/recipe.json",
+  "native": "chat-message.native.css",
+  "output": "chat-message.css",
+  "root": ".a63-ChatMessage",
+  "slotPrefix": "--chat-message-",
+  "parts": {
+    "root": "",
+    "body": " .a63-ChatMessage-body",
+    "content": " .a63-ChatMessage-content",
+    "error": " .a63-ChatMessage-error",
+    "actions": " .a63-ChatMessage-actions"
+  },
+  "axes": {
+    "role": "data-role",
+    "appearance": "data-appearance"
+  },
+  "states": {}
+}
