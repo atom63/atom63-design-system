@@ -1,0 +1,135 @@
+/*
+ * AlertDialog: what the recipe does not carry. The recipe (packages/design/components/
+ * alert-dialog/recipe.json, printed below the marker) paints the popup, backdrop, header, media
+ * chip, title, description and footer; this file holds the layout, the viewport and stacking,
+ * the alignment, the entrance and exit transitions and the popup's scale, the mobile sheet and
+ * the reduced-motion state. Base UI sets data-starting-style / data-ending-style on the backdrop
+ * and popup.
+ */
+
+.a63-AlertDialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-scrim, 500);
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    backdrop-filter var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-AlertDialog-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-modal, 600);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto 3fr;
+  justify-items: center;
+  block-size: var(--a63-viewport-height, 100vh);
+  max-block-size: var(--a63-viewport-height, 100vh);
+  padding-block: max(var(--a63-space-4), var(--a63-safe-area-top, 0px))
+    max(var(--a63-space-4), var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
+  padding-inline: max(var(--a63-space-4), var(--a63-safe-area-left, 0px))
+    max(var(--a63-space-4), var(--a63-safe-area-right, 0px));
+}
+
+.a63-AlertDialog-popup {
+  position: relative;
+  grid-row-start: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-height: 100%;
+  min-height: 0;
+  transform-origin: center;
+  outline: none;
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+.a63-AlertDialog-popup[data-starting-style],
+.a63-AlertDialog-popup[data-ending-style] {
+  transform: scale(0.98);
+}
+
+/* ── Header / footer / media / title ───────────────────────────────────── */
+.a63-AlertDialog-header {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .a63-AlertDialog-header {
+    text-align: start;
+  }
+}
+
+.a63-AlertDialog-footer {
+  display: flex;
+  flex-direction: column-reverse;
+}
+@media (max-width: 639px) {
+  .a63-AlertDialog-footer > [data-slot] {
+    width: 100%;
+  }
+}
+@media (min-width: 640px) {
+  .a63-AlertDialog-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+    border-end-start-radius: calc(var(--radius-2xl) - 1px);
+    border-end-end-radius: calc(var(--radius-2xl) - 1px);
+  }
+}
+
+.a63-AlertDialog-media {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--a63-space-2);
+}
+@media (min-width: 640px) {
+  .a63-AlertDialog-media {
+    margin-inline: 0;
+  }
+}
+
+.a63-AlertDialog-title {
+  /* Even lines when a title wraps, not a last word on its own. */
+  text-wrap: balance;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* ── Mobile: stick the sheet to the bottom edge ──────────────────────────
+   After the recipe, so the sheet's full width, square corners and open sides
+   beat the popup's width step and border, and the header's tighter foot beats
+   its section step. */
+@media (max-width: 639px) {
+  .a63-AlertDialog-viewport[data-stick-bottom] {
+    grid-template-rows: 1fr auto;
+    padding: max(3rem, var(--a63-safe-area-top, 0px)) 0 0;
+  }
+  .a63-AlertDialog-popup[data-stick-bottom] {
+    max-width: none;
+    transform-origin: bottom;
+    border-inline-width: 0;
+    border-block-end-width: 0;
+    border-radius: 0;
+    padding-bottom: max(var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
+  }
+  .a63-AlertDialog-popup[data-stick-bottom][data-starting-style],
+  .a63-AlertDialog-popup[data-stick-bottom][data-ending-style] {
+    transform: translateY(1rem);
+  }
+  .a63-AlertDialog-popup .a63-AlertDialog-header {
+    padding-bottom: var(--a63-space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-AlertDialog-backdrop,
+  .a63-AlertDialog-popup {
+    transition: none;
+  }
+}

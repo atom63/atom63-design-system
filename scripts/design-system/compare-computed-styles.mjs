@@ -708,6 +708,74 @@ const COMPONENTS = {
       return out
     },
   },
+  'alert-dialog': {
+    contract: 'packages/ui-foundation/contracts/components/alert-dialog.json',
+    markup({ variant, size, footer, motion, stick }) {
+      const motionAttribute = motion ? `data-${motion}-style=""` : ''
+      return `<div class="a63-AlertDialog-backdrop" data-slot="alert-dialog-backdrop" ${motionAttribute}></div><div class="a63-AlertDialog-viewport" data-slot="alert-dialog-viewport" ${stick ? 'data-stick-bottom=""' : ''}><div class="a63-AlertDialog-popup" data-slot="alert-dialog-popup" role="alertdialog" data-variant="${variant}" data-size="${size}" ${stick ? 'data-stick-bottom=""' : ''} ${motionAttribute}><div class="a63-AlertDialog-header" data-slot="alert-dialog-header"><div class="a63-AlertDialog-media" data-slot="alert-dialog-media"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/></svg></div><h2 class="a63-AlertDialog-title" data-slot="alert-dialog-title">Delete file?</h2><p class="a63-AlertDialog-description" data-slot="alert-dialog-description">This cannot be undone.</p></div><div class="a63-AlertDialog-footer" data-slot="alert-dialog-footer" data-variant="${footer}"><button type="button" data-slot="alert-dialog-cancel">Cancel</button><button type="button" data-slot="alert-dialog-action">Delete</button></div></div></div>`
+    },
+    parts: [
+      ['.a63-AlertDialog-backdrop', null],
+      ['.a63-AlertDialog-viewport', null],
+      ['.a63-AlertDialog-popup', null],
+      ['.a63-AlertDialog-header', null],
+      ['.a63-AlertDialog-media', null],
+      ['.a63-AlertDialog-media svg', null],
+      ['.a63-AlertDialog-title', null],
+      ['.a63-AlertDialog-description', null],
+      ['.a63-AlertDialog-footer', null],
+      ['.a63-AlertDialog-footer > button', null],
+    ],
+    forced: {},
+    /**
+     * In the default look: every variant, size and footer at rest, entering and leaving, and as a
+     * phone's bottom sheet and centred; under forced colours and reduced motion. In every other
+     * look: every variant and footer at rest.
+     */
+    cases(lists) {
+      const full = []
+      for (const variant of lists.variants.values)
+        for (const size of lists.sizes.values)
+          for (const footer of lists.footerVariants) {
+            for (const motion of [null, 'starting', 'ending'])
+              full.push({ variant, size, footer, motion, state: 'rest' })
+            for (const stick of [false, true])
+              full.push({ variant, size, footer, stick, state: 'rest', media: 'phone' })
+            full.push({
+              variant,
+              size,
+              footer,
+              stick: true,
+              motion: 'ending',
+              state: 'rest',
+              media: 'phone',
+            })
+          }
+      full.push({
+        variant: 'error',
+        size: 'md',
+        footer: 'default',
+        state: 'rest',
+        media: 'forced-colors',
+      })
+      full.push({
+        variant: 'error',
+        size: 'md',
+        footer: 'default',
+        state: 'rest',
+        media: 'reduced-motion',
+      })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants.values)
+            for (const footer of lists.footerVariants)
+              out.push({ variant, size: 'md', footer, state: 'rest', theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
   dialog: {
     contract: 'packages/ui-foundation/contracts/components/dialog.json',
     markup({ size, footer, close, panel, motion, stick }) {

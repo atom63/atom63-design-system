@@ -69,6 +69,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/alert-dialog.browser.test.ts › AlertDialog golden cells match Chromium"
+        },
         "outcomes": {
           "consequential-action-requires-explicit-confirmation": "tested",
           "cancel-dismisses-without-performing-the-action": "tested",
@@ -81,6 +85,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "consequential-action-requires-explicit-confirmation": "untested",
           "cancel-dismisses-without-performing-the-action": "untested",

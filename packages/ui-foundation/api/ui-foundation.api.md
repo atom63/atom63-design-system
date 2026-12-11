@@ -240,7 +240,7 @@ export const alertDialogContract: {
     footerVariants: readonly ["default", "bare"];
     sizes: readonly ["md", "sm"];
     slots: readonly ["alert-dialog-portal", "alert-dialog-trigger", "alert-dialog-backdrop", "alert-dialog-viewport", "alert-dialog-popup", "alert-dialog-header", "alert-dialog-footer", "alert-dialog-media", "alert-dialog-title", "alert-dialog-description", "alert-dialog-close", "alert-dialog-action", "alert-dialog-cancel"];
-    states: readonly ["closed", "open"];
+    states: readonly ["closed", "open", "starting", "ending"];
     variants: readonly ["default", "error", "info", "success", "warning"];
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
@@ -278,7 +278,7 @@ export const alertDialogSlots: readonly ["alert-dialog-portal", "alert-dialog-tr
 export type AlertDialogState = (typeof alertDialogStates)[number];
 
 // @public (undocumented)
-export const alertDialogStates: readonly ["closed", "open"];
+export const alertDialogStates: readonly ["closed", "open", "starting", "ending"];
 
 // @public (undocumented)
 export type AlertDialogVariant = (typeof alertDialogVariants)[number];

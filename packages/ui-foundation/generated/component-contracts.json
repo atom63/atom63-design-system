@@ -109,7 +109,7 @@
         "alert-dialog-action",
         "alert-dialog-cancel"
       ],
-      "states": ["closed", "open"],
+      "states": ["closed", "open", "starting", "ending"],
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger", "action"],
       "accessibility": { "pattern": "alertdialog" },

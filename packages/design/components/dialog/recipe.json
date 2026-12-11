@@ -2,10 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "dialog",
   "description": "How a Dialog looks: its popup, backdrop, close button, header, title, description, panel and footer, by width step and footer chrome, and how the popup and backdrop enter and leave. The popup is the raised overlay surface (overlay fill, gloss, texture, backdrop and shadow, a subtle border at the overlay width and radius) at a width step of 24, 32 or 40rem; the backdrop is the scrim, blurred 4px. The close button is a muted ghost icon button that takes the control hover fill and primary text under a pointer or a press, with the control focus ring. The title is semibold at the xl type step, the description secondary at the sm control size; the header, panel and footer sit a section step in. The default footer is a band of the muted surface at 72% under a subtle hairline; the bare footer has none. Entering and leaving, the popup and backdrop are transparent. The web renderer prints it as the rules of dialog.css; dialog.native.css holds the layout, the viewport, the transitions and the popup’s scale, the mobile sheet, the close button’s target, the scroll fade and the reduced-motion state.",
-  "axes": [
-    "size",
-    "footerVariant"
-  ],
+  "axes": ["size", "footerVariant"],
   "rules": [
     {
       "description": "The popup: the raised overlay surface in primary text, with the close button’s size for the layout to read.",
@@ -101,10 +98,7 @@
       },
       "properties": {
         "max-width": {
-          "dim": [
-            24,
-            "rem"
-          ]
+          "dim": [24, "rem"]
         }
       }
     },
@@ -115,10 +109,7 @@
       },
       "properties": {
         "max-width": {
-          "dim": [
-            32,
-            "rem"
-          ]
+          "dim": [32, "rem"]
         }
       }
     },
@@ -129,20 +120,14 @@
       },
       "properties": {
         "max-width": {
-          "dim": [
-            40,
-            "rem"
-          ]
+          "dim": [40, "rem"]
         }
       }
     },
     {
       "description": "Entering and leaving, the popup is transparent.",
       "when": {
-        "state": [
-          "starting",
-          "ending"
-        ]
+        "state": ["starting", "ending"]
       },
       "properties": {
         "opacity": 0
@@ -160,10 +145,7 @@
           "fn": "blur",
           "args": [
             {
-              "dim": [
-                4,
-                "px"
-              ]
+              "dim": [4, "px"]
             }
           ]
         }
@@ -173,10 +155,7 @@
       "description": "Entering and leaving, the backdrop is transparent.",
       "part": "backdrop",
       "when": {
-        "state": [
-          "starting",
-          "ending"
-        ]
+        "state": ["starting", "ending"]
       },
       "properties": {
         "opacity": 0
@@ -371,10 +350,7 @@
                   "var": "--a63-surface-muted"
                 },
                 "weight": {
-                  "dim": [
-                    72,
-                    "%"
-                  ]
+                  "dim": [72, "%"]
                 }
               },
               {
