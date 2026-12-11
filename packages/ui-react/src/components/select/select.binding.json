@@ -1,0 +1,32 @@
+{
+  "$comment": "How the web renderer draws Select's recipe (packages/design/components/select/recipe.json): the trigger as the root, each part's selector (an option and its check stand alone, since the popup is portalled out of the trigger), the attribute of each axis, the selectors of each state (an option's state goes on the option; hover holds only where a fine pointer can hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write select.css.",
+  "recipe": "packages/design/components/select/recipe.json",
+  "native": "select.native.css",
+  "output": "select.css",
+  "root": ".a63-Select-trigger",
+  "slotPrefix": "--select-",
+  "parts": {
+    "root": "",
+    "value": " .a63-Select-value",
+    "icon": " .a63-Select-icon",
+    "icon-glyph": { "in": "icon", "selector": " svg" },
+    "item": { "at": ".a63-Select-item" },
+    "item-indicator": { "in": "item", "selector": " .a63-Select-item-indicator" },
+    "item-indicator-glyph": { "in": "item-indicator", "selector": " svg" }
+  },
+  "axes": {
+    "size": "data-size"
+  },
+  "states": {
+    "hover": {
+      "selectors": [":where(:not([data-disabled])):hover"],
+      "media": "(hover: hover) and (pointer: fine)"
+    },
+    "focus-visible": [":focus-visible"],
+    "invalid": ["[data-invalid]", "[aria-invalid='true']"],
+    "disabled": ["[data-disabled]"],
+    "placeholder": { "part": "value", "selectors": ["[data-placeholder]"] },
+    "highlighted-item": { "part": "item", "selectors": ["[data-highlighted]"] },
+    "disabled-item": { "part": "item", "selectors": ["[data-disabled]"] }
+  }
+}
