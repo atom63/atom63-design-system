@@ -6,6 +6,7 @@ import type { CDPSession, Locator, Page } from 'playwright'
 import { type CameraMove, cameraFilter, cameraLegs, settle } from './camera.ts'
 import { installedFilterFileOption } from './ffmpeg.ts'
 import { type CameraMotion, DEFAULT_MOTION } from './motion.ts'
+import { revealDelta, wheelMoved } from './reveal.ts'
 
 /**
  * Scripted UI demo recorder.
@@ -347,16 +348,17 @@ export class Director {
     return { x: box.x + box.width * ax, y: box.y + box.height * ay, box }
   }
 
-  /** Scrolls a target into view with the wheel under the cursor, the way a person would. */
+  /**
+   * Scrolls a target into view with the wheel under the cursor, the way a person would. The edge margin
+   * follows the viewport's height, and it stops as soon as a wheel moves nothing (a page or panel that can't
+   * scroll), so a control near the bottom of a short panel is clicked at once.
+   */
   async reveal(target: Locator) {
     for (let attempt = 0; attempt < 30; attempt += 1) {
       const box = await target.boundingBox()
       if (!box) return
-      const margin = 150
-      const below = box.y + box.height - (this.viewport.height - margin)
-      const above = margin - box.y
-      if (below <= 0 && above <= 0) return
-      const delta = below > 0 ? Math.min(below, 240) : -Math.min(above, 240)
+      const delta = revealDelta(box, this.viewport.height)
+      if (delta === 0) return
       const hoverX = Math.min(Math.max(box.x + box.width / 2, 8), this.viewport.width - 8)
       const hoverY = Math.min(Math.max(this.viewport.height / 2, 8), this.viewport.height - 8)
       if (Math.hypot(this.x - hoverX, this.y - hoverY) > 30) await this.moveTo(hoverX, hoverY, 420)
@@ -365,6 +367,8 @@ export class Director {
         await sleep(18)
       }
       await sleep(120)
+      const after = await target.boundingBox()
+      if (!after || !wheelMoved(box, after)) return
     }
   }
 
