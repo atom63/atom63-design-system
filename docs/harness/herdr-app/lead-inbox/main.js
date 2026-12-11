@@ -21,7 +21,7 @@ import { View, div, image, svg } from "gpui-kit";
 import * as fs from "fs/promises";
 import { v_flex, h_flex, TextareaState, Textarea, InputState, Input } from "gpui-base";
 import { terminals, agents, run, hc, exec, theme, props, settings, shared, setShared, readTextFile, writeTextFile, watchFolder, notify, checking, openOverlay, closeOverlay, appHome, home, window } from "herdr";
-import { parse, transition, message, recipient, counts, repoState, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
+import { parse, transition, message, recipient, counts, repoState, leadStatus, agentName, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
 
 const ICON = (name) => `mods/workspace-chrome/${name}.svg`;
 const SEEN_KEY = "lead-inbox.seen";
@@ -323,6 +323,24 @@ export default class Inbox extends View {
     return named.sure && named.list.length === 1 ? named.list[0] : null;
   }
 
+  // The box's lead as leadStatus() sees it: gone, running no agent, or live and named by its tab.
+  leadOf(box) {
+    const address = qualify(box.inbox.lead, box.machine);
+    return leadStatus(address, terminals().find((x) => x.address === address), agents().find((a) => a.address === address));
+  }
+
+  // The Draft line's recipient: where Send would go (the same resolve() it uses), named by its tab; or why it can't.
+  draftTo(card) {
+    const to = recipient(card.box.inbox, card);
+    if (!to) return { label: "nobody", warn: "no lead yet, Send will fail" };
+    const r = this.resolve(to, card.box);
+    if (!r.target) return { label: to, warn: /isn't running/.test(r.error) ? "gone, Send will fail" : r.error.replace(/\.$/, "") };
+    const agent = agents().find((a) => a.address === r.target.address);
+    if (!agent?.app) return { label: to, warn: "no agent there, Send will fail" };
+    const name = agentName(agent);
+    return { label: [to === r.target.address ? to : `${to} (${r.target.address})`, name].filter(Boolean).join(" · ") };
+  }
+
   cards() {
     return this.boxes.flatMap((b) => b.inbox.cards.map((c) => ({ ...c, box: b, key: `${b.id}#${c.id}` })));
   }
@@ -593,7 +611,7 @@ export default class Inbox extends View {
 
     // The repos the panel reads, one row each: is there a lead, what's in its inbox.
     const repoRow = (b) => {
-      const [warn, rest] = repoState(b.inbox, b.text);
+      const [warn, rest] = repoState(b.inbox, b.text, this.leadOf(b));
       return h_flex().id(`repo-${b.id}`).w_full().px(8).py(6).gap(10).items_center().justify_between()
         .child(div().flex_none().text_size(12.5).text_color(t.foreground).child(b.name))
         .child(h_flex().min_w(0).gap(4).text_size(11.5).text_color(t.dim)
@@ -678,7 +696,11 @@ export default class Inbox extends View {
       }
       if (!isOpen || this.mode === "view") {
         rail.child(v_flex().p(10).gap(4).rounded(8).bg(t.background).border_1().border_color(t.input)
-          .child(div().text_size(10.5).text_color(t.dim).child(isOpen ? `Draft → ${to}` : `Last draft → ${to}`))
+          .child(isOpen ? (() => {
+            const d = this.draftTo(c);
+            return h_flex().gap(4).text_size(10.5).text_color(t.dim).child(div().child(`Draft → ${d.label}`))
+              .when(Boolean(d.warn), (el) => el.child(div().text_color(t.working).child(`: ${d.warn}`)));
+          })() : div().text_size(10.5).text_color(t.dim).child(`Last draft → ${to}`))
           .child(div().whitespace_normal().text_size(12.5).text_color(t.foreground).child(c.draft || "(no draft: Edit to write one)")));
         if (isOpen) {
           rail.child(h_flex().gap(6).flex_wrap()
