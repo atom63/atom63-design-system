@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { CDPSession, Locator, Page } from 'playwright'
 import { type CameraMove, cameraFilter, cameraLegs, settle } from './camera.ts'
+import { installedFilterFileOption } from './ffmpeg.ts'
 import { type CameraMotion, DEFAULT_MOTION } from './motion.ts'
 
 /**
@@ -745,7 +746,7 @@ export class Director {
         '-i',
         list,
         ...inputs,
-        '-filter_complex_script',
+        installedFilterFileOption(),
         filterFile,
         '-map',
         '[v]',
