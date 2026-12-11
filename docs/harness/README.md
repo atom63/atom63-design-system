@@ -353,7 +353,7 @@ cp -R docs/harness/skill/lead/. .claude/skills/lead/        # and no-prose, if i
 docs/harness/bin/run-doctor && docs/harness/bin/run-smoke
 ```
 
-Read `CHANGELOG.md` before updating: a version can ask for a step (moving settings, a new ignore line). Change the
+`run-doctor` says when the copy is behind the kit's main. Read `CHANGELOG.md` before updating: a version can ask for a step (moving settings, a new ignore line). Change the
 kit in its own repository, not in a repo's copy: a local edit makes the next pull conflict. A fix found while
 using it goes back as a change to the kit's repository, then every repo pulls it.
 
