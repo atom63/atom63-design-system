@@ -394,6 +394,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/field.browser.test.ts › Field golden cells match Chromium"
+        },
         "outcomes": {
           "label-identifies-control": "tested",
           "description-explains-input": "tested",
@@ -406,6 +410,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "label-identifies-control": "untested",
           "description-explains-input": "untested",

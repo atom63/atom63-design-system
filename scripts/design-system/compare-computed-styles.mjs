@@ -714,6 +714,62 @@ const COMPONENTS = {
       return out
     },
   },
+  field: {
+    contract: 'packages/ui-foundation/contracts/components/field.json',
+    markup({ legendVariant, orientation, invalid, disabled, choice }) {
+      const flags = `${invalid ? 'data-invalid="true"' : ''} ${disabled ? 'data-disabled="true"' : ''}`
+      const field = `<div class="a63-Field" data-slot="field" role="group" data-orientation="${orientation}" ${flags}><label class="a63-FieldLabel" data-slot="field-label" for="f1">Email</label><input id="f1" style="inline-size:10rem" /><p class="a63-FieldDescription" data-slot="field-description">We never share it. <a href="#">Why?</a></p><div class="a63-FieldError" data-slot="field-error" role="alert">Enter an email.</div></div>`
+      const content = `<div class="a63-Field" data-slot="field" data-orientation="horizontal" ${flags}><span role="checkbox" aria-checked="false" style="display:inline-block;inline-size:1rem;block-size:1rem"></span><div class="a63-FieldContent" data-slot="field-content"><div class="a63-FieldTitle" data-slot="field-title">Updates</div><p class="a63-FieldDescription" data-slot="field-description">Weekly.</p></div></div>`
+      const card = choice
+        ? `<label class="a63-FieldLabel" data-slot="field-label"><div class="a63-Field" data-slot="field" data-orientation="horizontal"><span role="radio" data-checked="" aria-checked="true"></span><div class="a63-FieldContent" data-slot="field-content"><div class="a63-FieldTitle" data-slot="field-title">Pro</div></div></div></label>`
+        : ''
+      return `<fieldset class="a63-FieldSet" data-slot="field-set"><legend class="a63-FieldLegend" data-slot="field-legend" data-variant="${legendVariant}">Profile</legend><p class="a63-FieldDescription" data-slot="field-description">Shown publicly.</p><div class="a63-FieldGroup" data-slot="field-group">${field}<div class="a63-FieldSeparator" data-slot="field-separator"><div class="a63-FieldSeparator-line"></div><span class="a63-FieldSeparator-content">Or</span></div>${content}${card}</div></fieldset>`
+    },
+    parts: [
+      ['.a63-FieldSet', null],
+      ['.a63-FieldLegend', null],
+      ['.a63-FieldSet > .a63-FieldDescription', null],
+      ['.a63-FieldGroup', null],
+      ['.a63-Field', null],
+      ['.a63-Field .a63-FieldLabel', null],
+      ['.a63-Field > .a63-FieldDescription', null],
+      ['.a63-FieldDescription a', null],
+      ['.a63-FieldError', null],
+      ['.a63-FieldSeparator', null],
+      ['.a63-FieldSeparator-content', null],
+      ['.a63-FieldContent', null],
+      ['.a63-FieldTitle', null],
+      ['.a63-FieldContent > .a63-FieldDescription', null],
+      ['.a63-FieldGroup > .a63-FieldLabel', null],
+      ['.a63-FieldGroup > .a63-FieldLabel .a63-FieldTitle', null],
+    ],
+    target: '.a63-FieldDescription a',
+    forced: { hover: ['hover'] },
+    /** Every legend variant and orientation, valid, invalid and disabled, with a choice card; in every look. */
+    cases(lists) {
+      const list = []
+      for (const legendVariant of lists.legendVariants)
+        for (const orientation of lists.orientations)
+          for (const [invalid, disabled] of [
+            [false, false],
+            [true, false],
+            [false, true],
+          ])
+            list.push({
+              legendVariant,
+              orientation,
+              invalid,
+              disabled,
+              choice: true,
+              state: 'rest',
+            })
+      list.push({ legendVariant: 'legend', orientation: 'vertical', choice: true, state: 'hover' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'page-title': {
     contract: 'packages/ui-foundation/contracts/components/page-title.json',
     markup({ display, collapsed, first, back }) {

@@ -122,14 +122,16 @@ export function recipeProblems(recipe, file) {
 export function selectorOf(rule, binding) {
   const rulePart = rule.part ?? 'root'
   // A part is a selector after the root, or `{ in, selector }`: a selector after another part,
-  // whose own conditions (an item's state) then go on that part's segment.
+  // whose own conditions (an item's state) then go on that part's segment; or `{ at }`: an
+  // element of its own, which may stand outside the root (Field's set, legend and label).
   const entryOf = name => {
     const entry = binding.parts[name]
     if (entry === undefined) throw new Error(`${binding.file}: no selector for part "${name}"`)
-    return typeof entry === 'string' ? { in: 'root', selector: entry } : entry
+    if (typeof entry === 'string') return { in: 'root', selector: entry }
+    return entry.at !== undefined ? { in: null, selector: entry.at } : entry
   }
   const chain = []
-  for (let name = rulePart; name !== 'root'; name = entryOf(name).in) {
+  for (let name = rulePart; name !== 'root' && name !== null; name = entryOf(name).in) {
     if (chain.includes(name)) throw new Error(`${binding.file}: part "${name}" is inside itself`)
     chain.unshift(name)
   }
@@ -187,8 +189,17 @@ export function selectorOf(rule, binding) {
     const { part: on, selectors } = stateOf(rule.when.except.state)
     add(on, [`:where(:not(${selectors.join(', ')}))`], `state "${rule.when.except.state}"`)
   }
-  let selectors =
-    rulePart === 'root' ? head.map(prefix => `${prefix}${entryOf('root').selector}`) : head
+  // A part of its own stands alone, unless the rule tests the root: then it is the part inside
+  // a root that meets those conditions (a FieldLabel inside a disabled Field).
+  const standalone = chain.length > 0 && entryOf(chain[0]).in === null
+  const rootTested = head.some(prefix => prefix !== binding.root)
+  let selectors = standalone
+    ? rootTested
+      ? head.map(prefix => `${prefix} `)
+      : ['']
+    : rulePart === 'root'
+      ? head.map(prefix => `${prefix}${entryOf('root').selector}`)
+      : head
   for (const name of chain)
     selectors = selectors.flatMap(prefix =>
       tails.get(name).map(suffix => `${prefix}${entryOf(name).selector}${suffix}`)
