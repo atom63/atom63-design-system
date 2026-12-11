@@ -5,7 +5,7 @@ import type { A11yPatternBinding } from '../../a11y/types'
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const accordionIconVariants = ['chevron', 'plus-minus'] as const
-export const accordionStates = ['closed', 'open', 'focus-visible', 'disabled'] as const
+export const accordionStates = ['closed', 'hover', 'open', 'focus-visible', 'disabled'] as const
 export const accordionSlots = [
   'accordion',
   'accordion-item',

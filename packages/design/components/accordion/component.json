@@ -31,12 +31,16 @@
     }
   },
   "states": {
-    "precedence": ["disabled", "focus-visible", "open", "closed"],
+    "precedence": ["disabled", "focus-visible", "open", "hover", "closed"],
     "values": {
       "closed": {
         "description": "The section’s content is hidden; the chevron points down.",
         "drawn": "base",
         "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a trigger; it takes the trigger hover fill.",
+        "drawn": "recipe"
       },
       "open": {
         "description": "The section’s content shows below its trigger; the chevron turns.",
