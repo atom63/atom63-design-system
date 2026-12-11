@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.31
+
+### Minor Changes
+
+- [#724](https://github.com/atom63/atom63-design-system/pull/724) [`207a06b`](https://github.com/atom63/atom63-design-system/commit/207a06be3ce7907a2bbb54942fd6912a71c168d5) Thanks [@atom63](https://github.com/atom63)! - `MOTION_SPRING.springy` (0.25s, bounce 0.25): a short spring with a light overshoot, between `snappy` (0.25s, no bounce) and `bouncy` (0.45s, bounce 0.2), for a nav indicator, a button or label that follows the pointer, or a window settling into its layout. Also in `springs.json` ([#701](https://github.com/ATOM63/atom63-design-system/issues/701)).
+
 ## 0.1.0-beta.30
 
 ### Patch Changes
