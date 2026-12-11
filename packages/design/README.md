@@ -50,6 +50,8 @@ can be a class with the value at its end (`{ "class": "a63-Toast--" }`), `import
 whose properties print with `!important`, and `inline` sends one part's properties at rest, per value
 of one axis, to a generated TypeScript module the component spreads on the element's style
 (Toaster's `toaster-style.ts`).
+The root may be a list of selectors, each keeping its own weight (Input's styled box and its group),
+so a component's own class on one of them wins or loses as it did before the recipe.
 `pnpm generate:design` prints `<name>.css` from the three for every binding it finds. Button is the first component here
 (ADR 0010, Phase 3); `pnpm compare:computed --component button` showed no computed-style
 difference from the hand-written stylesheet across every axis and state.
