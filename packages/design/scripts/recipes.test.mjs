@@ -182,3 +182,31 @@ test('a state can hold only under a media query, which wraps every rule that nam
     /@media \(hover: hover\) \{\n {2}\.a63-SegmentedControl \.a63-SegmentedControl-item/
   )
 })
+
+test('a part of its own stands alone, or inside the root when a rule tests the root', () => {
+  const field = {
+    file: 'field.binding.json',
+    root: '.a63-Field',
+    parts: {
+      root: '',
+      legend: { at: '.a63-FieldLegend' },
+      label: { at: '.a63-FieldLabel' },
+      description: ' .a63-FieldDescription',
+    },
+    axes: { legendVariant: { part: 'legend', attribute: 'data-variant' } },
+    states: { disabled: ["[data-disabled='true']"] },
+  }
+  assert.equal(selectorOf({ part: 'label', when: {} }, field), '.a63-FieldLabel')
+  assert.equal(
+    selectorOf({ part: 'legend', when: { legendVariant: 'label' } }, field),
+    ".a63-FieldLegend[data-variant='label']"
+  )
+  assert.equal(
+    selectorOf({ part: 'label', when: { state: 'disabled' } }, field),
+    ".a63-Field[data-disabled='true'] .a63-FieldLabel"
+  )
+  assert.equal(
+    selectorOf({ part: 'description', when: {} }, field),
+    '.a63-Field .a63-FieldDescription'
+  )
+})

@@ -1,0 +1,234 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "field",
+  "description": "How a Field and the parts around it look: where a value is drawn straight onto a part, that property. The field archetype: a label, its control and the text under it stacked an item step apart in primary text; the description in secondary text; the error, and an invalid field, in the danger text colour; a disabled field draws its label and title at half strength. A set stacks its fields a group step apart and a group a step more; the legend is the control type, md for a legend and sm for a label. The web renderer prints it as the rules of field.css; field.native.css holds the layout of each orientation (the responsive one keyed off the group’s container), the tighter gaps around grouped choices and nested groups, the selection-card label, the description’s optical nudges and its links, the separator’s line and the error list.",
+  "axes": ["legendVariant"],
+  "rules": [
+    {
+      "description": "A set: its fields a group step apart.",
+      "part": "set",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4",
+          "fallback": {
+            "dim": [1, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "The legend: control type, medium weight, in primary text, a little above what it names.",
+      "part": "legend",
+      "when": {},
+      "properties": {
+        "margin-bottom": {
+          "var": "--a63-space-1_5",
+          "fallback": {
+            "dim": [0.375, "rem"]
+          }
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-weight": 500,
+        "line-height": 1.2
+      }
+    },
+    {
+      "description": "A group: its fields a step more apart than a set’s.",
+      "part": "group",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-5",
+          "fallback": {
+            "dim": [1.25, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "A field: its label, control and text an item step apart, in primary text.",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The content beside a control: its lines close together.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "dim": [0.125, "rem"]
+        },
+        "line-height": 1.35
+      }
+    },
+    {
+      "description": "A label: an item step to what it holds.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "line-height": 1.35
+      }
+    },
+    {
+      "description": "A title: the sm control type, medium weight.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "The description: the secondary control type in secondary text.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-secondary",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
+        },
+        "font-weight": 400,
+        "line-height": 1.5
+      }
+    },
+    {
+      "description": "The separator: sm control type.",
+      "part": "separator",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "The separator’s text: secondary, on the page surface, which hides the line behind it.",
+      "part": "separator-content",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-2",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The error: the sm control type in the danger text colour.",
+      "part": "error",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "font-weight": 400
+      }
+    },
+    {
+      "description": "legendVariant=\"legend\": the md control type.",
+      "part": "legend",
+      "when": {
+        "legendVariant": "legend"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        }
+      }
+    },
+    {
+      "description": "legendVariant=\"label\": the sm control type, as a label.",
+      "part": "legend",
+      "when": {
+        "legendVariant": "label"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "Invalid: the field takes the danger text colour.",
+      "when": {
+        "state": "invalid"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the label is drawn at half strength.",
+      "part": "label",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.5
+      }
+    },
+    {
+      "description": "Disabled: the title is drawn at half strength.",
+      "part": "title",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.5
+      }
+    }
+  ]
+}

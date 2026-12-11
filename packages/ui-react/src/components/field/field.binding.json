@@ -1,0 +1,28 @@
+{
+  "$comment": "How the web renderer draws Field's recipe (packages/design/components/field/recipe.json): the root class, each part's selector (every part is an element of its own, which a set or a choice card can hold outside a Field; a rule on the field's state draws the part inside the Field), the attribute of each axis, the selectors of each state, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write field.css.",
+  "recipe": "packages/design/components/field/recipe.json",
+  "native": "field.native.css",
+  "output": "field.css",
+  "root": ".a63-Field",
+  "slotPrefix": "--field-",
+  "parts": {
+    "root": "",
+    "set": { "at": ".a63-FieldSet" },
+    "legend": { "at": ".a63-FieldLegend" },
+    "group": { "at": ".a63-FieldGroup" },
+    "content": { "at": ".a63-FieldContent" },
+    "label": { "at": ".a63-FieldLabel" },
+    "title": { "at": ".a63-FieldTitle" },
+    "description": { "at": ".a63-FieldDescription" },
+    "separator": { "at": ".a63-FieldSeparator" },
+    "separator-content": { "at": ".a63-FieldSeparator-content" },
+    "error": { "at": ".a63-FieldError" }
+  },
+  "axes": {
+    "legendVariant": { "part": "legend", "attribute": "data-variant" }
+  },
+  "states": {
+    "invalid": ["[data-invalid='true']"],
+    "disabled": ["[data-disabled='true']"]
+  }
+}
