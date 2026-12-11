@@ -21,8 +21,13 @@ carries a **draft**: the answer you recommend, written as the user would send it
 of Send in the Herdr app's Inbox panel (`bin/run-herdr-ui`). Put what they need to judge in `detail:` (facts,
 paths to open) and the pictures in `images:` (the before / after shots, the options), not in chat; in chat say one line ("l4 in the inbox: land website-nav?"). A message
 `User: [<id>] …` is the user answering that card: log it in `RUN.md`, act on it, then set `status: done` with a
-`log:` line saying what you did. `… comment on your draft: …`: redraft, `status: open`, a log line. A card the
-user closed without sending (done, dropped) still gets a message; act on it the same way. Never delete a card.
+`log:` line saying what you did. When acting takes a while (a land, a run), first set `status: sent` with
+`log: <date time> answer received` (unless the panel already did), so the card can't be answered twice meanwhile. `… comment on your draft: …`: redraft, `status: open`, a log line. A card the
+user closed without sending (done, dropped) still gets a message; act on it the same way. An answer in chat counts
+too: when a message of the user's, without the `[<id>]` tag, answers an open or `revise` card (it names the card,
+or plainly settles its question), close that card yourself the same way, with `log: <date time> user answered in
+chat: <their words, one line>; <what you did>`, so it doesn't wait in the panel; if you can't tell which card it
+answers, ask in one line. Never delete a card.
 
 **Away from this computer** (the user says they're on a phone or on Herdr from another machine, where the Inbox
 panel can't read this repo): after every card you add or change, run `docs/harness/bin/run-inbox-page` and publish
@@ -44,22 +49,24 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
 1. If `HARNESS_PUSH_URL` is set, `git pull --ff-only "$HARNESS_PUSH_URL" main` first: another machine may have landed
    (README, "Several machines"). Then `docs/harness/bin/run-board`: report anything in flight that overlaps, before
    starting.
-2. Agree the items with the user: two or three, independent, each an hour or more. Fewer or smaller: don't use
+2. Before recommending items, check `HARNESS_ROADMAP`'s In Progress against `git log --since=<its date>`: an item
+   already merged is stale, so update the roadmap first, then recommend.
+3. Agree the items with the user: two or three, independent, each an hour or more. Fewer or smaller: don't use
    panes, unless the user asks for a small test run of the harness itself (a first run after setup).
-3. `.runs/<date>-<slug>/RUN.md` from `templates/RUN.md`. One section per pane.
-4. **Open the code for each item** and fix its owned paths from what you find, not from the plan. Name exact files
+4. `.runs/<date>-<slug>/RUN.md` from `templates/RUN.md`. One section per pane.
+5. **Open the code for each item** and fix its owned paths from what you find, not from the plan. Name exact files
    where two panes share a folder; for a generated file both touch, say both regenerate it on conflict. An item
    that changes values a person sees (tokens, colours, sizes): its paths also cover the scripts that compute or
    check those values (palette generators, plate or theme builders), not only the sources. An item that adds or
    renames a token also reaches every generated list and baseline that names tokens (token catalogs, lint rule
    data, agent indexes, snapshot or nested-scope baselines): find them before the brief (`git grep -l` an existing
    token's name outside its source) and list them too, so the pane regenerates them instead of stopping.
-5. A decision a pane needs before it can start (taste, naming, scope): ask now, as an inbox card. Visual: render
+6. A decision a pane needs before it can start (taste, naming, scope): ask now, as an inbox card. Visual: render
    the options and open them for the user (the card's `detail:` names the folder); never describe a look in words
    only.
-6. Record each decision at once in `HARNESS_DECISIONS` / `HARNESS_ROADMAP` (ask where, if they're empty), on a
+7. Record each decision at once in `HARNESS_DECISIONS` / `HARNESS_ROADMAP` (ask where, if they're empty), on a
    short docs branch, merged now.
-7. A shared contract several panes need: its own small branch, merged before they start.
+8. A shared contract several panes need: its own small branch, merged before they start.
    Where two panes meet at one element (one sets an attribute, the other styles it), write that contract
    into both briefs at its exact level (attribute and selector names, props, types): names that differ
    (`:disabled` vs `data-disabled`) otherwise surface only at `READY`, as a stopgap copied from the old side.
@@ -135,6 +142,9 @@ For the next `READY <sha>` in the queue:
    `hc kill <pane>`, and `docs/harness/bin/run-land <pane> <sha>` (it checks the SHA and runs the full check in the
    worktree first). Then commit the outcome (roadmap line, decisions, Open questions it found) on main, once for
    everything landed in this batch: outcome lines added in two pane branches conflict on the second land.
+   After a local land pushes main, wait for main's CI in the background (`gh run watch <id> --exit-status`) before
+   telling the user it landed: `check:pane` can pass where CI's environment differs (a browser CI doesn't install).
+   Red: fix it on main first, and say so in the report.
    With `HARNESS_LAND=pr` (a main that only takes pull requests), `run-land` instead pushes the branch, opens a pull
    request with auto-merge on and leaves the worktree. Wait for it in the background (`gh pr checks <pane> --watch`);
    once it merged, `docs/harness/bin/run-land --finish <pane>`. A failing check: resume the pane in its worktree
