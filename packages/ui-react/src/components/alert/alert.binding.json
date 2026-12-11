@@ -1,0 +1,18 @@
+{
+  "$comment": "How the web renderer draws Alert's recipe (packages/design/components/alert/recipe.json): the root class, each part's selector, the attribute of each axis and the custom-property prefix of the slots. `pnpm generate:design` reads it to write alert.css.",
+  "recipe": "packages/design/components/alert/recipe.json",
+  "native": "alert.native.css",
+  "output": "alert.css",
+  "root": ".a63-Alert",
+  "slotPrefix": "--alert-",
+  "parts": {
+    "root": "",
+    "icon": " .a63-Alert-icon",
+    "title": " .a63-Alert-title",
+    "description": " .a63-Alert-description"
+  },
+  "axes": {
+    "variant": "data-variant"
+  },
+  "states": {}
+}

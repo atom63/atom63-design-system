@@ -31,6 +31,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/alert.browser.test.ts › Alert golden cells match Chromium"
+        },
         "outcomes": {
           "tone-is-not-conveyed-by-color-alone": "tested",
           "message-remains-readable": "tested",
@@ -42,6 +46,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "tone-is-not-conveyed-by-color-alone": "untested",
           "message-remains-readable": "untested",
@@ -354,6 +361,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/empty.browser.test.ts › Empty golden cells match Chromium"
+        },
         "outcomes": {
           "heading-explains-state": "tested",
           "supporting-copy-provides-context": "tested",
@@ -366,6 +377,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "heading-explains-state": "untested",
           "supporting-copy-provides-context": "untested",

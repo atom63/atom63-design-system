@@ -1,0 +1,498 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "alert",
+  "description": "How Alert looks in each variant: the value of each slot and, where a value is drawn straight onto a part, that property. A status callout on the surface contract: a bordered surface with the theme's gloss, texture, backdrop and shadows. The default variant is neutral, with no fill in light mode and a faint one in dark mode; the four semantic tones tint the border at 32% and the fill at 4% from their status colour, and give it to the icon. The action label is text, so it takes a text role (4.5:1), never the 3:1 status accent: error uses the danger text, the others their status subtle-foreground step. The web renderer prints it as the custom properties and rules of alert.css; alert.native.css holds the grid that reflows for the icon and the action, the icon box, the action's place and the ghost and link Buttons in it, which read the slots.",
+  "axes": ["variant"],
+  "rules": [
+    {
+      "description": "The default geometry and the neutral accent: the secondary text, a primary-text action and a hovered control plate for it.",
+      "when": {},
+      "slots": {
+        "action-inset": {
+          "var": "--a63-space-2"
+        },
+        "gap-x": {
+          "var": "--a63-space-2"
+        },
+        "gap-y": {
+          "var": "--a63-space-0_5"
+        },
+        "icon-size": {
+          "var": "--a63-space-4"
+        },
+        "padding-block": {
+          "var": "--a63-space-3"
+        },
+        "padding-inline": {
+          "dim": [0.875, "rem"]
+        },
+        "accent": {
+          "var": "--a63-text-secondary"
+        },
+        "action-foreground": {
+          "var": "--a63-text-primary"
+        },
+        "action-hover-background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control-hover"
+                },
+                "weight": {
+                  "dim": [72, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "gap": {
+          "seq": [
+            {
+              "ref": "alert.gap-y"
+            },
+            {
+              "ref": "alert.gap-x"
+            }
+          ]
+        },
+        "padding": {
+          "seq": [
+            {
+              "ref": "alert.padding-block"
+            },
+            {
+              "ref": "alert.padding-inline"
+            }
+          ]
+        },
+        "border": {
+          "seq": [
+            {
+              "var": "--a63-surface-border-width"
+            },
+            {
+              "var": "--a63-surface-border-style"
+            },
+            {
+              "var": "--a63-border-subtle"
+            }
+          ]
+        },
+        "border-radius": {
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "var": "--radius-lg"
+          }
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-surface-gloss"
+            },
+            {
+              "var": "--a63-surface-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-surface-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-surface-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-surface-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-font-app",
+          "fallback": {
+            "var": "--font-family-sans"
+          }
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        }
+      }
+    },
+    {
+      "description": "The icon, in the accent.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "color": {
+          "ref": "alert.accent"
+        }
+      }
+    },
+    {
+      "description": "The title: medium weight, at a 1.4 line height.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-weight": 500,
+        "line-height": 1.4
+      }
+    },
+    {
+      "description": "The description: secondary text, at a 1.4 line height.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "line-height": 1.4
+      }
+    },
+    {
+      "description": "default: no fill in light mode, a faint one in dark mode (the alert background role).",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-alert-background"
+        }
+      }
+    },
+    {
+      "description": "error: the error status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "when": {
+        "variant": "error"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-danger"
+        },
+        "action-foreground": {
+          "var": "--a63-text-danger"
+        },
+        "action-hover-background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "dim": [10, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "dim": [32, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "dim": [4, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "info: the info status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "when": {
+        "variant": "info"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-info"
+        },
+        "action-foreground": {
+          "var": "--a63-status-info-subtle-foreground"
+        },
+        "action-hover-background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-info"
+                },
+                "weight": {
+                  "dim": [10, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-info"
+                },
+                "weight": {
+                  "dim": [32, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-info"
+                },
+                "weight": {
+                  "dim": [4, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "success: the success status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "when": {
+        "variant": "success"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-success"
+        },
+        "action-foreground": {
+          "var": "--a63-status-success-subtle-foreground"
+        },
+        "action-hover-background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "dim": [10, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "dim": [32, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "dim": [4, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "warning: the warning status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "when": {
+        "variant": "warning"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-warning"
+        },
+        "action-foreground": {
+          "var": "--a63-status-warning-subtle-foreground"
+        },
+        "action-hover-background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "dim": [12, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "dim": [32, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "dim": [4, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

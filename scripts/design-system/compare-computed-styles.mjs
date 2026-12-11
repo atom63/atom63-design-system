@@ -10,7 +10,9 @@
  *   node scripts/design-system/compare-computed-styles.mjs [--base origin/main] [--component button] [--custom]
  *
  * Custom properties are left out unless --custom is given: they are how a recipe is written,
- * and a regenerated recipe may write them differently while drawing the same thing.
+ * and a regenerated recipe may write them differently while drawing the same thing. Two
+ * colours count as the same when they paint the same 8-bit sRGB, within one step, whatever space
+ * Chromium serialises them in.
  *
  * Set PW_CHROMIUM to a Chromium binary where Playwright's own is missing.
  */
@@ -22,6 +24,8 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { chromium } from 'playwright'
+
+import { fromOklab, fromOklch, fromSrgb, toRgba } from '../../packages/design/lib/color.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -40,6 +44,44 @@ const BRANDS = ['blue', 'orange', 'green', 'pink', 'violet', 'rose']
  * to read. A case's `state` is the pseudo-class state forced through DevTools; anything else
  * it carries (an axis value, `on`, `dir`) is the markup's.
  */
+/**
+ * The 8-bit sRGB paint of a computed value that is one colour, or null. Chromium serialises a
+ * colour in the space it was mixed in (`oklch(… none / 0.38)`, `oklab(…)`, `color(srgb …)`), so
+ * a recipe that mixes in another space changes the text but not what is drawn. A missing channel
+ * paints as 0, as Chromium paints it.
+ */
+function paintOf(value) {
+  const match = /^(rgba?|oklch|oklab|color)\((.*)\)$/.exec(value ?? '')
+  if (!match) return null
+  let [, fn, body] = match
+  if (fn === 'color') {
+    if (!body.startsWith('srgb ')) return null
+    body = body.slice(5)
+  }
+  const [channelText, alphaText] = body.split('/').map(t => t.trim())
+  const channels = channelText.split(/[\s,]+/).map(t => (t === 'none' ? 0 : Number.parseFloat(t)))
+  const alpha = alphaText === undefined ? (channels[3] ?? 1) : Number.parseFloat(alphaText)
+  if (channels.slice(0, 3).some(Number.isNaN) || Number.isNaN(alpha)) return null
+  const [x, y, z] = channels
+  const color =
+    fn === 'oklch'
+      ? fromOklch(x, y, z, alpha)
+      : fn === 'oklab'
+        ? fromOklab(x, y, z, alpha)
+        : fn === 'color'
+          ? fromSrgb(x, y, z, alpha)
+          : fromSrgb(x / 255, y / 255, z / 255, alpha)
+  const { r, g, b, a } = toRgba(color)
+  return [r, g, b, a].map(v => Math.round(v * 255))
+}
+
+/** Whether two computed values draw the same: equal text, or one colour painted alike. */
+function drawsSame(a, b) {
+  if (a === b) return true
+  const [pa, pb] = [paintOf(a), paintOf(b)]
+  return Boolean(pa && pb && pa.every((v, i) => Math.abs(v - pb[i]) <= 1))
+}
+
 const COMPONENTS = {
   button: {
     contract: 'packages/ui-foundation/contracts/components/button.json',
@@ -629,6 +671,49 @@ const COMPONENTS = {
       return out
     },
   },
+  alert: {
+    contract: 'packages/ui-foundation/contracts/components/alert.json',
+    markup({ variant, icon, action }) {
+      const svg =
+        '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>'
+      const lead =
+        icon === 'slot'
+          ? `<div class="a63-Alert-icon" data-slot="alert-icon">${svg}</div>`
+          : icon === 'svg'
+            ? svg
+            : ''
+      const end = action
+        ? `<div class="a63-Alert-action" data-slot="alert-action"><button class="a63-Button" data-slot="button" data-variant="${action}" data-size="sm" data-shape="default" data-tone="default" type="button">Retry</button></div>`
+        : ''
+      return `<div class="a63-Alert" data-slot="alert" data-variant="${variant}" role="status">${lead}<div class="a63-Alert-title" data-slot="alert-title">Saved</div><div class="a63-Alert-description" data-slot="alert-description">Your changes are live.</div>${end}</div>`
+    },
+    parts: [
+      ['.a63-Alert', null],
+      ['.a63-Alert-icon', null],
+      ['.a63-Alert > svg', null],
+      ['.a63-Alert-title', null],
+      ['.a63-Alert-description', null],
+      ['.a63-Alert-action', null],
+      ['.a63-Alert-action .a63-Button', null],
+    ],
+    target: '.a63-Alert-action .a63-Button',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Every variant with the icon slot, a bare svg and none, with a ghost or link action hovered and focused; in every look. */
+    cases(lists) {
+      const list = []
+      for (const variant of lists.variants) {
+        for (const icon of ['slot', 'svg', null])
+          list.push({ variant, icon, action: null, state: 'rest' })
+        for (const action of ['ghost', 'link'])
+          for (const state of ['rest', 'hover', 'focus-visible'])
+            list.push({ variant, icon: 'slot', action, state })
+      }
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'page-title': {
     contract: 'packages/ui-foundation/contracts/components/page-title.json',
     markup({ display, collapsed, first, back }) {
@@ -828,6 +913,46 @@ const COMPONENTS = {
       return out
     },
   },
+  empty: {
+    contract: 'packages/ui-foundation/contracts/components/empty.json',
+    markup({ mediaVariant, error }) {
+      const icon =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const detail = error
+        ? `<div class="a63-Empty-errorDetail" data-slot="empty-error-detail" data-state="${error}"><button class="a63-Button a63-Empty-errorToggle" data-slot="empty-error-toggle" data-variant="ghost" data-tone="muted" data-size="xs" data-shape="default" type="button" aria-expanded="${error === 'expanded'}">Details</button>${error === 'expanded' ? '<div class="a63-Empty-errorBox" data-slot="empty-error-box"><pre class="a63-Empty-errorText" data-slot="empty-error-text">TypeError: failed to fetch</pre><div class="a63-Empty-errorCopy" data-slot="empty-error-copy"></div></div>' : ''}</div>`
+        : ''
+      return `<div class="a63-Empty" data-slot="empty"><div class="a63-Empty-header" data-slot="empty-header"><div class="a63-Empty-media" data-slot="empty-icon" data-variant="${mediaVariant}">${icon}</div><div class="a63-Empty-title" data-slot="empty-title">No projects</div><p class="a63-Empty-description" data-slot="empty-description">Create one, or read <a href="#">the guide</a>.</p></div><div class="a63-Empty-content" data-slot="empty-content"><button type="button">Create</button></div>${detail}</div>`
+    },
+    parts: [
+      ['.a63-Empty', null],
+      ['.a63-Empty-header', null],
+      ['.a63-Empty-media', null],
+      ['.a63-Empty-media svg', null],
+      ['.a63-Empty-title', null],
+      ['.a63-Empty-description', null],
+      ['.a63-Empty-description a', null],
+      ['.a63-Empty-content', null],
+      ['.a63-Empty-errorDetail', null],
+      ['.a63-Empty-errorToggle', null],
+      ['.a63-Empty-errorBox', null],
+      ['.a63-Empty-errorText', null],
+      ['.a63-Empty-errorCopy', null],
+    ],
+    target: '.a63-Empty-description a',
+    forced: { hover: ['hover'] },
+    /** Every media variant, empty and with an error folded and open; the description link hovered; in every look. */
+    cases(lists) {
+      const list = []
+      for (const mediaVariant of lists.mediaVariants)
+        for (const error of [null, 'collapsed', 'expanded'])
+          list.push({ mediaVariant, error, state: 'rest' })
+      list.push({ mediaVariant: 'icon', error: null, state: 'hover' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {
@@ -987,7 +1112,7 @@ async function main() {
       for (const part of new Set([...Object.keys(before[index]), ...Object.keys(after[index])])) {
         const [a, b] = [before[index][part] ?? {}, after[index][part] ?? {}]
         for (const property of new Set([...Object.keys(a), ...Object.keys(b)])) {
-          if (IGNORED.has(property) || a[property] === b[property]) continue
+          if (IGNORED.has(property) || drawsSame(a[property], b[property])) continue
           // Custom properties are how a recipe is written, not what it draws; --custom keeps them.
           if (property.startsWith('--') && !includeCustom) continue
           differences.push(

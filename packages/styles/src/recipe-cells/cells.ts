@@ -104,6 +104,9 @@ still.textContent =
   '*, *::before, *::after { transition-duration: 0s !important; animation-play-state: paused !important; }'
 document.head.appendChild(still)
 
+/** Spacings whose zero Chromium serialises as `normal`. */
+const SPACINGS = new Set(['letter-spacing', 'word-spacing'])
+
 /** Box sizes, whose getComputedStyle value is the laid-out size, after min and max clamp it. */
 const BOX_SIZES = new Set(['width', 'height', 'inline-size', 'block-size'])
 
@@ -112,9 +115,13 @@ const BOX_SIZES = new Set(['width', 'height', 'inline-size', 'block-size'])
  * layout resolves it.
  */
 function propertyValue(element: HTMLElement, name: string, expected: string): string {
-  if (BOX_SIZES.has(name) || expected === 'auto' || expected.endsWith('%'))
+  // A unitless line height computes to pixels; the typed value keeps the number.
+  const unitless = name === 'line-height' && unitOf(expected) === ''
+  if (BOX_SIZES.has(name) || unitless || expected === 'auto' || expected.endsWith('%'))
     return element.computedStyleMap().get(name)?.toString() ?? ''
-  return getComputedStyle(element).getPropertyValue(name)
+  const value = getComputedStyle(element).getPropertyValue(name)
+  // Chromium serialises a zero letter or word spacing as `normal`.
+  return SPACINGS.has(name) && value === 'normal' ? '0px' : value
 }
 
 /**

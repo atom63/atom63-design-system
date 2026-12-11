@@ -62,8 +62,8 @@
         "required": true
       },
       "error": {
-        "description": "The content failed to load: the title says so, a recovery action is offered and the detail can be opened.",
-        "drawn": "recipe",
+        "description": "The content failed to load: the title says so, a recovery action is offered and the detail can be opened. The error parts appear; the block itself draws as when empty.",
+        "drawn": "structure",
         "required": true
       },
       "collapsed": {
