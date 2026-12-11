@@ -232,6 +232,7 @@ try {
         ui: config.ui,
         fps: config.fps,
         maxStall: config.maxStall,
+        cursor: scene.cursor,
       })
       await director.start()
       await script(director)

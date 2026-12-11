@@ -48,6 +48,8 @@ export interface ComparisonScene {
   after: ComparisonSide
   /** The input, played on each side in turn. Director calls work as in any scene; `d.page` is that side's page. */
   run: (director: Director) => Promise<void>
+  /** Where the cursor rests when each side starts filming, in the panel's CSS pixels. */
+  cursor?: { x: number; y: number }
 }
 
 /** Tells a comparison from a plain scene. */
@@ -289,7 +291,10 @@ export async function recordComparison(
       const page = await context.newPage()
       await Director.prepare(page, options.director?.motion)
       await side.setup(page, options.baseUrl)
-      const director = new Director(page, join(options.workDir, `side-${index}`), options.director)
+      const director = new Director(page, join(options.workDir, `side-${index}`), {
+        ...options.director,
+        cursor: scene.cursor,
+      })
       await director.start()
       await scene.run(director)
       const end = await director.stop()

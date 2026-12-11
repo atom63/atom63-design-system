@@ -27,6 +27,8 @@ export interface DirectorOptions {
   motion?: CameraMotion
   /** How to find the parts of the project's controls. Default `DEFAULT_UI`. */
   ui?: Partial<UiAdapter>
+  /** Where the cursor rests when filming starts, in CSS pixels. Default 62% across, 78% down the viewport. */
+  cursor?: { x: number; y: number }
 }
 
 /**
@@ -88,6 +90,8 @@ export interface Scene {
   setup: (page: Page, baseUrl: string) => Promise<void>
   run: (director: Director) => Promise<void>
   styles?: Record<string, (director: Director) => Promise<void>>
+  /** Where the cursor rests when filming starts, in CSS pixels: put it near the first thing it clicks. */
+  cursor?: { x: number; y: number }
 }
 
 export interface EncodeOptions {
@@ -246,8 +250,8 @@ export class Director {
     this.ui = { ...DEFAULT_UI, ...options.ui }
     this.viewport = page.viewportSize() ?? { width: 1440, height: 900 }
     this.frameDir = join(workDir, 'frames')
-    this.x = this.viewport.width * 0.62
-    this.y = this.viewport.height * 0.78
+    this.x = options.cursor?.x ?? this.viewport.width * 0.62
+    this.y = options.cursor?.y ?? this.viewport.height * 0.78
   }
 
   /** Installs the cursor in every document the page opens. Call before the scene's `setup`. */
