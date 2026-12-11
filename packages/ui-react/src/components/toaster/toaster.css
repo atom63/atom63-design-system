@@ -85,6 +85,54 @@
   color: var(--a63-status-info);
 }
 
+/* Icon and actions on a default toast. Sonner lays the icon, the text and the
+   buttons in one row, top-aligned here, and sets the title's line at 1.5em: the
+   icon (16px) sits centred on that first line. A button is taller than the line
+   (24px, or the control floor on touch), so on a toast with buttons the icon and
+   the text move down by half the difference and the first line centres on the
+   buttons. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) > [data-icon] {
+  /* Sonner's title line (1.5em) and icon box (16px). */
+  --a63-toast-icon-inset: calc((1.5em - 16px) / 2);
+
+  margin-block-start: calc(var(--a63-toast-icon-inset) + var(--a63-toast-line-offset, 0px));
+}
+
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-button]) {
+  --a63-toast-line-offset: calc((max(24px, var(--a63-control-min-size)) - 1.5em) / 2);
+
+  flex-wrap: wrap;
+  row-gap: var(--a63-spacing-item);
+}
+
+/* The text keeps at least 60% of the row. When the buttons need more, they wrap
+   below it and Sonner's auto margin keeps them at the end edge. The basis is
+   !important because Sonner's unlayered `flex: 1` sets it too. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-button]) > [data-content] {
+  flex-basis: 60% !important;
+  margin-block-start: var(--a63-toast-line-offset);
+}
+
+/* With a cancel and an action, the two buttons always sit below the text, as
+   one row: flex wraps one item at a time, so letting them wrap by width could
+   leave the cancel beside the text and the action below it. The text takes the
+   row beside the icon, and the first line no longer meets a button. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-cancel]) {
+  --a63-toast-line-offset: 0px;
+}
+
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse):has(> [data-cancel]) > [data-content] {
+  flex-basis: calc(100% - 1.5em - var(--a63-space-2)) !important;
+}
+
+/* Sonner gives the cancel and the action each an auto margin on the start side
+   (from these variables, in either direction); on a row of their own that would
+   split them apart, so the action after a cancel takes none. */
+.a63-Toaster [data-sonner-toast] > [data-cancel] + [data-button] {
+  --toast-button-margin-start: 0;
+  --toast-button-margin-end: 0;
+}
+
 .a63-Toast-status {
   position: absolute;
   width: 1px;
