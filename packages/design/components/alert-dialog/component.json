@@ -39,6 +39,10 @@
       "role": "An icon or picture that sets the tone of the decision.",
       "presence": "optional"
     },
+    "media-glyph": {
+      "role": "The media chip’s icon, in the accent.",
+      "presence": "optional"
+    },
     "title": {
       "role": "The decision to make, read when it opens.",
       "presence": "always"
@@ -65,7 +69,7 @@
     }
   },
   "states": {
-    "precedence": ["open", "closed"],
+    "precedence": ["ending", "starting", "open", "closed"],
     "values": {
       "closed": {
         "description": "Nothing shows; the page is in reach.",
@@ -76,6 +80,16 @@
         "description": "The popup asks for the decision over the backdrop and holds focus.",
         "drawn": "structure",
         "required": true
+      },
+      "starting": {
+        "description": "The popup and backdrop are entering.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "ending": {
+        "description": "The popup and backdrop are leaving, after a choice or a dismissal.",
+        "drawn": "recipe",
+        "implies": ["open"]
       }
     }
   },

@@ -1,0 +1,33 @@
+{
+  "$comment": "How the web renderer draws AlertDialog's recipe (packages/design/components/alert-dialog/recipe.json): the popup as the root, each part's selector (the backdrop stands alone, outside the popup), the attribute of each axis (the footer's own variant goes on the footer), the selectors of each state (entering and leaving show on the popup and on the backdrop), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write alert-dialog.css.",
+  "recipe": "packages/design/components/alert-dialog/recipe.json",
+  "native": "alert-dialog.native.css",
+  "output": "alert-dialog.css",
+  "root": ".a63-AlertDialog-popup",
+  "slotPrefix": "--alert-dialog-",
+  "parts": {
+    "root": "",
+    "backdrop": { "at": ".a63-AlertDialog-backdrop" },
+    "header": " .a63-AlertDialog-header",
+    "media": " .a63-AlertDialog-media",
+    "media-glyph": { "in": "media", "selector": " svg" },
+    "title": " .a63-AlertDialog-title",
+    "description": " .a63-AlertDialog-description",
+    "footer": " .a63-AlertDialog-footer"
+  },
+  "axes": {
+    "variant": "data-variant",
+    "size": "data-size",
+    "footerVariant": { "part": "footer", "attribute": "data-variant" }
+  },
+  "states": {
+    "starting": [
+      { "part": "root", "selectors": ["[data-starting-style]"] },
+      { "part": "backdrop", "selectors": ["[data-starting-style]"] }
+    ],
+    "ending": [
+      { "part": "root", "selectors": ["[data-ending-style]"] },
+      { "part": "backdrop", "selectors": ["[data-ending-style]"] }
+    ]
+  }
+}

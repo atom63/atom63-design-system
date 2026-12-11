@@ -1,0 +1,326 @@
+/*
+ * Card structure: the surface's box and query container, the hover and focus
+ * lift and its stacking, the ghost wash's box and scale, the media frames and
+ * overlay positions, the line clamps, the tags row, the footer's push to the
+ * bottom, the link wrapper, the content and footer padding a wide card steps up
+ * to, the media zoom, the cursor label's position and reduced motion. How a card
+ * and its parts look in each variant, padding, tone, size and state is design
+ * data in packages/design/components/card/recipe.json; `pnpm generate:design`
+ * writes card.css from the two. Edit structure here and values there; never
+ * edit card.css.
+ */
+
+.a63-Card {
+  position: relative;
+  /* Establish a query container so content/footer padding can respond to the
+     card's own width (the { base, sm } responsive padding form). */
+  container: a63-card / inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* A card rendered as a link reads as a card, not as underlined link text. */
+  text-decoration: none;
+}
+
+/* interactive + overlay: lift on hover (z-boost so it paints above grid siblings) */
+.a63-Card[data-variant='interactive'],
+.a63-Card[data-variant='overlay'] {
+  cursor: pointer;
+  transition:
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    box-shadow var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* The lift follows a fine pointer's hover, or keyboard focus on the card or on the
+   CardLink around it. Touch gets no hover lift: a tap would leave it stuck. The
+   lifted edge and shadow are the recipe's lift slots. */
+@media (hover: hover) and (pointer: fine) {
+  .a63-Card[data-variant='interactive']:hover,
+  .a63-Card[data-variant='overlay']:hover {
+    z-index: 10;
+    transform: translateY(-4px);
+  }
+}
+
+.a63-Card[data-variant='interactive']:focus-visible,
+.a63-Card[data-variant='overlay']:focus-visible {
+  z-index: 10;
+  transform: translateY(-4px);
+}
+
+.a63-CardLink:focus-visible > .a63-Card:is([data-variant='interactive'], [data-variant='overlay']) {
+  z-index: 10;
+  transform: translateY(-4px);
+  border-color: var(--card-lift-border);
+  box-shadow: var(--card-lift-shadow);
+}
+
+/* Pressed: the lift settles to half, on any pointer. */
+.a63-Card:is([data-variant='interactive'], [data-variant='overlay']):is(:active, [data-pressed]),
+.a63-CardLink:active > .a63-Card:is([data-variant='interactive'], [data-variant='overlay']) {
+  transform: translateY(-2px);
+}
+
+/* ghost: no shell — a scaled pseudo hover wash instead */
+.a63-Card[data-variant='ghost'] {
+  isolation: isolate;
+}
+
+.a63-Card[data-variant='ghost']::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem;
+  z-index: -1;
+  transform: scale(0.9);
+  transition:
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .a63-Card[data-variant='ghost']:hover::before {
+    transform: scale(1);
+  }
+}
+
+.a63-Card[data-variant='ghost']:focus-visible::before {
+  transform: scale(1);
+}
+
+.a63-CardLink:focus-visible > .a63-Card[data-variant='ghost']::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.a63-Card[data-variant='ghost']:active::before {
+  transform: scale(0.97);
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.a63-Card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Media frame (concentric radius) ───────────────────────────────────── */
+.a63-Card-media {
+  width: 100%;
+  overflow: hidden;
+}
+
+.a63-Card-media > img,
+.a63-Card-media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Media overlay family ──────────────────────────────────────────────── */
+.a63-Card-media-overlay {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.a63-Card-media-overlay:not([data-aspect]) {
+  flex: 1;
+  height: 100%;
+}
+
+.a63-Card-media-overlay-image {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.a63-Card-media-overlay-image > img,
+.a63-Card-media-overlay-image > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a63-Card-media-overlay-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.a63-Card-media-overlay-top-end,
+.a63-Card-media-overlay-top-right {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 10;
+}
+
+.a63-Card-media-overlay-bottom {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* ── Content / text ────────────────────────────────────────────────────── */
+.a63-Card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.a63-Card-title {
+  /* Even lines when a title wraps, not a last word on its own. */
+  text-wrap: balance;
+}
+
+.a63-Card-title[data-line-clamp],
+.a63-Card-description[data-line-clamp] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.a63-Card-title[data-line-clamp='1'],
+.a63-Card-description[data-line-clamp='1'] {
+  -webkit-line-clamp: 1;
+}
+
+.a63-Card-title[data-line-clamp='2'],
+.a63-Card-description[data-line-clamp='2'] {
+  -webkit-line-clamp: 2;
+}
+
+.a63-Card-title[data-line-clamp='3'],
+.a63-Card-description[data-line-clamp='3'] {
+  -webkit-line-clamp: 3;
+}
+
+.a63-Card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ── Footer / action ───────────────────────────────────────────────────── */
+.a63-Card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: auto;
+}
+
+.a63-Card-action {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+/* ── Link wrapper (unclipped so interactive lift isn't cut off) ────────── */
+.a63-CardLink {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  outline: none;
+}
+
+/* ── Media hover-scale (CardMedia hoverScale) ──────────────────────────── */
+.a63-Card-media[data-hover-scale] > * {
+  transition: transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .a63-Card:hover .a63-Card-media[data-hover-scale] > * {
+    transform: scale(1.03);
+  }
+}
+
+/* ── Cursor label (pointer-following pill) ─────────────────────────────── */
+/* Position from the --a63-card-cursor-x/y custom props the `useCardCursor` hook
+   writes; visible only while the card is [data-cursor-active]. */
+.a63-Card-cursor-label {
+  position: absolute;
+  left: var(--a63-card-cursor-x, 50%);
+  top: var(--a63-card-cursor-y, 50%);
+  /* A local order, not a page layer: it clears the card's media and link
+     overlay (z-index 10) and the overlays of neighbouring cards, and stays under
+     the overlay, popover and modal page layers. */
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Responsive padding: once the CARD is wide enough, the `sm` step wins
+   (padding={{ base, sm }}). Container-driven, so a card in a narrow grid
+   cell keeps its base padding regardless of viewport. Each step is the
+   recipe's content or footer padding of that name, and outweighs it. */
+@container a63-card (min-width: 24rem) {
+  .a63-Card .a63-Card-content[data-padding-sm='none'] {
+    gap: var(--a63-space-3);
+    padding: 0;
+  }
+
+  .a63-Card .a63-Card-content[data-padding-sm='xs'] {
+    gap: var(--a63-space-1);
+    padding: var(--a63-space-2);
+  }
+
+  .a63-Card .a63-Card-content[data-padding-sm='sm'] {
+    gap: var(--a63-space-1);
+    padding: var(--a63-space-3);
+  }
+
+  .a63-Card .a63-Card-content[data-padding-sm='md'] {
+    gap: var(--a63-space-2);
+    padding: var(--a63-space-4);
+  }
+
+  .a63-Card .a63-Card-content[data-padding-sm='lg'] {
+    gap: 0.875rem;
+    padding: var(--a63-space-5);
+  }
+
+  .a63-Card .a63-Card-footer[data-padding-sm='none'] {
+    padding: 0;
+  }
+
+  .a63-Card .a63-Card-footer[data-padding-sm='xs'] {
+    padding: var(--a63-space-2);
+    padding-top: 0;
+  }
+
+  .a63-Card .a63-Card-footer[data-padding-sm='sm'] {
+    padding: var(--a63-space-3);
+    padding-top: 0;
+  }
+
+  .a63-Card .a63-Card-footer[data-padding-sm='md'] {
+    padding: var(--a63-space-4);
+    padding-top: 0;
+  }
+
+  .a63-Card .a63-Card-footer[data-padding-sm='lg'] {
+    padding: var(--a63-space-5);
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Card[data-variant='interactive'],
+  .a63-Card[data-variant='overlay'],
+  .a63-Card[data-variant='ghost']::before,
+  .a63-Card-media[data-hover-scale] > * {
+    transition: none;
+  }
+}

@@ -92,6 +92,11 @@ function slotValue(
     probe.style.rotate = `var(${prefix}${name})`
     return getComputedStyle(probe).rotate
   }
+  if (unit === '%') {
+    // A corner radius keeps a percentage as computed, where a margin resolves it to pixels.
+    probe.style.borderTopLeftRadius = `var(${prefix}${name})`
+    return getComputedStyle(probe).borderTopLeftRadius
+  }
   if (unit === undefined) return null // A keyword slot has no single property to read it through.
   probe.style.marginLeft =
     unit === '' ? `calc(var(${prefix}${name}) * 1px)` : `var(${prefix}${name})`
@@ -125,19 +130,25 @@ function propertyValue(element: HTMLElement, name: string, expected: string): st
 }
 
 /**
- * Forces pseudo-classes on `element` through DevTools, for a state no input can hold still
- * (`:active` lasts only while the pointer is down). Cleared when the next cell is drawn.
+ * Forces pseudo-classes on `element` (or on each of several elements at once) through DevTools,
+ * for a state no input can hold still (`:active` lasts only while the pointer is down, and only
+ * one element has focus). Cleared when the next cell is drawn. The elements go in one call:
+ * reading the DevTools tree again drops the states forced before.
  */
-export async function force(element: HTMLElement, pseudoClasses: string[]) {
+export async function force(element: HTMLElement | HTMLElement[], pseudoClasses: string[]) {
   const session = cdp()
-  const mark = `f${Math.random().toString(36).slice(2)}`
-  element.dataset.forced = mark
+  const elements = Array.isArray(element) ? element : [element]
+  const marks = elements.map(el => {
+    const mark = `f${Math.random().toString(36).slice(2)}`
+    el.dataset.forced = mark
+    return mark
+  })
   await session.send('DOM.enable')
   await session.send('CSS.enable')
   // The test runs in a frame, which a plain querySelector from the top document cannot reach.
   const { root: top } = await session.send('DOM.getDocument', { depth: -1, pierce: true })
   type Node = { nodeId: number; attributes?: string[]; children?: Node[]; contentDocument?: Node }
-  const find = (node: Node): Node | undefined => {
+  const find = (node: Node, mark: string): Node | undefined => {
     const attributes = node.attributes ?? []
     for (let i = 0; i < attributes.length; i += 2)
       if (attributes[i] === 'data-forced' && attributes[i + 1] === mark) return node
@@ -145,17 +156,19 @@ export async function force(element: HTMLElement, pseudoClasses: string[]) {
       ...(node.children ?? []),
       ...(node.contentDocument ? [node.contentDocument] : []),
     ]) {
-      const found = find(child)
+      const found = find(child, mark)
       if (found) return found
     }
     return undefined
   }
-  const target = find(top as Node)
-  if (!target) throw new Error('the element to force is not in the DevTools tree')
-  await session.send('CSS.forcePseudoState', {
-    nodeId: target.nodeId,
-    forcedPseudoClasses: pseudoClasses,
-  })
+  for (const mark of marks) {
+    const target = find(top as Node, mark)
+    if (!target) throw new Error('the element to force is not in the DevTools tree')
+    await session.send('CSS.forcePseudoState', {
+      nodeId: target.nodeId,
+      forcedPseudoClasses: pseudoClasses,
+    })
+  }
 }
 
 export const host = document.createElement('div')

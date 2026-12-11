@@ -1,0 +1,153 @@
+/*
+ * Carousel structure: an embla-backed slider. The track shifts a negative
+ * gutter that each item pads back; the previous and next buttons sit absolutely
+ * on the leading and trailing edge, keyed off data-orientation; the optional
+ * pointer label (.a63-Carousel-cursor) tracks the pointer inside the viewport;
+ * each page dot is a transparent target whose ::before is the visible mark.
+ * Every value keyed by dot shape, dot tone, orientation or state, the overlay
+ * pills and the gutter are design data in
+ * packages/design/components/carousel/recipe.json; `pnpm generate:design` writes
+ * carousel.css from the two. Edit structure here and values there; never edit
+ * carousel.css.
+ */
+
+.a63-Carousel {
+  position: relative;
+}
+
+.a63-Carousel-viewport {
+  overflow: hidden;
+}
+
+.a63-Carousel-track {
+  display: flex;
+}
+.a63-Carousel-track[data-orientation='horizontal'] {
+  margin-inline-start: calc(var(--carousel-gutter) * -1);
+}
+.a63-Carousel-track[data-orientation='vertical'] {
+  flex-direction: column;
+  margin-top: calc(var(--carousel-gutter) * -1);
+}
+
+.a63-Carousel-item {
+  min-width: 0;
+  flex: 0 0 100%;
+}
+.a63-Carousel-item[data-orientation='horizontal'] {
+  padding-inline-start: var(--carousel-gutter);
+}
+.a63-Carousel-item[data-orientation='vertical'] {
+  padding-top: var(--carousel-gutter);
+}
+
+/* ── Previous and next buttons ─────────────────────────────────────────── */
+.a63-Carousel-nav {
+  position: absolute;
+  z-index: var(--z-layer-base, 10);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  outline: none;
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Placement — leading/trailing edge per orientation (prod insets). */
+.a63-Carousel-nav[data-orientation='horizontal'][data-direction='prev'] {
+  top: 50%;
+  inset-inline-start: 0.75rem;
+  transform: translateY(-50%);
+}
+.a63-Carousel-nav[data-orientation='horizontal'][data-direction='next'] {
+  top: 50%;
+  inset-inline-end: 0.75rem;
+  transform: translateY(-50%);
+}
+/* The previous and next icons point left and right; mirror them in right-to-left layouts. */
+.a63-Carousel-nav[data-orientation='horizontal']:dir(rtl) svg {
+  scale: -1 1;
+}
+.a63-Carousel-nav[data-orientation='vertical'][data-direction='prev'] {
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+}
+.a63-Carousel-nav[data-orientation='vertical'][data-direction='next'] {
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+/* ── Pointer label ─────────────────────────────────────────────────────────
+ * A port of prod's motion overlay: a round pill that tracks the pointer inside
+ * the viewport while the system pointer hides.
+ */
+.a63-Carousel--cursor-indicator {
+  position: relative;
+}
+
+.a63-Carousel-cursor {
+  pointer-events: none;
+  position: absolute;
+  z-index: var(--z-layer-header, 50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a63-Carousel-cursor-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ── Page dots ─────────────────────────────────────────────────────────── */
+.a63-Carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.a63-Carousel-dots[data-orientation='vertical'] {
+  flex-direction: column;
+}
+.a63-Carousel-dot {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  outline: none;
+}
+.a63-Carousel-dot::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  transition:
+    width var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    height var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Carousel-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Carousel-nav,
+  .a63-Carousel-dot::before {
+    transition: none;
+  }
+}

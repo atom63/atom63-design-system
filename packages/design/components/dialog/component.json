@@ -39,6 +39,10 @@
       "role": "The close icon button in the corner.",
       "presence": "optional"
     },
+    "close-button-glyph": {
+      "role": "The close button’s cross, at the small icon-only size.",
+      "presence": "optional"
+    },
     "header": {
       "role": "The title and description at the top.",
       "presence": "optional"
@@ -61,7 +65,7 @@
     }
   },
   "states": {
-    "precedence": ["ending", "starting", "focus-visible", "open", "closed"],
+    "precedence": ["ending", "starting", "focus-visible", "pressed", "hover", "open", "closed"],
     "values": {
       "closed": {
         "description": "Nothing shows; the page is in reach.",
@@ -72,6 +76,16 @@
         "description": "The popup shows over the backdrop and holds focus; the page behind is out of reach.",
         "drawn": "structure",
         "required": true
+      },
+      "hover": {
+        "description": "The pointer is over the close button, which takes the control hover fill and primary text.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "pressed": {
+        "description": "The close button is pressed, with the hover fill and primary text on any pointer.",
+        "drawn": "recipe",
+        "implies": ["open"]
       },
       "starting": {
         "description": "The popup and backdrop are entering.",

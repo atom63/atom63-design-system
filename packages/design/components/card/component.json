@@ -7,6 +7,10 @@
       "role": "The surface that groups the content: its fill, border or shadow, and radius; an interactive card is one link or button as a whole.",
       "presence": "always"
     },
+    "wash": {
+      "role": "The ghost card’s wash, shown under the pointer and with focus in place of a shell.",
+      "presence": "optional"
+    },
     "header": {
       "role": "The top row: the label, the title and the action.",
       "presence": "optional"
@@ -75,6 +79,14 @@
       "role": "The label that follows the pointer over an interactive card, such as “Open”.",
       "presence": "state",
       "states": ["cursor-active"]
+    },
+    "cursor-label-glyph": {
+      "role": "The icon in the cursor label.",
+      "presence": "optional"
+    },
+    "link": {
+      "role": "The link around a card that acts as one, which draws the focus ring.",
+      "presence": "optional"
     }
   },
   "states": {
@@ -87,7 +99,7 @@
       },
       "interactive": {
         "description": "The whole card is one link or button; it lifts on hover to say so.",
-        "drawn": "recipe",
+        "drawn": "structure",
         "required": true
       },
       "hover": {
@@ -97,7 +109,7 @@
       },
       "pressed": {
         "description": "An interactive card is being activated; it settles back.",
-        "drawn": "recipe",
+        "drawn": "structure",
         "implies": ["interactive"]
       },
       "focus-visible": {

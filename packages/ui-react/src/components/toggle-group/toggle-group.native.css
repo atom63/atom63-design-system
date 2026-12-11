@@ -1,0 +1,83 @@
+/*
+ * ToggleGroup structure: the row or column, the welded corners and seams of a
+ * segmented bar, the focused cell's stacking, the separator's size and forced
+ * colours. The look of the group and its items in each variant, tone and state is
+ * design data in packages/design/components/toggle-group/recipe.json; `pnpm
+ * generate:design` writes toggle-group.css from the two. Edit structure here and
+ * values there; never edit toggle-group.css.
+ * The items are Toggles: what a variant does not set is the Toggle recipe's.
+ * Gapped independent toggles are composed as standalone `Toggle`s, not a group.
+ */
+
+.a63-ToggleGroup {
+  display: inline-flex;
+}
+
+.a63-ToggleGroup[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* The standalone Toggle's outline ring stays: the cell keeps its own (pressed)
+   shadow, and the focused cell sits above its welded neighbours so they do not
+   cover the ring. */
+.a63-ToggleGroup .a63-Toggle:focus-visible {
+  z-index: 1;
+}
+
+/* A segmented bar is welded: its end cells take the segment radius on their
+   outer corners, and each later cell drops the border it shares with the one
+   before. */
+.a63-ToggleGroup[data-variant='segmented'][data-orientation='horizontal'] .a63-Toggle:first-child {
+  border-start-start-radius: var(--a63-segment-radius, var(--radius-md));
+  border-end-start-radius: var(--a63-segment-radius, var(--radius-md));
+}
+
+.a63-ToggleGroup[data-variant='segmented'][data-orientation='horizontal'] .a63-Toggle:last-child {
+  border-start-end-radius: var(--a63-segment-radius, var(--radius-md));
+  border-end-end-radius: var(--a63-segment-radius, var(--radius-md));
+}
+
+.a63-ToggleGroup[data-variant='segmented'][data-orientation='horizontal']
+  .a63-Toggle:not(:first-child) {
+  border-inline-start-width: 0;
+}
+
+.a63-ToggleGroup[data-variant='segmented'][data-orientation='vertical'] .a63-Toggle:first-child {
+  border-start-start-radius: var(--a63-segment-radius, var(--radius-md));
+  border-start-end-radius: var(--a63-segment-radius, var(--radius-md));
+}
+
+.a63-ToggleGroup[data-variant='segmented'][data-orientation='vertical'] .a63-Toggle:last-child {
+  border-end-start-radius: var(--a63-segment-radius, var(--radius-md));
+  border-end-end-radius: var(--a63-segment-radius, var(--radius-md));
+}
+
+.a63-ToggleGroup[data-variant='segmented'][data-orientation='vertical']
+  .a63-Toggle:not(:first-child) {
+  border-block-start-width: 0;
+}
+
+.a63-ToggleGroup-separator {
+  flex: none;
+  align-self: stretch;
+}
+
+.a63-ToggleGroup-separator[data-orientation='vertical'] {
+  width: var(--a63-toggle-border-width, var(--a63-control-border-width));
+}
+
+.a63-ToggleGroup-separator[data-orientation='horizontal'] {
+  height: var(--a63-toggle-border-width, var(--a63-control-border-width));
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Forced colors drop the cell fill, gloss and shadow, so the pressed cell of
+   every variant takes the system selection colours. */
+@media (forced-colors: active) {
+  .a63-ToggleGroup[data-variant] .a63-Toggle.a63-Toggle[data-pressed] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

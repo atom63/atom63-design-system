@@ -35,10 +35,22 @@
     "dot": {
       "role": "One dot, which goes to its slide and marks it while current.",
       "presence": "optional"
+    },
+    "mark": {
+      "role": "The visible dot inside a dot's target: round, and stretched into a pill when it is current in the pill shape.",
+      "presence": "always"
     }
   },
   "states": {
-    "precedence": ["disabled", "focus-visible", "cursor-active", "hover", "can-scroll", "rest"],
+    "precedence": [
+      "disabled",
+      "focus-visible",
+      "current",
+      "cursor-active",
+      "hover",
+      "can-scroll",
+      "rest"
+    ],
     "values": {
       "rest": {
         "description": "The current slide shows and its dot is marked.",
@@ -46,8 +58,8 @@
         "required": true
       },
       "can-scroll": {
-        "description": "There are slides beyond the edge; the previous or next button can be used.",
-        "drawn": "recipe"
+        "description": "There are slides beyond the edge; the previous or next button can be used, and shows its resting look.",
+        "drawn": "base"
       },
       "hover": {
         "description": "A pointer is over a control.",
@@ -63,6 +75,10 @@
       },
       "cursor-active": {
         "description": "The pointer label shows over the slides.",
+        "drawn": "recipe"
+      },
+      "current": {
+        "description": "The dot of the slide that shows: its mark takes the full colour of the dot tone, and stretches in the pill shape.",
         "drawn": "recipe"
       }
     }

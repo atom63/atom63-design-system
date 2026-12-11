@@ -95,7 +95,12 @@
             "linear",
             "baseline",
             "tabular-nums",
-            "hidden"
+            "hidden",
+            "text",
+            "wrap",
+            "pointer",
+            "inset",
+            "uppercase"
           ]
         }
       }

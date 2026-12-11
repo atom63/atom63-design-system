@@ -25,6 +25,7 @@ export const carouselStates = [
   'hover',
   'focus-visible',
   'disabled',
+  'current',
   'cursor-active',
   'can-scroll',
 ] as const
