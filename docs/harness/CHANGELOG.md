@@ -4,6 +4,19 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.20 (2026-12-10)
+
+- Doctor: says when the repo's kit is behind the kit's main. It compares the kit commit the last `git subtree pull`
+  on main recorded (`git-subtree-split`) with `git ls-remote "$HARNESS_KIT_URL" main`; behind is a PROBLEM with the
+  update command, an unreachable kit a note. Five repos sat on 4.18–4.18.2 after 4.19 shipped and nothing said so
+  (YZ, 2026-12-10). Test: `tests/run-doctor-kit.test.sh`.
+- `run-herdr-ui`: each installed mod records the kit version it came from (`.lead-harness-version`); a kit older
+  than that is refused (`--force` goes back). Running it from a repo whose `docs/harness/` was still 4.18.1
+  silently put the 4.19 Inbox back to 4.18.1. Doctor ignores the file when it compares mods. Test in
+  `install.test.mjs`.
+- Once the 4.20 installer has run on a machine, the doctor of a repo still on 4.19 or older reports the mods as
+  differing from its kit (they carry the new version file): update that repo's kit.
+
 ## 4.19 (2026-12-08)
 
 - Inbox panel, laid out like Claude Desktop's threads list: two tabs, Cards and Images, over a search box (`/`;
