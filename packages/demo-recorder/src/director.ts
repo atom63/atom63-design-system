@@ -760,6 +760,9 @@ export class Director {
         'animation',
         '-movflags',
         '+faststart',
+        // The concat list repeats the last frame; ffmpeg 9 holds that repeat for its full duration too.
+        '-t',
+        end.toFixed(3),
         outFile,
       ],
       { stdio: 'inherit' }
