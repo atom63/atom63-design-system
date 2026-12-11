@@ -293,3 +293,7 @@ The state is a plain external store: read it with `useSyncExternalStore`, or wit
 The package draws nothing and ships no stylesheet. The host renders the transcript, the input and the chrome, from ui-react components and `--a63-*` tokens like the demo above. Assistant text arrives as plain strings: rendering it as markdown, with whatever sanitizing and components the host trusts, is also the host's job, and so are the model proxy, the system prompt and any persistence of the transcript.
 
 Announce new text politely: give the transcript `role="log"` or put the status label in an `aria-live="polite"` region, and never move focus while a reply streams.
+
+## In the vocabulary
+
+The [Atom63 Learn vocabulary](https://learn.atom63.io/vocabulary) shows these ideas as a live demo, with the words to give an agent: [Streaming Reply](https://learn.atom63.io/vocabulary/streaming-reply), [Typing Indicator](https://learn.atom63.io/vocabulary/typing-indicator), [Stop Generating](https://learn.atom63.io/vocabulary/stop-generating), [Tool Steps](https://learn.atom63.io/vocabulary/tool-steps), [Failed Reply](https://learn.atom63.io/vocabulary/failed-reply), [Message Actions](https://learn.atom63.io/vocabulary/message-actions), [Starter Prompts](https://learn.atom63.io/vocabulary/starter-prompts), [Confirm Before Acting](https://learn.atom63.io/vocabulary/confirm-before-acting) and [Chat Roles](https://learn.atom63.io/vocabulary/chat-roles).
