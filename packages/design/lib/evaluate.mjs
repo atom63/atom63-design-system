@@ -8,10 +8,16 @@
  * - `{ kind: 'color', L, a, b, alpha, hue? }`: oklab coordinates (see ./color.mjs);
  * - `{ kind: 'number', v, unit }`: unit '' (a plain number), 'px' (rem counts 16px), '%',
  *   'deg' or 'ms' (s counts 1000ms);
- * - `{ kind: 'keyword', v }`: a keyword that is not a colour (`none`, `normal`).
+ * - `{ kind: 'keyword', v }`: a keyword that is not a colour (`none`, `normal`);
+ * - `{ kind: 'gradient', type, prelude, stops: [{ color, position? }] }`: a linear, radial or
+ *   repeating-linear gradient, `type` being one of those; `prelude` holds its direction, shape
+ *   and centre terms as values (`to bottom`, `76% 58% at 50% -2%`), drawn on the box it paints;
+ * - `{ kind: 'transform', ops: [{ fn, v }] }`: a transform (`translateX`, `translateY` with a
+ *   length, `scale` with a number), applied in order.
+ * A gradient or transform that is an empty list is the keyword `none`.
  *
- * What a renderer would need a viewport or a font size for (vw, em), and the layered values
- * (gradients, shadows, filter lists), throw `Unevaluable`.
+ * What a renderer would need a viewport or a font size for (vw, em), and the other layered values
+ * (shadows, filter lists), throw `Unevaluable`.
  */
 import {
   channelsOf,
@@ -59,6 +65,28 @@ export function literal(type, value) {
     case 'fontWeight':
       if (typeof value !== 'number') throw new Unevaluable(`a ${type} that is not a number`)
       return number(value)
+    case 'gradient':
+      // DTCG stops only: with no derive tree, a plain top-to-bottom linear gradient.
+      if (value.length === 0) return { kind: 'keyword', v: 'none' }
+      return {
+        kind: 'gradient',
+        type: 'linear',
+        prelude: [],
+        stops: value.map(stop => ({
+          color: literal('color', stop.color),
+          ...(stop.position === undefined ? {} : { position: number(stop.position * 100, '%') }),
+        })),
+      }
+    case 'transform':
+      if (value.length === 0) return { kind: 'keyword', v: 'none' }
+      return {
+        kind: 'transform',
+        ops: value.map(operation => {
+          const [[fn, argument]] = Object.entries(operation)
+          if (fn === 'scale') return { fn, v: number(argument) }
+          return { fn, v: number(argument.value, argument.unit) }
+        }),
+      }
     default:
       throw new Unevaluable(`$type ${type}`)
   }
@@ -176,8 +204,19 @@ export function evaluate(tree, scope, channels) {
     const a = alpha === undefined ? own.alpha : alphaOf(evaluate(alpha, scope, own))
     return fromChannels(space, x, y, z, a)
   }
-  for (const kind of ['gradient', 'shadow', 'seq', 'list'])
-    if (kind in tree) throw new Unevaluable(`a ${kind}`)
+  if ('gradient' in tree) {
+    const { kind, prelude = [], stops } = tree.gradient
+    return {
+      kind: 'gradient',
+      type: kind,
+      prelude: prelude.map(run),
+      stops: stops.map(({ color, position }) => ({
+        color: asColor(run(color), 'a gradient stop'),
+        ...(position === undefined ? {} : { position: asNumber(run(position), 'a stop position') }),
+      })),
+    }
+  }
+  for (const kind of ['shadow', 'seq', 'list']) if (kind in tree) throw new Unevaluable(`a ${kind}`)
   throw new Unevaluable(`node ${JSON.stringify(tree)}`)
 }
 
@@ -202,6 +241,14 @@ const round = (v, places) => {
 export function format(value) {
   if (value.kind === 'number') return `${round(value.v, 4)}${value.unit}`
   if (value.kind === 'keyword') return value.v
+  if (value.kind === 'gradient') {
+    const stops = value.stops.map(({ color, position }) =>
+      position === undefined ? format(color) : `${format(color)} ${format(position)}`
+    )
+    if (value.prelude.length > 0) stops.unshift(value.prelude.map(format).join(' '))
+    return `${value.type}-gradient(${stops.join(', ')})`
+  }
+  if (value.kind === 'transform') return value.ops.map(op => `${op.fn}(${format(op.v)})`).join(' ')
   const C = Math.hypot(value.a, value.b)
   let H = value.hue !== undefined && value.hue !== null ? value.hue : null
   if (H === null && C > 1e-4) {

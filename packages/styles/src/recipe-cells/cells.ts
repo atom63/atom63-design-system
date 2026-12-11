@@ -13,6 +13,7 @@ import { cellIn } from '../../../design/lib/recipe.mjs'
 import '../../../ui-react/src/styles/reset.css'
 import '../../../ui-react/src/styles/recipes.css'
 import { root } from '../test/apply-styles'
+import { isLayered, layeredDrift, readLayered } from '../test/layered'
 
 type Rgba = { r: number; g: number; b: number; a: number }
 
@@ -53,6 +54,7 @@ const unitOf = (text: string) => {
 
 /** Why `actual` (Chromium) is not `expected` (the table), or null when they agree. */
 function drift(expected: string, actual: string): string | null {
+  if (isLayered(expected)) return layeredDrift(expected, actual, drift)
   if (isColor(expected)) {
     if (!isColor(actual)) return `not a colour: ${actual}`
     const [e, a] = [rgbaOf(expected), rgbaOf(actual)]
@@ -92,6 +94,7 @@ function slotValue(
     probe.style.rotate = `var(${prefix}${name})`
     return getComputedStyle(probe).rotate
   }
+  if (isLayered(expected)) return readLayered(probe, `var(${prefix}${name})`, expected)
   if (unit === undefined) return null // A keyword slot has no single property to read it through.
   probe.style.marginLeft =
     unit === '' ? `calc(var(${prefix}${name}) * 1px)` : `var(${prefix}${name})`

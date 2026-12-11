@@ -18969,12 +18969,12 @@
      "value": "translateY(1px)"
     },
     {
-     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios'])",
-     "value": "scale(0.97)"
-    },
-    {
      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])",
      "value": "translateY(1px)"
+    },
+    {
+     "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )",
+     "value": "scale(0.97)"
     }
    ]
   },

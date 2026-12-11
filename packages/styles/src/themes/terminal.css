@@ -47,6 +47,7 @@
       inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 48%, transparent),
       0 0 8px -2px color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
     --a63-control-focus-ring-color: color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
+    --a63-control-gloss: none;
     --a63-field-shadow: inset 0 0 6px -2px
       color-mix(in oklch, var(--a63-action-primary) 30%, transparent);
     --a63-overlay-shadow:

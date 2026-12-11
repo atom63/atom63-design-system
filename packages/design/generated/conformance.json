@@ -188,7 +188,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › button_reaches_the_golden_cells",
           "commit": "9cf8f30",
           "values": 19680

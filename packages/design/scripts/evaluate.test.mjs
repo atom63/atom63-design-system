@@ -49,15 +49,50 @@ test('numbers: units normalise, math functions and rounding', () => {
   assert.equal(format(run('var(--a63-unset, 3px)')), '3px')
 })
 
-test('what needs a viewport or a layered value type is unevaluable', () => {
+test('what needs a viewport or a shadow is unevaluable', () => {
   for (const css of [
     'calc(1vw + 2px)',
-    'linear-gradient({brand.500}, transparent)',
     '0 1px 2px {brand.500}',
     'calc(1px + 1%)',
     '{missing.token}',
   ])
     assert.throws(() => run(css), Unevaluable, css)
+})
+
+test('gradients: stops resolve, the geometry stays as terms', () => {
+  assert.equal(
+    format(
+      run(
+        'radial-gradient(76% 58% at 50% -2%, color-mix(in oklch, white 46%, transparent) 0%, transparent 72%)'
+      )
+    ),
+    'radial-gradient(76% 58% at 50% -2%, oklch(1 0 none / 0.46) 0%, oklch(0 0 none / 0) 72%)'
+  )
+  assert.equal(
+    format(run('linear-gradient(to bottom, {brand.500}, transparent)')).split(', ')[0],
+    'linear-gradient(to bottom'
+  )
+  assert.throws(() => run('linear-gradient(to bottom, 4px, white)'), Unevaluable)
+})
+
+test('DTCG gradients and transforms: an empty list is none', () => {
+  assert.equal(format(literal('gradient', [])), 'none')
+  assert.equal(format(literal('transform', [])), 'none')
+  const white = { colorSpace: 'srgb', components: [1, 1, 1], alpha: 0.5 }
+  assert.equal(
+    format(
+      literal('gradient', [
+        { color: white, position: 0 },
+        { color: white, position: 0.5 },
+      ])
+    ),
+    'linear-gradient(oklch(1 0 none / 0.5) 0%, oklch(1 0 none / 0.5) 50%)'
+  )
+  assert.equal(
+    format(literal('transform', [{ translateY: { value: 1, unit: 'px' } }])),
+    'translateY(1px)'
+  )
+  assert.equal(format(literal('transform', [{ scale: 0.97 }])), 'scale(0.97)')
 })
 
 test('format writes oklch with a missing hue for greys', () => {

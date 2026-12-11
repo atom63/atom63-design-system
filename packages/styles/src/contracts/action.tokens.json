@@ -48,6 +48,20 @@
             "$type": "shadow",
             "$value": "{a63.control.text.shadow}"
           }
+        },
+        "gloss": {
+          "$type": "gradient",
+          "$value": "{a63.control.gloss}"
+        },
+        "highlight": {
+          "$type": "gradient",
+          "$value": "{a63.control.highlight}"
+        },
+        "press": {
+          "transform": {
+            "$type": "transform",
+            "$value": "{a63.control.press.transform}"
+          }
         }
       },
       "disabled": {
@@ -56,11 +70,6 @@
           "$value": 0.56
         }
       }
-    }
-  },
-  "$extensions": {
-    "io.atom63.css": {
-      "imports": ["./action.native.css"]
     }
   }
 }
