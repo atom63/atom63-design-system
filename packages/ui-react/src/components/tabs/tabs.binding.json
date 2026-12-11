@@ -1,0 +1,28 @@
+{
+  "$comment": "How the web renderer draws Tabs' recipe (packages/design/components/tabs/recipe.json): the list as the root (it carries the variant and the size), each part's selector, the attribute of each axis (a tab's own size goes on the tab), the selectors of each state (a tab's state goes on the tab; hover holds only where a pointer can hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write tabs.css.",
+  "recipe": "packages/design/components/tabs/recipe.json",
+  "native": "tabs.native.css",
+  "output": "tabs.css",
+  "root": ".a63-Tabs-list",
+  "slotPrefix": "--tabs-",
+  "parts": {
+    "root": "",
+    "tab": " .a63-Tabs-tab",
+    "indicator": " .a63-Tabs-indicator"
+  },
+  "axes": {
+    "variant": "data-variant",
+    "size": "data-size",
+    "tabSize": { "part": "tab", "attribute": "data-size" }
+  },
+  "states": {
+    "hover": {
+      "part": "tab",
+      "selectors": [":where(:not([data-disabled])):hover"],
+      "media": "(hover: hover)"
+    },
+    "focus-visible": { "part": "tab", "selectors": [":focus-visible"] },
+    "selected": { "part": "tab", "selectors": ["[data-active]"] },
+    "disabled": { "part": "tab", "selectors": ["[data-disabled]"] }
+  }
+}

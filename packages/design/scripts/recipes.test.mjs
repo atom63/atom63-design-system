@@ -153,6 +153,18 @@ test('an axis that is not a prop takes its default from the recipe, which must b
   assert.ok(wrong.some(p => p.includes('the default of axis "stepState" is not one of its values')))
 })
 
+test('an axis can take its values from another contract list the recipe names', () => {
+  const tabs = JSON.parse(
+    readFileSync(path.join(root, 'packages/design/components/tabs/recipe.json'), 'utf8')
+  )
+  assert.deepEqual(recipeProblems(tabs, 'tabs'), [])
+  assert.deepEqual(axisValues({ sizes: { values: ['sm', 'md'] } }, 'tabSize', tabs), ['sm', 'md'])
+  const { axisLists: _, ...without } = tabs
+  assert.ok(
+    recipeProblems(without, 'tabs').some(p => p.includes('axis "tabSize" has no tabSizes list'))
+  )
+})
+
 test('a state can hold only under a media query, which wraps every rule that names it', () => {
   const segmented = {
     file: 'segmented.binding.json',

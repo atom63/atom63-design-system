@@ -28,8 +28,11 @@ export const recipeBindings = readdirSync(path.join(root, componentsDir), { with
   .filter(file => existsSync(path.join(root, file)))
   .sort()
 
-/** The contract list of an axis (`variant` → `variants`) and the contract field of its default. */
-export const contractList = axis => `${axis}s`
+/**
+ * The contract list of an axis (`variant` → `variants`), or the list the recipe's `axisLists`
+ * names for it (a Tabs tab's own size takes `sizes`), and the contract field of its default.
+ */
+export const contractList = (axis, recipe) => recipe?.axisLists?.[axis] ?? `${axis}s`
 export const contractDefault = axis => `default${axis[0].toUpperCase()}${axis.slice(1)}`
 /**
  * The default of an axis: the contract's `default<Axis>`, or for an axis that is not a prop of
@@ -41,7 +44,7 @@ export const axisDefault = (recipe, defaults, axis) =>
  * The values of an axis from the contract's lists: a plain list, a `{ values }` list or a
  * `{ concat }` of other lists (Badge's variants); undefined when the contract has none.
  */
-export function axisValues(lists, axis) {
+export function axisValues(lists, axis, recipe) {
   const valuesOf = name => {
     const list = lists?.[name]
     if (Array.isArray(list)) return list
@@ -52,7 +55,7 @@ export function axisValues(lists, axis) {
     }
     return undefined
   }
-  return valuesOf(contractList(axis))
+  return valuesOf(contractList(axis, recipe))
 }
 const RECIPE_MARK = '/* @recipe: the generated recipe rules go here. */'
 
@@ -82,13 +85,15 @@ export function recipeProblems(recipe, file) {
     ...Object.keys(recipe.externalStates ?? {}),
   ])
   for (const axis of recipe.axes) {
-    if (!axisValues(contract, axis))
-      problems.push(`${file}: axis "${axis}" has no ${contractList(axis)} list in its contract`)
+    if (!axisValues(contract, axis, recipe))
+      problems.push(
+        `${file}: axis "${axis}" has no ${contractList(axis, recipe)} list in its contract`
+      )
     if (axisDefault(recipe, defaults, axis) === undefined)
       problems.push(
         `${file}: axis "${axis}" has no ${contractDefault(axis)} in its contract or default in axisDefaults`
       )
-    else if (!axisValues(contract, axis)?.includes(axisDefault(recipe, defaults, axis)))
+    else if (!axisValues(contract, axis, recipe)?.includes(axisDefault(recipe, defaults, axis)))
       problems.push(`${file}: the default of axis "${axis}" is not one of its values`)
   }
   if (problems.length) return problems
@@ -100,7 +105,7 @@ export function recipeProblems(recipe, file) {
         continue
       }
       for (const value of asList(rule.when[axis]))
-        if (!axisValues(contract, axis).includes(value))
+        if (!axisValues(contract, axis, recipe).includes(value))
           problems.push(`${at}: ${axis} "${value}" is not in the ${recipe.component} contract`)
     }
     for (const state of [...asList(rule.when.state), ...asList(rule.when.except?.state)])

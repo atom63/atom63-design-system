@@ -1,0 +1,773 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "tabs",
+  "description": "How a Tabs list looks in each variant and size, and how a tab looks in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The segment archetype for default: a recessed track on the muted surface holds the tabs, and a raised plate (the overlay surface with the control shadow) slides behind the selected one. underline is a flat row on a hairline, with a bar in the primary action colour under the selected tab. attached is a row of folder tabs on the muted surface, the selected one filled with the primary action, sitting on the panel. A tab rests in secondary text and goes to full contrast on hover and when selected; the list grows to the control height of its size and to the content floor, and a tab can take a size of its own. The web renderer prints it as the custom properties and rules of tabs.css; tabs.native.css holds the container and list layout, the vertical orientation, the scrolling list, the hit area, the indicator’s measured position, size and slide, the icon, the panel (its folder body in attached) and its entry, and the forced-colours and reduced-motion states.",
+  "axes": ["variant", "size", "tabSize"],
+  "axisDefaults": {
+    "tabSize": "md"
+  },
+  "axisLists": {
+    "tabSize": "sizes"
+  },
+  "rules": [
+    {
+      "description": "The md step: the control height, grown to the content floor (the line height and two hairline steps); a hairline inset between the track and the plate, whose radius follows the track’s inside the inset; the md font size and side padding.",
+      "when": {},
+      "slots": {
+        "content-lh": {
+          "var": "--typography-sm-line-height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "tabs.content-lh"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-space-0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "shell-floor": {
+          "ref": "tabs.content-floor"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "tabs.shell-floor"
+            }
+          ]
+        },
+        "inset": {
+          "var": "--a63-space-0_5"
+        },
+        "radius": {
+          "var": "--a63-control-radius"
+        },
+        "active-radius": {
+          "fn": "max",
+          "args": [
+            {
+              "dim": [0, "px"]
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "ref": "tabs.radius"
+                  },
+                  {
+                    "ref": "tabs.inset"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-md"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        }
+      }
+    },
+    {
+      "description": "A tab: control type in secondary text, at least the target wide and the list’s height, behind a transparent control border, its corners inside the inset. A tab works out its own content floor, so a size of its own takes its own line height.",
+      "part": "tab",
+      "when": {},
+      "slots": {
+        "content-lh": {
+          "var": "--typography-sm-line-height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "ref": "tabs.content-lh"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-space-0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "focus-ring": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-control-gap"
+        },
+        "min-width": {
+          "var": "--a63-control-min-target"
+        },
+        "height": {
+          "ref": "tabs.height"
+        },
+        "padding-inline": {
+          "ref": "tabs.item-padding"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "border-start-start-radius": {
+          "ref": "tabs.active-radius"
+        },
+        "border-start-end-radius": {
+          "ref": "tabs.active-radius"
+        },
+        "border-end-end-radius": {
+          "ref": "tabs.active-radius"
+        },
+        "border-end-start-radius": {
+          "ref": "tabs.active-radius"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "ref": "tabs.font-size"
+        },
+        "font-weight": {
+          "var": "--a63-control-font-weight"
+        },
+        "line-height": 1
+      }
+    },
+    {
+      "description": "variant=\"default\": a recessed track on the muted surface, its tabs set a hairline apart.",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-0_5"
+        },
+        "height": {
+          "ref": "tabs.height"
+        },
+        "padding": {
+          "ref": "tabs.inset"
+        },
+        "border-width": 0,
+        "border-radius": {
+          "ref": "tabs.radius"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "box-shadow": {
+          "var": "--a63-track-shadow"
+        }
+      }
+    },
+    {
+      "description": "variant=\"default\": a tab fits inside the track’s inset, so the plate insets evenly on all four sides.",
+      "part": "tab",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "height": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "ref": "tabs.height"
+              },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "ref": "tabs.inset"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "variant=\"default\": the plate, the overlay surface with the control shadow, its corners inside the inset.",
+      "part": "indicator",
+      "when": {
+        "variant": "default"
+      },
+      "properties": {
+        "border-radius": {
+          "ref": "tabs.active-radius"
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "box-shadow": {
+          "var": "--a63-control-shadow"
+        }
+      }
+    },
+    {
+      "description": "variant=\"underline\": a flat row of tabs on a hairline.",
+      "when": {
+        "variant": "underline"
+      },
+      "properties": {
+        "gap": 0,
+        "border-bottom-width": {
+          "dim": [1, "px"]
+        },
+        "border-bottom-style": {
+          "keyword": "solid"
+        },
+        "border-bottom-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "variant=\"underline\": a tab is square, at least the list’s height, with a step of space above and below its label.",
+      "part": "tab",
+      "when": {
+        "variant": "underline"
+      },
+      "properties": {
+        "height": {
+          "keyword": "auto"
+        },
+        "min-height": {
+          "ref": "tabs.height"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "border-start-start-radius": 0,
+        "border-start-end-radius": 0,
+        "border-end-end-radius": 0,
+        "border-end-start-radius": 0
+      }
+    },
+    {
+      "description": "variant=\"underline\": the bar, round-ended, in the primary action colour.",
+      "part": "indicator",
+      "when": {
+        "variant": "underline"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-full"
+        },
+        "background-color": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "variant=\"attached\": folder tabs set a hairline apart.",
+      "when": {
+        "variant": "attached"
+      },
+      "properties": {
+        "gap": {
+          "dim": [0.125, "rem"]
+        }
+      }
+    },
+    {
+      "description": "variant=\"attached\": a folder tab, rounded on top, bordered, on the muted surface.",
+      "part": "tab",
+      "when": {
+        "variant": "attached"
+      },
+      "properties": {
+        "min-height": {
+          "ref": "tabs.height"
+        },
+        "border-start-start-radius": {
+          "var": "--radius-md"
+        },
+        "border-start-end-radius": {
+          "var": "--radius-md"
+        },
+        "border-end-end-radius": 0,
+        "border-end-start-radius": 0,
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "size=\"xs\": the xs control height and font size, the sm side padding, a 2px inset.",
+      "when": {
+        "size": "xs"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-xs"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "tabs.shell-floor"
+            }
+          ]
+        },
+        "inset": {
+          "dim": [2, "px"]
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": the sm control height, font size and side padding, a 2px inset.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "tabs.shell-floor"
+            }
+          ]
+        },
+        "inset": {
+          "dim": [2, "px"]
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "size=\"lg\": the lg control height, font size and side padding, a 4px inset.",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-base-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            },
+            {
+              "ref": "tabs.shell-floor"
+            }
+          ]
+        },
+        "inset": {
+          "dim": [4, "px"]
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-lg"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-lg"
+        }
+      }
+    },
+    {
+      "description": "size=\"lg\": a tab is at least the lg target wide.",
+      "part": "tab",
+      "when": {
+        "size": "lg"
+      },
+      "properties": {
+        "min-width": {
+          "var": "--a63-control-min-target-lg",
+          "fallback": {
+            "var": "--a63-control-min-target"
+          }
+        }
+      }
+    },
+    {
+      "description": "A tab of size xs: the xs control height and font size, the sm side padding, grown to its own content floor.",
+      "part": "tab",
+      "when": {
+        "tabSize": "xs"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-xs"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "tabs.content-floor"
+            }
+          ]
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "A tab of size sm: the sm control height, font size and side padding, grown to its own content floor.",
+      "part": "tab",
+      "when": {
+        "tabSize": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "ref": "tabs.content-floor"
+            }
+          ]
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A tab of size lg: the lg control height, font size and side padding, grown to its own content floor, and at least the lg target wide.",
+      "part": "tab",
+      "when": {
+        "tabSize": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-base-line-height"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            },
+            {
+              "ref": "tabs.content-floor"
+            }
+          ]
+        },
+        "item-padding": {
+          "var": "--a63-control-padding-inline-lg"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-lg"
+        }
+      },
+      "properties": {
+        "min-width": {
+          "var": "--a63-control-min-target-lg",
+          "fallback": {
+            "var": "--a63-control-min-target"
+          }
+        }
+      }
+    },
+    {
+      "description": "Hover, where a pointer can hover: the tab goes to full contrast.",
+      "part": "tab",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "variant=\"attached\", hover on a tab that is not selected: the folder tab lifts towards the panel surface. Mixed in oklab: Chromium drops the hue of this oklch mix where both surfaces are near grey and paints it with hue 0, a faint red cast.",
+      "part": "tab",
+      "when": {
+        "variant": "attached",
+        "state": "hover",
+        "except": {
+          "state": "selected"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-panel"
+                },
+                "weight": {
+                  "dim": [60, "%"]
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Focus: a ring drawn inside the tab, since the list scrolls and clips what lies outside it.",
+      "part": "tab",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "ref": "tabs.focus-ring"
+        },
+        "outline-offset": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-control-focus-ring-width"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Selected: full contrast.",
+      "part": "tab",
+      "when": {
+        "state": "selected"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "variant=\"attached\", selected: the folder tab takes the primary action fill, gloss and control shadow, its label and focus ring in the action’s foreground. It keeps the label weight, so changing tabs never shifts its neighbours.",
+      "part": "tab",
+      "when": {
+        "variant": "attached",
+        "state": "selected"
+      },
+      "slots": {
+        "focus-ring": {
+          "var": "--a63-action-primary-foreground"
+        }
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-action-primary"
+        },
+        "background-color": {
+          "var": "--a63-action-primary"
+        },
+        "background-image": {
+          "var": "--a63-control-gloss"
+        },
+        "box-shadow": {
+          "var": "--a63-control-shadow"
+        },
+        "color": {
+          "var": "--a63-action-primary-foreground"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the tab is drawn quieter.",
+      "part": "tab",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.56
+      }
+    }
+  ]
+}
