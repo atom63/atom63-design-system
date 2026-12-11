@@ -65,3 +65,10 @@ test('a renderer outside the vocabulary fails the schema', () => {
   renderers.renderers.flutter = renderers.renderers.react
   assert.ok(renderersProblems(renderers).length > 0)
 })
+
+test('a composed component is held to the golden cells of the one it composes', () => {
+  const react = conformanceMatrix().components['search-field'].react
+  assert.equal(react.cells.status, 'checked')
+  assert.equal(react.cells.composes, 'input')
+  assert.match(react.cells.check, /input\.browser\.test\.ts/)
+})

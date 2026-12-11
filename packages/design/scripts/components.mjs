@@ -134,6 +134,29 @@ export function componentProblems(
       if (precedence.indexOf(implied) < precedence.indexOf(state))
         at(`state "${state}" implies "${implied}", so it must come before it in states.precedence`)
 
+  // A component that composes another draws with that component's recipe and has none of its
+  // own (SearchField is an InputGroup): its recipe-drawn states are states that recipe draws.
+  if (spec.composes) {
+    if (recipe) at(`composes "${spec.composes}", so it has no recipe of its own`)
+    if (!existsSync(path.join(root, recipeFile(spec.composes))))
+      at(`composes "${spec.composes}", which has no recipe`)
+    else {
+      const drawn = new Set(
+        readJson(recipeFile(spec.composes)).rules.flatMap(rule => asList(rule.when.state))
+      )
+      for (const [state, value] of Object.entries(states)) {
+        if (value.drawn === 'recipe' && !drawn.has(state))
+          at(
+            `state "${state}" is drawn by the recipe, but ${spec.composes}'s recipe does not draw it`
+          )
+        if (value.drawn !== 'recipe' && drawn.has(state))
+          at(
+            `state "${state}" is drawn by ${spec.composes}'s recipe, so it is drawn "recipe", not "${value.drawn}"`
+          )
+      }
+    }
+  }
+
   if (recipe) {
     const cells = new Set(recipe.rules.flatMap(rule => asList(rule.when.state)))
     for (const [state, value] of Object.entries(states)) {

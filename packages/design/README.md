@@ -80,7 +80,10 @@ does, beside its look: its anatomy (every part with a role), its states (with `p
 strongest first, and how each is drawn), its behaviour, the outcomes every renderer must prove, each
 with the tests that do, and its motion: `"none"` where nothing animates, or `"deferred"` where it
 animates but its motion has not moved here yet (Phase 5 moves it). A component whose cross-renderer
-contract is kept per variant (Badge, Alert) lists those in `requiredVariants`. Phase 4 adds a spec
+contract is kept per variant (Badge, Alert) lists those in `requiredVariants`. A component that is
+another one composed (SearchField is an InputGroup) names it in `composes`: it has no recipe of its
+own, its states drawn `"recipe"` must be states that recipe draws, and the conformance matrix holds it
+to that component's golden cells. Phase 4 adds a spec
 for each of the 35 cross-renderer components; a spec does not need a recipe, and the checks that
 bind a spec to its recipe run once the recipe exists. `pnpm generate:design` writes the contract's
 `crossRenderer` block in `@atom63/ui-foundation` from it.

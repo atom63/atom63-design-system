@@ -160,3 +160,19 @@ test('a deferred motion keeps the motion its contract already describes', () => 
   ).crossRenderer
   assert.deepEqual(crossRendererProjection('toaster', current, spec).motion, current.motion)
 })
+
+test('a composed component draws its recipe states with the recipe it composes', () => {
+  assert.deepEqual(componentProblems('search-field', { tokens }), [])
+  reports(
+    problemsOfSpec('search-field', spec => (spec.states.values.query.drawn = 'recipe')),
+    `state "query" is drawn by the recipe, but input's recipe does not draw it`
+  )
+  reports(
+    problemsOfSpec('search-field', spec => (spec.states.values.disabled.drawn = 'structure')),
+    `state "disabled" is drawn by input's recipe, so it is drawn "recipe", not "structure"`
+  )
+  reports(
+    problemsOfSpec('search-field', spec => (spec.composes = 'toaster')),
+    'composes "toaster", which has no recipe'
+  )
+})

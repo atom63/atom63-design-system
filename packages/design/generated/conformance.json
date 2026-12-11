@@ -857,6 +857,11 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "input",
+          "check": "packages/styles/src/recipe-cells/input.browser.test.ts › Input golden cells match Chromium"
+        },
         "outcomes": {
           "editing-updates-the-query": "tested",
           "clear-empties-the-query-and-preserves-input-context": "tested",
@@ -870,6 +875,10 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "input"
+        },
         "outcomes": {
           "editing-updates-the-query": "untested",
           "clear-empties-the-query-and-preserves-input-context": "untested",
