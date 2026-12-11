@@ -1,5 +1,13 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.43
+
+### Patch Changes
+
+- [#717](https://github.com/atom63/atom63-design-system/pull/717) [`b17c797`](https://github.com/atom63/atom63-design-system/commit/b17c797fc5c5d606643b4d4a3860fa5579e7d367) Thanks [@atom63](https://github.com/atom63)! - Toaster: a toast's action and cancel buttons take the control radius in place of Sonner's fixed 4px, so square themes square them too.
+- Updated dependencies [[`4dc19b9`](https://github.com/atom63/atom63-design-system/commit/4dc19b9531ac9434622b91256952e8cce26196b4)]:
+  - @atom63/styles@0.1.0-beta.30
+
 ## 0.2.0-beta.42
 
 ### Patch Changes
