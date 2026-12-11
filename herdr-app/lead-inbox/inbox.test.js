@@ -1,7 +1,7 @@
 // node --test herdr-app/lead-inbox/inbox.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parse, update, transition, CardChanged, message, recipient, counts, imagePath, imageSize, fitInside } from "./inbox.js";
+import { parse, update, transition, CardChanged, message, recipient, counts, imagePath, imageSize, fitInside, summary, cardTime, ago, matches, machineOf, qualify, fromBase64, landed } from "./inbox.js";
 
 const FILE = `# Inbox
 lead: t12
@@ -157,4 +157,70 @@ test("fitInside shows the whole image, keeps its ratio, never upscales", () => {
   assert.deepEqual(fitInside(1440, 3000, 1300, 1000), { w: 480, h: 1000 });
   assert.deepEqual(fitInside(3000, 1000, 1500, 1000), { w: 1500, h: 500 });
   assert.deepEqual(fitInside(400, 300, 1300, 1000), { w: 400, h: 300 });
+});
+
+test("summary: the detail's first sentence, else the sender", () => {
+  const [a, b] = parse(FILE).cards;
+  assert.equal(summary(a), "Checks pass.");
+  assert.equal(summary({ ...a, detail: "Two shots. Pick one." }), "Two shots.");
+  assert.equal(summary({ ...a, detail: "无标点也行" }), "无标点也行");
+  assert.equal(summary({ ...b, from: "nav" }), "from nav");
+  assert.equal(summary(b), "");
+});
+
+test("cardTime and ago", () => {
+  const c = { log: ["10:30 lead drafted", "2026-12-04 10:37 lead drafted"] };
+  const t = cardTime(c);
+  assert.equal(new Date(t).getHours(), 10);
+  assert.equal(new Date(t).getMinutes(), 37);
+  assert.equal(cardTime({ log: [] }), null);
+  assert.equal(ago(null, 0), "");
+  assert.equal(ago(0, 30e3), "now");
+  assert.equal(ago(0, 5 * 60e3), "5m");
+  assert.equal(ago(0, 3 * 3600e3), "3h");
+  assert.equal(ago(0, 2 * 86400e3), "2d");
+});
+
+test("matches: every word, any field, case ignored", () => {
+  const [a] = parse(FILE).cards;
+  assert.ok(matches(a, ""));
+  assert.ok(matches(a, "LAND 3f2a1c"));
+  assert.ok(matches(a, "l1 website"));
+  assert.ok(!matches(a, "land hero"));
+});
+
+test("machineOf and qualify", () => {
+  assert.equal(machineOf("t4"), null);
+  assert.equal(machineOf("mini/t4"), "mini");
+  assert.equal(machineOf(undefined), null);
+  assert.equal(qualify("t4", "mini"), "mini/t4");
+  assert.equal(qualify("t4", null), "t4");
+  assert.equal(qualify("other/t4", "mini"), "other/t4");
+  assert.equal(qualify(null, "mini"), null);
+});
+
+test("fromBase64 matches Buffer, padded or not, wrapped lines too", () => {
+  for (const len of [0, 1, 2, 3, 4, 5, 57, 200]) {
+    const bytes = Uint8Array.from({ length: len }, (_x, i) => (i * 37 + 11) & 255);
+    const b64 = Buffer.from(bytes).toString("base64");
+    assert.deepEqual([...fromBase64(b64)], [...bytes]);
+    assert.deepEqual([...fromBase64(b64.replace(/=+$/, ""))], [...bytes]);
+    assert.deepEqual([...fromBase64(b64.replace(/(.{76})/g, "$1\n"))], [...bytes]);
+  }
+});
+
+test("update keeps each line's own ending in a mixed file", () => {
+  const mixed = "# Inbox\r\nlead: t1\n\n## l1 Q?\r\nstatus: open\nlog: a\r\n\n## l2 R?\nstatus: open\n";
+  const out = update(mixed, "l1", "sent", "b");
+  assert.equal(out, "# Inbox\r\nlead: t1\n\n## l1 Q?\r\nstatus: sent\nlog: a\r\nlog: b\r\n\n## l2 R?\nstatus: open\n");
+  // A last card with no final newline stays without one.
+  assert.equal(update("## l1 Q?\nstatus: open", "l1", "done", "x"), "## l1 Q?\nstatus: done\nlog: x");
+});
+
+test("landed: our write is the card's latest step", () => {
+  const after = update(FILE, "l1", "sent", "11:00 user sent: Land it\nnow");
+  assert.ok(landed(after, "l1", "sent", "11:00 user sent: Land it\nnow"));
+  assert.ok(!landed(FILE, "l1", "sent", "11:00 user sent: Land it"));
+  assert.ok(!landed(update(after, "l1", "done", "11:01 lead landed"), "l1", "sent", "11:00 user sent: Land it\nnow"));
+  assert.ok(!landed(after, "l9", "sent", "x"));
 });

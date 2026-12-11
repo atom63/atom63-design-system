@@ -43,7 +43,10 @@ if [ -z "$main" ]; then problem "not in a git repository" "cd into the repo's ma
     [ -d "$HARNESS_DIR/skill/$sk" ] || continue
     if [ ! -f "$main/.claude/skills/$sk/SKILL.md" ]; then
       [ $sk = lead ] && problem "no lead skill at .claude/skills/lead" "SETUP.md step 6" || note "$sk not installed (optional, SETUP.md step 6)"
-    elif diff -rq "$HARNESS_DIR/skill/$sk" "$main/.claude/skills/$sk" >/dev/null 2>&1; then ok "$sk skill installed, same as the kit's"
+    # A repo that builds .claude/skills/ from its own skills/ gets a `user-invokable: true` line added; that's still the kit's copy.
+    elif diff -rq -x SKILL.md "$HARNESS_DIR/skill/$sk" "$main/.claude/skills/$sk" >/dev/null 2>&1 &&
+      grep -vx 'user-invokable: true' "$main/.claude/skills/$sk/SKILL.md" | diff -q "$HARNESS_DIR/skill/$sk/SKILL.md" - >/dev/null 2>&1; then
+      ok "$sk skill installed, same as the kit's"
     else problem "$sk skill differs from the kit's copy" "cp -R docs/harness/skill/$sk/. .claude/skills/$sk/ (after an update)"; fi
   done
   # The guard hook (bin/run-guard): committed, so panes get it too.
