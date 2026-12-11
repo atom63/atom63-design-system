@@ -129,11 +129,13 @@ export function message(card, kind, text) {
 }
 
 // The same file with card `id`'s status set and one log line appended after its last line; every other byte
-// stays. Throws if the card isn't there.
+// stays, each line's own ending too (LF, CRLF, or a mix); a new line takes the ending of the line it follows.
+// Throws if the card isn't there.
 export function update(text, id, status, logLine) {
   if (!STATUSES.includes(status)) throw new Error(`unknown status ${status}`);
-  const crlf = text.includes("\r\n");
-  const lines = lf(text).split("\n");
+  const parts = text.split(/(\r?\n)/);
+  const lines = parts.filter((_p, i) => i % 2 === 0);
+  const ends = parts.filter((_p, i) => i % 2 === 1); // ends[i] follows lines[i]; the last line may have none
   const start = lines.findIndex((l) => CARD.exec(l)?.[1] === id);
   if (start < 0) throw new Error(`no card ${id}`);
   let end = lines.findIndex((l, i) => i > start && (CARD.test(l) || /^# /.test(l)));
@@ -146,8 +148,10 @@ export function update(text, id, status, logLine) {
   const add = [];
   if (statusAt < 0) add.push(`status: ${status}`);
   if (logLine) add.push(`log: ${oneLine(logLine)}`);
+  const nl = ends[last] ?? ends[last - 1] ?? (text.includes("\r\n") ? "\r\n" : "\n");
   lines.splice(last + 1, 0, ...add);
-  return lines.join(crlf ? "\r\n" : "\n");
+  ends.splice(last, 0, ...add.map(() => nl));
+  return lines.map((l, i) => l + (ends[i] ?? "")).join("");
 }
 
 // update(), but only if the card is still as the person saw it: status `from`, and when given, the same draft,
@@ -170,8 +174,83 @@ export function transition(text, id, expect, status, logLine) {
   return update(text, id, status, logLine);
 }
 
+// Whether our own write is the card's latest step (status and last log line as we wrote them): after a write whose
+// answer was lost, this tells "it landed" from "someone else changed the card".
+export function landed(text, id, status, logLine) {
+  const card = parse(text).cards.find((c) => c.id === id);
+  return Boolean(card && card.status === status && card.log.at(-1) === oneLine(logLine));
+}
+
 // Counts for the header.
 export function counts(inbox) {
   const n = (s) => inbox.cards.filter((c) => c.status === s).length;
   return { open: n("open"), waiting: n("revise") + n("sent"), closed: n("done") + n("dropped") };
+}
+
+// The card's one-line gist under its title: the first sentence of its detail, else who asked.
+export function summary(card) {
+  const d = card.detail.replace(/\s+/g, " ").trim();
+  if (d) return /^(.+?[.!?。！？])(\s|$)/.exec(d)?.[1] ?? d;
+  return card.from ? `from ${card.from}` : "";
+}
+
+// When the card was written: its first log line's `YYYY-MM-DD HH:MM`, as local epoch ms, or null.
+export function cardTime(card) {
+  for (const l of card.log) {
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(l);
+    if (m) return new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]).getTime();
+  }
+  return null;
+}
+
+// A short age: "now", "5m", "3h", "2d".
+export function ago(ms, now) {
+  if (ms === null || ms === undefined) return "";
+  const s = Math.max(0, (now - ms) / 1000);
+  if (s < 60) return "now";
+  if (s < 3600) return `${Math.floor(s / 60)}m`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h`;
+  return `${Math.floor(s / 86400)}d`;
+}
+
+// Search: every word of the query appears in the card's id, title, detail, draft or sender (case ignored).
+export function matches(card, query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const hay = [card.id, card.title, card.detail, card.draft, card.from].join("\n").toLowerCase();
+  return words.every((w) => hay.includes(w));
+}
+
+// The machine of a terminal address as Herdr shows it: "mini/t4" is on mini, a bare "t4" on this computer (null).
+export function machineOf(address) {
+  const i = (address ?? "").indexOf("/");
+  return i > 0 ? address.slice(0, i) : null;
+}
+
+// An address written on a machine (inbox.md's `lead: t4`) as this computer reaches it: "mini/t4".
+export function qualify(address, machine) {
+  if (!address || !machine || address.includes("/")) return address;
+  return `${machine}/${address}`;
+}
+
+// Bytes from base64 text (whitespace ignored), for images read from another machine. A lookup table and one pass:
+// images run to megabytes, and the mod runtime is slow at anything per-character fancier than this.
+const B64 = (() => {
+  const t = new Int16Array(128).fill(-1);
+  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  for (let i = 0; i < A.length; i++) t[A.charCodeAt(i)] = i;
+  return t;
+})();
+export function fromBase64(text) {
+  const out = new Uint8Array(Math.floor((text.length * 3) / 4) + 3);
+  let o = 0, acc = 0, bits = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    const v = c < 128 ? B64[c] : -1;
+    if (v < 0) continue; // whitespace, padding
+    acc = ((acc << 6) | v) & 0xffffff;
+    bits += 6;
+    if (bits >= 8) { bits -= 8; out[o++] = (acc >> bits) & 255; }
+  }
+  return out.subarray(0, o);
 }

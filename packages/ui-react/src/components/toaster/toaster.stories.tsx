@@ -59,6 +59,54 @@ function RaiseTones({ toasterId, withAction }: { toasterId?: string; withAction?
   return null
 }
 
+const LONG_TITLE =
+  'Could not publish “Windows Design System in Code” because the media manifest is out of date'
+
+/*
+ * Raises the toasts with buttons that stress the row: a one-line title, a title
+ * that wraps beside a short action, a long action label, both long, and a cancel
+ * with an action. The titles name the cases for the play function.
+ */
+const ACTION_CASES = {
+  short: 'Link copied',
+  wrapsBeside: LONG_TITLE,
+  longLabel: 'Update ready',
+  bothLong: `${LONG_TITLE}.`,
+  cancel: 'Delete 3 photos?',
+} as const
+
+function RaiseActions({ toasterId }: { toasterId?: string }) {
+  useEffect(() => {
+    const prefix = toasterId ?? 'actions'
+    const options = (id: string) => ({ duration: Infinity, id: `${prefix}-${id}`, toasterId })
+    const action = (label: string) => ({ label, onClick: () => {} })
+    toast('Moved to Trash', { ...options('plain'), action: action('Undo') })
+    toast.success(ACTION_CASES.short, { ...options('short'), action: action('Undo') })
+    toast.error(ACTION_CASES.wrapsBeside, { ...options('wrapsBeside'), action: action('Retry') })
+    toast.info(ACTION_CASES.longLabel, {
+      ...options('longLabel'),
+      action: action('Reload to update now'),
+    })
+    toast.info(ACTION_CASES.bothLong, {
+      ...options('bothLong'),
+      action: action('Reload to update now'),
+      description: 'Run media:push again, then retry.',
+    })
+    toast(ACTION_CASES.cancel, {
+      ...options('cancel'),
+      action: action('Delete'),
+      cancel: action('Cancel'),
+      description: 'This cannot be undone.',
+    })
+    return () => {
+      for (const id of ['plain', 'short', 'wrapsBeside', 'longLabel', 'bothLong', 'cancel']) {
+        toast.dismiss(`${prefix}-${id}`)
+      }
+    }
+  }, [toasterId])
+  return null
+}
+
 type ProviderProps = Omit<ComponentProps<typeof UIProvider>, 'children'>
 
 /*
@@ -73,6 +121,7 @@ function ToastStage({
   providerProps,
   toasterId,
   toasterProps,
+  toasts = 'tones',
   withAction,
 }: {
   height?: number
@@ -80,6 +129,7 @@ function ToastStage({
   providerProps?: ProviderProps
   toasterId: string
   toasterProps?: ComponentProps<typeof Toaster>
+  toasts?: 'actions' | 'tones'
   withAction?: boolean
 }) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
@@ -116,7 +166,10 @@ function ToastStage({
               {...toasterProps}
             />
           </PortalContainerProvider>
-          {container ? <RaiseTones toasterId={toasterId} withAction={withAction} /> : null}
+          {container && toasts === 'tones' ? (
+            <RaiseTones toasterId={toasterId} withAction={withAction} />
+          ) : null}
+          {container && toasts === 'actions' ? <RaiseActions toasterId={toasterId} /> : null}
         </div>
       </div>
     </UIProvider>
@@ -290,6 +343,189 @@ export const RightToLeft: Story = {
       />
     </div>
   ),
+}
+
+/*
+ * Toasts with buttons, on a pointer and on touch (where a button grows to the
+ * control floor). The first text line centres on the action; a long label drops
+ * the action below the text, at the end edge; a cancel and an action sit below
+ * the text as one row. The play function measures each.
+ */
+export const Actions: Story = {
+  parameters: repeatedLandmarks,
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gap: 12,
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(26rem, 100%), 1fr))',
+        inlineSize: '100%',
+      }}
+    >
+      <ToastStage height={720} label="pointer" toasterId="actions-pointer" toasts="actions" />
+      <ToastStage
+        height={760}
+        label="touch"
+        providerProps={{ input: 'touch' }}
+        toasterId="actions-touch"
+        toasts="actions"
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const host of ACTION_HOSTS) await expectActionLayout(canvasElement, host)
+  },
+}
+
+const rectOf = (element: Element) => element.getBoundingClientRect()
+const centreOf = (rect: DOMRect) => rect.top + rect.height / 2
+
+/* Sonner puts no host id in the DOM; the stages render in this order. */
+const ACTION_HOSTS = ['pointer', 'touch'] as const
+type ActionHost = (typeof ACTION_HOSTS)[number]
+
+async function findActionToast(root: HTMLElement, host: ActionHost, title: string) {
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const list = root.querySelectorAll('[data-sonner-toaster]')[ACTION_HOSTS.indexOf(host)]
+    const toastElement = [
+      ...(list?.querySelectorAll<HTMLElement>('[data-sonner-toast]') ?? []),
+    ].find(item => item.querySelector('[data-title]')?.textContent === title)
+    if (toastElement?.dataset.mounted === 'true') {
+      // Let the entry slide finish before measuring.
+      await new Promise(resolve => setTimeout(resolve, 450))
+      return toastElement
+    }
+    await new Promise(resolve => setTimeout(resolve, 20))
+  }
+  throw new Error(`Expected a toast titled "${title}" in ${host}`)
+}
+
+function partsOf(toastElement: HTMLElement) {
+  const part = (selector: string) => {
+    const element = toastElement.querySelector(selector)
+    if (!element) throw new Error(`Expected ${selector} in "${toastElement.textContent}"`)
+    return element
+  }
+  const title = part('[data-title]')
+  const lineHeight = Number.parseFloat(getComputedStyle(title).lineHeight)
+  const icon = toastElement.querySelector('[data-icon]')
+  return {
+    action: rectOf(part('[data-button]:not([data-cancel])')),
+    content: rectOf(part('[data-content]')),
+    endPadding: Number.parseFloat(getComputedStyle(toastElement).paddingInlineEnd),
+    firstLine: rectOf(title).top + lineHeight / 2,
+    icon: icon ? rectOf(icon) : undefined,
+    lineHeight,
+    toast: rectOf(toastElement),
+  }
+}
+
+function expectNear(actual: number, expected: number, what: string) {
+  if (Math.abs(actual - expected) > 1) {
+    throw new Error(`${what}: expected ${expected.toFixed(1)}, got ${actual.toFixed(1)}`)
+  }
+}
+
+async function expectActionLayout(root: HTMLElement, host: ActionHost) {
+  // One line: the line, the icon and the action share a centre, and the toast's
+  // padding is the same above the action and below it.
+  const short = partsOf(await findActionToast(root, host, ACTION_CASES.short))
+  expectNear(centreOf(short.action), short.firstLine, `${host} one line: action centre`)
+  if (short.icon) expectNear(centreOf(short.icon), short.firstLine, `${host} one line: icon centre`)
+  expectNear(
+    short.action.top - short.toast.top,
+    short.toast.bottom - short.action.bottom,
+    `${host} one line: padding above and below the action`
+  )
+
+  // A title that wraps beside a short action: the action stays on the first line.
+  const beside = partsOf(await findActionToast(root, host, ACTION_CASES.wrapsBeside))
+  if (beside.content.height < beside.lineHeight * 2) {
+    throw new Error(`${host}: expected the long title to wrap`)
+  }
+  expectNear(centreOf(beside.action), beside.firstLine, `${host} wraps beside: action centre`)
+
+  // A long label, under a short or a long title: the action drops below the
+  // text, at the end edge.
+  for (const title of [ACTION_CASES.longLabel, ACTION_CASES.bothLong]) {
+    const below = partsOf(await findActionToast(root, host, title))
+    if (below.action.top < below.content.bottom) {
+      throw new Error(`${host} "${title}": expected the action below the text`)
+    }
+    expectNear(
+      below.toast.right - below.action.right,
+      below.endPadding,
+      `${host} "${title}": action at the end edge`
+    )
+  }
+
+  // A cancel and an action: one row below the text, side by side.
+  const cancelToast = await findActionToast(root, host, ACTION_CASES.cancel)
+  const withCancel = partsOf(cancelToast)
+  const cancelElement = cancelToast.querySelector('[data-cancel]')
+  if (!cancelElement) throw new Error(`${host}: expected a cancel button`)
+  const cancel = rectOf(cancelElement)
+  if (cancel.top < withCancel.content.bottom) {
+    throw new Error(`${host}: expected the cancel below the text`)
+  }
+  expectNear(cancel.top, withCancel.action.top, `${host} cancel: same row as the action`)
+  if (withCancel.action.left - cancel.right > 12) {
+    throw new Error(`${host}: expected the cancel beside the action`)
+  }
+}
+
+/*
+ * Dark mode with no `theme` prop on the host, the usual setup when the app
+ * follows the system's mode: the description, the cancel and the close button
+ * take the system's colours, not Sonner's light palette. The play function
+ * compares each with the token it reads.
+ */
+export const DarkParts: Story = {
+  render: () => (
+    <ToastStage
+      height={720}
+      label="dark, no theme prop"
+      providerProps={{ mode: 'dark' }}
+      toasterId="dark-parts"
+      toasterProps={{ closeButton: true }}
+      toasts="actions"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const toastElement = await findActionToast(canvasElement, 'pointer', ACTION_CASES.cancel)
+    const expectColour = (
+      selector: string,
+      property: 'backgroundColor' | 'color',
+      token: string
+    ) => {
+      const part = toastElement.querySelector<HTMLElement>(selector)
+      if (!part) throw new Error(`Expected ${selector}`)
+      const expected = resolvedColour(part, token, property)
+      const actual = getComputedStyle(part)[property]
+      if (actual !== expected) {
+        throw new Error(`${selector} ${property}: expected ${token} (${expected}), got ${actual}`)
+      }
+    }
+    expectColour('[data-description]', 'color', 'var(--a63-text-secondary)')
+    expectColour('[data-cancel]', 'backgroundColor', 'var(--a63-surface-muted)')
+    expectColour('[data-cancel]', 'color', 'var(--a63-text-primary)')
+    expectColour('[data-close-button]', 'backgroundColor', 'var(--a63-surface-overlay)')
+    expectColour('[data-close-button]', 'color', 'var(--a63-text-primary)')
+  },
+}
+
+/* A colour value as the system resolves it at this element. */
+function resolvedColour(
+  element: HTMLElement,
+  value: string,
+  property: 'backgroundColor' | 'color'
+) {
+  const probe = document.createElement('span')
+  probe.style[property] = value
+  element.append(probe)
+  const colour = getComputedStyle(probe)[property]
+  probe.remove()
+  return colour
 }
 
 /* At phone width on touch: bottom-centre, clear of the home indicator's
