@@ -147,7 +147,11 @@ run('mode-branch', {
 })
 
 run('unknown-token', {
-  valid: [{ code: "export const c = 'bg-(--a63-surface-page)'" }],
+  valid: [
+    { code: "export const c = 'bg-(--a63-surface-page)'" },
+    // AppView sets it on its root at runtime (#697).
+    { code: "export const c = 'sticky top-(--a63-app-view-top-bar-size)'" },
+  ],
   invalid: [
     {
       code: "export const c = 'bg-(--a63-surface-pagee)'",

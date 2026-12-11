@@ -1,6 +1,7 @@
 /**
  * Writes generated/rule-data.json from the design system's sources: the token
- * manifest and the tokens styles' CSS declares, the public tier and the public
+ * manifest, the tokens styles' CSS declares and the ones ui-react components set at
+ * runtime, the public tier and the public
  * token to suggest for an internal one (a same-value stand-in, or the closest
  * choice when none has the same value), the Tailwind
  * color roles, each component contract's deprecated prop values, and the parts
@@ -31,6 +32,16 @@ const manifest = read('packages/styles/generated/atom63.tokens.json')
 const known = new Set(manifest.entries.map(entry => entry.cssVar))
 for (const file of walk(path.join(repo, 'packages/styles/src')).filter(f => f.endsWith('.css'))) {
   for (const name of declaredTokens(readFileSync(file, 'utf8'))) known.add(name)
+}
+/* Variables a ui-react component writes on an element at runtime, such as AppView's
+   `--a63-app-view-top-bar-size`: they resolve, so reading them is not unknown (#697). */
+for (const file of walk(path.join(repo, 'packages/ui-react/src')).filter(
+  f => /\.tsx?$/.test(f) && !/\.(stories|test)\./.test(f)
+)) {
+  for (const [, name] of readFileSync(file, 'utf8').matchAll(
+    /setProperty\(\s*['"](--a63-[\w-]+)['"]/g
+  ))
+    known.add(name)
 }
 
 const tiers = Object.fromEntries(
