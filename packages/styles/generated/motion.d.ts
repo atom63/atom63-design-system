@@ -32,6 +32,7 @@ export declare const MOTION_CSS: {
 
 export declare const MOTION_SPRING: {
   readonly snappy: { readonly type: 'spring'; readonly visualDuration: 0.25; readonly bounce: 0 }
+  readonly springy: { readonly type: 'spring'; readonly visualDuration: 0.25; readonly bounce: 0.25 }
   readonly smooth: { readonly type: 'spring'; readonly visualDuration: 0.45; readonly bounce: 0 }
   readonly bouncy: { readonly type: 'spring'; readonly visualDuration: 0.45; readonly bounce: 0.2 }
 }

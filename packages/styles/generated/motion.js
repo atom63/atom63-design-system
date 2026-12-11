@@ -37,6 +37,8 @@ export const MOTION_CSS = Object.freeze({
 export const MOTION_SPRING = Object.freeze({
   /** A control answering the pointer: a toggle thumb, a segment indicator, a label that moves. Settles fast, no overshoot. */
   snappy: Object.freeze({ type: 'spring', visualDuration: 0.25, bounce: 0 }),
+  /** A quick move with a light overshoot: a nav indicator, a button or label that follows the pointer, a window settling into its layout. As fast as snappy, with a little life. */
+  springy: Object.freeze({ type: 'spring', visualDuration: 0.25, bounce: 0.25 }),
   /** A panel, sheet or layout change, and a released drag. Matches the overlay duration, no overshoot. */
   smooth: Object.freeze({ type: 'spring', visualDuration: 0.45, bounce: 0 }),
   /** A playful arrival that should feel physical: a dock item, a carousel slide, a sticker dropped in place. Use sparingly. */
