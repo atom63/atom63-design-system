@@ -31,14 +31,14 @@
     },
     {
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.25",
+      "version": "0.2.0-beta.26",
       "dir": "packages/ui-foundation",
       "peerDependencies": {},
       "dependencies": {}
     },
     {
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.41",
+      "version": "0.2.0-beta.42",
       "dir": "packages/ui-react",
       "peerDependencies": {
         "react": "^19.2.0",
@@ -138,7 +138,7 @@
     },
     {
       "name": "@atom63/demo-recorder",
-      "version": "0.1.0-beta.1",
+      "version": "0.1.0-beta.2",
       "dir": "packages/demo-recorder",
       "peerDependencies": { "playwright": ">=1.45.0" },
       "dependencies": { "tsx": "^4.21.0" }

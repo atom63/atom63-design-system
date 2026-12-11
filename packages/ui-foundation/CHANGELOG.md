@@ -1,5 +1,13 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.26
+
+### Patch Changes
+
+- [#689](https://github.com/atom63/atom63-design-system/pull/689) [`427703c`](https://github.com/atom63/atom63-design-system/commit/427703cade9e2c206064323a79ef1646b02a9803) Thanks [@atom63](https://github.com/atom63)! - DestinationLink's and Amount's stylesheets are now generated from their recipes in `packages/design` (ADR 0010). They draw the same: no computed-style difference in every variant, tone, size, fraction placement and state, in every look. DestinationLink's contract now lists the `hover` state its recipe draws (`destinationLinkStates` is `rest`, `hover`, `focus-visible`).
+
+- [#705](https://github.com/atom63/atom63-design-system/pull/705) [`e6ed6cb`](https://github.com/atom63/atom63-design-system/commit/e6ed6cbe9e54fd78a6fee21842d6324b217ae353) Thanks [@atom63](https://github.com/atom63)! - Select's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). It draws the same as before. Select's contract now lists `hover` among its states, as Input's does: the trigger's border strengthens under a pointer.
+
 ## 0.2.0-beta.25
 
 ### Patch Changes
