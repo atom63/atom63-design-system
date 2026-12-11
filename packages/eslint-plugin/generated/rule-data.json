@@ -29,6 +29,9 @@
     "--a63-action-primary-hover",
     "--a63-action-primary-text-shadow",
     "--a63-alert-background",
+    "--a63-app-view-bottom-size",
+    "--a63-app-view-tab-bar-size",
+    "--a63-app-view-top-bar-size",
     "--a63-avatar-radius",
     "--a63-badge-amber-accent",
     "--a63-badge-amber-foreground",
@@ -86,6 +89,8 @@
     "--a63-brand-900",
     "--a63-brand-950",
     "--a63-brand-text",
+    "--a63-card-cursor-x",
+    "--a63-card-cursor-y",
     "--a63-category-amber",
     "--a63-category-amber-subtle",
     "--a63-category-amber-subtle-foreground",
@@ -251,7 +256,12 @@
     "--a63-layer-sticky",
     "--a63-layer-toast",
     "--a63-layer-tooltip",
+    "--a63-lightbox-pull-progress",
+    "--a63-lightbox-zoom-progress",
     "--a63-marker-shadow",
+    "--a63-media-lightbox-inset-bottom",
+    "--a63-media-lightbox-inset-top",
+    "--a63-media-lightbox-pull",
     "--a63-media-scrim",
     "--a63-media-stage",
     "--a63-media-surface",
@@ -5707,7 +5717,7 @@
     "--z-layer-overlay": "--a63-layer-overlay"
   },
   "deprecatedValues": {
-    "AlertDialog": {
+    "AlertDialogContent": {
       "variant": {
         "destructive": "error"
       },
@@ -5715,7 +5725,15 @@
         "default": "md"
       }
     },
-    "Autocomplete": {
+    "AlertDialogPopup": {
+      "variant": {
+        "destructive": "error"
+      },
+      "size": {
+        "default": "md"
+      }
+    },
+    "AutocompleteInput": {
       "size": {
         "default": "md"
       }
@@ -5730,7 +5748,12 @@
         "default": "md"
       }
     },
-    "Dialog": {
+    "DialogContent": {
+      "size": {
+        "default": "md"
+      }
+    },
+    "DialogPopup": {
       "size": {
         "default": "md"
       }
@@ -5745,7 +5768,17 @@
         "default": "md"
       }
     },
-    "Tabs": {
+    "TabsList": {
+      "size": {
+        "default": "md"
+      }
+    },
+    "TabsTab": {
+      "size": {
+        "default": "md"
+      }
+    },
+    "TabsTrigger": {
       "size": {
         "default": "md"
       }

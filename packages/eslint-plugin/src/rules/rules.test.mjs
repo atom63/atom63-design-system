@@ -15,7 +15,8 @@ const tester = new RuleTester({
   },
 })
 const run = (name, tests) => tester.run(name, plugin.rules[name], tests)
-const ui = "import { Button, Card, Dialog, DialogPopup, Tabs } from '@atom63/ui-react'\n"
+const ui =
+  "import { AlertDialogAction, AlertDialogCancel, AlertDialogContent, Button, Card, Dialog, DialogPopup, Tabs, TabsList } from '@atom63/ui-react'\n"
 
 run('no-raw-control', {
   valid: [
@@ -146,7 +147,11 @@ run('mode-branch', {
 })
 
 run('unknown-token', {
-  valid: [{ code: "export const c = 'bg-(--a63-surface-page)'" }],
+  valid: [
+    { code: "export const c = 'bg-(--a63-surface-page)'" },
+    // AppView sets it on its root at runtime (#697).
+    { code: "export const c = 'sticky top-(--a63-app-view-top-bar-size)'" },
+  ],
   invalid: [
     {
       code: "export const c = 'bg-(--a63-surface-pagee)'",
@@ -178,6 +183,19 @@ run('internal-token', {
 run('internal-primitive', {
   valid: [{ code: "export const c = 'bg-danger text-(--a63-text-primary)'" }],
   invalid: [
+    {
+      // In-component sibling order: a plain z-10, not a public layer (#702).
+      code: "export const c = 'relative z-[var(--z-layer-base)]'",
+      errors: [
+        {
+          messageId: 'finding',
+          data: {
+            match: '--z-layer-base',
+            hint: ' Inside a component, order siblings with a plain `z-10` (`z-index: 10` in CSS), the same value; public layers are for stacking across components.',
+          },
+        },
+      ],
+    },
     {
       code: "export const c = 'bg-danger-500 z-(--z-layer-modal)'",
       output: "export const c = 'bg-danger-500 z-(--a63-layer-modal)'",
@@ -212,6 +230,9 @@ run('no-deprecated-value', {
   valid: [
     { code: `${ui}export const A = () => <DialogPopup size="md" />` },
     { code: 'export const A = () => <DialogPopup size="default" />' },
+    // AlertDialogAction takes Button's variants; the popup's alias is not its own (#698).
+    { code: `${ui}export const A = () => <AlertDialogAction variant="destructive" />` },
+    { code: `${ui}export const A = () => <AlertDialogCancel size="default" />` },
   ],
   invalid: [
     {
@@ -225,8 +246,13 @@ run('no-deprecated-value', {
       ],
     },
     {
-      code: `${ui}export const A = () => <Tabs size={'default'} />`,
-      output: `${ui}export const A = () => <Tabs size={'md'} />`,
+      code: `${ui}export const A = () => <TabsList size={'default'} />`,
+      output: `${ui}export const A = () => <TabsList size={'md'} />`,
+      errors: [{ messageId: 'finding' }],
+    },
+    {
+      code: `${ui}export const A = () => <AlertDialogContent variant="destructive" />`,
+      output: `${ui}export const A = () => <AlertDialogContent variant="error" />`,
       errors: [{ messageId: 'finding' }],
     },
   ],
