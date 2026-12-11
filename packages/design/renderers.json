@@ -90,6 +90,10 @@
         "empty": {
           "file": "packages/styles/src/recipe-cells/empty.browser.test.ts",
           "name": "Empty golden cells match Chromium"
+        },
+        "chat-message": {
+          "file": "packages/styles/src/recipe-cells/chat-message.browser.test.ts",
+          "name": "ChatMessage golden cells match Chromium"
         }
       }
     },

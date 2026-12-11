@@ -810,6 +810,12 @@ export type CarouselProps = {
 };
 
 // @public (undocumented)
+export interface ChatAutoScroll {
+    following: boolean;
+    scrollToLatest: (behavior?: ScrollBehavior) => void;
+}
+
+// @public (undocumented)
 export function ChatComposer(input: ChatComposerProps): React$1.ReactElement;
 
 // @public (undocumented)
@@ -826,6 +832,7 @@ export type ChatComposerProps = Omit<React$1.ComponentProps<'form'>, 'children' 
     onVoice?: () => void;
     onSubmit?: (value: string) => void;
     placeholder?: string;
+    recallValue?: string;
     sendIcon?: React$1.ReactNode;
     sendLabel?: string;
     status?: ChatComposerStatus;
@@ -836,6 +843,16 @@ export type ChatComposerProps = Omit<React$1.ComponentProps<'form'>, 'children' 
     value?: string;
     voiceIcon?: React$1.ReactNode;
     voiceLabel?: string;
+};
+
+// @public (undocumented)
+export function ChatConversation(input: ChatConversationProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatConversationProps = React$1.ComponentProps<'div'> & {
+    jumpIcon?: React$1.ReactNode;
+    jumpLabel?: string;
+    viewportRef?: React$1.Ref<HTMLDivElement>;
 };
 
 // @public (undocumented)
@@ -879,6 +896,16 @@ export type ChatStepsProps = Omit<CollapsibleProps, 'children' | 'className'> & 
     className?: string;
     icon?: React$1.ReactNode;
     label: React$1.ReactNode;
+};
+
+// @public (undocumented)
+export function ChatSuggestions(input: ChatSuggestionsProps): React$1.ReactElement | null;
+
+// @public (undocumented)
+export type ChatSuggestionsProps = Omit<React$1.ComponentProps<'div'>, 'onSelect'> & {
+    disabled?: boolean;
+    onSelect: (suggestion: string) => void;
+    suggestions: readonly string[];
 };
 
 // @public (undocumented)
@@ -3378,6 +3405,7 @@ export interface UILabels {
     close: string;
     copied: string;
     copy: string;
+    jumpToLatest: string;
     loading: string;
     morePages: string;
     nextPage: string;
@@ -3393,6 +3421,7 @@ export interface UILabels {
     slides: string;
     stepDone: string;
     stepOf: (index: number, count: number) => string;
+    suggestions: string;
     toggleSidebar: string;
 }
 
@@ -3425,6 +3454,9 @@ export interface UseCardCursorOptions {
 
 // @public (undocumented)
 export function useCarousel(): CarouselContextProps;
+
+// @public (undocumented)
+export function useChatAutoScroll(containerRef: React$1.RefObject<HTMLElement | null>): ChatAutoScroll;
 
 // @public
 export function useExtractColor(imageUrl: string, options?: UseExtractColorOptions): UseExtractColorReturn;

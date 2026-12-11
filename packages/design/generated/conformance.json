@@ -270,6 +270,157 @@
         }
       }
     },
+    "chat-composer": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "enter-sends": "tested",
+          "ime-composition-is-respected": "tested",
+          "send-needs-text": "tested",
+          "grows-with-its-text": "tested",
+          "controlled-value-belongs-to-host": "tested",
+          "touch-enter-adds-a-line": "tested",
+          "up-recalls-the-last-prompt": "tested",
+          "empty-field-offers-voice": "tested",
+          "streaming-offers-stop": "tested",
+          "escape-stops": "tested",
+          "disabled-takes-no-input": "tested",
+          "enter-key-is-labelled-send": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "enter-sends": "untested",
+          "ime-composition-is-respected": "untested",
+          "send-needs-text": "untested",
+          "grows-with-its-text": "untested",
+          "controlled-value-belongs-to-host": "untested",
+          "touch-enter-adds-a-line": "untested",
+          "up-recalls-the-last-prompt": "untested",
+          "empty-field-offers-voice": "untested",
+          "streaming-offers-stop": "untested",
+          "escape-stops": "untested",
+          "disabled-takes-no-input": "untested",
+          "enter-key-is-labelled-send": "untested"
+        }
+      }
+    },
+    "chat-conversation": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "follows-new-content": "tested",
+          "scrolling-up-stops-following": "tested",
+          "host-reaches-the-scroller": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "follows-new-content": "untested",
+          "scrolling-up-stops-following": "untested",
+          "host-reaches-the-scroller": "untested"
+        }
+      }
+    },
+    "chat-message": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-message.browser.test.ts › ChatMessage golden cells match Chromium"
+        },
+        "outcomes": {
+          "role-sets-side-and-appearance": "tested",
+          "optional-parts-render-only-when-given": "tested",
+          "failure-is-explained": "tested",
+          "names-the-speaker": "tested",
+          "streaming-reply-is-busy": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "role-sets-side-and-appearance": "untested",
+          "optional-parts-render-only-when-given": "untested",
+          "failure-is-explained": "untested",
+          "names-the-speaker": "untested",
+          "streaming-reply-is-busy": "untested"
+        }
+      }
+    },
+    "chat-steps": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "steps-fold-under-a-disclosure": "tested",
+          "icon-and-description-are-replaceable": "tested",
+          "status-is-text": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "steps-fold-under-a-disclosure": "untested",
+          "icon-and-description-are-replaceable": "untested",
+          "status-is-text": "untested"
+        }
+      }
+    },
+    "chat-suggestions": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "picking-hands-over-the-prompt": "tested",
+          "empty-renders-nothing": "tested",
+          "disabled-suggestions-cannot-be-picked": "tested",
+          "group-is-named": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "picking-hands-over-the-prompt": "untested",
+          "empty-renders-nothing": "untested",
+          "disabled-suggestions-cannot-be-picked": "untested",
+          "group-is-named": "untested"
+        }
+      }
+    },
+    "chat-typing-indicator": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "announces-once": "tested",
+          "label-is-replaceable": "tested",
+          "not-held-back-by-a-busy-turn": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "announces-once": "untested",
+          "label-is-replaceable": "untested",
+          "not-held-back-by-a-busy-turn": "untested"
+        }
+      }
+    },
     "destination-link": {
       "react": {
         "role": "product",

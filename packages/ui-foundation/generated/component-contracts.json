@@ -1152,6 +1152,22 @@
       "tokenSlots": [],
       "visualArchetypes": ["field"]
     },
+    "chat-conversation": {
+      "source": "packages/ui-foundation/contracts/components/chat-conversation.json",
+      "exportName": "chatConversationContract",
+      "maturity": "preview",
+      "description": "The scrolling viewport of an assistant chat. It follows the newest turn while a reply streams in, stops following as soon as the reader scrolls up, and then offers a jump-to-latest button above the bottom edge.",
+      "axes": [],
+      "slots": [
+        "chat-conversation",
+        "chat-conversation-viewport",
+        "chat-conversation-content",
+        "chat-conversation-jump"
+      ],
+      "states": ["following", "scrolled-up", "reduced-motion"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
     "chat-message": {
       "source": "packages/ui-foundation/contracts/components/chat-message.json",
       "exportName": "chatMessageContract",
@@ -1191,6 +1207,17 @@
       "states": ["closed", "open"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
+    },
+    "chat-suggestions": {
+      "source": "packages/ui-foundation/contracts/components/chat-suggestions.json",
+      "exportName": "chatSuggestionsContract",
+      "maturity": "preview",
+      "description": "A few prompts the reader can send with one press, shown in an empty conversation above the ChatComposer. Each is an outline pill; they wrap onto more rows in a narrow column.",
+      "axes": [],
+      "slots": ["chat-suggestions", "chat-suggestion"],
+      "states": ["rest", "hover", "focus-visible", "disabled"],
+      "tokenSlots": [],
+      "visualArchetypes": ["action"]
     },
     "chat-typing-indicator": {
       "source": "packages/ui-foundation/contracts/components/chat-typing-indicator.json",

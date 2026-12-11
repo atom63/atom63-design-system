@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-message",
+  "intent": "Show one turn of a conversation with an assistant: the person’s turn as a tinted bubble on the trailing side, the assistant’s as plain text or a bubble, named after who is speaking, with its streaming and failed states.",
+  "anatomy": {
+    "list": {
+      "role": "The transcript: a named log region, so each new turn is read as it arrives without moving focus.",
+      "presence": "optional"
+    },
+    "root": {
+      "role": "One turn, named after who is speaking.",
+      "presence": "always"
+    },
+    "avatar": {
+      "role": "The speaker’s avatar beside the turn.",
+      "presence": "optional"
+    },
+    "body": {
+      "role": "The column that holds the content, the error and the actions.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The turn’s text or rendered markdown, in a bubble or plain.",
+      "presence": "always"
+    },
+    "error": {
+      "role": "Why a reply failed, under its content.",
+      "presence": "state",
+      "states": ["error"]
+    },
+    "actions": {
+      "role": "Actions on the turn, such as copy or retry.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["error", "streaming", "rest"],
+    "values": {
+      "rest": {
+        "description": "A finished turn as it sits in the transcript.",
+        "drawn": "base",
+        "required": true
+      },
+      "streaming": {
+        "description": "A reply still arriving; the turn is marked busy until its text settles.",
+        "drawn": "structure",
+        "required": true
+      },
+      "error": {
+        "description": "A reply that failed; the reason shows under its content.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "converse": {
+      "description": "Each turn sits on its speaker’s side in its speaker’s appearance and is named after its speaker.",
+      "states": ["rest"],
+      "outcomes": [
+        "role-sets-side-and-appearance",
+        "optional-parts-render-only-when-given",
+        "names-the-speaker"
+      ]
+    },
+    "stream": {
+      "description": "A streaming reply is marked busy, so assistive technology waits for it to settle.",
+      "states": ["streaming"],
+      "outcomes": ["streaming-reply-is-busy"]
+    },
+    "fail": {
+      "description": "A failed reply says why, as text, under its content.",
+      "states": ["error"],
+      "outcomes": ["failure-is-explained"]
+    }
+  },
+  "outcomes": {
+    "role-sets-side-and-appearance": {
+      "kind": "shared",
+      "description": "The person’s turn is a bubble on the trailing side; the assistant’s is plain by default.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "draws the user as a bubble and the assistant plain by default"
+        }
+      ]
+    },
+    "optional-parts-render-only-when-given": {
+      "kind": "shared",
+      "description": "The avatar and the actions appear only when the host passes them.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "renders the avatar and actions slots only when given"
+        }
+      ]
+    },
+    "failure-is-explained": {
+      "kind": "shared",
+      "description": "A failed reply shows its reason and carries the error state.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "shows why a reply failed and marks the error state"
+        }
+      ]
+    },
+    "names-the-speaker": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads each turn as an article named after who is speaking.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "renders an article named after who is speaking"
+        }
+      ]
+    },
+    "streaming-reply-is-busy": {
+      "kind": "accessibility",
+      "description": "A streaming reply is aria-busy, with a label the host can replace.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "marks a streaming reply busy and takes a custom label"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-composer",
+  "intent": "Take the next prompt for an assistant: a field that grows with its text, sends on Enter, and turns its send button into stop while a reply streams.",
+  "anatomy": {
+    "root": {
+      "role": "The composer: one inline row, or a block once the text breaks a line.",
+      "presence": "always"
+    },
+    "field": {
+      "role": "The text field, named, that grows with its content.",
+      "presence": "always"
+    },
+    "attach": {
+      "role": "An attach control at the leading edge.",
+      "presence": "optional"
+    },
+    "actions": {
+      "role": "Extra controls beside the send button, such as a model picker.",
+      "presence": "optional"
+    },
+    "submit": {
+      "role": "The send button; stop while a reply streams, voice while the field is empty if the host asks for it.",
+      "presence": "always"
+    },
+    "footnote": {
+      "role": "A line of small print under the composer.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "streaming", "focus-visible", "rest"],
+    "values": {
+      "rest": {
+        "description": "The composer waiting for a prompt; send is enabled only once there is text.",
+        "drawn": "base",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "The field has keyboard focus, shown by the focus ring.",
+        "drawn": "structure",
+        "required": true
+      },
+      "streaming": {
+        "description": "A reply is streaming: the send button is a stop button and Enter does not send.",
+        "drawn": "structure",
+        "required": true
+      },
+      "disabled": {
+        "description": "The composer takes no input.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "compose": {
+      "description": "Enter sends and clears the field, Shift+Enter adds a line, and the field grows from a row into a block.",
+      "states": ["rest", "focus-visible"],
+      "outcomes": [
+        "enter-sends",
+        "ime-composition-is-respected",
+        "send-needs-text",
+        "grows-with-its-text",
+        "controlled-value-belongs-to-host",
+        "touch-enter-adds-a-line",
+        "up-recalls-the-last-prompt",
+        "empty-field-offers-voice",
+        "enter-key-is-labelled-send"
+      ]
+    },
+    "stop": {
+      "description": "While a reply streams, the send button becomes stop, Escape stops too, and Enter does not send.",
+      "states": ["streaming"],
+      "outcomes": ["streaming-offers-stop", "escape-stops"]
+    },
+    "disable": {
+      "description": "A disabled composer takes no input but still renders its slots.",
+      "states": ["disabled"],
+      "outcomes": ["disabled-takes-no-input"]
+    }
+  },
+  "outcomes": {
+    "enter-sends": {
+      "kind": "shared",
+      "description": "Enter sends the prompt and clears the field; Shift+Enter adds a line.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "sends on Enter, clears its own value, and keeps Shift+Enter for a new line"
+        }
+      ]
+    },
+    "ime-composition-is-respected": {
+      "kind": "shared",
+      "description": "Enter that confirms an input method composition does not send.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "does not send while an input method is composing"
+        }
+      ]
+    },
+    "send-needs-text": {
+      "kind": "shared",
+      "description": "The send button is enabled only when the field has text.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "enables the send button only when there is text"
+        }
+      ]
+    },
+    "grows-with-its-text": {
+      "kind": "shared",
+      "description": "The composer is one inline row until the text breaks a line; the stacked layout stays a block.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "is one inline row by default and grows into a block on a line break"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "keeps the stacked layout without a multiline flag"
+        }
+      ]
+    },
+    "controlled-value-belongs-to-host": {
+      "kind": "shared",
+      "description": "A controlled value is left to the host to clear.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "leaves a controlled value to the host"
+        }
+      ]
+    },
+    "touch-enter-adds-a-line": {
+      "kind": "shared",
+      "description": "On a touchscreen Enter adds a line and only the button sends.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "on a touchscreen lets Enter add a line and sends only with the button"
+        }
+      ]
+    },
+    "up-recalls-the-last-prompt": {
+      "kind": "shared",
+      "description": "Up arrow in an empty field brings back the host’s recall value.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "brings back the recall value on Up arrow in an empty field only"
+        }
+      ]
+    },
+    "empty-field-offers-voice": {
+      "kind": "shared",
+      "description": "With a voice handler, an empty field shows a voice button in place of send.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "shows a voice button in place of send while the field is empty"
+        }
+      ]
+    },
+    "streaming-offers-stop": {
+      "kind": "shared",
+      "description": "While a reply streams the send button is a stop button, and Enter does not send.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "shows a stop button while streaming, and Enter does not send"
+        }
+      ]
+    },
+    "escape-stops": {
+      "kind": "shared",
+      "description": "Escape stops a streaming reply.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "stops a streaming reply on Escape"
+        }
+      ]
+    },
+    "disabled-takes-no-input": {
+      "kind": "shared",
+      "description": "A disabled composer disables its field and still renders the attach, actions and footnote slots.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "disables the field and renders the attach, actions and footnote slots"
+        }
+      ]
+    },
+    "enter-key-is-labelled-send": {
+      "kind": "accessibility",
+      "description": "The field tells the on-screen keyboard that Enter sends, only while it does.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "marks the Enter key as send while Enter sends, and honours submitOnEnter"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

@@ -18,6 +18,8 @@ export interface UILabels {
   copied: string
   /** CopyButton's name. */
   copy: string
+  /** ChatConversation's button that scrolls back to the newest turn. */
+  jumpToLatest: string
   /** Spinner's name. */
   loading: string
   /** PaginationEllipsis hidden text. */
@@ -48,6 +50,8 @@ export interface UILabels {
   stepDone: string
   /** The Steps list, from the zero-based index of the current step and the count. */
   stepOf: (index: number, count: number) => string
+  /** The ChatSuggestions group. */
+  suggestions: string
   /** SidebarTrigger and SidebarRail. */
   toggleSidebar: string
 }
@@ -58,6 +62,7 @@ export const defaultUILabels: UILabels = {
   close: 'Close',
   copied: 'Copied to clipboard',
   copy: 'Copy',
+  jumpToLatest: 'Jump to latest',
   loading: 'Loading',
   morePages: 'More pages',
   nextPage: 'Go to next page',
@@ -73,6 +78,7 @@ export const defaultUILabels: UILabels = {
   slides: 'Slides',
   stepDone: 'done',
   stepOf: (index, count) => `Step ${index + 1} of ${count}`,
+  suggestions: 'Suggestions',
   toggleSidebar: 'Toggle Sidebar',
 }
 

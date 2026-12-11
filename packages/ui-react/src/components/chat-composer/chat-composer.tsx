@@ -55,6 +55,11 @@ export type ChatComposerProps = Omit<
    */
   onSubmit?: (value: string) => void
   placeholder?: string
+  /**
+   * The text Up arrow brings back into an empty field, usually the reader's last message, so
+   * they can edit it and send it again.
+   */
+  recallValue?: string
   /** Replaces the send icon (an arrow). */
   sendIcon?: React.ReactNode
   /** The send button's accessible name. Defaults to "Send message". */
@@ -117,8 +122,9 @@ function wraps(field: HTMLTextAreaElement): boolean {
  * starts a new line (an input method's composition is left alone); on a
  * touchscreen Enter starts a new line and the send button sends. While a
  * reply is submitted or streaming, the send button becomes a stop button and
- * Enter does not send. The send, stop and voice buttons are neutral solid
- * circles. Built from InputGroup, Textarea and Button; it sends nothing
+ * Enter does not send, and Escape stops it. Up arrow in an empty field brings
+ * back `recallValue`, the last message, to edit and send again. The send,
+ * stop and voice buttons are neutral solid circles. Built from InputGroup, Textarea and Button; it sends nothing
  * itself, `onSubmit` hands the text to the host.
  */
 export function ChatComposer({
@@ -135,6 +141,7 @@ export function ChatComposer({
   onSubmit,
   onValueChange,
   placeholder,
+  recallValue,
   sendIcon,
   sendLabel = 'Send message',
   status = 'idle',
@@ -210,6 +217,20 @@ export function ChatComposer({
           onKeyDown={event => {
             onKeyDown?.(event)
             if (event.defaultPrevented) return
+            if (event.key === 'Escape' && busy && onStop) {
+              event.preventDefault()
+              onStop()
+              return
+            }
+            if (event.key === 'ArrowUp' && value === '' && recallValue) {
+              event.preventDefault()
+              const field = event.currentTarget
+              setValue(recallValue)
+              requestAnimationFrame(() => {
+                field.setSelectionRange(recallValue.length, recallValue.length)
+              })
+              return
+            }
             if (!submitOnEnter) return
             if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
             event.preventDefault()
