@@ -247,6 +247,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/card.browser.test.ts › Card golden cells match Chromium"
+        },
         "outcomes": {
           "content-order-is-preserved": "tested",
           "static-card-does-not-imply-action": "tested",
@@ -258,6 +262,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "content-order-is-preserved": "untested",
           "static-card-does-not-imply-action": "untested",

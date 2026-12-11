@@ -123,8 +123,8 @@ const problemsOfSpec = (name, edit) => {
 
 test('without a recipe binding, the component stylesheet decides none and deferred motion', () => {
   reports(
-    problemsOfSpec('card', spec => (spec.motion = 'none')),
-    'motion is "none", but packages/ui-react/src/components/card/card.css animates'
+    problemsOfSpec('calendar', spec => (spec.motion = 'none')),
+    'motion is "none", but packages/ui-react/src/components/calendar/calendar.css animates'
   )
   // Toaster's stylesheet does not animate (Sonner does); without the motion its contract
   // describes, a deferred motion has nothing to defer.

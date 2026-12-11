@@ -941,6 +941,103 @@ const COMPONENTS = {
       return out
     },
   },
+  card: {
+    contract: 'packages/ui-foundation/contracts/components/card.json',
+    markup({
+      variant,
+      padding,
+      header,
+      content,
+      footer,
+      labelTone,
+      titleSize,
+      clamp,
+      linked,
+      wide,
+      cursor,
+      pressed,
+    }) {
+      const svg =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const sm = wide ? ` data-padding-sm="${wide}"` : ''
+      const card = `<div class="a63-Card" data-slot="card" data-variant="${variant}" data-padding="${padding}" ${linked ? '' : 'tabindex="0" data-compare-target=""'} ${cursor ? 'data-cursor-active=""' : ''} ${pressed ? 'data-pressed=""' : ''}><div class="a63-Card-header" data-slot="card-header" data-padding="${header}"><span class="a63-Card-label" data-slot="card-label" data-tone="${labelTone}">Case study</span><div class="a63-Card-action" data-slot="card-action">${svg}</div></div><div class="a63-Card-media" data-slot="card-media" data-hover-scale="" style="aspect-ratio: 16 / 9"><div class="a63-Card-media-overlay" data-slot="card-media-overlay"><div class="a63-Card-media-overlay-image" data-slot="card-media-overlay-image"></div><div class="a63-Card-media-overlay-scrim" data-slot="card-media-overlay-scrim"></div><div class="a63-Card-media-overlay-top-end" data-slot="card-media-overlay-top-end">${svg}</div><div class="a63-Card-media-overlay-bottom" data-slot="card-media-overlay-bottom">Bottom</div></div></div><div class="a63-Card-content" data-slot="card-content" data-padding="${content}"${sm}><h3 class="a63-Card-title" data-slot="card-title" data-size="${titleSize}" ${clamp ? `data-line-clamp="${clamp}"` : ''}>Spatial audio for a small room</h3><p class="a63-Card-description" data-slot="card-description" ${clamp ? `data-line-clamp="${clamp}"` : ''}>A study of sound in space.</p><div class="a63-Card-tags" data-slot="card-tags"><span>Audio</span></div></div><div class="a63-Card-footer" data-slot="card-footer" data-padding="${footer}"${sm}>Footer</div><span class="a63-Card-cursor-label" data-slot="card-cursor-label">${svg}Open</span></div>`
+      const box = wide ? 'inline-size: 30rem' : 'inline-size: 18rem'
+      return `<div style="${box}">${linked ? `<a class="a63-CardLink" data-slot="card-link" href="#" data-compare-target="">${card}</a>` : card}</div>`
+    },
+    parts: [
+      ['.a63-CardLink', null],
+      ['.a63-Card', null],
+      ['.a63-Card', '::before'],
+      ['.a63-Card-header', null],
+      ['.a63-Card-label', null],
+      ['.a63-Card-action', null],
+      ['.a63-Card-media', null],
+      ['.a63-Card-media-overlay', null],
+      ['.a63-Card-media-overlay-image', null],
+      ['.a63-Card-media-overlay-scrim', null],
+      ['.a63-Card-media-overlay-top-end', null],
+      ['.a63-Card-media-overlay-bottom', null],
+      ['.a63-Card-content', null],
+      ['.a63-Card-title', null],
+      ['.a63-Card-description', null],
+      ['.a63-Card-tags', null],
+      ['.a63-Card-footer', null],
+      ['.a63-Card-cursor-label', null],
+      ['.a63-Card-cursor-label svg', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+      pressed: ['active'],
+    },
+    /**
+     * In the default look: every variant and padding at rest, hovered, focused and pressed, inside
+     * a link and not; the pointer label; every header, content and footer padding, narrow and wide
+     * (its sm step); each label tone, title size and line clamp; under reduced motion. In every
+     * other look: each variant in every state.
+     */
+    cases(lists) {
+      const base = {
+        variant: 'default',
+        padding: 'md',
+        header: 'md',
+        content: 'md',
+        footer: 'md',
+        labelTone: 'neutral',
+        titleSize: 'md',
+        state: 'rest',
+      }
+      const states = ['rest', 'hover', 'focus-visible', 'pressed']
+      const full = []
+      for (const variant of lists.variants) {
+        for (const padding of lists.paddings)
+          for (const state of states) full.push({ ...base, variant, padding, state })
+        for (const state of states) full.push({ ...base, variant, linked: true, state })
+        full.push({ ...base, variant, cursor: true, state: 'hover' })
+        full.push({ ...base, variant, pressed: true })
+      }
+      for (const header of lists.paddings) full.push({ ...base, header })
+      for (const step of lists.contentPaddings) {
+        full.push({ ...base, content: step, footer: step })
+        full.push({ ...base, wide: step })
+        full.push({ ...base, content: step, footer: step, wide: step === 'none' ? 'lg' : 'none' })
+      }
+      for (const labelTone of lists.labelTones)
+        for (const titleSize of lists.titleSizes) full.push({ ...base, labelTone, titleSize })
+      for (const clamp of lists.lineClamps) full.push({ ...base, clamp })
+      full.push({ ...base, variant: 'interactive', state: 'hover', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants)
+            for (const state of states)
+              out.push({ ...base, variant, state, theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
   item: {
     contract: 'packages/ui-foundation/contracts/components/item.json',
     markup({

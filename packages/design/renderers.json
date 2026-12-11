@@ -83,6 +83,10 @@
           "file": "packages/styles/src/recipe-cells/tabs.browser.test.ts",
           "name": "Tabs golden cells match Chromium"
         },
+        "card": {
+          "file": "packages/styles/src/recipe-cells/card.browser.test.ts",
+          "name": "Card golden cells match Chromium"
+        },
         "item": {
           "file": "packages/styles/src/recipe-cells/item.browser.test.ts",
           "name": "Item golden cells match Chromium"
