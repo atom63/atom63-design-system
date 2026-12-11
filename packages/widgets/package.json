@@ -67,7 +67,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.89.0",
     "motion": "^14.14.0"
   },
   "peerDependencies": {
