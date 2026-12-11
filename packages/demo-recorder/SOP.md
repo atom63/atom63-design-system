@@ -10,7 +10,7 @@ rules and the checks live here.
 ## 0. Set up a project (once)
 
 ```bash
-pnpm add -D link:<path to>/packages/demo-recorder playwright tsx   # private: not on npm
+npm i -D --save-exact @atom63/demo-recorder@beta playwright tsx   # or pnpm add -D -E
 npx demo-recorder init          # demo.config.ts, demo/scenes.ts, .claude/skills/record-ui-demo/SKILL.md
 ```
 

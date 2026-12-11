@@ -11,8 +11,11 @@ same code re-records every video after a UI change.
 
 ## Quick start
 
-The package is private: it is not published to npm. Use it from this repository's workspace, or link it
-into another project (`pnpm add -D link:<path to>/packages/demo-recorder playwright tsx`).
+Install it from npm (it is in beta, on the `beta` tag):
+
+```bash
+npm i -D --save-exact @atom63/demo-recorder@beta playwright tsx
+```
 
 ```bash
 npx demo-recorder init                       # demo.config.ts, demo/scenes.ts, the Claude skill
@@ -75,13 +78,13 @@ export default defineConfig({
 })
 ```
 
-Pin an exact version so re-records are reproducible. Until the first npm publish, install the read-only mirror
-`github:atom63/demo-recorder#<sha>` instead.
+Pin an exact version so re-records are reproducible, and bump it to pick up changes.
 
 ## Developing
 
-The package lives in the Atom63 design system monorepo (`packages/demo-recorder`); the standalone
-atom63/demo-recorder repository is a read-only mirror until the first npm publish.
+The package lives in the Atom63 design system monorepo (`packages/demo-recorder`) and is released with the
+other `@atom63/*` packages: every change carries a changeset. The standalone atom63/demo-recorder repository is
+a retired mirror; do not change it.
 
 ```bash
 pnpm --filter @atom63/demo-recorder typecheck

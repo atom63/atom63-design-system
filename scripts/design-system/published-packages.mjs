@@ -16,4 +16,5 @@ export const publishedPackageDirs = [
   'packages/cli',
   'packages/create',
   'packages/eslint-plugin',
+  'packages/demo-recorder',
 ]
