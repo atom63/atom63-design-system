@@ -374,7 +374,25 @@ export const Actions: Story = {
   ),
   play: async ({ canvasElement }) => {
     for (const host of ACTION_HOSTS) await expectActionLayout(canvasElement, host)
+    expectControlCorners(canvasElement)
   },
+}
+
+/** Actions and cancels round like any control, so a square theme squares them too. */
+function expectControlCorners(root: HTMLElement) {
+  const buttons = root.querySelectorAll<HTMLElement>('[data-sonner-toast] [data-button]')
+  if (buttons.length === 0) throw new Error('Expected toast buttons')
+  for (const button of buttons) {
+    const probe = document.createElement('span')
+    probe.style.borderRadius = 'var(--a63-control-radius)'
+    button.parentElement?.append(probe)
+    const expected = getComputedStyle(probe).borderTopLeftRadius
+    probe.remove()
+    const actual = getComputedStyle(button).borderTopLeftRadius
+    if (actual !== expected) {
+      throw new Error(`Expected "${button.textContent}" corner ${expected}, got ${actual}`)
+    }
+  }
 }
 
 const rectOf = (element: Element) => element.getBoundingClientRect()
