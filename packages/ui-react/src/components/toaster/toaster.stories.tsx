@@ -358,7 +358,7 @@ export const Actions: Story = {
       style={{
         display: 'grid',
         gap: 12,
-        gridTemplateColumns: 'repeat(auto-fit, minmax(26rem, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(26rem, 100%), 1fr))',
         inlineSize: '100%',
       }}
     >
