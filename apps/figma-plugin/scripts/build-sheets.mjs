@@ -144,7 +144,7 @@ function pack(boards, defaults) {
 }
 
 /** A generous width for one column: the widest tile, estimated from its text. */
-function columnWidth(boards) {
+function columnWidth(boards, cols = []) {
   const width = box => {
     if (box.shape === 'text') return box.c.length * (box.z || 13) * 0.62
     if (box.shape === 'icon' || box.shape === 'spinner') return box.w
@@ -158,7 +158,9 @@ function columnWidth(boards) {
   }
   let max = 0
   for (const b of boards) for (const [, , , box] of b.tiles) max = Math.max(max, width(box))
-  return Math.max(96, Math.ceil((max + 32) / 8) * 8)
+  // A column is also at least as wide as its state label (11px UI text), so labels never overlap.
+  const label = Math.max(0, ...cols.map(col => col.length * 11 * 0.62))
+  return Math.max(96, Math.ceil((max + 32) / 8) * 8, Math.ceil((label + 4) / 8) * 8)
 }
 
 /** The text a component's label shows. */
@@ -206,7 +208,7 @@ export async function buildSheetScripts(names = SHEETS) {
       date,
       rows: sheet.rows,
       cols: sheet.cols,
-      colW: columnWidth(sheet.boards),
+      colW: columnWidth(sheet.boards, sheet.cols),
       label: LABELS[name],
       axisNames: (recipe.axes ?? []).join(' / ') || 'axes',
       notProjected: sheet.notProjected,

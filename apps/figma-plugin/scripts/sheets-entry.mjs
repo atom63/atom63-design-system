@@ -230,7 +230,7 @@ async function drawHeader(page, sheet) {
   if (sheet.notInCells.length)
     h.appendChild(
       uiText(
-        `Not in the cells, taken from native CSS (source gaps): ${sheet.notInCells.join('; ')}`,
+        `Not in the cells (the sheet draws these itself; a value here is a source gap): ${sheet.notInCells.join('; ')}`,
         { size: 12, color: MUTED, width: 1100 }
       )
     )

@@ -833,7 +833,7 @@ function tabs(table, cell, id, look) {
     py: px(t['property:padding-block']) ?? 0,
     f:
       selected && !underline
-        ? rgba(ind['property:background-color'])
+        ? (rgba(ind['property:background-color']) ?? rgba(t['property:background-color']))
         : rgba(t['property:background-color']),
     ring: ringOf(table, cell, id, look, 'tab'),
     k: [text(look, 'Overview', t, {}, { wt: 'Medium' })],
@@ -850,20 +850,15 @@ function tabs(table, cell, id, look) {
       r: 1,
       f: rgba(ind['property:background-color']),
     })
+  // The second tab sits beside the one in the state, so it shows the instance's rest cell.
+  const restId = id.replace(/[^/]+$/, 'rest')
+  const rest = (table.cells[restId] ? cellIn(table, restId, look).tab : undefined) ?? t
   const other = {
     ...tab,
-    f: rgba(t['property:background-color']),
+    f: rgba(rest['property:background-color']),
     ring: undefined,
     o: undefined,
-    k: [
-      text(
-        look,
-        'Activity',
-        { ...t, 'property:color': cell.tab?.['property:color'] },
-        {},
-        { wt: 'Medium' }
-      ),
-    ],
+    k: [text(look, 'Activity', rest, {}, { wt: 'Medium' })],
   }
   return surface(root, { k: [tab, other] })
 }
