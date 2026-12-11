@@ -174,6 +174,10 @@ If the repo formats Markdown with Prettier, add `.claude/skills/no-prose/` and `
 `.prettierignore` (they're upstream bytes). If the repo lists its skills somewhere (its `CLAUDE.md`, a skills index
 a check verifies), add `lead` (and `no-prose`) there too, so its own checks pass. Restart Claude Code, or run `/reload-plugins`, so the skill loads.
 
+If the repo builds `.claude/skills/` from its own `skills/` folder (it is gitignored, and a build such as
+`skills-build` regenerates it and deletes what isn't in `skills/`), copy the kit's skill to `skills/lead` instead,
+commit that, and run the build.
+
 Commit `.claude/skills/lead/` (and `no-prose/`) to `HARNESS_MAIN`: panes branch from main and need it, and so does
 anyone who clones the repo. `no-prose` is manual-only: it never shows up as a skill the agent picks by itself; the
 user types `/no-prose`.
