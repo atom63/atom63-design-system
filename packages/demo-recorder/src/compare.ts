@@ -3,6 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Browser, BrowserContextOptions, Page } from 'playwright'
 import { Director, type DirectorOptions } from './director.ts'
+import { type CameraMotion, DEFAULT_MOTION } from './motion.ts'
 
 /** One side of a comparison: the page it records and what is written under it. */
 export interface ComparisonSide {
@@ -65,9 +66,29 @@ export interface RecordComparisonOptions {
   encode: { width: number; preset: string; crf: number }
 }
 
-const LEAD = 0.5 // both panels still at the start, to read the stage
-const GAP = 0.4 // sequential: between before ending and after starting
-const TAIL = 1 // both panels still at the end, the outcome side by side
+// Every transition here (the fade in, the panels rising, the spotlight moving between sides, the fade out) is
+// one move of the motion token: its curve, its length.
+const READ = 0.3 // after the fade in, both panels still, to read the stage
+const HOLD = 1 // both outcomes side by side, undimmed, before the fade out
+const RISE = 16 // CSS px the panels rise as they fade in
+const STAGGER = 0.08 // seconds between the two panels' entries
+const DIM = 0.45 // sequential: how far the side that is not playing fades toward the stage
+
+/**
+ * An ffmpeg expression of `T` for a value that starts at `from` and eases to each step's value, the step
+ * starting at its time and lasting one motion. Values between steps hold.
+ */
+function eased(from: number, steps: { at: number; to: number }[], motion: CameraMotion) {
+  let value = from
+  let expr = from.toFixed(3)
+  for (const step of steps) {
+    if (step.to === value) continue
+    const x = `clip((T-${step.at.toFixed(3)})/${motion.seconds},0,1)`
+    expr += `+(${(step.to - value).toFixed(3)})*${motion.ease.expr(x)}`
+    value = step.to
+  }
+  return expr
+}
 
 const THEMES = {
   light: {
@@ -284,30 +305,73 @@ export async function recordComparison(
     }
   }
 
-  // 3. Timing: both panels start together, or after waits for before to finish.
+  // 3. Timing: both panels start together, or after waits for before to finish. Then both outcomes side by
+  // side, and a fade back to the stage, so chapters joined with `--reel` dip through it instead of cutting.
+  const motion = options.director?.motion ?? DEFAULT_MOTION
+  const S = motion.seconds
   const [before, after] = clips
-  const starts = scene.mode === 'sequential' ? [LEAD, LEAD + before.length + GAP] : [LEAD, LEAD]
-  const total = Math.max(starts[0] + before.length, starts[1] + after.length) + TAIL
+  const lead = S + STAGGER + READ
+  const sequential = scene.mode === 'sequential'
+  const starts = sequential ? [lead, lead + before.length + S / 2] : [lead, lead]
+  const ends = [starts[0] + before.length, starts[1] + after.length]
+  const settled = Math.max(...ends) + (sequential ? S : 0) // the spotlight has lifted
+  const fadeOut = settled + HOLD
+  const total = fadeOut + S
+  const cover = fadeOut - 0.05
+
+  // Sequential: a spotlight. The side that is not playing sits faded toward the stage, and the fade moves
+  // across as the turn passes; at the end both come back up to compare.
+  const dims = sequential
+    ? [
+        eased(
+          0,
+          [
+            { at: ends[0], to: DIM },
+            { at: ends[1], to: 0 },
+          ],
+          motion
+        ),
+        eased(DIM, [{ at: starts[1] - S, to: 0 }], motion),
+      ]
+    : []
 
   // 4. Composite: each clip padded with its own first and last frame, cut to its rounded box, laid on the stage.
   const fps = options.director?.fps ?? 30
-  const chains: string[] = []
+  const bg = `0x${theme.bg.slice(1)}`
+  const len = total.toFixed(3)
+  const chains: string[] = ['[3:v]split[mask0][mask1]']
   clips.forEach((_clip, i) => {
     const box = boxes[i]
     chains.push(
       `[${i + 1}:v]fps=${fps},scale=${box.width}:${box.height}:flags=lanczos,` +
-        `tpad=start_duration=${starts[i].toFixed(3)}:start_mode=clone:stop_duration=${total.toFixed(3)}:stop_mode=clone,` +
-        `trim=duration=${total.toFixed(3)},setpts=PTS-STARTPTS,format=rgba[p${i}]`,
-      `[mask${i}]crop=${box.width}:${box.height}:${box.x}:${box.y},format=gray,trim=duration=${total.toFixed(3)}[m${i}]`
+        `tpad=start_duration=${starts[i].toFixed(3)}:start_mode=clone:stop_duration=${len}:stop_mode=clone,` +
+        `trim=duration=${len},setpts=PTS-STARTPTS,format=gbrp[r${i}]`,
+      ...(sequential
+        ? [
+            `color=c=${bg}:s=${box.width}x${box.height}:r=${fps}:d=${len},format=gbrp[c${i}]`,
+            `[r${i}][c${i}]blend=all_expr='A+(B-A)*(${dims[i]})',format=rgba[p${i}]`,
+          ]
+        : [`[r${i}]format=rgba[p${i}]`]),
+      `[mask${i}]crop=${box.width}:${box.height}:${box.x}:${box.y},format=gray,trim=duration=${len}[m${i}]`,
+      `[p${i}][m${i}]alphamerge[q${i}]`
     )
   })
+  // The panels rise into place as the frame fades in from the stage colour; before leads after by a beat.
+  const rise = (i: number) =>
+    `${boxes[i].y}+${(RISE * scale).toFixed(1)}*(1-${motion.ease.expr(`clip((t-${(i * STAGGER).toFixed(3)})/${S},0,1)`)})`
   chains.push(
-    '[3:v]split[mask0][mask1]',
-    '[p0][m0]alphamerge[q0]',
-    '[p1][m1]alphamerge[q1]',
-    `[0:v]scale=${out.width}:${out.height},trim=duration=${total.toFixed(3)}[s0]`,
-    `[s0][q0]overlay=${boxes[0].x}:${boxes[0].y}[s1]`,
-    `[s1][q1]overlay=${boxes[1].x}:${boxes[1].y},format=yuv420p[v]`
+    `[0:v]scale=${out.width}:${out.height},trim=duration=${len},format=gbrp[s0]`,
+    `[s0][q0]overlay=x=${boxes[0].x}:y='${rise(0)}':eval=frame:format=gbrp[s1]`,
+    `[s1][q1]overlay=x=${boxes[1].x}:y='${rise(1)}':eval=frame:format=gbrp[s2]`,
+    `color=c=${bg}:s=${out.width}x${out.height}:r=${fps}:d=${len},format=gbrp[bg]`,
+    `[s2][bg]blend=all_expr='A+(B-A)*(${eased(
+      1,
+      [
+        { at: 0, to: 0 },
+        { at: fadeOut, to: 1 },
+      ],
+      motion
+    )})':` + `enable='lt(t,${S})+gte(t,${fadeOut.toFixed(3)})',format=yuv420p[v]`
   )
   const filterFile = join(options.workDir, 'filter.txt')
   writeFileSync(filterFile, chains.join(';\n'))
@@ -353,15 +417,15 @@ export async function recordComparison(
     ],
     { stdio: 'inherit' }
   )
-  // The cover is the last frame: both outcomes side by side.
+  // The cover is the last frame before the fade out: both outcomes side by side.
   execFileSync(
     'ffmpeg',
     [
       '-y',
       '-loglevel',
       'error',
-      '-sseof',
-      '-0.2',
+      '-ss',
+      cover.toFixed(3),
       '-i',
       outFile,
       '-frames:v',

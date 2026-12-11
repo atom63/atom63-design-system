@@ -144,8 +144,13 @@ played on a before and an after version of the UI, a headline above and a label 
   preview URL of the old and new build. Same content on both, so the only difference is the fix.
 - **Modes.** `together`: both sides play the input at the same moment, so one drag shows two outcomes (a
   tip). `sequential`: before plays while after waits on its first frame, then after plays while before
-  holds its last (a fix, "watch it break, then watch it not"). Both end with a second of the two outcomes
-  side by side, which is also the cover.
+  holds its last (a fix, "watch it break, then watch it not"); the side that is not playing sits faded
+  toward the stage, like a spotlight that moves across. Both end with a second of the two outcomes side by
+  side (the cover), then fade back to the stage.
+- **Eased throughout.** The frame fades in from the stage colour while the panels rise into place, the
+  spotlight moves and the video fades out, all as one move of the `motion` token (its curve and length), so a
+  comparison moves like the camera and the app. Chapters joined with `--reel` dip through the stage colour
+  instead of cutting.
 - **Labels.** `label` overrides `Before` / `After`. `verdict: 'bad' | 'good'` turns a label into a verdict
   with a ✕ or ✓ ("The drag selects the page" / "The drag only drags"). `code` adds a code card under it;
   lines starting with `+ ` are drawn in the accent colour.
