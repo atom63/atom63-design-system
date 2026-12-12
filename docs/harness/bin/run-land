@@ -138,6 +138,9 @@ if [ -n "${HARNESS_AFTER_LAND:-}" ] && git -C "$main" diff --name-only "$before"
 fi
 if [ -n "${HARNESS_PUSH_URL:-}" ]; then
   if git -C "$main" push -q "$HARNESS_PUSH_URL" "$HARNESS_MAIN" 2>/dev/null; then say "pushed $HARNESS_MAIN to $HARNESS_PUSH_URL"
+    # A push by URL doesn't move the remote-tracking ref: fetch the remote that has this URL, so status isn't "ahead".
+    tracking=$(git -C "$main" remote -v | awk -v u="$HARNESS_PUSH_URL" '$2 == u { print $1; exit }')
+    [ -z "$tracking" ] || git -C "$main" fetch -q "$tracking" "$HARNESS_MAIN" 2>/dev/null || true
   else left="$left
   git push $HARNESS_PUSH_URL $HARNESS_MAIN   (the push failed or was refused; run it yourself)"; fi
 fi

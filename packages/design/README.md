@@ -24,11 +24,13 @@ a tree reads (`references`). The token sources still live in `@atom63/styles`;
 `lib/color.mjs` (oklab inside, color-mix and relative colours as CSS Color 5 defines them).
 `pnpm generate:design` evaluates every derived token for every look, theme × brand × mode, into
 `generated/derivations.json`, with the source of each value. A renderer that does not run the
-trees itself reads that table; the trees it lists as `unevaluable` need a viewport or a layered
-type that is not evaluated yet (shadows, filter lists). Gradients evaluate to their stops' colours
-with their geometry kept as terms (`radial-gradient(76% 58% at 50% -2%, oklch(…) 0%, …)`), and
-transforms (Atom63's `transform` token type) to their operations (`translateY(1px)`); an empty
-gradient or transform is `none`. `derivations.browser.test.ts` in `@atom63/styles` fails when
+trees itself reads that table; the trees it lists as `unevaluable` need a viewport or a type that
+is not evaluated yet (filter lists, blend-mode lists). Gradients evaluate to their stops' colours
+with their geometry kept as terms (`radial-gradient(76% 58% at 50% -2%, oklch(…) 0%, …)`), stacked
+gradients to their layers front first, transforms (Atom63's `transform` token type) to their
+operations (`translateY(1px)`), and shadows to their layers, each written
+`[inset] x y blur spread colour` in px with a missing blur or spread as `0px`; an empty gradient,
+transform or shadow is `none`. `derivations.browser.test.ts` in `@atom63/styles` fails when
 Chromium computes a different value from the generated CSS for any look.
 
 ## Component recipes
@@ -78,8 +80,9 @@ listed in full, a cell at rest as what differs from the base, and a cell in a st
 from the same instance at rest (`cellIn()` expands one). `tokens` holds, in each look, the value
 of every token the recipe reads directly, so a renderer without the token cascade can evaluate the
 recipe's trees itself and check that it reaches the cells. `unevaluable` names what a native renderer
-cannot compute yet: shadows and lists of them. Gloss, highlight and the press transform are in the
-cells like any colour (Button's aqua glass, its pressed `translateY(1px)`).
+cannot compute yet: filters, blend modes and the values only hand-written CSS sets. Gloss,
+highlight, shadows and the press transform are in the cells like any colour (Button's aqua glass and
+gel shadow, its pressed `translateY(1px)`).
 `src/recipe-cells/<name>.browser.test.ts` in `@atom63/styles` draws the cells the way the web
 binding does and fails when Chromium computes anything else from `<name>.css`; `renderers.json`
 names it for each component. A native renderer checks itself against the same file.

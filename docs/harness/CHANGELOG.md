@@ -4,6 +4,20 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.25 (2026-12-11)
+
+- Inbox panel reads a card's images on this computer with `exec` (`base64`), as it already did on other machines.
+  Herdr's `fs` reads only inside home after symlinks, so every image in a repo on another disk (`~/Projects` →
+  `/Volumes/MAIN`) showed "missing / can't read" (atom63-vite card l12). The 6.2 MB limit now applies here too.
+
+## 4.24 (2026-12-11)
+
+- `run-land` fetches after pushing main by URL. A push to `HARNESS_PUSH_URL` didn't move the remote-tracking ref, so
+  `git status` said "ahead N" after a land (atom63-tools, run 2026-12-11-ratios-spot). It now fetches the remote
+  whose URL is `HARNESS_PUSH_URL`, if there is one. Test: `tests/run-land-push.test.sh`.
+- Pane rules: a delete is a command of its own. Inside `sh -c` or an `&&` chain it prompts even when guarded (a pane
+  stopped on it in the same run). Repos copy the line into their `docs/runs/_common.md`.
+
 ## 4.23 (2026-12-11)
 
 - Inbox panel follows terminals within a second. Every second it compares the live terminals and their folders with

@@ -21,8 +21,6 @@
  * boxes and indicators.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
-@import './choice.native.css' layer(a63.tokens);
-
 @layer a63.tokens {
   /* source: src/contracts/choice.tokens.json# */
   :root {
@@ -35,5 +33,7 @@
     --a63-choice-feedback-ease: var(--a63-control-feedback-ease);
     --a63-choice-box-shadow: none;
     --a63-choice-box-shadow-checked: none;
+    /* A gloss layer over the choice indicator (background-image). An empty list is none; a glossy theme sets a gradient. */
+    --a63-choice-indicator-gloss: none;
   }
 }

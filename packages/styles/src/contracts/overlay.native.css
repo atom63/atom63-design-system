@@ -5,9 +5,7 @@
  */
 
 :root {
-  --a63-overlay-gloss: none;
   --a63-overlay-highlight: none;
   --a63-overlay-backdrop: none;
-  --a63-overlay-texture-image: none;
   --a63-overlay-texture-blend: normal;
 }

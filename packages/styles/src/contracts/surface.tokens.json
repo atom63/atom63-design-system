@@ -58,14 +58,29 @@
               {
                 "shadow": {
                   "x": 0,
-                  "y": { "dim": [1, "px"] },
-                  "blur": { "dim": [2, "px"] },
+                  "y": {
+                    "dim": [1, "px"]
+                  },
+                  "blur": {
+                    "dim": [2, "px"]
+                  },
                   "color": {
                     "mix": {
                       "space": "oklch",
                       "stops": [
-                        { "color": { "keyword": "black" }, "weight": { "dim": [6, "%"] } },
-                        { "color": { "keyword": "transparent" } }
+                        {
+                          "color": {
+                            "keyword": "black"
+                          },
+                          "weight": {
+                            "dim": [6, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
                       ]
                     }
                   }
@@ -74,14 +89,29 @@
               {
                 "shadow": {
                   "x": 0,
-                  "y": { "dim": [1, "px"] },
-                  "blur": { "dim": [1, "px"] },
+                  "y": {
+                    "dim": [1, "px"]
+                  },
+                  "blur": {
+                    "dim": [1, "px"]
+                  },
                   "color": {
                     "mix": {
                       "space": "oklch",
                       "stops": [
-                        { "color": { "keyword": "black" }, "weight": { "dim": [4, "%"] } },
-                        { "color": { "keyword": "transparent" } }
+                        {
+                          "color": {
+                            "keyword": "black"
+                          },
+                          "weight": {
+                            "dim": [4, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
                       ]
                     }
                   }
@@ -97,7 +127,15 @@
           "$type": "shadow",
           "$value": [],
           "$extensions": {
-            "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
+            "io.atom63.derive": {
+              "shadow": {
+                "x": 0,
+                "y": 0,
+                "color": {
+                  "hex": "#0000"
+                }
+              }
+            }
           },
           "$description": "Recessed/inset treatment (sunken well). `0 0 #0000` = flat.\n   NOT `none`: this token is composed into comma-separated box-shadow lists\n   (`var(--a63-surface-inner-shadow), var(--a63-surface-shadow)`), and `none`\n   is only legal as the sole value — it invalidates the whole declaration and\n   silently drops the surface's elevation."
         }
@@ -159,14 +197,29 @@
                 {
                   "shadow": {
                     "x": 0,
-                    "y": { "dim": [1, "px"] },
-                    "blur": { "dim": [3, "px"] },
+                    "y": {
+                      "dim": [1, "px"]
+                    },
+                    "blur": {
+                      "dim": [3, "px"]
+                    },
                     "color": {
                       "mix": {
                         "space": "oklch",
                         "stops": [
-                          { "color": { "keyword": "black" }, "weight": { "dim": [8, "%"] } },
-                          { "color": { "keyword": "transparent" } }
+                          {
+                            "color": {
+                              "keyword": "black"
+                            },
+                            "weight": {
+                              "dim": [8, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            }
+                          }
                         ]
                       }
                     }
@@ -175,15 +228,32 @@
                 {
                   "shadow": {
                     "x": 0,
-                    "y": { "dim": [4, "px"] },
-                    "blur": { "dim": [12, "px"] },
-                    "spread": { "dim": [-2, "px"] },
+                    "y": {
+                      "dim": [4, "px"]
+                    },
+                    "blur": {
+                      "dim": [12, "px"]
+                    },
+                    "spread": {
+                      "dim": [-2, "px"]
+                    },
                     "color": {
                       "mix": {
                         "space": "oklch",
                         "stops": [
-                          { "color": { "keyword": "black" }, "weight": { "dim": [10, "%"] } },
-                          { "color": { "keyword": "transparent" } }
+                          {
+                            "color": {
+                              "keyword": "black"
+                            },
+                            "weight": {
+                              "dim": [10, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            }
+                          }
                         ]
                       }
                     }
@@ -213,6 +283,18 @@
             "value": 1,
             "unit": "px"
           }
+        }
+      },
+      "gloss": {
+        "$type": "gradient",
+        "$value": [],
+        "$description": "Top-half sheen gradient (background-image layer). An empty list is no sheen."
+      },
+      "texture": {
+        "image": {
+          "$type": "gradient",
+          "$value": [],
+          "$description": "Texture layer: an extra background-image (scanline, pinstripe), blended with --a63-surface-texture-blend. An empty list is none."
         }
       }
     }

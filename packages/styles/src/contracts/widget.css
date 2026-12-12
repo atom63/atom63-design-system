@@ -64,6 +64,8 @@
           bottom+right without breaking when the radius axis is turned up. Transparent
           by default so gradient rims show through from --a63-widget-rim-image. */
     --a63-widget-rim-border-color: transparent;
+    /* The rim gradient, painted across the whole padded rim (background-image). An empty list is none. */
+    --a63-widget-rim-image: none;
     /* Weather defaults preserve live condition color in the neutral theme. */
     --a63-weather-background-color: transparent;
     --a63-weather-foreground: white;
