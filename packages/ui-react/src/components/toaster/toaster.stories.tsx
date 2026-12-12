@@ -303,7 +303,64 @@ export const States: Story = {
   parameters: { visualState: { focusVisible: FRONT_TOAST } },
   play: async ({ canvasElement }) => {
     await expectFocusRings(canvasElement, [FRONT_TOAST, ACTION_BUTTON, CLOSE_BUTTON])
+    expectToneFills(canvasElement)
   },
+}
+
+/* A status toast and its close button lay the status tint of the status colour over the overlay fill; a neutral or loading toast keeps the overlay fill. */
+function expectToneFills(root: HTMLElement) {
+  const status: Record<string, string> = {
+    error: 'danger',
+    success: 'success',
+    warning: 'warning',
+    info: 'info',
+  }
+  const toasts = root.querySelectorAll<HTMLElement>('[data-sonner-toast]')
+  if (toasts.length === 0) throw new Error('Expected toasts')
+  for (const toastElement of toasts) {
+    const type = toastElement.dataset.type ?? 'default'
+    const tone = status[type]
+    const fill = tone
+      ? `color-mix(in oklab, var(--a63-status-${tone}) var(--a63-status-tint), var(--a63-surface-overlay))`
+      : 'var(--a63-surface-overlay)'
+    const parts = [toastElement, toastElement.querySelector<HTMLElement>('[data-close-button]')]
+    for (const part of parts) {
+      if (!part) continue
+      const expected = resolvedColour(part, fill, 'backgroundColor')
+      const actual = getComputedStyle(part).backgroundColor
+      if (actual !== expected) {
+        throw new Error(`${type} toast fill: expected ${expected}, got ${actual}`)
+      }
+    }
+    const icon = toastElement.querySelector<HTMLElement>('[data-icon]')
+    if (tone && icon) {
+      const ratio = contrast(
+        getComputedStyle(icon).color,
+        getComputedStyle(toastElement).backgroundColor
+      )
+      if (ratio < 3)
+        throw new Error(`${type} icon contrast on its fill: ${ratio.toFixed(2)}, below 3:1`)
+    }
+  }
+}
+
+/* WCAG contrast of two CSS colours, read back as sRGB through a canvas. */
+function contrast(a: string, b: string) {
+  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  if (!context) throw new Error('Expected a 2D canvas')
+  const luminance = (colour: string) => {
+    context.clearRect(0, 0, 1, 1)
+    context.fillStyle = colour
+    context.fillRect(0, 0, 1, 1)
+    const [r = 0, g = 0, bl = 0] = context.getImageData(0, 0, 1, 1).data
+    const linear = (c: number) => {
+      const v = c / 255
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+    }
+    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(bl)
+  }
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number]
+  return (hi + 0.05) / (lo + 0.05)
 }
 
 /* Keyboard focus on the error toast's action. */
@@ -560,6 +617,7 @@ export const DarkParts: Story = {
     expectColour('[data-cancel]', 'color', 'var(--a63-text-primary)')
     expectColour('[data-close-button]', 'backgroundColor', 'var(--a63-surface-overlay)')
     expectColour('[data-close-button]', 'color', 'var(--a63-text-primary)')
+    expectToneFills(canvasElement)
   },
 }
 

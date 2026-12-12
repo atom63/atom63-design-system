@@ -169,6 +169,7 @@ The palette can be expressive, but role comes first. A primary button is primary
 | Primary actions | `bg-primary`, `text-primary-foreground` | `--a63-action-primary`, `--a63-action-primary-foreground` |
 | Status text on a plain surface | `text-warning-text`, `text-success-text`, `text-info-text`, `text-destructive-text` | `--a63-text-warning`, `--a63-text-success`, `--a63-text-info`, `--a63-text-danger` |
 | Status dots, bars, borders and icons | `bg-warning`, `text-warning` on an icon, `border-success` | `--a63-status-*` |
+| A status surface over its fill, such as a success or error toast | `color-mix(in oklab, var(--a63-status-danger) var(--a63-status-tint), var(--a63-surface-overlay))` | `--a63-status-tint` (10%) |
 | Danger fills | `bg-destructive` | `--a63-action-danger` |
 | Brand moments (fixed hue) | `bg-brand-blue-500`, … with the open entry only | foundation `--color-brand-*` only when intentional |
 | Hero fading into the page | `bg-(image:--a63-gradient-brand-fade)` | `--a63-gradient-brand-fade`, controls in its dark zone |

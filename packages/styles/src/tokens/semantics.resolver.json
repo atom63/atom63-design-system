@@ -15,6 +15,14 @@
                 }
               }
             },
+            "status": {
+              "tint": {
+                "$type": "number",
+                "$value": 10,
+                "$extensions": { "io.atom63.derive": { "dim": [10, "%"] } },
+                "$description": "Status tint: how much of a status colour a status surface lays over its fill, such as a success or error toast over the overlay fill. The same in every mode; mix it with the status colour, as color-mix(in oklab, var(--a63-status-danger) var(--a63-status-tint), var(--a63-surface-overlay))."
+              }
+            },
             "scrim": {
               "$type": "color",
               "$value": "{color.black.100}",
