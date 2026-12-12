@@ -26,9 +26,9 @@ describe('component accessibility docs', () => {
   it('filters pattern rows by the options the component picks', () => {
     const tabs = getComponentAccessibilityDoc('tabs')
     const results = tabs?.keyboard.map(row => row.result) ?? []
-    // Tabs picks manual activation, so the automatic-activation row is left out.
-    expect(results.some(result => result.startsWith('With manual activation'))).toBe(true)
-    expect(results.some(result => result.startsWith('With automatic activation'))).toBe(false)
+    // Tabs picks automatic activation, so the manual-activation rows are left out.
+    expect(results.some(result => result.startsWith('With automatic activation'))).toBe(true)
+    expect(results.some(result => result.startsWith('With manual activation'))).toBe(false)
   })
 
   it('writes the same section into the Markdown twin', () => {

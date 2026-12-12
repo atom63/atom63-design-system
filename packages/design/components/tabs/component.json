@@ -53,7 +53,7 @@
   },
   "behavior": {
     "select": {
-      "description": "Activating a tab (a click, a tap, Enter or Space) selects it and shows its panel; the previous one hides. An arrow key moves focus to the next tab without selecting it.",
+      "description": "Activating a tab (a click, a tap, Enter or Space) selects it and shows its panel; the previous one hides. An arrow key moves focus to the next tab and selects it (automatic activation); a list set to manual activation only moves focus.",
       "states": ["rest", "hover", "focus-visible", "selected"],
       "outcomes": [
         "one-tab-is-selected-at-a-time",
@@ -98,7 +98,8 @@
             "part": "list"
           },
           "from": ["rest"],
-          "to": "rest",
+          "to": "selected",
+          "emits": "value-change",
           "focus": {
             "part": "tab"
           }

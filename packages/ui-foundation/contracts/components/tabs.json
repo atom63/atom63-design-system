@@ -34,7 +34,7 @@
     "accessibility": {
       "pattern": "tabs",
       "options": {
-        "activation": "manual"
+        "activation": "automatic"
       }
     },
     "defaultVariant": "default",

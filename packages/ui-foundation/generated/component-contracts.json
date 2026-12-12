@@ -3629,7 +3629,7 @@
       "states": ["rest", "hover", "selected", "focus-visible", "disabled"],
       "tokenSlots": [],
       "visualArchetypes": ["segment", "surface"],
-      "accessibility": { "pattern": "tabs", "options": { "activation": "manual" } },
+      "accessibility": { "pattern": "tabs", "options": { "activation": "automatic" } },
       "composition": {
         "requiredParts": [
           {

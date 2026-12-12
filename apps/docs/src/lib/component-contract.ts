@@ -143,7 +143,7 @@ export function outcomeLabel(outcome: string): string {
   return words[0]?.toUpperCase() + words.slice(1)
 }
 
-/** The option values a component picks: ` (activation: manual)`, or empty. */
+/** The option values a component picks: ` (activation: automatic)`, or empty. */
 export function patternOptionsLabel(pattern: AccessibilityPatternDoc): string {
   const options = pattern.options.map(([option, value]) => `${option}: ${value}`).join(', ')
   return options ? ` (${options})` : ''
