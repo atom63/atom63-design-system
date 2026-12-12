@@ -60,6 +60,13 @@ export const crossRendererContracts = [
       "keeps-assistive-focus-in-the-modal-context",
       "restores-access-to-the-originating-control"
     ],
+    "motion": {
+      "kind": "popup-enter-exit",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."
@@ -86,6 +93,13 @@ export const crossRendererContracts = [
       "exposes-consequence-description",
       "identifies-cancel-and-confirm-actions"
     ],
+    "motion": {
+      "kind": "popup-enter-exit",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."
@@ -141,6 +155,13 @@ export const crossRendererContracts = [
       "exposes-value",
       "announces-invalid"
     ],
+    "motion": {
+      "kind": "border-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses HTML input behavior, browser autofill, and web focus chrome."
@@ -169,6 +190,13 @@ export const crossRendererContracts = [
       "exposes-value",
       "announces-invalid"
     ],
+    "motion": {
+      "kind": "border-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses native browser textarea scrolling and selection."
@@ -196,6 +224,13 @@ export const crossRendererContracts = [
       "exposes-boolean-value",
       "preserves-native-control-role"
     ],
+    "motion": {
+      "kind": "thumb-slide",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses web switch semantics with pointer and focus-visible feedback."
@@ -226,6 +261,13 @@ export const crossRendererContracts = [
       "exposes-selected-value",
       "preserves-single-selection-semantics"
     ],
+    "motion": {
+      "kind": "popup-enter-exit",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback."
@@ -253,6 +295,13 @@ export const crossRendererContracts = [
       "announces-selected-state",
       "preserves-button-role"
     ],
+    "motion": {
+      "kind": "press-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a pressed-state web toggle with hover and focus-visible feedback.",
@@ -305,6 +354,13 @@ export const crossRendererContracts = [
       "preserves-content-order",
       "does-not-imply-action-when-static"
     ],
+    "motion": {
+      "kind": "lift",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Hover and focus-visible may communicate interactivity."
@@ -357,6 +413,13 @@ export const crossRendererContracts = [
     "accessibilityOutcomes": [
       "text-does-not-rely-on-color"
     ],
+    "motion": {
+      "kind": "interactive-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "May expose palette-only decorative variants outside the shared semantic subset.",
@@ -385,6 +448,13 @@ export const crossRendererContracts = [
       "exposes-selected-state",
       "preserves-single-selection-semantics"
     ],
+    "motion": {
+      "kind": "indicator-slide",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics on a segmented track, named by aria-label or aria-labelledby, with arrow-key selection, focus-visible feedback and an optional animated selection backplate."
@@ -412,6 +482,13 @@ export const crossRendererContracts = [
       "exposes-option-labels-and-selected-state",
       "preserves-single-selection-semantics"
     ],
+    "motion": {
+      "kind": "check-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics with circular indicators and keyboard movement."
@@ -439,6 +516,13 @@ export const crossRendererContracts = [
       "exposes-current-value-and-range",
       "supports-adjustable-actions"
     ],
+    "motion": {
+      "kind": "thumb-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."
@@ -469,6 +553,13 @@ export const crossRendererContracts = [
       "items-expose-label-role-and-disabled-state",
       "checked-items-expose-selected-or-checked-state"
     ],
+    "motion": {
+      "kind": "popup-enter-exit",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."
@@ -496,6 +587,13 @@ export const crossRendererContracts = [
       "trigger-is-associated-with-disclosed-content",
       "disabled-trigger-exposes-disabled-state"
     ],
+    "motion": {
+      "kind": "panel-reveal",
+      "durationToken": "0.2s",
+      "easing": "control-feedback-ease",
+      "direction": "down",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses button and region disclosure semantics with optional single or multiple open sections."
@@ -523,6 +621,13 @@ export const crossRendererContracts = [
       "dates-expose-complete-date-names",
       "selected-date-exposes-selected-state"
     ],
+    "motion": {
+      "kind": "day-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a visible calendar grid and may support single, multiple, or range selection."
@@ -552,6 +657,13 @@ export const crossRendererContracts = [
       "clear-action-has-an-accessible-label",
       "disabled-state-is-exposed"
     ],
+    "motion": {
+      "kind": "border-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a labeled native search input with an explicit clear button and native form submission."
@@ -578,6 +690,13 @@ export const crossRendererContracts = [
       "exposes-selected-state",
       "associates-selection-with-visible-content"
     ],
+    "motion": {
+      "kind": "indicator-slide",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator."
@@ -604,6 +723,13 @@ export const crossRendererContracts = [
       "exposes-the-current-destination",
       "reads-the-badge-with-its-destination"
     ],
+    "motion": {
+      "kind": "item-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.",
@@ -710,6 +836,13 @@ export const crossRendererContracts = [
       "exposes-label",
       "announces-progress-value"
     ],
+    "motion": {
+      "kind": "fill",
+      "durationToken": "--duration-slow",
+      "easing": "motion-ease-standard",
+      "direction": "leading-to-trailing",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "May use a custom CSS indicator that follows web geometry."
@@ -777,6 +910,13 @@ export const crossRendererContracts = [
       "exposes-retry-action",
       "announces-exhausted"
     ],
+    "motion": {
+      "kind": "spinner",
+      "durationToken": "0.8s",
+      "easing": "linear",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "IntersectionObserver may trigger loading while the explicit state renderer remains visible."
@@ -805,10 +945,10 @@ export const crossRendererContracts = [
     ],
     "motion": {
       "kind": "toast-enter-exit",
-      "durationToken": "motion-standard",
-      "easing": "ease-out",
-      "direction": "block-start",
-      "reducedMotion": "none"
+      "durationToken": "400ms",
+      "easing": "ease",
+      "direction": "up",
+      "reducedMotion": "static"
     },
     "platformAdaptations": {
       "react": [
@@ -833,6 +973,13 @@ export const crossRendererContracts = [
       "preserves-row-order",
       "hides-dividers-from-assistive-technology"
     ],
+    "motion": {
+      "kind": "hover-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.",
@@ -861,6 +1008,13 @@ export const crossRendererContracts = [
       "names-the-indicator",
       "exposes-the-current-position"
     ],
+    "motion": {
+      "kind": "control-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "One button per snap point, named \"Slide 2 of 5\"; the current one carries aria-current.",
@@ -955,6 +1109,13 @@ export const crossRendererContracts = [
       "exposes-one-page-heading",
       "names-the-back-control"
     ],
+    "motion": {
+      "kind": "collapse",
+      "durationToken": "motion-duration-fast",
+      "easing": "motion-ease-standard",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "PageTitle renders the bar (back link, actions) and the large title as the page h1; it sticks to the top of the scrolling area and collapses when the large title scrolls under it.",

@@ -243,6 +243,13 @@
     "requiredStates": ["neutral", "primary", "success", "warning", "error"],
     "sharedOutcomes": ["label-remains-readable-without-color", "semantic-tone-retains-meaning"],
     "accessibilityOutcomes": ["text-does-not-rely-on-color"],
+    "motion": {
+      "kind": "interactive-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "May expose palette-only decorative variants outside the shared semantic subset.",

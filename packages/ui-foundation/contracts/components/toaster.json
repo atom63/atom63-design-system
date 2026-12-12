@@ -70,10 +70,10 @@
     "accessibilityOutcomes": ["announces-message", "does-not-trap-focus"],
     "motion": {
       "kind": "toast-enter-exit",
-      "durationToken": "motion-standard",
-      "easing": "ease-out",
-      "direction": "block-start",
-      "reducedMotion": "none"
+      "durationToken": "400ms",
+      "easing": "ease",
+      "direction": "up",
+      "reducedMotion": "static"
     },
     "platformAdaptations": {
       "react": ["Portal placement follows the viewport and DOM stacking context."]

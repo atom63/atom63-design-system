@@ -2001,6 +2001,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["closed", "open", "focus-visible"];
     readonly sharedOutcomes: readonly ["opening-presents-a-modal-context", "background-interaction-is-blocked-while-open", "dismissal-returns-to-the-originating-context"];
     readonly accessibilityOutcomes: readonly ["exposes-modal-title", "keeps-assistive-focus-in-the-modal-context", "restores-access-to-the-originating-control"];
+    readonly motion: {
+        readonly kind: "popup-enter-exit";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."];
     };
@@ -2013,6 +2020,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["closed", "open"];
     readonly sharedOutcomes: readonly ["consequential-action-requires-explicit-confirmation", "cancel-dismisses-without-performing-the-action", "confirmation-performs-the-action-once-and-dismisses"];
     readonly accessibilityOutcomes: readonly ["exposes-alert-dialog-title", "exposes-consequence-description", "identifies-cancel-and-confirm-actions"];
+    readonly motion: {
+        readonly kind: "popup-enter-exit";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."];
     };
@@ -2037,6 +2051,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["value-remains-editable-when-enabled", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
+    readonly motion: {
+        readonly kind: "border-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses HTML input behavior, browser autofill, and web focus chrome."];
     };
@@ -2049,6 +2070,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "focus-visible", "disabled", "invalid"];
     readonly sharedOutcomes: readonly ["multi-line-value-remains-editable", "focus-is-visible", "invalid-state-is-announced"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-value", "announces-invalid"];
+    readonly motion: {
+        readonly kind: "border-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses native browser textarea scrolling and selection."];
     };
@@ -2061,6 +2089,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["off", "on", "disabled"];
     readonly sharedOutcomes: readonly ["value-is-boolean", "activation-toggles-value", "disabled-prevents-change"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-boolean-value", "preserves-native-control-role"];
+    readonly motion: {
+        readonly kind: "thumb-slide";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses web switch semantics with pointer and focus-visible feedback."];
     };
@@ -2073,6 +2108,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["closed", "open", "disabled", "selected-item", "disabled-item"];
     readonly sharedOutcomes: readonly ["current-selection-remains-visible", "activation-reveals-available-options", "choosing-an-option-updates-the-value-once", "disabled-controls-and-options-prevent-selection"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-selected-value", "preserves-single-selection-semantics"];
+    readonly motion: {
+        readonly kind: "popup-enter-exit";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback."];
     };
@@ -2085,6 +2127,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["off", "on", "disabled"];
     readonly sharedOutcomes: readonly ["selected-state-is-visible", "activation-toggles-selection", "disabled-prevents-change"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "announces-selected-state", "preserves-button-role"];
+    readonly motion: {
+        readonly kind: "press-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a pressed-state web toggle with hover and focus-visible feedback.", "The subtle tone (accent color, no fill) is web-only."];
     };
@@ -2109,6 +2158,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "interactive", "focus-visible"];
     readonly sharedOutcomes: readonly ["content-order-is-preserved", "static-card-does-not-imply-action", "interactive-card-has-one-primary-action"];
     readonly accessibilityOutcomes: readonly ["preserves-content-order", "does-not-imply-action-when-static"];
+    readonly motion: {
+        readonly kind: "lift";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Hover and focus-visible may communicate interactivity."];
     };
@@ -2133,6 +2189,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["neutral", "primary", "success", "warning", "error"];
     readonly sharedOutcomes: readonly ["label-remains-readable-without-color", "semantic-tone-retains-meaning"];
     readonly accessibilityOutcomes: readonly ["text-does-not-rely-on-color"];
+    readonly motion: {
+        readonly kind: "interactive-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["May expose palette-only decorative variants outside the shared semantic subset.", "May show a leading category dot (dot prop)."];
     };
@@ -2145,6 +2208,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "selected", "disabled"];
     readonly sharedOutcomes: readonly ["one-segment-is-selected-at-a-time", "activation-updates-the-selection-once", "disabled-segment-prevents-selection"];
     readonly accessibilityOutcomes: readonly ["exposes-each-segment-label", "exposes-selected-state", "preserves-single-selection-semantics"];
+    readonly motion: {
+        readonly kind: "indicator-slide";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses radiogroup and radio semantics on a segmented track, named by aria-label or aria-labelledby, with arrow-key selection, focus-visible feedback and an optional animated selection backplate."];
     };
@@ -2157,6 +2227,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["unchecked", "checked", "disabled"];
     readonly sharedOutcomes: readonly ["exactly-one-option-may-be-selected", "activation-moves-selection-to-the-chosen-option", "disabled-option-prevents-selection"];
     readonly accessibilityOutcomes: readonly ["exposes-group-label", "exposes-option-labels-and-selected-state", "preserves-single-selection-semantics"];
+    readonly motion: {
+        readonly kind: "check-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses radiogroup and radio semantics with circular indicators and keyboard movement."];
     };
@@ -2169,6 +2246,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "dragging", "disabled"];
     readonly sharedOutcomes: readonly ["value-remains-within-the-declared-range", "interaction-updates-value-using-the-declared-step", "disabled-control-prevents-value-change"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "exposes-current-value-and-range", "supports-adjustable-actions"];
+    readonly motion: {
+        readonly kind: "thumb-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."];
     };
@@ -2181,6 +2265,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["closed", "open", "disabled", "checked", "destructive"];
     readonly sharedOutcomes: readonly ["enabled-action-executes-once-and-dismisses-the-menu", "disabled-action-does-not-execute", "checked-choice-exposes-its-current-state", "destructive-action-retains-destructive-intent"];
     readonly accessibilityOutcomes: readonly ["trigger-exposes-menu-availability", "items-expose-label-role-and-disabled-state", "checked-items-expose-selected-or-checked-state"];
+    readonly motion: {
+        readonly kind: "popup-enter-exit";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."];
     };
@@ -2193,6 +2284,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["closed", "open", "disabled"];
     readonly sharedOutcomes: readonly ["activation-toggles-associated-content-visibility", "expanded-state-matches-content-visibility", "disabled-trigger-prevents-disclosure-change"];
     readonly accessibilityOutcomes: readonly ["trigger-exposes-expanded-state", "trigger-is-associated-with-disclosed-content", "disabled-trigger-exposes-disabled-state"];
+    readonly motion: {
+        readonly kind: "panel-reveal";
+        readonly durationToken: "0.2s";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "down";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses button and region disclosure semantics with optional single or multiple open sections."];
     };
@@ -2205,6 +2303,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "selected", "disabled"];
     readonly sharedOutcomes: readonly ["selection-updates-to-an-allowed-date", "disabled-date-prevents-selection", "selected-date-remains-visible"];
     readonly accessibilityOutcomes: readonly ["exposes-control-label", "dates-expose-complete-date-names", "selected-date-exposes-selected-state"];
+    readonly motion: {
+        readonly kind: "day-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a visible calendar grid and may support single, multiple, or range selection."];
     };
@@ -2217,6 +2322,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["empty", "query", "focus-visible", "disabled"];
     readonly sharedOutcomes: readonly ["editing-updates-the-query", "clear-empties-the-query-and-preserves-input-context", "submit-commits-the-current-query-once", "disabled-search-prevents-editing-and-clear"];
     readonly accessibilityOutcomes: readonly ["exposes-search-input-role-and-label", "clear-action-has-an-accessible-label", "disabled-state-is-exposed"];
+    readonly motion: {
+        readonly kind: "border-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses a labeled native search input with an explicit clear button and native form submission."];
     };
@@ -2229,6 +2341,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "selected"];
     readonly sharedOutcomes: readonly ["one-tab-is-selected-at-a-time", "selection-reveals-the-associated-content", "selected-tab-remains-visually-distinguishable"];
     readonly accessibilityOutcomes: readonly ["exposes-tab-labels", "exposes-selected-state", "associates-selection-with-visible-content"];
+    readonly motion: {
+        readonly kind: "indicator-slide";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator."];
     };
@@ -2241,6 +2360,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "current"];
     readonly sharedOutcomes: readonly ["one-destination-is-current", "a-badge-shows-a-count-on-its-destination", "a-zero-count-draws-no-badge"];
     readonly accessibilityOutcomes: readonly ["names-each-destination", "exposes-the-current-destination", "reads-the-badge-with-its-destination"];
+    readonly motion: {
+        readonly kind: "item-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.", "badge on an item draws a count (numbers above 99 read 99+) or, with true, a dot at the icon's top-end corner in the primary (brand) fill, cut out by a ring in the bar's surface color. Visually hidden text reads it after the label, \"Board, 8\"; badgeLabel sets the words."];
     };
@@ -2289,6 +2415,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["indeterminate", "progressing", "complete"];
     readonly sharedOutcomes: readonly ["label-identifies-operation", "determinate-value-is-exposed", "completion-is-distinguishable"];
     readonly accessibilityOutcomes: readonly ["exposes-label", "announces-progress-value"];
+    readonly motion: {
+        readonly kind: "fill";
+        readonly durationToken: "--duration-slow";
+        readonly easing: "motion-ease-standard";
+        readonly direction: "leading-to-trailing";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["May use a custom CSS indicator that follows web geometry."];
     };
@@ -2326,6 +2459,13 @@ export const crossRendererContracts: readonly [{
     };
     readonly sharedOutcomes: readonly ["loading-is-announced", "failure-provides-retry", "exhaustion-is-announced", "existing-items-remain-stable-while-appending"];
     readonly accessibilityOutcomes: readonly ["announces-loading", "exposes-retry-action", "announces-exhausted"];
+    readonly motion: {
+        readonly kind: "spinner";
+        readonly durationToken: "0.8s";
+        readonly easing: "linear";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["IntersectionObserver may trigger loading while the explicit state renderer remains visible."];
     };
@@ -2340,10 +2480,10 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["announces-message", "does-not-trap-focus"];
     readonly motion: {
         readonly kind: "toast-enter-exit";
-        readonly durationToken: "motion-standard";
-        readonly easing: "ease-out";
-        readonly direction: "block-start";
-        readonly reducedMotion: "none";
+        readonly durationToken: "400ms";
+        readonly easing: "ease";
+        readonly direction: "up";
+        readonly reducedMotion: "static";
     };
     readonly platformAdaptations: {
         readonly react: readonly ["Portal placement follows the viewport and DOM stacking context."];
@@ -2357,6 +2497,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest"];
     readonly sharedOutcomes: readonly ["rows-keep-reading-order", "dividers-are-decorative"];
     readonly accessibilityOutcomes: readonly ["preserves-row-order", "hides-dividers-from-assistive-technology"];
+    readonly motion: {
+        readonly kind: "hover-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.", "ItemGroup surface=\"muted\" fills the inset group with the muted grey, for a white page (bg-card); the default card fill sits on the grey page.", "A row that navigates is an Item rendered as a link, with its value in bold and a chevron in ItemActions.", "In the phone form factor an inset group's default and sm rows are at least 52px tall (--a63-inset-row-min-size) and the card has the 2xl corner (--a63-inset-group-radius); elsewhere they keep the control-height floor and --radius-lg.", "ItemMedia variant=\"icon\" with a hue is a 28px tile (32px in an md row) filled with the hue's subtle pair, the coloured settings icon."];
     };
@@ -2369,6 +2516,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest"];
     readonly sharedOutcomes: readonly ["one-dot-per-slide", "current-slide-is-marked", "choosing-a-dot-shows-its-slide"];
     readonly accessibilityOutcomes: readonly ["names-the-indicator", "exposes-the-current-position"];
+    readonly motion: {
+        readonly kind: "control-feedback";
+        readonly durationToken: "motion-control-feedback";
+        readonly easing: "control-feedback-ease";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["One button per snap point, named \"Slide 2 of 5\"; the current one carries aria-current.", "`shape` and `tone` on CarouselDots pick round dots or a pill, and neutral, accent or on-media colours."];
     };
@@ -2417,6 +2571,13 @@ export const crossRendererContracts: readonly [{
     readonly requiredStates: readonly ["rest", "collapsed"];
     readonly sharedOutcomes: readonly ["title-is-the-page-heading", "back-returns-to-the-parent", "actions-stay-reachable-while-scrolled"];
     readonly accessibilityOutcomes: readonly ["exposes-one-page-heading", "names-the-back-control"];
+    readonly motion: {
+        readonly kind: "collapse";
+        readonly durationToken: "motion-duration-fast";
+        readonly easing: "motion-ease-standard";
+        readonly direction: "none";
+        readonly reducedMotion: "static";
+    };
     readonly platformAdaptations: {
         readonly react: readonly ["PageTitle renders the bar (back link, actions) and the large title as the page h1; it sticks to the top of the scrolling area and collapses when the large title scrolls under it.", "display=\"inline\" keeps only the bar, with the title in it, for a dense or nested screen.", "The bar and the large title are inset by --a63-page-gutter, so they line up with a Container below them."];
     };

@@ -108,6 +108,13 @@
       "exposes-selected-state",
       "preserves-single-selection-semantics"
     ],
+    "motion": {
+      "kind": "indicator-slide",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics on a segmented track, named by aria-label or aria-labelledby, with arrow-key selection, focus-visible feedback and an optional animated selection backplate."

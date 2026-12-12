@@ -199,5 +199,30 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "lift": {
+      "description": "An interactive card lifts and deepens its shadow on hover and settles on press, easing between them.",
+      "states": ["hover", "pressed", "focus-visible"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "cursor-label": {
+      "description": "The cursor label fades and scales in beside the pointer and leaves the same way.",
+      "states": ["cursor-active"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

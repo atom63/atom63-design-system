@@ -136,5 +136,42 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "indicator-slide": {
+      "description": "The indicator slides and resizes to the newly selected tab.",
+      "states": ["selected"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "panel-enter": {
+      "description": "The new panel fades in and rises a little into place.",
+      "states": ["selected"],
+      "duration": {
+        "ref": "duration.normal"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    },
+    "tab-feedback": {
+      "description": "A tab eases its text colour and fill as it is hovered or selected.",
+      "states": ["hover", "selected"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

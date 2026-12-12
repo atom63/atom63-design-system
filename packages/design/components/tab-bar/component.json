@@ -138,5 +138,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "item-feedback": {
+      "description": "An item eases its colour as it is hovered or becomes current.",
+      "states": ["hover", "current"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

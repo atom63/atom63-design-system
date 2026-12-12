@@ -153,5 +153,30 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "control-feedback": {
+      "description": "The previous and next buttons ease their fill, border and opacity as they are hovered or run out of slides.",
+      "states": ["hover", "can-scroll", "disabled"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "dot-current": {
+      "description": "The current dot stretches and fills while the one it replaces shrinks back.",
+      "states": ["current"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

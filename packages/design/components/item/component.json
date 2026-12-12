@@ -152,5 +152,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "hover-feedback": {
+      "description": "An interactive row eases its fill as the pointer moves over it.",
+      "states": ["hover"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

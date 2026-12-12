@@ -126,18 +126,32 @@ test('without a recipe binding, the component stylesheet decides none and deferr
     problemsOfSpec('card', spec => (spec.motion = 'none'), { unbound: true }),
     'motion is "none", but packages/ui-react/src/components/card/card.css animates'
   )
-  // Toaster's stylesheet does not animate (Sonner does); without the motion its contract
-  // describes, a deferred motion has nothing to defer.
-  const contract = JSON.parse(
-    readFileSync(
-      path.join(root, 'packages/ui-foundation/contracts/components/toaster.json'),
-      'utf8'
-    )
-  )
-  delete contract.crossRenderer.motion
+  // Toaster's own stylesheet does not animate (Sonner's does): deferring its motion defers nothing.
   reports(
-    componentProblems('toaster', { spec: specOf('toaster'), tokens, contract, unbound: true }),
+    problemsOfSpec(
+      'toaster',
+      spec => {
+        spec.motion = 'deferred'
+        delete spec.motionDrawnBy
+      },
+      { unbound: true }
+    ),
     'motion is "deferred", but packages/ui-react/src/components/toaster/toaster.css does not animate'
+  )
+})
+
+test("a library's stylesheet can draw the motion, and is held to it", () => {
+  assert.deepEqual(componentProblems('toaster', { tokens }), [])
+  reports(
+    problemsOfSpec('toaster', spec => delete spec.motionDrawnBy),
+    'has motion, but toaster.css does not animate'
+  )
+  reports(
+    problemsOfSpec(
+      'toaster',
+      spec => (spec.motion['toast-enter-exit'].duration = { dim: [450, 'ms'] })
+    ),
+    'motion "toast-enter-exit" value 450ms is not what sonner/dist/styles.css draws'
   )
 })
 
@@ -152,6 +166,7 @@ test('required variants stand in for required states in the contract block', () 
 
 test('a deferred motion keeps the motion its contract already describes', () => {
   const spec = specOf('toaster')
+  spec.motion = 'deferred'
   const current = JSON.parse(
     readFileSync(
       path.join(root, 'packages/ui-foundation/contracts/components/toaster.json'),

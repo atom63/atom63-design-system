@@ -79,6 +79,11 @@
           "additionalProperties": { "$ref": "#/$defs/motion" }
         }
       ]
+    },
+    "motionDrawnBy": {
+      "description": "A stylesheet of a library the component wraps that draws its motion, as a package path resolved from @atom63/ui-react (Sonner's sheet draws Toaster's). Without it, the component's own stylesheet must draw every motion value.",
+      "type": "string",
+      "minLength": 1
     }
   },
   "$defs": {

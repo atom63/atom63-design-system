@@ -114,5 +114,30 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "fill": {
+      "description": "The indicator eases to the new amount, so progress reads as a steady advance.",
+      "states": ["progressing", "complete"],
+      "duration": {
+        "ref": "duration.slow"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "leading-to-trailing",
+      "reducedMotion": "static"
+    },
+    "indeterminate-sweep": {
+      "description": "With no known amount, a bar sweeps across the track toward the inline end, again and again.",
+      "states": ["indeterminate"],
+      "duration": {
+        "ref": "duration.slower"
+      },
+      "easing": {
+        "keyword": "linear"
+      },
+      "direction": "leading-to-trailing",
+      "reducedMotion": "static"
+    }
+  }
 }

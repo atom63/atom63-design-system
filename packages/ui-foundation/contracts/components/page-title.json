@@ -45,6 +45,13 @@
       "actions-stay-reachable-while-scrolled"
     ],
     "accessibilityOutcomes": ["exposes-one-page-heading", "names-the-back-control"],
+    "motion": {
+      "kind": "collapse",
+      "durationToken": "motion-duration-fast",
+      "easing": "motion-ease-standard",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "PageTitle renders the bar (back link, actions) and the large title as the page h1; it sticks to the top of the scrolling area and collapses when the large title scrolls under it.",

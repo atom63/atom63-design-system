@@ -105,6 +105,13 @@
       "disabled-prevents-change"
     ],
     "accessibilityOutcomes": ["exposes-label", "announces-selected-state", "preserves-button-role"],
+    "motion": {
+      "kind": "press-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a pressed-state web toggle with hover and focus-visible feedback.",

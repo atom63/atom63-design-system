@@ -46,6 +46,13 @@
       "exposes-the-current-destination",
       "reads-the-badge-with-its-destination"
     ],
+    "motion": {
+      "kind": "item-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "A nav landmark of links; the current one carries aria-current=\"page\". AppView's tabBar slot docks the bar and pads the bottom safe area.",

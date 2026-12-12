@@ -143,6 +143,13 @@
       "exposes-consequence-description",
       "identifies-cancel-and-confirm-actions"
     ],
+    "motion": {
+      "kind": "popup-enter-exit",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."
