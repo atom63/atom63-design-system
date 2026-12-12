@@ -1,5 +1,11 @@
 # @atom63/cli
 
+## 0.1.0-beta.26
+
+### Patch Changes
+
+- [#747](https://github.com/atom63/atom63-design-system/pull/747) [`aadc555`](https://github.com/atom63/atom63-design-system/commit/aadc555b2444cc5d14d7bf1ac12d87f122ccc60c) Thanks [@atom63](https://github.com/atom63)! - The remaining image layers are DTCG tokens now, no longer hand-written CSS: the surface, overlay, menu, segment and choice gloss, the widget rim (`--a63-widget-rim-image`) and the surface and overlay textures are `gradient` tokens in every theme, and aqua's `--a63-overlay-highlight` is a `color` token. Aqua's stacked segment gloss and the weather and terminal texture images, which were typed as a dimension or a colour to carry their gradient, are `gradient` tokens too. The CSS they print is the same. The design source now evaluates shadows as well, so the golden cells hold every gloss, rim and shadow in every look.
+
 ## 0.1.0-beta.25
 
 ### Patch Changes
