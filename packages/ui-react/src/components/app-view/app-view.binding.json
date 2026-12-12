@@ -1,0 +1,26 @@
+{
+  "$comment": "How the web renderer draws AppView's recipe (packages/design/components/app-view/recipe.json): the root class, each region by its data-slot (the docked bottom bar as a direct child), and the attribute of each axis. `pnpm generate:design` reads it to write app-view.css.",
+  "recipe": "packages/design/components/app-view/recipe.json",
+  "native": "app-view.native.css",
+  "output": "app-view.css",
+  "root": ".a63-AppView",
+  "slotPrefix": "--app-view-",
+  "parts": {
+    "root": "",
+    "top-bar": " [data-slot='app-view-top-bar']",
+    "body": " [data-slot='app-view-body']",
+    "content": " [data-slot='app-view-content']",
+    "rail": " [data-slot='app-view-rail']",
+    "panel": " [data-slot='app-view-panel']",
+    "main": " [data-slot='app-view-main']",
+    "aside": " [data-slot='app-view-aside']",
+    "overlay": " [data-slot='app-view-overlay']",
+    "bottom-bar": " > [data-slot='app-view-bottom-bar']"
+  },
+  "axes": {
+    "layout": "data-layout",
+    "chrome": "data-chrome",
+    "barDividers": "data-bar-dividers"
+  },
+  "states": {}
+}

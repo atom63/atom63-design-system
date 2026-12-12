@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "collapsible",
+  "intent": "Show and hide one section of content under a trigger, with no chrome of its own, so the caller can draw the trigger it needs.",
+  "anatomy": {
+    "root": {
+      "role": "The section: it holds the trigger and the content and owns the open state.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The control that opens and closes the section.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "A chevron in the trigger that points down while closed and turns while open.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The content the trigger shows and hides.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["ending", "starting", "disabled", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "The content is hidden; the chevron points down.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The content shows below the trigger; the chevron turns.",
+        "drawn": "structure",
+        "required": true
+      },
+      "disabled": {
+        "description": "A section that cannot be opened or closed; the trigger takes the not-allowed cursor.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "starting": {
+        "description": "The content is entering: it grows from no height and fades in.",
+        "drawn": "structure",
+        "implies": ["open"]
+      },
+      "ending": {
+        "description": "The content is leaving: it shrinks to no height and fades out.",
+        "drawn": "structure",
+        "implies": ["closed"]
+      }
+    }
+  },
+  "behavior": {
+    "disclose": {
+      "description": "Activating the trigger opens or closes the section and exposes the new state.",
+      "states": ["closed", "open"],
+      "outcomes": ["trigger-exposes-expanded-state", "indicator-is-hidden"]
+    }
+  },
+  "outcomes": {
+    "trigger-exposes-expanded-state": {
+      "kind": "accessibility",
+      "description": "The trigger reports whether the section is open, and the content is marked open with it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/collapsible/collapsible.test.tsx",
+          "name": "toggles open state on trigger click"
+        }
+      ]
+    },
+    "indicator-is-hidden": {
+      "kind": "accessibility",
+      "description": "The chevron is decoration: assistive technology skips it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/collapsible/collapsible.test.tsx",
+          "name": "renders an aria-hidden state indicator"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "panel-reveal": {
+      "description": "The content grows open to its height and fades in, and shrinks and fades shut, so the content below slides rather than jumps.",
+      "states": ["open", "closed", "starting", "ending"],
+      "duration": {
+        "ref": "a63.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "down",
+      "reducedMotion": "static"
+    },
+    "indicator-turn": {
+      "description": "The chevron turns in step with the content.",
+      "states": ["open", "closed"],
+      "duration": {
+        "ref": "a63.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+/*
+ * Kbd structure: a key cap, its keys centred on one line, not selectable and not a target.
+ * The recipe (the cap's size, fill, edge, bevel and type per size) is design data in
+ * packages/design/components/kbd/recipe.json; `pnpm generate:design` writes kbd.css from the
+ * two. Edit structure here and values there; never edit kbd.css.
+ */
+
+.a63-Kbd {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.a63-KbdGroup {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/*
+ * Inside a Tooltip the keycap inverts to read on the overlay's darker surface:
+ * a translucent page-surface fill + page-surface text (mirrors prod's
+ * in-data-[slot=tooltip-content]:bg-background/20 / text-background, with the
+ * dark-mode fill dropping to /10). Border melts away so the cap reads as a chip.
+ */
+[data-slot='tooltip-popup'] .a63-Kbd {
+  border-color: transparent;
+  background-color: color-mix(in oklch, var(--a63-surface-page) 20%, transparent);
+  box-shadow: none;
+  color: var(--a63-surface-page);
+}
+
+/*
+ * Dark mode is not the light rule with a lighter fill. The tooltip's overlay
+ * surface sits *above* the page here, so page-surface text lands darker than
+ * the panel it prints on and the keycap disappears. It follows the tooltip's
+ * own foreground instead.
+ */
+:is(.dark, [data-a63-mode='dark']) [data-slot='tooltip-popup'] .a63-Kbd {
+  background-color: color-mix(in oklch, var(--a63-text-primary) 10%, transparent);
+  color: var(--a63-text-primary);
+}

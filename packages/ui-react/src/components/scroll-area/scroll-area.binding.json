@@ -1,0 +1,21 @@
+{
+  "$comment": "How the web renderer draws ScrollArea's recipe (packages/design/components/scroll-area/recipe.json): the root class, each part's selector, and the selectors of each state (Base UI marks a scrollbar data-hovering while the area is hovered and data-scrolling while it scrolls; focus lands on the viewport). `pnpm generate:design` reads it to write scroll-area.css.",
+  "recipe": "packages/design/components/scroll-area/recipe.json",
+  "native": "scroll-area.native.css",
+  "output": "scroll-area.css",
+  "root": ".a63-ScrollArea",
+  "slotPrefix": "--scroll-area-",
+  "parts": {
+    "root": "",
+    "viewport": " .a63-ScrollArea-viewport",
+    "scrollbar": " .a63-ScrollArea-scrollbar",
+    "thumb": " .a63-ScrollArea-thumb",
+    "corner": " .a63-ScrollArea-corner"
+  },
+  "axes": {},
+  "states": {
+    "hover": { "part": "scrollbar", "selectors": ["[data-hovering]"] },
+    "scrolling": { "part": "scrollbar", "selectors": ["[data-scrolling]"] },
+    "focus-visible": { "part": "viewport", "selectors": [":focus-visible"] }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "kbd",
+  "description": "How Kbd looks at each size: a quiet, recessed key cap (the marker archetype) on the muted surface, edged in the subtle border, with the marker bevel and secondary text in the control face. kbd.native.css holds the layout and the inverted cap inside a tooltip.",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The md cap: 22px tall and at least as wide, a small corner (the control radius reads too round on a small cap), the muted fill, the subtle edge, the marker bevel, secondary text at the xs control size, medium weight.",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "height": {
+          "dim": [1.375, "rem"]
+        },
+        "min-width": {
+          "dim": [1.375, "rem"]
+        },
+        "padding-inline": {
+          "var": "--a63-space-1_5"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "box-shadow": {
+          "var": "--a63-marker-shadow"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "font-weight": 500,
+        "line-height": 1
+      }
+    },
+    {
+      "description": "The glyph: three quarters of the text size.",
+      "part": "glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [0.75, "em"]
+        },
+        "height": {
+          "dim": [0.75, "em"]
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": an 18px cap with a one-unit side padding.",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "height": {
+          "dim": [1.125, "rem"]
+        },
+        "min-width": {
+          "dim": [1.125, "rem"]
+        },
+        "padding-inline": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "A group of keys: one unit between the caps.",
+      "part": "group",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    }
+  ]
+}

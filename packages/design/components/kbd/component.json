@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "kbd",
+  "intent": "Show a key or a shortcut as a key cap, quiet enough to sit inside a menu row, a tooltip or running text.",
+  "anatomy": {
+    "root": {
+      "role": "The key cap: one key's label or glyph on a recessed cap.",
+      "presence": "always"
+    },
+    "glyph": {
+      "role": "A key drawn as an icon (a modifier or an arrow), sized to the cap's text.",
+      "presence": "optional"
+    },
+    "group": {
+      "role": "A run of caps that make one shortcut, spaced as one unit.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The cap. It takes no input, so it has no other state.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "present": {
+      "description": "It presents keys as keyboard input, one cap per key and a group for a chord.",
+      "states": ["rest"],
+      "outcomes": ["is-keyboard-input", "groups-a-chord"]
+    }
+  },
+  "outcomes": {
+    "is-keyboard-input": {
+      "kind": "accessibility",
+      "description": "Each key is marked as keyboard input, at the size asked for.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/kbd/kbd.test.tsx",
+          "name": "renders a <kbd> with the default size"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/kbd/kbd.test.tsx",
+          "name": "applies the given size"
+        }
+      ]
+    },
+    "groups-a-chord": {
+      "kind": "shared",
+      "description": "The keys of one shortcut stay together as one group.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/kbd/kbd.test.tsx",
+          "name": "wraps its keys in a group"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

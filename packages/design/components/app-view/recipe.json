@@ -1,0 +1,396 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "app-view",
+  "description": "How AppView frames a full-window view: the page surface and primary text, the side columns' widths, the bars' spacing, and per chrome how the regions are set apart: inset (a padded window with every column on a rounded panel card) or flush (edge to edge, split by hairlines, the top bar 56px tall), with or without the bars' hairlines, and body-size text on a phone. app-view.native.css holds the layout: which regions show at which width, the safe-area insets, the scrolling, the resize edges and the overlay's place.",
+  "axes": ["layout", "chrome", "barDividers"],
+  "axisLists": {
+    "barDividers": "barDividers"
+  },
+  "rules": [
+    {
+      "description": "The frame: the page surface and the primary text.",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The top bar: 8px between what it holds.",
+      "part": "top-bar",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The rail: 64px wide unless the caller sets --a63-app-view-rail-width.",
+      "part": "rail",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-app-view-rail-width",
+          "fallback": {
+            "dim": [4, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "The side panel: 288px wide unless the caller (or a resize) sets --a63-app-view-panel-width.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-app-view-panel-width",
+          "fallback": {
+            "dim": [18, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "The aside: 352px wide unless the caller (or a resize) sets --a63-app-view-aside-width.",
+      "part": "aside",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-app-view-aside-width",
+          "fallback": {
+            "dim": [22, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "The overlay: 16px in from the main region's end corner, 8px between its controls.",
+      "part": "overlay",
+      "when": {},
+      "properties": {
+        "inset-block-end": {
+          "var": "--a63-space-4"
+        },
+        "inset-inline-end": {
+          "var": "--a63-space-4"
+        },
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The docked bottom bar: 16px between its controls.",
+      "part": "bottom-bar",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"inset\": 8px between the bars and the body, and 8px of window above and below.",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"inset\": 8px between the columns.",
+      "part": "body",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "part": "content",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"inset\": every column on a rounded panel card.",
+      "part": "rail",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-xl"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "part": "panel",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-xl"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "part": "main",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-xl"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "part": "aside",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-xl"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"inset\": the side columns pad their content by 8px.",
+      "part": "rail",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "part": "panel",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "part": "aside",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"inset\": the docked bar 8px in from the window's sides.",
+      "part": "bottom-bar",
+      "when": {
+        "chrome": "inset"
+      },
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"flush\": the top bar 56px tall above the top inset, 16px in from the sides, a hairline under it.",
+      "part": "top-bar",
+      "when": {
+        "chrome": "flush"
+      },
+      "slots": {
+        "top-bar-height": {
+          "dim": [3.5, "rem"]
+        }
+      },
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-4"
+        },
+        "border-block-end-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-end-style": {
+          "keyword": "solid"
+        },
+        "border-block-end-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"flush\": the rail and the panel on the sidebar surface, a hairline at their end.",
+      "part": "rail",
+      "when": {
+        "chrome": "flush"
+      },
+      "properties": {
+        "border-inline-end-width": {
+          "dim": [1, "px"]
+        },
+        "border-inline-end-style": {
+          "keyword": "solid"
+        },
+        "border-inline-end-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-sidebar"
+        }
+      }
+    },
+    {
+      "part": "panel",
+      "when": {
+        "chrome": "flush"
+      },
+      "properties": {
+        "border-inline-end-width": {
+          "dim": [1, "px"]
+        },
+        "border-inline-end-style": {
+          "keyword": "solid"
+        },
+        "border-inline-end-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-sidebar"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"flush\": the rail pads its column by 8px above and below.",
+      "part": "rail",
+      "when": {
+        "chrome": "flush"
+      },
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"flush\": a hairline at the aside's start.",
+      "part": "aside",
+      "when": {
+        "chrome": "flush"
+      },
+      "properties": {
+        "border-inline-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-inline-start-style": {
+          "keyword": "solid"
+        },
+        "border-inline-start-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "chrome=\"flush\": the docked bar 8px tall and 16px in, 12px between its controls, a hairline over it.",
+      "part": "bottom-bar",
+      "when": {
+        "chrome": "flush"
+      },
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        },
+        "border-block-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "var": "--a63-border-subtle"
+        },
+        "gap": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "barDividers=\"hidden\": no hairline under the top bar.",
+      "part": "top-bar",
+      "when": {
+        "barDividers": "hidden"
+      },
+      "properties": {
+        "border-block-end-width": 0
+      }
+    },
+    {
+      "description": "barDividers=\"hidden\": no hairline over the docked bar.",
+      "part": "bottom-bar",
+      "when": {
+        "barDividers": "hidden"
+      },
+      "properties": {
+        "border-block-start-width": 0
+      }
+    },
+    {
+      "description": "layout=\"phone\": body-size text, so the screen inherits the phone type step.",
+      "when": {
+        "layout": "phone"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "var": "--typography-base-line-height"
+        }
+      }
+    }
+  ]
+}

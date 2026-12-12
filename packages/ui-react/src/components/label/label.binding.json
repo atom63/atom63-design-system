@@ -1,0 +1,18 @@
+{
+  "$comment": "How the web renderer draws Label's recipe (packages/design/components/label/recipe.json): the root class, and the selectors of its disabled state (a later sibling control that is disabled). `pnpm generate:design` reads it to write label.css.",
+  "recipe": "packages/design/components/label/recipe.json",
+  "native": "label.native.css",
+  "output": "label.css",
+  "root": ".a63-Label",
+  "slotPrefix": "--label-",
+  "parts": {
+    "root": ""
+  },
+  "axes": {},
+  "states": {
+    "disabled": [
+      ":has(~ :disabled)",
+      ":has(~ [data-disabled]:where(:not([data-disabled='false'])))"
+    ]
+  }
+}

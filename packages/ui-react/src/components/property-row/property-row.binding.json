@@ -1,0 +1,24 @@
+{
+  "$comment": "How the web renderer draws PropertyRow's recipe (packages/design/components/property-row/recipe.json): the root class, each part's selector, the attribute of the size axis and the selector of the disabled state. The orientation stays in the native structure (it moves the header and the control in the grid). `pnpm generate:design` reads it to write property-row.css.",
+  "recipe": "packages/design/components/property-row/recipe.json",
+  "native": "property-row.native.css",
+  "output": "property-row.css",
+  "root": ".a63-PropertyRow",
+  "slotPrefix": "--property-row-",
+  "parts": {
+    "root": "",
+    "header": " .a63-PropertyRow-header",
+    "label": " .a63-PropertyRow-label",
+    "icon": " .a63-PropertyRow-icon",
+    "icon-glyph": { "in": "icon", "selector": " > svg" },
+    "value": " .a63-PropertyRow-value",
+    "actions": " .a63-PropertyRow-actions",
+    "control": " .a63-PropertyRow-control"
+  },
+  "axes": {
+    "size": "data-size"
+  },
+  "states": {
+    "disabled": ["[data-disabled]"]
+  }
+}

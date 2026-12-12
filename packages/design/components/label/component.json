@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "label",
+  "intent": "Name a form control, so a reader and assistive technology know what it asks for, and follow that control when it is disabled.",
+  "anatomy": {
+    "root": {
+      "role": "The label element: the control's name, with any glyph beside it.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "invalid", "rest"],
+    "values": {
+      "rest": {
+        "description": "The label beside a control that can be used.",
+        "drawn": "base",
+        "required": true
+      },
+      "disabled": {
+        "description": "The control it names is disabled: the label dims with it and says it cannot act.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "invalid": {
+        "description": "The field it sits in is invalid: the label takes the field's colour instead of its own.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "name": {
+      "description": "It names the control it is for: activating it moves to that control, and assistive technology reads it as the control's name.",
+      "states": ["rest", "disabled"],
+      "outcomes": ["is-a-native-label", "names-its-control"]
+    }
+  },
+  "outcomes": {
+    "is-a-native-label": {
+      "kind": "accessibility",
+      "description": "It is the platform's label element, so the platform's own labelling applies.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/label/label.test.tsx",
+          "name": "renders a <label> with the data-slot"
+        }
+      ]
+    },
+    "names-its-control": {
+      "kind": "accessibility",
+      "description": "It is associated with the control it names.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/label/label.test.tsx",
+          "name": "forwards htmlFor to associate with a control"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}
