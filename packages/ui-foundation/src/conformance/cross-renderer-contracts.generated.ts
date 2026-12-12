@@ -838,7 +838,7 @@ export const crossRendererContracts = [
     ],
     "motion": {
       "kind": "fill",
-      "durationToken": "--duration-slow",
+      "durationToken": "motion-duration-slow",
       "easing": "motion-ease-standard",
       "direction": "leading-to-trailing",
       "reducedMotion": "static"

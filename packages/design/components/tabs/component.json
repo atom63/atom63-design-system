@@ -153,7 +153,7 @@
       "description": "The new panel fades in and rises a little into place.",
       "states": ["selected"],
       "duration": {
-        "ref": "duration.normal"
+        "ref": "a63.motion.duration.normal"
       },
       "easing": {
         "ref": "a63.control.feedback.ease"
