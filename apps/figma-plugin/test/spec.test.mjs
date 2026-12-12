@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { createCascade, evalAs, resolverFor, rootState, toRgba, Unevaluable } from '../src/css.mjs'
@@ -10,6 +10,8 @@ import { readGeneratedCss, stylesRoot } from './generated-css.mjs'
 const { spec, skipped } = buildSpecReport()
 const generated = readGeneratedCss()
 const variables = spec.collections.flatMap(c => c.variables.map(v => [c, v]))
+const isStep = v => v.name.startsWith('look/')
+const tokens = variables.filter(([, v]) => !isStep(v))
 const byCss = new Map(variables.map(([c, v]) => [v.css, [c, v]]))
 
 test('the bundled source list is every DTCG source the CSS build reads, in its order', () => {
@@ -30,6 +32,7 @@ test('the spec has the D3 collections, with the default mode first', () => {
     [
       ['primitives', ['Value']],
       ['brand', ['blue', 'orange', 'green', 'pink', 'violet', 'rose']],
+      ['theme', ['default', 'aqua', 'modern', 'retro', 'terminal']],
       ['semantics', ['Light', 'Dark']],
       ['density', ['comfortable', 'compact']],
       ['radius', ['default', 'none', 'subtle', 'round']],
@@ -39,8 +42,21 @@ test('the spec has the D3 collections, with the default mode first', () => {
   )
 })
 
+test('the look steps live only in the theme and brand collections, hidden from pickers', () => {
+  const steps = variables.filter(([, v]) => isStep(v))
+  assert.ok(steps.length > 0)
+  for (const [collection, v] of steps) {
+    assert.ok(['theme', 'brand'].includes(collection.name), v.name)
+    assert.deepEqual(v.scopes, [], v.name)
+  }
+  assert.ok(
+    spec.collections.find(c => c.name === 'theme').variables.every(isStep),
+    'the theme collection holds no tokens of its own'
+  )
+})
+
 test('every variable is a custom property the generated CSS defines', () => {
-  const missing = variables.map(([, v]) => v.css).filter(css => !generated.declared.has(css))
+  const missing = tokens.map(([, v]) => v.css).filter(css => !generated.declared.has(css))
   assert.deepEqual(missing, [])
 })
 
@@ -113,60 +129,94 @@ const STATES = {
   },
   motion: { Value: {} },
 }
+const THEME_STATES = Object.fromEntries(
+  ['default', 'aqua', 'modern', 'retro', 'terminal'].map(t => [
+    t,
+    t === 'default' ? {} : { attrs: { 'data-a63-theme': t } },
+  ])
+)
+const merge = (...states) => ({
+  classes: states.flatMap(s => s.classes ?? []),
+  attrs: Object.assign({}, ...states.map(s => s.attrs)),
+  media: states.flatMap(s => s.media ?? []),
+})
 
 /**
- * Every variable, in every mode of its collection, resolved the way Figma resolves it (aliases
- * across collections, a collection without that mode in its first mode), against the value the
- * generated CSS gives that custom property on a root element in that mode's state.
+ * Every token, in every mode of its collection and under every theme and brand, resolved the way
+ * Figma resolves it (aliases across collections, each collection in the mode the frame picked,
+ * a collection without that mode in its first mode), against the value the generated CSS gives
+ * that custom property on a root element in that look's state.
  */
 const cascade = createCascade(generated.rules, generated.layerOrder)
-const unevaluable = []
+const resolvers = new Map()
+const resolverOf = state => {
+  const key = JSON.stringify(state)
+  if (!resolvers.has(key)) resolvers.set(key, resolverFor(cascade(rootState(state))))
+  return resolvers.get(key)
+}
+const unevaluable = new Set()
 const mismatches = []
+const BRANDS = Object.keys(STATES.brand)
 for (const collection of spec.collections) {
-  for (const mode of collection.modes) {
-    const R = resolverFor(cascade(rootState(STATES[collection.name][mode])))
-    for (const v of collection.variables) {
-      let expected
-      try {
-        expected = evalAs(v.type, R.text(v.css))
-      } catch (error) {
-        if (!(error instanceof Unevaluable)) throw error
-        unevaluable.push(`${collection.name}/${mode} ${v.css}`)
-        continue
-      }
-      const { value, opacity } = resolveSpecValue(spec.collections, v.css, name =>
-        name === collection.name ? mode : undefined
-      )
-      let same
-      if ('color' in value) {
-        const want = toRgba(expected)
-        const got = { ...value.color, a: value.color.a * opacity }
-        same = ['r', 'g', 'b', 'a'].every(k => Math.abs(got[k] - want[k]) <= 0.5 / 255)
-      } else if ('easing' in value)
-        same = value.easing.every((x, i) => Math.abs(x - expected.v[i]) <= 1e-4)
-      else if ('string' in value) same = value.string === expected.v
-      else same = Math.abs(value.number - expected.v) <= 1e-6
-      if (!same)
-        mismatches.push(
-          `${collection.name}/${mode} ${v.css}: spec ${JSON.stringify(value)}, CSS ${R.text(v.css)}`
+  if (collection.name === 'theme') continue
+  for (const mode of collection.modes)
+    for (const theme of Object.keys(THEME_STATES))
+      for (const brand of collection.name === 'brand' ? [mode] : BRANDS) {
+        const R = resolverOf(
+          merge(STATES[collection.name][mode], THEME_STATES[theme], STATES.brand[brand])
         )
-    }
-  }
+        const modeOf = name =>
+          name === collection.name
+            ? mode
+            : name === 'theme'
+              ? theme
+              : name === 'brand'
+                ? brand
+                : undefined
+        for (const v of collection.variables) {
+          if (isStep(v)) continue
+          let expected
+          try {
+            expected = evalAs(v.type, R.text(v.css))
+          } catch (error) {
+            if (!(error instanceof Unevaluable)) throw error
+            unevaluable.add(`${collection.name}/${mode} ${v.css}`)
+            continue
+          }
+          const { value, opacity } = resolveSpecValue(spec.collections, v.css, modeOf)
+          let same
+          if ('color' in value) {
+            const want = toRgba(expected)
+            const got = { ...value.color, a: value.color.a * opacity }
+            same = ['r', 'g', 'b', 'a'].every(k => Math.abs(got[k] - want[k]) <= 0.5 / 255)
+          } else if ('easing' in value)
+            same = value.easing.every((x, i) => Math.abs(x - expected.v[i]) <= 1e-4)
+          else if ('string' in value) same = value.string === expected.v
+          else same = Math.abs(value.number - expected.v) <= 1e-6
+          if (!same)
+            mismatches.push(
+              `${collection.name}/${mode} ${theme}/${brand} ${v.css}: spec ${JSON.stringify(value)}, CSS ${R.text(v.css)}`
+            )
+        }
+      }
 }
 
-test('every variable resolves to the generated CSS value in every mode', () => {
+test('every token resolves to the generated CSS value in every mode, theme and brand', () => {
   assert.deepEqual(mismatches, [])
 })
 
 test('only the display-hero size, which CSS clamps to the viewport width, has no CSS value to compare', () => {
-  assert.deepEqual(unevaluable, [
-    'typography/xs a63-type-display-hero-font-size',
-    'typography/xs a63-type-display-hero-line-height',
-    'typography/sm a63-type-display-hero-font-size',
-    'typography/sm a63-type-display-hero-line-height',
-    'typography/md a63-type-display-hero-font-size',
-    'typography/md a63-type-display-hero-line-height',
-  ])
+  assert.deepEqual(
+    [...unevaluable],
+    [
+      'typography/xs a63-type-display-hero-font-size',
+      'typography/xs a63-type-display-hero-line-height',
+      'typography/sm a63-type-display-hero-font-size',
+      'typography/sm a63-type-display-hero-line-height',
+      'typography/md a63-type-display-hero-font-size',
+      'typography/md a63-type-display-hero-line-height',
+    ]
+  )
 })
 
 test.todo(
@@ -247,18 +297,91 @@ test('durations are in seconds', () => {
 })
 
 test('semantics alias the brand and primitive tiers rather than copying their values', () => {
-  const values = name => byCss.get(name)[1].values
-  assert.deepEqual(values('a63-text-primary'), {
+  // A step of the default look: follow `look-…` aliases in the default theme and brand.
+  const atDefault = (name, mode) => {
+    let value = byCss.get(name)[1].values[mode]
+    while ('alias' in value && value.alias.startsWith('look-')) {
+      const step = byCss.get(value.alias)[1].values
+      value = step.default ?? step.blue
+    }
+    return value
+  }
+  const both = name => ({ Light: atDefault(name, 'Light'), Dark: atDefault(name, 'Dark') })
+  assert.deepEqual(both('a63-text-primary'), {
     Light: { alias: 'surface-light-12' },
     Dark: { alias: 'surface-dark-12' },
   })
-  assert.deepEqual(values('a63-surface-page'), {
+  assert.deepEqual(both('a63-surface-page'), {
     Light: { alias: 'surface-light-2' },
     Dark: { alias: 'surface-dark-1' },
   })
-  assert.deepEqual(values('a63-focus-ring'), {
+  assert.deepEqual(both('a63-focus-ring'), {
     Light: { alias: 'a63-brand-600' },
     Dark: { alias: 'a63-brand-400' },
   })
-  assert.deepEqual(values('a63-brand-500').green, { alias: 'color-brand-green-500' })
+  assert.deepEqual(byCss.get('a63-brand-500')[1].values.green, { alias: 'color-brand-green-500' })
+})
+
+test('a value that follows the theme and the brand together is lifted through both', () => {
+  const values = name => byCss.get(name)[1].values
+  assert.deepEqual(values('a63-text-primary').Light, { alias: 'look-a63-text-primary-Light' })
+  assert.deepEqual(values('look-a63-text-primary-Light').terminal, {
+    alias: 'look-a63-text-primary-Light-terminal',
+  })
+  assert.deepEqual(Object.keys(values('look-a63-text-primary-Light-terminal')), [
+    'blue',
+    'orange',
+    'green',
+    'pink',
+    'violet',
+    'rose',
+  ])
+})
+
+test('every derived token resolves to its value in packages/design/generated/derivations.json, in all sixty looks', () => {
+  const table = JSON.parse(
+    readFileSync(new URL('../../../packages/design/generated/derivations.json', import.meta.url))
+  )
+  const wrong = []
+  let compared = 0
+  for (const [css, { values }] of Object.entries(table.tokens)) {
+    const found = byCss.get(css)
+    if (!found) continue
+    const [collection, v] = found
+    table.looks.forEach((look, i) => {
+      const [theme, brand, mode] = look.split('/')
+      const text = Array.isArray(values) ? values[i] : values
+      if (text === null) return
+      let expected
+      try {
+        expected = evalAs(v.type, text)
+      } catch (error) {
+        if (!(error instanceof Unevaluable)) throw error
+        return
+      }
+      const modeOf = name =>
+        name === 'semantics'
+          ? mode === 'light'
+            ? 'Light'
+            : 'Dark'
+          : name === 'theme'
+            ? theme
+            : name === 'brand'
+              ? brand
+              : undefined
+      const { value, opacity } = resolveSpecValue(spec.collections, css, modeOf)
+      compared++
+      const same =
+        'color' in value
+          ? (() => {
+              const want = toRgba(expected)
+              const got = { ...value.color, a: value.color.a * opacity }
+              return ['r', 'g', 'b', 'a'].every(k => Math.abs(got[k] - want[k]) <= 0.5 / 255)
+            })()
+          : Math.abs(value.number - expected.v) <= 1e-6
+      if (!same) wrong.push(`${look} ${css}: spec ${JSON.stringify(value)}, derivations ${text}`)
+    })
+  }
+  assert.ok(compared > 1000, `compared ${compared}`)
+  assert.deepEqual(wrong, [])
 })

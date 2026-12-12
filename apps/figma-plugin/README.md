@@ -8,13 +8,16 @@ This first slice is the script an agent runs through the Figma MCP's `use_figma`
 plugin window yet.
 
 ```sh
-pnpm --filter @atom63/figma-plugin build   # dist/chunk-NN-compare.js and dist/chunk-NN-sync.js
+pnpm --filter @atom63/figma-plugin build   # dist/00-engine.js, dist/chunk-NN-compare.js and dist/chunk-NN-sync.js
 pnpm --filter @atom63/figma-plugin test    # also part of `pnpm test:scripts`
 ```
 
 `use_figma` takes at most 50000 characters per call, so the build computes the spec in Node and
-splits it into chunks: each script is the engine (about 10k characters minified) plus one chunk, primitives
-first and styles last. Run the chunks in order: `chunk-NN-compare.js` to see what a sync would
+splits it into chunks, primitives first and styles last. `00-engine.js` stores the engine in the
+file once (shared plugin data `atom63`/`tokens-engine`, keyed by its hash); each chunk script
+loads it and carries only its data, deflated, in base64, one line per 120 characters with a
+checksum, so a script damaged on the way stops before it writes. Run `00-engine.js` once per
+engine change, then the chunks in order: `chunk-NN-compare.js` to see what a sync would
 change (it writes nothing), `chunk-NN-sync.js` to write it. Later chunks alias variables earlier
 ones created, because the engine indexes every local variable of the file by CSS name, so
 compare all chunks before syncing, or a compare of a later chunk lists aliases to variables
@@ -28,10 +31,10 @@ warning; the rest of the chunk still syncs.
 
 | Layer | File | Job |
 | --- | --- | --- |
-| Adapter | `src/spec.mjs` (`buildSpec()`) | Reads the DTCG sources of `@atom63/styles` (bundled at build time, `src/sources.mjs`) and returns a `Spec`: collections, modes, variables, effect and text styles. No Figma API; runs in Node. |
+| Adapter | `src/spec.mjs` (`buildSpec()`) | Evaluates every derived token (`io.atom63.derive`) through `packages/design` (`scripts/derivation-values.mjs`, the same evaluator that writes `generated/derivations.json`), not through CSS, in every look. Reads the DTCG sources of `@atom63/styles` (bundled at build time, `src/sources.mjs`) and returns a `Spec`: collections, modes, variables, effect and text styles. No Figma API; runs in Node. |
 | Evaluator | `src/css.mjs`, `src/dtcg.mjs` | Turns the sources into the CSS rules the build writes and computes a custom property on a root element in a given state (selectors, media, layers, `var()`, `calc()`, `color-mix()`, relative colors). |
 | Engine | `src/sync.mjs` (`sync(spec, { dryRun, prune, styles }, figma)`) | Compares the spec with the file's local variables and styles by name and writes the difference. A dry run is the same function with every write skipped. |
-| Surface | `scripts/mcp-entry.mjs`, `scripts/build.mjs` | Computes the spec, splits it into chunks under 50000 characters and bundles each with the engine (`esbuild`, `iife`, `es2017`), options baked in. |
+| Surface | `scripts/mcp-entry.mjs`, `scripts/build.mjs` | Computes the spec, splits it into chunks under 50000 characters, bundles the engine once (`esbuild`, `iife`, `es2017`) and packs each chunk's data for it, options baked in. |
 
 A Figma variable path with `/` turned into `-` is the custom property without `--`
 (`a63/text/primary` ↔ `--a63-text-primary`), and every variable carries `var(--…)` as its WEB
@@ -43,12 +46,23 @@ Figma resolves modes per collection, so each axis that should switch on a frame 
 collection, and a semantic alias follows both: `a63/focus-ring` (semantics, Dark) →
 `a63/brand/400` (brand, green) → `color/brand/green/400` (primitives). The first mode is the default. The
 state is what that mode is in CSS: the root element's attributes and the media queries that
-hold.
+hold. A frame picks its look with three collections: `theme` (5 modes), `brand` (6) and
+`semantics` (Light, Dark), 60 looks without a collection of 60 modes.
+
+A token whose value depends on the theme or the brand as well as its own collection's mode can't
+be one alias, because one collection's mode can only pick another variable. Such a token is lifted
+through hidden **look steps** (`look/<name>/<mode>[/<theme>]`, scopes `[]`, not for picking): its
+value in each of its own modes aliases a step in `theme`, whose value per theme is the token's
+value there or, where it also depends on the brand, a step in `brand` with a value per brand.
+`a63/text/primary` (semantics, Light) → `look/a63/text/primary/Light` (theme, terminal) →
+`look/a63/text/primary/Light/terminal` (brand, orange) → the value. A step that would alias back
+into the collection it came from holds that variable's value for the mode instead.
 
 | Collection | Modes | Fed by (DTCG source → set or context) | Variables | Published |
 | --- | --- | --- | --- | --- |
 | `primitives` | Value | `foundation/primitives.tokens.json` (colors, spacing, rounded, container, screen, duration, ease; not `z-layer`), `foundation/palette.tokens.json`, and the `surface-light-*` / `surface-dark-*` ramp from `surface.resolver.json` context `gray` | 625 | hidden, `scopes: []` |
 | `brand` | blue, orange, green, pink, violet, rose | `brand-ramp.resolver.json` contexts `blue`…`rose` (`a63-brand-50`…`950`), `brand-action.resolver.json` set `base` + contexts (`a63-action-primary*`, `a63-brand-text`); state `[data-a63-brand=<name>]` | 15 | yes; the ramp has no scopes, the action colors do |
+| `theme` | default, aqua, modern, retro, terminal | no tokens of its own: the look steps of variables that depend on the theme; state `[data-a63-theme=…]` (none for default) | 24 steps | yes |
 | `semantics` | Light, Dark | `semantics.resolver.json` set `base` + contexts `light` / `dark` (colors only); state `:root` / `[data-a63-mode=dark]` | 140 | yes, scopes by role |
 | `density` | comfortable, compact | `space.tokens.json` (`a63-space-*`, `a63-spacing-*`) under `contracts/environment.resolver.json`'s density sets, which change `--a63-space-unit`; state `[data-a63-density=…]` | 16 | yes, `GAP` |
 | `radius` | default, none, subtle, round | `foundation/radius.tokens.json` (`radius-*`, `corner-radius`, `radius-multiplier`), `radius.resolver.json` set `base` + contexts; state `[data-a63-radius=…]` | 15 | yes, `CORNER_RADIUS` |
@@ -57,19 +71,21 @@ hold.
 | effect styles | — | `foundation/effects.resolver.json` `effect-shadow-*` (light; styles can't vary by mode) | 7 | |
 | text styles | — | one per type role, `a63/type/<role>`, bound to its `font-size`, `line-height` and `a63-font-app` variables; the font style is the family's own name for the role's weight (`listAvailableFontsAsync`) | 14 | |
 
-A token whose CSS reads another spec variable is an alias. A token computed in CSS
-(`io.atom63.derive`: `calc()`, `color-mix()`, a relative color) is an alias when the computation
-comes to its target's value at the defaults (`color-mix(…, surface-light-2 calc(100% - 0%), …)`
-at tint 0%), and otherwise the computed value, with the formula in its description. A value
-that depends on an axis this map leaves out is written as it is at the defaults: brand blue,
-surface gray, surface tint 0%, no theme attribute (modern), font sans, type scale normal.
+A token whose CSS reads another spec variable is an alias. A derived token (`io.atom63.derive`:
+`calc()`, `color-mix()`, a relative color) is evaluated by `packages/design` in every look; it
+is an alias where the result is its target's value, and otherwise the computed value per look,
+with the formula in its description (a `calc()` or `rem` is written as the number it comes to).
+A value that depends on an axis this map leaves out is written as it is at the defaults: surface
+gray, surface tint 0%, font sans, type scale normal. A non-default theme a derivation can't
+evaluate (a viewport unit) takes the default look's value.
 
 ### Left out, and why
 
-- **Axes**: theme (modern / aqua / retro / terminal decide which step a component uses: the
-  component layer), surface mauve to sand and surface tint (`surface-*` is written for gray; the tint is
+- **Axes**: surface mauve to sand and surface tint (`surface-*` is written for gray; the tint is
   0%), font (sans), OS, icon theme, input, design language, form factor, type scale,
-  reduced motion (`motion.resolver.json`'s `prefers-reduced-motion` set).
+  reduced motion (`motion.resolver.json`'s `prefers-reduced-motion` set). The theme is in the
+  map (the `theme` collection), but only for the public tokens: which component step a theme
+  picks is the component layer's.
 - **Tokens Figma can't hold** (`buildSpecReport().skipped`, pinned by a test): the gradients
   (`a63-gradient-brand`, `-brand-subtle`, `-scrim`, `-brand-fade`), `a63-action-primary-text-shadow`
   (a shadow), `a63-avatar-radius` (a percentage), and the display letter spacings (`em`; the
@@ -77,9 +93,6 @@ surface gray, surface tint 0%, no theme attribute (modern), font sans, type scal
 - **Groups outside the map**: contracts (component tokens), `layer.tokens.json` and the
   `z-layer` primitives, `elevation.resolver.json` (aliases of theme shadows), the blur
   dimensions of `effects.resolver.json`, `type-scale.resolver.json`, the dark shadows.
-- **Brand-dependent semantics**: `a63-choice-card-checked-*`, `a63-selected-accent-background`
-  and `a63-chart-2`…`5` are computed from the primary color, which follows the brand. Figma can't
-  express brand × mode in one variable, so they hold the blue value in both modes.
 - **The viewport clamp**: `a63-type-display-hero-font-size` is
   `clamp(…, calc(1.5rem + 3.4vw), …)` in CSS; Figma holds its 72px `$value` (a `test.todo`).
 - **Alias opacity**: a color mixed with `transparent` is written as the computed color, not as an
@@ -121,13 +134,23 @@ pnpm --filter @atom63/figma-plugin feedback comments.json names.json --file <fil
   `<component> · <cell id> · <look>`. The header carries the source commit (`-dirty` when
   `packages/design` has local changes).
 - Looks: the 10 the cells tables hold (5 themes × light and dark, brand blue).
+- Variables: each board sets its look's modes on the `theme`, `brand` and `semantics`
+  collections, and a fill, stroke, radius, padding, gap or border width is bound to a token's
+  variable where the recipe reads that token bare for it (`src/bindings.mjs`: a `{ var }` or a
+  token `{ ref }` without a fallback, directly or through the component's own slots). Switch a
+  board's modes in Figma to see it in another look. The drawer binds a variable only where it
+  resolves to the cell's value in the board's look and counts the rest as `mismatched`. A
+  value the recipe computes (a mix, a `calc()`, a fallback, a gradient, a shadow) stays a
+  literal, and its layer name ends in ` — literal: <what> ← <cell fields>`. Run
+  the token sync first: without the variables every value is drawn literal.
 - `scripts/feedback.mjs` turns `get_comments` output into Markdown drafts of source-gap issues,
   one per unresolved thread, each with the cell's current values for that look. It needs the
   layer name under each comment: `feedback.mjs --snippet <nodeId…>` prints a `use_figma` script
   that walks up from each pinned node to its tile or board.
 
-`test/sheets.test.mjs` builds every sheet, checks each script's size, runs them against a fake
-Figma and checks that every cell is drawn once per look, and runs the feedback mapping.
+`test/sheets.test.mjs` builds every sheet, checks each script's size, syncs the tokens into a
+fake Figma and draws every sheet there, checks that every cell is drawn once per look and that no
+bound variable disagrees with the cell, and runs the feedback mapping.
 
 ## Tests
 
@@ -139,7 +162,9 @@ resolve; only `brand` and `semantics` give colors scopes; only `primitives` is h
 are seconds. The main one resolves every variable in every mode the way Figma does (aliases
 across collections; a collection without that mode in its first mode) and compares it with the
 value the generated CSS gives that property on a root element in that mode's state, which the
-test writes out itself (colors within 0.5/255, numbers within 1e-6). `test/sync.test.mjs` runs
+test writes out itself (colors within 0.5/255, numbers within 1e-6), for every theme and brand
+through the look steps. Every derived token also resolves to its value in
+`packages/design/generated/derivations.json` in all 60 looks. `test/sync.test.mjs` runs
 the engine against an in-memory fake of the Figma API (`test/fake-figma.mjs`), and
 `test/bundle.test.mjs` runs the built scripts against it: compare, sync, compare all same.
 

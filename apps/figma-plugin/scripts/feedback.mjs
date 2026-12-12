@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url'
 import { cellIn } from '../../../packages/design/lib/recipe.mjs'
 import { loadTable } from '../src/sheets.mjs'
 
-const TILE = /^([a-z-]+) · (.+) · ([a-z]+\/[a-z]+\/(?:light|dark))$/
+const TILE = /^([a-z-]+) · (.+?) · ([a-z]+\/[a-z]+\/(?:light|dark))(?: — .*)?$/
 const BOARD = /^a63-sheet\/([a-z-]+)\/([a-z]+\/[a-z]+\/(?:light|dark))$/
 
 /** Reads a tile or board name; undefined for anything else. */
