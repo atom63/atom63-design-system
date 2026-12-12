@@ -1,5 +1,15 @@
 # @atom63/styles
 
+## 0.1.0-beta.32
+
+### Patch Changes
+
+- [#737](https://github.com/atom63/atom63-design-system/pull/737) [`51b8c71`](https://github.com/atom63/atom63-design-system/commit/51b8c712e776ccc3bdf8c8baad3a2d3cdb797d5a) Thanks [@atom63](https://github.com/atom63)! - The control's gloss, highlight and press transform (`--a63-control-gloss`, `--a63-control-highlight`, `--a63-control-press-transform` and their `--a63-action-control-*` readers) are DTCG tokens now, no longer hand-written CSS: gloss and highlight as DTCG `gradient` tokens (an empty list is `none`), the press transform as Atom63's `transform` type, with iOS's `scale(0.97)` in the environment resolver. The CSS they print is the same; the golden cells now hold their values in every look.
+
+- [#740](https://github.com/atom63/atom63-design-system/pull/740) [`bfd3639`](https://github.com/atom63/atom63-design-system/commit/bfd3639ab9135dcf76c5d99060c457b260550a76) Thanks [@atom63](https://github.com/atom63)! - Progress's fill and Tabs' panel entrance now read the public motion tokens `--a63-motion-duration-slow` and `--a63-motion-duration-normal` instead of the internal primitives `--duration-slow` and `--duration-normal`. The values are the same (500ms and 250ms), so nothing moves differently; a theme that retunes the public durations now reaches them too. Progress's contract names the public token.
+  
+  The shadcn bridge (`compat/a63-from-shadcn.css`) now defines `--a63-motion-duration-slow` (500ms, 0ms under reduced motion), which Progress reads.
+
 ## 0.1.0-beta.31
 
 ### Minor Changes

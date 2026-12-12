@@ -1,5 +1,11 @@
 # @atom63/cli
 
+## 0.1.0-beta.25
+
+### Patch Changes
+
+- [#737](https://github.com/atom63/atom63-design-system/pull/737) [`51b8c71`](https://github.com/atom63/atom63-design-system/commit/51b8c712e776ccc3bdf8c8baad3a2d3cdb797d5a) Thanks [@atom63](https://github.com/atom63)! - The control's gloss, highlight and press transform (`--a63-control-gloss`, `--a63-control-highlight`, `--a63-control-press-transform` and their `--a63-action-control-*` readers) are DTCG tokens now, no longer hand-written CSS: gloss and highlight as DTCG `gradient` tokens (an empty list is `none`), the press transform as Atom63's `transform` type, with iOS's `scale(0.97)` in the environment resolver. The CSS they print is the same; the golden cells now hold their values in every look.
+
 ## 0.1.0-beta.24
 
 ### Patch Changes

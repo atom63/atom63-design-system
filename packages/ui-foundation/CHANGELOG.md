@@ -1,5 +1,27 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.28
+
+### Patch Changes
+
+- [#714](https://github.com/atom63/atom63-design-system/pull/714) [`650a4cb`](https://github.com/atom63/atom63-design-system/commit/650a4cb154ff2417cc260f16cbdb89b6f3546bf0) Thanks [@atom63](https://github.com/atom63)! - Accordion's stylesheet is now generated from its recipe in `packages/design` (ADR 0010). Its translucent trigger fills (hover and open, where a theme does not set its own) now mix with `transparent` in oklab instead of oklch, which removes Chromium's faint red cast in terminal dark; nothing else draws differently. Accordion's contract now lists `hover` among its states: a trigger takes the trigger hover fill under a pointer.
+  
+  Accordion now keeps its `a63-Accordion` root class when it is given a `className` (the MDX `Accordion` block passes one), so its recipe rules, which are scoped to the root, reach its triggers there too.
+
+- [#733](https://github.com/atom63/atom63-design-system/pull/733) [`7e60e9b`](https://github.com/atom63/atom63-design-system/commit/7e60e9b8c3d23b0638ddc81e8758fedc906561c0) Thanks [@atom63](https://github.com/atom63)! - AlertDialog's stylesheet is now generated from its recipe in `packages/design` (ADR 0010); nothing draws differently. Its transparent mixes (the media chip's tint and hairline, the default footer's band) now mix in oklab instead of oklch, which keeps their hue in Chromium. AlertDialog's contract now lists `starting` and `ending` among its states: the popup and backdrop are transparent while they enter and leave.
+
+- [#733](https://github.com/atom63/atom63-design-system/pull/733) [`7e60e9b`](https://github.com/atom63/atom63-design-system/commit/7e60e9b8c3d23b0638ddc81e8758fedc906561c0) Thanks [@atom63](https://github.com/atom63)! - Carousel's stylesheet is now generated from its design recipe (`packages/design/components/carousel/recipe.json`) and `carousel.native.css`, with no change to its computed styles. Carousel's contract lists a `current` state, the page dot of the slide that shows.
+
+- [#739](https://github.com/atom63/atom63-design-system/pull/739) [`848963b`](https://github.com/atom63/atom63-design-system/commit/848963b0f2da5e23259fc1d9c1c0b4948f514a3a) Thanks [@atom63](https://github.com/atom63)! - The cross-renderer contracts of Accordion, AlertDialog, Badge, Calendar, Card, Carousel, Dialog, DropdownMenu, Input, Item, LoadMoreTrigger, PageTitle, Progress, Radio, SearchField, SegmentedControl, Select, Slider, Switch, TabBar, Tabs, Textarea and Toggle now describe their main motion (kind, duration, easing, direction and reduced motion), generated from the component specs in `packages/design` (ADR 0010 Phase 5). Toaster's motion now names what Sonner draws (400ms `ease`, rising into place, static under reduced motion) instead of a `motion-standard` token that does not exist.
+
+- [#733](https://github.com/atom63/atom63-design-system/pull/733) [`7e60e9b`](https://github.com/atom63/atom63-design-system/commit/7e60e9b8c3d23b0638ddc81e8758fedc906561c0) Thanks [@atom63](https://github.com/atom63)! - Dialog's stylesheet is now generated from its recipe in `packages/design` (ADR 0010); nothing draws differently. The default footer's muted band now mixes with `transparent` in oklab instead of oklch, which keeps the surface's hue in Chromium. Dialog's contract now lists `hover` and `pressed` among its states: the close button takes the control hover fill under a pointer and while pressed.
+
+- [#736](https://github.com/atom63/atom63-design-system/pull/736) [`e6f682e`](https://github.com/atom63/atom63-design-system/commit/e6f682e3a8dd0b8c25e9bab7b58754db2010d6cd) Thanks [@atom63](https://github.com/atom63)! - The shared menu stylesheet (DropdownMenu, ContextMenu, Menubar, Select's and Autocomplete's panels and rows) is now generated from DropdownMenu's recipe in `packages/design` (ADR 0010): the panel's overlay paint, the rows' geometry and type, the neutral and accent highlight, the destructive and disabled rows, the label, separator, shortcut, indicator and submenu arrow. The structure (layout, the popup's motion, inset rows, the keyboard focus ring, right-to-left chevrons, reduced motion and forced colours) stays hand-written in `menu.native.css`. The DropdownMenu contract now lists the `tones` its content takes (from the menu contract). Computed styles are unchanged.
+
+- [#740](https://github.com/atom63/atom63-design-system/pull/740) [`bfd3639`](https://github.com/atom63/atom63-design-system/commit/bfd3639ab9135dcf76c5d99060c457b260550a76) Thanks [@atom63](https://github.com/atom63)! - Progress's fill and Tabs' panel entrance now read the public motion tokens `--a63-motion-duration-slow` and `--a63-motion-duration-normal` instead of the internal primitives `--duration-slow` and `--duration-normal`. The values are the same (500ms and 250ms), so nothing moves differently; a theme that retunes the public durations now reaches them too. Progress's contract names the public token.
+  
+  The shadcn bridge (`compat/a63-from-shadcn.css`) now defines `--a63-motion-duration-slow` (500ms, 0ms under reduced motion), which Progress reads.
+
 ## 0.2.0-beta.27
 
 ### Minor Changes
