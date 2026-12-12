@@ -113,6 +113,17 @@
         "background-interaction-is-blocked-while-open",
         "exposes-modal-title",
         "keeps-assistive-focus-in-the-modal-context"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        }
       ]
     },
     "dismiss": {
@@ -121,6 +132,35 @@
       "outcomes": [
         "dismissal-returns-to-the-originating-context",
         "restores-access-to-the-originating-control"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "close"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "backdrop"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        }
       ]
     }
   },
