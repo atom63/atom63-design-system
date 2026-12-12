@@ -67,6 +67,69 @@
         "expanded-state-matches-content-visibility",
         "trigger-exposes-expanded-state",
         "trigger-is-associated-with-disclosed-content"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "blockedBy": ["disabled"],
+          "to": "open",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "trigger"
+          },
+          "from": ["closed"],
+          "blockedBy": ["disabled"],
+          "to": "open",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "trigger"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "trigger"
+          },
+          "from": ["closed"],
+          "blockedBy": ["disabled"],
+          "to": "open",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "trigger"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "value-change",
+          "focus": "stays"
+        }
       ]
     },
     "disable": {
