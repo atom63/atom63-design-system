@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "toaster",
-  "description": "How a toast looks in each variant and tone. A toast reads its fill, edge, text colour and corner from four slots, which Sonner paints. default is a card on the overlay surface: the overlay fill, a subtle border at the overlay width and style, the overlay radius, gloss, texture, backdrop and shadow, in primary text; its icon takes the status colour of its tone, its description reads in secondary text, its cancel is a muted button in primary text and its close button sits on the toast’s own fill and edge. inverse is a compact pill in the inverse colours (the neutral action and its foreground, no edge, the pill radius) at the subhead size, a tight step around and between. Every toast is in the app face, and its action button rounds at the control radius. The web renderer prints it as the custom properties and rules of toaster.css and, for what Sonner’s unlayered sheet paints on the toast, as the inline style in toaster-style.ts; toaster.native.css holds the pill’s width and placement, the icon order and alignment, the focus ring, the touch targets, the button rows, the close button’s hover and the status word.",
+  "description": "How a toast looks in each variant and tone. A toast reads its fill, edge, text colour and corner from four slots, which Sonner paints. default is a card on the overlay surface: the overlay fill, a subtle border at the overlay width and style, the overlay radius, gloss, texture, backdrop and shadow, in primary text; its icon takes the status colour of its tone and, but for a neutral toast, its fill lays the status tint of that colour over the overlay fill, its description reads in secondary text, its cancel is a muted button in primary text and its close button sits on the toast’s own fill and edge. inverse is a compact pill in the inverse colours (the neutral action and its foreground, no edge, the pill radius) at the subhead size, a tight step around and between. Every toast is in the app face, and its action button rounds at the control radius. The web renderer prints it as the custom properties and rules of toaster.css and, for what Sonner’s unlayered sheet paints on the toast, as the inline style in toaster-style.ts; toaster.native.css holds the pill’s width and placement, the icon order and alignment, the focus ring, the touch targets, the button rows, the close button’s hover and the status word.",
   "axes": ["variant", "tone"],
   "axisDefaults": {
     "tone": "neutral"
@@ -137,6 +137,62 @@
       }
     },
     {
+      "description": "A default error toast lays the status tint (--a63-status-tint) of the danger status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "part": "toast",
+      "when": {
+        "variant": "default",
+        "tone": "error"
+      },
+      "slots": {
+        "background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A default error toast’s close button: the toast’s tinted fill.",
+      "part": "close-button",
+      "when": {
+        "variant": "default",
+        "tone": "error"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
       "description": "A default success toast’s icon: the success status colour (3:1 or more on the overlay surface).",
       "part": "icon",
       "when": {
@@ -146,6 +202,62 @@
       "properties": {
         "color": {
           "var": "--a63-status-success"
+        }
+      }
+    },
+    {
+      "description": "A default success toast lays the status tint (--a63-status-tint) of the success status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "part": "toast",
+      "when": {
+        "variant": "default",
+        "tone": "success"
+      },
+      "slots": {
+        "background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A default success toast’s close button: the toast’s tinted fill.",
+      "part": "close-button",
+      "when": {
+        "variant": "default",
+        "tone": "success"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
         }
       }
     },
@@ -163,6 +275,62 @@
       }
     },
     {
+      "description": "A default warning toast lays the status tint (--a63-status-tint) of the warning status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "part": "toast",
+      "when": {
+        "variant": "default",
+        "tone": "warning"
+      },
+      "slots": {
+        "background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A default warning toast’s close button: the toast’s tinted fill.",
+      "part": "close-button",
+      "when": {
+        "variant": "default",
+        "tone": "warning"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
       "description": "A default info toast’s icon: the info status colour (3:1 or more on the overlay surface).",
       "part": "icon",
       "when": {
@@ -172,6 +340,62 @@
       "properties": {
         "color": {
           "var": "--a63-status-info"
+        }
+      }
+    },
+    {
+      "description": "A default info toast lays the status tint (--a63-status-tint) of the info status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "part": "toast",
+      "when": {
+        "variant": "default",
+        "tone": "info"
+      },
+      "slots": {
+        "background": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-info"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A default info toast’s close button: the toast’s tinted fill.",
+      "part": "close-button",
+      "when": {
+        "variant": "default",
+        "tone": "info"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-info"
+                },
+                "weight": { "var": "--a63-status-tint" }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
         }
       }
     },

@@ -45,6 +45,8 @@
   --a63-status-warning-foreground: white;
   --a63-status-danger: var(--destructive);
   --a63-status-danger-foreground: var(--destructive-foreground, white);
+  /* How much of a status colour a status surface lays over its fill. */
+  --a63-status-tint: 10%;
   --a63-text-danger: var(--destructive);
   --a63-text-success: var(--success, oklch(0.5 0.13 150));
   --a63-border-danger: var(--destructive);
