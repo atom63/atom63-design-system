@@ -1,0 +1,16 @@
+/*
+ * ChatSuggestions structure: a row that wraps. Each prompt is a Button (outline, round, sm), drawn
+ * by Button's recipe; the row's spacing is design data in
+ * packages/design/components/chat-suggestions/recipe.json. `pnpm generate:design` writes
+ * chat-suggestions.css from the two. Edit structure here and values there; never edit
+ * chat-suggestions.css. Keep each prompt short enough for one line in the narrowest column it
+ * sits in.
+ */
+
+.a63-ChatSuggestions {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */

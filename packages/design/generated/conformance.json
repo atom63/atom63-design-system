@@ -316,6 +316,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-composer.browser.test.ts › ChatComposer golden cells match Chromium"
+        },
         "outcomes": {
           "enter-sends": "tested",
           "ime-composition-is-respected": "tested",
@@ -334,6 +338,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "enter-sends": "untested",
           "ime-composition-is-respected": "untested",
@@ -354,6 +361,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-conversation.browser.test.ts › ChatConversation golden cells match Chromium"
+        },
         "outcomes": {
           "follows-new-content": "tested",
           "scrolling-up-stops-following": "tested",
@@ -363,6 +374,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "follows-new-content": "untested",
           "scrolling-up-stops-following": "untested",
@@ -405,6 +419,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-steps.browser.test.ts › ChatSteps golden cells match Chromium"
+        },
         "outcomes": {
           "steps-fold-under-a-disclosure": "tested",
           "icon-and-description-are-replaceable": "tested",
@@ -414,6 +432,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "steps-fold-under-a-disclosure": "untested",
           "icon-and-description-are-replaceable": "untested",
@@ -425,6 +446,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-suggestions.browser.test.ts › ChatSuggestions golden cells match Chromium"
+        },
         "outcomes": {
           "picking-hands-over-the-prompt": "tested",
           "empty-renders-nothing": "tested",
@@ -435,6 +460,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "picking-hands-over-the-prompt": "untested",
           "empty-renders-nothing": "untested",
@@ -447,6 +475,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-typing-indicator.browser.test.ts › ChatTypingIndicator golden cells match Chromium"
+        },
         "outcomes": {
           "announces-once": "tested",
           "label-is-replaceable": "tested",
@@ -456,6 +488,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "announces-once": "untested",
           "label-is-replaceable": "untested",

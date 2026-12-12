@@ -18,7 +18,13 @@ export const chatComposerSlots = [
   'chat-composer-submit',
   'chat-composer-footnote',
 ] as const
-export const chatComposerStates = ['rest', 'focus-visible', 'disabled', 'streaming'] as const
+export const chatComposerStates = [
+  'rest',
+  'multiline',
+  'focus-visible',
+  'disabled',
+  'streaming',
+] as const
 export const chatComposerVisualArchetypes = [
   'field',
 ] as const satisfies readonly VisualArchetypeId[]

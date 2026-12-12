@@ -16,7 +16,7 @@
       "chat-step-icon",
       "chat-step-description"
     ],
-    "states": ["closed", "open"],
+    "states": ["closed", "hover", "open", "focus-visible"],
     "visualArchetypes": ["surface"]
   },
   "contract": {

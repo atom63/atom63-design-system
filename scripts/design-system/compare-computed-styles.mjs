@@ -628,6 +628,182 @@ const COMPONENTS = {
       return out
     },
   },
+  'chat-suggestions': {
+    contract: 'packages/ui-foundation/contracts/components/chat-suggestions.json',
+    markup() {
+      const pill = text =>
+        `<button type="button" class="a63-Button" data-slot="chat-suggestion" data-variant="outline" data-size="sm" data-shape="round" data-tone="neutral"><span class="a63-Button-label" data-slot="button-label">${text}</span></button>`
+      return `<div class="a63-ChatSuggestions" data-slot="chat-suggestions" style="inline-size:320px">${pill('Summarise this thread')}${pill('Draft a reply')}${pill('List the open questions')}</div>`
+    },
+    parts: [
+      ['.a63-ChatSuggestions', null],
+      ['.a63-Button', null],
+    ],
+    target: '.a63-Button',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Every state of the first pill, in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const state of lists.states.filter(s => s !== 'disabled')) out.push({ state, ...look })
+      return out
+    },
+  },
+  'chat-typing-indicator': {
+    contract: 'packages/ui-foundation/contracts/components/chat-typing-indicator.json',
+    markup() {
+      const dot =
+        '<span class="a63-ChatTypingIndicator-dot" data-slot="chat-typing-indicator-dot"></span>'
+      return `<span class="a63-ChatTypingIndicator" data-slot="chat-typing-indicator" role="status"><span class="a63-ChatTypingIndicator-label">Assistant is typing</span>${dot}${dot}${dot}</span>`
+    },
+    parts: [
+      ['.a63-ChatTypingIndicator', null],
+      ['.a63-ChatTypingIndicator-label', null],
+      ['.a63-ChatTypingIndicator-dot:nth-child(2)', null],
+      ['.a63-ChatTypingIndicator-dot:nth-child(3)', null],
+      ['.a63-ChatTypingIndicator-dot:nth-child(4)', null],
+    ],
+    forced: {},
+    /** At rest in every look; under reduced motion and forced colours. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = looks.map(look => ({ state: 'rest', ...look }))
+      for (const media of ['reduced-motion', 'forced-colors'])
+        out.push({ state: 'rest', media, theme: 'default', mode: 'light', brand: 'blue' })
+      return out
+    },
+  },
+  'chat-steps': {
+    contract: 'packages/ui-foundation/contracts/components/chat-steps.json',
+    markup({ open, last }) {
+      const glyph =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const step = (status, description) =>
+        `<li class="a63-ChatStep" data-slot="chat-step" data-status="${status}"><span aria-hidden="true" class="a63-ChatStep-icon" data-slot="chat-step-icon">${glyph}</span><span class="a63-ChatStep-body"><span class="a63-ChatStep-title"><span class="a63-ChatStep-sr-only">${status}: </span>Read the release notes</span>${description ? '<span class="a63-ChatStep-description" data-slot="chat-step-description">docs/releases.md</span>' : ''}</span></li>`
+      const steps = ['complete', 'running', 'error', 'pending'].map((status, i) =>
+        step(status, i % 2 === 0)
+      )
+      if (last) steps.reverse()
+      return `<div class="a63-Collapsible a63-ChatSteps" data-slot="chat-steps" ${open ? 'data-open=""' : ''}><button type="button" class="a63-Collapsible-trigger a63-ChatSteps-trigger" data-slot="chat-steps-trigger" ${open ? 'data-panel-open="" aria-expanded="true"' : 'aria-expanded="false"'}><span aria-hidden="true" class="a63-ChatSteps-icon">${glyph}</span><span class="a63-ChatSteps-label">Searched 3 sources</span><span class="a63-Collapsible-indicator" data-slot="collapsible-indicator">${glyph}</span></button>${open ? `<div class="a63-Collapsible-panel a63-ChatSteps-content" data-slot="chat-steps-content" data-open=""><ol class="a63-ChatSteps-list">${steps.join('')}</ol></div>` : ''}</div>`
+    },
+    parts: [
+      ['.a63-ChatSteps', null],
+      ['.a63-ChatSteps-trigger', null],
+      ['.a63-ChatSteps-icon', null],
+      ['.a63-ChatSteps-trigger .a63-Collapsible-indicator', null],
+      ['.a63-ChatSteps-list', null],
+      ...['complete', 'running', 'error', 'pending'].flatMap(status => [
+        [`.a63-ChatStep[data-status='${status}']`, null],
+        [`.a63-ChatStep[data-status='${status}']`, '::after'],
+        [`.a63-ChatStep[data-status='${status}'] .a63-ChatStep-icon`, null],
+        [`.a63-ChatStep[data-status='${status}'] .a63-ChatStep-icon > svg`, null],
+        [`.a63-ChatStep[data-status='${status}'] .a63-ChatStep-title`, null],
+        [`.a63-ChatStep[data-status='${status}'] .a63-ChatStep-description`, null],
+      ]),
+      ['.a63-ChatStep-sr-only', null],
+    ],
+    target: '.a63-ChatSteps-trigger',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Closed and open, the trigger in every state, every status first and last; in every look. */
+    cases() {
+      const list = [
+        { open: false, state: 'rest' },
+        { open: true, state: 'rest' },
+        { open: true, last: true, state: 'rest' },
+        { open: true, state: 'hover' },
+        { open: false, state: 'focus-visible' },
+      ]
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      out.push({
+        open: true,
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
+  'chat-conversation': {
+    contract: 'packages/ui-foundation/contracts/components/chat-conversation.json',
+    markup({ following }) {
+      return `<div class="a63-ChatConversation" data-slot="chat-conversation" data-state="${following ? 'following' : 'scrolled-up'}" style="block-size:240px"><div class="a63-ChatConversation-viewport" data-slot="chat-conversation-viewport"><div class="a63-ChatConversation-content" data-slot="chat-conversation-content"><p>The transcript.</p></div></div><button type="button" class="a63-Button a63-ChatConversation-jump" data-slot="chat-conversation-jump" data-variant="raised" data-size="icon-sm" data-shape="round" data-tone="neutral" aria-label="Jump to latest"><span class="a63-Button-label" data-slot="button-label">↓</span></button></div>`
+    },
+    parts: [
+      ['.a63-ChatConversation', null],
+      ['.a63-ChatConversation-viewport', null],
+      ['.a63-ChatConversation-content', null],
+      ['.a63-ChatConversation-jump', null],
+    ],
+    forced: {},
+    /** Following and scrolled up, in every look and under reduced motion. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const following of [true, false]) out.push({ following, state: 'rest', ...look })
+      for (const following of [true, false])
+        out.push({
+          following,
+          state: 'rest',
+          media: 'reduced-motion',
+          theme: 'default',
+          mode: 'light',
+          brand: 'blue',
+        })
+      return out
+    },
+  },
+  'chat-composer': {
+    contract: 'packages/ui-foundation/contracts/components/chat-composer.json',
+    markup({ layout, multiline, disabled, empty, attach }) {
+      const glyph =
+        '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>'
+      const button = (cls, extra) =>
+        `<button class="a63-Button ${cls}" data-variant="default" data-size="icon-sm" data-shape="round" data-tone="neutral" ${extra}><span class="a63-Button-label" data-slot="button-label">${glyph}</span></button>`
+      const attachPart = attach
+        ? `<div class="a63-InputGroup-addon a63-ChatComposer-attach" data-align="inline-start" data-slot="chat-composer-attach">${button('', 'type="button" data-variant="ghost"')}</div>`
+        : ''
+      const submit = button(
+        'a63-ChatComposer-submit',
+        `type="submit" data-slot="chat-composer-submit" ${disabled || empty ? 'disabled data-disabled=""' : ''}`
+      )
+      return `<form class="a63-ChatComposer" data-slot="chat-composer" data-layout="${layout}" data-status="idle" ${multiline ? 'data-multiline=""' : ''} ${disabled ? 'data-disabled=""' : ''}><div class="a63-InputGroup a63-ChatComposer-group" data-slot="input-group" data-size="md" data-variant="default" ${disabled ? 'data-disabled=""' : ''}><div class="a63-Textarea" data-slot="textarea-control" data-size="md" data-unstyled="" data-variant="default"><textarea class="a63-Textarea-field a63-ChatComposer-field" data-slot="chat-composer-field" rows="1" aria-label="Message" ${disabled ? 'disabled' : ''}>${empty ? '' : 'Hello'}</textarea></div>${attachPart}<div class="a63-InputGroup-addon a63-ChatComposer-actions" data-align="inline-end" data-slot="chat-composer-actions">${submit}</div></div><p class="a63-ChatComposer-footnote" data-slot="chat-composer-footnote">Replies can be wrong.</p></form>`
+    },
+    parts: [
+      ['.a63-ChatComposer', null],
+      ['.a63-ChatComposer-group', null],
+      ['.a63-Textarea', null],
+      ['.a63-ChatComposer-field', null],
+      ['.a63-ChatComposer-attach', null],
+      ['.a63-ChatComposer-actions', null],
+      ['.a63-ChatComposer-submit', null],
+      ['.a63-ChatComposer-footnote', null],
+    ],
+    target: '.a63-ChatComposer-field',
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    /** Each layout, inline wrapped or not, empty, disabled, focused, with and without attach; in every look. */
+    cases(lists) {
+      const list = []
+      for (const layout of lists.layouts)
+        for (const attach of [true, false]) {
+          list.push({ layout, attach, state: 'rest' })
+          list.push({ layout, attach, empty: true, state: 'rest' })
+          list.push({ layout, attach, disabled: true, empty: true, state: 'rest' })
+          list.push({ layout, attach, state: 'focus-visible' })
+        }
+      list.push({ layout: 'inline', multiline: true, attach: true, state: 'rest' })
+      list.push({ layout: 'inline', multiline: true, attach: false, empty: true, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'segmented-control': {
     contract: 'packages/ui-foundation/contracts/components/segmented-control.json',
     markup({ size, variant, tone, checked, disabled, full, phone }) {
