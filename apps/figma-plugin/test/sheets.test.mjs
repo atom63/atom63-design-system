@@ -23,6 +23,14 @@ function fakeFigma() {
         c.parent = n
         n.children.push(c)
       },
+      insertChild(i, c) {
+        n.appendChild(c)
+        n.children.splice(i, 0, n.children.pop())
+      },
+      rescale(scale) {
+        n.width *= scale
+        n.height *= scale
+      },
       remove() {
         if (n.parent) n.parent.children = n.parent.children.filter(k => k !== n)
       },
@@ -54,6 +62,7 @@ function fakeFigma() {
     createAutoLayout: (d, props) =>
       Object.assign(node('FRAME', true), typeof d === 'object' ? d : props || {}),
     async loadFontAsync() {},
+    base64Decode: text => new Uint8Array(Buffer.from(text, 'base64')),
   }
 }
 

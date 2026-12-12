@@ -97,16 +97,26 @@ pnpm --filter @atom63/figma-plugin build:sheets [component…]   # dist/sheets/<
 pnpm --filter @atom63/figma-plugin feedback comments.json names.json --file <fileKey>
 ```
 
-- `src/sheets.mjs` turns each cell into a box tree through a small drawer per component (Button,
-  Badge, Switch, Radio so far). A value the drawer needs that the cells do not hold (font family
-  and weight, the switch track formula) is listed in `NOT_IN_CELLS` and printed on the sheet as
-  a source gap; parts the cells mark unevaluable (shadows, gloss, backdrop blur) are listed as
-  not drawn.
+- `src/sheets.mjs` turns each cell into a box tree through a small drawer per component (36 so
+  far: the controls, the overlays Dialog, Alert Dialog, Dropdown Menu and Toaster, the fields
+  Input, Textarea and Search Field, and the collections Card, Item, Avatar, Calendar, Carousel
+  and Toggle Group). Search Field has no recipe of its own: it composes Input and is drawn from
+  `input.cells.json` (`COMPOSES`). A value the drawer needs that the cells do not hold (font
+  family and weight, a layout size) is listed in `NOT_IN_CELLS` and printed on the sheet as a
+  source gap; parts the cells mark unevaluable (shadows, backdrop blur) are listed as not drawn.
+- Gloss, highlight and press come from the cells: `background-image` and `slot:gloss` gradients
+  become Figma linear or radial gradient paints, the Button highlight is a panel under the label
+  at the `button.css` `::after` geometry, and `transform` draws as an offset (`translateY`) or a
+  rescale (`scale`).
 - `scripts/build-sheets.mjs` packs the boards into scripts of at most 30000 characters (an
-  agent reads each one before it sends it): the drawer (`scripts/sheets-entry.mjs`, about 8k
-  characters) plus the boards that fit, colours shared through a palette. Run a component's
-  scripts in order; the first draws the header and clears the page's previous `a63-sheet/<component>/…`
-  frames, later ones replace only their own boards.
+  agent reads each one before it sends it). The drawer (`scripts/sheets-entry.mjs`) is stored in
+  the file once by `00-drawer.js` (shared plugin data `atom63`/`sheets-drawer`, keyed by its
+  hash); each `<component>-NN.js` loads it and carries only data: the boards and their colour
+  palette as JSON, deflated and in base64 (a fifth to a tenth of the JSON), one line per 120
+  characters with a checksum, so a script that lost or repeated a run of characters on the way
+  stops before it draws. Run a component's scripts in order; the first draws the header and
+  clears the page's previous `a63-sheet/<component>/…` frames, later ones replace only their
+  own boards.
 - Names: a board is `a63-sheet/<component>/<theme>/<brand>/<mode>`, a tile
   `<component> · <cell id> · <look>`. The header carries the source commit (`-dirty` when
   `packages/design` has local changes).
