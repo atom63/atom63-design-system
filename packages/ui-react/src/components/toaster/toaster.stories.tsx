@@ -375,7 +375,38 @@ export const Actions: Story = {
   play: async ({ canvasElement }) => {
     for (const host of ACTION_HOSTS) await expectActionLayout(canvasElement, host)
     expectControlCorners(canvasElement)
+    expectItemGaps(canvasElement)
   },
+}
+
+/** Icon to text, and text to a button beside it, are both the item gap. */
+function expectItemGaps(root: HTMLElement) {
+  const toasts = root.querySelectorAll<HTMLElement>('[data-sonner-toast]:not(.a63-Toast--inverse)')
+  if (toasts.length === 0) throw new Error('Expected toasts')
+  for (const toast of toasts) {
+    const probe = document.createElement('span')
+    probe.style.width = 'var(--a63-spacing-item)'
+    probe.style.display = 'block'
+    toast.append(probe)
+    const expected = probe.getBoundingClientRect().width
+    probe.remove()
+    const content = toast.querySelector<HTMLElement>(':scope > [data-content]')
+    const icon = toast.querySelector<HTMLElement>(':scope > [data-icon]')
+    if (!content) throw new Error('Expected toast content')
+    const text = content.getBoundingClientRect()
+    if (icon) {
+      const gap = text.left - icon.getBoundingClientRect().right
+      if (Math.abs(gap - expected) > 0.5)
+        throw new Error(`Expected icon gap ${expected}px, got ${gap}px`)
+    }
+    const button = toast.querySelector<HTMLElement>(':scope > [data-button]')
+    const box = button?.getBoundingClientRect()
+    if (box && box.top < text.bottom && box.left > text.right) {
+      const gap = box.left - text.right
+      if (Math.abs(gap - expected) > 0.5)
+        throw new Error(`Expected button gap ${expected}px, got ${gap}px`)
+    }
+  }
 }
 
 /** Actions and cancels round like any control, so a square theme squares them too. */
