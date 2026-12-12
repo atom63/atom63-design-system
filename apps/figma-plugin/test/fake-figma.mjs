@@ -84,6 +84,9 @@ export function fakeFigma({
         name,
         hiddenFromPublishing: false,
         modes: [{ modeId: id('mode'), name: 'Mode 1' }],
+        get defaultModeId() {
+          return this.modes[0].modeId
+        },
         renameMode(modeId, newName) {
           write()
           this.modes.find(m => m.modeId === modeId).name = newName
@@ -189,13 +192,29 @@ export function fakeFigma({
     return style
   }
 
+  const shared = new Map()
   const figma = {
+    root: {
+      getSharedPluginData: (ns, key) => shared.get(`${ns}/${key}`) ?? '',
+      setSharedPluginData: (ns, key, value) => {
+        write()
+        shared.set(`${ns}/${key}`, value)
+      },
+    },
+    base64Decode: text => new Uint8Array(Buffer.from(text, 'base64')),
     variables: {
       async getLocalVariableCollectionsAsync() {
         return collections.slice()
       },
       async getLocalVariablesAsync() {
         return variables.slice()
+      },
+      setBoundVariableForPaint(paint, field, variable) {
+        if (field !== 'color' || variable.resolvedType !== 'COLOR') throw new Error('bad binding')
+        return {
+          ...paint,
+          boundVariables: { color: { type: 'VARIABLE_ALIAS', id: variable.id } },
+        }
       },
       createVariableCollection(name) {
         write()

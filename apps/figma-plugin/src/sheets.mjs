@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cellIn } from '../../../packages/design/lib/recipe.mjs'
+import { bindTile, cellTokens, variableIndex } from './bindings.mjs'
 import { evalAs, splitTop, toRgba } from './css.mjs'
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
@@ -1794,9 +1795,10 @@ export function sourceStamp() {
 
 /**
  * One component's sheet: rows are the cell ids without their state (the instance), columns the
- * states in the order the table lists them, one board per look with its page colour.
+ * states in the order the table lists them, one board per look with its page colour. With
+ * `bind`, the values a bare token gave are marked with its variable (src/bindings.mjs).
  */
-export function buildSheet(name, { stamp = sourceStamp(), pageColors = {} } = {}) {
+export function buildSheet(name, { stamp = sourceStamp(), pageColors = {}, bind = true } = {}) {
   const table = loadTable(name)
   const draw = DRAWERS[name]
   if (!draw) throw new Error(`no Figma drawer for ${name}`)
@@ -1805,15 +1807,21 @@ export function buildSheet(name, { stamp = sourceStamp(), pageColors = {} } = {}
   const stateOf = id => id.split('/').at(-1)
   const rows = [...new Set(ids.map(instanceOf))]
   const cols = [...new Set(ids.map(stateOf))]
+  const fields = bind ? cellTokens(name, tableOf(name)) : {}
+  const page = variableIndex().get('a63-surface-page')
   const boards = table.looks.map(look => ({
     look,
-    bg: pageColors[look],
-    tiles: ids.map(id => [
-      rows.indexOf(instanceOf(id)),
-      cols.indexOf(stateOf(id)),
-      id,
-      draw(table, cellIn(table, id, look), id, look),
-    ]),
+    bg: bind && page && pageColors[look] ? [...pageColors[look], page] : pageColors[look],
+    tiles: ids.map(id => {
+      const cell = cellIn(table, id, look)
+      const box = draw(table, cell, id, look)
+      return [
+        rows.indexOf(instanceOf(id)),
+        cols.indexOf(stateOf(id)),
+        id,
+        bind ? bindTile(box, cell, fields[id], rgba) : box,
+      ]
+    }),
   }))
   return {
     component: name,

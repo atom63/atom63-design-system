@@ -6,11 +6,18 @@ import { fakeFigma } from './fake-figma.mjs'
 
 const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor
 
-/** Runs a built script the way use_figma does: a function body with `figma` in scope. */
-const runScript = (code, figma) => new AsyncFunction('figma', code)(figma)
+/**
+ * Runs a built script the way use_figma does: a function body with `figma` in scope, and a
+ * global, as the engine the script loads from the file reads it.
+ */
+const runScript = (code, figma) => {
+  globalThis.figma = figma
+  return new AsyncFunction('figma', code)(figma)
+}
 
 const spec = buildSpec()
 const scripts = await buildScripts(spec)
+const install = scripts.find(([file]) => file === '00-engine.js')[1]
 const compare = scripts.filter(([file]) => file.endsWith('-compare.js'))
 const syncs = scripts.filter(([file]) => file.endsWith('-sync.js'))
 
@@ -31,6 +38,8 @@ test('the chunks hold the whole spec, each variable once', () => {
 
 test('the chunks in order compare, sync, then compare all same', async () => {
   const { figma, state, variables } = fakeFigma()
+  await runScript(install, figma)
+  state.writes = 0
   for (const [file, code] of compare) {
     const result = await runScript(code, figma)
     assert.equal(result.mode, 'compare', file)

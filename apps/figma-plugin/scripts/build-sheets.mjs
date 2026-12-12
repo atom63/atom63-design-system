@@ -181,7 +181,10 @@ export function loaderFor(code) {
   const [ns, key] = DRAWER_KEY
   const install =
     `// Atom63 review sheets: stores the drawer (${hash}) in this file. Run once per drawer change.\n` +
-    `figma.root.setSharedPluginData(${JSON.stringify(ns)}, ${JSON.stringify(key)}, ${JSON.stringify(`${hash}\n${code}`)});\n` +
+    `const code = [\n${(code.match(/[\s\S]{1,120}/g) ?? []).map(l => JSON.stringify(l)).join(',\n')}\n].join('');\n` +
+    `const sum = (${checksum.toString()})(code);\n` +
+    `if (sum !== ${JSON.stringify(checksum(code))}) throw new Error('The drawer is damaged: ' + sum);\n` +
+    `figma.root.setSharedPluginData(${JSON.stringify(ns)}, ${JSON.stringify(key)}, ${JSON.stringify(`${hash}\n`)} + code);\n` +
     `return { drawer: ${JSON.stringify(hash)} };\n`
   const load =
     `const stored = figma.root.getSharedPluginData(${JSON.stringify(ns)}, ${JSON.stringify(key)});\n` +
