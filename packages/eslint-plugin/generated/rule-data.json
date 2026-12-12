@@ -281,6 +281,7 @@
     "--a63-menu-popup-padding",
     "--a63-message-incoming-foreground",
     "--a63-motion-control-feedback-duration",
+    "--a63-motion-disclosure-duration",
     "--a63-motion-duration-fast",
     "--a63-motion-duration-instant",
     "--a63-motion-duration-normal",
@@ -291,7 +292,9 @@
     "--a63-motion-ease-overlay",
     "--a63-motion-ease-scrim",
     "--a63-motion-ease-standard",
+    "--a63-motion-progress-sweep-duration",
     "--a63-motion-skeleton-shimmer-duration",
+    "--a63-motion-spinner-duration",
     "--a63-on-media-border",
     "--a63-on-media-foreground",
     "--a63-on-media-ring",
@@ -2399,6 +2402,9 @@
     "--a63-motion-control-feedback-duration": {
       "tier": "internal"
     },
+    "--a63-motion-disclosure-duration": {
+      "tier": "internal"
+    },
     "--a63-motion-duration-fast": {
       "tier": "public",
       "readOnly": true
@@ -2437,7 +2443,13 @@
       "tier": "public",
       "readOnly": true
     },
+    "--a63-motion-progress-sweep-duration": {
+      "tier": "internal"
+    },
     "--a63-motion-skeleton-shimmer-duration": {
+      "tier": "internal"
+    },
+    "--a63-motion-spinner-duration": {
       "tier": "internal"
     },
     "--a63-on-media-border": {

@@ -20208,6 +20208,23 @@
    ]
   },
   {
+   "cssVar": "--a63-motion-disclosure-duration",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "200ms"
+    },
+    {
+     "scope": ":root",
+     "value": "0ms"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-motion-duration-fast",
    "layer": "semantic",
    "tier": "public",
@@ -20378,6 +20395,23 @@
    ]
   },
   {
+   "cssVar": "--a63-motion-progress-sweep-duration",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--duration-1000)"
+    },
+    {
+     "scope": ":root",
+     "value": "0ms"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-motion-skeleton-shimmer-duration",
    "layer": "semantic",
    "tier": "internal",
@@ -20387,6 +20421,23 @@
     {
      "scope": ":root",
      "value": "var(--duration-1500)"
+    },
+    {
+     "scope": ":root",
+     "value": "0ms"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-motion-spinner-duration",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "800ms"
     },
     {
      "scope": ":root",

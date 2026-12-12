@@ -415,6 +415,9 @@
   --a63-motion-ease-overlay: cubic-bezier(0.22, 1, 0.36, 1);
   --a63-motion-ease-scrim: cubic-bezier(0.32, 0.72, 0, 1);
   --a63-motion-skeleton-shimmer-duration: 1500ms;
+  --a63-motion-disclosure-duration: 200ms;
+  --a63-motion-spinner-duration: 800ms;
+  --a63-motion-progress-sweep-duration: 1000ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -424,6 +427,9 @@
     --a63-motion-duration-slow: 0ms;
     --a63-motion-duration-swipe-dismiss: 0ms;
     --a63-motion-skeleton-shimmer-duration: 0ms;
+    --a63-motion-disclosure-duration: 0ms;
+    --a63-motion-spinner-duration: 0ms;
+    --a63-motion-progress-sweep-duration: 0ms;
   }
 }
 

@@ -67,7 +67,7 @@
 /* chevron: rotates 180° on open */
 .a63-Accordion-indicator-chevron {
   display: inline-flex;
-  transition: rotate 0.2s var(--a63-control-feedback-ease);
+  transition: rotate var(--a63-motion-disclosure-duration) var(--a63-control-feedback-ease);
 }
 .a63-Accordion-trigger[data-panel-open][data-icon='chevron'] .a63-Accordion-indicator-chevron {
   rotate: 180deg;
@@ -82,9 +82,9 @@
   align-items: center;
   justify-content: center;
   transition:
-    opacity 0.2s var(--a63-control-feedback-ease),
-    scale 0.2s var(--a63-control-feedback-ease),
-    rotate 0.2s var(--a63-control-feedback-ease);
+    opacity var(--a63-motion-disclosure-duration) var(--a63-control-feedback-ease),
+    scale var(--a63-motion-disclosure-duration) var(--a63-control-feedback-ease),
+    rotate var(--a63-motion-disclosure-duration) var(--a63-control-feedback-ease);
 }
 .a63-Accordion-indicator-minus {
   opacity: 0;
@@ -107,10 +107,11 @@
 }
 
 .a63-Accordion-panel[data-open] {
-  animation: a63-accordion-down 0.2s var(--a63-control-feedback-ease);
+  animation: a63-accordion-down var(--a63-motion-disclosure-duration)
+    var(--a63-control-feedback-ease);
 }
 .a63-Accordion-panel[data-closed] {
-  animation: a63-accordion-up 0.2s var(--a63-control-feedback-ease);
+  animation: a63-accordion-up var(--a63-motion-disclosure-duration) var(--a63-control-feedback-ease);
 }
 
 @keyframes a63-accordion-down {
