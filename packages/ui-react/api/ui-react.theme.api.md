@@ -4,6 +4,7 @@
 
 ```ts
 
+import { ButtonEdge } from '@atom63/ui-foundation';
 import { ButtonShape } from '@atom63/ui-foundation';
 import { ButtonSize } from '@atom63/ui-foundation';
 import { ButtonTone } from '@atom63/ui-foundation';
