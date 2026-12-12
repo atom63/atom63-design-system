@@ -132,5 +132,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "press-feedback": {
+      "description": "The toggle eases its fill, gloss, shadow and colour as it is hovered, pressed, focused or turned on.",
+      "states": ["hover", "pressed", "on", "off", "focus-visible"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

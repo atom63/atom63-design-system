@@ -106,6 +106,13 @@
       "invalid-state-is-announced"
     ],
     "accessibilityOutcomes": ["exposes-label", "exposes-value", "announces-invalid"],
+    "motion": {
+      "kind": "border-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": ["Uses native browser textarea scrolling and selection."]
     }

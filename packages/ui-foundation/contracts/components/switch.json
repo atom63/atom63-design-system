@@ -64,6 +64,13 @@
       "exposes-boolean-value",
       "preserves-native-control-role"
     ],
+    "motion": {
+      "kind": "thumb-slide",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": ["Uses web switch semantics with pointer and focus-visible feedback."]
     }

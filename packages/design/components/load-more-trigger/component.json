@@ -159,5 +159,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "spinner": {
+      "description": "The spinner turns at a steady speed while the next page loads.",
+      "states": ["loading"],
+      "duration": {
+        "dim": [0.8, "s"]
+      },
+      "easing": {
+        "keyword": "linear"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

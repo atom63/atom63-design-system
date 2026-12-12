@@ -130,5 +130,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "border-feedback": {
+      "description": "The text area's border eases to its new colour as the pointer, focus or validity changes, so the field answers without a jump.",
+      "states": ["hover", "focus-visible", "invalid", "disabled"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

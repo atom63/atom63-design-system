@@ -95,6 +95,13 @@
       "trigger-is-associated-with-disclosed-content",
       "disabled-trigger-exposes-disabled-state"
     ],
+    "motion": {
+      "kind": "panel-reveal",
+      "durationToken": "0.2s",
+      "easing": "control-feedback-ease",
+      "direction": "down",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses button and region disclosure semantics with optional single or multiple open sections."

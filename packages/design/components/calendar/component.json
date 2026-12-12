@@ -229,5 +229,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "day-feedback": {
+      "description": "A day eases its fill, text colour and corner shape as it is hovered, selected or joins a range, so a range grows smoothly.",
+      "states": ["hover", "selected", "range-start", "range-middle", "range-end", "focus-visible"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

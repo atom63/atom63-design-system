@@ -131,6 +131,13 @@
       "keeps-assistive-focus-in-the-modal-context",
       "restores-access-to-the-originating-control"
     ],
+    "motion": {
+      "kind": "popup-enter-exit",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."

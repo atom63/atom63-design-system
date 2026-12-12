@@ -155,5 +155,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "border-feedback": {
+      "description": "The field's border eases to its new colour as focus moves, the Input it composes drawing it.",
+      "states": ["focus-visible", "disabled"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

@@ -133,5 +133,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "check-feedback": {
+      "description": "The circle eases its fill, border and ring as it is checked, focused or marked invalid.",
+      "states": ["checked", "unchecked", "focus-visible", "invalid"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

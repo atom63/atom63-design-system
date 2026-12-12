@@ -183,5 +183,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "popup-enter-exit": {
+      "description": "The backdrop fades and the popup fades in from 98% scale (rising from below when it sticks to the bottom on a phone), and both leave the same way.",
+      "states": ["starting", "ending"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

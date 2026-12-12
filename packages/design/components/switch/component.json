@@ -128,5 +128,30 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "thumb-slide": {
+      "description": "The thumb slides across the track as the switch turns on or off, and the track eases to its new fill.",
+      "states": ["on", "off"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "press-feedback": {
+      "description": "Track and thumb ease their fill, border and shadow on hover, press and focus.",
+      "states": ["hover", "pressed", "focus-visible", "disabled"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

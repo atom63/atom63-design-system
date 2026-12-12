@@ -249,5 +249,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "popup-enter-exit": {
+      "description": "The menu fades in from slightly smaller on opening and fades out the same way on closing, short enough not to hold up the next action.",
+      "states": ["open", "closed"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

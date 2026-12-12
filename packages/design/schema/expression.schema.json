@@ -101,7 +101,8 @@
             "pointer",
             "inset",
             "uppercase",
-            "line-through"
+            "line-through",
+            "ease"
           ]
         }
       }

@@ -83,6 +83,13 @@
       "exposes-option-labels-and-selected-state",
       "preserves-single-selection-semantics"
     ],
+    "motion": {
+      "kind": "check-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses radiogroup and radio semantics with circular indicators and keyboard movement."

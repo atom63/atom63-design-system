@@ -7,6 +7,7 @@
  * which `pnpm generate:design` writes into packages/ui-foundation.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -20,6 +21,7 @@ import { conformanceProblems, renderersProblems } from './conformance.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
+const uiReactRequire = createRequire(path.join(root, 'packages/ui-react/package.json'))
 
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
@@ -242,15 +244,18 @@ export function componentProblems(
   }
 
   // Motion: none means nothing animates; otherwise each entry's values are what the web draws.
-  const animates = sheet && /\b(?:transition|animation)\s*:\s*(?!none\b)/.test(sheet)
+  // A component whose motion a library draws (Toaster's, by Sonner) names that library's sheet.
+  const [motionSheet, motionDrawnBy] = spec.motionDrawnBy
+    ? [readFileSync(uiReactRequire.resolve(spec.motionDrawnBy), 'utf8'), spec.motionDrawnBy]
+    : [sheet, drawnBy]
+  const animates = motionSheet && /\b(?:transition|animation)\s*:\s*(?!none\b)/.test(motionSheet)
   if (spec.motion === 'none') {
-    if (animates) at(`motion is "none", but ${drawnBy} animates`)
+    if (animates) at(`motion is "none", but ${motionDrawnBy} animates`)
   } else if (spec.motion === 'deferred') {
-    // A contract that already describes the motion (Toaster's, drawn by Sonner) keeps it until Phase 5.
-    if (sheet && !animates && !contract.crossRenderer?.motion)
-      at(`motion is "deferred", but ${drawnBy} does not animate; say "none"`)
+    if (motionSheet && !animates)
+      at(`motion is "deferred", but ${motionDrawnBy} does not animate; say "none"`)
   } else {
-    if (sheet && !animates) at(`has motion, but ${drawnBy} does not animate`)
+    if (motionSheet && !animates) at(`has motion, but ${motionDrawnBy} does not animate`)
     for (const [entry, motion] of Object.entries(spec.motion)) {
       for (const state of motion.states)
         if (!states[state]) at(`motion "${entry}" starts on unknown state "${state}"`)
@@ -262,11 +267,11 @@ export function componentProblems(
           if (tokens && !tokens.has(token))
             at(`motion "${entry}" reads ${token}, which is not a token`)
           const drawn = [token, ...(tokens?.get(token)?.aliasedBy ?? [])]
-          if (sheet && !drawn.some(name => sheet.includes(`var(${name})`)))
-            at(`motion "${entry}" reads ${token}, which ${drawnBy} never draws with`)
+          if (motionSheet && !drawn.some(name => motionSheet.includes(`var(${name})`)))
+            at(`motion "${entry}" reads ${token}, which ${motionDrawnBy} never draws with`)
         }
-        if (!tokenRefs(tree).length && sheet && !sheet.includes(print(tree)))
-          at(`motion "${entry}" value ${print(tree)} is not what ${drawnBy} draws`)
+        if (!tokenRefs(tree).length && motionSheet && !motionSheet.includes(print(tree)))
+          at(`motion "${entry}" value ${print(tree)} is not what ${motionDrawnBy} draws`)
       }
     }
   }

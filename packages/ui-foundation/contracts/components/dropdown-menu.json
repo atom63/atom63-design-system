@@ -110,6 +110,13 @@
       "items-expose-label-role-and-disabled-state",
       "checked-items-expose-selected-or-checked-state"
     ],
+    "motion": {
+      "kind": "popup-enter-exit",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."

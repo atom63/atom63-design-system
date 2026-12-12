@@ -107,6 +107,13 @@
       "choosing-a-dot-shows-its-slide"
     ],
     "accessibilityOutcomes": ["names-the-indicator", "exposes-the-current-position"],
+    "motion": {
+      "kind": "control-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "One button per snap point, named \"Slide 2 of 5\"; the current one carries aria-current.",

@@ -132,6 +132,13 @@
       "exposes-selected-state",
       "associates-selection-with-visible-content"
     ],
+    "motion": {
+      "kind": "indicator-slide",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Uses tablist, tab, and tabpanel semantics with keyboard navigation and a visual indicator."
