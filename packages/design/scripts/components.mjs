@@ -63,8 +63,14 @@ const axesOverlap = (a, b) =>
     return !left.length || !right.length || left.some(value => right.includes(value))
   })
 
-/** Problems with one component's spec, in the light of everything it is bound to. */
-export function componentProblems(name, { tokens, check = validator(), spec, contract } = {}) {
+/**
+ * Problems with one component's spec, in the light of everything it is bound to. `unbound` reads
+ * the component as if no recipe binding drew it (its own hand-written stylesheet decides).
+ */
+export function componentProblems(
+  name,
+  { tokens, check = validator(), spec, contract, unbound = false } = {}
+) {
   const file = specFile(name)
   spec ??= readJson(file)
   if (!check(spec))
@@ -81,7 +87,9 @@ export function componentProblems(name, { tokens, check = validator(), spec, con
   }
   contract ??= readJson(contractFile(name))
   const recipe = existsSync(path.join(root, recipeFile(name))) ? readJson(recipeFile(name)) : null
-  const bindingFile = recipeBindings.find(b => readJson(b).recipe === recipeFile(name))
+  const bindingFile = unbound
+    ? undefined
+    : recipeBindings.find(b => readJson(b).recipe === recipeFile(name))
   const binding = bindingFile ? readJson(bindingFile) : null
   const stylesheet = binding
     ? readFileSync(path.join(root, path.dirname(bindingFile), binding.output), 'utf8')
@@ -125,6 +133,29 @@ export function componentProblems(name, { tokens, check = validator(), spec, con
     for (const implied of value.implies ?? [])
       if (precedence.indexOf(implied) < precedence.indexOf(state))
         at(`state "${state}" implies "${implied}", so it must come before it in states.precedence`)
+
+  // A component that composes another draws with that component's recipe and has none of its
+  // own (SearchField is an InputGroup): its recipe-drawn states are states that recipe draws.
+  if (spec.composes) {
+    if (recipe) at(`composes "${spec.composes}", so it has no recipe of its own`)
+    if (!existsSync(path.join(root, recipeFile(spec.composes))))
+      at(`composes "${spec.composes}", which has no recipe`)
+    else {
+      const drawn = new Set(
+        readJson(recipeFile(spec.composes)).rules.flatMap(rule => asList(rule.when.state))
+      )
+      for (const [state, value] of Object.entries(states)) {
+        if (value.drawn === 'recipe' && !drawn.has(state))
+          at(
+            `state "${state}" is drawn by the recipe, but ${spec.composes}'s recipe does not draw it`
+          )
+        if (value.drawn !== 'recipe' && drawn.has(state))
+          at(
+            `state "${state}" is drawn by ${spec.composes}'s recipe, so it is drawn "recipe", not "${value.drawn}"`
+          )
+      }
+    }
+  }
 
   if (recipe) {
     const cells = new Set(recipe.rules.flatMap(rule => asList(rule.when.state)))

@@ -1,0 +1,226 @@
+/*
+ * Input and InputGroup: what the recipe does not carry. The recipe
+ * (packages/design/components/input/recipe.json, printed below the marker) paints
+ * the box of a styled Input or an InputGroup — they share one recessed-field
+ * chrome — and resolves its field slots; this file holds the box's layout and
+ * transition, the tap floor, the text field inside it, the placeholder, autofill
+ * and type-specific polish, the unstyled form that nests in a group, the group's
+ * addon layout and block layout, the in-field button's quiet look (Button's own
+ * hooks), the dropped shadow, side surfaces and reduced motion.
+ */
+
+.a63-Input:not([data-unstyled]),
+.a63-InputGroup {
+  display: inline-flex;
+  align-items: center;
+  inline-size: 100%;
+  min-width: 0;
+  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Interaction floor without inflating the rendered box, as Button does: on a
+   coarse pointer the 32px field still takes a 44px tap. A tap on the strip
+   outside the text field lands on the wrapper, which focuses the field
+   (input.tsx). The field sits above the strip, so a tap on it places the caret. */
+.a63-Input:not([data-unstyled]) {
+  position: relative;
+}
+
+.a63-Input:not([data-unstyled])::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
+.a63-Input:not([data-unstyled]) > .a63-Input-field {
+  position: relative;
+}
+
+/* Chrome-less field for nesting inside a group: the wrapper collapses, so
+   .a63-Input-field participates directly in the group's flex row. */
+.a63-Input[data-unstyled] {
+  display: contents;
+}
+
+.a63-Input-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  outline: none;
+}
+
+.a63-Input-field::placeholder {
+  color: var(--a63-text-tertiary);
+  opacity: 1;
+}
+
+/* Autofill: browsers paint an autofilled field in their own fill (pale blue in
+   Chrome) with !important, which breaks dark mode and every theme. Cover it with
+   the field's own fill from inside, and keep the text and caret on the text role. */
+.a63-Input-field:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 100vmax var(--input-background, var(--a63-surface-control));
+  -webkit-text-fill-color: var(--a63-text-primary);
+  caret-color: var(--a63-text-primary);
+}
+
+/* prod type-specific field polish */
+.a63-Input-field[type='search']::-webkit-search-cancel-button,
+.a63-Input-field[type='search']::-webkit-search-decoration,
+.a63-Input-field[type='search']::-webkit-search-results-button,
+.a63-Input-field[type='search']::-webkit-search-results-decoration {
+  appearance: none;
+}
+
+.a63-Input-field[type='file'] {
+  color: var(--a63-text-secondary);
+}
+
+.a63-Input-field[type='file']::file-selector-button {
+  margin-inline-end: var(--a63-space-3, 0.75rem);
+  border: 0;
+  background: transparent;
+  color: var(--a63-text-primary);
+  font: inherit;
+  font-weight: 500;
+  font-size: var(--a63-control-font-size-sm);
+}
+
+.a63-Input-field[type='number'] {
+  appearance: textfield;
+}
+
+.a63-Input-field[type='number']::-webkit-inner-spin-button,
+.a63-Input-field[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+.a63-Input[data-disabled] .a63-Input-field,
+.a63-InputGroup[data-disabled] .a63-Input-field {
+  cursor: not-allowed;
+}
+
+/* ── Group layout + addons ─────────────────────────────────────────────── */
+.a63-InputGroup {
+  gap: var(--a63-control-gap);
+}
+
+/* Block addons (prod): stack label/actions above or below a growing textarea. */
+.a63-InputGroup:has(> [data-align='block-start']),
+.a63-InputGroup:has(> [data-align='block-end']),
+.a63-InputGroup:has(textarea) {
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  min-height: var(--input-height);
+  padding-block: var(--a63-space-2, 0.5rem);
+}
+
+.a63-InputGroup:has(> [data-align='block-start']) .a63-Input-field,
+.a63-InputGroup:has(> [data-align='block-end']) .a63-Input-field,
+.a63-InputGroup:has(textarea) .a63-Input-field,
+.a63-InputGroup .a63-Textarea-field {
+  height: auto;
+  min-height: 5.125rem;
+  padding-block: var(--a63-space-1_5, 0.375rem);
+  resize: none;
+}
+
+/* Field stays in the middle; addons order to either edge regardless of authoring
+   order. The field grows (flex:1), pushing a trailing addon to the far side. */
+.a63-InputGroup .a63-Input-field,
+.a63-InputGroup .a63-Textarea-field {
+  order: 0;
+  flex: 1 1 auto;
+  inline-size: 100%;
+}
+
+.a63-InputGroup-addon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  order: 1;
+  cursor: text;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.a63-InputGroup-addon[data-align='inline-start'] {
+  order: -1;
+}
+
+.a63-InputGroup-addon[data-align='block-start'] {
+  order: -1;
+  inline-size: 100%;
+  justify-content: flex-start;
+}
+
+.a63-InputGroup-addon[data-align='block-end'] {
+  order: 1;
+  inline-size: 100%;
+  justify-content: flex-start;
+}
+
+.a63-InputGroup-addon :where(svg) {
+  flex: none;
+}
+
+.a63-InputGroup-text {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* In-field action button — quiet by default (a muted glyph), not a heavy control.
+   Circular so its hover reads as a subtle icon affordance, and a softer hover fill
+   than the standalone ghost button. It sets Button's own hooks. */
+.a63-InputGroup-addon [data-trigger-slot='input-group-button'] {
+  --button-foreground: var(--a63-text-secondary);
+  --button-state-hover-background: color-mix(
+    in oklch,
+    var(--a63-surface-control-hover) 55%,
+    transparent
+  );
+  border-radius: var(--radius-pill);
+}
+
+.a63-InputGroup-addon
+  [data-trigger-slot='input-group-button']:where(:not(:disabled, [data-disabled])):hover {
+  --button-foreground: var(--a63-text-primary);
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* shadow={false}: no recessed shadow, for a field on translucent or flat chrome
+   (search bars, window toolbars). After the recipe, so it beats the box's own
+   shadow slot. */
+.a63-Input[data-shadow='false']:not([data-unstyled]),
+.a63-InputGroup[data-shadow='false'] {
+  --input-shadow: 0 0 #0000;
+}
+
+/* On the muted side surfaces (an AppView panel or rail, a sidebar) the muted
+   well is the surface itself, so a filled field takes the control hover fill,
+   which the sidebar's own items use, to stay visible. */
+:is([data-slot='app-view-panel'], [data-slot='app-view-rail'], [data-slot='sidebar'])
+  :is(
+    .a63-Input[data-variant='filled']:not([data-unstyled]),
+    .a63-InputGroup[data-variant='filled']
+  ) {
+  --input-background: var(--a63-surface-control-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Input:not([data-unstyled]),
+  .a63-InputGroup {
+    transition: none;
+  }
+}

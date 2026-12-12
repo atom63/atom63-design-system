@@ -2693,6 +2693,8 @@ export interface DropdownMenuContract {
     // (undocumented)
     states: readonly DropdownMenuState[];
     // (undocumented)
+    tones: readonly MenuTone[];
+    // (undocumented)
     visualArchetypes: readonly DropdownMenuVisualArchetype[];
 }
 
@@ -2708,6 +2710,7 @@ export const dropdownMenuContract: {
     itemVariants: readonly ["default", "destructive"];
     slots: readonly ["dropdown-menu", "dropdown-menu-trigger", "dropdown-menu-group", "dropdown-menu-portal", "dropdown-menu-positioner", "dropdown-menu-content", "dropdown-menu-item", "dropdown-menu-checkbox-item", "dropdown-menu-radio-group", "dropdown-menu-radio-item", "dropdown-menu-item-indicator", "dropdown-menu-label", "dropdown-menu-separator", "dropdown-menu-shortcut", "dropdown-menu-sub", "dropdown-menu-sub-trigger", "dropdown-menu-sub-positioner", "dropdown-menu-sub-content"];
     states: readonly ["closed", "open", "highlighted", "disabled", "checked", "unchecked", "submenu-open", "destructive"];
+    tones: readonly ["neutral", "accent"];
     visualArchetypes: readonly ["menu", "overlay", "trigger", "action", "choice"];
 };
 

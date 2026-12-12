@@ -1,0 +1,195 @@
+/*
+ * Calendar structure — the DS port of the react-day-picker DayPicker wrapper. rdp's
+ * classNames are fully replaced by these a63-Calendar-* classes (so rdp's base
+ * style.css is NOT imported — DS convention: no side-effect CSS). Here: the month
+ * layout, the caption row with the nav over it, the cell grid sized by the cell-size
+ * slot, the native select over the styled dropdown label, the day button's box,
+ * the range ends' squared corners, the today dot's box, motion and rdp's hidden
+ * cells. How each part looks in each state is design data in
+ * packages/design/components/calendar/recipe.json; `pnpm generate:design` writes
+ * calendar.css from the two. Edit structure here and values there; never edit
+ * calendar.css.
+ */
+
+.a63-Calendar {
+  width: fit-content;
+}
+
+/* ── Month layout ─────────────────────────────────────────────────────────── */
+.a63-Calendar-months {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-2);
+}
+
+@media (min-width: 40rem) {
+  .a63-Calendar-months {
+    flex-direction: row;
+  }
+}
+
+.a63-Calendar-month {
+  width: 100%;
+}
+
+.a63-Calendar-month-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--calendar-cell-size);
+  margin-inline: var(--calendar-cell-size);
+  margin-bottom: var(--a63-space-1);
+  padding-inline: var(--a63-space-1);
+}
+
+.a63-Calendar-caption-label {
+  display: flex;
+  align-items: center;
+  gap: var(--a63-space-2);
+  height: 100%;
+}
+
+/* ── Nav (absolute prev/next over the caption row) ────────────────────────── */
+.a63-Calendar-nav {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.a63-Calendar-nav-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--calendar-cell-size);
+  height: var(--calendar-cell-size);
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Calendar-nav-button:disabled {
+  pointer-events: none;
+}
+
+.a63-Calendar-chevron {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+:where([dir='rtl']) .a63-Calendar-nav-button .a63-Calendar-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Caption dropdowns (captionLayout="dropdown") ─────────────────────────── */
+.a63-Calendar-dropdowns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a63-space-1);
+  width: 100%;
+  height: var(--calendar-cell-size);
+}
+
+.a63-Calendar-dropdowns span {
+  font-weight: 500;
+}
+
+.a63-Calendar-dropdown-root {
+  /* Content floor — see button.css. */
+  --calendar-dropdown-floor: calc(var(--typography-xs-line-height) + 2 * var(--a63-space-0_5));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: max(
+    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    var(--a63-control-min-size),
+    var(--calendar-dropdown-floor)
+  );
+  padding-inline: calc(var(--a63-space-3) - 1px);
+}
+
+.a63-Calendar-dropdown-root .a63-Calendar-chevron {
+  margin-inline-end: -0.25rem;
+}
+
+/* The native select overlays the styled label transparently. */
+.a63-Calendar-dropdown {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* ── Weekdays + grid ──────────────────────────────────────────────────────── */
+.a63-Calendar-weekday,
+.a63-Calendar-week-number {
+  width: var(--calendar-cell-size);
+  height: var(--calendar-cell-size);
+  padding: 0;
+}
+
+.a63-Calendar-day {
+  width: var(--calendar-cell-size);
+  height: var(--calendar-cell-size);
+  padding: 1px 0;
+  text-align: center;
+}
+
+/* ── Day button — the interactive cell ────────────────────────────────────── */
+.a63-Calendar-day-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--calendar-cell-size);
+  height: var(--calendar-cell-size);
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  /* Equal-width digits, so 11 and 18 sit the same in their cells. */
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition:
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    border-radius var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Calendar-day[data-disabled] .a63-Calendar-day-button {
+  pointer-events: none;
+}
+
+.a63-Calendar-day-button:focus-visible {
+  z-index: 1;
+}
+
+/* ── Today — a small dot under the number ─────────────────────────────────── */
+.a63-Calendar-today > .a63-Calendar-day-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0.25rem;
+  left: 50%;
+  z-index: 1;
+  width: 3px;
+  height: 3px;
+  translate: -50% 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* rdp's utility for hidden filler cells. */
+.a63-Calendar-hidden {
+  visibility: hidden;
+}
+
+/* @recipe: the generated recipe rules go here. */

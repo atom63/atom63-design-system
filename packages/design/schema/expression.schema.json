@@ -100,7 +100,8 @@
             "wrap",
             "pointer",
             "inset",
-            "uppercase"
+            "uppercase",
+            "line-through"
           ]
         }
       }

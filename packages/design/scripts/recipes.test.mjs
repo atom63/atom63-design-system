@@ -307,3 +307,54 @@ test('an optional axis has no default: unset is its default, and one with a defa
     recipeProblems(defaulted, 'avatar').some(p => p.includes('optional axis "size" has a default'))
   )
 })
+
+test('an axis can be a class with the value at its end, on the root or a part', () => {
+  const classes = {
+    file: 'classes.binding.json',
+    root: '.a63-Toaster',
+    parts: { root: '', toast: ' .a63-Toast' },
+    axes: {
+      variant: { part: 'toast', class: 'a63-Toast--' },
+      tone: { part: 'toast', attribute: 'data-type' },
+    },
+    states: {},
+  }
+  assert.equal(
+    selectorOf({ part: 'toast', when: { variant: 'inverse', tone: 'error' } }, classes),
+    ".a63-Toaster .a63-Toast.a63-Toast--inverse[data-type='error']"
+  )
+})
+
+test('Toaster prints !important where Sonner paints, and its toast at rest as an inline style', () => {
+  const toaster = renderRecipes().find(({ output }) => output.endsWith('toaster/toaster.css'))
+  assert.deepEqual(toaster.problems, [])
+  // A part the binding lists as important takes !important on every property, never on a slot.
+  assert.match(
+    toaster.css,
+    /\[data-description\] \{\n {2}color: var\(--a63-text-secondary\) !important;/
+  )
+  assert.doesNotMatch(toaster.css, /--toaster-[\w-]+: [^;]*!important/)
+  // The toast's properties at rest leave the stylesheet for the inline module; its slots stay.
+  assert.doesNotMatch(toaster.css, /\.a63-Toast\.a63-Toast--inverse \{[^}]*padding-inline/)
+  assert.match(
+    toaster.css,
+    /\.a63-Toast\.a63-Toast--inverse \{[^}]*--toaster-radius: var\(--radius-pill\)/
+  )
+  assert.match(toaster.inline.output, /toaster\/toaster-style\.ts$/)
+  assert.match(toaster.inline.ts, /"inverse": \{[^}]*"paddingInline": "var\(--a63-space-4\)"/)
+  assert.match(
+    toaster.inline.ts,
+    /"default": \{[^}]*"borderWidth": "var\(--a63-overlay-border-width\)"/
+  )
+})
+
+test('a root can be a list, each selector keeping its own weight', () => {
+  const input = renderRecipes().find(({ output }) => output.endsWith('input/input.css'))
+  assert.deepEqual(input.problems, [])
+  // Each root selector stands on its own, never merged into one :is() that takes the larger weight.
+  assert.match(input.css, /\n\.a63-Input:not\(\[data-unstyled\]\),\n\.a63-InputGroup \{/)
+  assert.match(
+    input.css,
+    /\.a63-Input:not\(\[data-unstyled\]\)\[data-variant='filled'\],\n\.a63-InputGroup\[data-variant='filled'\] \{/
+  )
+})

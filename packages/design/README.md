@@ -48,6 +48,13 @@ selector, the attribute of each axis and the selectors of each state (on the roo
 with `{ "part", "selectors" }`, as Slider's thumb takes its focus and drag), and names the native
 stylesheet (`<name>.native.css`): the structure that paints the slots (layout, pseudo-elements,
 keyframes, forced-colors and reduced-motion blocks), with an `@recipe` line where the rules go.
+Where a third-party sheet outside the cascade layers renders the element (Sonner's toasts), an axis
+can be a class with the value at its end (`{ "class": "a63-Toast--" }`), `important` lists the parts
+whose properties print with `!important`, and `inline` sends one part's properties at rest, per value
+of one axis, to a generated TypeScript module the component spreads on the element's style
+(Toaster's `toaster-style.ts`).
+The root may be a list of selectors, each keeping its own weight (Input's styled box and its group),
+so a component's own class on one of them wins or loses as it did before the recipe.
 `pnpm generate:design` prints `<name>.css` from the three for every binding it finds. Button is the first component here
 (ADR 0010, Phase 3); `pnpm compare:computed --component button` showed no computed-style
 difference from the hand-written stylesheet across every axis and state.
@@ -84,7 +91,10 @@ does, beside its look: its anatomy (every part with a role), its states (with `p
 strongest first, and how each is drawn), its behaviour, the outcomes every renderer must prove, each
 with the tests that do, and its motion: `"none"` where nothing animates, or `"deferred"` where it
 animates but its motion has not moved here yet (Phase 5 moves it). A component whose cross-renderer
-contract is kept per variant (Badge, Alert) lists those in `requiredVariants`. Phase 4 adds a spec
+contract is kept per variant (Badge, Alert) lists those in `requiredVariants`. A component that is
+another one composed (SearchField is an InputGroup) names it in `composes`: it has no recipe of its
+own, its states drawn `"recipe"` must be states that recipe draws, and the conformance matrix holds it
+to that component's golden cells. Phase 4 adds a spec
 for each of the 35 cross-renderer components; a spec does not need a recipe, and the checks that
 bind a spec to its recipe run once the recipe exists. `pnpm generate:design` writes the contract's
 `crossRenderer` block in `@atom63/ui-foundation` from it.

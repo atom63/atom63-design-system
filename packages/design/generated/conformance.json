@@ -221,6 +221,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/calendar.browser.test.ts › Calendar golden cells match Chromium"
+        },
         "outcomes": {
           "selection-updates-to-an-allowed-date": "tested",
           "disabled-date-prevents-selection": "tested",
@@ -233,6 +237,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "selection-updates-to-an-allowed-date": "untested",
           "disabled-date-prevents-selection": "untested",
@@ -526,6 +533,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts › DropdownMenu golden cells match Chromium"
+        },
         "outcomes": {
           "enabled-action-executes-once-and-dismisses-the-menu": "tested",
           "disabled-action-does-not-execute": "tested",
@@ -539,6 +550,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "enabled-action-executes-once-and-dismisses-the-menu": "untested",
           "disabled-action-does-not-execute": "untested",
@@ -620,6 +634,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/input.browser.test.ts › Input golden cells match Chromium"
+        },
         "outcomes": {
           "value-remains-editable-when-enabled": "tested",
           "focus-is-visible": "tested",
@@ -632,6 +650,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "value-remains-editable-when-enabled": "untested",
           "focus-is-visible": "untested",
@@ -836,6 +857,11 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "input",
+          "check": "packages/styles/src/recipe-cells/input.browser.test.ts › Input golden cells match Chromium"
+        },
         "outcomes": {
           "editing-updates-the-query": "tested",
           "clear-empties-the-query-and-preserves-input-context": "tested",
@@ -849,6 +875,10 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "input"
+        },
         "outcomes": {
           "editing-updates-the-query": "untested",
           "clear-empties-the-query-and-preserves-input-context": "untested",
@@ -1153,6 +1183,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/toaster.browser.test.ts › Toaster golden cells match Chromium"
+        },
         "outcomes": {
           "message-is-announced": "tested",
           "focus-is-not-trapped": "tested",
@@ -1164,6 +1198,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "message-is-announced": "untested",
           "focus-is-not-trapped": "untested",

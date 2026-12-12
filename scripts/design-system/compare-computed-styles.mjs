@@ -941,6 +941,103 @@ const COMPONENTS = {
       return out
     },
   },
+  calendar: {
+    contract: 'packages/ui-foundation/contracts/components/calendar.json',
+    markup({ marks, on, navDisabled }) {
+      const t = part => (part === on ? 'data-compare-target=""' : '')
+      const chevron =
+        '<svg class="a63-Calendar-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4"/></svg>'
+      const classes = ['a63-Calendar-day']
+      for (const mark of marks) {
+        if (mark === 'today') classes.push('a63-Calendar-today')
+        if (mark === 'outside') classes.push('a63-Calendar-outside')
+        if (mark.startsWith('range-')) classes.push(mark)
+      }
+      const attrs = [
+        marks.includes('selected') ? 'data-selected="true"' : '',
+        marks.includes('disabled') ? 'data-disabled="true"' : '',
+      ].join(' ')
+      return `<div class="a63-Calendar" data-slot="calendar"><div class="a63-Calendar-months"><nav class="a63-Calendar-nav"><button type="button" class="a63-Calendar-nav-button" aria-label="Previous" ${navDisabled ? 'disabled' : ''} ${t('nav')}>${chevron}</button><button type="button" class="a63-Calendar-nav-button" aria-label="Next">${chevron}</button></nav><div class="a63-Calendar-month"><div class="a63-Calendar-month-caption"><span class="a63-Calendar-caption-label">December 2026</span><span class="a63-Calendar-dropdowns"><span class="a63-Calendar-dropdown-root"><select class="a63-Calendar-dropdown" aria-label="Month" ${t('dropdown')}><option>December</option></select><span>Dec</span>${chevron}</span></span></div><table class="a63-Calendar-month-grid"><thead><tr><th class="a63-Calendar-weekday">Fr</th><th class="a63-Calendar-week-number">49</th></tr></thead><tbody><tr><td class="${classes.join(' ')}" ${attrs}><button type="button" class="a63-Calendar-day-button" ${t('day')}>11</button></td></tr></tbody></table></div></div></div>`
+    },
+    parts: [
+      ['.a63-Calendar', null],
+      ['.a63-Calendar-months', null],
+      ['.a63-Calendar-month-caption', null],
+      ['.a63-Calendar-caption-label', null],
+      ['.a63-Calendar-nav', null],
+      ['.a63-Calendar-nav-button', null],
+      ['.a63-Calendar-chevron', null],
+      ['.a63-Calendar-dropdowns', null],
+      ['.a63-Calendar-dropdown-root', null],
+      ['.a63-Calendar-dropdown', null],
+      ['.a63-Calendar-weekday', null],
+      ['.a63-Calendar-week-number', null],
+      ['.a63-Calendar-day', null],
+      ['.a63-Calendar-day-button', null],
+      ['.a63-Calendar-day-button', '::after'],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: a date in every set of modifiers rdp combines, at rest, hovered and
+     * focused; the nav buttons enabled and disabled, hovered and focused; the dropdown focused.
+     * In every other look: the same dates at rest and hovered, and the nav and dropdown focused.
+     */
+    cases() {
+      const sets = [
+        [],
+        ['today'],
+        ['selected'],
+        ['today', 'selected'],
+        ['outside'],
+        ['outside', 'selected'],
+        ['disabled'],
+        ['today', 'disabled'],
+        ['outside', 'disabled'],
+        ['selected', 'range-start'],
+        ['selected', 'range-start', 'range-end'],
+        ['selected', 'range-middle'],
+        ['today', 'selected', 'range-middle'],
+        ['selected', 'range-end'],
+        ['today', 'selected', 'range-end'],
+      ]
+      const full = []
+      for (const marks of sets)
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          full.push({ marks, on: 'day', state })
+      for (const navDisabled of [false, true])
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          full.push({ marks: [], on: 'nav', navDisabled, state })
+      full.push({ marks: [], on: 'dropdown', state: 'focus-visible' })
+      full.push({
+        marks: ['today', 'selected'],
+        on: 'day',
+        state: 'hover',
+        media: 'reduced-motion',
+      })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const marks of sets)
+            for (const state of ['rest', 'hover'])
+              out.push({ marks, on: 'day', state, theme, mode, brand: 'blue' })
+          out.push({ marks: [], on: 'nav', state: 'focus-visible', theme, mode, brand: 'blue' })
+          out.push({
+            marks: [],
+            on: 'dropdown',
+            state: 'focus-visible',
+            theme,
+            mode,
+            brand: 'blue',
+          })
+        }
+      return out
+    },
+  },
   card: {
     contract: 'packages/ui-foundation/contracts/components/card.json',
     markup({
@@ -1034,6 +1131,87 @@ const COMPONENTS = {
           for (const variant of lists.variants)
             for (const state of states)
               out.push({ ...base, variant, state, theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
+  input: {
+    contract: 'packages/ui-foundation/contracts/components/input.json',
+    markup({ variant, size, invalid, disabled, group, flat, context }) {
+      const marks = [
+        `data-variant="${variant}"`,
+        `data-size="${size}"`,
+        invalid === 'box' ? 'data-invalid=""' : '',
+        disabled ? 'data-disabled=""' : '',
+        flat ? 'data-shadow="false"' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const field = `<input class="a63-Input-field" data-slot="input" aria-label="Site" placeholder="Search" ${invalid === 'field' ? 'aria-invalid="true"' : ''} ${disabled ? 'disabled' : ''} />`
+      const svg =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>'
+      const box = group
+        ? `<div class="a63-InputGroup${context === 'composer' ? ' a63-ChatComposer-group' : ''}" data-slot="input-group" role="group" ${marks}><div class="a63-InputGroup-addon${context === 'composer' ? ' a63-ChatComposer-attach' : ''}" data-slot="input-group-addon" data-align="inline-start">${svg}</div><span class="a63-InputGroup-text">https://</span><div class="a63-Input" data-slot="input-control" data-unstyled="">${field}</div></div>`
+        : `<div class="a63-Input${context === 'sidebar' ? ' a63-Sidebar-input' : ''}" data-slot="input-control" ${marks}>${field}</div>`
+      if (context === 'sidebar') return `<div data-slot="sidebar">${box}</div>`
+      if (context === 'composer')
+        return `<div class="a63-ChatComposer" data-layout="inline">${box}</div>`
+      return box
+    },
+    parts: [
+      ['.a63-Input, .a63-InputGroup', null],
+      ['.a63-Input:not([data-unstyled])', '::before'],
+      ['.a63-Input-field', null],
+      ['.a63-Input-field', '::placeholder'],
+      ['.a63-InputGroup-addon', null],
+      ['.a63-InputGroup-addon svg', null],
+      ['.a63-InputGroup-text', null],
+    ],
+    target: '.a63-Input-field',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: every variant and size of an Input and an InputGroup, valid and invalid
+     * (on the box or by aria-invalid on the field), at rest, hovered and focused; disabled;
+     * without its shadow; a field (SidebarInput) in a sidebar; a group in ChatComposer; under reduced
+     * motion. In every other look: each variant valid and invalid in every state.
+     */
+    cases(lists) {
+      const states = ['rest', 'hover', 'focus-visible']
+      const full = []
+      for (const group of [false, true])
+        for (const variant of lists.variants.values)
+          for (const size of lists.sizes) {
+            for (const invalid of [null, 'box', 'field'])
+              for (const state of states) full.push({ variant, size, invalid, group, state })
+            full.push({ variant, size, group, disabled: true, state: 'rest' })
+            full.push({ variant, size, group, flat: true, state: 'rest' })
+          }
+      for (const group of [false, true])
+        for (const variant of ['default', 'filled'])
+          full.push({ variant, size: 'md', group, context: 'sidebar', state: 'rest' })
+      for (const state of states)
+        full.push({ variant: 'default', size: 'md', group: true, context: 'composer', state })
+      full.push({ variant: 'default', size: 'md', state: 'focus-visible', media: 'reduced-motion' })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const variant of lists.variants.values)
+            for (const invalid of [null, 'box'])
+              for (const state of states)
+                out.push({
+                  variant,
+                  size: 'md',
+                  invalid,
+                  group: true,
+                  state,
+                  theme,
+                  mode,
+                  brand: 'blue',
+                })
         }
       return out
     },
@@ -1549,6 +1727,108 @@ const COMPONENTS = {
           for (const state of ['rest', 'hover', 'focus-visible'])
             short.push({ variant, size: 'md', orientation: 'horizontal', active, state })
       const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      for (const look of looks.slice(1)) for (const c of short) out.push({ ...c, ...look })
+      return out
+    },
+  },
+  'dropdown-menu': {
+    contract: 'packages/ui-foundation/contracts/components/dropdown-menu.json',
+    markup({ tone, lit, open }) {
+      const icon =
+        '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+      const on = name => (lit === name ? 'data-highlighted=""' : '')
+      const item = (name, extra, body) =>
+        `<div role="menuitem" class="a63-Menu-item${name === 'check' ? ' a63-Menu-item--indicator' : ''}${name === 'sub' ? ' a63-Menu-sub-trigger' : ''}" data-slot="dropdown-menu-item" data-row="${name}" ${on(name)} ${extra}>${body}</div>`
+      const rows = [
+        `<div class="a63-Menu-label" data-slot="dropdown-menu-label">Edit</div>`,
+        item(
+          'plain',
+          'data-variant="default" data-compare-target=""',
+          `${icon}Copy<span class="a63-Menu-shortcut" data-slot="dropdown-menu-shortcut">⌘C</span>`
+        ),
+        item(
+          'danger',
+          'data-variant="destructive"',
+          `${icon}Delete<span class="a63-Menu-shortcut" data-slot="dropdown-menu-shortcut">⌫</span>`
+        ),
+        item('off', 'data-variant="default" data-disabled=""', `${icon}Paste`),
+        `<div class="a63-Menu-separator" data-slot="dropdown-menu-separator" role="separator"></div>`,
+        `<div class="a63-Menu-label" data-slot="dropdown-menu-label" data-inset="">View</div>`,
+        item(
+          'check',
+          'data-checked=""',
+          `<span class="a63-Menu-item-indicator" data-slot="dropdown-menu-item-indicator">${icon}</span>Grid`
+        ),
+        item('inset', 'data-variant="default" data-inset=""', 'Zoom'),
+        item(
+          'sub',
+          open ? 'data-popup-open=""' : '',
+          `Share<span class="a63-Menu-sub-icon" aria-hidden="true">${icon}</span>`
+        ),
+      ]
+      return `<div class="a63-Menu-positioner" data-slot="dropdown-menu-positioner"><div class="a63-Menu-popup" role="menu" data-slot="dropdown-menu-content" ${tone === 'accent' ? 'data-tone="accent"' : ''} style="--available-width: 400px; --available-height: 600px">${rows.join('')}</div></div>`
+    },
+    parts: [
+      ['.a63-Menu-positioner', null],
+      ['.a63-Menu-popup', null],
+      ['.a63-Menu-label', null],
+      ['.a63-Menu-label[data-inset]', null],
+      ['.a63-Menu-separator', null],
+      ...['plain', 'danger', 'off', 'check', 'inset', 'sub'].flatMap(row => [
+        [`[data-row="${row}"]`, null],
+        [`[data-row="${row}"] svg`, null],
+        [`[data-row="${row}"] .a63-Menu-shortcut`, null],
+      ]),
+      ['.a63-Menu-item-indicator', null],
+      ['.a63-Menu-sub-icon', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    /**
+     * In every look: each tone at rest, with each row highlighted in turn, the submenu open, and
+     * the first row focused by the keys; in the default look also under forced colours and
+     * reduced motion.
+     */
+    cases() {
+      const short = []
+      for (const tone of ['neutral', 'accent']) {
+        for (const lit of [null, 'plain', 'danger', 'check', 'inset', 'sub'])
+          short.push({ tone, lit, open: false, state: 'rest' })
+        short.push({ tone, lit: null, open: true, state: 'rest' })
+        short.push({ tone, lit: 'plain', open: false, state: 'focus-visible' })
+      }
+      const out = short.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      out.push({
+        tone: 'neutral',
+        lit: 'plain',
+        open: true,
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      out.push({
+        tone: 'accent',
+        lit: 'danger',
+        open: true,
+        state: 'rest',
+        media: 'forced-colors',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      out.push({
+        tone: 'neutral',
+        lit: null,
+        open: false,
+        state: 'rest',
+        media: 'reduced-motion',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
       const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
       for (const look of looks.slice(1)) for (const c of short) out.push({ ...c, ...look })
       return out

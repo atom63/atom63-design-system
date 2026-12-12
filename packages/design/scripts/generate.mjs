@@ -202,6 +202,20 @@ async function main() {
     if (checkOnly) stale.push(`${recipe.output} (from its recipe and native structure)`)
     else writeFileSync(file, next)
   }
+  // A recipe part painted from an inline style (Toaster's toast) gets a module of its styles.
+  for (const { inline } of recipes) {
+    if (!inline) continue
+    const file = path.join(root, inline.output)
+    const options = (await prettier.resolveConfig(file)) ?? {}
+    const next = await prettier.format(inline.ts, { ...options, filepath: file })
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
+    if (current === next) continue
+    if (checkOnly) stale.push(`${inline.output} (from its recipe)`)
+    else writeFileSync(file, next)
+  }
   // ADR 0010 Phase 3: a component spec owns its contract's cross-renderer block.
   const specs = specComponents()
   for (const name of specs) {

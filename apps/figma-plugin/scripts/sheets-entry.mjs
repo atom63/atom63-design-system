@@ -120,10 +120,11 @@ function drawBox(box, palette) {
   f.name = box.n || 'box'
   f.clipsContent = false
   if (box.lay !== 'abs') {
-    f.primaryAxisAlignItems = 'CENTER'
-    f.counterAxisAlignItems = 'CENTER'
+    f.primaryAxisAlignItems = box.al || 'CENTER'
+    f.counterAxisAlignItems = box.ca || 'CENTER'
     f.paddingLeft = f.paddingRight = box.px || 0
-    f.paddingTop = f.paddingBottom = box.py || 0
+    f.paddingTop = box.pt ?? (box.py || 0)
+    f.paddingBottom = box.pb ?? (box.py || 0)
     f.itemSpacing = box.gap || 0
   }
   if (box.w !== undefined || box.h !== undefined) f.resize(box.w || 1, box.h || 1)
@@ -147,10 +148,14 @@ function drawBox(box, palette) {
     if (box.minW) f.minWidth = box.minW
     if (box.minH) f.minHeight = box.minH
   }
-  f.cornerRadius = box.r || 0
+  if (box.rr) {
+    ;[f.topLeftRadius, f.topRightRadius, f.bottomRightRadius, f.bottomLeftRadius] = box.rr
+  } else f.cornerRadius = box.r || 0
   f.fills = paint(palette, box.f)
   f.strokes = paint(palette, box.s)
-  f.strokeWeight = box.sw || 1
+  if (box.sb) {
+    ;[f.strokeTopWeight, f.strokeRightWeight, f.strokeBottomWeight, f.strokeLeftWeight] = box.sb
+  } else f.strokeWeight = box.sw || 1
   f.strokeAlign = 'INSIDE'
   if (box.dash) f.dashPattern = [4, 3]
   if (box.o !== undefined) f.opacity = box.o
@@ -161,8 +166,8 @@ function drawBox(box, palette) {
     f.appendChild(node)
     if (child.abs && f.layoutMode !== 'NONE') {
       node.layoutPositioning = 'ABSOLUTE'
-      node.x = (f.width - node.width) / 2
-      node.y = (f.height - node.height) / 2
+      node.x = child.x ?? (f.width - node.width) / 2
+      node.y = child.y ?? (f.height - node.height) / 2
     }
   }
   if (!box.ring) return f
@@ -225,7 +230,7 @@ async function drawHeader(page, sheet) {
   if (sheet.notInCells.length)
     h.appendChild(
       uiText(
-        `Not in the cells, taken from native CSS (source gaps): ${sheet.notInCells.join('; ')}`,
+        `Not in the cells (the sheet draws these itself; a value here is a source gap): ${sheet.notInCells.join('; ')}`,
         { size: 12, color: MUTED, width: 1100 }
       )
     )
@@ -280,7 +285,7 @@ function drawBoard(sheet, board, packed, palette) {
     label.fills = []
     label.resize(LABEL_W, 20)
     label.primaryAxisSizingMode = 'FIXED'
-    label.appendChild(uiText(row, { size: 11, color: muted }))
+    label.appendChild(uiText(row || '(one row)', { size: 11, color: muted }))
     line.appendChild(label)
     sheet.cols.forEach((col, c) => {
       const slot = figma.createAutoLayout('HORIZONTAL')
@@ -294,7 +299,7 @@ function drawBoard(sheet, board, packed, palette) {
       const box = grid[r][c]
       if (box) {
         const node = drawBox(box, palette)
-        node.name = `${sheet.component} · ${row}/${col} · ${board.look}`
+        node.name = `${sheet.component} · ${row ? `${row}/` : ''}${col} · ${board.look}`
         slot.appendChild(node)
       }
       line.appendChild(slot)

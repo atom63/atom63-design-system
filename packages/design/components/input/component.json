@@ -10,6 +10,18 @@
     "root": {
       "role": "The text field itself, transparent inside the box; it takes one line of text, the caret and the placeholder.",
       "presence": "always"
+    },
+    "addon": {
+      "role": "In a group, an add-on beside the text: an icon, a label or a button.",
+      "presence": "optional"
+    },
+    "addon-glyph": {
+      "role": "An add-on’s icon, sized by the field’s type.",
+      "presence": "optional"
+    },
+    "text": {
+      "role": "In a group, plain text beside the field, such as a unit or a prefix.",
+      "presence": "optional"
     }
   },
   "states": {
