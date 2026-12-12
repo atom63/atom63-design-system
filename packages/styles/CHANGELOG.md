@@ -1,5 +1,13 @@
 # @atom63/styles
 
+## 0.1.0-beta.33
+
+### Patch Changes
+
+- [#747](https://github.com/atom63/atom63-design-system/pull/747) [`aadc555`](https://github.com/atom63/atom63-design-system/commit/aadc555b2444cc5d14d7bf1ac12d87f122ccc60c) Thanks [@atom63](https://github.com/atom63)! - The remaining image layers are DTCG tokens now, no longer hand-written CSS: the surface, overlay, menu, segment and choice gloss, the widget rim (`--a63-widget-rim-image`) and the surface and overlay textures are `gradient` tokens in every theme, and aqua's `--a63-overlay-highlight` is a `color` token. Aqua's stacked segment gloss and the weather and terminal texture images, which were typed as a dimension or a colour to carry their gradient, are `gradient` tokens too. The CSS they print is the same. The design source now evaluates shadows as well, so the golden cells hold every gloss, rim and shadow in every look.
+
+- [#745](https://github.com/atom63/atom63-design-system/pull/745) [`72626e2`](https://github.com/atom63/atom63-design-system/commit/72626e2c0717f23c6b28c65a69f58be7f3ca6947) Thanks [@atom63](https://github.com/atom63)! - Three component motions that used hand-written durations now read motion tokens: `--a63-motion-disclosure-duration` (200ms, Accordion's panel and indicator), `--a63-motion-spinner-duration` (800ms, LoadMoreTrigger's spinner) and `--a63-motion-progress-sweep-duration` (1000ms, Progress's indeterminate sweep). The values are unchanged, and each drops to 0ms under reduced motion. The shadcn bridge defines them too. Accordion's and LoadMoreTrigger's contracts name the tokens.
+
 ## 0.1.0-beta.32
 
 ### Patch Changes
