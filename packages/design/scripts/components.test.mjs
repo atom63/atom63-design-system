@@ -191,3 +191,21 @@ test('a composed component draws its recipe states with the recipe it composes',
     'composes "no-such-component", which has no recipe'
   )
 })
+
+test('a transition names only states and parts the spec has', () => {
+  reports(
+    problemsOfSpec('dialog', spec => (spec.behavior.dismiss.transitions[0].to = 'gone')),
+    'behavior "dismiss" transition 0 names unknown state "gone"'
+  )
+  reports(
+    problemsOfSpec(
+      'dialog',
+      spec => (spec.behavior.dismiss.transitions[1].on = { press: 'scrim' })
+    ),
+    'behavior "dismiss" transition 1 names part "scrim", which has no role in anatomy'
+  )
+  reports(
+    problemsOfSpec('button', spec => (spec.behavior.activate.transitions[0].from = ['disabled'])),
+    'behavior "activate" transition 0 both applies in and is blocked by "disabled"'
+  )
+})

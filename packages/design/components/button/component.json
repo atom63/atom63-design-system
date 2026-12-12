@@ -64,7 +64,33 @@
     "activate": {
       "description": "A click, a tap, Enter or Space runs its action once per activation.",
       "states": ["rest", "hover", "pressed", "focus-visible"],
-      "outcomes": ["action-fires-once"]
+      "outcomes": ["action-fires-once"],
+      "transitions": [
+        {
+          "on": {
+            "press": "root"
+          },
+          "blockedBy": ["disabled", "loading"],
+          "emits": "action",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "Enter"
+          },
+          "blockedBy": ["disabled", "loading"],
+          "emits": "action",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " "
+          },
+          "blockedBy": ["disabled", "loading"],
+          "emits": "action",
+          "focus": "stays"
+        }
+      ]
     },
     "disable": {
       "description": "A disabled button does not run its action; a native one leaves the tab order.",
@@ -192,18 +218,30 @@
     "press-feedback": {
       "description": "Fill, border, shadow, colour and the press transform ease to their new values as the state changes, so feedback follows the pointer without a jump.",
       "states": ["hover", "pressed", "focus-visible", "disabled"],
-      "duration": { "ref": "a63.motion.control.feedback.duration" },
-      "easing": { "ref": "a63.control.feedback.ease" },
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
       "direction": "none",
       "reducedMotion": "static"
     },
     "loading-spinner": {
       "description": "The spinner turns at a steady speed while the button loads.",
       "states": ["loading"],
-      "duration": { "dim": [700, "ms"] },
-      "easing": { "keyword": "linear" },
+      "duration": {
+        "dim": [700, "ms"]
+      },
+      "easing": {
+        "keyword": "linear"
+      },
       "direction": "none",
-      "reducedMotion": { "duration": { "dim": [1.6, "s"] } }
+      "reducedMotion": {
+        "duration": {
+          "dim": [1.6, "s"]
+        }
+      }
     }
   }
 }

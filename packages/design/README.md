@@ -116,7 +116,21 @@ bind a spec to its recipe run once the recipe exists. `pnpm generate:design` wri
 - an outcome with no behaviour, or a test that its file does not define;
 - motion of `"none"` on a stylesheet that animates, `"deferred"` on one that does not, or a motion
   value the stylesheet does not draw (the recipe's output, or else the component's own stylesheet, or
-the library sheet `motionDrawnBy` names).
+the library sheet `motionDrawnBy` names);
+- a transition that names a state or a part the spec does not have, or a state that is both a
+  transition's `from` and its `blockedBy`.
+
+### Transitions
+
+A behaviour can say, as a state machine, what an input does: each entry of `transitions` names the
+input (`{ "key": "Escape" }`, optionally on a part, or `{ "press": "<part>" }`, where `"outside"` is a
+press outside the component), the states it starts `from` (any state when left out), the states that
+block it (`blockedBy`: nothing happens), the state it goes `to`, what it `emits` (`action`,
+`open-change`, `value-change`) and where focus goes (`origin`, `first-focusable`, `stays` or a part).
+Button and Dialog are the pilot. `packages/ui-react/src/conformance/transitions.test.tsx` runs every
+transition of every spec against the React component in jsdom, from each `from` state and from each
+blocking state, and fails when a spec with transitions has no fixture there. Another renderer proves
+the same transitions with a runner of its own.
 
 ## Conformance matrix
 
