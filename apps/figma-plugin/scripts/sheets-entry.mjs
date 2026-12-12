@@ -6,6 +6,8 @@
  * comment on a tile is mapped back to.
  */
 
+import { inflateSync, strFromU8 } from 'fflate'
+
 const PREFIX = 'a63-sheet/'
 const GAP = 64
 const LABEL_W = 220
@@ -19,6 +21,18 @@ const paint = (palette, index) => {
   if (!c) return []
   return [{ type: 'SOLID', color: { r: c[0], g: c[1], b: c[2] }, opacity: c[3] }]
 }
+/** Gradient layers (topmost first, as CSS lists them) as Figma paints, bottom first. */
+const gradientPaints = layers =>
+  (layers || [])
+    .map(g => ({
+      type: g.t === 'R' ? 'GRADIENT_RADIAL' : 'GRADIENT_LINEAR',
+      gradientTransform: g.m,
+      gradientStops: g.st.map(([position, r, gr, b, a]) => ({
+        position,
+        color: { r, g: gr, b, a },
+      })),
+    }))
+    .reverse()
 const onDark = palette => index => {
   const c = palette[index]
   return c && 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.4
@@ -75,7 +89,7 @@ function unpack(packed, ctx) {
   }
   if (shape === 'box') {
     out.lay = box.lay || 'row'
-    if (box.ring) out.ring = { c: box.ring[0], w: box.ring[1] }
+    if (box.ring) out.ring = { c: box.ring[0], w: box.ring[1], o: box.ring[2] }
   }
   if (box.k) out.k = box.k.map(k => unpack(k, ctx))
   return out
@@ -91,6 +105,7 @@ function drawBox(box, palette) {
     t.characters = box.c
     t.fills = paint(palette, box.f)
     if (box.u) t.textDecoration = 'UNDERLINE'
+    if (box.st) t.textDecoration = 'STRIKETHROUGH'
     if (box.o !== undefined) t.opacity = box.o
     return t
   }
@@ -118,7 +133,7 @@ function drawBox(box, palette) {
       ? figma.createFrame()
       : figma.createAutoLayout(box.lay === 'col' ? 'VERTICAL' : 'HORIZONTAL')
   f.name = box.n || 'box'
-  f.clipsContent = false
+  f.clipsContent = Boolean(box.clip)
   if (box.lay !== 'abs') {
     f.primaryAxisAlignItems = box.al || 'CENTER'
     f.counterAxisAlignItems = box.ca || 'CENTER'
@@ -151,7 +166,7 @@ function drawBox(box, palette) {
   if (box.rr) {
     ;[f.topLeftRadius, f.topRightRadius, f.bottomRightRadius, f.bottomLeftRadius] = box.rr
   } else f.cornerRadius = box.r || 0
-  f.fills = paint(palette, box.f)
+  f.fills = paint(palette, box.f).concat(gradientPaints(box.g))
   f.strokes = paint(palette, box.s)
   if (box.sb) {
     ;[f.strokeTopWeight, f.strokeRightWeight, f.strokeBottomWeight, f.strokeLeftWeight] = box.sb
@@ -161,7 +176,12 @@ function drawBox(box, palette) {
   if (box.o !== undefined) f.opacity = box.o
   if (box.x !== undefined) f.x = box.x
   if (box.y !== undefined) f.y = box.y
+  const under = []
   for (const child of box.k || []) {
+    if (child.under) {
+      under.push(child)
+      continue
+    }
     const node = drawBox(child, palette)
     f.appendChild(node)
     if (child.abs && f.layoutMode !== 'NONE') {
@@ -170,14 +190,56 @@ function drawBox(box, palette) {
       node.y = child.y ?? (f.height - node.height) / 2
     }
   }
-  if (!box.ring) return f
+  // Layers under the content (a highlight panel, a wash), sized from the laid-out box.
+  for (const child of under) {
+    const node = drawBox(child, palette)
+    f.insertChild(0, node)
+    if (f.layoutMode !== 'NONE') node.layoutPositioning = 'ABSOLUTE'
+    const pin = child.pin || { top: 0, inset: [0, 0], hp: 1 }
+    const inset = Math.min(f.width * pin.inset[0], pin.inset[1])
+    node.resize(Math.max(1, f.width - 2 * inset), Math.max(1, f.height * pin.hp))
+    node.x = inset
+    node.y = pin.top
+  }
+  let out = f
+  if (box.ring && box.ring.o < 0) {
+    // An outline drawn inside the box (a negative offset): a stroke over the content.
+    const band = figma.createFrame()
+    band.name = 'focus ring'
+    const inset = -box.ring.o - box.ring.w
+    band.resize(Math.max(1, f.width - 2 * inset), Math.max(1, f.height - 2 * inset))
+    band.fills = []
+    band.strokes = paint(palette, box.ring.c)
+    band.strokeWeight = box.ring.w
+    band.strokeAlign = 'INSIDE'
+    band.cornerRadius = Math.max(0, (box.r || 0) - inset)
+    f.appendChild(band)
+    if (f.layoutMode !== 'NONE') band.layoutPositioning = 'ABSOLUTE'
+    band.x = inset
+    band.y = inset
+  } else if (box.ring) out = ringAround(f, box, palette)
+  if (box.sc) out.rescale(box.sc)
+  if (!box.ty) return out
+  // A press translation: centred in its slot, the box sits ty lower than at rest.
+  const shift = figma.createAutoLayout('VERTICAL')
+  shift.name = 'pressed'
+  shift.fills = []
+  shift.paddingTop = 2 * box.ty
+  shift.appendChild(out)
+  return shift
+}
+
+/** An outline at the box's offset: a band of the ring's width around it. */
+function ringAround(f, box, palette) {
   // An outline at offset 0: a band of the ring's width around the box.
   const wrap = figma.createAutoLayout('HORIZONTAL')
   wrap.name = 'focus ring'
   const w = box.ring.w
-  // The stroke takes its own width in the layout, so it is the band: no padding.
+  const offset = box.ring.o || 0
+  // The stroke takes its own width in the layout, so it is the band; the padding is the offset.
   wrap.strokesIncludedInLayout = true
-  wrap.cornerRadius = (box.r || 0) + w
+  wrap.paddingLeft = wrap.paddingRight = wrap.paddingTop = wrap.paddingBottom = offset
+  wrap.cornerRadius = (box.r || 0) + w + offset
   wrap.fills = []
   wrap.strokes = paint(palette, box.ring.c)
   wrap.strokeWeight = w
@@ -346,4 +408,10 @@ export async function run(sheet, packed, palette, { header }) {
     created.push(node.id)
   }
   return { page: page.id, created, failedFonts, boards: boards.map(b => b.look) }
+}
+
+/** `run` for a script that carries its boards and palette deflated and in base64. */
+export async function runPacked(sheet, data, options) {
+  const [packed, palette] = JSON.parse(strFromU8(inflateSync(figma.base64Decode(data))))
+  return run(sheet, packed, palette, options)
 }

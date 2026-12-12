@@ -9,5 +9,8 @@
     "build:sheets": "node scripts/build-sheets.mjs",
     "feedback": "node scripts/feedback.mjs",
     "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "fflate": "^0.8.3"
   }
 }

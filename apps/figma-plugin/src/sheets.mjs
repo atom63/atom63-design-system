@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cellIn } from '../../../packages/design/lib/recipe.mjs'
-import { evalAs, toRgba } from './css.mjs'
+import { evalAs, splitTop, toRgba } from './css.mjs'
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const generated = path.join(repo, 'packages/design/generated')
@@ -44,6 +44,19 @@ export const SHEETS = [
   'tab-bar',
   'tabs',
   'toggle',
+  'alert-dialog',
+  'avatar',
+  'calendar',
+  'card',
+  'carousel',
+  'dialog',
+  'dropdown-menu',
+  'input',
+  'item',
+  'search-field',
+  'textarea',
+  'toaster',
+  'toggle-group',
 ]
 
 /** Values a drawer uses that the cells table does not carry, per component. */
@@ -52,6 +65,7 @@ export const NOT_IN_CELLS = {
     'label font family: Geist, Geist Mono in terminal (--a63-control-font-family, native CSS)',
     'label font weight 500 (--a63-control-font-weight, native CSS)',
     'icon glyph: a placeholder circle at slot:icon-size',
+    'highlight panel geometry: top 2px, side inset min(9%, radius × 0.75), 42% tall, radius less 2px; icon sizes full width, 52% tall (button.css ::after)',
   ],
   badge: ['font family: Geist, Geist Mono in terminal'],
   switch: [
@@ -69,10 +83,47 @@ const EXTRA = {
     'thumb fill white with an indicator-coloured border (thumb colours are not in the cells)',
   ],
   skeleton: ['sizes of the block, text and circle samples'],
+  dialog: [
+    'width at max-width',
+    'backdrop padding 24px',
+    'close button inset 12px',
+    'footer buttons: dashed placeholders (Button has its own sheet)',
+  ],
+  'alert-dialog': [
+    'width at max-width',
+    'backdrop padding 24px',
+    'footer buttons: dashed placeholders (Button has its own sheet)',
+  ],
+  input: ['width 240px'],
+  textarea: ['width 240px'],
+  'search-field': [
+    'composes Input: drawn from input.cells.json, with a search icon and a clear button',
+    'width 240px',
+  ],
+  'toggle-group': ['item height 32px and padding 12px', 'separators between segmented items'],
+  carousel: ['gap 8px between the buttons and the dots', 'the picture behind on-media dots'],
+  avatar: ['initials, and a photo colour for loaded', 'the unseen ring’s gradient (dashed here)'],
+  item: ['width 320px', 'media box 40px (32px for icon) with an 8px radius'],
+  card: ['width 280px', 'media height 120px (200px for overlay)'],
+  calendar: ['nav button 28px', 'the neighbouring days show the rest cell'],
+  'dropdown-menu': ['width 200px', 'item radius (native CSS)'],
+  toaster: [
+    'default toast padding 16px by 12px and gap 12px',
+    'width 320px',
+    'close button 20px at the corner',
+    'the action button’s colours (Button has its own sheet)',
+  ],
 }
 
+/**
+ * A component with no recipe of its own that composes another (SearchField is an InputGroup):
+ * its sheet draws the composed component's cells.
+ */
+export const COMPOSES = { 'search-field': 'input' }
+export const tableOf = name => COMPOSES[name] ?? name
+
 export function loadTable(name) {
-  return JSON.parse(readFileSync(path.join(generated, `${name}.cells.json`), 'utf8'))
+  return JSON.parse(readFileSync(path.join(generated, `${tableOf(name)}.cells.json`), 'utf8'))
 }
 
 const px = value => {
@@ -92,6 +143,89 @@ export function rgba(text) {
   } catch {
     return undefined
   }
+}
+
+const round4 = v => Math.round(v * 10000) / 10000
+
+/** Gradient stops as [position 0–1, r, g, b, a]; a stop without a position is spaced evenly. */
+function stops(parts) {
+  const out = parts.map(part => {
+    const words = splitTop(part, ' ')
+    const last = words.at(-1)
+    const pos = /%$/.test(last) && words.length > 1 ? Number(last.slice(0, -1)) / 100 : undefined
+    const color = rgba(pos === undefined ? part : words.slice(0, -1).join(' '))
+    return color && { pos, color }
+  })
+  if (out.some(s => !s)) return undefined
+  if (out[0].pos === undefined) out[0].pos = 0
+  if (out.at(-1).pos === undefined) out.at(-1).pos = 1
+  for (let i = 1; i < out.length - 1; i++)
+    if (out[i].pos === undefined) {
+      const next = out.findIndex((s, j) => j > i && s.pos !== undefined)
+      out[i].pos = out[i - 1].pos + (out[next].pos - out[i - 1].pos) / (next - i + 1)
+    }
+  return out.map(s => [round4(s.pos), ...s.color])
+}
+
+const SIDES = { 'to top': 0, 'to right': 90, 'to bottom': 180, 'to left': 270 }
+
+/**
+ * A CSS `background-image` as Figma gradient layers, topmost first: `{ t: 'L' | 'R', m, st }`
+ * with `m` Figma's gradientTransform (layer space to gradient space) and `st` the stops. `none`
+ * is an empty list; a form the sheet can't draw (conic, sized circles, images) is undefined.
+ */
+export function gradients(text) {
+  if (!text || text === 'none') return []
+  const layers = []
+  for (const layer of splitTop(text)) {
+    const m = /^(linear|radial)-gradient\((.*)\)$/s.exec(layer)
+    if (!m) return undefined
+    const args = splitTop(m[2])
+    if (m[1] === 'linear') {
+      const deg = /^(-?[\d.]+)deg$/.exec(args[0])
+      const angle = deg ? Number(deg[1]) : SIDES[args[0]]
+      const st = stops(angle === undefined ? args : args.slice(1))
+      if (!st) return undefined
+      const a = ((angle ?? 180) * Math.PI) / 180
+      const [s, c] = [Math.sin(a), Math.cos(a)]
+      // Along the gradient line (sin a, -cos a) from the centre, as CSS measures it.
+      layers.push({
+        t: 'L',
+        m: [
+          [round4(s), round4(-c), round4(0.5 - 0.5 * s + 0.5 * c)],
+          [round4(c), round4(s), round4(0.5 - 0.5 * c - 0.5 * s)],
+        ],
+        st,
+      })
+    } else {
+      const shape = /^([\d.]+)% ([\d.]+)% at (-?[\d.]+)% (-?[\d.]+)%$/.exec(args[0])
+      const st = shape && stops(args.slice(1))
+      if (!st) return undefined
+      const [rx, ry, cx, cy] = shape.slice(1).map(v => Number(v) / 100)
+      layers.push({
+        t: 'R',
+        m: [
+          [round4(1 / (2 * rx)), 0, round4(0.5 - cx / (2 * rx))],
+          [0, round4(1 / (2 * ry)), round4(0.5 - cy / (2 * ry))],
+        ],
+        st,
+      })
+    }
+  }
+  return layers
+}
+
+/** A press transform: `translateY(1px)` as `{ ty: 1 }`, `scale(0.97)` as `{ sc: 0.97 }`. */
+export function press(text) {
+  if (!text || text === 'none') return {}
+  const out = {}
+  for (const op of splitTop(text, ' ')) {
+    const m = /^(translateY|scale)\((-?[\d.]+)(px)?\)$/.exec(op)
+    if (!m) continue
+    if (m[1] === 'translateY') out.ty = Number(m[2])
+    else out.sc = Number(m[2])
+  }
+  return out
 }
 
 /** The theme and mode a look names (`aqua/blue/dark`). */
@@ -162,9 +296,27 @@ function button(table, cell, id, look) {
       f: rgba(r['slot:loading-foreground']),
       abs: true,
     })
+  // The highlight panel (button.css ::after): under the label, inset from the sides, top 42%.
+  const highlight = gradients(r['slot:highlight'])
+  if (highlight?.length)
+    children.unshift({
+      shape: 'box',
+      lay: 'abs',
+      abs: true,
+      under: true,
+      pin: iconOnly
+        ? { top: 1, inset: [0, 0], hp: 0.52 }
+        : { top: 2, inset: [0.09, (radius ?? 0) * 0.75], hp: 0.42 },
+      r: iconOnly ? undefined : Math.max((radius ?? 0) - 2, 2),
+      rr: iconOnly ? [radius ?? 0, radius ?? 0, (height ?? 0) / 2, (height ?? 0) / 2] : undefined,
+      g: highlight,
+      o: num(r['slot:highlight-opacity']),
+    })
   return {
     shape: 'box',
     lay: tile ? 'col' : 'row',
+    g: gradients(r['property:background-image'] ?? r['slot:gloss']),
+    ...press(r['property:transform']),
     h: tile ? undefined : height,
     minH: tile ? px(r['property:min-height']) : undefined,
     w: iconOnly ? (px(r['property:width']) ?? height) : tile ? 96 : undefined,
@@ -311,6 +463,9 @@ function text(look, c, part = {}, inherit = {}, { size = 13, wt = 'Regular' } = 
     font: fontFor(look),
     wt: weight(part['property:font-weight'] ?? inherit['property:font-weight'], wt),
     u: (part['property:text-decoration-line'] ?? part['property:text-decoration']) === 'underline',
+    st:
+      (part['property:text-decoration-line'] ?? inherit['property:text-decoration-line']) ===
+      'line-through',
     o: num(part['property:opacity']),
   }
 }
@@ -341,7 +496,22 @@ function ringOf(table, cell, id, look, part) {
     px(p['property:outline-width']) ??
     px(tokenIn(table, '--a63-control-focus-ring-width', look)) ??
     2
-  return { c: rgba(color), w: width }
+  const offset = px(p['property:outline-offset'])
+  return { c: rgba(color), w: width, ...(offset ? { o: offset } : {}) }
+}
+
+/** Per-side border colours (logical, LTR) as one stroke with the hidden sides at width 0. */
+function borders(part = {}) {
+  const sides = ['block-start', 'inline-end', 'block-end', 'inline-start'].map(side =>
+    rgba(part[`property:border-${side}-color`])
+  )
+  if (sides.every(c => !c)) return {}
+  const w = px(part['property:border-width']) ?? 1
+  const shown = sides.map(c => Boolean(c && c[3] > 0))
+  const color = sides.find((c, i) => shown[i]) ?? sides.find(Boolean)
+  return shown.every(Boolean)
+    ? { s: color, sw: w, sb: undefined }
+    : { s: color, sb: shown.map(on => (on ? w : 0)) }
 }
 
 /** A box from a part's fill, border, radius, padding and opacity. */
@@ -634,6 +804,7 @@ function progress(table, cell, id, look) {
             h,
             r: px(t['property:border-radius']),
             f: rgba(cell.indicator?.['property:background-color']),
+            g: gradients(cell.indicator?.['property:background-image']),
           },
         ],
       },
@@ -835,6 +1006,7 @@ function tabs(table, cell, id, look) {
       selected && !underline
         ? (rgba(ind['property:background-color']) ?? rgba(t['property:background-color']))
         : rgba(t['property:background-color']),
+    g: gradients(t['property:background-image']),
     ring: ringOf(table, cell, id, look, 'tab'),
     k: [text(look, 'Overview', t, {}, { wt: 'Medium' })],
   })
@@ -856,6 +1028,7 @@ function tabs(table, cell, id, look) {
   const other = {
     ...tab,
     f: rgba(rest['property:background-color']),
+    g: gradients(rest['property:background-image']),
     ring: undefined,
     o: undefined,
     k: [text(look, 'Activity', rest, {}, { wt: 'Medium' })],
@@ -876,6 +1049,694 @@ function toggle(table, cell, id, look) {
     ring: ringOf(table, cell, id, look, 'root'),
     k: [text(look, 'Bold', r, {}, { wt: 'Medium' })],
   })
+}
+
+// ------------------------------------------------- drawers for the #733 and #736 recipes
+
+/** A colour for a photo where a drawer shows an image (the cells have no picture). */
+const PHOTO = [0.62, 0.68, 0.76, 1]
+/** A dark picture behind controls that sit over media. */
+const MEDIA = [0.16, 0.19, 0.24, 1]
+
+/** A state that renders nothing (closed): a dashed outline the size of the component. */
+const absent = (look, w, h) => ({
+  shape: 'box',
+  lay: 'abs',
+  w,
+  h,
+  r: 8,
+  s: ink(look),
+  dash: true,
+  o: 0.35,
+})
+
+/** A box at opacity 0 (entering or leaving): kept, inside a dashed outline that shows where. */
+const veiled = (look, box) =>
+  box.o === 0 ? { shape: 'box', lay: 'row', s: ink(look), dash: true, sw: 1, k: [box] } : box
+
+/** A placeholder for a button another component composes (Button has its own sheet). */
+const slotButton = (look, label) => ({
+  shape: 'box',
+  lay: 'row',
+  h: 32,
+  px: 12,
+  r: 8,
+  s: ink(look),
+  dash: true,
+  o: 0.5,
+  k: [text(look, label, {}, {}, { wt: 'Medium' })],
+})
+
+const icon = (size, color, extra = {}) => ({
+  shape: 'icon',
+  w: size,
+  h: size,
+  s: rgba(color),
+  ...extra,
+})
+
+/** Dialog and AlertDialog: the panel over its backdrop. */
+function overlay(table, cell, id, look, { alert = false } = {}) {
+  const r = cell.root ?? {}
+  const h = cell.header ?? {}
+  const f = cell.footer ?? {}
+  const W = px(r['property:max-width']) ?? 512
+  if (stateOf(id) === 'closed') return absent(look, W + 48, 160)
+  const pad = px(h['property:padding-inline-start']) ?? px(h['property:padding-inline']) ?? 20
+  const head = []
+  if (alert) {
+    const m = cell.media ?? {}
+    head.push(
+      surface(m, {
+        w: px(m['property:width']),
+        h: px(m['property:height']),
+        px: 0,
+        py: 0,
+        k: [icon(px(cell['media-glyph']?.['property:width']) ?? 24, m['property:color'])],
+      })
+    )
+  }
+  head.push(
+    text(look, alert ? 'Delete this project?' : 'Edit profile', cell.title, r, { wt: 'SemiBold' }),
+    text(
+      look,
+      alert ? 'The project and its files are removed.' : 'Changes save when you press Save.',
+      cell.description,
+      r
+    )
+  )
+  const kids = [
+    {
+      shape: 'box',
+      lay: 'col',
+      ca: 'MIN',
+      w: W,
+      px: pad,
+      pt: px(h['property:padding-top']),
+      pb: px(h['property:padding-bottom']),
+      gap: px(h['property:gap']),
+      k: head,
+    },
+  ]
+  if (cell.panel)
+    kids.push({
+      shape: 'box',
+      lay: 'col',
+      ca: 'MIN',
+      w: W,
+      px: px(cell.panel['property:padding']),
+      py: px(cell.panel['property:padding']),
+      k: [text(look, 'The dialog’s content.', {}, r)],
+    })
+  const top = px(f['property:border-top-width'])
+  kids.push({
+    shape: 'box',
+    lay: 'row',
+    al: 'MAX',
+    w: W,
+    gap: px(f['property:gap']),
+    px: px(f['property:padding-inline']),
+    pt: px(f['property:padding-top']),
+    pb: px(f['property:padding-bottom']),
+    f: rgba(f['property:background-color']),
+    s: top ? rgba(f['property:border-top-color']) : undefined,
+    sb: top ? [top, 0, 0, 0] : undefined,
+    k: [slotButton(look, 'Cancel'), slotButton(look, alert ? 'Delete' : 'Save')],
+  })
+  if (cell['close-button']) {
+    const c = cell['close-button']
+    const size = px(r['slot:close-size']) ?? 28
+    kids.push(
+      surface(c, {
+        abs: true,
+        x: W - 12 - size,
+        y: 12,
+        w: size,
+        h: size,
+        px: 0,
+        py: 0,
+        s: undefined,
+        ring: ringOf(table, cell, id, look, 'close-button'),
+        k: [icon(px(cell['close-button-glyph']?.['property:width']) ?? 16, c['property:color'])],
+      })
+    )
+  }
+  const panel = {
+    ...surface(r),
+    lay: 'col',
+    ca: 'MIN',
+    w: W,
+    px: 0,
+    py: 0,
+    gap: 0,
+    clip: true,
+    k: kids,
+  }
+  const b = cell.backdrop ?? {}
+  return veiled(look, {
+    shape: 'box',
+    lay: 'row',
+    px: 24,
+    py: 24,
+    r: 8,
+    f: rgba(b['property:background-color']),
+    o: num(b['property:opacity']) ?? panel.o,
+    k: [panel],
+  })
+}
+
+/** Input, Textarea and SearchField (Input's cells with a search icon and a clear button). */
+function textField(table, cell, id, look, { multi = false, search = false } = {}) {
+  const c = cell.control ?? {}
+  const value = text(
+    look,
+    multi ? 'A note that runs\nover two lines' : search ? 'design tokens' : 'Value',
+    c
+  )
+  const muted =
+    cell.addon?.['property:color'] ?? cell.text?.['property:color'] ?? c['property:color']
+  const k = search
+    ? [{ shape: 'box', lay: 'row', gap: 8, k: [icon(16, muted), value] }, icon(16, muted)]
+    : [value]
+  return {
+    ...surface(c),
+    ...borders(c),
+    lay: multi ? 'col' : 'row',
+    al: search ? 'SPACE_BETWEEN' : 'MIN',
+    ca: multi ? 'MIN' : 'CENTER',
+    w: 240,
+    h: px(c['property:height']),
+    minH: px(c['slot:min-height']),
+    px: px(c['property:padding-inline']),
+    py: px(c['property:padding-block']),
+    gap: undefined,
+    ring: ringOf(table, cell, id, look, 'control'),
+    k,
+  }
+}
+
+function toggleGroup(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const rest = cellIn(table, id.replace(/[^/]+$/, 'rest'), look)
+  const item = (part = {}, label, extra = {}) => ({
+    ...surface(part),
+    h: 32,
+    px: 12,
+    py: 0,
+    s: rgba(part['property:border-color']),
+    sw: px(part['property:border-width']) ?? 1,
+    r: Math.min(px(part['property:border-radius']) ?? 0, 16),
+    g: gradients(part['property:background-image']),
+    k: [text(look, label, part, {}, { wt: 'Medium' })],
+    ...extra,
+  })
+  return {
+    ...surface(r),
+    s: undefined,
+    gap: px(r['property:gap']) ?? 0,
+    clip: id.startsWith('segmented/'),
+    k: [
+      item(cell.item, 'Bold', { ring: ringOf(table, cell, id, look, 'item') }),
+      item(rest.item, 'Italic'),
+      item(rest.item, 'Underline'),
+    ],
+  }
+}
+
+function carousel(table, cell, id, look) {
+  const state = stateOf(id)
+  const [, tone, orientation] = id.split('/')
+  const vertical = orientation === 'vertical'
+  const other = cellIn(table, id.replace(/[^/]+$/, state === 'current' ? 'rest' : 'current'), look)
+  const nav = which => {
+    const p = cell[which] ?? {}
+    return surface(p, {
+      w: px(p['property:width']),
+      h: px(p['property:height']),
+      px: 0,
+      py: 0,
+      g: gradients(p['property:background-image']),
+      ring: ringOf(table, cell, id, look, which),
+      k: [icon(16, p['property:color'])],
+    })
+  }
+  const dot = cell.dot ?? {}
+  const mark = (m = {}) => {
+    const w = px(m['property:width']) ?? 8
+    const h = px(m['property:height']) ?? 8
+    return {
+      shape: 'box',
+      lay: 'row',
+      w: px(dot['property:width']) ?? 24,
+      h: px(dot['property:height']) ?? 24,
+      k: [
+        {
+          shape: 'box',
+          lay: 'abs',
+          w,
+          h,
+          r: Math.min(px(m['property:border-radius']) ?? 0, Math.min(w, h) / 2),
+          f: rgba(m['property:background-color']),
+        },
+      ],
+    }
+  }
+  const [current, rest] = state === 'current' ? [cell.mark, other.mark] : [other.mark, cell.mark]
+  const kids = [
+    nav('previous'),
+    {
+      shape: 'box',
+      lay: vertical ? 'col' : 'row',
+      px: px(cell.dots?.['property:padding-inline']),
+      py: px(cell.dots?.['property:padding-block']),
+      k: [mark(current), mark(rest), mark(rest), mark(rest)],
+    },
+    nav('next'),
+  ]
+  if (state === 'cursor-active' && cell.cursor) {
+    const c = cell.cursor
+    kids.push(
+      surface(c, {
+        w: px(c['property:width']),
+        h: px(c['property:height']),
+        px: 0,
+        py: 0,
+        k: [icon(16, c['property:color'])],
+      })
+    )
+  }
+  const onMedia = tone === 'on-media'
+  return {
+    shape: 'box',
+    lay: vertical ? 'col' : 'row',
+    gap: 8,
+    px: onMedia ? 12 : 0,
+    py: onMedia ? 12 : 0,
+    r: onMedia ? 12 : undefined,
+    f: onMedia ? MEDIA : undefined,
+    k: kids,
+  }
+}
+
+function avatar(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const S = px(r['property:width']) ?? 32
+  const size = v => (/%$/.test(String(v)) ? (S * parseFloat(v)) / 100 : (px(v) ?? 0))
+  const R = Math.min(size(r['property:border-radius']), S / 2)
+  const state = stateOf(id)
+  const f = cell.fallback ?? {}
+  const e = cell.edge ?? {}
+  const kids =
+    state === 'loading' || state === 'loaded' ? [] : [text(look, 'AZ', f, {}, { wt: 'Medium' })]
+  if (state === 'rest' && cell.badge) {
+    const b = cell.badge
+    const bw = px(b['property:width']) ?? 10
+    kids.push({
+      shape: 'box',
+      lay: 'abs',
+      abs: true,
+      x: S - bw,
+      y: S - bw,
+      w: bw,
+      h: px(b['property:height']) ?? bw,
+      r: /%$/.test(String(b['property:border-radius'])) ? bw / 2 : px(b['property:border-radius']),
+      f: rgba(b['property:background-color']),
+    })
+  }
+  const face = {
+    shape: 'box',
+    lay: 'row',
+    w: S,
+    h: S,
+    r: R,
+    f: state === 'loaded' ? PHOTO : rgba(f['property:background-color']),
+    g: state === 'loaded' ? undefined : gradients(f['property:background-image']),
+    s: rgba(e['property:border-color']),
+    sw: px(e['property:border-width']) ?? 1,
+    k: kids,
+  }
+  const gap = px(r['property:outline-width'])
+  if (gap) face.ring = { c: rgba(r['property:outline-color']), w: gap }
+  const ring = cell.ring
+  if (!ring?.['property:inset']) return face
+  const out = S - 2 * (px(ring['property:inset']) ?? 0)
+  const fill = rgba(ring['property:background-color'])
+  return {
+    shape: 'box',
+    lay: 'row',
+    w: out,
+    h: out,
+    r: R === S / 2 ? out / 2 : R + (out - S) / 2,
+    f: fill,
+    s: fill ? undefined : ink(look),
+    dash: !fill,
+    k: [face],
+  }
+}
+
+function item(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const [, , , mediaVariant, , hue, groupVariant] = id.split('/')
+  const m = cell.media ?? {}
+  const glyph = cell.glyph?.['property:color'] ?? cell.meta?.['property:color']
+  let media
+  if (hue && hue !== '-')
+    media = surface(
+      {},
+      { w: 40, h: 40, r: 8, f: rgba(m['slot:media-fill']), k: [icon(20, m['slot:media-ink'])] }
+    )
+  else if (mediaVariant === 'image') {
+    const h = px(m['property:height']) ?? 40
+    media = {
+      shape: 'box',
+      lay: 'abs',
+      w: h * (num(m['property:aspect-ratio']) ?? 1),
+      h,
+      r: px(m['property:border-radius']),
+      f: PHOTO,
+    }
+  } else if (mediaVariant === 'icon')
+    media = surface(m, {
+      w: 32,
+      h: 32,
+      r: 8,
+      k: [icon(px(cell['media-glyph']?.['property:width']) ?? 16, glyph)],
+    })
+  else media = icon(20, glyph)
+  const box = {
+    ...surface(r),
+    lay: 'row',
+    al: 'MIN',
+    w: 320,
+    ring: ringOf(table, cell, id, look, 'root'),
+    k: [
+      media,
+      {
+        shape: 'box',
+        lay: 'col',
+        ca: 'MIN',
+        gap: px(cell.content?.['property:gap']),
+        k: [
+          text(look, 'Item title', cell.title, r, { wt: 'Medium' }),
+          text(look, 'A line of detail', cell.description, r),
+        ],
+      },
+    ],
+  }
+  return groupVariant === 'inset' ? surface(cell.group, { px: 4, py: 4, k: [box] }) : box
+}
+
+function card(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const W = 280
+  const pad = px(r['property:padding']) ?? 0
+  const inner = W - 2 * pad
+  const overlayCard = id.startsWith('overlay/')
+  const block = (part = {}, k, extra = {}) => ({
+    shape: 'box',
+    lay: 'col',
+    ca: 'MIN',
+    w: inner,
+    gap: px(part['property:gap']),
+    px: px(part['property:padding']),
+    py: px(part['property:padding']),
+    k,
+    ...extra,
+  })
+  const title = text(look, 'Card title', cell.title, r, { wt: 'Bold' })
+  const m = cell.media ?? {}
+  const media = {
+    shape: 'box',
+    lay: 'col',
+    al: 'MAX',
+    ca: 'MIN',
+    w: inner,
+    h: overlayCard ? 200 : 120,
+    r: px(m['property:border-radius']),
+    f: rgba(m['property:background-color']),
+    clip: true,
+    k: [],
+  }
+  if (overlayCard) {
+    const bottom = cell['media-overlay-bottom'] ?? {}
+    Object.assign(media, {
+      g: gradients(cell['media-overlay-scrim']?.['property:background-image']),
+      px: px(bottom['property:padding']),
+      py: px(bottom['property:padding']),
+      k: [title],
+    })
+  }
+  const f = cell.footer ?? {}
+  const kids = [
+    block(cell.header, [text(look, 'Label', cell.label, r)]),
+    media,
+    block(cell.content, [
+      ...(overlayCard ? [] : [title]),
+      text(look, 'Two lines of supporting text.', cell.description, r),
+    ]),
+    block(f, [text(look, 'Read more', cell.link, r, { wt: 'Medium' })], {
+      lay: 'row',
+      px: px(f['property:padding-inline']),
+      pt: px(f['property:padding-block-start']),
+      pb: px(f['property:padding-block-end']),
+      py: undefined,
+    }),
+  ]
+  if (cell.wash?.['property:background-color'])
+    kids.push({
+      shape: 'box',
+      lay: 'abs',
+      abs: true,
+      under: true,
+      pin: { top: 0, inset: [0, 0], hp: 1 },
+      r: px(cell.wash['property:border-radius']),
+      f: rgba(cell.wash['property:background-color']),
+      o: num(cell.wash['property:opacity']),
+    })
+  if (has(id, 'cursor-active') && cell['cursor-label']) {
+    const c = cell['cursor-label']
+    kids.push(
+      surface(c, {
+        abs: true,
+        k: [
+          icon(px(cell['cursor-label-glyph']?.['property:width']) ?? 12, c['property:color']),
+          text(look, 'Open', c),
+        ],
+      })
+    )
+  }
+  return {
+    ...surface(r),
+    lay: 'col',
+    ca: 'MIN',
+    w: W,
+    px: pad,
+    py: pad,
+    gap: 0,
+    ring: ringOf(table, cell, id, look, 'root'),
+    k: kids,
+  }
+}
+
+function calendar(table, cell, id, look) {
+  const r = cell.root ?? {}
+  const size = px(r['slot:cell-size']) ?? 36
+  const rest = cellIn(table, 'rest', look)
+  const day = (c, n) => {
+    const b = c['day-button'] ?? {}
+    const dot = c['today-dot']?.['property:background-color']
+    const k = [text(look, n, { ...c.day, ...b }, r)]
+    if (dot)
+      k.push({
+        shape: 'box',
+        lay: 'abs',
+        abs: true,
+        x: size / 2 - 2,
+        y: size - 8,
+        w: 4,
+        h: 4,
+        r: 2,
+        f: rgba(dot),
+      })
+    return {
+      ...surface(b),
+      w: size,
+      h: size,
+      px: 0,
+      py: 0,
+      s: undefined,
+      ring: ringOf(table, c, id, look, 'day-button'),
+      k,
+    }
+  }
+  const nb = cell['nav-button'] ?? {}
+  const nav = () =>
+    surface(nb, {
+      w: 28,
+      h: 28,
+      px: 0,
+      py: 0,
+      ring: ringOf(table, cell, id, look, 'nav-button'),
+      k: [icon(px(cell.chevron?.['property:width']) ?? 16, nb['property:color'])],
+    })
+  const cellBox = k => ({ shape: 'box', lay: 'row', w: size, h: size, k: [k] })
+  return {
+    shape: 'box',
+    lay: 'col',
+    gap: 4,
+    k: [
+      {
+        shape: 'box',
+        lay: 'row',
+        al: 'SPACE_BETWEEN',
+        w: 3 * size,
+        k: [nav(), text(look, 'Dec 2026', cell['caption-label'], r), nav()],
+      },
+      {
+        shape: 'box',
+        lay: 'row',
+        k: ['Mo', 'Tu', 'We'].map(d => cellBox(text(look, d, cell.weekday, r))),
+      },
+      { shape: 'box', lay: 'row', k: [day(rest, '8'), day(cell, '9'), day(rest, '10')] },
+    ],
+  }
+}
+
+function dropdownMenu(table, cell, id, look) {
+  const state = stateOf(id)
+  const r = cell.root ?? {}
+  const W = 200
+  if (state === 'closed') return absent(look, W, 140)
+  const pad = px(r['property:padding']) ?? 4
+  const inner = W - 2 * pad
+  const rest = cellIn(table, id.replace(/[^/]+$/, 'rest'), look)
+  const row = (c, label, { check, sub, shortcut } = {}) => {
+    const it = c.item ?? {}
+    const lead =
+      check === undefined
+        ? icon(16, c.glyph?.['property:color'])
+        : icon(16, c['item-indicator']?.['property:color'], { o: check ? undefined : 0 })
+    const end = shortcut
+      ? text(look, shortcut, c.shortcut, it)
+      : sub
+        ? icon(16, c['sub-icon']?.['property:color'])
+        : undefined
+    return {
+      ...surface(it),
+      al: 'SPACE_BETWEEN',
+      w: inner,
+      minH: px(it['property:min-height']),
+      k: [
+        {
+          shape: 'box',
+          lay: 'row',
+          gap: px(it['property:gap']),
+          k: [lead, text(look, label, it, r)],
+        },
+        ...(end ? [end] : []),
+      ],
+    }
+  }
+  const named = {
+    unchecked: ['Show grid', { check: false }],
+    checked: ['Show grid', { check: true }],
+    destructive: ['Delete', {}],
+    'submenu-open': ['Share', { sub: true }],
+  }
+  const [label, opts] = named[state] ?? ['Duplicate', { shortcut: '⌘D' }]
+  const l = cell.label ?? {}
+  const sep = cell.separator ?? {}
+  return {
+    ...surface(r),
+    lay: 'col',
+    ca: 'MIN',
+    w: W,
+    k: [
+      {
+        shape: 'box',
+        lay: 'row',
+        px: px(l['property:padding-inline']),
+        py: px(l['property:padding-block']),
+        k: [text(look, l['property:text-transform'] === 'uppercase' ? 'EDIT' : 'Edit', l, r)],
+      },
+      row(cell, label, opts),
+      row(rest, 'Copy', { shortcut: '⌘C' }),
+      {
+        shape: 'box',
+        lay: 'abs',
+        w: inner - 2 * (px(sep['property:margin-inline']) ?? 0),
+        h: px(sep['property:height']) ?? 1,
+        f: rgba(sep['property:background-color']),
+      },
+      row(rest, 'Archive'),
+    ],
+  }
+}
+
+function toaster(table, cell, id, look) {
+  const t = cell.toast ?? {}
+  const [variant, tone] = id.split('/')
+  const inverse = variant === 'inverse'
+  const fg = {
+    'property:color': t['slot:foreground'],
+    'property:font-size': t['property:font-size'],
+  }
+  const kids = []
+  if (tone === 'loading')
+    kids.push({ shape: 'spinner', w: 16, h: 16, f: rgba(t['slot:foreground']) })
+  else if (tone !== 'neutral') kids.push(icon(16, cell.icon?.['property:color']))
+  kids.push({
+    shape: 'box',
+    lay: 'col',
+    ca: 'MIN',
+    gap: 2,
+    k: inverse
+      ? [text(look, 'Link copied', fg, {}, { wt: 'Medium' })]
+      : [
+          text(look, 'Draft saved', fg, {}, { wt: 'Medium' }),
+          text(look, 'Find it in Drafts.', cell.description, fg),
+        ],
+  })
+  if (!inverse) {
+    const c = cell.cancel ?? {}
+    kids.push(
+      surface(
+        {
+          'property:background-color': c['property:background-color'],
+          'property:border-radius': cell.action?.['property:border-radius'],
+        },
+        { h: 28, px: 10, s: undefined, k: [text(look, 'Undo', c, fg, { wt: 'Medium' })] }
+      )
+    )
+    const x = cell['close-button'] ?? {}
+    kids.push(
+      surface(x, {
+        abs: true,
+        x: -6,
+        y: -6,
+        w: 20,
+        h: 20,
+        r: 10,
+        px: 0,
+        py: 0,
+        k: [icon(12, x['property:color'])],
+      })
+    )
+  }
+  return {
+    shape: 'box',
+    lay: 'row',
+    al: 'MIN',
+    gap: px(t['property:gap']) ?? 12,
+    px: px(t['property:padding-inline']) ?? 16,
+    py: px(t['property:padding-block']) ?? 12,
+    w: inverse ? undefined : 320,
+    r: px(t['slot:radius']),
+    f: rgba(t['slot:background']),
+    s: rgba(t['slot:border']),
+    sw: px(t['property:border-width']) ?? 1,
+    k: kids,
+  }
 }
 
 const DRAWERS = {
@@ -902,6 +1763,19 @@ const DRAWERS = {
   'tab-bar': tabBar,
   tabs,
   toggle,
+  dialog: (table, cell, id, look) => overlay(table, cell, id, look),
+  'alert-dialog': (table, cell, id, look) => overlay(table, cell, id, look, { alert: true }),
+  textarea: (table, cell, id, look) => textField(table, cell, id, look, { multi: true }),
+  input: textField,
+  'search-field': (table, cell, id, look) => textField(table, cell, id, look, { search: true }),
+  'toggle-group': toggleGroup,
+  carousel,
+  avatar,
+  item,
+  card,
+  calendar,
+  'dropdown-menu': dropdownMenu,
+  toaster,
 }
 
 // ---------------------------------------------------------------- sheet
@@ -944,7 +1818,7 @@ export function buildSheet(name, { stamp = sourceStamp(), pageColors = {} } = {}
   return {
     component: name,
     stamp,
-    source: `packages/design/generated/${name}.cells.json`,
+    source: `packages/design/generated/${tableOf(name)}.cells.json`,
     axes: rows[0].split('/').length,
     rows,
     cols,
