@@ -1,0 +1,75 @@
+/*
+ * ChatComposer structure, on the InputGroup chrome (border, recessed field shadow, focus-within
+ * ring), only reshaped: a textarea that starts at one line and grows to a cap before it scrolls,
+ * laid out on a grid with the attach slot, the field and the actions as areas. Inline is one pill
+ * row (attach, field, actions); once the text wraps (data-multiline) and in the stacked layout,
+ * the field spans the top row and the attach slot and actions sit in a row under it. The recipe
+ * (the spacing, the group's radius, the footnote's type and the empty send button's look) is
+ * design data in packages/design/components/chat-composer/recipe.json; `pnpm generate:design`
+ * writes chat-composer.css from the two. Edit structure here and values there; never edit
+ * chat-composer.css.
+ */
+
+.a63-ChatComposer {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.a63-ChatComposer .a63-ChatComposer-group {
+  --field-radius: var(--chat-composer-group-radius);
+
+  display: grid;
+  grid-template-areas:
+    'field field field'
+    'attach . actions';
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.a63-ChatComposer[data-layout='inline']:not([data-multiline]) .a63-ChatComposer-group {
+  grid-template-areas: 'attach field actions';
+}
+
+.a63-ChatComposer .a63-ChatComposer-group .a63-ChatComposer-field {
+  grid-area: field;
+  min-height: calc(1lh + 2 * var(--a63-space-1_5));
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.a63-ChatComposer .a63-ChatComposer-attach {
+  grid-area: attach;
+}
+
+.a63-ChatComposer .a63-ChatComposer-actions {
+  grid-area: actions;
+  justify-self: end;
+}
+
+.a63-ChatComposer-attach,
+.a63-ChatComposer-actions {
+  display: flex;
+  align-items: center;
+}
+
+.a63-ChatComposer-footnote {
+  margin: 0;
+  text-align: center;
+}
+
+/*
+ * An empty composer's send button: the recipe's neutral fill, foreground and fade on the Button.
+ * A disabled composer keeps the generic disabled look.
+ */
+.a63-ChatComposer:not([data-disabled]) .a63-ChatComposer-submit:disabled {
+  --button-background: var(--chat-composer-submit-empty-background);
+  --button-border-color: transparent;
+  --button-foreground: var(--chat-composer-submit-empty-foreground);
+
+  opacity: var(--chat-composer-submit-empty-opacity);
+}
+
+/* @recipe: the generated recipe rules go here. */

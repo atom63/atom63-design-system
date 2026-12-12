@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-typing-indicator",
+  "description": "How a ChatTypingIndicator looks: three dots in the secondary text colour, a tight step apart, on a row one section step tall. The MARKER archetype: each dot is a circle the size of the item step, resting at 0.35 opacity between beats. The web renderer prints it as the rules of chat-typing-indicator.css; chat-typing-indicator.native.css holds the row, the visually hidden label, the dots' fill in the text colour, the dots' beat (each fades and rises in turn over --duration-1500), its reduced-motion rest and the forced-colors fill.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The indicator: the dot size, a tight step between dots, one section step tall, in secondary text.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "dot-size": {
+          "var": "--a63-space-2"
+        }
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "min-block-size": {
+          "var": "--a63-space-6"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A dot: a circle of the dot size, resting faint between beats.",
+      "part": "dot",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "ref": "chat-typing-indicator.dot-size"
+        },
+        "block-size": {
+          "ref": "chat-typing-indicator.dot-size"
+        },
+        "border-radius": {
+          "var": "--radius-full"
+        },
+        "opacity": 0.35
+      }
+    }
+  ]
+}

@@ -15,7 +15,7 @@ export const chatStepsSlots = [
   'chat-step-icon',
   'chat-step-description',
 ] as const
-export const chatStepsStates = ['closed', 'open'] as const
+export const chatStepsStates = ['closed', 'hover', 'open', 'focus-visible'] as const
 export const chatStepsVisualArchetypes = ['surface'] as const satisfies readonly VisualArchetypeId[]
 
 export type ChatStepStatus = (typeof chatStepsStatuses)[number]

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-suggestions",
+  "description": "How ChatSuggestions looks: a row of prompts, each an outline round small Button, that wraps with the item step between pills. The ACTION archetype: Button's recipe draws each pill and its hover, focus and disabled looks; this recipe only spaces the row. The web renderer prints it as the rules of chat-suggestions.css; chat-suggestions.native.css holds the wrapping row.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The row: the item step between pills, across and down.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+/*
+ * ChatConversation structure: the layout of the surface and its viewport, the jump button's
+ * centring and its transitions. The recipe (the content's padding, the jump button's offset and
+ * how it shows while the reader follows and once they scroll up) is design data in
+ * packages/design/components/chat-conversation/recipe.json; `pnpm generate:design` writes
+ * chat-conversation.css from the two. Edit structure here and values there; never edit
+ * chat-conversation.css. The viewport fills the height the parent gives. The jump button enters
+ * with a fade and a rise of one 4px step and leaves with a shorter fade, both on the standard
+ * curve; with reduced motion it only appears and disappears.
+ */
+
+.a63-ChatConversation {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.a63-ChatConversation-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.a63-ChatConversation-jump {
+  position: absolute;
+  inset-inline: 0;
+  inline-size: fit-content;
+  margin-inline: auto;
+  transition:
+    opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+    translate var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+    visibility 0s;
+}
+
+.a63-ChatConversation[data-state='following'] .a63-ChatConversation-jump {
+  transition:
+    opacity var(--a63-motion-duration-fast) var(--a63-motion-ease-standard),
+    translate var(--a63-motion-duration-fast) var(--a63-motion-ease-standard),
+    visibility 0s var(--a63-motion-duration-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-ChatConversation-jump,
+  .a63-ChatConversation[data-state='following'] .a63-ChatConversation-jump {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
