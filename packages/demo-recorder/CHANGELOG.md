@@ -1,5 +1,11 @@
 # @atom63/demo-recorder
 
+## 0.1.0-beta.4
+
+### Patch Changes
+
+- [#734](https://github.com/atom63/atom63-design-system/pull/734) [`07a42d9`](https://github.com/atom63/atom63-design-system/commit/07a42d9f58379df68084db4eca4a0ad252c39a78) Thanks [@atom63](https://github.com/atom63)! - `click` and `reveal` no longer wheel for seconds before clicking a control near the bottom of a short panel. The edge margin now follows the viewport's height (a sixth of it, at most 150px), and `reveal` stops as soon as a wheel moves nothing, as on a page or panel that cannot scroll.
+
 ## 0.1.0-beta.3
 
 ### Patch Changes
