@@ -145,7 +145,46 @@
     "open": {
       "description": "A click, a tap, Enter, Space or an arrow key on the trigger opens the list on the current value; Escape or a click outside closes it.",
       "states": ["closed", "open", "focus-visible"],
-      "outcomes": ["activation-reveals-available-options"]
+      "outcomes": ["activation-reveals-available-options"],
+      "transitions": [
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["closed"],
+          "blockedBy": ["disabled"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        },
+        {
+          "on": {
+            "key": "ArrowDown",
+            "part": "root"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        },
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "outside"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change"
+        }
+      ]
     },
     "choose": {
       "description": "Choosing an option makes it the value once, closes the list and shows it in the trigger.",
@@ -155,6 +194,28 @@
         "choosing-an-option-updates-the-value-once",
         "exposes-selected-value",
         "preserves-single-selection-semantics"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "item"
+          },
+          "from": ["open"],
+          "blockedBy": ["disabled-item"],
+          "to": "closed",
+          "emits": "value-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "item"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "value-change",
+          "focus": "origin"
+        }
       ]
     },
     "disable": {

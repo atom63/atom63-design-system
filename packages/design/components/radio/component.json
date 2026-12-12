@@ -53,6 +53,47 @@
         "exactly-one-option-may-be-selected",
         "activation-moves-selection-to-the-chosen-option",
         "preserves-single-selection-semantics"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["unchecked"],
+          "blockedBy": ["disabled"],
+          "to": "checked",
+          "emits": "value-change"
+        },
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["checked"],
+          "to": "checked"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "root"
+          },
+          "from": ["unchecked"],
+          "to": "checked",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "ArrowDown",
+            "part": "group"
+          },
+          "from": ["unchecked"],
+          "blockedBy": ["disabled"],
+          "to": "checked",
+          "emits": "value-change",
+          "focus": {
+            "part": "root"
+          }
+        }
       ]
     },
     "disable": {
