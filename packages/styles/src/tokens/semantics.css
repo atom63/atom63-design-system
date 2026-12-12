@@ -15,6 +15,8 @@
   /* source: src/tokens/semantics.resolver.json#/sets/base */
   :root {
     --a63-surface-tint: 0%;
+    /* Status tint: how much of a status colour a status surface lays over its fill, such as a success or error toast over the overlay fill. The same in every mode; mix it with the status colour, as color-mix(in oklab, var(--a63-status-danger) var(--a63-status-tint), var(--a63-surface-overlay)). */
+    --a63-status-tint: 10%;
     /* Scrim — the modal/drawer/sheet backdrop veil behind overlays. */
     --a63-scrim: color-mix(in oklch, black 40%, transparent);
     /* A vertical fade to dark under text laid over a photo, such as a title at the foot of a hero image. */

@@ -61,8 +61,8 @@
   ],
   "summary": {
     "sourceFiles": 56,
-    "declarations": 2731,
-    "uniqueCssVariables": 1316,
+    "declarations": 2732,
+    "uniqueCssVariables": 1317,
     "publicCssVariables": 176
   },
   "publicTier": {
@@ -16248,6 +16248,18 @@
       "tier": "internal",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-success-400", "--color-success-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-status-tint",
+      "cssVar": "--a63-status-tint",
+      "type": "dimension",
+      "value": "10%",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/styles/src/tokens/semantics.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
     },
     {
       "name": "a63-status-warning",
