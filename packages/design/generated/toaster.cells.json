@@ -7,7 +7,11 @@
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
     "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
     "--a63-overlay-border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
+    "--a63-overlay-gloss": ["none","none","linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)","linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)","none","none","none","none","none","none"],
+    "--a63-overlay-inner-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
     "--a63-overlay-radius": null,
+    "--a63-overlay-shadow": ["0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","inset 0px 1px 0px 0px oklch(1 0 none / 0.6), 0px 12px 32px -8px oklch(0 0 none / 0.3), 0px 2px 8px -3px oklch(0 0 none / 0.16)","inset 0px 1px 0px 0px oklch(1 0 none / 0.6), 0px 12px 32px -8px oklch(0 0 none / 0.3), 0px 2px 8px -3px oklch(0 0 none / 0.16)","0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 3px 3px 0px 0px oklch(0 0 none / 0.3)","inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 3px 3px 0px 0px oklch(0 0 none / 0.3)","inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.3), 0px 0px 20px -4px oklch(0.5081 0.1951 259.18 / 0.4)","inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.3), 0px 0px 20px -4px oklch(0.5081 0.1951 259.18 / 0.4)"],
+    "--a63-overlay-texture-image": ["none","none","repeating-linear-gradient(to bottom, oklch(1 0 none / 0.1) 0px, oklch(1 0 none / 0.1) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 2px)","repeating-linear-gradient(to bottom, oklch(1 0 none / 0.1) 0px, oklch(1 0 none / 0.1) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 2px)","none","none","none","none","repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)","repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)"],
     "--a63-space-2": "8px",
     "--a63-space-4": "16px",
     "--a63-status-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)"],
@@ -27,6 +31,7 @@
     "default/neutral/rest": {
       "toast": {
         "property:border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
+        "property:box-shadow": ["0px 0px 0px 0px oklch(0 0 none / 0), 0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0), 0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 1px 0px 0px oklch(1 0 none / 0.6), 0px 12px 32px -8px oklch(0 0 none / 0.3), 0px 2px 8px -3px oklch(0 0 none / 0.16)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 1px 0px 0px oklch(1 0 none / 0.6), 0px 12px 32px -8px oklch(0 0 none / 0.3), 0px 2px 8px -3px oklch(0 0 none / 0.16)","0px 0px 0px 0px oklch(0 0 none / 0), 0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0), 0px 8px 24px -6px oklch(0 0 none / 0.22), 0px 2px 6px -2px oklch(0 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0), inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 3px 3px 0px 0px oklch(0 0 none / 0.3)","0px 0px 0px 0px oklch(0 0 none / 0), inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 3px 3px 0px 0px oklch(0 0 none / 0.3)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.3), 0px 0px 20px -4px oklch(0.5081 0.1951 259.18 / 0.4)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.3), 0px 0px 20px -4px oklch(0.5081 0.1951 259.18 / 0.4)"],
         "slot:background": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)"],
         "slot:border": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
         "slot:foreground": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
@@ -54,6 +59,7 @@
     "inverse/neutral/rest": {
       "toast": {
         "property:border-width": null,
+        "property:box-shadow": null,
         "property:font-size": "13px",
         "property:gap": "8px",
         "property:padding-block": "8px",
@@ -115,19 +121,14 @@
   },
   "unevaluable": {
     "toast property:backdrop-filter": "--a63-overlay-backdrop is set only in native CSS",
-    "toast property:background-blend-mode": "a list",
-    "toast property:background-image": "a list",
+    "toast property:background-blend-mode": "--a63-overlay-texture-blend is set only in native CSS",
+    "toast property:background-image": "a list that is neither shadows nor gradients",
     "toast property:border-style": "$type strokeStyle",
-    "toast property:box-shadow": "a list",
     "toast property:font-family": "$type fontFamily",
     "token --a63-font-app": "$type fontFamily",
     "token --a63-overlay-backdrop": "--a63-overlay-backdrop is set only in native CSS",
     "token --a63-overlay-border-style": "$type strokeStyle",
-    "token --a63-overlay-gloss": "--a63-overlay-gloss is set only in native CSS",
-    "token --a63-overlay-inner-shadow": "a shadow",
-    "token --a63-overlay-shadow": "a list",
     "token --a63-overlay-texture-blend": "--a63-overlay-texture-blend is set only in native CSS",
-    "token --a63-overlay-texture-image": "--a63-overlay-texture-image is set only in native CSS",
     "token --font-family-sans": "$type fontFamily"
   }
 }

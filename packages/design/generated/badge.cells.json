@@ -54,6 +54,7 @@
     "--a63-control-min-target": "24px",
     "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)"],
+    "--a63-marker-shadow": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 0px 1px 0px 0px oklch(1 0 none / 0.5), 0px 1px 2px -1px oklch(0 0 none / 0.15)","inset 0px 1px 0px 0px oklch(1 0 none / 0.5), 0px 1px 2px -1px oklch(0 0 none / 0.15)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.2), 1px 1px 0px 0px oklch(0 0 none / 0.15)","inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.2), 1px 1px 0px 0px oklch(0 0 none / 0.15)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"],
     "--a63-status-info-subtle": ["oklch(0.5189 0.1599 261.83 / 0.14)","oklch(0.634 0.1686 261.7 / 0.14)","oklch(0.5189 0.1599 261.83 / 0.14)","oklch(0.634 0.1686 261.7 / 0.14)","oklch(0.5189 0.1599 261.83 / 0.14)","oklch(0.634 0.1686 261.7 / 0.14)","oklch(0.5189 0.1599 261.83 / 0.14)","oklch(0.634 0.1686 261.7 / 0.14)","oklch(0.5189 0.1599 261.83 / 0.14)","oklch(0.634 0.1686 261.7 / 0.14)"],
     "--a63-status-info-subtle-foreground": ["oklch(0.3926 0.1436 261.9)","oklch(0.8002 0.1034 252.54)","oklch(0.3926 0.1436 261.9)","oklch(0.8002 0.1034 252.54)","oklch(0.3926 0.1436 261.9)","oklch(0.8002 0.1034 252.54)","oklch(0.3926 0.1436 261.9)","oklch(0.8002 0.1034 252.54)","oklch(0.3926 0.1436 261.9)","oklch(0.8002 0.1034 252.54)"],
     "--a63-status-success-subtle": ["oklch(0.5835 0.1396 156.73 / 0.14)","oklch(0.704 0.1553 158.82 / 0.14)","oklch(0.5835 0.1396 156.73 / 0.14)","oklch(0.704 0.1553 158.82 / 0.14)","oklch(0.5835 0.1396 156.73 / 0.14)","oklch(0.704 0.1553 158.82 / 0.14)","oklch(0.5835 0.1396 156.73 / 0.14)","oklch(0.704 0.1553 158.82 / 0.14)","oklch(0.5835 0.1396 156.73 / 0.14)","oklch(0.704 0.1553 158.82 / 0.14)"],
@@ -73,6 +74,7 @@
         "property:background-color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.9731 0 none)","oklch(0.2878 0.0273 259.18)"],
         "property:border-color": "oklch(0 0 none / 0)",
         "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "property:box-shadow": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 0px 1px 0px 0px oklch(1 0 none / 0.5), 0px 1px 2px -1px oklch(0 0 none / 0.15)","inset 0px 1px 0px 0px oklch(1 0 none / 0.5), 0px 1px 2px -1px oklch(0 0 none / 0.15)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.2), 1px 1px 0px 0px oklch(0 0 none / 0.15)","inset 1px 1px 0px 0px oklch(1 0 none / 0.5), inset -1px -1px 0px 0px oklch(0 0 none / 0.2), 1px 1px 0px 0px oklch(0 0 none / 0.15)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"],
         "property:color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.4552 0.1561 259.18)","oklch(0.7821 0.1176 246.45)"],
         "property:font-size": "12px",
         "property:font-weight": "500",
@@ -827,10 +829,8 @@
     }
   },
   "unevaluable": {
-    "root property:box-shadow": "a shadow",
     "root property:font-family": "$type fontFamily",
     "root property:outline": "a seq",
-    "token --a63-control-font-family": "$type fontFamily",
-    "token --a63-marker-shadow": "a shadow"
+    "token --a63-control-font-family": "$type fontFamily"
   }
 }

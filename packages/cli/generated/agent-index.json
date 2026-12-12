@@ -20773,19 +20773,19 @@
      "value": "none"
     },
     {
-     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "repeating-linear-gradient( to bottom, color-mix(in oklch, white 10%, transparent) 0px, color-mix(in oklch, white 10%, transparent) 1px, transparent 1px, transparent 2px )"
-    },
-    {
      "scope": "[data-a63-theme='aqua']",
      "value": "repeating-linear-gradient( to bottom, color-mix(in oklch, white 10%, transparent) 0px, color-mix(in oklch, white 10%, transparent) 1px, transparent 1px, transparent 2px )"
     },
     {
-     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
-     "value": "var(--a63-surface-texture-image)"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "repeating-linear-gradient( to bottom, color-mix(in oklch, white 10%, transparent) 0px, color-mix(in oklch, white 10%, transparent) 1px, transparent 1px, transparent 2px )"
     },
     {
      "scope": "[data-a63-theme='terminal']",
+     "value": "var(--a63-surface-texture-image)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
      "value": "var(--a63-surface-texture-image)"
     },
     {
@@ -21184,15 +21184,11 @@
      "value": "linear-gradient( 180deg, color-mix(in oklch, white 8%, transparent) 0%, color-mix(in oklch, white 2%, transparent) 48%, color-mix(in oklch, black 14%, transparent) 100% ), linear-gradient( 180deg, color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%, var(--a63-surface-muted) 100% )"
     },
     {
-     "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
-     "value": "none"
-    },
-    {
      "scope": "[data-a63-theme='modern']",
      "value": "none"
     },
     {
-     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
      "value": "none"
     },
     {
@@ -21200,11 +21196,15 @@
      "value": "none"
     },
     {
-     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
+     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
      "value": "none"
     },
     {
      "scope": "[data-a63-theme='terminal']",
+     "value": "none"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
      "value": "none"
     },
     {
@@ -21479,12 +21479,12 @@
    "type": "string",
    "values": [
     {
-     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "var( --a63-if-light, linear-gradient( 180deg, color-mix(in oklch, white 28%, transparent) 0%, color-mix(in oklch, white 10%, transparent) 42%, color-mix(in oklch, black 10%, transparent) 58%, color-mix(in oklch, white 4%, transparent) 100% ) ) var( --a63-if-dark, linear-gradient( 180deg, color-mix(in oklch, white 18%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 40%, color-mix(in oklch, black 18%, transparent) 100% ) )"
-    },
-    {
      "scope": "[data-a63-theme='aqua']",
      "value": "linear-gradient( 180deg, color-mix(in oklch, white 28%, transparent) 0%, color-mix(in oklch, white 10%, transparent) 42%, color-mix(in oklch, black 10%, transparent) 58%, color-mix(in oklch, white 4%, transparent) 100% )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, linear-gradient( 180deg, color-mix(in oklch, white 28%, transparent) 0%, color-mix(in oklch, white 10%, transparent) 42%, color-mix(in oklch, black 10%, transparent) 58%, color-mix(in oklch, white 4%, transparent) 100% ) ) var( --a63-if-dark, linear-gradient( 180deg, color-mix(in oklch, white 18%, transparent) 0%, color-mix(in oklch, white 4%, transparent) 40%, color-mix(in oklch, black 18%, transparent) 100% ) )"
     },
     {
      "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
@@ -25466,27 +25466,27 @@
      "value": "none"
     },
     {
-     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 12%, transparent) )"
-    },
-    {
      "scope": "[data-a63-theme='aqua']",
      "value": "linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 12%, transparent) )"
     },
     {
-     "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
-     "value": "linear-gradient( 135deg, color-mix(in oklch, var(--a63-border-subtle) 50%, transparent), color-mix(in oklch, var(--a63-border-subtle) 90%, transparent) )"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 12%, transparent) )"
     },
     {
      "scope": "[data-a63-theme='modern']",
      "value": "linear-gradient( 135deg, color-mix(in oklch, var(--a63-border-subtle) 50%, transparent), color-mix(in oklch, var(--a63-border-subtle) 90%, transparent) )"
     },
     {
-     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
-     "value": "linear-gradient( 180deg, color-mix(in oklch, var(--a63-action-primary) 30%, transparent), color-mix(in oklch, var(--a63-action-primary) 10%, transparent) )"
+     "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
+     "value": "linear-gradient( 135deg, color-mix(in oklch, var(--a63-border-subtle) 50%, transparent), color-mix(in oklch, var(--a63-border-subtle) 90%, transparent) )"
     },
     {
      "scope": "[data-a63-theme='terminal']",
+     "value": "linear-gradient( 180deg, color-mix(in oklch, var(--a63-action-primary) 30%, transparent), color-mix(in oklch, var(--a63-action-primary) 10%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
      "value": "linear-gradient( 180deg, color-mix(in oklch, var(--a63-action-primary) 30%, transparent), color-mix(in oklch, var(--a63-action-primary) 10%, transparent) )"
     },
     {

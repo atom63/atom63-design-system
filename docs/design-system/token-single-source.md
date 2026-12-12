@@ -117,7 +117,7 @@ hand-written CSS. The rule that keeps them from becoming black boxes:
   reason. A check fails when a native file declares a value that is not listed, so a new
   hand-written value needs a reviewed entry.
 
-### Gradients and transforms as tokens (ADR 0010, 2026-12-11)
+### Gradients, transforms and shadows as tokens (ADR 0010, 2026-12-11)
 
 Under ADR 0010 the look of a control is the design point of view, so a gloss, a highlight and a
 press transform are design decisions, and a renderer that is not a browser must be able to read
@@ -134,8 +134,15 @@ them from the source. Two types make that possible without a stand-in `$value`:
 `packages/design/lib/evaluate.mjs` evaluates both, so the derivation table and the golden cells
 hold their values in every look and the browser checks compare them with what Chromium computes.
 The control's gloss, highlight and press transform (`--a63-control-gloss`, `-highlight`,
-`-press-transform` and their action readers) moved first; the other image layers in
-`native-values.json` (surface, overlay, menu, segment and choice gloss) follow the same way.
+`-press-transform` and their action readers) moved first. The other image layers followed on
+2026-12-12: the surface, overlay, menu, segment and choice gloss, the widget rim and the surface
+and overlay textures are `gradient` tokens, a repeating or stacked gradient keeping its full form
+in the derive tree (`$value` holds the front layer's stops), and aqua's overlay highlight is a
+`color` token like the surface's. Only their `none` defaults stay native, where a colour slot has no
+`none`. Shadows were DTCG tokens already; the evaluator now computes them too, so they are golden
+values like the rest. What stays CSS-native is what no renderer type holds yet: `backdrop-filter`
+values, blend-mode keywords, `env()` and viewport units, an `em` size and the `initial` radius
+reset.
 
 ## Themes in Figma and iOS (B7b, decided 2026-09-24)
 
