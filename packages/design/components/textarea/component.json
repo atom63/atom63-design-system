@@ -45,7 +45,19 @@
     "edit": {
       "description": "Typing, pasting and deleting change the multi-line value while it is enabled; focus shows where the caret is.",
       "states": ["rest", "hover", "focus-visible"],
-      "outcomes": ["multi-line-value-remains-editable", "focus-is-visible", "exposes-value"]
+      "outcomes": ["multi-line-value-remains-editable", "focus-is-visible", "exposes-value"],
+      "transitions": [
+        {
+          "on": {
+            "key": "Enter",
+            "part": "control"
+          },
+          "from": ["rest", "invalid"],
+          "blockedBy": ["disabled"],
+          "emits": "value-change",
+          "focus": "stays"
+        }
+      ]
     },
     "validate": {
       "description": "An invalid value is drawn and announced as invalid.",

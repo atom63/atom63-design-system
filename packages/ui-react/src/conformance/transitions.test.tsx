@@ -25,6 +25,7 @@ import {
   AlertDialogTrigger,
 } from '../components/alert-dialog'
 import { Button } from '../components/button'
+import { Input } from '../components/input'
 import { Dialog, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '../components/dialog'
 import {
   DropdownMenu,
@@ -39,7 +40,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Slider } from '../components/slider'
 import { Switch } from '../components/switch'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '../components/tabs'
+import { Textarea } from '../components/textarea'
 import { Toggle } from '../components/toggle'
+import { ToggleGroup, ToggleGroupItem } from '../components/toggle-group'
 
 // Every browser reads focus()'s preventScroll option, and Base UI returns focus after an outside
 // press only where it does; jsdom ignores the option, so read it here as a browser would.
@@ -49,7 +52,7 @@ HTMLElement.prototype.focus = function focus(options?: FocusOptions) {
   nativeFocus.call(this, options)
 }
 
-type Input = { key: string; part?: string } | { press: string }
+type Input = { key: string; part?: string } | { text: string; part?: string } | { press: string }
 type Emit = 'action' | 'open-change' | 'value-change'
 type Transition = {
   on: Input
@@ -449,6 +452,72 @@ fixtures['dropdown-menu'] = async (state, user) => {
   }
 }
 
+/** A text field (Input, Textarea): its value changes under the keys, its state does not. */
+const textField =
+  (
+    draw: (props: {
+      disabled: boolean
+      invalid: boolean
+      emitted: ReturnType<typeof vi.fn>
+    }) => ReactElement
+  ) =>
+  async (state: string): Promise<Rendered> => {
+    const emitted = vi.fn()
+    render(draw({ disabled: state === 'disabled', invalid: state === 'invalid', emitted }))
+    const control = screen.getByRole('textbox')
+    return {
+      emitted,
+      part: lookUp({ control: () => control }, 'text field'),
+      state: () => state,
+    }
+  }
+fixtures.input = textField(({ disabled, invalid, emitted }) => (
+  <Input
+    aria-invalid={invalid || undefined}
+    aria-label="Name"
+    defaultValue="Ada"
+    disabled={disabled}
+    onChange={emitted}
+  />
+))
+fixtures.textarea = textField(({ disabled, invalid, emitted }) => (
+  <Textarea
+    aria-invalid={invalid || undefined}
+    aria-label="Notes"
+    defaultValue="Ada"
+    disabled={disabled}
+    onChange={emitted}
+  />
+))
+fixtures['toggle-group'] = async state => {
+  const emitted = vi.fn()
+  render(
+    <ToggleGroup
+      aria-label="Alignment"
+      defaultValue={state === 'selected' ? ['center'] : []}
+      onValueChange={emitted}
+    >
+      <ToggleGroupItem aria-label="Start" value="start">
+        S
+      </ToggleGroupItem>
+      <ToggleGroupItem aria-label="Center" disabled={state === 'disabled'} value="center">
+        C
+      </ToggleGroupItem>
+    </ToggleGroup>
+  )
+  const first = screen.getByRole('button', { name: 'Start' })
+  const item = screen.getByRole('button', { name: 'Center' })
+  return {
+    emitted,
+    // The input aims at the second item; the group's arrow key starts on the first.
+    part: lookUp({ item: () => item, root: () => first }, 'toggle group'),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return item.getAttribute('aria-pressed') === 'true' ? 'selected' : 'rest'
+    },
+  }
+}
+
 const baseState = (name: string): string => {
   const spec = specs[name] as unknown as { states: { precedence: string[] } }
   return spec.states.precedence.at(-1) ?? 'rest'
@@ -470,7 +539,8 @@ const fire = async (user: ReturnType<typeof userEvent.setup>, rendered: Rendered
   if ('press' in input) await user.click(rendered.part(input.press))
   else {
     if (input.part) act(() => rendered.part(input.part as string).focus())
-    await user.keyboard(input.key === ' ' ? ' ' : `{${input.key}}`)
+    if ('text' in input) await user.keyboard(input.text)
+    else await user.keyboard(input.key === ' ' ? ' ' : `{${input.key}}`)
   }
   await settle()
 }

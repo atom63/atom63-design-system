@@ -57,7 +57,19 @@
     "edit": {
       "description": "Typing, pasting and deleting change the single-line value while it is enabled; focus shows where the caret is.",
       "states": ["rest", "hover", "focus-visible"],
-      "outcomes": ["value-remains-editable-when-enabled", "focus-is-visible", "exposes-value"]
+      "outcomes": ["value-remains-editable-when-enabled", "focus-is-visible", "exposes-value"],
+      "transitions": [
+        {
+          "on": {
+            "text": "a",
+            "part": "control"
+          },
+          "from": ["rest", "invalid"],
+          "blockedBy": ["disabled"],
+          "emits": "value-change",
+          "focus": "stays"
+        }
+      ]
     },
     "validate": {
       "description": "An invalid value is drawn and announced as invalid.",
