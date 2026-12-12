@@ -1392,7 +1392,7 @@ export const chatComposerContract: {
     defaultLayout: "inline";
     layouts: readonly ["inline", "stacked"];
     slots: readonly ["chat-composer", "chat-composer-field", "chat-composer-attach", "chat-composer-actions", "chat-composer-submit", "chat-composer-footnote"];
-    states: readonly ["rest", "focus-visible", "disabled", "streaming"];
+    states: readonly ["rest", "multiline", "focus-visible", "disabled", "streaming"];
     visualArchetypes: readonly ["field"];
 };
 
@@ -1412,7 +1412,7 @@ export const chatComposerSlots: readonly ["chat-composer", "chat-composer-field"
 export type ChatComposerState = (typeof chatComposerStates)[number];
 
 // @public (undocumented)
-export const chatComposerStates: readonly ["rest", "focus-visible", "disabled", "streaming"];
+export const chatComposerStates: readonly ["rest", "multiline", "focus-visible", "disabled", "streaming"];
 
 // @public (undocumented)
 export type ChatComposerStatus = (typeof chatComposerStatuses)[number];
@@ -1533,7 +1533,7 @@ export interface ChatStepsContract {
 export const chatStepsContract: {
     statuses: readonly ["pending", "running", "complete", "error"];
     slots: readonly ["chat-steps", "chat-steps-trigger", "chat-steps-content", "chat-step", "chat-step-icon", "chat-step-description"];
-    states: readonly ["closed", "open"];
+    states: readonly ["closed", "hover", "open", "focus-visible"];
     visualArchetypes: readonly ["surface"];
 };
 
@@ -1547,7 +1547,7 @@ export const chatStepsSlots: readonly ["chat-steps", "chat-steps-trigger", "chat
 export type ChatStepsState = (typeof chatStepsStates)[number];
 
 // @public (undocumented)
-export const chatStepsStates: readonly ["closed", "open"];
+export const chatStepsStates: readonly ["closed", "hover", "open", "focus-visible"];
 
 // @public (undocumented)
 export const chatStepsStatuses: readonly ["pending", "running", "complete", "error"];
@@ -2295,7 +2295,7 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["trigger-exposes-expanded-state", "trigger-is-associated-with-disclosed-content", "disabled-trigger-exposes-disabled-state"];
     readonly motion: {
         readonly kind: "panel-reveal";
-        readonly durationToken: "0.2s";
+        readonly durationToken: "motion-disclosure";
         readonly easing: "control-feedback-ease";
         readonly direction: "down";
         readonly reducedMotion: "static";
@@ -2470,7 +2470,7 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["announces-loading", "exposes-retry-action", "announces-exhausted"];
     readonly motion: {
         readonly kind: "spinner";
-        readonly durationToken: "0.8s";
+        readonly durationToken: "motion-spinner";
         readonly easing: "linear";
         readonly direction: "none";
         readonly reducedMotion: "static";

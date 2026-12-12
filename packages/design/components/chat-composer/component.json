@@ -7,6 +7,10 @@
       "role": "The composer: one inline row, or a block once the text breaks a line.",
       "presence": "always"
     },
+    "group": {
+      "role": "The InputGroup that draws the field's chrome (border, recessed shadow, focus ring) and lays out the field, the attach control and the actions.",
+      "presence": "always"
+    },
     "field": {
       "role": "The text field, named, that grows with its content.",
       "presence": "always"
@@ -29,12 +33,16 @@
     }
   },
   "states": {
-    "precedence": ["disabled", "streaming", "focus-visible", "rest"],
+    "precedence": ["disabled", "streaming", "focus-visible", "multiline", "rest"],
     "values": {
       "rest": {
         "description": "The composer waiting for a prompt; send is enabled only once there is text.",
         "drawn": "base",
         "required": true
+      },
+      "multiline": {
+        "description": "The inline composer's text has wrapped onto a second line, so it draws as the stacked block: the field on top, the attach control and actions under it, in the large radius.",
+        "drawn": "recipe"
       },
       "focus-visible": {
         "description": "The field has keyboard focus, shown by the focus ring.",

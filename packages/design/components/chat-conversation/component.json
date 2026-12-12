@@ -36,7 +36,7 @@
       },
       "reduced-motion": {
         "description": "Under reduced motion the jump is instant and the button appears without a transition.",
-        "drawn": "recipe",
+        "drawn": "structure",
         "required": true
       }
     }

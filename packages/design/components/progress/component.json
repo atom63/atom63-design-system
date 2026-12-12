@@ -131,7 +131,7 @@
       "description": "With no known amount, a bar sweeps across the track toward the inline end, again and again.",
       "states": ["indeterminate"],
       "duration": {
-        "ref": "duration.slower"
+        "ref": "a63.motion.progress.sweep.duration"
       },
       "easing": {
         "keyword": "linear"

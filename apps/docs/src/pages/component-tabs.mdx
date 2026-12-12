@@ -12,6 +12,8 @@ Use Tabs for peer panels inside one task or surface. Use navigation links when e
 
 Give each `TabsList` an accessible name with `aria-label` or `aria-labelledby`; otherwise assistive technology announces an unnamed tab list. Base UI supplies keyboard movement and tab-panel relationships, but it cannot infer the group's purpose.
 
+The arrow keys move focus between tabs and select the tab they land on (automatic activation), as the [APG Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) recommends when panels show at once. When a panel is slow or expensive to show, pass `activateOnFocus={false}` to `TabsList`: the arrow keys then only move focus, and Enter or Space selects.
+
 ## Variants
 
 | Variant | Intent |

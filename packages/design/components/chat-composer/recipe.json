@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-composer",
+  "description": "How a ChatComposer looks: the FIELD archetype, on the InputGroup chrome (its border, recessed field shadow and focus-within ring), only reshaped. The group pads its field, attach control and actions by an item step with a tight step between them, in the large radius as a block or the full radius as one inline row until the text wraps. The footnote reads in the secondary text at the extra-small control step. An empty composer's send button keeps the neutral action fill and its foreground, faded to 0.56 (the disabled action opacity's value, as in Button's recipe), so it reads as the send button waiting for text, where the generic disabled grey read as a dead control; a disabled composer keeps the generic disabled look. The web renderer prints it as the rules of chat-composer.css; chat-composer.native.css holds the grid of the group's areas, the field's height (one line and a small step above and below its text, growing to a cap) and how the slots reach the InputGroup and the send Button.",
+  "axes": ["layout"],
+  "rules": [
+    {
+      "description": "The composer: the item step between the group and the footnote, the group in the large radius, and the empty send button's neutral fill, foreground and fade.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "group-radius": {
+          "var": "--radius-2xl"
+        },
+        "submit-empty-background": {
+          "var": "--a63-action-neutral"
+        },
+        "submit-empty-foreground": {
+          "var": "--a63-action-neutral-foreground"
+        },
+        "submit-empty-opacity": 0.56
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "Inline: one pill row, in the full radius.",
+      "part": "root",
+      "when": {
+        "layout": "inline"
+      },
+      "slots": {
+        "group-radius": {
+          "var": "--radius-full"
+        }
+      }
+    },
+    {
+      "description": "Inline once the text wraps: the block again, in the large radius.",
+      "part": "root",
+      "when": {
+        "layout": "inline",
+        "state": "multiline"
+      },
+      "slots": {
+        "group-radius": {
+          "var": "--radius-2xl"
+        }
+      }
+    },
+    {
+      "description": "The group: an item step inside its edge, a tight step between the field, the attach control and the actions.",
+      "part": "group",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The field: an item step in from its sides.",
+      "part": "field",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The attach control: a tight step between its buttons.",
+      "part": "attach",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The actions: a tight step between them and the send button.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The footnote: the extra-small control step in the secondary text.",
+      "part": "footnote",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    }
+  ]
+}

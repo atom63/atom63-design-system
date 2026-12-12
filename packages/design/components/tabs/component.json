@@ -53,7 +53,7 @@
   },
   "behavior": {
     "select": {
-      "description": "Activating a tab, or an arrow key, selects it and shows its panel; the previous one hides.",
+      "description": "Activating a tab (a click, a tap, Enter or Space) selects it and shows its panel; the previous one hides. An arrow key moves focus to the next tab and selects it (automatic activation); a list set to manual activation only moves focus.",
       "states": ["rest", "hover", "focus-visible", "selected"],
       "outcomes": [
         "one-tab-is-selected-at-a-time",
@@ -61,6 +61,49 @@
         "selected-tab-remains-visually-distinguishable",
         "exposes-selected-state",
         "associates-selection-with-visible-content"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "tab"
+          },
+          "from": ["rest"],
+          "blockedBy": ["disabled"],
+          "to": "selected",
+          "emits": "value-change"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "tab"
+          },
+          "from": ["rest"],
+          "to": "selected",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "tab"
+          },
+          "from": ["rest"],
+          "to": "selected",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "ArrowRight",
+            "part": "list"
+          },
+          "from": ["rest"],
+          "to": "selected",
+          "emits": "value-change",
+          "focus": {
+            "part": "tab"
+          }
+        }
       ]
     },
     "name": {

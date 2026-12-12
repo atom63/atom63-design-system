@@ -62,12 +62,12 @@ describe('component contract docs', () => {
       id: 'tabs',
       knownGaps: [],
       name: 'Tabs',
-      options: [['activation', 'manual']],
+      options: [['activation', 'automatic']],
       source: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/',
     })
     expect(tabs?.axes.map(axis => axis.name)).not.toContain('accessibility')
     expect(componentContractMarkdown('tabs')).toContain(
-      '**Accessibility pattern:** [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) (activation: manual)'
+      '**Accessibility pattern:** [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) (activation: automatic)'
     )
     expect(componentContractMarkdown('select')).toContain(
       'Known gap (`combobox-active-descendant`)'

@@ -102,17 +102,66 @@
         "exposes-alert-dialog-title",
         "exposes-consequence-description",
         "identifies-cancel-and-confirm-actions"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        },
+        {
+          "on": {
+            "press": "backdrop"
+          },
+          "from": ["open"],
+          "to": "open"
+        }
       ]
     },
     "cancel": {
       "description": "Cancel or Escape closes it without the action.",
       "states": ["closed"],
-      "outcomes": ["cancel-dismisses-without-performing-the-action"]
+      "outcomes": ["cancel-dismisses-without-performing-the-action"],
+      "transitions": [
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "cancel"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        }
+      ]
     },
     "confirm": {
       "description": "Confirm performs the action once and closes it.",
       "states": ["closed"],
-      "outcomes": ["confirmation-performs-the-action-once-and-dismisses"]
+      "outcomes": ["confirmation-performs-the-action-once-and-dismisses"],
+      "transitions": [
+        {
+          "on": {
+            "press": "action"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "action",
+          "focus": "origin"
+        }
+      ]
     }
   },
   "outcomes": {

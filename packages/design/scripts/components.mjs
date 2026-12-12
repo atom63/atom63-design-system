@@ -224,6 +224,23 @@ export function componentProblems(
       if (!outcomes[outcome]) at(`behavior "${behavior}" names unknown outcome "${outcome}"`)
       proved.add(outcome)
     }
+    // Transitions: the behaviour as a state machine, over the spec's own states and parts.
+    for (const [i, transition] of (value.transitions ?? []).entries()) {
+      const where = `behavior "${behavior}" transition ${i}`
+      for (const state of [
+        ...(transition.from ?? []),
+        ...(transition.blockedBy ?? []),
+        ...asList(transition.to),
+      ])
+        if (!states[state]) at(`${where} names unknown state "${state}"`)
+      const named = [transition.on.part, transition.focus?.part].filter(Boolean)
+      if (transition.on.press && transition.on.press !== 'outside') named.push(transition.on.press)
+      for (const part of named)
+        if (!spec.anatomy[part]) at(`${where} names part "${part}", which has no role in anatomy`)
+      for (const state of transition.blockedBy ?? [])
+        if ((transition.from ?? []).includes(state))
+          at(`${where} both applies in and is blocked by "${state}"`)
+    }
   }
   for (const [outcome, value] of Object.entries(outcomes)) {
     if (!proved.has(outcome)) at(`outcome "${outcome}" belongs to no behavior`)

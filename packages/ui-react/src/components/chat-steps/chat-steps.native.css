@@ -1,0 +1,96 @@
+/*
+ * ChatSteps structure, on Collapsible: the layout of the group, the trigger and the list, the size
+ * and alignment of the status icons, the hairline's position and the visually hidden status text.
+ * The recipe (the icon size, the type steps, the trigger's padding, hover and focus ring, the
+ * list's and steps' spacing, the hairline's colour and each status's colours) is design data in
+ * packages/design/components/chat-steps/recipe.json; `pnpm generate:design` writes chat-steps.css
+ * from the two. Edit structure here and values there; never edit chat-steps.css.
+ */
+
+.a63-ChatSteps {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.a63-ChatSteps-trigger {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.a63-ChatSteps-icon,
+.a63-ChatSteps-trigger .a63-Collapsible-indicator {
+  display: inline-flex;
+  inline-size: var(--chat-steps-icon-size);
+  block-size: var(--chat-steps-icon-size);
+}
+
+.a63-ChatSteps-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-ChatSteps-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  list-style: none;
+}
+
+.a63-ChatStep {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* The hairline from one status icon to the next. */
+.a63-ChatStep:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--chat-steps-icon-size) + var(--a63-space-1)) calc(-1 * var(--a63-space-1));
+  inset-inline-start: calc(var(--chat-steps-icon-size) / 2);
+}
+
+.a63-ChatStep-icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--chat-steps-icon-size);
+  block-size: var(--chat-steps-icon-size);
+  margin-block-start: calc((1lh - var(--chat-steps-icon-size)) / 2);
+}
+
+.a63-ChatStep-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-ChatStep-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.a63-ChatStep-description {
+  overflow-wrap: anywhere;
+}
+
+.a63-ChatStep-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */

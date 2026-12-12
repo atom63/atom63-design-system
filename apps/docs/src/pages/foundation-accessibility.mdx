@@ -8,7 +8,7 @@ Atom63 aims for WCAG 2.2 level AA. The components handle the parts that are the 
 
 Interactive components are built on [Base UI](https://base-ui.com) primitives ([ADR 0001](/docs/adr-0001-base-ui-primitive-layer)), which follow the WAI-ARIA Authoring Practices. They render the native element where one exists (a `<button>`, an `<a>`, a `<label>`, a `<dialog>` role with a title) and implement the keyboard model of each pattern:
 
-- **Menus, selects, listboxes, tabs and radio groups** move focus with the arrow keys, jump with Home and End, and select with Enter or Space.
+- **Menus, selects, listboxes, tabs and radio groups** move focus with the arrow keys, jump with Home and End, and select with Enter or Space. Tabs and radio groups select as focus moves; a TabsList with `activateOnFocus={false}` waits for Enter or Space.
 - **Dialogs, drawers and popovers** move focus inside when they open, keep it there while modal, close on Escape, and return focus to the control that opened them.
 
 ### Focus

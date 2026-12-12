@@ -33,7 +33,7 @@
   width: 1rem;
   height: 1rem;
   transform-origin: center;
-  animation: a63-load-more-spin 0.8s linear infinite;
+  animation: a63-load-more-spin var(--a63-motion-spinner-duration) linear infinite;
 }
 
 .a63-LoadMoreTrigger-icon {

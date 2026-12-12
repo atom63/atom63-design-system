@@ -170,6 +170,26 @@
         "app-view": {
           "file": "packages/styles/src/recipe-cells/app-view.browser.test.ts",
           "name": "AppView golden cells match Chromium"
+        },
+        "chat-suggestions": {
+          "file": "packages/styles/src/recipe-cells/chat-suggestions.browser.test.ts",
+          "name": "ChatSuggestions golden cells match Chromium"
+        },
+        "chat-typing-indicator": {
+          "file": "packages/styles/src/recipe-cells/chat-typing-indicator.browser.test.ts",
+          "name": "ChatTypingIndicator golden cells match Chromium"
+        },
+        "chat-steps": {
+          "file": "packages/styles/src/recipe-cells/chat-steps.browser.test.ts",
+          "name": "ChatSteps golden cells match Chromium"
+        },
+        "chat-conversation": {
+          "file": "packages/styles/src/recipe-cells/chat-conversation.browser.test.ts",
+          "name": "ChatConversation golden cells match Chromium"
+        },
+        "chat-composer": {
+          "file": "packages/styles/src/recipe-cells/chat-composer.browser.test.ts",
+          "name": "ChatComposer golden cells match Chromium"
         }
       }
     },

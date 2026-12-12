@@ -17,7 +17,7 @@
       "chat-composer-submit",
       "chat-composer-footnote"
     ],
-    "states": ["rest", "focus-visible", "disabled", "streaming"],
+    "states": ["rest", "multiline", "focus-visible", "disabled", "streaming"],
     "visualArchetypes": ["field"]
   },
   "contract": {

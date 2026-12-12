@@ -1,0 +1,25 @@
+{
+  "$comment": "How the web renderer draws ChatSteps' recipe (packages/design/components/chat-steps/recipe.json): the root class, each part's selector (the icon, title, description and hairline inside a step, so a step's status goes on the step), the attribute of each axis, the selectors of each state (on the trigger), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write chat-steps.css.",
+  "recipe": "packages/design/components/chat-steps/recipe.json",
+  "native": "chat-steps.native.css",
+  "output": "chat-steps.css",
+  "root": ".a63-ChatSteps",
+  "slotPrefix": "--chat-steps-",
+  "parts": {
+    "root": "",
+    "trigger": " .a63-ChatSteps-trigger",
+    "content": " .a63-ChatSteps-list",
+    "step": " .a63-ChatStep",
+    "icon": { "in": "step", "selector": " .a63-ChatStep-icon" },
+    "title": { "in": "step", "selector": " .a63-ChatStep-title" },
+    "description": { "in": "step", "selector": " .a63-ChatStep-description" },
+    "connector": { "in": "step", "selector": ":not(:last-child)::after" }
+  },
+  "axes": {
+    "status": { "part": "step", "attribute": "data-status" }
+  },
+  "states": {
+    "hover": { "part": "trigger", "selectors": [":hover"] },
+    "focus-visible": { "part": "trigger", "selectors": [":focus-visible"] }
+  }
+}

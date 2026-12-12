@@ -1,0 +1,14 @@
+{
+  "$comment": "How the web renderer draws ChatTypingIndicator's recipe (packages/design/components/chat-typing-indicator/recipe.json): the root class, each part's selector and the custom-property prefix of the slots. `pnpm generate:design` reads it to write chat-typing-indicator.css.",
+  "recipe": "packages/design/components/chat-typing-indicator/recipe.json",
+  "native": "chat-typing-indicator.native.css",
+  "output": "chat-typing-indicator.css",
+  "root": ".a63-ChatTypingIndicator",
+  "slotPrefix": "--chat-typing-indicator-",
+  "parts": {
+    "root": "",
+    "dot": " .a63-ChatTypingIndicator-dot"
+  },
+  "axes": {},
+  "states": {}
+}
