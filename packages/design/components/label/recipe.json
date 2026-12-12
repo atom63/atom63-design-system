@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "label",
+  "description": "How Label looks: a form field's name in the control face at the md control size, medium weight, primary text, and dimmed beside a disabled control. label.native.css holds the layout and the context rules a parent sets (a disabled group, a field's invalid colour).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The label: its glyph gap, primary text in the control face at the md control size, medium weight, a tight 1.2 line.",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "font-weight": 500,
+        "line-height": 1.2
+      }
+    },
+    {
+      "description": "Beside a disabled control: half strength, and the pointer says it cannot act.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": 0.5
+      }
+    }
+  ]
+}

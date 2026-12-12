@@ -1,0 +1,80 @@
+/*
+ * PropertyRow structure: an inspector row as a one-column grid (the header, then the control),
+ * or two columns when horizontal; the label truncates and the control's pieces share its width.
+ * The recipe (the gaps, the type and colours per size, the header's height and the disabled
+ * look) is design data in packages/design/components/property-row/recipe.json;
+ * `pnpm generate:design` writes property-row.css from the two. Edit structure here and values
+ * there; never edit property-row.css. Logical directions only.
+ */
+
+.a63-PropertyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.a63-PropertyRow-header {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.a63-PropertyRow-label {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  font-size: inherit;
+}
+
+.a63-PropertyRow-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-PropertyRow-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.a63-PropertyRow-value {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.a63-PropertyRow-actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.a63-PropertyRow-control {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.a63-PropertyRow-control > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Horizontal: label, then the control, then value and actions, on one line. */
+.a63-PropertyRow[data-orientation='horizontal'] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+}
+
+.a63-PropertyRow[data-orientation='horizontal'] .a63-PropertyRow-control {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.a63-PropertyRow[data-orientation='horizontal'] .a63-PropertyRow-header {
+  grid-column: 1;
+  grid-row: 1;
+}

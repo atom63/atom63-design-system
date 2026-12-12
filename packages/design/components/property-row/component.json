@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "property-row",
+  "intent": "Lay out one setting in an inspector: its name, its current value and quick actions over the control that changes it, so a column of rows reads as one aligned list.",
+  "anatomy": {
+    "root": {
+      "role": "The row, a named group around one setting.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The line over the control holding the label, the value and the actions.",
+      "presence": "always"
+    },
+    "label": {
+      "role": "The setting's name, which labels the control when the row is given its id.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "A glyph before the label that marks the kind of setting.",
+      "presence": "optional"
+    },
+    "icon-glyph": {
+      "role": "The icon's drawing, the size of the label text.",
+      "presence": "optional"
+    },
+    "value": {
+      "role": "The current value as text, in tabular figures.",
+      "presence": "optional"
+    },
+    "actions": {
+      "role": "Quick actions on the setting (reset, keyframe), at the row's end.",
+      "presence": "optional"
+    },
+    "control": {
+      "role": "The control that changes the setting, as wide as the row allows.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "rest"],
+    "values": {
+      "rest": {
+        "description": "A setting that can be changed.",
+        "drawn": "base",
+        "required": true
+      },
+      "disabled": {
+        "description": "The setting cannot be changed now: its label and value go to the tertiary text.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "group": {
+      "description": "It groups a setting's name, value, actions and control, and names the control by the label.",
+      "states": ["rest", "disabled"],
+      "outcomes": ["is-a-named-group", "labels-its-control", "shows-actions-and-disabled"]
+    }
+  },
+  "outcomes": {
+    "is-a-named-group": {
+      "kind": "accessibility",
+      "description": "The row is a group named by its label, at the orientation and size asked for.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/property-row/property-row.test.tsx",
+          "name": "renders a named group with the default orientation and size"
+        }
+      ]
+    },
+    "labels-its-control": {
+      "kind": "accessibility",
+      "description": "The label is the control's name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/property-row/property-row.test.tsx",
+          "name": "labels its control with labelFor"
+        }
+      ]
+    },
+    "shows-actions-and-disabled": {
+      "kind": "shared",
+      "description": "The actions show at the row's end, and a disabled row says it is disabled.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/property-row/property-row.test.tsx",
+          "name": "renders actions and marks a disabled row"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

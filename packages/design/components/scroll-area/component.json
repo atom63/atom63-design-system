@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "scroll-area",
+  "intent": "Scroll content that overflows its box with thin scrollbars that stay out of the way until the area is hovered or scrolled, while the content keeps native scrolling and keyboard access.",
+  "anatomy": {
+    "root": {
+      "role": "The scroll container's box, which holds the geometry every part reads.",
+      "presence": "always"
+    },
+    "viewport": {
+      "role": "The scrollable element that holds the content and takes keyboard focus.",
+      "presence": "always"
+    },
+    "scrollbar": {
+      "role": "A thin track along one axis, over the content's edge.",
+      "presence": "state",
+      "states": ["hover", "scrolling"]
+    },
+    "thumb": {
+      "role": "The pill in a scrollbar that shows how much is in view and where.",
+      "presence": "state",
+      "states": ["hover", "scrolling"]
+    },
+    "corner": {
+      "role": "The square where a vertical and a horizontal scrollbar meet.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "scrolling", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "Nobody is pointing at or scrolling the area: its scrollbars are hidden.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over the area: its scrollbars show.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "scrolling": {
+        "description": "The area is scrolling: its scrollbars show.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "The viewport has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "scroll": {
+      "description": "It scrolls its content natively, by pointer, wheel and keyboard, and shows where the view is while it is used.",
+      "states": ["rest", "hover", "scrolling", "focus-visible"],
+      "outcomes": ["holds-the-content", "lays-out-scrollbars", "viewport-takes-attributes"]
+    }
+  },
+  "outcomes": {
+    "holds-the-content": {
+      "kind": "shared",
+      "description": "The content sits in the viewport, inside the area.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scroll-area/scroll-area.test.tsx",
+          "name": "renders the root + viewport slots and its children"
+        }
+      ]
+    },
+    "lays-out-scrollbars": {
+      "kind": "shared",
+      "description": "The scrollbar options (a gutter, showing on hover) reach the parts that draw them.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scroll-area/scroll-area.test.tsx",
+          "name": "surfaces scrollbar layout options"
+        }
+      ]
+    },
+    "viewport-takes-attributes": {
+      "kind": "accessibility",
+      "description": "A name, a role or a tab stop given for the scrollable region lands on the element that scrolls.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scroll-area/scroll-area.test.tsx",
+          "name": "forwards viewport attributes to the scrollable element"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "scrollbar-reveal": {
+      "description": "A scrollbar fades in quickly when the area is hovered or scrolled, and fades out after a pause once it is not.",
+      "states": ["hover", "scrolling"],
+      "duration": { "ref": "duration.fast" },
+      "easing": { "ref": "a63.control.feedback.ease" },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

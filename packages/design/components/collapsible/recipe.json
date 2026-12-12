@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "collapsible",
+  "description": "How Collapsible looks: a bare disclosure whose chrome is left to the caller. The trigger takes the pointer cursor (not-allowed while disabled) and the indicator is a control-sized icon box. collapsible.native.css holds the indicator turn, the panel height and fade animation and the reduced-motion state.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The trigger: it takes the pointer cursor.",
+      "part": "trigger",
+      "when": {},
+      "properties": {
+        "cursor": {
+          "keyword": "pointer"
+        }
+      }
+    },
+    {
+      "description": "The indicator: an icon box at the control icon size.",
+      "part": "indicator",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-control-icon-size-md"
+        },
+        "height": {
+          "var": "--a63-control-icon-size-md"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the trigger takes the not-allowed cursor.",
+      "part": "trigger",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        }
+      }
+    }
+  ]
+}

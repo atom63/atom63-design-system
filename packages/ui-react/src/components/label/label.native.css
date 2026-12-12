@@ -1,0 +1,32 @@
+/*
+ * Label structure: a form field label, a flex row its text and glyph sit in, not selectable.
+ * The recipe (its type, colour and the disabled look beside a disabled control) is design data
+ * in packages/design/components/label/recipe.json; `pnpm generate:design` writes label.css from
+ * the two. Edit structure here and values there; never edit label.css. The rules a parent or a
+ * preceding peer sets stay here.
+ */
+
+.a63-Label {
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Follow a preceding peer control's disabled state (prod peer-disabled). */
+.peer:disabled ~ .a63-Label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Dim + disable inside a disabled group (prod group-data-[disabled=true]). */
+[data-disabled]:not([data-disabled='false']) .a63-Label {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Field owns semantic invalid color; Label must not mask that inheritance. */
+[data-invalid]:not([data-invalid='false']) .a63-Label {
+  color: inherit;
+}

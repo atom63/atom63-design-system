@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "scroll-area",
+  "description": "How ScrollArea looks: a scroll container whose thin overlay scrollbars rest hidden and show while the area is hovered or scrolled, a pill thumb in the control border colour on a clear track, and the focus ring on the viewport. scroll-area.native.css holds the layout, the edge fades, the gutter, the reveal timing and the touch size.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The geometry: a 24px edge fade, a 10px gutter beside the content, an 8px scrollbar.",
+      "when": {},
+      "slots": {
+        "fade-size": {
+          "dim": [1.5, "rem"]
+        },
+        "gutter": {
+          "dim": [0.625, "rem"]
+        },
+        "scrollbar-size": {
+          "dim": [0.5, "rem"]
+        }
+      }
+    },
+    {
+      "description": "A scrollbar: 2px in from the edge, on a clear track, hidden at rest.",
+      "part": "scrollbar",
+      "when": {},
+      "properties": {
+        "margin": {
+          "dim": [0.125, "rem"]
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The thumb: a pill in the control border colour.",
+      "part": "thumb",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-pill",
+          "fallback": {
+            "dim": [9999, "px"]
+          }
+        },
+        "background-color": {
+          "var": "--a63-border-control"
+        }
+      }
+    },
+    {
+      "description": "The corner where two scrollbars meet: clear.",
+      "part": "corner",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "Hovered or scrolled: the scrollbar shows.",
+      "part": "scrollbar",
+      "when": {
+        "state": ["hover", "scrolling"]
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "The viewport with keyboard focus: the focus ring around it.",
+      "part": "viewport",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width",
+          "fallback": {
+            "dim": [2, "px"]
+          }
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        }
+      }
+    }
+  ]
+}

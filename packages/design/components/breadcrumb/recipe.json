@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "breadcrumb",
+  "description": "How Breadcrumb looks: a trail of secondary text in the control face at the sm control size, links that come to the primary text under a hovering pointer and ring on keyboard focus, the current page in the primary text, and small chevron separators. breadcrumb.native.css holds the layout, the hit target, the visually hidden label and the mirrored chevron under right-to-left.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The trail: secondary text in the control face at the sm control size, 6px between items across, 4px between wrapped lines.",
+      "part": "list",
+      "when": {},
+      "properties": {
+        "column-gap": {
+          "var": "--a63-space-1_5"
+        },
+        "row-gap": {
+          "var": "--a63-space-1"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "An item: one unit between its link and what follows it.",
+      "part": "item",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The current page: the primary text, regular weight.",
+      "part": "page",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-weight": 400
+      }
+    },
+    {
+      "description": "The chevron between items: the sm control icon.",
+      "part": "separator-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-control-icon-size-sm"
+        },
+        "height": {
+          "var": "--a63-control-icon-size-sm"
+        }
+      }
+    },
+    {
+      "description": "The collapsed items: a 20px box around the md control icon.",
+      "part": "ellipsis",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-space-5"
+        },
+        "height": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "part": "ellipsis-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-control-icon-size-md"
+        },
+        "height": {
+          "var": "--a63-control-icon-size-md"
+        }
+      }
+    },
+    {
+      "description": "A link under a hovering pointer: the primary text.",
+      "part": "link",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A link with keyboard focus: the focus ring around it, on a small corner.",
+      "part": "link",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-sm",
+          "fallback": {
+            "dim": [0.25, "rem"]
+          }
+        },
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    }
+  ]
+}

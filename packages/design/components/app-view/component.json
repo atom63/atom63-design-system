@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "app-view",
+  "intent": "Frame a full-window app view: the bars, the side columns and the one main region that scrolls, set apart as cards in a padded window or by hairlines edge to edge, and fitted to a phone.",
+  "anatomy": {
+    "root": {
+      "role": "The frame, as tall as the viewport, on the page surface.",
+      "presence": "always"
+    },
+    "top-bar": {
+      "role": "The bar across the top that holds the view's title and its main actions.",
+      "presence": "optional"
+    },
+    "body": {
+      "role": "The row under the top bar that holds the side columns and the main region.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The column after the rail and panel that holds the top bar and the main region, when the top bar spans only them.",
+      "presence": "optional"
+    },
+    "rail": {
+      "role": "The narrow column of destinations at the start edge.",
+      "presence": "optional"
+    },
+    "panel": {
+      "role": "The side panel at the start, beside the main region from the md width up.",
+      "presence": "optional"
+    },
+    "main": {
+      "role": "The main region, the one that scrolls.",
+      "presence": "always"
+    },
+    "aside": {
+      "role": "The column at the end edge, from the lg width up.",
+      "presence": "optional"
+    },
+    "overlay": {
+      "role": "Controls that float over the main region's end corner.",
+      "presence": "optional"
+    },
+    "bottom-bar": {
+      "role": "The bar docked under the body, such as a composer or a player's controls.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "The frame. It is a layout, so it has no interactive state of its own.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a resize edge between a column and the main region: the edge shows its line.",
+        "drawn": "structure"
+      },
+      "focus-visible": {
+        "description": "A scrolling region or a resize edge has keyboard focus, shown by the focus ring.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "frame": {
+      "description": "It lays out the regions it is given as named landmarks, shows the side columns where there is room, and gives each safe-area inset to one region.",
+      "states": ["rest"],
+      "outcomes": [
+        "renders-the-regions-given",
+        "names-the-regions",
+        "fits-a-phone",
+        "owns-the-bottom-inset"
+      ]
+    }
+  },
+  "outcomes": {
+    "renders-the-regions-given": {
+      "kind": "shared",
+      "description": "It draws the contract's defaults and only the regions it is given.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/app-view/app-view.test.tsx",
+          "name": "renders a window with the contract defaults and only the regions it is given"
+        }
+      ]
+    },
+    "names-the-regions": {
+      "kind": "accessibility",
+      "description": "The side columns and the docked bar are named regions, in reading order around the main region.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/app-view/app-view.test.tsx",
+          "name": "names the side panel and the docked bar as regions"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/app-view/app-view.test.tsx",
+          "name": "names the rail and the aside as regions, in reading order around the main region"
+        }
+      ]
+    },
+    "fits-a-phone": {
+      "kind": "shared",
+      "description": "On a phone it is flush, takes the phone form factor and leaves out the side columns.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/app-view/app-view.test.tsx",
+          "name": "draws a phone flush, with the phone form factor and no side panel"
+        }
+      ]
+    },
+    "owns-the-bottom-inset": {
+      "kind": "shared",
+      "description": "The bottom safe-area inset goes to one region: the tab bar, else the docked bar, else the main region.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/app-view/app-view.test.tsx",
+          "name": "gives the bottom inset to the tab bar, else the docked bar, else the main region"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "resize-edge": {
+      "description": "A resize edge eases its line in as a pointer comes onto it or drags it, and out as it leaves.",
+      "states": ["hover"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "none"
+    }
+  }
+}

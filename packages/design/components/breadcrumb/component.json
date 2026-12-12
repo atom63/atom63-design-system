@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "breadcrumb",
+  "intent": "Show where a page sits in a hierarchy and lead back up it, one link per level, ending at the current page.",
+  "anatomy": {
+    "root": {
+      "role": "The labelled navigation landmark that holds the trail.",
+      "presence": "always"
+    },
+    "list": {
+      "role": "The ordered trail of levels, wrapping onto more lines when it runs out of room.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One level of the trail: a link, the current page or the collapsed levels.",
+      "presence": "always"
+    },
+    "link": {
+      "role": "A level above the current page, which leads to it.",
+      "presence": "optional"
+    },
+    "page": {
+      "role": "The current page, the last level, which is not a link.",
+      "presence": "always"
+    },
+    "separator-glyph": {
+      "role": "The chevron between two levels, pointing along the reading direction.",
+      "presence": "optional"
+    },
+    "ellipsis": {
+      "role": "The levels collapsed out of a long trail, with a hidden name for them.",
+      "presence": "optional"
+    },
+    "ellipsis-glyph": {
+      "role": "The three dots that stand for the collapsed levels.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "hover", "current", "rest"],
+    "values": {
+      "rest": {
+        "description": "A link with no pointer or focus on it, in the trail's quiet colour.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over a link: it comes to the primary text.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A link has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "current": {
+        "description": "The current page, in the primary text and not a link.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "navigate": {
+      "description": "It is a navigation landmark whose links lead up the hierarchy and whose last level names the current page.",
+      "states": ["rest", "hover", "focus-visible", "current"],
+      "outcomes": ["is-a-labelled-landmark", "marks-the-current-page", "names-collapsed-levels"]
+    }
+  },
+  "outcomes": {
+    "is-a-labelled-landmark": {
+      "kind": "accessibility",
+      "description": "The trail is a navigation landmark with a name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/breadcrumb/breadcrumb.test.tsx",
+          "name": "renders a labelled nav with the breadcrumb slot"
+        }
+      ]
+    },
+    "marks-the-current-page": {
+      "kind": "accessibility",
+      "description": "The levels above are links and the current page is marked as current, not as a link.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/breadcrumb/breadcrumb.test.tsx",
+          "name": "renders a full trail with a link, separator, and current page"
+        }
+      ]
+    },
+    "names-collapsed-levels": {
+      "kind": "accessibility",
+      "description": "The collapsed levels have a name assistive technology reads, though it is not drawn.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/breadcrumb/breadcrumb.test.tsx",
+          "name": "ellipsis renders an icon + an sr-only label"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "link-feedback": {
+      "description": "A link eases its text colour as a pointer comes onto it and leaves.",
+      "states": ["hover"],
+      "duration": { "ref": "a63.motion.control.feedback.duration" },
+      "easing": { "ref": "a63.control.feedback.ease" },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "property-row",
+  "description": "How PropertyRow looks at each size and when disabled: an inspector row (the field archetype) with no edge or fill of its own, a header at least one xs control tall holding the label, a quiet tabular value and the actions, then the control a step below it. property-row.native.css holds the grid, the horizontal layout and the truncation.",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The md row: the header 8px above the control, the primary text at the md control size.",
+      "when": {},
+      "slots": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        }
+      },
+      "properties": {
+        "gap": {
+          "ref": "property-row.gap"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "ref": "property-row.font-size"
+        }
+      }
+    },
+    {
+      "description": "The header: at least one xs control tall (with density), 8px between the label, the value and the actions.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "min-height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-control-height-xs"
+              },
+              {
+                "var": "--a63-density-scale",
+                "fallback": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The label: primary text, medium weight, 6px after its icon.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "The label's icon: secondary text.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The icon's glyph: the size of the text.",
+      "part": "icon-glyph",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [1, "em"]
+        },
+        "block-size": {
+          "dim": [1, "em"]
+        }
+      }
+    },
+    {
+      "description": "The value: secondary text in the mono face, so a column of rows keeps its figures aligned.",
+      "part": "value",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        }
+      }
+    },
+    {
+      "description": "The actions: 2px apart, pulled out by one unit at the end so an icon button's glyph meets the row's edge.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-0_5"
+        },
+        "margin-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-space-1"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The control: 8px between its pieces.",
+      "part": "control",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": 6px from the header to the control, the text at the sm control size.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the label goes to the tertiary text.",
+      "part": "label",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-tertiary"
+        }
+      }
+    },
+    {
+      "description": "Disabled: the value goes to the tertiary text.",
+      "part": "value",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-tertiary"
+        }
+      }
+    }
+  ]
+}

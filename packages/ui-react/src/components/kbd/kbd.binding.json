@@ -1,0 +1,17 @@
+{
+  "$comment": "How the web renderer draws Kbd's recipe (packages/design/components/kbd/recipe.json): the root class, the glyph (an svg in the cap), the group of caps standing alone, and the attribute of the size axis. `pnpm generate:design` reads it to write kbd.css.",
+  "recipe": "packages/design/components/kbd/recipe.json",
+  "native": "kbd.native.css",
+  "output": "kbd.css",
+  "root": ".a63-Kbd",
+  "slotPrefix": "--kbd-",
+  "parts": {
+    "root": "",
+    "glyph": " svg",
+    "group": { "at": ".a63-KbdGroup" }
+  },
+  "axes": {
+    "size": "data-size"
+  },
+  "states": {}
+}

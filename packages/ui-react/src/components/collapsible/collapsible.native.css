@@ -1,0 +1,54 @@
+/*
+ * Collapsible structure: an expandable content section with an animated height reveal
+ * (Base UI Collapsible). Base UI measures the panel and exposes --collapsible-panel-height;
+ * the content animates that height and its opacity on open and close with the
+ * --a63-control-feedback-* motion levers. Visible chrome is left to the consumer.
+ * The recipe (the trigger cursor and the indicator size) is design data in
+ * packages/design/components/collapsible/recipe.json; `pnpm generate:design` writes
+ * collapsible.css from the two. Edit structure here and values there; never edit
+ * collapsible.css.
+ */
+
+.a63-Collapsible-indicator {
+  display: inline-flex;
+  flex: none;
+  transition: transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Collapsible-indicator > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.a63-Collapsible-trigger[data-panel-open] .a63-Collapsible-indicator {
+  transform: rotate(180deg);
+}
+
+.a63-Collapsible-content {
+  overflow: hidden;
+  transition:
+    height var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Collapsible-content[data-starting-style],
+.a63-Collapsible-content[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+.a63-Collapsible-content[data-open] {
+  height: var(--collapsible-panel-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Collapsible-content {
+    transition: none;
+  }
+
+  .a63-Collapsible-indicator {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
