@@ -46,6 +46,7 @@
     "--a63-toggle-primary-background": null,
     "--a63-toggle-primary-foreground": null,
     "--a63-toggle-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+    "--a63-toggle-shadow": "none",
     "--radius-md": "8px",
     "--typography-base-line-height": "23px",
     "--typography-sm-line-height": "20px",
@@ -57,6 +58,7 @@
       "root": {
         "property:background-color": "oklch(0 0 none / 0)",
         "property:background-image": "none",
+        "property:box-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
         "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:font-size": "13px",
@@ -76,7 +78,8 @@
         "slot:padding-inline": "12px",
         "slot:primary-background": "oklch(0.5081 0.1951 259.18)",
         "slot:primary-foreground": "oklch(0.985 0.0117 259.18)",
-        "slot:radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"]
+        "slot:radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "slot:shadow": "0px 0px 0px 0px oklch(0 0 none / 0)"
       }
     },
     "neutral/md/off": {},
@@ -89,7 +92,9 @@
     "neutral/md/on": {
       "root": {
         "property:background-color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
-        "property:color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9946 0 none)","oklch(0.2041 0.0156 259.18)"]
+        "property:box-shadow": "none",
+        "property:color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9946 0 none)","oklch(0.2041 0.0156 259.18)"],
+        "slot:shadow": "none"
       }
     },
     "neutral/md/pressed": {},
@@ -110,7 +115,9 @@
     "accent/md/on": {
       "root": {
         "property:background-color": "oklch(0.5081 0.1951 259.18)",
-        "property:color": "oklch(0.985 0.0117 259.18)"
+        "property:box-shadow": "none",
+        "property:color": "oklch(0.985 0.0117 259.18)",
+        "slot:shadow": "none"
       }
     },
     "accent/md/pressed": {},
@@ -164,9 +171,6 @@
     }
   },
   "unevaluable": {
-    "root property:box-shadow": "a shadow",
-    "root property:outline": "a seq",
-    "root slot:shadow": "a shadow",
-    "token --a63-toggle-shadow": "$type shadow"
+    "root property:outline": "a seq"
   }
 }

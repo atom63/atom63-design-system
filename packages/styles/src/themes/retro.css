@@ -77,6 +77,7 @@
     --a63-choice-box-shadow-checked:
       inset 1px 1px 0 color-mix(in oklch, white 38%, transparent),
       inset -1px -1px 0 color-mix(in oklch, black 24%, transparent);
+    --a63-choice-indicator-gloss: none;
     /* Segmented controls — welded Win98 cells; selected = pressed-in bevel. */
     --a63-segment-track-background: var(--a63-surface-panel);
     --a63-segment-track-border: var(--a63-border-control);
@@ -85,9 +86,11 @@
     --a63-segment-selected-background: var(--a63-surface-muted);
     --a63-segment-selected-foreground: var(--a63-text-primary);
     --a63-segment-selected-shadow: var(--a63-control-shadow-active);
+    --a63-segment-selected-gloss: none;
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-primary-shadow: var(--a63-control-shadow-active);
+    --a63-segment-gloss: none;
     --a63-weather-foreground: white;
     --a63-weather-muted-foreground: color-mix(in oklch, white 76%, transparent);
     --a63-weather-divider-color: color-mix(in oklch, white 32%, transparent);

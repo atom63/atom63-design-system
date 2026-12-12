@@ -5,13 +5,9 @@
  */
 
 :root {
-  /* Top-half sheen gradient (background-image layer). none = no sheen. */
-  --a63-surface-gloss: none;
   /* Rim/edge specular highlight (recipe ::after or an inset shadow layer). */
   --a63-surface-highlight: none;
   /* backdrop-filter (blur/saturate) for translucent glass. none = opaque. */
   --a63-surface-backdrop: none;
-  /* Texture layer: an extra background-image (scanline/pinstripe) + its blend. */
-  --a63-surface-texture-image: none;
   --a63-surface-texture-blend: normal;
 }

@@ -103,6 +103,9 @@ export function parseHex(hex) {
   return fromSrgb(n(0), n(2), n(4), h.length === 8 ? n(6) : 1)
 }
 
+/** The chroma up to which Chromium's color-mix() treats a converted colour's hue as powerless. */
+const MIX_ACHROMATIC = 0.02
+
 /**
  * color-mix(in <space> [<hue> hue], c1 [p1], c2 [p2]): p1 and p2 are percentages or null.
  * Spaces: oklab, oklch (shorter hue only) and srgb.
@@ -122,8 +125,12 @@ export function mixColors(space, c1, p1, c2, p2, hueMethod = 'shorter') {
     mixed = fromOklab(premix(c1.L, c2.L), premix(c1.a, c2.a), premix(c1.b, c2.b), alpha)
   } else if (space === 'oklch') {
     const [l1, l2] = [toOklch(c1), toOklch(c2)]
-    // A missing (powerless) hue takes the other colour's.
-    let [h1, h2] = [l1.H, l2.H]
+    // A missing (powerless) hue takes the other colour's. Chromium counts the hue of a colour it
+    // converts into oklch (one not written in oklch) as powerless up to a chroma of 0.02, so a
+    // near-grey from an oklab or sRGB mix takes the other colour's hue too.
+    const powerless = (color, l) =>
+      l.H === null || (color.hue === undefined && l.C <= MIX_ACHROMATIC)
+    let [h1, h2] = [powerless(c1, l1) ? null : l1.H, powerless(c2, l2) ? null : l2.H]
     if (h1 === null) h1 = h2
     if (h2 === null) h2 = h1
     let H = null

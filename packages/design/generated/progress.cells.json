@@ -13,6 +13,7 @@
     "--a63-surface-muted": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--a63-track-shadow": ["inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.14), inset 0px -1px 0px 0px oklch(1 0 none / 0.45)","inset 0px 2px 3px 0px oklch(0 0 none / 0.14), inset 0px -1px 0px 0px oklch(1 0 none / 0.45)","inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 1px 1px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 1px 1px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 4px -1px oklch(0.5081 0.1951 259.18 / 0.22)","inset 0px 0px 4px -1px oklch(0.5081 0.1951 259.18 / 0.22)"],
     "--radius-lg": "10px"
   },
   "base": "neutral/neutral/rest",
@@ -33,6 +34,7 @@
         "property:border-color": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
         "property:border-radius": "10px",
         "property:border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
+        "property:box-shadow": ["inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.14), inset 0px -1px 0px 0px oklch(1 0 none / 0.45)","inset 0px 2px 3px 0px oklch(0 0 none / 0.14), inset 0px -1px 0px 0px oklch(1 0 none / 0.45)","inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 1px 1px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 1px 1px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 4px -1px oklch(0.5081 0.1951 259.18 / 0.22)","inset 0px 0px 4px -1px oklch(0.5081 0.1951 259.18 / 0.22)"],
         "property:height": "6px"
       },
       "indicator": {
@@ -78,7 +80,6 @@
     }
   },
   "unevaluable": {
-    "token --a63-track-shadow": "a shadow",
-    "track property:box-shadow": "a shadow"
+
   }
 }

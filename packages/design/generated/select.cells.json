@@ -28,6 +28,7 @@
     "--a63-field-focus-border": null,
     "--a63-field-focus-ring": null,
     "--a63-field-radius": null,
+    "--a63-field-shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)"],
     "--a63-menu-disabled-opacity": "0.56",
     "--a63-menu-highlight-foreground": null,
@@ -53,6 +54,7 @@
         "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
         "property:border-style": "solid",
         "property:border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
+        "property:box-shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
         "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:font-size": "13px",
@@ -74,7 +76,8 @@
         "slot:hover-border": ["oklch(0.544 0 none)","oklch(0.6269 0 none)","oklch(0.544 0 none)","oklch(0.6269 0 none)","oklch(0.544 0 none)","oklch(0.6269 0 none)","oklch(0.544 0 none)","oklch(0.6269 0 none)","oklch(0.5057 0.1366 259.18)","oklch(0.7588 0.1185 248.74 / 0.672)"],
         "slot:icon-size": "16px",
         "slot:padding-inline": "12px",
-        "slot:radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"]
+        "slot:radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "slot:shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)"]
       },
       "icon": {
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"]
@@ -337,8 +340,6 @@
     }
   },
   "unevaluable": {
-    "root property:box-shadow": "a shadow",
-    "root slot:shadow": "a shadow",
-    "token --a63-field-shadow": "a shadow"
+
   }
 }

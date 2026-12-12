@@ -61,7 +61,23 @@
     --a63-overlay-shadow:
       inset 0 1px 0 color-mix(in oklch, white 60%, transparent), var(--aqua-overlay-drop);
     --a63-overlay-highlight-opacity: 0.75;
+    --a63-overlay-highlight: color-mix(in oklch, white 60%, transparent);
+    --a63-overlay-gloss: var(--a63-surface-gloss);
+    /* Aqua pinstripe: faint horizontal hairlines, the Aqua signature. Chrome and floating surfaces only (overlay contract): window chrome, widgets, menus, popovers, dialogs. Static content surfaces stay clean. */
+    --a63-overlay-texture-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 10%, transparent) 0px,
+      color-mix(in oklch, white 10%, transparent) 1px,
+      transparent 1px,
+      transparent 2px
+    );
     --a63-widget-shadow: var(--aqua-overlay-drop);
+    /* Gel rim: bright specular top fading to clear, the inset that used to live in --a63-overlay-shadow, now able to gradate across the whole frame. */
+    --a63-widget-rim-image: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 60%, transparent),
+      color-mix(in oklch, white 12%, transparent)
+    );
     --a63-surface-shadow:
       inset 0 1px 0 color-mix(in oklch, white 55%, transparent),
       0 6px 16px -6px color-mix(in oklch, black 22%, transparent),
@@ -73,9 +89,20 @@
     --a63-surface-highlight: color-mix(in oklch, white 55%, transparent);
     --a63-surface-highlight-opacity: 0.75;
     --a63-surface-raised-shadow: var(--a63-surface-shadow);
+    --a63-surface-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 22%, transparent) 0%,
+      color-mix(in oklch, white 4%, transparent) 48%,
+      transparent 72%
+    );
     /* Menus need a quieter, more even backplate than larger Aqua overlays so
           dense rows remain legible from top to bottom. */
     --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, white);
+    --a63-menu-popup-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 10%, transparent),
+      transparent 64%
+    );
     --a63-track-shadow:
       inset 0 2px 3px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 45%, transparent);
@@ -88,12 +115,18 @@
     --a63-choice-box-shadow-checked:
       inset 0 1px 0 color-mix(in oklch, white 34%, transparent),
       inset 0 -1px 1px color-mix(in oklch, black 16%, transparent);
+    --a63-choice-indicator-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 34%, transparent),
+      transparent 58%
+    );
     /* ── Segment / ToggleGroup (Figma A63-System 432:1335) ─────────────────────
           Welded gel CELLS own the chrome. Resting = soft card→muted wash + quiet
           mid-line sheen. Selected = pressed-IN plate + restrained gel + inset. */
     --a63-segment-track-background: var(--a63-surface-muted);
     --a63-segment-track-shadow: var(--a63-track-shadow);
     --a63-segment-track-border: var(--a63-border-subtle);
+    --a63-segment-track-gloss: none;
     --a63-segment-foreground: var(--a63-text-secondary);
     --a63-segment-hover-foreground: var(--a63-text-primary);
     --a63-segment-background: var(--a63-surface-muted);
@@ -111,6 +144,13 @@
     --a63-segment-selected-shadow:
       inset 0 1px 0 color-mix(in oklch, white 35%, transparent),
       inset 0 2px 6px color-mix(in oklch, black 14%, transparent);
+    --a63-segment-selected-gloss: linear-gradient(
+      180deg,
+      color-mix(in oklch, white 28%, transparent) 0%,
+      color-mix(in oklch, white 10%, transparent) 42%,
+      color-mix(in oklch, black 10%, transparent) 58%,
+      color-mix(in oklch, white 4%, transparent) 100%
+    );
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-primary-shadow:
@@ -202,6 +242,12 @@
     --a63-segment-selected-shadow:
       inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
       inset 0 3px 8px color-mix(in oklch, black 28%, transparent);
+    --a63-segment-selected-gloss: linear-gradient(
+      180deg,
+      color-mix(in oklch, white 18%, transparent) 0%,
+      color-mix(in oklch, white 4%, transparent) 40%,
+      color-mix(in oklch, black 18%, transparent) 100%
+    );
     --a63-segment-primary-shadow:
       inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
       inset 0 3px 10px color-mix(in oklch, black 42%, transparent);

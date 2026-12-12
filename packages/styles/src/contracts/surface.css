@@ -49,5 +49,9 @@
     /* Bevel controls. */
     --a63-surface-border-style: solid;
     --a63-surface-border-width: 1px;
+    /* Top-half sheen gradient (background-image layer). An empty list is no sheen. */
+    --a63-surface-gloss: none;
+    /* Texture layer: an extra background-image (scanline, pinstripe), blended with --a63-surface-texture-blend. An empty list is none. */
+    --a63-surface-texture-image: none;
   }
 }

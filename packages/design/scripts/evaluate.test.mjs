@@ -49,12 +49,14 @@ test('numbers: units normalise, math functions and rounding', () => {
   assert.equal(format(run('var(--a63-unset, 3px)')), '3px')
 })
 
-test('what needs a viewport or a shadow is unevaluable', () => {
+test('what needs a viewport, a filter list or a keyword list is unevaluable', () => {
   for (const css of [
     'calc(1vw + 2px)',
-    '0 1px 2px {brand.500}',
+    'saturate(1.6) blur(20px)',
+    'normal, multiply',
     'calc(1px + 1%)',
     '{missing.token}',
+    '0 1em 2px {brand.500}',
   ])
     assert.throws(() => run(css), Unevaluable, css)
 })
@@ -102,6 +104,43 @@ test('DTCG font families: names in order, quoted where CSS quotes them', () => {
   )
   assert.equal(format(literal('fontFamily', 'Geist')), 'Geist')
   assert.throws(() => literal('fontFamily', []), Unevaluable)
+})
+
+test('shadows: layers in order, a missing blur or spread is 0px, none adds no layer', () => {
+  assert.equal(format(run('0 1px 2px {brand.500}')), '0px 1px 2px 0px oklch(0.5635 0.2408 260.82)')
+  assert.equal(
+    format(
+      run('inset 0 1px 0 color-mix(in oklch, white 60%, transparent), 0 12px 32px -8px black')
+    ),
+    'inset 0px 1px 0px 0px oklch(1 0 none / 0.6), 0px 12px 32px -8px oklch(0 0 none)'
+  )
+  assert.equal(
+    format(run('var(--a63-unset, none), 0 1px 0 white')),
+    '0px 1px 0px 0px oklch(1 0 none)'
+  )
+  const black = { colorSpace: 'srgb', components: [0, 0, 0], alpha: 0.3 }
+  const px = value => ({ value, unit: 'px' })
+  assert.equal(format(literal('shadow', [])), 'none')
+  assert.equal(
+    format(
+      literal('shadow', [
+        { color: black, offsetX: px(0), offsetY: px(12), blur: px(32), spread: px(-8) },
+        { color: black, offsetX: px(0), offsetY: px(1), blur: px(0), spread: px(0), inset: true },
+      ])
+    ),
+    '0px 12px 32px -8px oklch(0 0 none / 0.3), inset 0px 1px 0px 0px oklch(0 0 none / 0.3)'
+  )
+})
+
+test('background layers: gradients stack front first', () => {
+  assert.equal(
+    format(
+      run(
+        'linear-gradient(180deg, white 0%, transparent 100%), linear-gradient(180deg, {brand.500}, white)'
+      )
+    ),
+    'linear-gradient(180deg, oklch(1 0 none) 0%, oklch(0 0 none / 0) 100%), linear-gradient(180deg, oklch(0.5635 0.2408 260.82), oklch(1 0 none))'
+  )
 })
 
 test('format writes oklch with a missing hue for greys', () => {

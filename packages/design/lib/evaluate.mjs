@@ -14,11 +14,15 @@
  *   and centre terms as values (`to bottom`, `76% 58% at 50% -2%`), drawn on the box it paints;
  * - `{ kind: 'fontFamily', v: [names] }`: a font stack, its names in order (`Geist Mono`, `monospace`);
  * - `{ kind: 'transform', ops: [{ fn, v }] }`: a transform (`translateX`, `translateY` with a
- *   length, `scale` with a number), applied in order.
- * A gradient or transform that is an empty list is the keyword `none`.
+ *   length, `scale` with a number), applied in order;
+ * - `{ kind: 'shadow', layers: [{ inset, x, y, blur, spread, color }] }`: one or more shadow
+ *   layers, front first; a missing blur or spread is 0px;
+ * - `{ kind: 'layers', items }`: background layers, front first, each a gradient (several
+ *   gradients stacked on one box, like aqua's segment gloss).
+ * A gradient, transform or shadow that is an empty list is the keyword `none`.
  *
- * What a renderer would need a viewport or a font size for (vw, em), and the other layered values
- * (shadows, filter lists), throw `Unevaluable`.
+ * What a renderer would need a viewport or a font size for (vw, em), and filter lists and
+ * keyword lists, throw `Unevaluable`.
  */
 import {
   channelsOf,
@@ -83,6 +87,21 @@ export function literal(type, value) {
       if (names.length === 0 || names.some(n => typeof n !== 'string'))
         throw new Unevaluable('a fontFamily that is not a list of names')
       return { kind: 'fontFamily', v: names }
+    }
+    case 'shadow': {
+      const list = Array.isArray(value) ? value : [value]
+      if (list.length === 0) return { kind: 'keyword', v: 'none' }
+      return {
+        kind: 'shadow',
+        layers: list.map(layer => ({
+          inset: layer.inset === true,
+          x: number(layer.offsetX.value, layer.offsetX.unit),
+          y: number(layer.offsetY.value, layer.offsetY.unit),
+          blur: number(layer.blur.value, layer.blur.unit),
+          spread: number(layer.spread.value, layer.spread.unit),
+          color: literal('color', layer.color),
+        })),
+      }
     }
     case 'transform':
       if (value.length === 0) return { kind: 'keyword', v: 'none' }
@@ -223,8 +242,50 @@ export function evaluate(tree, scope, channels) {
       })),
     }
   }
-  for (const kind of ['shadow', 'seq', 'list']) if (kind in tree) throw new Unevaluable(`a ${kind}`)
+  if ('shadow' in tree) {
+    const { inset = false, x, y, blur, spread, color } = tree.shadow
+    const length = (node, what) => {
+      if (node === undefined) return number(0, 'px')
+      const n = asNumber(run(node), what)
+      if (n.unit !== 'px' && !(n.unit === '' && n.v === 0))
+        throw new Unevaluable(`${what} in ${n.unit}`)
+      return number(n.v, 'px')
+    }
+    return {
+      kind: 'shadow',
+      layers: [
+        {
+          inset,
+          x: length(x, 'a shadow offset'),
+          y: length(y, 'a shadow offset'),
+          blur: length(blur, 'a shadow blur'),
+          spread: length(spread, 'a shadow spread'),
+          color: asColor(run(color), 'a shadow colour'),
+        },
+      ],
+    }
+  }
+  if ('list' in tree) return layered(tree.list.map(run))
+  if ('seq' in tree) throw new Unevaluable('a seq')
   throw new Unevaluable(`node ${JSON.stringify(tree)}`)
+}
+
+/**
+ * A comma list as one value: shadow layers (a token read in the list adds its own layers, and
+ * `none` adds none), or background layers that are all gradients.
+ */
+function layered(items) {
+  const kept = items.filter(item => !(item.kind === 'keyword' && item.v === 'none'))
+  if (kept.every(item => item.kind === 'shadow')) {
+    if (kept.length === 0) return { kind: 'keyword', v: 'none' }
+    return { kind: 'shadow', layers: kept.flatMap(item => item.layers) }
+  }
+  if (items.every(item => item.kind === 'gradient' || item.kind === 'layers'))
+    return {
+      kind: 'layers',
+      items: items.flatMap(item => (item.kind === 'layers' ? item.items : [item])),
+    }
+  throw new Unevaluable('a list that is neither shadows nor gradients')
 }
 
 function percent(value) {
@@ -279,6 +340,13 @@ export function format(value) {
   }
   if (value.kind === 'fontFamily') return value.v.map(familyName).join(', ')
   if (value.kind === 'transform') return value.ops.map(op => `${op.fn}(${format(op.v)})`).join(' ')
+  if (value.kind === 'layers') return value.items.map(format).join(', ')
+  if (value.kind === 'shadow')
+    return value.layers
+      .map(({ inset, x, y, blur, spread, color }) =>
+        [...(inset ? ['inset'] : []), ...[x, y, blur, spread].map(format), format(color)].join(' ')
+      )
+      .join(', ')
   const C = Math.hypot(value.a, value.b)
   let H = value.hue !== undefined && value.hue !== null ? value.hue : null
   if (H === null && C > 1e-4) {
