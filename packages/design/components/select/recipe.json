@@ -371,7 +371,7 @@
           "keyword": "transparent"
         },
         "hover-border": {
-          "keyword": "transparent"
+          "ref": "select.border"
         }
       }
     },
@@ -401,26 +401,6 @@
         },
         "focus-ring": {
           "var": "--a63-status-danger"
-        },
-        "hover-border": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "ref": "select.border"
-                }
-              },
-              {
-                "color": {
-                  "var": "--a63-text-primary"
-                },
-                "weight": {
-                  "dim": [18, "%"]
-                }
-              }
-            ]
-          }
         }
       }
     },

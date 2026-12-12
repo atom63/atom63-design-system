@@ -278,7 +278,7 @@
   --select-border: transparent;
   --select-shadow: none;
   --select-focus-border: transparent;
-  --select-hover-border: transparent;
+  --select-hover-border: var(--select-border);
 }
 
 /* Placeholder: the value in tertiary text, quieter than a chosen value. */
@@ -292,7 +292,6 @@
   --select-border: var(--a63-border-danger);
   --select-focus-border: var(--a63-status-danger);
   --select-focus-ring: var(--a63-status-danger);
-  --select-hover-border: color-mix(in oklch, var(--select-border), var(--a63-text-primary) 18%);
 }
 
 /* Hover, where a fine pointer can hover: the hover border, which takes 18% of the primary text into the border. */
