@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import table from '../../../design/generated/derivations.json'
 import { fromOklab, fromOklch, fromSrgb, toRgba } from '../../../design/lib/color.mjs'
 import { root } from '../test/apply-styles'
+import { isLayered, layeredDrift, readLayered } from '../test/layered'
 
 type Rgba = { r: number; g: number; b: number; a: number }
 
@@ -47,6 +48,12 @@ document.body.appendChild(container)
 /** What Chromium computes for `var(--name)` where the table expects `expected`. */
 function computed(name: string, expected: string): string {
   probe.removeAttribute('style')
+  if (isLayered(expected)) return readLayered(probe, `var(--${name})`, expected) ?? ''
+  // A layer that is not there (a gradient or transform of none) reads as an image of none.
+  if (expected === 'none') {
+    probe.style.backgroundImage = `var(--${name})`
+    return getComputedStyle(probe).backgroundImage
+  }
   const unit = /^-?[\d.]+(px|%|deg|ms)?$/.exec(expected)?.[1] ?? ''
   if (expected.startsWith('oklch(')) {
     probe.style.color = `var(--${name})`
@@ -67,6 +74,8 @@ function computed(name: string, expected: string): string {
 
 /** Why `actual` (Chromium) is not `expected` (the table), or null when they agree. */
 function drift(expected: string, actual: string): string | null {
+  if (isLayered(expected)) return layeredDrift(expected, actual, drift)
+  if (expected === 'none') return actual === 'none' ? null : `none ≠ ${actual}`
   if (expected.startsWith('oklch(')) {
     const [e, a] = [rgbaOf(expected), rgbaOf(actual)]
     if (Math.abs(e.a - a.a) > 0.005) return `alpha ${e.a} ≠ ${a.a}`

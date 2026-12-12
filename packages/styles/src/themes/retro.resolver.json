@@ -374,6 +374,10 @@
                   },
                   "$description": "Pressed: the bevel inverts (recessed) and the hard drop collapses — the\n   button physically pushes in. Pairs with the default translateY(1px) press."
                 }
+              },
+              "gloss": {
+                "$type": "gradient",
+                "$value": []
               }
             },
             "field": {

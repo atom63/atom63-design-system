@@ -17,8 +17,6 @@
  *   --a63-action-danger-background  -> var(--a63-action-danger)
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
-@import './action.native.css' layer(a63.tokens);
-
 @layer a63.tokens {
   /* source: src/contracts/action.tokens.json# */
   :root {
@@ -31,6 +29,9 @@
     --a63-action-control-shadow-flat: var(--a63-control-shadow-flat);
     --a63-action-control-shadow-tint: var(--a63-control-shadow-tint);
     --a63-action-control-text-shadow: var(--a63-control-text-shadow);
+    --a63-action-control-gloss: var(--a63-control-gloss);
+    --a63-action-control-highlight: var(--a63-control-highlight);
+    --a63-action-control-press-transform: var(--a63-control-press-transform);
     --a63-action-disabled-opacity: 0.56;
   }
 }

@@ -291,6 +291,30 @@
           "$type": "duration",
           "$value": "{a63.motion.ease.standard}"
         }
+      },
+      "gloss": {
+        "$type": "gradient",
+        "$value": [],
+        "$description": "A gloss layer painted over the control fill (background-image). An empty list is none; a glossy theme sets a gradient, with its geometry in the derive tree."
+      },
+      "highlight": {
+        "$type": "gradient",
+        "$value": [],
+        "$description": "A gloss reflection panel painted in the top of the control (the recipe's highlight part). An empty list is none: no reflection. Themes set a gradient (e.g. aqua's glass highlight)."
+      },
+      "press": {
+        "transform": {
+          "$type": "transform",
+          "$value": [
+            {
+              "translateY": {
+                "value": 1,
+                "unit": "px"
+              }
+            }
+          ],
+          "$description": "How a control moves while pressed: down 1px on the web, a small scale on iOS."
+        }
       }
     },
     "row": {
@@ -329,11 +353,6 @@
           }
         }
       }
-    }
-  },
-  "$extensions": {
-    "io.atom63.css": {
-      "imports": ["./control.native.css"]
     }
   }
 }

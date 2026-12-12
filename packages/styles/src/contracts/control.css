@@ -10,8 +10,6 @@
  * sizes. Radius comes from the semantic ramp (theme/personalization), not here.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
-@import './control.native.css' layer(a63.tokens);
-
 @layer a63.tokens {
   /* source: src/contracts/control.tokens.json# */
   :root {
@@ -88,6 +86,12 @@
     --a63-control-focus-ring-color: var(--a63-focus-ring);
     --a63-control-feedback-duration: var(--a63-motion-control-feedback-duration);
     --a63-control-feedback-ease: var(--a63-motion-ease-standard);
+    /* A gloss layer painted over the control fill (background-image). An empty list is none; a glossy theme sets a gradient, with its geometry in the derive tree. */
+    --a63-control-gloss: none;
+    /* A gloss reflection panel painted in the top of the control (the recipe's highlight part). An empty list is none: no reflection. Themes set a gradient (e.g. aqua's glass highlight). */
+    --a63-control-highlight: none;
+    /* How a control moves while pressed: down 1px on the web, a small scale on iOS. */
+    --a63-control-press-transform: translateY(1px);
     /* Row block padding. Rows (Item today; Menu/Command rows are the intended
           next tenants) take their height from content + this padding, floored by the
           control ramp, so a single-line row lands on ~44pt and a two-line row on

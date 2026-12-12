@@ -100,6 +100,35 @@ function formatColor(value, name) {
   throw new Error(`${name}: unsupported colorSpace "${colorSpace}"`)
 }
 
+/**
+ * Atom63's `transform` type (DTCG has none): a list of operations, each one key naming the
+ * function, `[{ "translateY": { "value": 1, "unit": "px" } }]` or `[{ "scale": 0.97 }]`. An
+ * empty list is CSS `none`.
+ */
+const TRANSFORM_FUNCTIONS = ['translateX', 'translateY', 'scale']
+
+function formatTransform(value, name) {
+  if (!Array.isArray(value)) throw new Error(`${name}: a transform $value is a list of operations`)
+  if (value.length === 0) return 'none'
+  return value
+    .map(operation => {
+      const entries = Object.entries(operation)
+      const [fn, argument] = entries[0] ?? []
+      if (entries.length !== 1 || !TRANSFORM_FUNCTIONS.includes(fn))
+        throw new Error(
+          `${name}: a transform operation is one of ${TRANSFORM_FUNCTIONS.join(', ')}`
+        )
+      if (fn === 'scale') {
+        if (typeof argument !== 'number') throw new Error(`${name}: scale takes a number`)
+        return `scale(${argument})`
+      }
+      if (typeof argument?.value !== 'number' || typeof argument.unit !== 'string')
+        throw new Error(`${name}: ${fn} takes a dimension`)
+      return `${fn}(${argument.value}${argument.unit})`
+    })
+    .join(' ')
+}
+
 // CSS generic families and system keywords stay unquoted; every other family
 // name is quoted.
 const GENERIC_FAMILIES = new Set([
@@ -176,6 +205,20 @@ function formatValue(type, value, name, knownNames) {
         })
         .join(', ')
     }
+    case 'gradient': {
+      // DTCG gradient stops; an empty list is CSS `none` (no layer), as for shadows. The
+      // geometry (direction, radial size and centre) is not part of the DTCG type: a token
+      // that needs it keeps it in its derive tree, which the build prints instead.
+      if (!Array.isArray(value)) throw new Error(`${name}: a gradient $value is a list of stops`)
+      if (value.length === 0) return 'none'
+      const stops = value.map(stop => {
+        const color = formatValue('color', stop.color, name, knownNames)
+        return stop.position === undefined ? color : `${color} ${stop.position * 100}%`
+      })
+      return `linear-gradient(${stops.join(', ')})`
+    }
+    case 'transform':
+      return formatTransform(value, name)
     case 'strokeStyle':
       if (typeof value !== 'string')
         throw new Error(`${name}: only keyword stroke styles are supported`)

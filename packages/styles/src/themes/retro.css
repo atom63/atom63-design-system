@@ -30,6 +30,7 @@
     --a63-control-shadow-active:
       inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),
       inset -1px -1px 0 color-mix(in oklch, white 22%, transparent);
+    --a63-control-gloss: none;
     --a63-field-shadow:
       inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),
       inset -1px -1px 0 color-mix(in oklch, white 40%, transparent);

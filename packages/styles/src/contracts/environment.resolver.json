@@ -545,6 +545,16 @@
                   "$type": "duration",
                   "$value": "{a63.motion.ease.emphasized}"
                 }
+              },
+              "press": {
+                "transform": {
+                  "$type": "transform",
+                  "$value": [
+                    {
+                      "scale": 0.97
+                    }
+                  ]
+                }
               }
             },
             "row": {
@@ -1586,6 +1596,15 @@
         }
       }
     },
+    "12a-press-transform-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where([data-a63-design-language], [data-design-language])",
+          "rederive": "{a63.control.press.transform}"
+        }
+      }
+    },
     "13-switch-thumb-readers": {
       "sources": [],
       "$extensions": {
@@ -1650,6 +1669,9 @@
     },
     {
       "$ref": "#/sets/12-design-language-readers"
+    },
+    {
+      "$ref": "#/sets/12a-press-transform-readers"
     },
     {
       "$ref": "#/sets/13-switch-thumb-readers"

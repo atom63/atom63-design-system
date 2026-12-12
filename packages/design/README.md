@@ -25,7 +25,10 @@ a tree reads (`references`). The token sources still live in `@atom63/styles`;
 `pnpm generate:design` evaluates every derived token for every look, theme × brand × mode, into
 `generated/derivations.json`, with the source of each value. A renderer that does not run the
 trees itself reads that table; the trees it lists as `unevaluable` need a viewport or a layered
-type (gradient, shadow list). `derivations.browser.test.ts` in `@atom63/styles` fails when
+type that is not evaluated yet (shadows, filter lists). Gradients evaluate to their stops' colours
+with their geometry kept as terms (`radial-gradient(76% 58% at 50% -2%, oklch(…) 0%, …)`), and
+transforms (Atom63's `transform` token type) to their operations (`translateY(1px)`); an empty
+gradient or transform is `none`. `derivations.browser.test.ts` in `@atom63/styles` fails when
 Chromium computes a different value from the generated CSS for any look.
 
 ## Component recipes
@@ -75,7 +78,8 @@ listed in full, a cell at rest as what differs from the base, and a cell in a st
 from the same instance at rest (`cellIn()` expands one). `tokens` holds, in each look, the value
 of every token the recipe reads directly, so a renderer without the token cascade can evaluate the
 recipe's trees itself and check that it reaches the cells. `unevaluable` names what a native renderer
-cannot compute yet: shadows, lists and three control tokens that live only in CSS.
+cannot compute yet: shadows and lists of them. Gloss, highlight and the press transform are in the
+cells like any colour (Button's aqua glass, its pressed `translateY(1px)`).
 `src/recipe-cells/<name>.browser.test.ts` in `@atom63/styles` draws the cells the way the web
 binding does and fails when Chromium computes anything else from `<name>.css`; `renderers.json`
 names it for each component. A native renderer checks itself against the same file.

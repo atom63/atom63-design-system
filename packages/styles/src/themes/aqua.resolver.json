@@ -549,6 +549,224 @@
                     }
                   }
                 }
+              },
+              "highlight": {
+                "$type": "gradient",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [1, 1, 1],
+                      "alpha": 0.82
+                    },
+                    "position": 0
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [1, 1, 1],
+                      "alpha": 0.3
+                    },
+                    "position": 0.55
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0
+                    },
+                    "position": 1
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "gradient": {
+                      "kind": "linear",
+                      "prelude": [
+                        {
+                          "keyword": "to"
+                        },
+                        {
+                          "keyword": "bottom"
+                        }
+                      ],
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "keyword": "white"
+                                  },
+                                  "weight": {
+                                    "dim": [82, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "position": {
+                            "dim": [0, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "keyword": "white"
+                                  },
+                                  "weight": {
+                                    "dim": [30, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "position": {
+                            "dim": [55, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          },
+                          "position": {
+                            "dim": [100, "%"]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "Two layers, matching production: (1) a defined rounded reflection panel in the top of the button (the recipe highlight part), a bright white to transparent glass highlight with a crisp shape and edges; (2) a subtle near-white dome underneath (gloss) for the overall convex sheen."
+              },
+              "gloss": {
+                "$type": "gradient",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [1, 1, 1],
+                      "alpha": 0.46
+                    },
+                    "position": 0
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [1, 1, 1],
+                      "alpha": 0.12
+                    },
+                    "position": 0.46
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0
+                    },
+                    "position": 0.72
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "gradient": {
+                      "kind": "radial",
+                      "prelude": [
+                        {
+                          "dim": [76, "%"]
+                        },
+                        {
+                          "dim": [58, "%"]
+                        },
+                        {
+                          "keyword": "at"
+                        },
+                        {
+                          "dim": [50, "%"]
+                        },
+                        {
+                          "dim": [-2, "%"]
+                        }
+                      ],
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "keyword": "white"
+                                  },
+                                  "weight": {
+                                    "dim": [46, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "position": {
+                            "dim": [0, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "keyword": "white"
+                                  },
+                                  "weight": {
+                                    "dim": [12, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "position": {
+                            "dim": [46, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          },
+                          "position": {
+                            "dim": [72, "%"]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
               }
             },
             "field": {

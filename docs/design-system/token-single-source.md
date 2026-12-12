@@ -117,6 +117,26 @@ hand-written CSS. The rule that keeps them from becoming black boxes:
   reason. A check fails when a native file declares a value that is not listed, so a new
   hand-written value needs a reviewed entry.
 
+### Gradients and transforms as tokens (ADR 0010, 2026-12-11)
+
+Under ADR 0010 the look of a control is the design point of view, so a gloss, a highlight and a
+press transform are design decisions, and a renderer that is not a browser must be able to read
+them from the source. Two types make that possible without a stand-in `$value`:
+
+- **`gradient`** is DTCG's own type: `$value` is the list of stops (`{ color, position }`). Its
+  geometry (a linear direction, a radial size and centre) is not part of the DTCG type, so a token
+  that needs one keeps the whole gradient in its derive tree, which the build prints instead. An
+  empty list is `none`, as an empty shadow list is.
+- **`transform`** is Atom63's, as DTCG has none: `$value` is a list of operations, each one key
+  (`[{ "translateY": { "value": 1, "unit": "px" } }]`, `[{ "scale": 0.97 }]`), applied in order.
+  An empty list is `none`.
+
+`packages/design/lib/evaluate.mjs` evaluates both, so the derivation table and the golden cells
+hold their values in every look and the browser checks compare them with what Chromium computes.
+The control's gloss, highlight and press transform (`--a63-control-gloss`, `-highlight`,
+`-press-transform` and their action readers) moved first; the other image layers in
+`native-values.json` (surface, overlay, menu, segment and choice gloss) follow the same way.
+
 ## Themes in Figma and iOS (B7b, decided 2026-09-24)
 
 Themes are generated from DTCG since B7a, but they are not yet in the token manifest, so neither

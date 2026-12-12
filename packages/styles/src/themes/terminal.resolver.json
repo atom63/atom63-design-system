@@ -203,6 +203,10 @@
                     }
                   }
                 }
+              },
+              "gloss": {
+                "$type": "gradient",
+                "$value": []
               }
             },
             "field": {

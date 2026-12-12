@@ -58,6 +58,9 @@
         "property:background-color": ["oklch(0.9551 0 none / 0.5)","oklch(0.252 0 none / 0.5)","oklch(0.9551 0 none / 0.5)","oklch(0.252 0 none / 0.5)","oklch(0.9551 0 none / 0.5)","oklch(0.252 0 none / 0.5)","oklch(0.9551 0 none / 0.5)","oklch(0.252 0 none / 0.5)","oklch(0.9551 0 none / 0.5)","oklch(0.252 0 none / 0.5)"],
         "property:border-radius": "16px"
       },
+      "media-overlay-scrim": {
+        "property:background-image": "linear-gradient(to top, oklch(0 0 none / 0.75), oklch(0 0 none / 0.25) 50%, oklch(0 0 none / 0))"
+      },
       "media-overlay-bottom": {
         "property:gap": "12px",
         "property:padding": "16px"
@@ -390,7 +393,6 @@
     }
   },
   "unevaluable": {
-    "media-overlay-scrim property:background-image": "a gradient",
     "root property:backdrop-filter": "--a63-surface-backdrop is set only in native CSS",
     "root property:background-blend-mode": "a list",
     "root property:background-image": "a list",
