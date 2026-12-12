@@ -407,6 +407,7 @@
   --a63-type-display-large-font-weight-strong: 700;
   --a63-motion-duration-fast: 150ms;
   --a63-motion-duration-normal: 250ms;
+  --a63-motion-duration-slow: 500ms;
   --a63-motion-duration-overlay: 450ms;
   --a63-motion-duration-swipe-dismiss: 400ms;
   --a63-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -420,6 +421,7 @@
   :root {
     --a63-motion-duration-fast: 0ms;
     --a63-motion-duration-overlay: 0ms;
+    --a63-motion-duration-slow: 0ms;
     --a63-motion-duration-swipe-dismiss: 0ms;
     --a63-motion-skeleton-shimmer-duration: 0ms;
   }
