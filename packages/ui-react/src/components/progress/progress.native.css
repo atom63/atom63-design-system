@@ -29,7 +29,7 @@
 }
 
 .a63-Progress-indicator[data-indeterminate] {
-  animation: a63-progress-indeterminate var(--duration-slower) linear infinite;
+  animation: a63-progress-indeterminate var(--a63-motion-progress-sweep-duration) linear infinite;
 }
 
 .a63-Progress-value {

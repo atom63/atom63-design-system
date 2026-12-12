@@ -164,7 +164,7 @@
       "description": "The spinner turns at a steady speed while the next page loads.",
       "states": ["loading"],
       "duration": {
-        "dim": [0.8, "s"]
+        "ref": "a63.motion.spinner.duration"
       },
       "easing": {
         "keyword": "linear"

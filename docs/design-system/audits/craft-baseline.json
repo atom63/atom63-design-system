@@ -257,8 +257,6 @@
   "raw-motion | packages/mdx/src/blocks/mermaid-diagram/mermaid-diagram.tsx | duration-150": 1,
   "raw-motion | packages/mdx/src/blocks/mermaid-diagram/mermaid-diagram.tsx | ease-out": 1,
   "raw-motion | packages/mdx/src/blocks/page-table-of-contents/page-table-of-contents.tsx | duration-150": 1,
-  "raw-motion | packages/ui-react/src/components/accordion/accordion.css | animation: 0.2s": 2,
-  "raw-motion | packages/ui-react/src/components/accordion/accordion.css | transition: 0.2s": 2,
   "raw-motion | packages/ui-react/src/components/animated-check/animated-check.tsx | ease-out": 1,
   "raw-motion | packages/ui-react/src/components/button/button.css | animation-duration: 1.6s": 1,
   "raw-motion | packages/ui-react/src/media/video-dialog.tsx | duration-200": 2,

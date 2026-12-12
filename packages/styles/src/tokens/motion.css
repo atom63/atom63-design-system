@@ -23,6 +23,9 @@
     --a63-motion-ease-emphasized: var(--ease-emphasized);
     --a63-motion-control-feedback-duration: var(--a63-motion-duration-fast);
     --a63-motion-skeleton-shimmer-duration: var(--duration-1500);
+    --a63-motion-disclosure-duration: 200ms;
+    --a63-motion-spinner-duration: 800ms;
+    --a63-motion-progress-sweep-duration: var(--duration-1000);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -34,6 +37,9 @@
       --a63-motion-duration-overlay: 0ms;
       --a63-motion-duration-swipe-dismiss: 0ms;
       --a63-motion-skeleton-shimmer-duration: 0ms;
+      --a63-motion-disclosure-duration: 0ms;
+      --a63-motion-spinner-duration: 0ms;
+      --a63-motion-progress-sweep-duration: 0ms;
     }
   }
 }

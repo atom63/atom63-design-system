@@ -589,7 +589,7 @@ export const crossRendererContracts = [
     ],
     "motion": {
       "kind": "panel-reveal",
-      "durationToken": "0.2s",
+      "durationToken": "motion-disclosure",
       "easing": "control-feedback-ease",
       "direction": "down",
       "reducedMotion": "static"
@@ -912,7 +912,7 @@ export const crossRendererContracts = [
     ],
     "motion": {
       "kind": "spinner",
-      "durationToken": "0.8s",
+      "durationToken": "motion-spinner",
       "easing": "linear",
       "direction": "none",
       "reducedMotion": "static"
