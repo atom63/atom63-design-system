@@ -78,4 +78,26 @@ describe('Tabs', () => {
     expect(container.querySelector('.a63-Tabs-list')).toHaveAttribute('data-size', 'lg')
     expect(container.querySelector('.a63-Tabs-tab')).toHaveAttribute('data-size', 'lg')
   })
+  it('selects a tab as an arrow key focuses it, unless the list activates by hand', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<Example />)
+    await user.click(screen.getByRole('tab', { name: 'One' }))
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Two' })).toHaveAttribute('aria-selected', 'true')
+    unmount()
+
+    render(
+      <Tabs defaultValue="one">
+        <TabsList activateOnFocus={false}>
+          <TabsTab value="one">One</TabsTab>
+          <TabsTab value="two">Two</TabsTab>
+        </TabsList>
+      </Tabs>
+    )
+    await user.click(screen.getByRole('tab', { name: 'One' }))
+    await user.keyboard('{ArrowRight}')
+    const two = screen.getByRole('tab', { name: 'Two' })
+    expect(two).toHaveFocus()
+    expect(two).toHaveAttribute('aria-selected', 'false')
+  })
 })

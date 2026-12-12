@@ -45,7 +45,7 @@ export interface TabsContract {
 }
 
 export const tabsContract = {
-  accessibility: { pattern: 'tabs', options: { activation: 'manual' } },
+  accessibility: { pattern: 'tabs', options: { activation: 'automatic' } },
   defaultVariant: 'default',
   defaultSize: 'md',
   variants: tabsVariants,

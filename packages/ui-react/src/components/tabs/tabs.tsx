@@ -28,12 +28,20 @@ export function Tabs({ className, ...props }: TabsPrimitive.Root.Props): React.R
 }
 
 export interface TabsListProps extends TabsPrimitive.List.Props {
+  /**
+   * Whether a tab is selected as soon as an arrow key moves focus to it (automatic activation,
+   * the default). Pass `false` for manual activation, where Enter or Space selects the focused
+   * tab: for panels that are slow or expensive to show.
+   * @default true
+   */
+  activateOnFocus?: boolean
   /** `'default'` is a deprecated alias of `'md'`. */
   size?: TabsSize | TabsSizeAlias
   variant?: TabsVariant
 }
 
 export function TabsList({
+  activateOnFocus = true,
   children,
   className,
   size: sizeProp = tabsContract.defaultSize,
@@ -43,6 +51,7 @@ export function TabsList({
   const size = sizeProp === 'default' ? 'md' : sizeProp
   return (
     <TabsPrimitive.List
+      activateOnFocus={activateOnFocus}
       className={cn('a63-Tabs-list', className)}
       data-size={size}
       data-slot="tabs-list"
