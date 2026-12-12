@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-conversation",
+  "description": "How ChatConversation looks: the SURFACE archetype with no edge of its own, inside the chat's panel. The content pads the transcript by the inset step above and below. The jump button, a raised round Button, sits the inset step above the bottom edge; while the reader follows the latest turn it is hidden, faded out and a tight step low, and once they scroll up it shows in place. The web renderer prints it as the rules of chat-conversation.css; chat-conversation.native.css holds the layout, the jump button's centring and its transitions (it enters with a fade and a rise on the normal duration and leaves on the fast one, both on the standard curve, and only appears and disappears under reduced motion).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The content: the inset step above and below the transcript.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The jump button while the reader follows the latest turn: the inset step above the bottom edge, hidden, faded out and a tight step low, out of the pointer's way.",
+      "part": "jump",
+      "when": {},
+      "properties": {
+        "inset-block-end": {
+          "var": "--a63-space-4"
+        },
+        "visibility": {
+          "keyword": "hidden"
+        },
+        "opacity": 0,
+        "translate": {
+          "seq": [
+            0,
+            {
+              "var": "--a63-space-1"
+            }
+          ]
+        },
+        "pointer-events": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Scrolled up: the jump button shows in place and takes the pointer.",
+      "part": "jump",
+      "when": {
+        "state": "scrolled-up"
+      },
+      "properties": {
+        "visibility": {
+          "keyword": "visible"
+        },
+        "opacity": 1,
+        "translate": {
+          "keyword": "none"
+        },
+        "pointer-events": {
+          "keyword": "auto"
+        }
+      }
+    }
+  ]
+}

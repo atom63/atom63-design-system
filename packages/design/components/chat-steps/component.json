@@ -24,23 +24,39 @@
       "role": "The step’s status icon, hidden from assistive technology; the host can replace it.",
       "presence": "always"
     },
+    "connector": {
+      "role": "The hairline from one step’s status icon to the next; the last step has none.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The step’s title, led by its status as text for screen readers.",
+      "presence": "always"
+    },
     "description": {
       "role": "A line of detail under the step’s title.",
       "presence": "optional"
     }
   },
   "states": {
-    "precedence": ["open", "closed"],
+    "precedence": ["focus-visible", "open", "hover", "closed"],
     "values": {
       "closed": {
         "description": "The steps are folded under the trigger.",
         "drawn": "base",
         "required": true
       },
+      "hover": {
+        "description": "A pointer is over the trigger; its label turns to the primary text.",
+        "drawn": "recipe"
+      },
       "open": {
         "description": "The steps show as an ordered list under the trigger.",
         "drawn": "structure",
         "required": true
+      },
+      "focus-visible": {
+        "description": "The trigger has keyboard focus, shown by the focus ring outside it.",
+        "drawn": "recipe"
       }
     }
   },
