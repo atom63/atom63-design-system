@@ -13,9 +13,15 @@ import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
 import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { useOpenChangeOnce } from '../../lib/open-change-once'
 import { usePortalContainer } from '../portal-container'
 
-export const Select = SelectPrimitive.Root
+/** The select root (Base UI's), reporting each open change once. */
+export function Select<Value, Multiple extends boolean | undefined = false>(
+  props: SelectPrimitive.Root.Props<Value, Multiple>
+): React.ReactElement {
+  return <SelectPrimitive.Root {...props} {...useOpenChangeOnce(props)} />
+}
 
 /**
  * Visual shell for `SelectTrigger`. Reuse for popovers or other controls that

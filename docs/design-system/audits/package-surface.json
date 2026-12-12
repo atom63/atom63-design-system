@@ -478,6 +478,7 @@
         "build": "tsup && node ../../scripts/design-system/preserve-use-client.mjs",
         "lint": "eslint . --cache --max-warnings 11",
         "test": "vitest run",
+        "test:browser": "vitest run --config vitest.browser.config.ts",
         "test:watch": "vitest",
         "typecheck": "tsc --noEmit"
       },

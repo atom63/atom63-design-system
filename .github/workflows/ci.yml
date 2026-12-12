@@ -208,6 +208,10 @@ jobs:
       - name: Test React UI
         run: pnpm --filter @atom63/ui-react test
 
+      # The tests that need layout and real focus (the transition cases, Carousel's among them).
+      - name: Test React UI in Chromium
+        run: pnpm --filter @atom63/ui-react test:browser
+
       - name: Typecheck MDX
         run: pnpm --filter @atom63/mdx typecheck
 

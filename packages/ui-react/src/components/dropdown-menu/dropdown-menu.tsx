@@ -11,6 +11,7 @@ import * as React from 'react'
 
 import { cn } from '../../lib/cn'
 import { MenuToneContext, menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { useOpenChangeOnce } from '../../lib/open-change-once'
 import { usePortalContainer } from '../portal-container'
 
 /*
@@ -30,8 +31,15 @@ import { usePortalContainer } from '../portal-container'
  * migrate to `render={<Button …/>}`.
  */
 
+/** The menu root (Base UI's), reporting each open change once. */
 export function DropdownMenu(props: DropdownMenuPrimitive.Root.Props): React.ReactElement {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+  return (
+    <DropdownMenuPrimitive.Root
+      data-slot="dropdown-menu"
+      {...props}
+      {...useOpenChangeOnce(props)}
+    />
+  )
 }
 
 export function DropdownMenuGroup(props: DropdownMenuPrimitive.Group.Props): React.ReactElement {

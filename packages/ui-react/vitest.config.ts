@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defaultClientConditions } from 'vite'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 import { sharedTestOptions } from '../../config/vite/vitest-defaults'
 
@@ -13,6 +13,8 @@ export default defineConfig({
   test: {
     ...sharedTestOptions,
     environment: 'jsdom',
+    // *.browser.test.tsx need a real browser: vitest.browser.config.ts runs them.
+    exclude: [...configDefaults.exclude, 'src/**/*.browser.test.tsx'],
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
   },

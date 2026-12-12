@@ -8,10 +8,11 @@
   // Stories depend on Storybook tooling owned by @atom63/storybook, not this
   // library; the Storybook app compiles them, so exclude from the lib typecheck.
   // recipes.test.ts, contract-variants.test.ts, toaster-styles.test.tsx,
-  // page-padding.test.ts and conformance/transitions.test.tsx are
+  // page-padding.test.ts are
   // NODE-based registry checks (they read source files via node:fs) that vitest
   // runs — they aren't shipped lib code, and pulling node globals into a browser
-  // UI library's typecheck would be wrong.
+  // UI library's typecheck would be wrong. The conformance tests read the generated transition
+  // cases from packages/design, outside rootDir.
   "exclude": [
     "**/*.stories.tsx",
     "**/*.mdx",
@@ -19,6 +20,6 @@
     "src/components/contract-variants.test.ts",
     "src/components/toaster/toaster-styles.test.tsx",
     "src/layout/page-padding.test.ts",
-    "src/conformance/transitions.test.tsx"
+    "src/conformance/*.test.tsx"
   ]
 }
