@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  type ButtonEdge,
   type ButtonShape,
   type ButtonSize,
   type ButtonTone,
@@ -15,6 +16,12 @@ import { cn } from '../../lib/cn'
 import { wrapTextRuns } from '../../lib/wrap-text-runs'
 
 export interface ButtonProps extends useRender.ComponentProps<'button'> {
+  /**
+   * Pulls the button out by its own inline padding (for an icon size, the space around the icon)
+   * at the start, the end or both edges, so its ink, not its box, meets the container's inset.
+   * For a ghost or link button at a container's edge, whose box shows only on hover.
+   */
+  edge?: ButtonEdge
   /** An unread dot (`true`) or a count at the top-end corner, such as unread notifications. */
   indicator?: boolean | number
   /** What the indicator means, added to the accessible name. Defaults to "New" for a dot and "{n} new" for a count, with "99+" above 99 as drawn. Include the drawn count in your own label. */
@@ -91,6 +98,7 @@ export function Button({
   children,
   className,
   disabled,
+  edge,
   indicator,
   indicatorLabel,
   loading = false,
@@ -151,6 +159,7 @@ export function Button({
     className: cn('a63-Button', className),
     'data-button': '',
     'data-disabled': isDisabled ? '' : undefined,
+    'data-edge': edge,
     'data-loading': loading ? '' : undefined,
     'data-shape': shape,
     'data-size': size,

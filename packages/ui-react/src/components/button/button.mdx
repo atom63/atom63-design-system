@@ -10,7 +10,7 @@ The raised **action** archetype. Renders a `<button>` (or any element via `rende
 
 ## Anatomy
 
-- Root `.a63-Button` — `data-slot="button"`, carries `data-variant`, `data-size`, `data-tone`, and (when loading) `data-loading` + `aria-busy`.
+- Root `.a63-Button` — `data-slot="button"`, carries `data-variant`, `data-size`, `data-tone`, `data-edge` (when set), and (when loading) `data-loading` + `aria-busy`.
 - Label `.a63-Button-label` — `data-slot="button-label"`, wraps children.
 - Spinner `.a63-Button-spinner` — `data-slot="button-spinner"`, present when `loading`; label text is transparent and the spinner centers over the button.
 
@@ -21,6 +21,7 @@ The raised **action** archetype. Renders a `<button>` (or any element via `rende
 - **Floating:** `raised` (panel fill, primary text, soft shadow, no border) with `shape="round"` at an icon size is the floating button over a map or a light photo (back, locate, layers). Over dark media use `overlay`.
 - **Pills:** `shape="round"` and `dashed` at a labelled size correct their ends optically. An icon at an end sits concentric with the rounded cap, (height − icon) / 2 from the edge, and a label at an end gets back the r × (1 − π/4) the curve cuts away (about 3.4px at `md`). Each end is corrected for whatever lands on it, so icon-first, icon-last and label-only pills all work, in either direction. Story: *Round Optical Padding*.
 - **Tone:** `neutral` (default) and `muted`. `muted` applies to `ghost` only: the glyph and label rest in the secondary text colour and go to full contrast on hover, focus and press. Use it for secondary actions in toolbars, rows and card headers.
+- **Edge:** `edge="start"`, `"end"` or `"both"` pulls the button out by its own inline padding (for an icon size, the space around the icon), so the ink of a `ghost` or `link` button at a container's edge meets the container's inset, as the text beside it does. Unset by default. Story: *Edge*.
 - **Sizes:** `xs` `sm` `md` `lg` `xl` + `icon-xs` `icon-sm` `icon` `icon-lg` `icon-xl` (default `md`).
 - Source of truth: `@atom63/ui-foundation` → `contracts/components/button.json`.
 

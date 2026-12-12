@@ -278,6 +278,7 @@ export type {
 } from './components/button-group/button-group-contract'
 export {
   buttonContract,
+  buttonEdges,
   buttonShapes,
   buttonSizes,
   buttonSlots,
@@ -290,6 +291,7 @@ export {
 } from './components/button/button-contract'
 export type {
   ButtonContract,
+  ButtonEdge,
   ButtonShape,
   ButtonSize,
   ButtonSlot,
@@ -1202,6 +1204,7 @@ export {
   selectSlots,
   selectStates,
   selectTokenSlots,
+  selectVariants,
   selectVisualArchetypes,
 } from './components/select/select-contract'
 export type {
@@ -1210,6 +1213,7 @@ export type {
   SelectSlot,
   SelectState,
   SelectTokenSlot,
+  SelectVariant,
   SelectVisualArchetype,
 } from './components/select/select-contract'
 export {

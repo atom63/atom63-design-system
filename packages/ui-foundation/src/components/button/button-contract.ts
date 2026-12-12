@@ -38,6 +38,7 @@ export const buttonSizes = [
 ] as const
 export const buttonShapes = ['default', 'round'] as const
 export const buttonTones = ['neutral', 'muted'] as const
+export const buttonEdges = ['start', 'end', 'both'] as const
 export const buttonStates = [
   'rest',
   'hover',
@@ -67,6 +68,7 @@ export type ButtonVariant = (typeof buttonVariants)[number]
 export type ButtonSize = (typeof buttonSizes)[number]
 export type ButtonShape = (typeof buttonShapes)[number]
 export type ButtonTone = (typeof buttonTones)[number]
+export type ButtonEdge = (typeof buttonEdges)[number]
 export type ButtonState = (typeof buttonStates)[number]
 export type ButtonSlot = (typeof buttonSlots)[number]
 export type ButtonTokenSlot = (typeof buttonTokenSlots)[number]
@@ -86,6 +88,7 @@ export interface ButtonContract {
   defaultSize: ButtonSize
   defaultTone: ButtonTone
   defaultVariant: ButtonVariant
+  edges: readonly ButtonEdge[]
   shapes: readonly ButtonShape[]
   slots: readonly ButtonSlot[]
   states: readonly ButtonState[]
@@ -100,6 +103,7 @@ export const buttonContract = {
   defaultSize: 'md',
   defaultTone: 'neutral',
   defaultVariant: 'default',
+  edges: buttonEdges,
   shapes: buttonShapes,
   slots: buttonSlots,
   states: buttonStates,

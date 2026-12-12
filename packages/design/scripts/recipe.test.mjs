@@ -52,8 +52,8 @@ test('the cell table round-trips through its diffs', () => {
   const table = cellTable('button')
   const ids = [...cellsOf('button').keys()]
   assert.equal(table.base, ids[0])
-  const hover = cellIn(table, 'primary/md/default/neutral/hover', table.looks[0])
-  const rest = cellIn(table, 'primary/md/default/neutral/rest', table.looks[0])
+  const hover = cellIn(table, 'primary/md/default/neutral/-/hover', table.looks[0])
+  const rest = cellIn(table, 'primary/md/default/neutral/-/rest', table.looks[0])
   assert.notEqual(hover.root['property:background-color'], rest.root['property:background-color'])
   assert.equal(hover.root['slot:height'], rest.root['slot:height'])
 })

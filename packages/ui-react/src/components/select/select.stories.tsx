@@ -28,10 +28,12 @@ function Demo({
   disabled,
   invalid,
   portalContainer,
+  variant,
 }: {
   size?: (typeof selectSizes)[number]
   disabled?: boolean
   invalid?: boolean
+  variant?: 'default' | 'ghost'
   portalContainer?: SelectPopupProps['portalContainer']
 }) {
   const [value, setValue] = useState('all')
@@ -43,6 +45,7 @@ function Demo({
           disabled={disabled}
           invalid={invalid}
           size={size}
+          variant={variant}
         >
           <SelectValue />
         </SelectTrigger>
@@ -76,6 +79,18 @@ export const Sizes: Story = {
     <div style={{ display: 'flex', gap: 16, alignItems: 'start' }}>
       {selectSizes.map(size => (
         <Demo key={size} size={size} />
+      ))}
+    </div>
+  ),
+}
+
+/** `variant="ghost"`: no box at rest, a ghost button's fill on hover, for a trigger that
+ *  stands in a title or a breadcrumb. Shown at each size. */
+export const Ghost: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 16, alignItems: 'start' }}>
+      {selectSizes.map(size => (
+        <Demo key={size} size={size} variant="ghost" />
       ))}
     </div>
   ),

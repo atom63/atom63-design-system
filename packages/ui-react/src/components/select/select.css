@@ -202,6 +202,7 @@
   --select-font-size: var(--a63-control-font-size-md);
   --select-icon-size: var(--a63-control-icon-size-md);
   --select-gap: var(--a63-control-gap);
+  --select-hover-border: color-mix(in oklch, var(--select-border), var(--a63-text-primary) 18%);
   gap: var(--select-gap);
   height: var(--select-height);
   min-height: var(--select-height);
@@ -271,6 +272,15 @@
   --select-icon-size: var(--a63-control-icon-size-lg);
 }
 
+/* variant="ghost": no box at rest (no fill, edge or shadow), so the trigger can stand in a title or a breadcrumb and pick; its type stays the size's (lg for a title). An invalid ghost trigger still draws the invalid edge, and focus draws the ring alone. */
+.a63-Select-trigger[data-variant='ghost'] {
+  --select-background: transparent;
+  --select-border: transparent;
+  --select-shadow: none;
+  --select-focus-border: transparent;
+  --select-hover-border: transparent;
+}
+
 /* Placeholder: the value in tertiary text, quieter than a chosen value. */
 .a63-Select-trigger .a63-Select-value[data-placeholder] {
   color: var(--a63-text-tertiary);
@@ -282,12 +292,13 @@
   --select-border: var(--a63-border-danger);
   --select-focus-border: var(--a63-status-danger);
   --select-focus-ring: var(--a63-status-danger);
+  --select-hover-border: color-mix(in oklch, var(--select-border), var(--a63-text-primary) 18%);
 }
 
-/* Hover, where a fine pointer can hover: the border takes 18% of the primary text. */
+/* Hover, where a fine pointer can hover: the hover border, which takes 18% of the primary text into the border. */
 @media (hover: hover) and (pointer: fine) {
   .a63-Select-trigger:where(:not([data-disabled])):hover {
-    border-color: color-mix(in oklch, var(--select-border), var(--a63-text-primary) 18%);
+    border-color: var(--select-hover-border);
   }
 }
 
@@ -317,6 +328,13 @@
 /* A disabled option: the menu’s disabled opacity. */
 .a63-Select-item[data-disabled] {
   opacity: var(--a63-menu-disabled-opacity);
+}
+
+/* A ghost trigger under a fine pointer: a ghost button's hover fill. */
+@media (hover: hover) and (pointer: fine) {
+  .a63-Select-trigger[data-variant='ghost']:where(:not([data-disabled])):hover {
+    background-color: var(--a63-surface-control-hover);
+  }
 }
 
 /* The accent menu tone: a highlighted option's check takes the primary

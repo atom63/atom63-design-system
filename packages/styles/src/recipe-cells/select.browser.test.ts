@@ -9,12 +9,12 @@ import { checkCells, host, type Drawn } from './cells'
 const svg = () => document.createElementNS('http://www.w3.org/2000/svg', 'svg')
 
 /**
- * A Select as the web binding draws a cell: the size and the trigger's states on the trigger, and
- * beside it an option with its check (the popup is portalled out of the trigger), carrying the
- * option's states. Hover and focus come by real input.
+ * A Select as the web binding draws a cell: the size, the variant and the trigger's states on the
+ * trigger, and beside it an option with its check (the popup is portalled out of the trigger),
+ * carrying the option's states. Hover and focus come by real input.
  */
 async function draw(id: string): Promise<Drawn> {
-  const [size, stateText] = id.split('/')
+  const [size, variant, stateText] = id.split('/')
   const states = stateText.split('+')
   const element = (tag: string, name: string) => {
     const made = document.createElement(tag)
@@ -24,6 +24,7 @@ async function draw(id: string): Promise<Drawn> {
   const root = element('button', 'trigger') as HTMLButtonElement
   root.type = 'button'
   root.dataset.size = size
+  root.dataset.variant = variant
   if (states.includes('invalid')) root.dataset.invalid = ''
   if (states.includes('disabled')) root.dataset.disabled = ''
   if (states.includes('open')) root.dataset.popupOpen = ''

@@ -5,6 +5,7 @@ export {
   selectSlots,
   selectStates,
   selectTokenSlots,
+  selectVariants,
   selectVisualArchetypes,
 } from './select-contract'
 export type {
@@ -13,5 +14,6 @@ export type {
   SelectSlot,
   SelectState,
   SelectTokenSlot,
+  SelectVariant,
   SelectVisualArchetype,
 } from './select-contract'

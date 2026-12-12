@@ -8,12 +8,13 @@ import { checkCells, host, type Drawn } from './cells'
 
 /** The Button as the web binding draws a cell; hover and focus are real pointer and keyboard input. */
 async function draw(id: string): Promise<Drawn> {
-  const [variant, size, shape, tone, stateText] = id.split('/')
+  const [variant, size, shape, tone, edge, stateText] = id.split('/')
   const states = stateText.split('+')
   const button = document.createElement('button')
   button.className = 'a63-Button'
   button.type = 'button'
   Object.assign(button.dataset, { slot: 'button', variant, size, shape, tone })
+  if (edge !== '-') button.dataset.edge = edge
   if (states.includes('pressed')) button.dataset.pressed = ''
   if (states.includes('disabled')) button.dataset.disabled = ''
   if (states.includes('disabled') && !states.includes('loading')) button.disabled = true
