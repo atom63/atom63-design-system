@@ -16,10 +16,94 @@ const UI_BOLD = { family: 'Inter', style: 'Semi Bold' }
 const INK = { r: 0.09, g: 0.09, b: 0.1 }
 const MUTED = { r: 0.42, g: 0.42, b: 0.45 }
 
+// The token variables (see src/bindings.mjs): name → variable, id → variable, collection id →
+// collection, loaded once per run; `modes` is the board being drawn's collection id → mode id.
+const vars = { byName: new Map(), byId: new Map(), collections: new Map(), modes: new Map() }
+const stats = { bound: 0, literal: 0, mismatched: [] }
+
+async function loadVariables() {
+  vars.byName.clear()
+  vars.byId.clear()
+  vars.collections.clear()
+  for (const c of await figma.variables.getLocalVariableCollectionsAsync())
+    vars.collections.set(c.id, c)
+  for (const v of await figma.variables.getLocalVariablesAsync()) {
+    const c = vars.collections.get(v.variableCollectionId)
+    vars.byId.set(v.id, v)
+    if (c) vars.byName.set(`${c.name}/${v.name}`, v)
+  }
+}
+
+/** A variable's value in the board's modes, following aliases. */
+function resolve(variable, depth = 0) {
+  const c = vars.collections.get(variable.variableCollectionId)
+  if (!c || depth > 20) return undefined
+  const value = variable.valuesByMode[vars.modes.get(c.id) ?? c.defaultModeId]
+  if (value && value.type === 'VARIABLE_ALIAS') {
+    const target = vars.byId.get(value.id)
+    return target && resolve(target, depth + 1)
+  }
+  return value
+}
+
+/** The variable `name` where it resolves to `expected` in the board's modes. */
+function boundVariable(name, matches) {
+  const v = name && vars.byName.get(name)
+  if (!v) return undefined
+  if (matches(resolve(v))) return v
+  stats.mismatched.push(name)
+  return undefined
+}
+
 const paint = (palette, index) => {
   const c = index === undefined ? undefined : palette[index]
   if (!c) return []
-  return [{ type: 'SOLID', color: { r: c[0], g: c[1], b: c[2] }, opacity: c[3] }]
+  const literal = { type: 'SOLID', color: { r: c[0], g: c[1], b: c[2] }, opacity: c[3] }
+  const close = (x, y) => Math.abs(x - y) < 0.003
+  const v = boundVariable(
+    c[4],
+    value =>
+      value &&
+      close(value.r, c[0]) &&
+      close(value.g, c[1]) &&
+      close(value.b, c[2]) &&
+      close(value.a ?? 1, c[3])
+  )
+  if (!v) {
+    stats.literal++
+    return [literal]
+  }
+  stats.bound++
+  return [
+    figma.variables.setBoundVariableForPaint(
+      { type: 'SOLID', color: literal.color, opacity: 1 },
+      'color',
+      v
+    ),
+  ]
+}
+
+const FIELDS = {
+  r: ['topLeftRadius', 'topRightRadius', 'bottomRightRadius', 'bottomLeftRadius'],
+  px: ['paddingLeft', 'paddingRight'],
+  py: ['paddingTop', 'paddingBottom'],
+  gap: ['itemSpacing'],
+  sw: ['strokeWeight'],
+}
+/** Binds a box's radius, padding, gap and border width to the variables its tile names. */
+function bindNumbers(f, box) {
+  for (const [key, name] of Object.entries(box.bind || {})) {
+    const fields = FIELDS[key]
+    if (!fields || (key !== 'r' && key !== 'sw' && f.layoutMode === 'NONE')) continue
+    const now = box[key]
+    const v = boundVariable(
+      name,
+      value => typeof value === 'number' && Math.abs(value - now) < 0.01
+    )
+    if (!v) continue
+    for (const field of fields) f.setBoundVariable(field, v)
+    stats.bound++
+  }
 }
 /** Gradient layers (topmost first, as CSS lists them) as Figma paints, bottom first. */
 const gradientPaints = layers =>
@@ -107,6 +191,7 @@ function drawBox(box, palette) {
     if (box.u) t.textDecoration = 'UNDERLINE'
     if (box.st) t.textDecoration = 'STRIKETHROUGH'
     if (box.o !== undefined) t.opacity = box.o
+    if (box.lit) t.name = `${box.c} — literal: ${box.lit}`
     return t
   }
   if (box.shape === 'icon') {
@@ -132,7 +217,7 @@ function drawBox(box, palette) {
     box.lay === 'abs'
       ? figma.createFrame()
       : figma.createAutoLayout(box.lay === 'col' ? 'VERTICAL' : 'HORIZONTAL')
-  f.name = box.n || 'box'
+  f.name = box.lit ? `${box.n || 'box'} — literal: ${box.lit}` : box.n || 'box'
   f.clipsContent = Boolean(box.clip)
   if (box.lay !== 'abs') {
     f.primaryAxisAlignItems = box.al || 'CENTER'
@@ -173,6 +258,7 @@ function drawBox(box, palette) {
   } else f.strokeWeight = box.sw || 1
   f.strokeAlign = 'INSIDE'
   if (box.dash) f.dashPattern = [4, 3]
+  bindNumbers(f, box)
   if (box.o !== undefined) f.opacity = box.o
   if (box.x !== undefined) f.x = box.x
   if (box.y !== undefined) f.y = box.y
@@ -308,6 +394,16 @@ function drawBoard(sheet, board, packed, palette) {
   const muted = dark ? { r: 0.62, g: 0.62, b: 0.66 } : MUTED
   const name = `${PREFIX}${sheet.component}/${board.look}`
   const b = figma.createAutoLayout('VERTICAL', { name, itemSpacing: 0 })
+  // The board shows its look through the variables' modes: switch them to see another look.
+  vars.modes.clear()
+  const [theme, brand, mode] = board.look.split('/')
+  const wanted = { theme, brand, semantics: mode === 'dark' ? 'Dark' : 'Light' }
+  for (const c of vars.collections.values()) {
+    const m = wanted[c.name] && c.modes.find(x => x.name === wanted[c.name])
+    if (!m) continue
+    b.setExplicitVariableModeForCollection(c, m.modeId)
+    vars.modes.set(c.id, m.modeId)
+  }
   b.paddingLeft = b.paddingRight = b.paddingTop = b.paddingBottom = 24
   b.cornerRadius = 12
   b.fills = paint(palette, board.bg)
@@ -361,7 +457,7 @@ function drawBoard(sheet, board, packed, palette) {
       const box = grid[r][c]
       if (box) {
         const node = drawBox(box, palette)
-        node.name = `${sheet.component} · ${row ? `${row}/` : ''}${col} · ${board.look}`
+        node.name = `${sheet.component} · ${row ? `${row}/` : ''}${col} · ${board.look}${box.lit ? ` — literal: ${box.lit}` : ''}`
         slot.appendChild(node)
       }
       line.appendChild(slot)
@@ -387,6 +483,9 @@ export async function run(sheet, packed, palette, { header }) {
         unpack(box, { label: sheet.label, font: board.font, defaults: packed.defaults })
       )
   const failedFonts = await loadFonts(unpacked)
+  await loadVariables()
+  stats.bound = stats.literal = 0
+  stats.mismatched = []
   const created = []
   let top = 0
   const head = topLevel(page, `${PREFIX}${sheet.component}/header`)[0]
@@ -407,7 +506,18 @@ export async function run(sheet, packed, palette, { header }) {
     placeBoard(page, node, theme, top)
     created.push(node.id)
   }
-  return { page: page.id, created, failedFonts, boards: boards.map(b => b.look) }
+  return {
+    page: page.id,
+    created,
+    failedFonts,
+    boards: boards.map(b => b.look),
+    // Bound values, literal paints, and bindings dropped because the variable disagreed.
+    variables: {
+      bound: stats.bound,
+      literalPaints: stats.literal,
+      mismatched: [...new Set(stats.mismatched)],
+    },
+  }
 }
 
 /** `run` for a script that carries its boards and palette deflated and in base64. */

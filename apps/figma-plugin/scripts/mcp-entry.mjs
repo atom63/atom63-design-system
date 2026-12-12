@@ -5,6 +5,7 @@
  * returns what still differs (`after`), which should be nothing. `figma` is the plugin API
  * global.
  */
+import { inflateSync, strFromU8 } from 'fflate'
 import { sync } from '../src/sync.mjs'
 
 /** use_figma returns are size-limited: list at most this many changes and say how many more. */
@@ -39,4 +40,14 @@ export async function run(chunk, spec, options) {
   const result = { chunk, mode: options.dryRun ? 'compare' : 'sync', ...summarize(report) }
   if (!options.dryRun) result.after = summarize(await sync(spec, { ...options, dryRun: true }, api))
   return result
+}
+
+/**
+ * `run` with the chunk packed: its JSON deflated and in base64 (see scripts/build.mjs). The
+ * script checks the data's checksum before it calls this.
+ */
+export function runPacked(chunk, data, options) {
+  // eslint-disable-next-line no-undef -- the plugin API global
+  const spec = JSON.parse(strFromU8(inflateSync(figma.base64Decode(data))))
+  return run(chunk, spec, options)
 }

@@ -1,8 +1,24 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { buildScripts } from '../scripts/build.mjs'
 import { buildSheetScripts, SHEET_CHARS } from '../scripts/build-sheets.mjs'
 import { drafts, parseTarget, snippet } from '../scripts/feedback.mjs'
 import { loadTable, SHEETS } from '../src/sheets.mjs'
+import { buildSpec } from '../src/spec.mjs'
+import { fakeFigma as fakeFile } from './fake-figma.mjs'
+
+const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor
+
+/** The file's token variables, as the token sync writes them (see bundle.test.mjs). */
+async function syncedVariables() {
+  const { figma } = fakeFile()
+  globalThis.figma = figma
+  for (const [file, code] of await buildScripts(buildSpec()))
+    if (file === '00-engine.js' || file.endsWith('-sync.js'))
+      await new AsyncFunction('figma', code)(figma)
+  return figma.variables
+}
+const variables = await syncedVariables()
 
 /** Just enough of the plugin API to run a sheet script and read back the layer names. */
 function fakeFigma() {
@@ -38,6 +54,16 @@ function fakeFigma() {
         n.width = w
         n.height = h
       },
+      boundVariables: {},
+      setBoundVariable(field, variable) {
+        if (variable.resolvedType !== 'FLOAT') throw new Error(`${field}: not a number variable`)
+        n.boundVariables[field] = { type: 'VARIABLE_ALIAS', id: variable.id }
+      },
+      modes: {},
+      setExplicitVariableModeForCollection(collection, modeId) {
+        if (!collection.modes.some(m => m.modeId === modeId)) throw new Error('unknown mode')
+        n.modes[collection.name] = modeId
+      },
     }
     return n
   }
@@ -62,11 +88,11 @@ function fakeFigma() {
     createAutoLayout: (d, props) =>
       Object.assign(node('FRAME', true), typeof d === 'object' ? d : props || {}),
     async loadFontAsync() {},
+    variables,
     base64Decode: text => new Uint8Array(Buffer.from(text, 'base64')),
   }
 }
 
-const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor
 const scripts = await buildSheetScripts(SHEETS)
 
 test('every sheet script fits a use_figma call an agent can read', () => {
@@ -75,6 +101,7 @@ test('every sheet script fits a use_figma call an agent can read', () => {
 })
 
 test('each component draws every cell once per look', async () => {
+  let bound = 0
   for (const name of SHEETS) {
     const figma = fakeFigma()
     // The stored drawer runs through `new Function`, which sees globals only, as in Figma.
@@ -83,11 +110,15 @@ test('each component draws every cell once per look', async () => {
     for (const [file, text] of scripts.filter(([f]) => f.startsWith(`${name}-`))) {
       const result = await new AsyncFunction('figma', text)(figma)
       assert.deepEqual(result.failedFonts, [], file)
+      // Every value bound to a variable is the value the cell holds in the board's look.
+      assert.deepEqual(result.variables.mismatched, [], file)
+      bound += result.variables.bound
     }
     const table = loadTable(name)
     const tiles = []
     const walk = n => {
-      if (n.name.startsWith(`${name} · `)) tiles.push(n.name)
+      // A tile's name is its address, then what it draws as literals (` — literal: …`).
+      if (n.name.startsWith(`${name} · `)) tiles.push(n.name.replace(/ — literal: .*$/, ''))
       n.children.forEach(walk)
     }
     walk(figma.root)
@@ -97,6 +128,7 @@ test('each component draws every cell once per look', async () => {
     assert.deepEqual(tiles.toSorted(), expected.toSorted(), name)
     for (const tile of tiles) assert.ok(parseTarget(tile)?.cell, tile)
   }
+  assert.ok(bound > 1000, `only ${bound} values bound`)
 })
 
 test('a sheet script refuses to run against another drawer', async () => {
