@@ -1,0 +1,81 @@
+/*
+ * ChatTypingIndicator structure: the row, the visually hidden label, the dots' beat and what it
+ * becomes under reduced motion and forced colors. The recipe (the dot size, the gap, the row's
+ * height, the colour and the dots' circle and resting opacity) is design data in
+ * packages/design/components/chat-typing-indicator/recipe.json; `pnpm generate:design` writes
+ * chat-typing-indicator.css from the two. Edit structure here and values there; never edit
+ * chat-typing-indicator.css. Each dot fades and rises in turn over --duration-1500. Under
+ * prefers-reduced-motion the animation stops and the dots rest at three steps of opacity, so the
+ * indicator still reads as "in progress".
+ */
+
+.a63-ChatTypingIndicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.a63-ChatTypingIndicator-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.a63-ChatTypingIndicator-dot {
+  background-color: currentColor;
+  animation: a63-chat-typing-dot var(--duration-1500) var(--ease-inout) infinite;
+}
+
+.a63-ChatTypingIndicator-dot:nth-child(2) {
+  animation-delay: calc(var(--duration-1500) / 6);
+}
+
+.a63-ChatTypingIndicator-dot:nth-child(3) {
+  animation-delay: calc(var(--duration-1500) / 3);
+}
+
+@keyframes a63-chat-typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(calc(-0.5 * var(--chat-typing-indicator-dot-size)));
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* After the recipe; the resting opacities and the forced fill are as specific as its dot rule, so they win. */
+@media (prefers-reduced-motion: reduce) {
+  .a63-ChatTypingIndicator-dot {
+    animation: none;
+  }
+
+  .a63-ChatTypingIndicator .a63-ChatTypingIndicator-dot:nth-child(2) {
+    opacity: 0.6;
+  }
+
+  .a63-ChatTypingIndicator .a63-ChatTypingIndicator-dot:nth-child(3) {
+    opacity: 0.85;
+  }
+}
+
+/* Forced colors (Windows High Contrast) replace the dots' fill with Canvas,
+   which would hide the indicator's only visible content. */
+@media (forced-colors: active) {
+  .a63-ChatTypingIndicator .a63-ChatTypingIndicator-dot {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

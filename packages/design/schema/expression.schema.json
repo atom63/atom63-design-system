@@ -95,6 +95,7 @@
             "linear",
             "baseline",
             "tabular-nums",
+            "visible",
             "hidden",
             "text",
             "wrap",

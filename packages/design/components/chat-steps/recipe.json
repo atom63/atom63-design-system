@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-steps",
+  "description": "How ChatSteps looks: the SURFACE archetype, on Collapsible, in the small type step and the secondary text. The trigger is a quiet text button that turns to the primary text under a pointer and takes the focus ring outside it; the list hangs under it, an item step between steps, with a hairline in the subtle border joining the status icons. A step's status colours its icon (complete in the success status, error in the danger text) and a running step's title reads in the primary text; pending and running icons stay secondary. The web renderer prints it as the rules of chat-steps.css; chat-steps.native.css holds the layout, the icons' size and alignment, the hairline's position and the visually hidden status text.",
+  "axes": ["status"],
+  "axisDefaults": {
+    "status": "complete"
+  },
+  "axisLists": {
+    "status": "statuses"
+  },
+  "rules": [
+    {
+      "description": "The group: the icon size, the small type step in secondary text.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "icon-size": {
+          "var": "--a63-control-icon-size-sm"
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "The trigger: a quiet text button at the control's height, a small step between its icon, label and chevron, in a medium weight.",
+      "part": "trigger",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        },
+        "min-block-size": {
+          "var": "--a63-control-min-size"
+        },
+        "padding-block": {
+          "var": "--a63-space-1"
+        },
+        "padding-inline": 0,
+        "border-radius": {
+          "var": "--a63-control-radius"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "Hover: the trigger's label turns to the primary text.",
+      "part": "trigger",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Focus: the control focus ring, one ring width outside the trigger.",
+      "part": "trigger",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "outline-offset": {
+          "var": "--a63-control-focus-ring-width"
+        }
+      }
+    },
+    {
+      "description": "The list: an item step between steps, an item step above the first and a tight step under the last.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block": {
+          "seq": [
+            {
+              "var": "--a63-space-2"
+            },
+            {
+              "var": "--a63-space-1"
+            }
+          ]
+        },
+        "padding-inline": 0
+      }
+    },
+    {
+      "description": "A step: an item step between its icon and its body.",
+      "part": "step",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The hairline to the next step's icon, in the subtle border.",
+      "part": "connector",
+      "when": {},
+      "properties": {
+        "border-inline-start": {
+          "seq": [
+            {
+              "var": "--a63-control-border-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-border-subtle"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "A complete step: its icon in the success status.",
+      "part": "icon",
+      "when": {
+        "status": "complete"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-status-success"
+        }
+      }
+    },
+    {
+      "description": "A failed step: its icon in the danger text.",
+      "part": "icon",
+      "when": {
+        "status": "error"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "A running step: its title in the primary text.",
+      "part": "title",
+      "when": {
+        "status": "running"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A step's description: the extra-small control type step.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    }
+  ]
+}

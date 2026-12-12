@@ -52,7 +52,66 @@
     "toggle": {
       "description": "A click, a tap, Enter or Space selects it or clears it, once per activation.",
       "states": ["rest", "off", "on", "hover", "pressed", "focus-visible"],
-      "outcomes": ["selected-state-is-visible", "activation-toggles-selection"]
+      "outcomes": ["selected-state-is-visible", "activation-toggles-selection"],
+      "transitions": [
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["off"],
+          "blockedBy": ["disabled"],
+          "to": "on",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["on"],
+          "to": "off",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "Enter"
+          },
+          "from": ["off"],
+          "blockedBy": ["disabled"],
+          "to": "on",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "Enter"
+          },
+          "from": ["on"],
+          "to": "off",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " "
+          },
+          "from": ["off"],
+          "blockedBy": ["disabled"],
+          "to": "on",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " "
+          },
+          "from": ["on"],
+          "to": "off",
+          "emits": "value-change",
+          "focus": "stays"
+        }
+      ]
     },
     "disable": {
       "description": "A disabled toggle keeps its selection whatever the input.",

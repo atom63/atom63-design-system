@@ -48,7 +48,47 @@
     "toggle": {
       "description": "A click, a tap or Space flips the value once and reports the new value.",
       "states": ["off", "on", "hover", "pressed", "focus-visible"],
-      "outcomes": ["value-is-boolean", "activation-toggles-value"]
+      "outcomes": ["value-is-boolean", "activation-toggles-value"],
+      "transitions": [
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["off"],
+          "blockedBy": ["disabled"],
+          "to": "on",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["on"],
+          "to": "off",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " "
+          },
+          "from": ["off"],
+          "blockedBy": ["disabled"],
+          "to": "on",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " "
+          },
+          "from": ["on"],
+          "to": "off",
+          "emits": "value-change",
+          "focus": "stays"
+        }
+      ]
     },
     "disable": {
       "description": "A disabled switch keeps its value whatever the input.",

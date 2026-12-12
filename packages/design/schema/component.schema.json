@@ -138,8 +138,98 @@
       "properties": {
         "description": { "type": "string", "minLength": 10 },
         "states": { "type": "array", "items": { "type": "string" } },
-        "outcomes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        "outcomes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "transitions": {
+          "description": "The behaviour as a state machine: each input, the states it applies in, and what it does. Every renderer runs each transition against its component (ADR 0010 Phase 5).",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/transition" }
+        }
       }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on"],
+      "anyOf": [{ "required": ["to"] }, { "required": ["emits"] }, { "required": ["focus"] }],
+      "properties": {
+        "on": { "$ref": "#/$defs/input" },
+        "from": {
+          "description": "The states the input applies in; any state when left out.",
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "blockedBy": {
+          "description": "States in which the input does nothing: no state change, no action, focus stays.",
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "to": { "description": "The state it ends in.", "type": "string" },
+        "emits": {
+          "description": "The event it reports to the host, once per input (a Button's action, a Dialog's open change).",
+          "enum": ["action", "open-change", "value-change"]
+        },
+        "focus": {
+          "description": "Where focus lands: on a part of the component, on the control that opened it, on the first focusable element inside, or where it was.",
+          "oneOf": [
+            { "enum": ["origin", "first-focusable", "stays"] },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["part"],
+              "properties": { "part": { "type": "string" } }
+            }
+          ]
+        }
+      }
+    },
+    "input": {
+      "description": "An input, in renderer-neutral terms.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key"],
+          "properties": {
+            "key": {
+              "description": "A key, by its KeyboardEvent.key name.",
+              "enum": [
+                "Enter",
+                " ",
+                "Escape",
+                "Tab",
+                "ArrowUp",
+                "ArrowDown",
+                "ArrowLeft",
+                "ArrowRight",
+                "Home",
+                "End",
+                "PageUp",
+                "PageDown",
+                "Backspace",
+                "Delete"
+              ]
+            },
+            "part": {
+              "description": "The part that has focus; the root when left out.",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["press"],
+          "properties": {
+            "press": {
+              "description": "A pointer press and release (a click or a tap) on a part, or outside the component.",
+              "type": "string"
+            }
+          }
+        }
+      ]
     },
     "outcome": {
       "type": "object",

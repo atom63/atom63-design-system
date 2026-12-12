@@ -1210,7 +1210,7 @@
         "chat-composer-submit",
         "chat-composer-footnote"
       ],
-      "states": ["rest", "focus-visible", "disabled", "streaming"],
+      "states": ["rest", "multiline", "focus-visible", "disabled", "streaming"],
       "tokenSlots": [],
       "visualArchetypes": ["field"]
     },
@@ -1266,7 +1266,7 @@
         "chat-step-icon",
         "chat-step-description"
       ],
-      "states": ["closed", "open"],
+      "states": ["closed", "hover", "open", "focus-visible"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
@@ -3654,7 +3654,7 @@
       "states": ["rest", "hover", "selected", "focus-visible", "disabled"],
       "tokenSlots": [],
       "visualArchetypes": ["segment", "surface"],
-      "accessibility": { "pattern": "tabs", "options": { "activation": "manual" } },
+      "accessibility": { "pattern": "tabs", "options": { "activation": "automatic" } },
       "composition": {
         "requiredParts": [
           {

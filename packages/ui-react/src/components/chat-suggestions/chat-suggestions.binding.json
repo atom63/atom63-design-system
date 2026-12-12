@@ -1,0 +1,13 @@
+{
+  "$comment": "How the web renderer draws ChatSuggestions' recipe (packages/design/components/chat-suggestions/recipe.json): the root class and the custom-property prefix of the slots. Each pill is a Button, drawn by Button's recipe. `pnpm generate:design` reads it to write chat-suggestions.css.",
+  "recipe": "packages/design/components/chat-suggestions/recipe.json",
+  "native": "chat-suggestions.native.css",
+  "output": "chat-suggestions.css",
+  "root": ".a63-ChatSuggestions",
+  "slotPrefix": "--chat-suggestions-",
+  "parts": {
+    "root": ""
+  },
+  "axes": {},
+  "states": {}
+}
