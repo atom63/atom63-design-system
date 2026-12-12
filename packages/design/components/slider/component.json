@@ -60,6 +60,28 @@
         "value-remains-within-the-declared-range",
         "interaction-updates-value-using-the-declared-step",
         "supports-adjustable-actions"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "key": "ArrowRight",
+            "part": "thumb"
+          },
+          "from": ["rest"],
+          "blockedBy": ["disabled"],
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "End",
+            "part": "thumb"
+          },
+          "from": ["rest"],
+          "blockedBy": ["disabled"],
+          "emits": "value-change",
+          "focus": "stays"
+        }
       ]
     },
     "disable": {
