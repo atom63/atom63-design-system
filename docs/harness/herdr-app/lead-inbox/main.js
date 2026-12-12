@@ -30,7 +30,7 @@ const onMachine = (machine) => (machine ? { on: machine } : {});
 // The live terminals and their folders, as one string: when it changes, which repos to read may have too.
 const liveWhere = () => terminals().filter((x) => x.state === "live").map((x) => `${x.address}\t${x.cwd}`).sort().join("\n");
 // Bytes: the largest image whose base64 (4/3 the size) still fits exec's 8 MiB of output, with room for the size line.
-const MAX_REMOTE_IMAGE = 6200000;
+const MAX_IMAGE = 6200000;
 const UNDO_MS = 5000; // Done and Drop wait this long, with Undo, before anything is written or sent
 
 // Compare-and-swap on another machine (writeTextFile is this computer's only). The new text comes on stdin (a
@@ -144,18 +144,16 @@ export default class Inbox extends View {
         // On another machine a ~/ path is read from that machine's home, where exec starts.
         const abs = machine && img.path.startsWith("~/") ? img.path.slice(2) : imagePath(img.path, card.box.folder, home());
         try {
-          let bytes;
-          if (machine) {
-            // Its size first, then its bytes: exec's output stops at 8 MiB, so check nothing was cut off.
-            const r = await exec("sh", ["-c", `n=$(wc -c < "$1") || exit 1; echo $n; [ $n -le ${MAX_REMOTE_IMAGE} ] || exit 7; base64 < "$1"`, "sh", abs],
-              { on: machine, timeout: 30000 });
-            if (r.code === 7) throw new Error(`too large to show from ${machine}`);
-            if (r.code !== 0) throw new Error(r.stderr.trim() || `exit ${r.code}`);
-            const nl = r.stdout.indexOf("\n");
-            const size = Number(r.stdout.slice(0, nl).trim());
-            bytes = fromBase64(r.stdout.slice(nl + 1));
-            if (bytes.length !== size) throw new Error(`got ${bytes.length} of ${size} bytes`);
-          } else bytes = await fs.readFile(abs);
+          // Read with exec here too: fs reads only inside home, after symlinks, so a repo on another disk is refused.
+          // Its size first, then its bytes: exec's output stops at 8 MiB, so check nothing was cut off.
+          const r = await exec("sh", ["-c", `n=$(wc -c < "$1") || exit 1; echo $n; [ $n -le ${MAX_IMAGE} ] || exit 7; base64 < "$1"`, "sh", abs],
+            { ...onMachine(machine), timeout: 30000 });
+          if (r.code === 7) throw new Error(`too large to show${machine ? ` from ${machine}` : ""}`);
+          if (r.code !== 0) throw new Error(r.stderr.trim() || `exit ${r.code}`);
+          const nl = r.stdout.indexOf("\n");
+          const size = Number(r.stdout.slice(0, nl).trim());
+          const bytes = fromBase64(r.stdout.slice(nl + 1));
+          if (bytes.length !== size) throw new Error(`got ${bytes.length} of ${size} bytes`);
           const ext = (/\.([A-Za-z0-9]+)$/.exec(abs)?.[1] ?? "png").toLowerCase();
           const rel = `cache/lead-inbox/${contentHash(bytes)}.${ext}`;
           const dest = `${appHome()}/${rel}`;
