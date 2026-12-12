@@ -28,7 +28,8 @@ trees itself reads that table; the trees it lists as `unevaluable` need a viewpo
 type that is not evaluated yet (shadows, filter lists). Gradients evaluate to their stops' colours
 with their geometry kept as terms (`radial-gradient(76% 58% at 50% -2%, oklch(…) 0%, …)`), and
 transforms (Atom63's `transform` token type) to their operations (`translateY(1px)`); an empty
-gradient or transform is `none`. `derivations.browser.test.ts` in `@atom63/styles` fails when
+gradient or transform is `none`. A font stack (`fontFamily`) evaluates to its names in order, written
+as CSS writes them, so the cells say which face a control is set in (mono under the terminal theme). `derivations.browser.test.ts` in `@atom63/styles` fails when
 Chromium computes a different value from the generated CSS for any look.
 
 ## Component recipes

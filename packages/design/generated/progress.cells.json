@@ -6,6 +6,7 @@
     "--a63-border-control": ["oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.8307 0.0507 259.18)","oklch(0.5081 0.1951 259.18 / 0.42)"],
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
     "--a63-control-border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
+    "--a63-control-font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
     "--a63-control-font-size-sm": "12px",
     "--a63-control-gloss": ["none","none","radial-gradient(76% 58% at 50% -2%, oklch(1 0 none / 0.46) 0%, oklch(1 0 none / 0.12) 46%, oklch(0 0 none / 0) 72%)","radial-gradient(76% 58% at 50% -2%, oklch(1 0 none / 0.46) 0%, oklch(1 0 none / 0.12) 46%, oklch(0 0 none / 0) 72%)","none","none","none","none","none","none"],
     "--a63-field-background": [null,null,null,null,null,null,null,null,"oklch(0.9821 0 none)","oklch(0.2107 0.0195 259.18)"],
@@ -23,6 +24,7 @@
       },
       "label": {
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
+        "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:font-size": "12px",
         "property:font-weight": "500"
       },
@@ -39,6 +41,7 @@
       },
       "value": {
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
+        "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:font-size": "12px"
       }
     },
@@ -75,10 +78,7 @@
     }
   },
   "unevaluable": {
-    "label property:font-family": "$type fontFamily",
-    "token --a63-control-font-family": "$type fontFamily",
     "token --a63-track-shadow": "a shadow",
-    "track property:box-shadow": "a shadow",
-    "value property:font-family": "$type fontFamily"
+    "track property:box-shadow": "a shadow"
   }
 }

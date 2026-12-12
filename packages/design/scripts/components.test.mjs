@@ -65,7 +65,7 @@ test('precedence must match how the recipe resolves overlapping states', () => {
       spec.states.values.loading.implies = []
       spec.states.precedence = ['disabled', 'loading', ...spec.states.precedence.slice(2)]
     }),
-    'recipe rule 7 (loading) wins over rule 4 (disabled)'
+    'recipe rule 8 (loading) wins over rule 5 (disabled)'
   )
 })
 

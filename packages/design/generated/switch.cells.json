@@ -12,6 +12,7 @@
     "--a63-selection-thumb": "oklch(1 0 none)",
     "--a63-selection-thumb-fg": "oklch(0 0 none / 0.78)",
     "--a63-selection-track-off": [null,null,null,null,null,null,null,null,"oklch(0.61 0 none)","oklch(0.5382 0 none)"],
+    "--a63-shadow-color": "oklch(0 0 none)",
     "--a63-switch-thumb-aspect": "1",
     "--a63-switch-thumb-size": "16px",
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"]
@@ -33,6 +34,7 @@
         "slot:track": ["oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.61 0 none)","oklch(0.5382 0 none)"]
       },
       "thumb": {
+        "property:border-color": "oklch(0 0 none / 0.08)",
         "slot:thumb-sx": "1",
         "slot:thumb-x": "0"
       }
@@ -109,6 +111,7 @@
     "root slot:gloss-checked": "--a63-choice-indicator-gloss is set only in native CSS",
     "root slot:shadow": "$type shadow",
     "root slot:shadow-checked": "$type shadow",
+    "thumb property:box-shadow": "a shadow",
     "thumb property:transform-origin": "a seq",
     "token --a63-choice-box-shadow": "$type shadow",
     "token --a63-choice-box-shadow-checked": "$type shadow",

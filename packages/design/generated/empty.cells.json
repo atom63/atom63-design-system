@@ -4,6 +4,7 @@
   "tokens": {
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
     "--a63-control-min-target": "24px",
+    "--a63-font-app": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
     "--a63-font-heading": null,
     "--a63-space-3": "12px",
     "--a63-space-4": "16px",
@@ -34,6 +35,7 @@
         "property:padding": "24px"
       },
       "title": {
+        "property:font-family": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
         "property:font-size": "15px",
         "property:font-weight": "600",
         "property:letter-spacing": "0",
@@ -80,8 +82,6 @@
     "root property:background-image": "a list",
     "root property:border": "a seq",
     "root property:box-shadow": "a shadow",
-    "title property:font-family": "$type fontFamily",
-    "token --a63-font-app": "$type fontFamily",
     "token --a63-surface-backdrop": "--a63-surface-backdrop is set only in native CSS",
     "token --a63-surface-gloss": "--a63-surface-gloss is set only in native CSS",
     "token --a63-surface-inner-shadow": "a shadow",

@@ -4,6 +4,7 @@
   "tokens": {
     "--a63-alert-background": ["oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)"],
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
+    "--a63-font-app": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
     "--a63-space-0_5": "2px",
     "--a63-space-2": "8px",
     "--a63-space-3": "12px",
@@ -21,6 +22,7 @@
     "--a63-text-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--font-family-sans": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
     "--radius-lg": "10px",
     "--typography-sm-font-size": "13px"
   },
@@ -31,6 +33,7 @@
         "property:background-color": ["oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)"],
         "property:border-radius": "10px",
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
+        "property:font-family": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
         "property:font-size": "13px",
         "slot:accent": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
         "slot:action-foreground": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
@@ -109,17 +112,14 @@
     "root property:background-image": "a list",
     "root property:border": "a seq",
     "root property:box-shadow": "a list",
-    "root property:font-family": "$type fontFamily",
     "root property:gap": "a seq",
     "root property:padding": "a seq",
-    "token --a63-font-app": "$type fontFamily",
     "token --a63-surface-backdrop": "--a63-surface-backdrop is set only in native CSS",
     "token --a63-surface-border-style": "$type strokeStyle",
     "token --a63-surface-gloss": "--a63-surface-gloss is set only in native CSS",
     "token --a63-surface-inner-shadow": "a shadow",
     "token --a63-surface-shadow": "a list",
     "token --a63-surface-texture-blend": "--a63-surface-texture-blend is set only in native CSS",
-    "token --a63-surface-texture-image": "--a63-surface-texture-image is set only in native CSS",
-    "token --font-family-sans": "$type fontFamily"
+    "token --a63-surface-texture-image": "--a63-surface-texture-image is set only in native CSS"
   }
 }

@@ -7,6 +7,7 @@
     "--a63-control-border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
     "--a63-control-focus-ring-width": ["3px","3px","4px","4px","3px","3px","2px","2px","3px","3px"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)"],
+    "--a63-font-app": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
     "--a63-font-heading": null,
     "--a63-media-stage": "oklch(0 0 none)",
     "--a63-on-media-border": "oklch(1 0 none / 0.2)",
@@ -387,6 +388,7 @@
     },
     "default/md/md/md/md/neutral/lg/rest": {
       "title": {
+        "property:font-family": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
         "property:font-size": "19px",
         "property:line-height": "24px"
       }
@@ -399,8 +401,6 @@
     "root property:border-style": "$type strokeStyle",
     "root property:box-shadow": "a list",
     "root slot:lift-shadow": "a list",
-    "title property:font-family": "$type fontFamily",
-    "token --a63-font-app": "$type fontFamily",
     "token --a63-surface-backdrop": "--a63-surface-backdrop is set only in native CSS",
     "token --a63-surface-border-style": "$type strokeStyle",
     "token --a63-surface-gloss": "--a63-surface-gloss is set only in native CSS",

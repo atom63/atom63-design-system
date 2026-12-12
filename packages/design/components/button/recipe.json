@@ -224,6 +224,21 @@
       }
     },
     {
+      "description": "The label's type: the control face (mono under the terminal theme), weight and the md control size.",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "font-weight": {
+          "var": "--a63-control-font-weight"
+        }
+      }
+    },
+    {
       "description": "Disabled buttons keep their resting look under the pointer. `:where()` keeps the specificity of a plain `:hover`, so the rules that override it still do.",
       "when": {
         "state": "hover"

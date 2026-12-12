@@ -108,7 +108,6 @@
   flex-wrap: wrap;
   align-items: center;
   color: inherit;
-  font-family: var(--a63-control-font-family);
   text-decoration: none;
   outline: none;
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);

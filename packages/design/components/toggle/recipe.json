@@ -166,6 +166,18 @@
       }
     },
     {
+      "description": "The label's type: the control face (mono under the terminal theme) and weight.",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-weight": {
+          "var": "--a63-control-font-weight"
+        }
+      }
+    },
+    {
       "description": "Hover while off: the hover plate of the segment contract.",
       "when": {
         "state": "hover",

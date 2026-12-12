@@ -28,9 +28,6 @@
   box-shadow: var(--button-shadow), var(--button-tint-drop);
   color: var(--button-foreground);
   cursor: pointer;
-  font-family: var(--a63-control-font-family);
-  font-size: var(--a63-control-font-size-md);
-  font-weight: var(--a63-control-font-weight);
   gap: var(--button-gap);
   line-height: var(--typography-sm-line-height);
   text-shadow: var(--button-text-shadow);
@@ -345,6 +342,13 @@
   --button-state-active-border-color: var(--button-state-hover-border-color);
   --button-icon-opacity: 0.8;
   --button-icon-filter: none;
+}
+
+/* The label's type: the control face (mono under the terminal theme), weight and the md control size. */
+.a63-Button {
+  font-family: var(--a63-control-font-family);
+  font-size: var(--a63-control-font-size-md);
+  font-weight: var(--a63-control-font-weight);
 }
 
 /* Disabled buttons keep their resting look under the pointer. `:where()` keeps the specificity of a plain `:hover`, so the rules that override it still do. */

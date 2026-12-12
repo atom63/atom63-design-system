@@ -95,6 +95,15 @@ test('DTCG gradients and transforms: an empty list is none', () => {
   assert.equal(format(literal('transform', [{ scale: 0.97 }])), 'scale(0.97)')
 })
 
+test('DTCG font families: names in order, quoted where CSS quotes them', () => {
+  assert.equal(
+    format(literal('fontFamily', ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'])),
+    '"Geist Mono", ui-monospace, SFMono-Regular, monospace'
+  )
+  assert.equal(format(literal('fontFamily', 'Geist')), 'Geist')
+  assert.throws(() => literal('fontFamily', []), Unevaluable)
+})
+
 test('format writes oklch with a missing hue for greys', () => {
   assert.equal(format(run('white')), 'oklch(1 0 none)')
   assert.equal(
