@@ -21,8 +21,6 @@
   appearance: none;
   border: var(--toggle-border-width) solid transparent;
   border-radius: var(--toggle-radius);
-  font-family: var(--a63-control-font-family);
-  font-weight: var(--a63-control-font-weight);
   line-height: 1;
   text-shadow: var(--a63-toggle-text-shadow, none);
   white-space: nowrap;

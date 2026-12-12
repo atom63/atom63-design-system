@@ -13,7 +13,8 @@
     "variant": "data-variant",
     "size": "data-size",
     "shape": "data-shape",
-    "tone": "data-tone"
+    "tone": "data-tone",
+    "edge": "data-edge"
   },
   "states": {
     "hover": [":where(:not(:disabled, [data-disabled])):hover"],

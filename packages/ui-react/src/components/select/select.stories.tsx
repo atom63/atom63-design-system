@@ -1,4 +1,10 @@
-import { selectContract, type SelectSize, selectSizes, themes } from '@atom63/ui-foundation'
+import {
+  selectContract,
+  type SelectSize,
+  selectSizes,
+  type SelectVariant,
+  themes,
+} from '@atom63/ui-foundation'
 import {
   Select,
   SelectContent,
@@ -28,10 +34,12 @@ function Demo({
   disabled,
   invalid,
   portalContainer,
+  variant,
 }: {
   size?: (typeof selectSizes)[number]
   disabled?: boolean
   invalid?: boolean
+  variant?: SelectVariant
   portalContainer?: SelectPopupProps['portalContainer']
 }) {
   const [value, setValue] = useState('all')
@@ -43,6 +51,7 @@ function Demo({
           disabled={disabled}
           invalid={invalid}
           size={size}
+          variant={variant}
         >
           <SelectValue />
         </SelectTrigger>
@@ -66,9 +75,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** The trigger size, which the Playground passes to the demo's trigger. */
-export const Playground: StoryObj<Meta<{ size?: SelectSize }>> = {
-  render: ({ size }) => <Demo size={size} />,
+/** The trigger size and variant, which the Playground passes to the demo's trigger. */
+export const Playground: StoryObj<Meta<{ size?: SelectSize; variant?: SelectVariant }>> = {
+  render: ({ size, variant }) => <Demo size={size} variant={variant} />,
 }
 
 export const Sizes: Story = {
@@ -76,6 +85,18 @@ export const Sizes: Story = {
     <div style={{ display: 'flex', gap: 16, alignItems: 'start' }}>
       {selectSizes.map(size => (
         <Demo key={size} size={size} />
+      ))}
+    </div>
+  ),
+}
+
+/** `variant="ghost"`: no box at rest, a ghost button's fill on hover, for a trigger that
+ *  stands in a title or a breadcrumb. Shown at each size. */
+export const Ghost: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
+      {selectSizes.map(size => (
+        <Demo key={size} size={size} variant="ghost" />
       ))}
     </div>
   ),

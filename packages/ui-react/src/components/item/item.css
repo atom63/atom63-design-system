@@ -113,7 +113,6 @@
   flex-wrap: wrap;
   align-items: center;
   color: inherit;
-  font-family: var(--a63-control-font-family);
   text-decoration: none;
   outline: none;
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
@@ -365,8 +364,9 @@
 
 /* ── Recipe: packages/design/components/item/recipe.json ── */
 
-/* The row: a large-cornered box with a transparent hairline edge, its text at body size. */
+/* The row: a large-cornered box with a transparent hairline edge, its text at body size, in the control face. */
 .a63-Item {
+  font-family: var(--a63-control-font-family);
   border-width: var(--a63-control-border-width);
   border-style: solid;
   border-color: transparent;

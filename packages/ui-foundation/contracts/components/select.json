@@ -4,6 +4,7 @@
   "maturity": "stable",
   "lists": {
     "sizes": ["sm", "md", "lg"],
+    "variants": ["default", "ghost"],
     "states": [
       "closed",
       "hover",
@@ -73,6 +74,7 @@
       ]
     },
     "defaultSize": "md",
+    "defaultVariant": "default",
     "sizes": {
       "$ref": "#/lists/sizes"
     },
@@ -84,6 +86,9 @@
     },
     "tokenSlots": {
       "$ref": "#/lists/tokenSlots"
+    },
+    "variants": {
+      "$ref": "#/lists/variants"
     },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"
@@ -111,6 +116,18 @@
               }
             },
             "extensions": {}
+          },
+          "variant": {
+            "list": "variants",
+            "map": {},
+            "extensions": {
+              "default": {
+                "description": "The field: a filled, bordered box."
+              },
+              "ghost": {
+                "description": "No box at rest, a ghost button's fill on hover; the value reads in the type around it, as a title or a breadcrumb that picks."
+              }
+            }
           }
         }
       }

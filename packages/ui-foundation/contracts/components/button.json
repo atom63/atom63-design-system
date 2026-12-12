@@ -33,6 +33,7 @@
     ],
     "shapes": ["default", "round"],
     "tones": ["neutral", "muted"],
+    "edges": ["start", "end", "both"],
     "states": {
       "values": ["rest", "hover", "pressed", "focus-visible", "disabled", "loading"],
       "deprecatedAliases": {
@@ -61,6 +62,9 @@
     "defaultSize": "md",
     "defaultTone": "neutral",
     "defaultVariant": "default",
+    "edges": {
+      "$ref": "#/lists/edges"
+    },
     "shapes": {
       "$ref": "#/lists/shapes"
     },
@@ -233,6 +237,21 @@
               }
             },
             "extensions": {}
+          },
+          "edge": {
+            "list": "edges",
+            "map": {},
+            "extensions": {
+              "start": {
+                "description": "Pulls the button out by its own inline padding at the start, so a ghost button's ink meets the container's inset."
+              },
+              "end": {
+                "description": "The same outdent at the end edge."
+              },
+              "both": {
+                "description": "The outdent at both edges."
+              }
+            }
           }
         }
       }

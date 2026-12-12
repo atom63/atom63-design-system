@@ -29,6 +29,17 @@ describe('Button', () => {
     expect(el).toHaveAttribute('data-size', buttonContract.defaultSize)
   })
 
+  it('sets no edge by default and mirrors edge to data-edge', () => {
+    const { rerender } = render(<Button variant="ghost">Presets</Button>)
+    expect(screen.getByRole('button', { name: 'Presets' })).not.toHaveAttribute('data-edge')
+    rerender(
+      <Button edge="start" variant="ghost">
+        Presets
+      </Button>
+    )
+    expect(screen.getByRole('button', { name: 'Presets' })).toHaveAttribute('data-edge', 'start')
+  })
+
   it('defaults to the neutral tone and takes muted', () => {
     const { rerender } = render(<Button variant="ghost">Share</Button>)
     expect(screen.getByRole('button', { name: 'Share' })).toHaveAttribute(

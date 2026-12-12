@@ -2,7 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "select",
   "description": "How a Select trigger looks in each size and state, and how an option’s check looks: the value of each slot and, where a value is drawn straight onto a part, that property. The field archetype: the trigger is a field (the field background, border, radius and shadow, on the control surface by default) that grows to the control height of its size and to the content floor. Its border strengthens on hover and takes a blend of the primary action on focus, with the focus ring; invalid takes the danger border, focus border and ring. The placeholder is quieter than a value and the chevron sits in secondary text. An option’s check is in the menu’s selected-indicator colour and follows the highlight foreground on a highlighted option; a disabled option takes the menu’s disabled opacity. The popup, its rows and their highlight are the menu’s. The web renderer prints it as the custom properties and rules of select.css; select.native.css holds the trigger’s layout and tap target, the value’s truncation, the popup’s position, entry and scrolling, the option grid, the accent menu tone and the reduced-motion state.",
-  "axes": ["size"],
+  "axes": ["size", "variant"],
   "rules": [
     {
       "description": "The field: its background, border, radius and shadow (the field tokens, on the control surface and the input border by default); the focus ring and a focus border mixing 62% primary action into the input border; the md control height grown to the content floor, side padding, font size, icon size and gap.",
@@ -116,6 +116,26 @@
         },
         "gap": {
           "var": "--a63-control-gap"
+        },
+        "hover-border": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "select.border"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "dim": [18, "%"]
+                }
+              }
+            ]
+          }
         }
       },
       "properties": {
@@ -333,6 +353,29 @@
       }
     },
     {
+      "description": "variant=\"ghost\": no box at rest (no fill, edge or shadow), so the trigger can stand in a title or a breadcrumb and pick; its type stays the size's (lg for a title). An invalid ghost trigger still draws the invalid edge, and focus draws the ring alone.",
+      "when": {
+        "variant": "ghost"
+      },
+      "slots": {
+        "background": {
+          "keyword": "transparent"
+        },
+        "border": {
+          "keyword": "transparent"
+        },
+        "shadow": {
+          "keyword": "none"
+        },
+        "focus-border": {
+          "keyword": "transparent"
+        },
+        "hover-border": {
+          "ref": "select.border"
+        }
+      }
+    },
+    {
       "description": "Placeholder: the value in tertiary text, quieter than a chosen value.",
       "part": "value",
       "when": {
@@ -362,30 +405,13 @@
       }
     },
     {
-      "description": "Hover, where a fine pointer can hover: the border takes 18% of the primary text.",
+      "description": "Hover, where a fine pointer can hover: the hover border, which takes 18% of the primary text into the border.",
       "when": {
         "state": "hover"
       },
       "properties": {
         "border-color": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "ref": "select.border"
-                }
-              },
-              {
-                "color": {
-                  "var": "--a63-text-primary"
-                },
-                "weight": {
-                  "dim": [18, "%"]
-                }
-              }
-            ]
-          }
+          "ref": "select.hover-border"
         }
       }
     },
@@ -457,6 +483,18 @@
       "properties": {
         "opacity": {
           "var": "--a63-menu-disabled-opacity"
+        }
+      }
+    },
+    {
+      "description": "A ghost trigger under a fine pointer: a ghost button's hover fill.",
+      "when": {
+        "variant": "ghost",
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
         }
       }
     }

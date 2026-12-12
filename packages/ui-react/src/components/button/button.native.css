@@ -23,9 +23,6 @@
   box-shadow: var(--button-shadow), var(--button-tint-drop);
   color: var(--button-foreground);
   cursor: pointer;
-  font-family: var(--a63-control-font-family);
-  font-size: var(--a63-control-font-size-md);
-  font-weight: var(--a63-control-font-weight);
   gap: var(--button-gap);
   line-height: var(--typography-sm-line-height);
   text-shadow: var(--button-text-shadow);

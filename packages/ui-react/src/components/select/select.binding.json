@@ -15,7 +15,8 @@
     "item-indicator-glyph": { "in": "item-indicator", "selector": " svg" }
   },
   "axes": {
-    "size": "data-size"
+    "size": "data-size",
+    "variant": "data-variant"
   },
   "states": {
     "hover": {

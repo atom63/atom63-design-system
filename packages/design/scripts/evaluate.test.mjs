@@ -97,6 +97,15 @@ test('DTCG gradients and transforms: an empty list is none', () => {
   assert.equal(format(literal('transform', [{ scale: 0.97 }])), 'scale(0.97)')
 })
 
+test('DTCG font families: names in order, quoted where CSS quotes them', () => {
+  assert.equal(
+    format(literal('fontFamily', ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'])),
+    '"Geist Mono", ui-monospace, SFMono-Regular, monospace'
+  )
+  assert.equal(format(literal('fontFamily', 'Geist')), 'Geist')
+  assert.throws(() => literal('fontFamily', []), Unevaluable)
+})
+
 test('shadows: layers in order, a missing blur or spread is 0px, none adds no layer', () => {
   assert.equal(format(run('0 1px 2px {brand.500}')), '0px 1px 2px 0px oklch(0.5635 0.2408 260.82)')
   assert.equal(

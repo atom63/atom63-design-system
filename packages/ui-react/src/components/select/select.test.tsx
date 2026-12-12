@@ -32,6 +32,18 @@ describe('Select', () => {
     const trigger = screen.getByRole('combobox')
     expect(trigger).toHaveAttribute('data-slot', 'select-trigger')
     expect(trigger).toHaveAttribute('data-size', selectContract.defaultSize)
+    expect(trigger).toHaveAttribute('data-variant', selectContract.defaultVariant)
+  })
+
+  it('mirrors variant to data-variant', () => {
+    render(
+      <Select items={ITEMS} value="all">
+        <SelectTrigger aria-label="Tool" variant="ghost">
+          <SelectValue />
+        </SelectTrigger>
+      </Select>
+    )
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-variant', 'ghost')
   })
 
   it('marks an invalid trigger for assistive tech and the recipe', () => {

@@ -5,6 +5,7 @@ import type { A11yPatternBinding } from '../../a11y/types'
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const selectSizes = ['sm', 'md', 'lg'] as const
+export const selectVariants = ['default', 'ghost'] as const
 export const selectStates = [
   'closed',
   'hover',
@@ -55,6 +56,7 @@ export const selectVisualArchetypes = [
 ] as const satisfies readonly VisualArchetypeId[]
 
 export type SelectSize = (typeof selectSizes)[number]
+export type SelectVariant = (typeof selectVariants)[number]
 export type SelectState = (typeof selectStates)[number]
 export type SelectSlot = (typeof selectSlots)[number]
 export type SelectTokenSlot = (typeof selectTokenSlots)[number]
@@ -64,10 +66,12 @@ export interface SelectContract {
   /** The WAI-ARIA APG pattern the component implements. */
   accessibility: A11yPatternBinding
   defaultSize: SelectSize
+  defaultVariant: SelectVariant
   sizes: readonly SelectSize[]
   slots: readonly SelectSlot[]
   states: readonly SelectState[]
   tokenSlots: readonly SelectTokenSlot[]
+  variants: readonly SelectVariant[]
   visualArchetypes: readonly SelectVisualArchetype[]
 }
 
@@ -83,9 +87,11 @@ export const selectContract = {
     ],
   },
   defaultSize: 'md',
+  defaultVariant: 'default',
   sizes: selectSizes,
   slots: selectSlots,
   states: selectStates,
   tokenSlots: selectTokenSlots,
+  variants: selectVariants,
   visualArchetypes: selectVisualArchetypes,
 } satisfies SelectContract

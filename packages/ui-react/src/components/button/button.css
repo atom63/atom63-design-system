@@ -28,9 +28,6 @@
   box-shadow: var(--button-shadow), var(--button-tint-drop);
   color: var(--button-foreground);
   cursor: pointer;
-  font-family: var(--a63-control-font-family);
-  font-size: var(--a63-control-font-size-md);
-  font-weight: var(--a63-control-font-weight);
   gap: var(--button-gap);
   line-height: var(--typography-sm-line-height);
   text-shadow: var(--button-text-shadow);
@@ -345,6 +342,14 @@
   --button-state-active-border-color: var(--button-state-hover-border-color);
   --button-icon-opacity: 0.8;
   --button-icon-filter: none;
+  --button-outdent: var(--button-padding-inline);
+}
+
+/* The label's type: the control face (mono under the terminal theme), weight and the md control size. */
+.a63-Button {
+  font-family: var(--a63-control-font-family);
+  font-size: var(--a63-control-font-size-md);
+  font-weight: var(--a63-control-font-weight);
 }
 
 /* Disabled buttons keep their resting look under the pointer. `:where()` keeps the specificity of a plain `:hover`, so the rules that override it still do. */
@@ -666,6 +671,7 @@
 .a63-Button[data-size='icon'],
 .a63-Button[data-size='icon-lg'],
 .a63-Button[data-size='icon-xl'] {
+  --button-outdent: calc((var(--button-height) - var(--button-icon-size)) / 2);
   /* Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-target instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the "small in both axes" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead. */
   width: var(--button-height);
   min-width: var(--button-height);
@@ -722,6 +728,22 @@
   );
   --button-content-lh: var(--typography-lg-line-height);
   --button-icon-size: var(--a63-control-icon-only-size-xl);
+}
+
+/* edge="start": the button is pulled out by its own outdent at the start edge (its inline padding, or for an icon size the space around the icon), so its ink, not its box, meets the container's inset. Its box shows only on hover, as a ghost button's does; edges are for ghost and link buttons at a container's edge. */
+.a63-Button[data-edge='start'] {
+  margin-inline-start: calc(-1 * var(--button-outdent));
+}
+
+/* edge="end": the same outdent at the end edge. */
+.a63-Button[data-edge='end'] {
+  margin-inline-end: calc(-1 * var(--button-outdent));
+}
+
+/* edge="both": the outdent at both edges. */
+.a63-Button[data-edge='both'] {
+  margin-inline-start: calc(-1 * var(--button-outdent));
+  margin-inline-end: calc(-1 * var(--button-outdent));
 }
 
 /* Forced colors replace the pressed fill with the button colour, so a held

@@ -40,6 +40,57 @@
       }
     },
     {
+      "description": "The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it.",
+      "part": "thumb",
+      "when": {},
+      "properties": {
+        "border-color": {
+          "var": "--a63-border-input"
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-control-shadow"
+            },
+            {
+              "shadow": {
+                "x": 0,
+                "y": {
+                  "dim": [1, "px"]
+                },
+                "blur": {
+                  "dim": [2, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-shadow-color"
+                        },
+                        "weight": {
+                          "dim": [20, "%"]
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "description": "tone=\"neutral\": the primary text colour on the muted track.",
       "part": "indicator",
       "when": {

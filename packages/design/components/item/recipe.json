@@ -15,9 +15,12 @@
   "optionalAxes": ["mediaHue"],
   "rules": [
     {
-      "description": "The row: a large-cornered box with a transparent hairline edge, its text at body size.",
+      "description": "The row: a large-cornered box with a transparent hairline edge, its text at body size, in the control face.",
       "when": {},
       "properties": {
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
         "border-width": {
           "var": "--a63-control-border-width"
         },
