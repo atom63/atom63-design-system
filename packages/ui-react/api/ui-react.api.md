@@ -3238,6 +3238,7 @@ export function TabsList(input: TabsListProps): React$1.ReactElement;
 
 // @public (undocumented)
 export interface TabsListProps extends Tabs_2.List.Props {
+    activateOnFocus?: boolean;
     size?: TabsSize | TabsSizeAlias;
     // (undocumented)
     variant?: TabsVariant;
