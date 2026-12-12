@@ -1,5 +1,24 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.29
+
+### Minor Changes
+
+- [#748](https://github.com/atom63/atom63-design-system/pull/748) [`8cc8ca5`](https://github.com/atom63/atom63-design-system/commit/8cc8ca5b68570a8a74651c2c8b6b05ac16d0e2bc) Thanks [@atom63](https://github.com/atom63)! - Add `edge` to Button and `variant="ghost"` to SelectTrigger.
+  
+  - `edge="start" | "end" | "both"` pulls a Button out by its own inline padding (for an icon size, the space around its icon), so a ghost or link button's ink meets its container's inset instead of its hover box. Consumers no longer hand-roll negative margins for it. The contract lists the values as `buttonEdges` (`ButtonEdge`).
+  - `variant="ghost"` draws a SelectTrigger with no fill, edge or shadow at rest and a ghost button's fill on hover, for a trigger that stands in a title or a breadcrumb (`size="lg"` for a title). The contract lists `selectVariants` (`SelectVariant`), default `default`.
+  
+  Both are recipe rules, so the golden cells carry their values for every renderer.
+
+### Patch Changes
+
+- [#752](https://github.com/atom63/atom63-design-system/pull/752) [`25d405f`](https://github.com/atom63/atom63-design-system/commit/25d405f22d9841c4aea5e9e3fca5337f47f484cc) Thanks [@atom63](https://github.com/atom63)! - The stylesheets of ChatComposer, ChatConversation, ChatSteps, ChatSuggestions and ChatTypingIndicator are now generated from their recipes in `packages/design` (ADR 0010), which finishes moving every component with a recipe off hand-written CSS. They draw the same: no computed-style difference in any look, state or layout. The ChatSteps contract lists the trigger's `hover` and `focus-visible` states, and the ChatComposer contract lists `multiline`, the inline composer whose text has wrapped.
+
+- [#745](https://github.com/atom63/atom63-design-system/pull/745) [`72626e2`](https://github.com/atom63/atom63-design-system/commit/72626e2c0717f23c6b28c65a69f58be7f3ca6947) Thanks [@atom63](https://github.com/atom63)! - Three component motions that used hand-written durations now read motion tokens: `--a63-motion-disclosure-duration` (200ms, Accordion's panel and indicator), `--a63-motion-spinner-duration` (800ms, LoadMoreTrigger's spinner) and `--a63-motion-progress-sweep-duration` (1000ms, Progress's indeterminate sweep). The values are unchanged, and each drops to 0ms under reduced motion. The shadcn bridge defines them too. Accordion's and LoadMoreTrigger's contracts name the tokens.
+
+- [#755](https://github.com/atom63/atom63-design-system/pull/755) [`0ad5e94`](https://github.com/atom63/atom63-design-system/commit/0ad5e94b7bcd880a61b1daf1a22428ef6cd24fab) Thanks [@atom63](https://github.com/atom63)! - Tabs select as the arrow keys move focus (automatic activation, the WAI-ARIA APG recommendation when panels show without delay). Pass `activateOnFocus={false}` to `TabsList` to keep manual activation, where Enter or Space selects the focused tab, for panels that are slow or expensive to show. The Tabs contract's accessibility option `activation` is now `automatic`.
+
 ## 0.2.0-beta.28
 
 ### Patch Changes
