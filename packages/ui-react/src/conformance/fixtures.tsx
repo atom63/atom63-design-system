@@ -528,7 +528,7 @@ export const needsLayout = new Set(['carousel'])
 fixtures.carousel = async (state, user) => {
   const emitted = spy()
   render(
-    <Carousel aria-label="Photos" className="w-80">
+    <Carousel aria-label="Photos">
       <CarouselContent>
         {['One', 'Two', 'Three'].map(name => (
           <CarouselItem key={name}>{name}</CarouselItem>
