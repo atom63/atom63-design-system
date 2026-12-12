@@ -1,0 +1,23 @@
+{
+  "$comment": "How the web renderer draws Breadcrumb's recipe (packages/design/components/breadcrumb/recipe.json): the nav as the root, and each part standing alone by its own class, as before the recipe, so a consumer's class on a list or a link still weighs the same. A link's hover holds only where a pointer can hover. `pnpm generate:design` reads it to write breadcrumb.css.",
+  "recipe": "packages/design/components/breadcrumb/recipe.json",
+  "native": "breadcrumb.native.css",
+  "output": "breadcrumb.css",
+  "root": ".a63-Breadcrumb",
+  "slotPrefix": "--breadcrumb-",
+  "parts": {
+    "root": "",
+    "list": { "at": ".a63-Breadcrumb-list" },
+    "item": { "at": ".a63-Breadcrumb-item" },
+    "link": { "at": ".a63-Breadcrumb-link" },
+    "page": { "at": ".a63-Breadcrumb-page" },
+    "separator-glyph": { "at": ".a63-Breadcrumb-separator-glyph" },
+    "ellipsis": { "at": ".a63-Breadcrumb-ellipsis" },
+    "ellipsis-glyph": { "at": ".a63-Breadcrumb-ellipsis-glyph" }
+  },
+  "axes": {},
+  "states": {
+    "hover": { "part": "link", "selectors": [":hover"], "media": "(hover: hover)" },
+    "focus-visible": { "part": "link", "selectors": [":focus-visible"] }
+  }
+}

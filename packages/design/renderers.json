@@ -146,6 +146,30 @@
         "chat-message": {
           "file": "packages/styles/src/recipe-cells/chat-message.browser.test.ts",
           "name": "ChatMessage golden cells match Chromium"
+        },
+        "label": {
+          "file": "packages/styles/src/recipe-cells/label.browser.test.ts",
+          "name": "Label golden cells match Chromium"
+        },
+        "kbd": {
+          "file": "packages/styles/src/recipe-cells/kbd.browser.test.ts",
+          "name": "Kbd golden cells match Chromium"
+        },
+        "breadcrumb": {
+          "file": "packages/styles/src/recipe-cells/breadcrumb.browser.test.ts",
+          "name": "Breadcrumb golden cells match Chromium"
+        },
+        "property-row": {
+          "file": "packages/styles/src/recipe-cells/property-row.browser.test.ts",
+          "name": "PropertyRow golden cells match Chromium"
+        },
+        "scroll-area": {
+          "file": "packages/styles/src/recipe-cells/scroll-area.browser.test.ts",
+          "name": "ScrollArea golden cells match Chromium"
+        },
+        "app-view": {
+          "file": "packages/styles/src/recipe-cells/app-view.browser.test.ts",
+          "name": "AppView golden cells match Chromium"
         }
       }
     },

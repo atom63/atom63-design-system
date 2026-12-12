@@ -125,6 +125,35 @@
         }
       }
     },
+    "app-view": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/app-view.browser.test.ts › AppView golden cells match Chromium"
+        },
+        "outcomes": {
+          "renders-the-regions-given": "tested",
+          "names-the-regions": "tested",
+          "fits-a-phone": "tested",
+          "owns-the-bottom-inset": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "renders-the-regions-given": "untested",
+          "names-the-regions": "untested",
+          "fits-a-phone": "untested",
+          "owns-the-bottom-inset": "untested"
+        }
+      }
+    },
     "avatar": {
       "react": {
         "role": "product",
@@ -178,6 +207,33 @@
           "label-remains-readable-without-color": "untested",
           "semantic-tone-retains-meaning": "untested",
           "text-does-not-rely-on-color": "untested"
+        }
+      }
+    },
+    "breadcrumb": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/breadcrumb.browser.test.ts › Breadcrumb golden cells match Chromium"
+        },
+        "outcomes": {
+          "is-a-labelled-landmark": "tested",
+          "marks-the-current-page": "tested",
+          "names-collapsed-levels": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "is-a-labelled-landmark": "untested",
+          "marks-the-current-page": "untested",
+          "names-collapsed-levels": "untested"
         }
       }
     },
@@ -692,6 +748,56 @@
         }
       }
     },
+    "kbd": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/kbd.browser.test.ts › Kbd golden cells match Chromium"
+        },
+        "outcomes": {
+          "is-keyboard-input": "tested",
+          "groups-a-chord": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "is-keyboard-input": "untested",
+          "groups-a-chord": "untested"
+        }
+      }
+    },
+    "label": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/label.browser.test.ts › Label golden cells match Chromium"
+        },
+        "outcomes": {
+          "is-a-native-label": "tested",
+          "names-its-control": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "is-a-native-label": "untested",
+          "names-its-control": "untested"
+        }
+      }
+    },
     "load-more-trigger": {
       "react": {
         "role": "product",
@@ -820,6 +926,33 @@
         }
       }
     },
+    "property-row": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/property-row.browser.test.ts › PropertyRow golden cells match Chromium"
+        },
+        "outcomes": {
+          "is-a-named-group": "tested",
+          "labels-its-control": "tested",
+          "shows-actions-and-disabled": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "is-a-named-group": "untested",
+          "labels-its-control": "untested",
+          "shows-actions-and-disabled": "untested"
+        }
+      }
+    },
     "radio": {
       "react": {
         "role": "product",
@@ -850,6 +983,33 @@
           "exposes-group-label": "untested",
           "exposes-option-labels-and-selected-state": "untested",
           "preserves-single-selection-semantics": "untested"
+        }
+      }
+    },
+    "scroll-area": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/scroll-area.browser.test.ts › ScrollArea golden cells match Chromium"
+        },
+        "outcomes": {
+          "holds-the-content": "tested",
+          "lays-out-scrollbars": "tested",
+          "viewport-takes-attributes": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "holds-the-content": "untested",
+          "lays-out-scrollbars": "untested",
+          "viewport-takes-attributes": "untested"
         }
       }
     },

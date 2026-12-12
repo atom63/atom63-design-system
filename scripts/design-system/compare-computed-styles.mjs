@@ -2139,6 +2139,280 @@ const COMPONENTS = {
       return out
     },
   },
+  label: {
+    contract: 'packages/ui-foundation/contracts/components/label.json',
+    markup({ context }) {
+      const control =
+        context === 'disabled-input'
+          ? '<input disabled>'
+          : context === 'disabled-data'
+            ? '<span data-disabled=""></span>'
+            : '<input>'
+      const label =
+        '<label class="a63-Label" data-slot="label" for="x">Email <svg width="12" height="12" aria-hidden="true"></svg></label>'
+      if (context === 'peer') return `<div><input class="peer" disabled>${label}</div>`
+      if (context === 'group-disabled') return `<div data-disabled="">${label}${control}</div>`
+      if (context === 'invalid')
+        return `<div data-invalid="" style="color:red">${label}${control}</div>`
+      return `<div>${label}${control}</div>`
+    },
+    parts: [['.a63-Label', null]],
+    forced: {},
+    /** Beside a usable control, a disabled one (native or data-disabled), after a disabled peer, in a disabled group and in an invalid field; in every look. */
+    cases() {
+      const contexts = [
+        'rest',
+        'disabled-input',
+        'disabled-data',
+        'peer',
+        'group-disabled',
+        'invalid',
+      ]
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const context of contexts) out.push({ context, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  kbd: {
+    contract: 'packages/ui-foundation/contracts/components/kbd.json',
+    markup({ size, tooltip }) {
+      const cap = `<div class="a63-KbdGroup" data-slot="kbd-group"><kbd class="a63-Kbd" data-slot="kbd" data-size="${size}"><svg width="12" height="12" aria-hidden="true"></svg>K</kbd></div>`
+      return tooltip ? `<div data-slot="tooltip-popup">${cap}</div>` : cap
+    },
+    parts: [
+      ['.a63-Kbd', null],
+      ['.a63-Kbd svg', null],
+      ['.a63-KbdGroup', null],
+    ],
+    forced: {},
+    /** Every size, alone and inside a tooltip; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const size of lists.sizes)
+          for (const tooltip of [false, true]) out.push({ size, tooltip, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  breadcrumb: {
+    contract: 'packages/ui-foundation/contracts/components/breadcrumb.json',
+    markup({ dir }) {
+      const chevron =
+        '<svg class="a63-Breadcrumb-separator-glyph" width="24" height="24" aria-hidden="true"></svg>'
+      return `<nav class="a63-Breadcrumb" data-slot="breadcrumb" aria-label="breadcrumb" ${dir ? `dir="${dir}"` : ''}><ol class="a63-Breadcrumb-list" data-slot="breadcrumb-list"><li class="a63-Breadcrumb-item" data-slot="breadcrumb-item"><a class="a63-Breadcrumb-link" data-slot="breadcrumb-link" href="#home">Home</a></li><li class="a63-Breadcrumb-separator" data-slot="breadcrumb-separator" role="presentation" aria-hidden="true">${chevron}</li><li class="a63-Breadcrumb-item" data-slot="breadcrumb-item"><span class="a63-Breadcrumb-ellipsis" data-slot="breadcrumb-ellipsis" role="presentation"><svg class="a63-Breadcrumb-ellipsis-glyph" width="24" height="24" aria-hidden="true"></svg><span class="a63-Breadcrumb-sr-only">More</span></span></li><li class="a63-Breadcrumb-item" data-slot="breadcrumb-item"><span class="a63-Breadcrumb-page" data-slot="breadcrumb-page" aria-current="page">Glyph Fill</span></li></ol></nav>`
+    },
+    parts: [
+      ['.a63-Breadcrumb', null],
+      ['.a63-Breadcrumb-list', null],
+      ['.a63-Breadcrumb-item', null],
+      ['.a63-Breadcrumb-link', null],
+      ['.a63-Breadcrumb-separator', null],
+      ['.a63-Breadcrumb-separator-glyph', null],
+      ['.a63-Breadcrumb-ellipsis', null],
+      ['.a63-Breadcrumb-ellipsis-glyph', null],
+      ['.a63-Breadcrumb-sr-only', null],
+      ['.a63-Breadcrumb-page', null],
+    ],
+    target: '.a63-Breadcrumb-link',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** At rest, hovered and focused, left to right and right to left, and under reduced motion; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const state of ['rest', 'hover', 'focus-visible'])
+          for (const dir of [null, 'rtl']) out.push({ state, dir, ...look })
+      out.push({
+        state: 'hover',
+        dir: null,
+        media: 'reduced-motion',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
+
+  'property-row': {
+    contract: 'packages/ui-foundation/contracts/components/property-row.json',
+    markup({ size, orientation, disabled, dir }) {
+      return `<div class="a63-PropertyRow" data-slot="property-row" role="group" data-size="${size}" data-orientation="${orientation}" ${disabled ? 'data-disabled="true"' : ''} ${dir ? `dir="${dir}"` : ''} style="width:280px"><div class="a63-PropertyRow-header" data-slot="property-row-header"><span class="a63-PropertyRow-label" data-slot="property-row-label"><span aria-hidden="true" class="a63-PropertyRow-icon"><svg width="24" height="24" aria-hidden="true"></svg></span><span class="a63-PropertyRow-label-text">Density of the fill</span></span><span class="a63-PropertyRow-value" data-slot="property-row-value">0.42</span><span class="a63-PropertyRow-actions" data-slot="property-row-actions"><button type="button">R</button></span></div><div class="a63-PropertyRow-control" data-slot="property-row-control"><input aria-label="Density"></div></div>`
+    },
+    parts: [
+      ['.a63-PropertyRow', null],
+      ['.a63-PropertyRow-header', null],
+      ['.a63-PropertyRow-label', null],
+      ['.a63-PropertyRow-label-text', null],
+      ['.a63-PropertyRow-icon', null],
+      ['.a63-PropertyRow-icon > svg', null],
+      ['.a63-PropertyRow-value', null],
+      ['.a63-PropertyRow-actions', null],
+      ['.a63-PropertyRow-control', null],
+      ['.a63-PropertyRow-control > *', null],
+    ],
+    forced: {},
+    /** Every size and orientation, enabled and disabled, left to right and right to left; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const size of lists.sizes)
+          for (const orientation of lists.orientations)
+            for (const disabled of [false, true])
+              for (const dir of [null, 'rtl'])
+                out.push({ size, orientation, disabled, dir, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  'scroll-area': {
+    contract: 'packages/ui-foundation/contracts/components/scroll-area.json',
+    markup({ shown, fade, gutter, showOnHover, touch, dir }) {
+      const bar = orientation =>
+        `<div class="a63-ScrollArea-scrollbar" data-slot="scroll-area-scrollbar" data-orientation="${orientation}" ${shown ? `data-${shown}=""` : ''}><div class="a63-ScrollArea-thumb" data-slot="scroll-area-thumb"></div></div>`
+      const area = `<div class="a63-ScrollArea" data-slot="scroll-area" data-orientation="both" ${showOnHover ? 'data-show-on-hover=""' : ''} ${dir ? `dir="${dir}"` : ''} style="height:80px;width:160px"><div class="a63-ScrollArea-viewport" data-slot="scroll-area-viewport" tabindex="0" data-has-overflow-x="" data-has-overflow-y="" ${fade ? `data-scroll-fade="${fade}"` : ''} ${gutter ? 'data-scrollbar-gutter=""' : ''} style="--scroll-area-overflow-y-end: 40px; --scroll-area-overflow-x-start: 8px"><div class="a63-ScrollArea-content" style="width:320px;height:240px">Content</div></div>${bar('vertical')}${bar('horizontal')}<div class="a63-ScrollArea-corner" data-slot="scroll-area-corner"></div></div>`
+      return touch ? `<div data-a63-input="touch">${area}</div>` : area
+    },
+    parts: [
+      ['.a63-ScrollArea', null],
+      ['.a63-ScrollArea-viewport', null],
+      ['.a63-ScrollArea-scrollbar', null],
+      ['.a63-ScrollArea-scrollbar[data-orientation="horizontal"]', null],
+      ['.a63-ScrollArea-thumb', null],
+      ['.a63-ScrollArea-corner', null],
+    ],
+    target: '.a63-ScrollArea-viewport',
+    forced: { 'focus-visible': ['focus', 'focus-visible'], hover: ['hover'] },
+    /** At rest, its scrollbars hovered or scrolling, its viewport focused; each fade, the gutter, show-on-hover (hovered) and touch; left to right and right to left; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const list = [
+        { state: 'rest' },
+        { state: 'rest', shown: 'hovering' },
+        { state: 'rest', shown: 'scrolling' },
+        { state: 'focus-visible' },
+        { state: 'rest', fade: 'both' },
+        { state: 'rest', fade: 'vertical' },
+        { state: 'rest', fade: 'horizontal' },
+        { state: 'rest', gutter: true },
+        { state: 'rest', touch: true },
+        { state: 'rest', showOnHover: true },
+      ]
+      const out = []
+      for (const look of looks)
+        for (const c of list) for (const dir of [null, 'rtl']) out.push({ ...c, dir, ...look })
+      out.push({
+        state: 'rest',
+        shown: 'hovering',
+        media: 'reduced-motion',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
+
+  'app-view': {
+    contract: 'packages/ui-foundation/contracts/components/app-view.json',
+    markup({ layout, chrome, barDividers, span, scroll, bottomInset, dir }) {
+      const region = (tag, slot, inner = '') =>
+        `<${tag} data-slot="app-view-${slot}" tabindex="0">${inner}</${tag}>`
+      const top = region('header', 'top-bar', 'Glyph Fill')
+      const columns = `${region('aside', 'rail')}${region('aside', 'panel')}<div class="a63-AppView-resize-handle" data-side="panel" tabindex="0"></div>`
+      const main = `${region('main', 'main', 'Main')}${region('aside', 'aside')}<div data-slot="app-view-overlay"><button type="button">A</button></div>`
+      const body =
+        span === 'main'
+          ? `<div data-slot="app-view-body">${columns}<div data-slot="app-view-content">${top}<div data-slot="app-view-body">${main}</div></div></div>`
+          : `${top}<div data-slot="app-view-body">${columns}${main}</div>`
+      const bars = `<section data-slot="app-view-bottom-bar"><button type="button">B</button><button type="button">C</button></section><div data-slot="app-view-tab-bar">Tabs</div>`
+      return `<div class="a63-AppView" data-slot="app-view" data-layout="${layout}" data-chrome="${chrome}" data-top-bar-span="${span}" data-scroll="${scroll}" data-bottom-inset="${bottomInset}" ${barDividers === 'hidden' ? 'data-bar-dividers="hidden"' : ''} data-aside="" ${dir ? `dir="${dir}"` : ''} style="block-size:480px">${body}${bars}</div>`
+    },
+    parts: [
+      ['.a63-AppView', null],
+      ['[data-slot="app-view-top-bar"]', null],
+      ['[data-slot="app-view-body"]', null],
+      ['[data-slot="app-view-content"]', null],
+      ['[data-slot="app-view-rail"]', null],
+      ['[data-slot="app-view-panel"]', null],
+      ['[data-slot="app-view-main"]', null],
+      ['[data-slot="app-view-aside"]', null],
+      ['[data-slot="app-view-overlay"]', null],
+      ['[data-slot="app-view-bottom-bar"]', null],
+      ['[data-slot="app-view-tab-bar"]', null],
+      ['.a63-AppView-resize-handle', '::after'],
+    ],
+    target: '[data-slot="app-view-main"]',
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    /**
+     * Every layout and chrome, with the bar dividers shown and hidden, the top bar across the
+     * window or over the main region, the main region or the document scrolling, each owner of
+     * the bottom inset, at a phone and a wide viewport; in every look the window chromes at rest.
+     */
+    cases(lists) {
+      const full = []
+      for (const layout of lists.layouts)
+        for (const chrome of lists.chromes)
+          for (const barDividers of lists.barDividers)
+            for (const span of lists.topBarSpans)
+              for (const scroll of lists.scrolls)
+                for (const bottomInset of ['tab-bar', 'bottom-bar', 'main'])
+                  for (const media of [null, 'phone'])
+                    full.push({
+                      layout,
+                      chrome: layout === 'phone' ? 'flush' : chrome,
+                      barDividers,
+                      span,
+                      scroll,
+                      bottomInset,
+                      media,
+                      state: 'rest',
+                    })
+      full.push({
+        layout: 'window',
+        chrome: 'inset',
+        barDividers: 'visible',
+        span: 'window',
+        scroll: 'region',
+        bottomInset: 'main',
+        state: 'focus-visible',
+      })
+      full.push({
+        layout: 'window',
+        chrome: 'flush',
+        barDividers: 'visible',
+        span: 'window',
+        scroll: 'region',
+        bottomInset: 'main',
+        state: 'rest',
+        dir: 'rtl',
+      })
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES)
+          for (const chrome of lists.chromes)
+            out.push({
+              layout: 'window',
+              chrome,
+              barDividers: 'visible',
+              span: 'window',
+              scroll: 'region',
+              bottomInset: 'main',
+              state: 'rest',
+              theme,
+              mode,
+              brand: 'blue',
+            })
+      return out
+    },
+  },
+
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {
