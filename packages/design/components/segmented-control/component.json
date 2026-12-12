@@ -65,6 +65,47 @@
         "activation-updates-the-selection-once",
         "exposes-selected-state",
         "preserves-single-selection-semantics"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "item"
+          },
+          "from": ["rest"],
+          "blockedBy": ["disabled"],
+          "to": "selected",
+          "emits": "value-change"
+        },
+        {
+          "on": {
+            "press": "item"
+          },
+          "from": ["selected"],
+          "to": "selected"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "item"
+          },
+          "from": ["rest"],
+          "to": "selected",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "ArrowRight",
+            "part": "root"
+          },
+          "from": ["rest"],
+          "blockedBy": ["disabled"],
+          "to": "selected",
+          "emits": "value-change",
+          "focus": {
+            "part": "item"
+          }
+        }
       ]
     },
     "disable": {

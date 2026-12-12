@@ -26,6 +26,17 @@ import {
 } from '../components/alert-dialog'
 import { Button } from '../components/button'
 import { Dialog, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '../components/dialog'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../components/dropdown-menu'
+import { Radio, RadioGroup } from '../components/radio'
+import { SegmentedControl } from '../components/segmented-control'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/select'
+import { Slider } from '../components/slider'
 import { Switch } from '../components/switch'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '../components/tabs'
 import { Toggle } from '../components/toggle'
@@ -39,22 +50,23 @@ HTMLElement.prototype.focus = function focus(options?: FocusOptions) {
 }
 
 type Input = { key: string; part?: string } | { press: string }
+type Emit = 'action' | 'open-change' | 'value-change'
 type Transition = {
   on: Input
   from?: string[]
   blockedBy?: string[]
   to?: string
-  emits?: 'action' | 'open-change' | 'value-change'
+  emits?: Emit
   focus?: 'origin' | 'first-focusable' | 'stays' | { part: string }
 }
 type Spec = { behavior: Record<string, { transitions?: Transition[] }> }
 
 /** A component rendered in one state, with a way to find its parts and read its state back. */
 interface Rendered {
-  /** Reports what the component emits: open and value changes, and actions where `actions` is absent. */
+  /** Reports what the component emits, of every kind `channels` does not take. */
   emitted: ReturnType<typeof vi.fn>
-  /** Reports actions, where they are kept apart from the open change an action also causes. */
-  actions?: ReturnType<typeof vi.fn>
+  /** Reports one kind of event apart, where one input causes two (an action closes its menu). */
+  channels?: Partial<Record<Emit, ReturnType<typeof vi.fn>>>
   part: (name: string) => HTMLElement
   state: () => string
   /** The control that opened it, where focus returns. */
@@ -79,6 +91,10 @@ const queryPart = (selector: string): HTMLElement => {
   if (!element) throw new Error(`nothing matches ${selector}`)
   return element
 }
+
+/** Lets the component finish what an input started: Base UI menus open a frame after the press. */
+const settle = () =>
+  act(() => new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0))))
 
 /** A control with a value of its own (Switch, Toggle): on or off, or disabled while off. */
 const twoValued =
@@ -152,7 +168,7 @@ const fixtures: Record<string, Fixture> = {
     }
     return {
       emitted,
-      actions,
+      channels: { action: actions },
       part: lookUp(
         {
           trigger: () => trigger,
@@ -258,6 +274,181 @@ fixtures.tabs = async state => {
   }
 }
 
+/**
+ * A single-choice group (Radio, SegmentedControl) of two options. The input aims at the second;
+ * the group's arrow key starts on the first, where focus enters the group.
+ */
+const singleChoice =
+  (
+    [base, on]: [string, string],
+    names: { option: string; group: string },
+    draw: (props: {
+      disabled: boolean
+      value: string
+      emitted: ReturnType<typeof vi.fn>
+    }) => ReactElement
+  ) =>
+  async (state: string): Promise<Rendered> => {
+    const emitted = vi.fn()
+    render(draw({ disabled: state === 'disabled', value: state === on ? 'b' : 'a', emitted }))
+    const [first, second] = screen.getAllByRole('radio')
+    if (!first || !second) throw new Error('the group renders fewer than two options')
+    return {
+      emitted,
+      part: lookUp({ [names.option]: () => second, [names.group]: () => first }, 'single-choice'),
+      state: () => {
+        if (state === 'disabled') return 'disabled'
+        return second.getAttribute('aria-checked') === 'true' ? on : base
+      },
+    }
+  }
+
+fixtures.radio = singleChoice(
+  ['unchecked', 'checked'],
+  { option: 'root', group: 'group' },
+  ({ disabled, value, emitted }) => (
+    <RadioGroup aria-label="Size" defaultValue={value} onValueChange={emitted}>
+      <Radio aria-label="Small" value="a" />
+      <Radio aria-label="Large" disabled={disabled} value="b" />
+    </RadioGroup>
+  )
+)
+fixtures['segmented-control'] = singleChoice(
+  ['rest', 'selected'],
+  { option: 'item', group: 'root' },
+  ({ disabled, value, emitted }) => (
+    <SegmentedControl
+      aria-label="View"
+      defaultValue={value}
+      items={[
+        { label: 'List', value: 'a' },
+        { disabled, label: 'Grid', value: 'b' },
+      ]}
+      onValueChange={emitted}
+    />
+  )
+)
+fixtures.slider = async state => {
+  const emitted = vi.fn()
+  render(
+    <Slider
+      defaultValue={40}
+      disabled={state === 'disabled'}
+      getThumbAriaLabel={() => 'Volume'}
+      onValueChange={emitted}
+      step={10}
+    />
+  )
+  const thumb = screen.getByRole('slider')
+  return {
+    emitted,
+    part: lookUp({ thumb: () => thumb }, 'slider'),
+    // A key changes the value, not the state; the emitted value change is what the input does.
+    state: () => state,
+  }
+}
+fixtures.select = async (state, user) => {
+  const emitted = vi.fn()
+  const values = vi.fn()
+  render(
+    <>
+      <Select
+        defaultValue="apple"
+        disabled={state === 'disabled'}
+        onOpenChange={emitted}
+        onValueChange={values}
+      >
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem disabled={state === 'disabled-item'} value="pear">
+            Pear
+          </SelectItem>
+        </SelectContent>
+      </Select>
+      <Button>Elsewhere</Button>
+    </>
+  )
+  const trigger = screen.getByRole('combobox')
+  const open = state === 'open' || state === 'disabled-item'
+  if (open) {
+    await user.click(trigger)
+    await settle()
+    emitted.mockClear()
+  } else act(() => trigger.focus())
+  return {
+    emitted,
+    channels: { 'value-change': values },
+    part: lookUp(
+      {
+        root: () => trigger,
+        item: () => screen.getByRole('option', { name: 'Pear' }),
+        outside: () => screen.getByRole('button', { name: 'Elsewhere', hidden: true }),
+      },
+      'select'
+    ),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      if (trigger.getAttribute('aria-expanded') !== 'true') return 'closed'
+      return state === 'disabled-item' ? state : 'open'
+    },
+    origin: () => trigger,
+    container: () => screen.getByRole('listbox'),
+  }
+}
+fixtures['dropdown-menu'] = async (state, user) => {
+  const emitted = vi.fn()
+  const actions = vi.fn()
+  const values = vi.fn()
+  render(
+    <>
+      <DropdownMenu onOpenChange={emitted}>
+        <DropdownMenuTrigger>File</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem disabled={state === 'disabled'} onClick={actions}>
+            Duplicate
+          </DropdownMenuItem>
+          <DropdownMenuCheckboxItem defaultChecked={state === 'checked'} onCheckedChange={values}>
+            Show hidden files
+          </DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Button>Elsewhere</Button>
+    </>
+  )
+  const trigger = screen.getByRole('button', { name: 'File' })
+  if (state === 'closed') act(() => trigger.focus())
+  else {
+    await user.click(trigger)
+    await settle()
+    emitted.mockClear()
+  }
+  const checkbox = () => screen.getByRole('menuitemcheckbox', { name: 'Show hidden files' })
+  return {
+    emitted,
+    channels: { action: actions, 'value-change': values },
+    part: lookUp(
+      {
+        trigger: () => trigger,
+        item: () => screen.getByRole('menuitem', { name: 'Duplicate' }),
+        'checkbox-item': checkbox,
+        outside: () => screen.getByRole('button', { name: 'Elsewhere', hidden: true }),
+      },
+      'dropdown menu'
+    ),
+    state: () => {
+      if (state === 'checked' || state === 'unchecked')
+        return checkbox().getAttribute('aria-checked') === 'true' ? 'checked' : 'unchecked'
+      if (trigger.getAttribute('aria-expanded') !== 'true') return 'closed'
+      return state === 'disabled' ? state : 'open'
+    },
+    origin: () => trigger,
+    container: () => screen.getByRole('menu'),
+  }
+}
+
 const baseState = (name: string): string => {
   const spec = specs[name] as unknown as { states: { precedence: string[] } }
   return spec.states.precedence.at(-1) ?? 'rest'
@@ -281,7 +472,10 @@ const fire = async (user: ReturnType<typeof userEvent.setup>, rendered: Rendered
     if (input.part) act(() => rendered.part(input.part as string).focus())
     await user.keyboard(input.key === ' ' ? ' ' : `{${input.key}}`)
   }
+  await settle()
 }
+
+const spies = (rendered: Rendered) => [rendered.emitted, ...Object.values(rendered.channels ?? {})]
 
 describe('component transitions (packages/design)', () => {
   it('has a React fixture for every component whose spec writes transitions', () => {
@@ -301,12 +495,11 @@ describe('component transitions (packages/design)', () => {
             const before = rendered.focused?.()
             await fire(user, rendered, transition.on)
             expect(rendered.state()).toBe(transition.to ?? state)
-            const reports =
-              transition.emits === 'action'
-                ? (rendered.actions ?? rendered.emitted)
-                : rendered.emitted
-            if (transition.emits) expect(reports).toHaveBeenCalledTimes(1)
-            else expect(rendered.emitted).not.toHaveBeenCalled()
+            if (transition.emits)
+              expect(
+                rendered.channels?.[transition.emits] ?? rendered.emitted
+              ).toHaveBeenCalledTimes(1)
+            else for (const spy of spies(rendered)) expect(spy).not.toHaveBeenCalled()
             if (transition.focus === 'origin') expect(rendered.origin?.()).toHaveFocus()
             if (transition.focus === 'stays') {
               const on = transition.on
@@ -323,8 +516,7 @@ describe('component transitions (packages/design)', () => {
             const rendered = await fixture(state, user)
             await fire(user, rendered, transition.on)
             expect(rendered.state()).toBe(state)
-            expect(rendered.emitted).not.toHaveBeenCalled()
-            expect(rendered.actions ?? rendered.emitted).not.toHaveBeenCalled()
+            for (const spy of spies(rendered)) expect(spy).not.toHaveBeenCalled()
           })
       }
   }

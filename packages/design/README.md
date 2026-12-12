@@ -127,7 +127,7 @@ input (`{ "key": "Escape" }`, optionally on a part, or `{ "press": "<part>" }`, 
 press outside the component), the states it starts `from` (any state when left out), the states that
 block it (`blockedBy`: nothing happens), the state it goes `to`, what it `emits` (`action`,
 `open-change`, `value-change`) and where focus goes (`origin`, `first-focusable`, `stays` or a part).
-Button and Dialog are the pilot. `packages/ui-react/src/conformance/transitions.test.tsx` runs every
+Button and Dialog were the pilot; most interactive components now have them. `packages/ui-react/src/conformance/transitions.test.tsx` runs every
 transition of every spec against the React component in jsdom, from each `from` state and from each
 blocking state, and fails when a spec with transitions has no fixture there. Another renderer proves
 the same transitions with a runner of its own.
