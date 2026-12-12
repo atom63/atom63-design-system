@@ -113,7 +113,7 @@ const verifiedEvidence = [
       'keeps-assistive-focus-in-the-modal-context',
       'restores-access-to-the-originating-control',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'alert-dialog',
@@ -128,7 +128,7 @@ const verifiedEvidence = [
       'exposes-consequence-description',
       'identifies-cancel-and-confirm-actions',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'field',
@@ -169,7 +169,7 @@ const verifiedEvidence = [
       'invalid-state-is-announced',
     ],
     verifiedAccessibilityOutcomes: ['exposes-label', 'exposes-value', 'announces-invalid'],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'textarea',
@@ -180,7 +180,7 @@ const verifiedEvidence = [
       'invalid-state-is-announced',
     ],
     verifiedAccessibilityOutcomes: ['exposes-label', 'exposes-value', 'announces-invalid'],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'switch',
@@ -195,7 +195,7 @@ const verifiedEvidence = [
       'exposes-boolean-value',
       'preserves-native-control-role',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'select',
@@ -211,7 +211,7 @@ const verifiedEvidence = [
       'exposes-selected-value',
       'preserves-single-selection-semantics',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'segmented-control',
@@ -226,7 +226,7 @@ const verifiedEvidence = [
       'exposes-selected-state',
       'preserves-single-selection-semantics',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'radio',
@@ -241,7 +241,7 @@ const verifiedEvidence = [
       'exposes-option-labels-and-selected-state',
       'preserves-single-selection-semantics',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'slider',
@@ -256,7 +256,7 @@ const verifiedEvidence = [
       'exposes-current-value-and-range',
       'supports-adjustable-actions',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'dropdown-menu',
@@ -272,7 +272,7 @@ const verifiedEvidence = [
       'items-expose-label-role-and-disabled-state',
       'checked-items-expose-selected-or-checked-state',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'accordion',
@@ -287,7 +287,7 @@ const verifiedEvidence = [
       'trigger-is-associated-with-disclosed-content',
       'disabled-trigger-exposes-disabled-state',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'calendar',
@@ -302,7 +302,7 @@ const verifiedEvidence = [
       'dates-expose-complete-date-names',
       'selected-date-exposes-selected-state',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'search-field',
@@ -318,7 +318,7 @@ const verifiedEvidence = [
       'clear-action-has-an-accessible-label',
       'disabled-state-is-exposed',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'tabs',
@@ -333,7 +333,7 @@ const verifiedEvidence = [
       'exposes-selected-state',
       'associates-selection-with-visible-content',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'tab-bar',
@@ -348,7 +348,7 @@ const verifiedEvidence = [
       'exposes-the-current-destination',
       'reads-the-badge-with-its-destination',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'load-more-trigger',
@@ -364,7 +364,7 @@ const verifiedEvidence = [
       'exposes-retry-action',
       'announces-exhausted',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'skeleton',
@@ -393,7 +393,7 @@ const verifiedEvidence = [
       'announces-selected-state',
       'preserves-button-role',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'toggle-group',
@@ -414,7 +414,7 @@ const verifiedEvidence = [
       'interactive-card-has-one-primary-action',
     ],
     verifiedAccessibilityOutcomes: ['preserves-content-order', 'does-not-imply-action-when-static'],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'badge',
@@ -424,7 +424,7 @@ const verifiedEvidence = [
       'semantic-tone-retains-meaning',
     ],
     verifiedAccessibilityOutcomes: ['text-does-not-rely-on-color'],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'avatar',
@@ -461,7 +461,7 @@ const verifiedEvidence = [
       'completion-is-distinguishable',
     ],
     verifiedAccessibilityOutcomes: ['exposes-label', 'announces-progress-value'],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'toaster',
@@ -482,7 +482,7 @@ const verifiedEvidence = [
       'preserves-row-order',
       'hides-dividers-from-assistive-technology',
     ],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'carousel',
@@ -493,7 +493,7 @@ const verifiedEvidence = [
       'choosing-a-dot-shows-its-slide',
     ],
     verifiedAccessibilityOutcomes: ['names-the-indicator', 'exposes-the-current-position'],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
   {
     contractId: 'message',
@@ -532,7 +532,7 @@ const verifiedEvidence = [
       'actions-stay-reachable-while-scrolled',
     ],
     verifiedAccessibilityOutcomes: ['exposes-one-page-heading', 'names-the-back-control'],
-    verifiesMotionRecipe: false,
+    verifiesMotionRecipe: true,
   },
 ] as const satisfies readonly ReactRendererConformanceEvidence[]
 

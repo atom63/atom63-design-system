@@ -112,6 +112,13 @@
       "interactive-card-has-one-primary-action"
     ],
     "accessibilityOutcomes": ["preserves-content-order", "does-not-imply-action-when-static"],
+    "motion": {
+      "kind": "lift",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": ["Hover and focus-visible may communicate interactivity."]
     }

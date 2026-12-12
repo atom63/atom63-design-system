@@ -69,6 +69,13 @@
       "completion-is-distinguishable"
     ],
     "accessibilityOutcomes": ["exposes-label", "announces-progress-value"],
+    "motion": {
+      "kind": "fill",
+      "durationToken": "--duration-slow",
+      "easing": "motion-ease-standard",
+      "direction": "leading-to-trailing",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": ["May use a custom CSS indicator that follows web geometry."]
     }

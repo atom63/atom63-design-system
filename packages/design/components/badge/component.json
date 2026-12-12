@@ -82,5 +82,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "interactive-feedback": {
+      "description": "An interactive badge eases its fill as the pointer and focus move over it.",
+      "states": ["interactive", "focus-visible"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

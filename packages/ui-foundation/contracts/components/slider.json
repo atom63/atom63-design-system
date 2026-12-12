@@ -104,6 +104,13 @@
       "exposes-current-value-and-range",
       "supports-adjustable-actions"
     ],
+    "motion": {
+      "kind": "thumb-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "Supports horizontal or vertical orientation and optional multi-thumb ranges through web pointer and keyboard input."

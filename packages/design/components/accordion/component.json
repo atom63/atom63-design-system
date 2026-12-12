@@ -146,5 +146,42 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "panel-reveal": {
+      "description": "The panel grows open to its content height and shrinks shut, so the rows below slide rather than jump.",
+      "states": ["open", "closed"],
+      "duration": {
+        "dim": [0.2, "s"]
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "down",
+      "reducedMotion": "static"
+    },
+    "indicator-turn": {
+      "description": "The chevron turns, or the plus crosses into a minus, in step with the panel.",
+      "states": ["open", "closed"],
+      "duration": {
+        "dim": [0.2, "s"]
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "trigger-feedback": {
+      "description": "The trigger row eases its fill, shadow and text colour on hover and focus.",
+      "states": ["hover", "focus-visible"],
+      "duration": {
+        "ref": "a63.trigger.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.trigger.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

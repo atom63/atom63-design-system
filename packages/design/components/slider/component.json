@@ -140,5 +140,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "thumb-feedback": {
+      "description": "The thumb eases its scale as it is grabbed and released.",
+      "states": ["dragging", "focus-visible"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

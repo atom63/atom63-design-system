@@ -127,5 +127,19 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "toast-enter-exit": {
+      "description": "A toast slides in from the screen edge and fades and slides out when dismissed, while the stack shifts to make room.",
+      "states": ["visible", "dismissing"],
+      "duration": {
+        "dim": [400, "ms"]
+      },
+      "easing": {
+        "keyword": "ease"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    }
+  },
+  "motionDrawnBy": "sonner/dist/styles.css"
 }

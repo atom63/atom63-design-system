@@ -89,8 +89,12 @@ names it for each component. A native renderer checks itself against the same fi
 `components/<name>/component.json` (`schema/component.schema.json`) holds what the component is and
 does, beside its look: its anatomy (every part with a role), its states (with `precedence`, the
 strongest first, and how each is drawn), its behaviour, the outcomes every renderer must prove, each
-with the tests that do, and its motion: `"none"` where nothing animates, or `"deferred"` where it
-animates but its motion has not moved here yet (Phase 5 moves it). A component whose cross-renderer
+with the tests that do, and its motion: each animation with the states that start it, its duration,
+easing, direction and what it does under reduced motion, the main one first; `"none"` where nothing
+animates; or `"deferred"` where it animates but its motion has not moved here yet (only
+ChatTypingIndicator still does). Where a library the component wraps draws its motion, the spec
+names that library's sheet in `motionDrawnBy` (Toaster's is Sonner's `sonner/dist/styles.css`), and
+the motion values are checked against it instead of the component's own stylesheet. A component whose cross-renderer
 contract is kept per variant (Badge, Alert) lists those in `requiredVariants`. A component that is
 another one composed (SearchField is an InputGroup) names it in `composes`: it has no recipe of its
 own, its states drawn `"recipe"` must be states that recipe draws, and the conformance matrix holds it
@@ -108,7 +112,8 @@ bind a spec to its recipe run once the recipe exists. `pnpm generate:design` wri
 - a part the recipe or the web binding draws with no role;
 - an outcome with no behaviour, or a test that its file does not define;
 - motion of `"none"` on a stylesheet that animates, `"deferred"` on one that does not, or a motion
-  value the stylesheet does not draw (the recipe's output, or else the component's own stylesheet).
+  value the stylesheet does not draw (the recipe's output, or else the component's own stylesheet, or
+the library sheet `motionDrawnBy` names).
 
 ## Conformance matrix
 

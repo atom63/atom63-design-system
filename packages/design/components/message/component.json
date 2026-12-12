@@ -77,6 +77,11 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/message/message.test.tsx",
           "name": "shows the avatar on incoming messages only"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/design/scripts/message.test.mjs",
+          "name": "direction sets the side and the fill of the bubble"
         }
       ]
     },
@@ -88,6 +93,11 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/message/message.test.tsx",
           "name": "renders an incoming single message by default, named after its sender"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/design/scripts/message.test.mjs",
+          "name": "a run joins at the corners its messages share, and the last one carries the tail"
         }
       ]
     },

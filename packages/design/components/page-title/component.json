@@ -129,5 +129,18 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "collapse": {
+      "description": "As the large title scrolls away, the bar title fades in and the bar draws its edge, and both reverse on the way back.",
+      "states": ["collapsed"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

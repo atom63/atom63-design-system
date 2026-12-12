@@ -145,5 +145,30 @@
       ]
     }
   },
-  "motion": "deferred"
+  "motion": {
+    "indicator-slide": {
+      "description": "The selection indicator slides and resizes to the newly selected segment.",
+      "states": ["selected"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "label-feedback": {
+      "description": "A segment eases its text colour as it is hovered or selected.",
+      "states": ["hover", "selected"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
 }

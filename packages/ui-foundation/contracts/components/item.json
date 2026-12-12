@@ -132,6 +132,13 @@
     "requiredStates": ["rest"],
     "sharedOutcomes": ["rows-keep-reading-order", "dividers-are-decorative"],
     "accessibilityOutcomes": ["preserves-row-order", "hides-dividers-from-assistive-technology"],
+    "motion": {
+      "kind": "hover-feedback",
+      "durationToken": "motion-control-feedback",
+      "easing": "control-feedback-ease",
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "platformAdaptations": {
       "react": [
         "ItemGroup variant=\"inset\" draws the group; ItemGroupLabel is the caption above it and ItemGroupDescription the note below it, both outside the card and inset to the row text.",
