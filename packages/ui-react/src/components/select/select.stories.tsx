@@ -88,7 +88,7 @@ export const Sizes: Story = {
  *  stands in a title or a breadcrumb. Shown at each size. */
 export const Ghost: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'start' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
       {selectSizes.map(size => (
         <Demo key={size} size={size} variant="ghost" />
       ))}
