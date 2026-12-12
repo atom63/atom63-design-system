@@ -33,8 +33,9 @@ worktree. A lead session in the main checkout coordinates and merges. How it all
 - Don't write `.runs/inbox.md`: the lead owns it. A question only the user can answer is a `BLOCKED` line; the
   lead turns it into an inbox card.
 - **Nobody answers prompts in a pane.** Write only commands that need no approval: read and write inside your
-  worktree and the paths `TASK.md` gives, and guard variables in deletes (`rm -f "${D:?}"/*.png`). A command
-  that would prompt is a `BLOCKED:` line instead.
+  worktree and the paths `TASK.md` gives, and guard variables in deletes (`rm -f "${D:?}"/*.png`). A delete is a
+  command of its own: inside `sh -c` or an `&&` chain it prompts even when guarded. A command that would prompt is
+  a `BLOCKED:` line instead.
 - Don't merge, push or install dependencies (the lock file is shared; ask the lead). Don't ask the user questions:
   put them to the lead as `BLOCKED:`.
 
