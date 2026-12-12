@@ -125,7 +125,7 @@ the library sheet `motionDrawnBy` names);
 ### Transitions
 
 A behaviour can say, as a state machine, what an input does: each entry of `transitions` names the
-input (`{ "key": "Escape" }`, optionally on a part, or `{ "press": "<part>" }`, where `"outside"` is a
+input (`{ "key": "Escape" }` or typed `{ "text": "a" }`, optionally on a part, or `{ "press": "<part>" }`, where `"outside"` is a
 press outside the component), the states it starts `from` (any state when left out), the states that
 block it (`blockedBy`: nothing happens), the state it goes `to`, what it `emits` (`action`,
 `open-change`, `value-change`) and where focus goes (`origin`, `first-focusable`, `stays` or a part).

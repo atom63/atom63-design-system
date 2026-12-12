@@ -221,6 +221,22 @@
         {
           "type": "object",
           "additionalProperties": false,
+          "required": ["text"],
+          "properties": {
+            "text": {
+              "description": "Characters typed one key at a time, as a person types them.",
+              "type": "string",
+              "minLength": 1
+            },
+            "part": {
+              "description": "The part that has focus; the root when left out.",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
           "required": ["press"],
           "properties": {
             "press": {

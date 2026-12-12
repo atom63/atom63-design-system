@@ -52,7 +52,56 @@
     "select": {
       "description": "Activating an item adds it to the selection or clears it; in single mode, selecting one clears the others. Arrow keys move between items.",
       "states": ["rest", "hover", "focus-visible", "selected"],
-      "outcomes": ["selection-state-is-visible", "exposes-selection"]
+      "outcomes": ["selection-state-is-visible", "exposes-selection"],
+      "transitions": [
+        {
+          "on": {
+            "press": "item"
+          },
+          "from": ["rest"],
+          "blockedBy": ["disabled"],
+          "to": "selected",
+          "emits": "value-change"
+        },
+        {
+          "on": {
+            "press": "item"
+          },
+          "from": ["selected"],
+          "to": "rest",
+          "emits": "value-change"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "item"
+          },
+          "from": ["rest"],
+          "to": "selected",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "item"
+          },
+          "from": ["rest"],
+          "to": "selected",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "ArrowRight",
+            "part": "root"
+          },
+          "from": ["rest"],
+          "focus": {
+            "part": "item"
+          }
+        }
+      ]
     },
     "disable": {
       "description": "A disabled item, or a disabled group, keeps the selection as it is.",
