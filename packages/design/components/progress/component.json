@@ -119,7 +119,7 @@
       "description": "The indicator eases to the new amount, so progress reads as a steady advance.",
       "states": ["progressing", "complete"],
       "duration": {
-        "ref": "duration.slow"
+        "ref": "a63.motion.duration.slow"
       },
       "easing": {
         "ref": "a63.motion.ease.standard"

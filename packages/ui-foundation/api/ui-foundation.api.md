@@ -2417,7 +2417,7 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["exposes-label", "announces-progress-value"];
     readonly motion: {
         readonly kind: "fill";
-        readonly durationToken: "--duration-slow";
+        readonly durationToken: "motion-duration-slow";
         readonly easing: "motion-ease-standard";
         readonly direction: "leading-to-trailing";
         readonly reducedMotion: "static";

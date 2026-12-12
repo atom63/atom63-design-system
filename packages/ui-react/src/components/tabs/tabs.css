@@ -211,7 +211,7 @@
 }
 
 .a63-Tabs-panel[data-animated] {
-  animation: a63-tabs-panel-in var(--duration-normal) var(--a63-control-feedback-ease);
+  animation: a63-tabs-panel-in var(--a63-motion-duration-normal) var(--a63-control-feedback-ease);
 }
 
 @keyframes a63-tabs-panel-in {

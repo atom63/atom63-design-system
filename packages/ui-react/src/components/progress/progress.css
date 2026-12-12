@@ -29,8 +29,8 @@
 .a63-Progress-indicator {
   height: 100%;
   transition:
-    transform var(--duration-slow) var(--a63-motion-ease-standard),
-    width var(--duration-slow) var(--a63-motion-ease-standard);
+    transform var(--a63-motion-duration-slow) var(--a63-motion-ease-standard),
+    width var(--a63-motion-duration-slow) var(--a63-motion-ease-standard);
 }
 
 .a63-Progress-indicator[data-indeterminate] {
