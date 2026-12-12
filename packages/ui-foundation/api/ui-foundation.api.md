@@ -912,6 +912,8 @@ export interface ButtonContract {
     // (undocumented)
     defaultVariant: ButtonVariant;
     // (undocumented)
+    edges: readonly ButtonEdge[];
+    // (undocumented)
     shapes: readonly ButtonShape[];
     // (undocumented)
     slots: readonly ButtonSlot[];
@@ -933,6 +935,7 @@ export const buttonContract: {
     defaultSize: "md";
     defaultTone: "neutral";
     defaultVariant: "default";
+    edges: readonly ["start", "end", "both"];
     shapes: readonly ["default", "round"];
     slots: readonly ["button", "button-label", "button-spinner", "button-indicator"];
     states: readonly ["rest", "hover", "pressed", "focus-visible", "disabled", "loading"];
@@ -941,6 +944,12 @@ export const buttonContract: {
     variants: readonly ["default", "primary", "secondary", "raised", "destructive", "destructive-outline", "outline", "dashed", "ghost", "link", "overlay", "glass"];
     visualArchetypes: readonly ["action"];
 };
+
+// @public (undocumented)
+export type ButtonEdge = (typeof buttonEdges)[number];
+
+// @public (undocumented)
+export const buttonEdges: readonly ["start", "end", "both"];
 
 // @public (undocumented)
 export interface ButtonGroupContract {
@@ -5392,6 +5401,8 @@ export interface SelectContract {
     // (undocumented)
     defaultSize: SelectSize;
     // (undocumented)
+    defaultVariant: SelectVariant;
+    // (undocumented)
     sizes: readonly SelectSize[];
     // (undocumented)
     slots: readonly SelectSlot[];
@@ -5399,6 +5410,8 @@ export interface SelectContract {
     states: readonly SelectState[];
     // (undocumented)
     tokenSlots: readonly SelectTokenSlot[];
+    // (undocumented)
+    variants: readonly SelectVariant[];
     // (undocumented)
     visualArchetypes: readonly SelectVisualArchetype[];
 }
@@ -5413,10 +5426,12 @@ export const selectContract: {
         }[];
     };
     defaultSize: "md";
+    defaultVariant: "default";
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["select-trigger", "select-value", "select-icon", "select-positioner", "select-popup", "select-surface", "select-list", "select-scroll-up-arrow", "select-scroll-down-arrow", "select-item", "select-item-indicator", "select-item-text", "select-group", "select-group-label", "select-separator"];
     states: readonly ["closed", "hover", "open", "placeholder", "focus-visible", "disabled", "highlighted-item", "selected-item", "disabled-item", "invalid"];
     tokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.height", "field.paddingInline", "field.fontSize", "field.iconSize", "field.gap"];
+    variants: readonly ["default", "ghost"];
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 
@@ -5449,6 +5464,12 @@ export type SelectTokenSlot = (typeof selectTokenSlots)[number];
 
 // @public (undocumented)
 export const selectTokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.height", "field.paddingInline", "field.fontSize", "field.iconSize", "field.gap"];
+
+// @public (undocumented)
+export type SelectVariant = (typeof selectVariants)[number];
+
+// @public (undocumented)
+export const selectVariants: readonly ["default", "ghost"];
 
 // @public (undocumented)
 export type SelectVisualArchetype = (typeof selectVisualArchetypes)[number];

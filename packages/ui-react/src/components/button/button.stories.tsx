@@ -20,6 +20,7 @@ import {
   Layers,
   LocateFixed,
   Plus,
+  RotateCcw,
   Send,
 } from 'lucide-react'
 import type { CSSProperties } from 'react'
@@ -154,6 +155,48 @@ export const QuietSecondaryActions: Story = {
     )
     if (glyphs.join() !== '14,16,18') {
       throw new Error(`Expected 14/16/18px glyphs in icon-xs/icon-sm/icon, got ${glyphs.join('/')}`)
+    }
+  },
+}
+
+/* `edge` pulls a ghost button out by its own padding, so its ink (the label, or the icon of an
+   icon size) lines up with the text of the panel it sits in, not its hover box. */
+export const Edge: Story = {
+  render: () => (
+    <EnvironmentShell>
+      <div
+        data-testid="edge-panel"
+        style={{ display: 'grid', gap: '0.5rem', inlineSize: '16rem', padding: '1rem' }}
+      >
+        <div style={{ alignItems: 'center', display: 'flex', justifyContent: 'space-between' }}>
+          <span data-testid="edge-heading">Parameters</span>
+          <Button aria-label="Reset" edge="end" size="icon-sm" tone="muted" variant="ghost">
+            <RotateCcw aria-hidden />
+          </Button>
+        </div>
+        <div>
+          <Button edge="start" size="sm" variant="ghost">
+            Presets
+          </Button>
+        </div>
+      </div>
+    </EnvironmentShell>
+  ),
+  play: ({ canvasElement }) => {
+    const panel = canvasElement.querySelector<HTMLElement>('[data-testid="edge-panel"]')
+    const heading = canvasElement.querySelector<HTMLElement>('[data-testid="edge-heading"]')
+    const reset = canvasElement.querySelector<HTMLElement>('[aria-label="Reset"] svg')
+    const presets = [...canvasElement.querySelectorAll<HTMLElement>('.a63-Button-text')].find(
+      el => el.textContent === 'Presets'
+    )
+    if (!panel || !heading || !reset || !presets) throw new Error('Expected the edge panel')
+    const inset = panel.getBoundingClientRect()
+    const near = (a: number, b: number) => Math.abs(a - b) <= 1
+    if (!near(presets.getBoundingClientRect().left, heading.getBoundingClientRect().left)) {
+      throw new Error('edge="start" should line the label up with the text above it')
+    }
+    if (!near(reset.getBoundingClientRect().right, inset.right - 16)) {
+      throw new Error('edge="end" should line the icon up with the panel inset')
     }
   },
 }

@@ -26,8 +26,6 @@
   appearance: none;
   border: var(--toggle-border-width) solid transparent;
   border-radius: var(--toggle-radius);
-  font-family: var(--a63-control-font-family);
-  font-weight: var(--a63-control-font-weight);
   line-height: 1;
   text-shadow: var(--a63-toggle-text-shadow, none);
   white-space: nowrap;
@@ -123,6 +121,12 @@
   box-shadow: var(--toggle-shadow);
   color: var(--toggle-foreground);
   font-size: var(--a63-control-font-size-md);
+}
+
+/* The label's type: the control face (mono under the terminal theme) and weight. */
+.a63-Toggle {
+  font-family: var(--a63-control-font-family);
+  font-weight: var(--a63-control-font-weight);
 }
 
 /* Hover while off: the hover plate of the segment contract. */

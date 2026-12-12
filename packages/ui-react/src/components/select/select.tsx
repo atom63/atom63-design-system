@@ -4,6 +4,7 @@ import {
   type MenuTone,
   type MenuToneAlias,
   type SelectSize,
+  type SelectVariant,
   selectContract,
 } from '@atom63/ui-foundation'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
@@ -30,6 +31,11 @@ export type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
   invalid?: boolean
   /** Replaces the open indicator (lucide ChevronsUpDown by default). */
   icon?: React.ReactNode
+  /**
+   * `ghost` draws no box at rest and a ghost button's fill on hover, for a trigger that stands
+   * in a title or a breadcrumb (size `lg` for a title). `default` is the field.
+   */
+  variant?: SelectVariant
 }
 
 /* Base UI Select 1.6 opens only on Enter, Space and the arrow keys. The APG
@@ -60,6 +66,7 @@ export function SelectTrigger({
   invalid = false,
   onKeyDown,
   size = selectContract.defaultSize,
+  variant = selectContract.defaultVariant,
   ...props
 }: SelectTriggerProps): React.ReactElement {
   const isInvalid = invalid || ariaInvalid === true || ariaInvalid === 'true'
@@ -69,6 +76,7 @@ export function SelectTrigger({
       className={cn(selectTriggerDefaultClassName, className)}
       data-size={size}
       data-slot="select-trigger"
+      data-variant={variant}
       {...(isInvalid ? { 'data-invalid': '' } : null)}
       onKeyDown={event => {
         onKeyDown?.(event)

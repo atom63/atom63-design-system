@@ -48,12 +48,9 @@
   box-sizing: border-box;
   width: var(--slider-thumb);
   height: var(--slider-thumb);
-  border: 1px solid var(--a63-border-input);
+  border-width: 1px;
+  border-style: solid;
   border-radius: var(--radius-pill);
-  background-color: var(--a63-surface-overlay);
-  box-shadow:
-    var(--a63-control-shadow),
-    0 1px 2px color-mix(in oklch, var(--a63-shadow-color) 20%, transparent);
   outline: none;
   transition: scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }

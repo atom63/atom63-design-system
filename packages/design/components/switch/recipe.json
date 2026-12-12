@@ -107,12 +107,65 @@
       }
     },
     {
-      "description": "The thumb at rest: at the start of the track, unsquashed.",
+      "description": "The thumb at rest: at the start of the track, unsquashed, edged by an 8% shadow-colour hairline and lifted by a 1px contact shadow.",
       "part": "thumb",
       "when": {},
       "slots": {
         "thumb-x": 0,
         "thumb-sx": 1
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-shadow-color"
+                },
+                "weight": {
+                  "dim": [8, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "box-shadow": {
+          "shadow": {
+            "x": 0,
+            "y": {
+              "dim": [1, "px"]
+            },
+            "blur": {
+              "dim": [2, "px"]
+            },
+            "color": {
+              "mix": {
+                "space": "oklch",
+                "stops": [
+                  {
+                    "color": {
+                      "var": "--a63-shadow-color"
+                    },
+                    "weight": {
+                      "dim": [20, "%"]
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
       }
     },
     {

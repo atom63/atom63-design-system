@@ -30,6 +30,7 @@ import { AvatarSizeAlias } from '@atom63/ui-foundation';
 import { BadgeDotColor } from '@atom63/ui-foundation';
 import { BadgeSize } from '@atom63/ui-foundation';
 import { BadgeVariant } from '@atom63/ui-foundation';
+import { ButtonEdge } from '@atom63/ui-foundation';
 import { ButtonGroupOrientation } from '@atom63/ui-foundation';
 import { ButtonGroupSize } from '@atom63/ui-foundation';
 import { ButtonGroupSizeAlias } from '@atom63/ui-foundation';
@@ -156,6 +157,7 @@ import { SegmentedControlTone } from '@atom63/ui-foundation';
 import { SegmentedControlVariant } from '@atom63/ui-foundation';
 import { Select as Select_2 } from '@base-ui/react/select';
 import { SelectSize } from '@atom63/ui-foundation';
+import { SelectVariant } from '@atom63/ui-foundation';
 import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
 import { SeparatorVariant } from '@atom63/ui-foundation';
 import { SheetFooterVariant } from '@atom63/ui-foundation';
@@ -607,6 +609,7 @@ export function ButtonGroupText(input: useRender.ComponentProps<'div'>): React$1
 // @public (undocumented)
 export interface ButtonProps extends useRender.ComponentProps<'button'> {
     'data-slot'?: string;
+    edge?: ButtonEdge;
     indicator?: boolean | number;
     indicatorLabel?: string;
     loading?: boolean;
@@ -2721,6 +2724,7 @@ export type SelectTriggerProps = Select_2.Trigger.Props & {
     size?: SelectSize;
     invalid?: boolean;
     icon?: React$1.ReactNode;
+    variant?: SelectVariant;
 };
 
 // @public (undocumented)

@@ -12,6 +12,7 @@
  * - `{ kind: 'gradient', type, prelude, stops: [{ color, position? }] }`: a linear, radial or
  *   repeating-linear gradient, `type` being one of those; `prelude` holds its direction, shape
  *   and centre terms as values (`to bottom`, `76% 58% at 50% -2%`), drawn on the box it paints;
+ * - `{ kind: 'fontFamily', v: [names] }`: a font stack, its names in order (`Geist Mono`, `monospace`);
  * - `{ kind: 'transform', ops: [{ fn, v }] }`: a transform (`translateX`, `translateY` with a
  *   length, `scale` with a number), applied in order;
  * - `{ kind: 'shadow', layers: [{ inset, x, y, blur, spread, color }] }`: one or more shadow
@@ -81,6 +82,12 @@ export function literal(type, value) {
           ...(stop.position === undefined ? {} : { position: number(stop.position * 100, '%') }),
         })),
       }
+    case 'fontFamily': {
+      const names = Array.isArray(value) ? value : [value]
+      if (names.length === 0 || names.some(n => typeof n !== 'string'))
+        throw new Unevaluable('a fontFamily that is not a list of names')
+      return { kind: 'fontFamily', v: names }
+    }
     case 'shadow': {
       const list = Array.isArray(value) ? value : [value]
       if (list.length === 0) return { kind: 'keyword', v: 'none' }
@@ -298,6 +305,28 @@ const round = (v, places) => {
   return Object.is(r, -0) ? 0 : r
 }
 
+const GENERIC_FAMILIES = new Set([
+  'serif',
+  'sans-serif',
+  'monospace',
+  'cursive',
+  'fantasy',
+  'system-ui',
+  'ui-serif',
+  'ui-sans-serif',
+  'ui-monospace',
+  'ui-rounded',
+  'math',
+  'emoji',
+  'fangsong',
+])
+
+/** A family name as CSS serialises it: generic families bare, a name with a space quoted. */
+function familyName(name) {
+  if (GENERIC_FAMILIES.has(name) || /^[A-Za-z_-][\w-]*$/.test(name)) return name
+  return `"${name.replaceAll('"', '\\"')}"`
+}
+
 /** A value as CSS text, with colours in oklch: what the evaluated tables store. */
 export function format(value) {
   if (value.kind === 'number') return `${round(value.v, 4)}${value.unit}`
@@ -309,6 +338,7 @@ export function format(value) {
     if (value.prelude.length > 0) stops.unshift(value.prelude.map(format).join(' '))
     return `${value.type}-gradient(${stops.join(', ')})`
   }
+  if (value.kind === 'fontFamily') return value.v.map(familyName).join(', ')
   if (value.kind === 'transform') return value.ops.map(op => `${op.fn}(${format(op.v)})`).join(' ')
   if (value.kind === 'layers') return value.items.map(format).join(', ')
   if (value.kind === 'shadow')

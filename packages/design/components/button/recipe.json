@@ -2,7 +2,8 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "button",
   "description": "How Button looks for every axis value and state: the value of each slot and, where a value is drawn straight onto a part, that property. The web renderer prints it as the custom properties and rules of button.css; button.native.css holds the structure that paints the slots.",
-  "axes": ["variant", "size", "shape", "tone"],
+  "axes": ["variant", "size", "shape", "tone", "edge"],
+  "optionalAxes": ["edge"],
   "externalStates": {
     "expanded": "The menu or popup the button controls is open (aria-expanded on the web)."
   },
@@ -215,12 +216,30 @@
         "icon-opacity": 0.8,
         "icon-filter": {
           "keyword": "none"
+        },
+        "outdent": {
+          "ref": "button.padding-inline"
         }
       },
       "notes": {
         "tint": "The fill colour, exposed so themes can tint shadows/glows per-button (a destructive button gets a red shadow, a neutral one a neutral shadow) rather than a fixed accent. Resolves to each variant's --button-background.",
         "content-lh": "* Content floor — a control must never be shorter than the text it contains. * Height comes from the control ramp, which the DENSITY axis owns (`--a63-control-height-*` is `--a63-space-unit × N`). Font size comes from the TYPE SCALE axis (`--typography-*` × `--typography-scale`). The two are orthogonal on purpose (docs/design-system/personalization-axes.md), so nothing stops them moving in opposite directions — and measured on this recipe they already do. At `type-scale: large` + `density: compact` the internal padding is 0.15px per side at `xl`, 0.37px at `lg`, and exactly 0 at `icon-sm`. A taller font (`--a63-font: serif | mono | pixel`) or a locale with taller glyphs tips those into visible clipping. * The fix is NOT to make the space unit follow `--typography-scale` — that would hand one axis a token group another axis owns, which the ownership rule forbids. Instead the control reads its own line box and refuses to go below it, the same content-driven-height-with-a-ramp-floor pattern `contracts/control.css` already documents for rows. * `--button-content-lh` is set per SIZE STEP (not read from `1lh`) so a text button and the icon button of the same step always resolve to the identical floor and stay aligned in a toolbar row — the sibling-alignment rule the icon-size block below depends on. It also avoids `1lh`, whose absence would make the whole `max()` invalid at computed-value time and drop the height. * 2 × `--a63-space-0_5` is a minimum, not a comfortable padding: it is chosen so the floor is INERT in every shipping combination of type-scale × density today, and only engages when a control would otherwise crowd its own text. It deliberately does not restore the ramp's proportions at large type scales; that is a ramp question, not a clipping question.",
         "tint-drop": "Depth tinted by the button's own fill (strength from the theme), composed here at the use-site so --button-tint resolves per variant: an inner bounce glowing up from the bottom (the \"lit glass\" look) + a soft outer glow halo."
+      }
+    },
+    {
+      "description": "The label's type: the control face (mono under the terminal theme), weight and the md control size.",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-md"
+        },
+        "font-weight": {
+          "var": "--a63-control-font-weight"
+        }
       }
     },
     {
@@ -1446,6 +1465,27 @@
       },
       "notes": {
         "width": "Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-target instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the \"small in both axes\" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead."
+      },
+      "slots": {
+        "outdent": {
+          "calc": {
+            "op": "/",
+            "args": [
+              {
+                "op": "-",
+                "args": [
+                  {
+                    "ref": "button.height"
+                  },
+                  {
+                    "ref": "button.icon-size"
+                  }
+                ]
+              },
+              2
+            ]
+          }
+        }
       }
     },
     {
@@ -1641,6 +1681,74 @@
         },
         "icon-size": {
           "ref": "a63.control.icon.only.size.xl"
+        }
+      }
+    },
+    {
+      "description": "edge=\"start\": the button is pulled out by its own outdent at the start edge (its inline padding, or for an icon size the space around the icon), so its ink, not its box, meets the container's inset. Its box shows only on hover, as a ghost button's does; edges are for ghost and link buttons at a container's edge.",
+      "when": {
+        "edge": "start"
+      },
+      "properties": {
+        "margin-inline-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "ref": "button.outdent"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "edge=\"end\": the same outdent at the end edge.",
+      "when": {
+        "edge": "end"
+      },
+      "properties": {
+        "margin-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "ref": "button.outdent"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "edge=\"both\": the outdent at both edges.",
+      "when": {
+        "edge": "both"
+      },
+      "properties": {
+        "margin-inline-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "ref": "button.outdent"
+              }
+            ]
+          }
+        },
+        "margin-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "ref": "button.outdent"
+              }
+            ]
+          }
         }
       }
     }

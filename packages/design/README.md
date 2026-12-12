@@ -30,7 +30,9 @@ with their geometry kept as terms (`radial-gradient(76% 58% at 50% -2%, oklch(â€
 gradients to their layers front first, transforms (Atom63's `transform` token type) to their
 operations (`translateY(1px)`), and shadows to their layers, each written
 `[inset] x y blur spread colour` in px with a missing blur or spread as `0px`; an empty gradient,
-transform or shadow is `none`. `derivations.browser.test.ts` in `@atom63/styles` fails when
+transform or shadow is `none`. A font stack (`fontFamily`) evaluates to its names in order,
+written as CSS writes them, so the cells say which face a control is set in (mono under the
+terminal theme). `derivations.browser.test.ts` in `@atom63/styles` fails when
 Chromium computes a different value from the generated CSS for any look.
 
 ## Component recipes
