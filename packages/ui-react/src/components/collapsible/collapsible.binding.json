@@ -1,0 +1,27 @@
+{
+  "$comment": "How the web renderer draws Collapsible's recipe (packages/design/components/collapsible/recipe.json): the root class, each part's selector and the selectors of each state (a trigger's state goes on the trigger). `pnpm generate:design` reads it to write collapsible.css.",
+  "recipe": "packages/design/components/collapsible/recipe.json",
+  "native": "collapsible.native.css",
+  "output": "collapsible.css",
+  "root": ".a63-Collapsible",
+  "slotPrefix": "--collapsible-",
+  "parts": {
+    "root": "",
+    "trigger": " .a63-Collapsible-trigger",
+    "indicator": {
+      "at": ".a63-Collapsible-indicator"
+    },
+    "content": " .a63-Collapsible-content"
+  },
+  "axes": {},
+  "states": {
+    "open": {
+      "part": "trigger",
+      "selectors": ["[data-panel-open]"]
+    },
+    "disabled": {
+      "part": "trigger",
+      "selectors": ["[data-disabled]"]
+    }
+  }
+}

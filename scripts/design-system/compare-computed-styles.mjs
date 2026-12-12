@@ -2375,6 +2375,50 @@ const COMPONENTS = {
     },
   },
 
+  collapsible: {
+    contract: 'packages/ui-foundation/contracts/components/collapsible.json',
+    markup({ open, disabled, dir }) {
+      const panel = open ? ' data-panel-open' : ''
+      const off = disabled ? ' data-disabled' : ''
+      const content = open
+        ? '<div class="a63-Collapsible-content" data-slot="collapsible-content" data-open style="--collapsible-panel-height: 40px">Hidden content</div>'
+        : '<div class="a63-Collapsible-content" data-slot="collapsible-content" data-closed hidden>Hidden content</div>'
+      return `<div class="a63-Collapsible" data-slot="collapsible" ${dir ? `dir="${dir}"` : ''}><button type="button" class="a63-Collapsible-trigger" data-slot="collapsible-trigger" aria-expanded="${open}"${panel}${off}${disabled ? ' disabled' : ''}>Toggle<span class="a63-Collapsible-indicator" data-slot="collapsible-indicator" aria-hidden="true"><svg width="24" height="24"></svg></span></button>${content}</div>`
+    },
+    parts: [
+      ['.a63-Collapsible', null],
+      ['.a63-Collapsible-trigger', null],
+      ['.a63-Collapsible-indicator', null],
+      ['.a63-Collapsible-indicator > svg', null],
+      ['.a63-Collapsible-content', null],
+    ],
+    target: '.a63-Collapsible-trigger',
+    forced: { rest: [] },
+    /** Closed, open and disabled, left to right and right to left, and under reduced motion; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const [open, disabled] of [
+          [false, false],
+          [true, false],
+          [false, true],
+        ])
+          for (const dir of [null, 'rtl']) out.push({ state: 'rest', open, disabled, dir, ...look })
+      out.push({
+        state: 'rest',
+        open: true,
+        disabled: false,
+        dir: null,
+        media: 'reduced-motion',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
+
   breadcrumb: {
     contract: 'packages/ui-foundation/contracts/components/breadcrumb.json',
     markup({ dir }) {

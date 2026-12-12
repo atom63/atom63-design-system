@@ -167,6 +167,10 @@
           "file": "packages/styles/src/recipe-cells/scroll-area.browser.test.ts",
           "name": "ScrollArea golden cells match Chromium"
         },
+        "collapsible": {
+          "file": "packages/styles/src/recipe-cells/collapsible.browser.test.ts",
+          "name": "Collapsible golden cells match Chromium"
+        },
         "app-view": {
           "file": "packages/styles/src/recipe-cells/app-view.browser.test.ts",
           "name": "AppView golden cells match Chromium"

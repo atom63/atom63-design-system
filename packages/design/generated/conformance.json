@@ -554,6 +554,31 @@
         }
       }
     },
+    "collapsible": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/collapsible.browser.test.ts › Collapsible golden cells match Chromium"
+        },
+        "outcomes": {
+          "trigger-exposes-expanded-state": "tested",
+          "indicator-is-hidden": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "trigger-exposes-expanded-state": "untested",
+          "indicator-is-hidden": "untested"
+        }
+      }
+    },
     "destination-link": {
       "react": {
         "role": "product",
