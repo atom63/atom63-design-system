@@ -145,7 +145,45 @@
     "open": {
       "description": "The trigger opens the menu with a click, a tap, Enter, Space or an arrow key; Escape or a click outside closes it and returns focus to the trigger.",
       "states": ["closed", "open", "highlighted", "submenu-open"],
-      "outcomes": ["trigger-exposes-menu-availability"]
+      "outcomes": ["trigger-exposes-menu-availability"],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        },
+        {
+          "on": {
+            "key": "ArrowDown",
+            "part": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        },
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "outside"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change"
+        }
+      ]
     },
     "run": {
       "description": "Choosing an enabled item runs its action once and closes the menu; a destructive item keeps its danger look.",
@@ -154,6 +192,28 @@
         "enabled-action-executes-once-and-dismisses-the-menu",
         "destructive-action-retains-destructive-intent",
         "items-expose-label-role-and-disabled-state"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "item"
+          },
+          "from": ["open"],
+          "blockedBy": ["disabled"],
+          "to": "closed",
+          "emits": "action",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "item"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "action",
+          "focus": "origin"
+        }
       ]
     },
     "check": {
@@ -162,6 +222,24 @@
       "outcomes": [
         "checked-choice-exposes-its-current-state",
         "checked-items-expose-selected-or-checked-state"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "checkbox-item"
+          },
+          "from": ["unchecked"],
+          "to": "checked",
+          "emits": "value-change"
+        },
+        {
+          "on": {
+            "press": "checkbox-item"
+          },
+          "from": ["checked"],
+          "to": "unchecked",
+          "emits": "value-change"
+        }
       ]
     },
     "disable": {
