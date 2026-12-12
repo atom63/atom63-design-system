@@ -97,7 +97,7 @@
     ],
     "motion": {
       "kind": "panel-reveal",
-      "durationToken": "0.2s",
+      "durationToken": "motion-disclosure",
       "easing": "control-feedback-ease",
       "direction": "down",
       "reducedMotion": "static"

@@ -81,7 +81,7 @@
     "accessibilityOutcomes": ["announces-loading", "exposes-retry-action", "announces-exhausted"],
     "motion": {
       "kind": "spinner",
-      "durationToken": "0.8s",
+      "durationToken": "motion-spinner",
       "easing": "linear",
       "direction": "none",
       "reducedMotion": "static"

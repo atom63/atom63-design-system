@@ -68,6 +68,32 @@
                     "$value": "{duration.1500}"
                   }
                 }
+              },
+              "disclosure": {
+                "duration": {
+                  "$type": "duration",
+                  "$value": {
+                    "value": 200,
+                    "unit": "ms"
+                  }
+                }
+              },
+              "spinner": {
+                "duration": {
+                  "$type": "duration",
+                  "$value": {
+                    "value": 800,
+                    "unit": "ms"
+                  }
+                }
+              },
+              "progress": {
+                "sweep": {
+                  "duration": {
+                    "$type": "duration",
+                    "$value": "{duration.1000}"
+                  }
+                }
               }
             }
           }
@@ -129,6 +155,35 @@
               },
               "skeleton": {
                 "shimmer": {
+                  "duration": {
+                    "$type": "duration",
+                    "$value": {
+                      "value": 0,
+                      "unit": "ms"
+                    }
+                  }
+                }
+              },
+              "disclosure": {
+                "duration": {
+                  "$type": "duration",
+                  "$value": {
+                    "value": 0,
+                    "unit": "ms"
+                  }
+                }
+              },
+              "spinner": {
+                "duration": {
+                  "$type": "duration",
+                  "$value": {
+                    "value": 0,
+                    "unit": "ms"
+                  }
+                }
+              },
+              "progress": {
+                "sweep": {
                   "duration": {
                     "$type": "duration",
                     "$value": {

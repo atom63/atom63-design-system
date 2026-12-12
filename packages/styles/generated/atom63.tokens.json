@@ -61,8 +61,8 @@
   ],
   "summary": {
     "sourceFiles": 56,
-    "declarations": 2725,
-    "uniqueCssVariables": 1313,
+    "declarations": 2731,
+    "uniqueCssVariables": 1316,
     "publicCssVariables": 176
   },
   "publicTier": {
@@ -12027,6 +12027,31 @@
       "conditions": ["@media (prefers-reduced-motion: reduce)"]
     },
     {
+      "name": "a63-motion-disclosure-duration",
+      "cssVar": "--a63-motion-disclosure-duration",
+      "type": "motion",
+      "value": "200ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/styles/src/tokens/motion.resolver.json#/sets/01-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-disclosure-duration",
+      "cssVar": "--a63-motion-disclosure-duration",
+      "type": "motion",
+      "value": "0ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/styles/src/tokens/motion.resolver.json#/sets/02-media-prefers-reduced-motion-reduce-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root",
+      "conditions": ["@media (prefers-reduced-motion: reduce)"]
+    },
+    {
       "name": "a63-motion-duration-fast",
       "cssVar": "--a63-motion-duration-fast",
       "type": "motion",
@@ -12209,6 +12234,32 @@
       "scope": ":root"
     },
     {
+      "name": "a63-motion-progress-sweep-duration",
+      "cssVar": "--a63-motion-progress-sweep-duration",
+      "type": "motion",
+      "value": "var(--duration-1000)",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/styles/src/tokens/motion.resolver.json#/sets/01-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--duration-1000"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-progress-sweep-duration",
+      "cssVar": "--a63-motion-progress-sweep-duration",
+      "type": "motion",
+      "value": "0ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/styles/src/tokens/motion.resolver.json#/sets/02-media-prefers-reduced-motion-reduce-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root",
+      "conditions": ["@media (prefers-reduced-motion: reduce)"]
+    },
+    {
       "name": "a63-motion-skeleton-shimmer-duration",
       "cssVar": "--a63-motion-skeleton-shimmer-duration",
       "type": "motion",
@@ -12224,6 +12275,31 @@
     {
       "name": "a63-motion-skeleton-shimmer-duration",
       "cssVar": "--a63-motion-skeleton-shimmer-duration",
+      "type": "motion",
+      "value": "0ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/styles/src/tokens/motion.resolver.json#/sets/02-media-prefers-reduced-motion-reduce-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root",
+      "conditions": ["@media (prefers-reduced-motion: reduce)"]
+    },
+    {
+      "name": "a63-motion-spinner-duration",
+      "cssVar": "--a63-motion-spinner-duration",
+      "type": "motion",
+      "value": "800ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/styles/src/tokens/motion.resolver.json#/sets/01-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-spinner-duration",
+      "cssVar": "--a63-motion-spinner-duration",
       "type": "motion",
       "value": "0ms",
       "sourceFile": "packages/styles/src/tokens/motion.css",

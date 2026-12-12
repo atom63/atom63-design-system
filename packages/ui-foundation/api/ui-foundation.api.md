@@ -2295,7 +2295,7 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["trigger-exposes-expanded-state", "trigger-is-associated-with-disclosed-content", "disabled-trigger-exposes-disabled-state"];
     readonly motion: {
         readonly kind: "panel-reveal";
-        readonly durationToken: "0.2s";
+        readonly durationToken: "motion-disclosure";
         readonly easing: "control-feedback-ease";
         readonly direction: "down";
         readonly reducedMotion: "static";
@@ -2470,7 +2470,7 @@ export const crossRendererContracts: readonly [{
     readonly accessibilityOutcomes: readonly ["announces-loading", "exposes-retry-action", "announces-exhausted"];
     readonly motion: {
         readonly kind: "spinner";
-        readonly durationToken: "0.8s";
+        readonly durationToken: "motion-spinner";
         readonly easing: "linear";
         readonly direction: "none";
         readonly reducedMotion: "static";
