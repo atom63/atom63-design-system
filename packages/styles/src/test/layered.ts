@@ -1,4 +1,4 @@
-// Gradients and transforms in the evaluated tables of packages/design (ADR 0010): how to read
+// Gradients, transforms and shadows in the evaluated tables of packages/design (ADR 0010): how to read
 // them through a property Chromium computes, and how to compare what it computes with the
 // table. Shared by the derivation and recipe-cell drift checks, which pass their own colour
 // comparison.
@@ -6,9 +6,12 @@
 const GRADIENT = /^(repeating-)?(linear|radial)-gradient\(/
 const TRANSFORM = /^(translateX|translateY|scale)\(/
 const COLOR = /^(rgba?|oklch|oklab|color)\(|^transparent$/
+// The table writes a shadow layer as `[inset] x y blur spread colour`, lengths in px.
+const SHADOW = /^(inset )?-?[\d.]+px -?[\d.]+px /
 
-/** Whether a table value is a gradient or a transform. */
-export const isLayered = (text: string) => GRADIENT.test(text) || TRANSFORM.test(text)
+/** Whether a table value is a gradient (or a stack of them), a transform or a shadow. */
+export const isLayered = (text: string) =>
+  GRADIENT.test(text) || TRANSFORM.test(text) || SHADOW.test(text)
 
 /**
  * What Chromium computes for `value` (CSS text, `var(--name)`) through a property that takes a
@@ -23,6 +26,10 @@ export function readLayered(probe: HTMLElement, value: string, expected: string)
   if (TRANSFORM.test(expected)) {
     probe.style.transform = value
     return getComputedStyle(probe).transform
+  }
+  if (SHADOW.test(expected)) {
+    probe.style.boxShadow = value
+    return getComputedStyle(probe).boxShadow
   }
   return null
 }
@@ -85,15 +92,55 @@ function termDrift(expected: string, actual: string): string | null {
 const DEFAULT_DIRECTION = new Set(['to bottom', '180deg'])
 
 /**
- * Why Chromium's computed gradient or transform (`actual`) is not the table's (`expected`), or
- * null when they agree. Colours are compared with `colorDrift`; Chromium writes a stop's colour
- * first and a transform as a matrix.
+ * Why a shadow layer Chromium computed (`actual`: colour first, then the lengths, then `inset`) is
+ * not the table's, or null. A text shadow has no spread; a missing length is 0px.
+ */
+function shadowLayerDrift(
+  expected: string,
+  actual: string,
+  colorDrift: (expected: string, actual: string) => string | null
+): string | null {
+  const parts = (layer: string) => {
+    const terms = split(layer, ' ')
+    const lengths = terms.filter(t => /^-?[\d.]+(px)?$/.test(t))
+    while (lengths.length < 4) lengths.push('0px')
+    return {
+      inset: terms.includes('inset'),
+      color: terms.find(t => COLOR.test(t)) ?? '',
+      lengths: lengths.map(t => (t.endsWith('px') ? t : `${t}px`)),
+    }
+  }
+  const [e, a] = [parts(expected), parts(actual)]
+  if (e.inset !== a.inset) return `inset ${e.inset} ≠ ${a.inset}`
+  for (const [i, length] of e.lengths.entries()) {
+    const why = termDrift(length, a.lengths[i])
+    if (why) return why
+  }
+  return colorDrift(e.color, a.color)
+}
+
+/**
+ * Why Chromium's computed gradient, transform or shadow (`actual`) is not the table's
+ * (`expected`), or null when they agree. Colours are compared with `colorDrift`; Chromium writes
+ * a stop's or a shadow's colour first and a transform as a matrix. Layers (stacked gradients,
+ * shadow layers) are compared one by one.
  */
 export function layeredDrift(
   expected: string,
   actual: string,
   colorDrift: (expected: string, actual: string) => string | null
 ): string | null {
+  const [le, la] = [split(expected, ','), split(actual, ',')]
+  if (SHADOW.test(expected) || (GRADIENT.test(expected) && le.length > 1)) {
+    if (le.length !== la.length) return `${le.length} layers ≠ ${la.length}`
+    for (const [i, layer] of le.entries()) {
+      const why = SHADOW.test(expected)
+        ? shadowLayerDrift(layer, la[i], colorDrift)
+        : layeredDrift(layer, la[i], colorDrift)
+      if (why) return `layer ${i}: ${why}`
+    }
+    return null
+  }
   if (TRANSFORM.test(expected)) {
     if (actual === 'none' && expected === 'none') return null
     const [e, a] = [matrixOf(expected), matrixOf(actual)]

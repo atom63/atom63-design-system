@@ -25,6 +25,7 @@
     "--a63-field-focus-border": null,
     "--a63-field-focus-ring": null,
     "--a63-field-radius": null,
+    "--a63-field-shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)"],
     "--a63-space-0_5": "2px",
     "--a63-space-1_5": "6px",
@@ -50,6 +51,7 @@
         "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
         "property:border-style": "solid",
         "property:border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
+        "property:box-shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
         "property:cursor": "text",
         "property:font-size": "13px",
@@ -65,7 +67,8 @@
         "slot:font-size": "13px",
         "slot:height": "32px",
         "slot:padding-inline": "12px",
-        "slot:radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"]
+        "slot:radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "slot:shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 0px 1px 2px 0px oklch(0 0 none / 0.08)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 2px 2px 0px 0px oklch(0 0 none / 0.22), inset -1px -1px 0px 0px oklch(1 0 none / 0.4)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)","inset 0px 0px 6px -2px oklch(0.5081 0.1951 259.18 / 0.3)"]
       },
       "addon": {
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
@@ -120,7 +123,9 @@
         "property:border-block-start-color": "oklch(0 0 none / 0)",
         "property:border-inline-end-color": "oklch(0 0 none / 0)",
         "property:border-inline-start-color": "oklch(0 0 none / 0)",
-        "slot:background": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"]
+        "property:box-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
+        "slot:background": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"],
+        "slot:shadow": "0px 0px 0px 0px oklch(0 0 none / 0)"
       }
     },
     "filled/md/hover": {
@@ -168,8 +173,10 @@
         "property:border-inline-end-color": "oklch(0 0 none / 0)",
         "property:border-inline-start-color": "oklch(0 0 none / 0)",
         "property:border-radius": "0",
+        "property:box-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
         "slot:background": "oklch(0 0 none / 0)",
-        "slot:radius": "0"
+        "slot:radius": "0",
+        "slot:shadow": "0px 0px 0px 0px oklch(0 0 none / 0)"
       }
     },
     "plain/md/hover": {
@@ -227,10 +234,7 @@
   "unevaluable": {
     "addon-glyph property:height": "font-relative unit em",
     "addon-glyph property:width": "font-relative unit em",
-    "control property:box-shadow": "a shadow",
     "control property:font-family": "$type fontFamily",
-    "control slot:shadow": "a shadow",
-    "token --a63-control-font-family": "$type fontFamily",
-    "token --a63-field-shadow": "a shadow"
+    "token --a63-control-font-family": "$type fontFamily"
   }
 }

@@ -5,8 +5,6 @@
  */
 
 :root {
-  /* ── Highlight treatment (theme-varying gel / glow; none at :root = flat) ── */
-  --a63-menu-highlight-gloss: none;
 }
 
 /* A radius scope other than 'none' drops the square item corner of a 'none' scope above it. */

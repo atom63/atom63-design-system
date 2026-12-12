@@ -58,15 +58,32 @@
               {
                 "shadow": {
                   "x": 0,
-                  "y": { "dim": [8, "px"] },
-                  "blur": { "dim": [24, "px"] },
-                  "spread": { "dim": [-6, "px"] },
+                  "y": {
+                    "dim": [8, "px"]
+                  },
+                  "blur": {
+                    "dim": [24, "px"]
+                  },
+                  "spread": {
+                    "dim": [-6, "px"]
+                  },
                   "color": {
                     "mix": {
                       "space": "oklch",
                       "stops": [
-                        { "color": { "keyword": "black" }, "weight": { "dim": [22, "%"] } },
-                        { "color": { "keyword": "transparent" } }
+                        {
+                          "color": {
+                            "keyword": "black"
+                          },
+                          "weight": {
+                            "dim": [22, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
                       ]
                     }
                   }
@@ -75,15 +92,32 @@
               {
                 "shadow": {
                   "x": 0,
-                  "y": { "dim": [2, "px"] },
-                  "blur": { "dim": [6, "px"] },
-                  "spread": { "dim": [-2, "px"] },
+                  "y": {
+                    "dim": [2, "px"]
+                  },
+                  "blur": {
+                    "dim": [6, "px"]
+                  },
+                  "spread": {
+                    "dim": [-2, "px"]
+                  },
                   "color": {
                     "mix": {
                       "space": "oklch",
                       "stops": [
-                        { "color": { "keyword": "black" }, "weight": { "dim": [12, "%"] } },
-                        { "color": { "keyword": "transparent" } }
+                        {
+                          "color": {
+                            "keyword": "black"
+                          },
+                          "weight": {
+                            "dim": [12, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
                       ]
                     }
                   }
@@ -106,7 +140,15 @@
           "$type": "shadow",
           "$value": [],
           "$extensions": {
-            "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
+            "io.atom63.derive": {
+              "shadow": {
+                "x": 0,
+                "y": 0,
+                "color": {
+                  "hex": "#0000"
+                }
+              }
+            }
           },
           "$description": "`0 0 #0000` not `none`: composed into comma-separated box-shadow lists\n   (`var(--a63-overlay-inner-shadow), var(--a63-overlay-shadow)`). `none` is\n   only legal as the sole value, so it invalidates the whole declaration and\n   silently drops the overlay's elevation."
         }
@@ -138,6 +180,18 @@
             "unit": "px"
           },
           "$description": "Room at the bottom of the viewport that overlays keep clear of: the height of persistent bottom chrome that stays on screen while a dialog, sheet or drawer is open (a floating dock, a player bar), measured from the viewport's bottom edge and including any gap. 0 by default. An app with such chrome sets it once on :root; dialogs, alert dialogs, sheets and drawers then end above it (or pad their content past it when they reach the bottom edge). It is combined with the safe-area inset by max(), so include the safe area only if the chrome sits above it."
+        }
+      },
+      "gloss": {
+        "$type": "gradient",
+        "$value": [],
+        "$description": "A sheen layer over floating chrome (background-image). An empty list is none."
+      },
+      "texture": {
+        "image": {
+          "$type": "gradient",
+          "$value": [],
+          "$description": "A texture layer over floating chrome (background-image), blended with --a63-overlay-texture-blend. An empty list is none."
         }
       }
     },

@@ -17,7 +17,11 @@
     "--a63-status-warning-subtle-foreground": ["oklch(0.3492 0.0892 52.49)","oklch(0.8627 0.1334 80.58)","oklch(0.3492 0.0892 52.49)","oklch(0.8627 0.1334 80.58)","oklch(0.3492 0.0892 52.49)","oklch(0.8627 0.1334 80.58)","oklch(0.3492 0.0892 52.49)","oklch(0.8627 0.1334 80.58)","oklch(0.3492 0.0892 52.49)","oklch(0.8627 0.1334 80.58)"],
     "--a63-surface-border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
     "--a63-surface-control-hover": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.1641 0.0156 259.18 / 0.8)"],
+    "--a63-surface-gloss": ["none","none","linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)","linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)","none","none","none","none","none","none"],
+    "--a63-surface-inner-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
     "--a63-surface-radius": null,
+    "--a63-surface-shadow": ["0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","inset 0px 1px 0px 0px oklch(1 0 none / 0.55), 0px 6px 16px -6px oklch(0 0 none / 0.22), 0px 1px 3px -1px oklch(0 0 none / 0.12)","inset 0px 1px 0px 0px oklch(1 0 none / 0.55), 0px 6px 16px -6px oklch(0 0 none / 0.22), 0px 1px 3px -1px oklch(0 0 none / 0.12)","0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","inset 1px 1px 0px 0px oklch(1 0 none / 0.55), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 2px 2px 0px 0px oklch(0 0 none / 0.16)","inset 1px 1px 0px 0px oklch(1 0 none / 0.55), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 2px 2px 0px 0px oklch(0 0 none / 0.16)","inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.22)","inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.22)"],
+    "--a63-surface-texture-image": ["none","none","none","none","none","none","none","none","repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)","repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)"],
     "--a63-text-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
@@ -30,6 +34,7 @@
       "root": {
         "property:background-color": ["oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)","oklch(0 0 none / 0)","oklch(0.1776 0 none / 0.32)"],
         "property:border-radius": "10px",
+        "property:box-shadow": ["0px 0px 0px 0px oklch(0 0 none / 0), 0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","0px 0px 0px 0px oklch(0 0 none / 0), 0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 1px 0px 0px oklch(1 0 none / 0.55), 0px 6px 16px -6px oklch(0 0 none / 0.22), 0px 1px 3px -1px oklch(0 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 1px 0px 0px oklch(1 0 none / 0.55), 0px 6px 16px -6px oklch(0 0 none / 0.22), 0px 1px 3px -1px oklch(0 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0), 0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","0px 0px 0px 0px oklch(0 0 none / 0), 0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","0px 0px 0px 0px oklch(0 0 none / 0), inset 1px 1px 0px 0px oklch(1 0 none / 0.55), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 2px 2px 0px 0px oklch(0 0 none / 0.16)","0px 0px 0px 0px oklch(0 0 none / 0), inset 1px 1px 0px 0px oklch(1 0 none / 0.55), inset -1px -1px 0px 0px oklch(0 0 none / 0.22), 2px 2px 0px 0px oklch(0 0 none / 0.16)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.22)","0px 0px 0px 0px oklch(0 0 none / 0), inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.22)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
         "property:font-size": "13px",
         "slot:accent": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
@@ -105,21 +110,16 @@
   },
   "unevaluable": {
     "root property:backdrop-filter": "--a63-surface-backdrop is set only in native CSS",
-    "root property:background-blend-mode": "a list",
-    "root property:background-image": "a list",
+    "root property:background-blend-mode": "--a63-surface-texture-blend is set only in native CSS",
+    "root property:background-image": "a list that is neither shadows nor gradients",
     "root property:border": "a seq",
-    "root property:box-shadow": "a list",
     "root property:font-family": "$type fontFamily",
     "root property:gap": "a seq",
     "root property:padding": "a seq",
     "token --a63-font-app": "$type fontFamily",
     "token --a63-surface-backdrop": "--a63-surface-backdrop is set only in native CSS",
     "token --a63-surface-border-style": "$type strokeStyle",
-    "token --a63-surface-gloss": "--a63-surface-gloss is set only in native CSS",
-    "token --a63-surface-inner-shadow": "a shadow",
-    "token --a63-surface-shadow": "a list",
     "token --a63-surface-texture-blend": "--a63-surface-texture-blend is set only in native CSS",
-    "token --a63-surface-texture-image": "--a63-surface-texture-image is set only in native CSS",
     "token --font-family-sans": "$type fontFamily"
   }
 }

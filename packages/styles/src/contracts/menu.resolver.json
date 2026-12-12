@@ -55,6 +55,11 @@
                 "shadow": {
                   "$type": "shadow",
                   "$value": []
+                },
+                "gloss": {
+                  "$type": "gradient",
+                  "$value": [],
+                  "$description": "Highlight treatment: a gel or glow layer over the highlighted item (background-image). An empty list is flat."
                 }
               },
               "disabled": {

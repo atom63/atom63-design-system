@@ -72,10 +72,10 @@ test('any axis a rule names counts, not only the four Button has', () => {
 })
 
 test('a variable only hand-written CSS sets is unevaluable, not its fallback', () => {
-  const { unevaluable } = cellTable('switch')
+  const { unevaluable } = cellTable('dialog')
   assert.equal(
-    unevaluable['root slot:gloss-checked'],
-    '--a63-choice-indicator-gloss is set only in native CSS'
+    unevaluable['root property:backdrop-filter'],
+    '--a63-overlay-backdrop is set only in native CSS'
   )
 })
 

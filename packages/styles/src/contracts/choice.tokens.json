@@ -55,12 +55,14 @@
             "$value": []
           }
         }
+      },
+      "indicator": {
+        "gloss": {
+          "$type": "gradient",
+          "$value": [],
+          "$description": "A gloss layer over the choice indicator (background-image). An empty list is none; a glossy theme sets a gradient."
+        }
       }
-    }
-  },
-  "$extensions": {
-    "io.atom63.css": {
-      "imports": ["./choice.native.css"]
     }
   }
 }
