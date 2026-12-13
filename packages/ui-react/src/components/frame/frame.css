@@ -61,7 +61,9 @@
   background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);
   background-blend-mode: normal, var(--a63-surface-texture-blend);
   backdrop-filter: var(--a63-surface-backdrop);
-  box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow);
+  /* No outer shadow: the tray draws the frame's edge, and a panel separates
+   * from it by fill (composition policy no-nested-outlines). */
+  box-shadow: var(--a63-surface-inner-shadow, none);
   color: var(--a63-text-primary);
 }
 .a63-Frame-panel[data-frame-surface='background'] {
@@ -74,7 +76,7 @@
   background-color: var(--a63-surface-muted);
 }
 
-/* ── Border weight (Frame-level, inherited by panels) ──────────────────── */
+/* ── Ring weight (the tray's, or a panel's own) ────────────────────────── */
 /* off = no ring; subtle = faint hairline; strong = full control border.
  * Only the ring COLOR varies by weight here — its style/width come from the
  * --a63-frame-border-style/-width skin lever set on .a63-Frame / -panel. */

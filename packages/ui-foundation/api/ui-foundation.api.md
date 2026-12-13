@@ -3210,7 +3210,7 @@ export interface FrameContract {
 // @public (undocumented)
 export const frameContract: {
     defaultVariant: "muted-background";
-    defaultBorder: "strong";
+    defaultBorder: "off";
     variants: readonly ["muted-background", "muted-card"];
     trays: readonly ["muted", "card", "background"];
     panelSurfaces: readonly ["background", "card", "muted"];

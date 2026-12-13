@@ -18,24 +18,24 @@ import { cn } from '../../lib/cn'
  *
  *   <Frame variant="muted-card" border="subtle">
  *     <FrameHeader>…</FrameHeader>
- *     <FramePanel>…</FramePanel>   ← inherits panel surface + border from Frame
+ *     <FramePanel>…</FramePanel>   ← inherits the panel surface from Frame
  *     <FrameFooter>…</FrameFooter>
  *   </Frame>
  *
  * Chrome is tray (outer) + panel (inner). Presets cover common surface pairs;
- * override with `tray` / `panel`. Border weight is Frame-level (off | subtle |
- * strong) and inherited by panels; per-panel `surface` / `border` override.
+ * override with `tray` / `panel`. The tray is a well: it draws the frame's one
+ * edge, and its panels separate from it by fill, never by a ring of their own
+ * (composition policy `no-nested-outlines`). `border` (off | subtle | strong)
+ * rings the tray only; a panel takes a ring only from its own `border`.
  * Styling keys off data-frame-tray / data-frame-surface / data-frame-border
  * (see frame.css), matching prod's shared data-frame-* hook vocabulary — no cva.
  */
 
 interface FrameChrome {
   panel: FramePanelSurface
-  border: FrameBorder
 }
 
 const FrameChromeContext = createContext<FrameChrome>({
-  border: frameContract.defaultBorder,
   panel: 'background',
 })
 
@@ -46,7 +46,7 @@ export interface FrameProps extends React.ComponentProps<'div'> {
   tray?: FrameTray
   /** Default panel surface for nested `FramePanel`s; overrides `variant` panel. */
   panel?: FramePanelSurface
-  /** Border weight for tray + nested panels. Default `strong`. */
+  /** Ring weight for the tray. Default `off`: the tray's fill is its edge. */
   border?: FrameBorder
 }
 
@@ -61,7 +61,7 @@ export function Frame({
   const chrome = resolveFrameChrome({ variant, tray, panel, border })
 
   return (
-    <FrameChromeContext.Provider value={{ panel: chrome.panel, border: chrome.border }}>
+    <FrameChromeContext.Provider value={{ panel: chrome.panel }}>
       <div
         className={cn('a63-Frame', className)}
         data-frame-border={chrome.border}
@@ -78,7 +78,7 @@ export function Frame({
 export interface FramePanelProps extends React.ComponentProps<'div'> {
   /** Override the Frame's default panel surface for this panel only. */
   surface?: FramePanelSurface
-  /** Override the Frame's border weight for this panel only. */
+  /** A ring on this panel only. Default `off`: a panel separates from the tray by fill. */
   border?: FrameBorder
 }
 
@@ -90,7 +90,7 @@ export function FramePanel({
 }: FramePanelProps): React.ReactElement {
   const chrome = useContext(FrameChromeContext)
   const resolvedSurface = surface ?? chrome.panel
-  const resolvedBorder = border ?? chrome.border
+  const resolvedBorder = border ?? 'off'
 
   return (
     <div
