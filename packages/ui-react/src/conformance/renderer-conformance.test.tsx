@@ -470,6 +470,7 @@ const verifiedEvidence = [
       'message-is-announced',
       'focus-is-not-trapped',
       'dismissal-respects-motion-preference',
+      'dismissal-is-reported',
     ],
     verifiedAccessibilityOutcomes: ['announces-message', 'does-not-trap-focus'],
     verifiesMotionRecipe: true,

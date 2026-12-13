@@ -27,6 +27,15 @@ Figma or iOS, the bullets here win.
   `MOTION_TRANSITION`, public `control-min-target`, `viewport-height`, `text-tertiary`), C components
   (ContextMenu `anchor="trigger"`, MediaTile action mode, `useActiveHeading`, `useScrollProgress`).
 - **Released:** Version Packages #622 merged 2026-12-07.
+- **ADR 0010 Phases 4–5 (2026-12-13):** every cross-renderer component has a recipe with golden cells, and
+  every spec with behaviour writes it as transitions (19 components, 112 cases in
+  `packages/design/generated/transitions.json`). The web runs them in jsdom and Chromium; Rune runs them in
+  atom63-rust (`crates/atom63-behavior`) and passes the golden cells of all 47 recipes. `renderers.json` records
+  both, and `generated/conformance.json` marks a record stale once the cells or the cases change.
+- **Consumer recreation (2026-12-13):** atom63-rust draws the tools.atom63.io editor from the design source, live,
+  at rest and in three states (presets closed, a Select popup open, a toast); each sheet differs from the web page
+  by 0.16–0.20% of its chrome pixels (atom63-rust `docs/consumer-page.md`). Gaps it still names: Select's option
+  geometry and the toast box are native CSS or Sonner's, with no golden values.
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 
 ## 已确认的前提

@@ -192,6 +192,49 @@
       }
     },
     {
+      "id": "breadcrumb/navigate/0/rest",
+      "component": "breadcrumb",
+      "behavior": "navigate",
+      "on": {
+        "press": "link"
+      },
+      "state": "rest",
+      "expect": {
+        "state": "rest",
+        "emits": "action",
+        "focus": null
+      }
+    },
+    {
+      "id": "breadcrumb/navigate/1/rest",
+      "component": "breadcrumb",
+      "behavior": "navigate",
+      "on": {
+        "key": "Enter",
+        "part": "link"
+      },
+      "state": "rest",
+      "expect": {
+        "state": "rest",
+        "emits": "action",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "breadcrumb/navigate/2/current",
+      "component": "breadcrumb",
+      "behavior": "navigate",
+      "on": {
+        "press": "page"
+      },
+      "state": "current",
+      "expect": {
+        "state": "current",
+        "emits": null,
+        "focus": "stays"
+      }
+    },
+    {
       "id": "button/activate/0/rest",
       "component": "button",
       "behavior": "activate",
@@ -1208,6 +1251,48 @@
       },
       "state": "disabled",
       "blocked": true
+    },
+    {
+      "id": "toaster/dismiss/0/visible",
+      "component": "toaster",
+      "behavior": "dismiss",
+      "on": {
+        "press": "close-button"
+      },
+      "state": "visible",
+      "expect": {
+        "state": "dismissing",
+        "emits": "open-change",
+        "focus": null
+      }
+    },
+    {
+      "id": "toaster/dismiss/1/visible",
+      "component": "toaster",
+      "behavior": "dismiss",
+      "on": {
+        "press": "cancel"
+      },
+      "state": "visible",
+      "expect": {
+        "state": "dismissing",
+        "emits": "open-change",
+        "focus": null
+      }
+    },
+    {
+      "id": "toaster/dismiss/2/visible",
+      "component": "toaster",
+      "behavior": "dismiss",
+      "on": {
+        "press": "action"
+      },
+      "state": "visible",
+      "expect": {
+        "state": "dismissing",
+        "emits": "action",
+        "focus": null
+      }
     },
     {
       "id": "toggle/toggle/0/off",

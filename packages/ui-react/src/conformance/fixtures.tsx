@@ -3,6 +3,7 @@
 import { act, render, screen } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import type userEvent from '@testing-library/user-event'
+import { toast } from 'sonner'
 import { type Mock, vi } from 'vitest'
 
 import {
@@ -19,6 +20,14 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../components/alert-dialog'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../components/breadcrumb'
 import { Button } from '../components/button'
 import {
   Carousel,
@@ -45,6 +54,7 @@ import { Slider } from '../components/slider'
 import { Switch } from '../components/switch'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '../components/tabs'
 import { Textarea } from '../components/textarea'
+import { Toaster } from '../components/toaster'
 import { Toggle } from '../components/toggle'
 import { ToggleGroup, ToggleGroupItem } from '../components/toggle-group'
 
@@ -173,6 +183,45 @@ export const fixtures: Record<string, Fixture> = {
       state: () => (screen.queryByRole('alertdialog') ? 'open' : 'closed'),
       origin: () => trigger,
       container: () => screen.getByRole('alertdialog'),
+    }
+  },
+  breadcrumb: state => {
+    const emitted = spy()
+    render(
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink
+              href="#tools"
+              onClick={event => {
+                event.preventDefault()
+                emitted(event)
+              }}
+            >
+              Tools
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Glyph Fill</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    )
+    const link = screen.getByRole('link', { name: 'Tools' })
+    const page = screen.getByText('Glyph Fill')
+    if (state === 'rest') act(() => link.focus())
+    return {
+      emitted,
+      part: lookUp({ link: () => link, page: () => page }, 'breadcrumb'),
+      // The trail has no state of its own to change: the link stays a link and the page stays
+      // the current page whatever is pressed.
+      state: () => {
+        if (state === 'current')
+          return page.getAttribute('aria-current') === 'page' ? 'current' : 'rest'
+        return link.hasAttribute('aria-current') ? 'current' : 'rest'
+      },
+      focused: () => document.activeElement as HTMLElement,
     }
   },
   button: state => {
@@ -564,5 +613,42 @@ fixtures.carousel = async (state, user) => {
       if (state === 'disabled') return 'disabled'
       return dots()[1]?.getAttribute('aria-current') === 'true' ? 'current' : 'rest'
     },
+  }
+}
+let toastCount = 0
+fixtures.toaster = async () => {
+  const emitted = spy()
+  const actions = spy()
+  render(<Toaster closeButton />)
+  // Sonner keeps its toasts in a module store, so every case shows a toast of its own.
+  toastCount += 1
+  const message = `Draft saved ${toastCount}`
+  act(() => {
+    toast(message, {
+      onDismiss: emitted,
+      action: { label: 'Undo', onClick: actions },
+      cancel: { label: 'Keep', onClick: emitted },
+    })
+  })
+  await settle()
+  const item = () => screen.queryByText(message)?.closest<HTMLElement>('[data-sonner-toast]')
+  const inItem = (selector: string) => () => {
+    const element = item()?.querySelector<HTMLElement>(selector)
+    if (!element) throw new Error(`the toast has no ${selector}`)
+    return element
+  }
+  return {
+    emitted,
+    channels: { action: actions },
+    part: lookUp(
+      {
+        'close-button': inItem('[data-close-button]'),
+        cancel: inItem('[data-cancel]'),
+        action: inItem('[data-action]'),
+      },
+      'toaster'
+    ),
+    state: () =>
+      item()?.getAttribute('data-removed') === 'true' || !item() ? 'dismissing' : 'visible',
   }
 }

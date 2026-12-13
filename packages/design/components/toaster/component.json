@@ -68,6 +68,37 @@
         "announces-message",
         "does-not-trap-focus"
       ]
+    },
+    "dismiss": {
+      "description": "The close button and the cancel button dismiss a toast without acting and report it; the action button acts, then dismisses it. Focus is not moved.",
+      "states": ["visible", "dismissing"],
+      "outcomes": ["dismissal-is-reported"],
+      "transitions": [
+        {
+          "on": {
+            "press": "close-button"
+          },
+          "from": ["visible"],
+          "to": "dismissing",
+          "emits": "open-change"
+        },
+        {
+          "on": {
+            "press": "cancel"
+          },
+          "from": ["visible"],
+          "to": "dismissing",
+          "emits": "open-change"
+        },
+        {
+          "on": {
+            "press": "action"
+          },
+          "from": ["visible"],
+          "to": "dismissing",
+          "emits": "action"
+        }
+      ]
     }
   },
   "outcomes": {
@@ -123,6 +154,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
           "name": "verifies toaster announces feedback without moving focus"
+        }
+      ]
+    },
+    "dismissal-is-reported": {
+      "kind": "shared",
+      "description": "A toast dismissed by its close or cancel button reports the dismissal; its action button reports the action and then dismisses it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/toaster/toaster.test.tsx",
+          "name": "reports a dismissal and an action, then dismisses the toast"
         }
       ]
     }
