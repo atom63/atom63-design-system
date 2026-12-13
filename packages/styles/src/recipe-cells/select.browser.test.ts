@@ -43,7 +43,9 @@ async function draw(id: string): Promise<Drawn> {
   const indicator = element('span', 'item-indicator')
   const indicatorGlyph = svg()
   indicator.append(indicatorGlyph)
-  item.append(indicator)
+  // The option holds a probe for its slot (the check column's width).
+  const itemProbe = document.createElement('i')
+  item.append(indicator, itemProbe)
   host.replaceChildren(root, item)
   if (states.includes('hover')) await userEvent.hover(root)
   if (states.includes('focus-visible')) {
@@ -60,7 +62,7 @@ async function draw(id: string): Promise<Drawn> {
       'item-indicator': indicator,
       'item-indicator-glyph': indicatorGlyph as unknown as HTMLElement,
     },
-    probes: { root: probe },
+    probes: { root: probe, item: itemProbe },
   }
 }
 

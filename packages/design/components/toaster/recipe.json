@@ -38,7 +38,7 @@
       }
     },
     {
-      "description": "default: the rest of the overlay contract, as Dialog, Popover and Menu read it: the border at the overlay width and style, the gloss and texture, the backdrop and the shadow.",
+      "description": "default: the rest of the overlay contract, as Dialog, Popover and Menu read it: the border at the overlay width and style, the gloss and texture, the backdrop and the shadow; and the toast’s frame: the subhead size, a group step around the content and the item step between icon, message and buttons, as Alert spaces its icon and text.",
       "part": "toast",
       "when": {
         "variant": "default"
@@ -85,6 +85,18 @@
               "var": "--a63-overlay-shadow"
             }
           ]
+        },
+        "font-size": {
+          "var": "--a63-type-subhead-font-size"
+        },
+        "gap": {
+          "var": "--a63-spacing-item"
+        },
+        "padding-block": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
         }
       }
     },
@@ -573,6 +585,15 @@
             ]
           }
         }
+      }
+    },
+    {
+      "description": "The message: medium weight on a 1.5 line.",
+      "part": "message",
+      "when": {},
+      "properties": {
+        "font-weight": 500,
+        "line-height": 1.5
       }
     },
     {

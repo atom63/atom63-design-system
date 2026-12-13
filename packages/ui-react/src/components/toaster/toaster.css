@@ -86,13 +86,10 @@
   translate: -50% -50%;
 }
 
-/* A default toast spaces its icon, text and buttons by the item gap, as Alert
-   spaces its icon and text. Sonner's own is a 6px gap plus a 4px margin after
-   the icon (unlayered, hence !important). */
+/* A default toast's gap (the item step) is the recipe's, in its inline style;
+   Sonner adds a 4px margin after the icon, which this drops. */
 .a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) {
   --toast-icon-margin-end: 0;
-
-  gap: var(--a63-spacing-item) !important;
 }
 
 /* Icon and actions on a default toast. Sonner lays the icon, the text and the
@@ -290,6 +287,12 @@
     var(--a63-status-info) var(--a63-status-edge),
     var(--a63-border-subtle)
   ) !important;
+}
+
+/* The message: medium weight on a 1.5 line. */
+.a63-Toaster .a63-Toast [data-title] {
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
 }
 
 /* A default toast’s description reads in secondary text, in the mode, theme and brand of the page rather than Sonner’s own palette. */
