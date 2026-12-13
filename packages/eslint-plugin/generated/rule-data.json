@@ -2085,7 +2085,8 @@
       "tier": "internal"
     },
     "--a63-control-border-width": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-control-feedback-duration": {
       "tier": "internal"
@@ -2480,7 +2481,8 @@
       "readOnly": true
     },
     "--a63-overlay-border-style": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-border-width": {
       "tier": "public",
@@ -2490,7 +2492,8 @@
       "tier": "internal"
     },
     "--a63-overlay-gloss": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-highlight": {
       "tier": "public",
@@ -2500,7 +2503,8 @@
       "tier": "internal"
     },
     "--a63-overlay-inner-shadow": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-inset-bottom": {
       "tier": "public"
@@ -2509,10 +2513,12 @@
       "tier": "internal"
     },
     "--a63-overlay-texture-blend": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-overlay-texture-image": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-page-gutter": {
       "tier": "public"
@@ -2549,7 +2555,8 @@
       "readOnly": true
     },
     "--a63-scrim": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-segment-background": {
       "tier": "internal"
@@ -2747,10 +2754,12 @@
       "tier": "internal"
     },
     "--a63-surface-border-style": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-surface-border-width": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-surface-control": {
       "tier": "public"
@@ -3108,67 +3117,87 @@
       "tier": "internal"
     },
     "--a63-weather-divider-color": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-weather-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-weather-muted-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-weather-text-shadow": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-backdrop": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-background-blend": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-background-color": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-background-image": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-border-color": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-border-style": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-border-width": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-foreground": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-media-shadow": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-media-shadow-raised": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-radius": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-rim-backdrop": {
       "tier": "internal"
     },
     "--a63-widget-rim-border-color": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-rim-color": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-rim-image": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-rim-width": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-widget-shadow": {
-      "tier": "internal"
+      "tier": "public",
+      "readOnly": true
     },
     "--aqua-overlay-drop": {
       "tier": "internal"
@@ -5584,6 +5613,7 @@
     }
   },
   "nearestPublic": {
+    "--a63-action-control-border-width": "--a63-control-border-width",
     "--a63-action-control-gap": "--a63-spacing-item",
     "--a63-action-disabled-background": "--a63-surface-muted",
     "--a63-action-disabled-border": "--a63-border-subtle",
@@ -5623,6 +5653,7 @@
     "--a63-badge-violet-foreground": "--a63-category-violet-subtle-foreground",
     "--a63-badge-yellow-accent": "--a63-category-yellow",
     "--a63-badge-yellow-foreground": "--a63-category-yellow-subtle-foreground",
+    "--a63-choice-border-width": "--a63-control-border-width",
     "--a63-control-gap": "--a63-spacing-item",
     "--a63-font-display": "--a63-font-app",
     "--a63-inset-group-radius": "--radius-2xl",
@@ -5631,6 +5662,7 @@
     "--a63-overlay-drag-shadow": "--a63-elevation-4",
     "--a63-overlay-shadow": "--a63-elevation-3",
     "--a63-radius-control": "--radius-lg",
+    "--a63-segment-border-width": "--a63-control-border-width",
     "--a63-selected-accent-foreground": "--a63-text-accent",
     "--a63-skeleton-base": "--a63-surface-muted",
     "--a63-space-1": "--a63-spacing-tight",
@@ -5639,10 +5671,10 @@
     "--a63-space-6": "--a63-spacing-section",
     "--a63-surface-raised-shadow": "--a63-elevation-2",
     "--a63-surface-shadow": "--a63-elevation-1",
+    "--a63-toggle-border-width": "--a63-control-border-width",
     "--a63-toggle-gap": "--a63-spacing-item",
+    "--a63-trigger-border-width": "--a63-control-border-width",
     "--a63-trigger-gap": "--a63-spacing-item",
-    "--a63-widget-border-color": "--a63-border-subtle",
-    "--a63-widget-rim-color": "--a63-border-subtle",
     "--color-black-10": "--a63-on-media-veil",
     "--color-black-100": "--a63-media-stage",
     "--color-black-20": "--a63-on-media-veil-strong",
@@ -5694,7 +5726,6 @@
     "--a63-control-feedback-ease": "--a63-motion-ease-standard",
     "--a63-motion-control-feedback-duration": "--a63-motion-duration-fast",
     "--a63-motion-ease-scrim": "--a63-motion-ease-overlay",
-    "--a63-scrim": "--a63-overlay-backdrop",
     "--a63-space-0_5": "--spacing(0.5)",
     "--a63-space-1_5": "--spacing(1.5)",
     "--a63-space-2_5": "--spacing(2.5)",

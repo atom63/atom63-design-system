@@ -165,6 +165,11 @@ run('internal-token', {
   invalid: [
     {
       code: "export const c = 'border-(--a63-action-control-border-width)'",
+      output: "export const c = 'border-(--a63-control-border-width)'",
+      errors: [{ messageId: 'finding' }],
+    },
+    {
+      code: "export const c = 'shadow-(--a63-surface-inner-shadow)'",
       errors: [{ messageId: 'finding' }],
     },
     {

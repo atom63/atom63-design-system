@@ -458,6 +458,42 @@
         "--a63-shadow-color": {
           "description": "The colour the theme casts shadows in, for a shadow the levels above do not cover: color-mix(in oklch, var(--a63-shadow-color) 20%, transparent).",
           "readOnly": true
+        },
+        "--a63-scrim": {
+          "description": "The veil behind a modal surface (Dialog, AlertDialog, Sheet, Drawer, Command): paint the backdrop of a modal of your own with it.",
+          "readOnly": true
+        },
+        "--a63-overlay-gloss": {
+          "description": "The specular gloss a floating surface carries in glossy themes, none elsewhere. Layer it first in background-image, above the texture.",
+          "readOnly": true
+        },
+        "--a63-overlay-texture-image": {
+          "description": "The surface texture of a floating surface (scan lines in aqua), none elsewhere. Layer it after the gloss in background-image.",
+          "readOnly": true
+        },
+        "--a63-overlay-texture-blend": {
+          "description": "The blend mode for the texture layer: set background-blend-mode to `normal, var(--a63-overlay-texture-blend)` with the gloss and texture above.",
+          "readOnly": true
+        },
+        "--a63-overlay-inner-shadow": {
+          "description": "The inset highlight a floating surface draws inside its edge; put it before the elevation shadow in box-shadow.",
+          "readOnly": true
+        },
+        "--a63-overlay-border-style": {
+          "description": "The border style of a floating surface (outset in retro, solid elsewhere); pair it with --a63-overlay-border-width.",
+          "readOnly": true
+        },
+        "--a63-surface-border-width": {
+          "description": "The border width of a panel or card that rests on the page (2px in retro, 1px elsewhere).",
+          "readOnly": true
+        },
+        "--a63-surface-border-style": {
+          "description": "The border style of a panel or card that rests on the page (outset in retro, solid elsewhere).",
+          "readOnly": true
+        },
+        "--a63-control-border-width": {
+          "description": "The border width of a control (2px in retro, 1px elsewhere); edge a control-sized element of your own with it.",
+          "readOnly": true
         }
       }
     },
@@ -495,6 +531,93 @@
         },
         "--a63-on-media-veil-strong": {
           "description": "A stronger shade laid over media."
+        }
+      }
+    },
+    {
+      "id": "widget",
+      "label": "Widget surface",
+      "description": "The widget contract: the material, rim and type of a persistent tile hosted on a desktop, card flow or agent surface (WidgetCard and WidgetSurface in @atom63/widgets paint with them). Read them to draw a tile or a part of one that matches; do not override them.",
+      "tokens": {
+        "--a63-widget-radius": {
+          "description": "The corner radius of a widget tile.",
+          "readOnly": true
+        },
+        "--a63-widget-foreground": {
+          "description": "Text and icons on a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-background-color": {
+          "description": "The fill of a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-background-image": {
+          "description": "The gloss and texture layers over a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-background-blend": {
+          "description": "The background-blend-mode for those layers.",
+          "readOnly": true
+        },
+        "--a63-widget-backdrop": {
+          "description": "The backdrop-filter of a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-border-color": {
+          "description": "The edge colour of a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-border-width": {
+          "description": "The edge width of a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-border-style": {
+          "description": "The edge style of a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-shadow": {
+          "description": "The shadow a widget tile casts on its host.",
+          "readOnly": true
+        },
+        "--a63-widget-rim-width": {
+          "description": "The width of the rim around a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-rim-color": {
+          "description": "The fill of the rim around a widget face.",
+          "readOnly": true
+        },
+        "--a63-widget-rim-image": {
+          "description": "The gradient over that rim.",
+          "readOnly": true
+        },
+        "--a63-widget-rim-border-color": {
+          "description": "The hairline at the rim's outer edge.",
+          "readOnly": true
+        },
+        "--a63-widget-media-shadow": {
+          "description": "One box-shadow for a print or card resting on a widget face (rim, inset and throw in one stack).",
+          "readOnly": true
+        },
+        "--a63-widget-media-shadow-raised": {
+          "description": "The same for the focused or centred print.",
+          "readOnly": true
+        },
+        "--a63-weather-foreground": {
+          "description": "Text and icons on a weather face, which keeps its own condition fill.",
+          "readOnly": true
+        },
+        "--a63-weather-muted-foreground": {
+          "description": "Secondary text on a weather face.",
+          "readOnly": true
+        },
+        "--a63-weather-divider-color": {
+          "description": "Dividers on a weather face.",
+          "readOnly": true
+        },
+        "--a63-weather-text-shadow": {
+          "description": "The text-shadow that keeps weather text legible over its condition fill.",
+          "readOnly": true
         }
       }
     },
