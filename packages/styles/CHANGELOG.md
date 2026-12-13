@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.34
+
+### Minor Changes
+
+- [#765](https://github.com/atom63/atom63-design-system/pull/765) [`16fa569`](https://github.com/atom63/atom63-design-system/commit/16fa5692dc0d117615b0ae0528fd74e5872f7473) Thanks [@atom63](https://github.com/atom63)! - Add `--a63-status-edge` (35%), how much of a status colour a status surface mixes into its subtle border. A success, error, warning or info toast and its close button now use it, so their border carries the status colour.
+
 ## 0.1.0-beta.33
 
 ### Minor Changes
