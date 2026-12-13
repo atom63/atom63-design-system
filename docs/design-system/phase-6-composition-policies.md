@@ -35,9 +35,8 @@ its check.
 4. **6d, consumers.** `atom63 check` reports the same budgets, and the vibe measures read them from
    the policy instead of their own constants.
 
-## Open question for YZ
+## Decided: what counts as a container
 
-What counts as a container for `one-boundary`: every element with a border, fill or shadow, or only
-the system's surfaces (Card, panel, popover, dialog, sheet, and a consumer's own `div` painted with
-surface tokens)? The recommendation is surfaces only: controls (Input, Select, Button `outline`)
-draw border, fill and shadow together on purpose, and counting them would bury the signal.
+YZ chose surfaces only (2026-12-13, `DECISIONS.md`): Card, panel, popover, dialog, sheet, and a
+consumer's own element painted with surface tokens. Controls (Input, Select, Button `outline`) draw
+border, fill and shadow together on purpose, and counting them would bury the signal.
