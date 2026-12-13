@@ -32,7 +32,10 @@ in the file `demo.config.ts` imports (usually `demo/scenes.ts`).
 
 ## Don'ts
 
-- Don't use Playwright `recordVideo`: it is soft. The recorder uses the CDP screencast.
+- Don't use Playwright `recordVideo` or the CDP screencast: both give CSS-pixel frames, so a push-in goes
+  soft. The recorder renders each frame at the scale its shot needs.
+- Don't enlarge the viewport and zoom the page back with CSS to make push-ins sharp: the recorder already
+  renders push-ins at their zoom.
 - Don't give a camera move, the cursor or any concurrent motion its own duration or curve: they read the
   motion token passed as `motion` in `demo.config.ts`. Change the token, not a call site.
 - Don't zoom the page with CSS for a push-in; use `focus()` (rendered by ffmpeg, so hit-testing stays right).

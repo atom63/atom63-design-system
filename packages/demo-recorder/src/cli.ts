@@ -238,6 +238,7 @@ try {
         maxStall: config.maxStall,
         cursor: scene.cursor,
         captions: { place: captionPlace, theme: captionTheme },
+        capture: { width: quality.encode.width },
       })
       await director.start()
       await script(director)

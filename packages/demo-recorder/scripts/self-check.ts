@@ -5,6 +5,7 @@ import { filterFileOption } from '../src/ffmpeg.ts'
 import { revealDelta, revealMargin, wheelMoved } from '../src/reveal.ts'
 import { bandHeight, captionWarnings, readingSeconds, toSrt } from '../src/captions.ts'
 import { comparisonCues } from '../src/compare.ts'
+import { captureScale } from '../src/director.ts'
 
 const failures = verifyMotion({
   motion: DEFAULT_MOTION,
@@ -73,10 +74,19 @@ try {
 } catch {
   // expected: before / after cards need mode: 'sequential'
 }
+// Capture scale: the output width over the viewport, times the zoom; between 1 and the cap; never above the budget.
+if (captureScale({ width: 1920, viewport: 1440, zoom: 1, maxScale: 3 }) !== 1920 / 1440)
+  failures.push('captureScale no longer fills the output width on a wide shot')
+if (captureScale({ width: 2400, viewport: 1200, zoom: 2.6, maxScale: 3 }) !== 3)
+  failures.push('captureScale went past maxScale on a deep push-in')
+if (captureScale({ width: 960, viewport: 1440, zoom: 1, maxScale: 3 }) !== 1)
+  failures.push('captureScale rendered a preview below 1x')
+if (captureScale({ width: 2400, viewport: 1200, zoom: 1.4, maxScale: 3, budget: 1.5 }) !== 1.5)
+  failures.push('captureScale ignored the slow-frame budget')
 if (failures.length) {
   console.error(failures.map(f => `✗ ${f}`).join('\n'))
   process.exit(1)
 }
 console.log(
-  `✓ motion: ${DEFAULT_MOTION.ease.id}, ${DEFAULT_MOTION.seconds} s; legs point to point; zoom and pan in step; ffmpeg camera matches; reveal margin and stop; caption reading time, SRT, band and comparison phases`
+  `✓ motion: ${DEFAULT_MOTION.ease.id}, ${DEFAULT_MOTION.seconds} s; legs point to point; zoom and pan in step; ffmpeg camera matches; reveal margin and stop; caption reading time, SRT, band and comparison phases; capture scale`
 )

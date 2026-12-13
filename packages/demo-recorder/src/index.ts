@@ -1,4 +1,4 @@
-export { Director, SkipScene, DEFAULT_UI } from './director.ts'
+export { Director, SkipScene, DEFAULT_UI, captureScale } from './director.ts'
 export type { Scene, DirectorOptions, EncodeOptions, UiAdapter, FramePart } from './director.ts'
 export { defineConfig, BUILT_IN_STYLES } from './config.ts'
 export type { DemoConfig, StyleConfig, RunningServer } from './config.ts'

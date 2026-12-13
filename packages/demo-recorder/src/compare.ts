@@ -354,6 +354,7 @@ export async function recordComparison(
         ...options.director,
         cursor: scene.cursor,
         captions: false,
+        capture: { width: boxes[index].width },
       })
       await director.start()
       await scene.run(director)
