@@ -19,7 +19,7 @@ const meta = {
     variant: { control: 'inline-radio', options: frameVariants },
     border: { control: 'inline-radio', options: frameBorders },
   },
-  args: { variant: 'muted-background', border: 'strong' },
+  args: { variant: frameContract.defaultVariant, border: frameContract.defaultBorder },
 } satisfies Meta<typeof Frame>
 
 export default meta
