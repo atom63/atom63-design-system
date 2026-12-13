@@ -36,9 +36,9 @@
   },
   "devDependencies": {
     "eslint": "10.16.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "typescript": "catalog:",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.75.0"
   },
   "bin": {
     "atom63-craft-css": "./bin/atom63-craft-css.mjs",
