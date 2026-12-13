@@ -161,7 +161,11 @@ run('unknown-token', {
 })
 
 run('internal-token', {
-  valid: [{ code: "export const c = 'bg-(--a63-surface-page)'" }],
+  valid: [
+    { code: "export const c = 'bg-(--a63-surface-page)'" },
+    // Read-only public since #785: a recessed well of a consumer's own.
+    { code: "export const c = 'shadow-(--a63-surface-inner-shadow)'" },
+  ],
   invalid: [
     {
       code: "export const c = 'border-(--a63-action-control-border-width)'",
@@ -169,7 +173,7 @@ run('internal-token', {
       errors: [{ messageId: 'finding' }],
     },
     {
-      code: "export const c = 'shadow-(--a63-surface-inner-shadow)'",
+      code: "export const c = 'shadow-(--a63-action-control-shadow-tint)'",
       errors: [{ messageId: 'finding' }],
     },
     {
