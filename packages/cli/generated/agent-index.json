@@ -17931,8 +17931,11 @@
   {
    "cssVar": "--a63-control-feedback-duration",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "The duration of a control's hover, press and selection feedback, as the components use it. Pair it with --a63-control-feedback-ease on a control-like element of your own; the design language sets both.",
+   "readOnly": true,
    "type": "motion",
    "values": [
     {
@@ -17944,8 +17947,11 @@
   {
    "cssVar": "--a63-control-feedback-ease",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "motion",
+   "description": "The curve of a control's hover, press and selection feedback: emphasized in the expressive design language, standard elsewhere. Pair it with --a63-control-feedback-duration.",
+   "readOnly": true,
    "type": "motion",
    "values": [
     {
@@ -19023,8 +19029,10 @@
   {
    "cssVar": "--a63-control-radius",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "radius",
+   "description": "The corner of the controls in a scope: Button, Input, Textarea, Select, Badge, Tabs and the menu triggers read it on their own element, and the theme sets it (md in aqua, sm in retro and terminal). Read it for a control-like surface of your own (a search chip, a filter pill) so it rounds with the controls beside it; set it on a container to round the controls inside it.",
    "type": "radius",
    "values": [
     {
@@ -19433,8 +19441,11 @@
   {
    "cssVar": "--a63-field-shadow",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The inset shadow of a text field's well, following the theme (a soft inset in modern, the bevel in retro and aqua). Read it for a recessed well of your own (a stat well, a search slot) so it sinks like the fields beside it.",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {
@@ -22694,8 +22705,11 @@
   {
    "cssVar": "--a63-surface-backdrop",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The backdrop-filter of a translucent surface (sidebars, panels): the frosted blur in aqua, `none` elsewhere. Set backdrop-filter from it on a surface of your own that sits over content.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -22894,8 +22908,11 @@
   {
    "cssVar": "--a63-surface-inner-shadow",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The recessed treatment of a sunken surface, flat (`0 0 #0000`) unless a theme sets one. Compose it before the surface shadow: `box-shadow: var(--a63-surface-inner-shadow), var(--a63-elevation-1)`; it is never `none`, so the list stays valid.",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {

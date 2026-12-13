@@ -63,7 +63,7 @@
     "sourceFiles": 56,
     "declarations": 2733,
     "uniqueCssVariables": 1318,
-    "publicCssVariables": 205
+    "publicCssVariables": 211
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -511,10 +511,24 @@
       "description": "The border width of a control (2px in retro, 1px elsewhere); edge a control-sized element of your own with it.",
       "readOnly": true
     },
+    "--a63-control-feedback-duration": {
+      "group": "motion",
+      "description": "The duration of a control's hover, press and selection feedback, as the components use it. Pair it with --a63-control-feedback-ease on a control-like element of your own; the design language sets both.",
+      "readOnly": true
+    },
+    "--a63-control-feedback-ease": {
+      "group": "motion",
+      "description": "The curve of a control's hover, press and selection feedback: emphasized in the expressive design language, standard elsewhere. Pair it with --a63-control-feedback-duration.",
+      "readOnly": true
+    },
     "--a63-control-min-target": {
       "group": "environment",
       "description": "The smallest hit target for the current input: 24px with a pointer, 44px on touch. Read it to size a control or hit area of your own; do not override it.",
       "readOnly": true
+    },
+    "--a63-control-radius": {
+      "group": "radius",
+      "description": "The corner of the controls in a scope: Button, Input, Textarea, Select, Badge, Tabs and the menu triggers read it on their own element, and the theme sets it (md in aqua, sm in retro and terminal). Read it for a control-like surface of your own (a search chip, a filter pill) so it rounds with the controls beside it; set it on a container to round the controls inside it."
     },
     "--a63-density-scale": {
       "group": "scale",
@@ -542,6 +556,11 @@
     "--a63-elevation-4": {
       "group": "elevation",
       "description": "A floating surface lifted while it is dragged. The same as 3 unless the theme lifts it.",
+      "readOnly": true
+    },
+    "--a63-field-shadow": {
+      "group": "elevation",
+      "description": "The inset shadow of a text field's well, following the theme (a soft inset in modern, the bevel in retro and aqua). Read it for a recessed well of your own (a stat well, a search slot) so it sinks like the fields beside it.",
       "readOnly": true
     },
     "--a63-focus-ring": {
@@ -821,6 +840,11 @@
       "role": "warning-foreground",
       "description": "Text and icons on warning."
     },
+    "--a63-surface-backdrop": {
+      "group": "elevation",
+      "description": "The backdrop-filter of a translucent surface (sidebars, panels): the frosted blur in aqua, `none` elsewhere. Set backdrop-filter from it on a surface of your own that sits over content.",
+      "readOnly": true
+    },
     "--a63-surface-border-style": {
       "group": "elevation",
       "description": "The border style of a panel or card that rests on the page (outset in retro, solid elsewhere).",
@@ -840,6 +864,11 @@
       "group": "roles",
       "role": "accent",
       "description": "The neutral hover and highlight plate. Not the brand colour."
+    },
+    "--a63-surface-inner-shadow": {
+      "group": "elevation",
+      "description": "The recessed treatment of a sunken surface, flat (`0 0 #0000`) unless a theme sets one. Compose it before the surface shadow: `box-shadow: var(--a63-surface-inner-shadow), var(--a63-elevation-1)`; it is never `none`, so the list stays valid.",
+      "readOnly": true
     },
     "--a63-surface-muted": {
       "group": "roles",
@@ -7892,8 +7921,8 @@
       "sourceFile": "packages/styles/src/contracts/control.css",
       "source": "packages/styles/src/contracts/control.tokens.json#",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-motion-control-feedback-duration"],
       "scope": ":root"
     },
@@ -7905,8 +7934,8 @@
       "sourceFile": "packages/styles/src/contracts/control.css",
       "source": "packages/styles/src/contracts/control.tokens.json#",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-motion-ease-standard"],
       "scope": ":root"
     },
@@ -7918,8 +7947,8 @@
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09b-web-in-ios",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-motion-ease-standard"],
       "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
@@ -7931,8 +7960,8 @@
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09-is-data-a63-design-language-ios-data-design-lang",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-motion-ease-emphasized"],
       "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
@@ -10078,8 +10107,8 @@
       "sourceFile": "packages/styles/src/contracts/control.css",
       "source": "packages/styles/src/contracts/control.tokens.json#",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-radius-control"],
       "scope": ":root"
     },
@@ -10091,8 +10120,8 @@
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/styles/src/themes/aqua.resolver.json#/sets/01-data-a63-theme-aqua",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-md"],
       "scope": "[data-a63-theme='aqua']"
     },
@@ -10104,8 +10133,8 @@
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/styles/src/themes/aqua.resolver.json#/sets/04-data-a63-theme-aqua-radius-scope",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-md"],
       "scope": "[data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
@@ -10117,8 +10146,8 @@
       "sourceFile": "packages/styles/src/themes/retro.css",
       "source": "packages/styles/src/themes/retro.resolver.json#/sets/01-data-a63-theme-retro",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-sm"],
       "scope": "[data-a63-theme='retro']"
     },
@@ -10130,8 +10159,8 @@
       "sourceFile": "packages/styles/src/themes/retro.css",
       "source": "packages/styles/src/themes/retro.resolver.json#/sets/04-data-a63-theme-retro-radius-scope",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-sm"],
       "scope": "[data-a63-theme='retro'] [data-a63-radius]:not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
@@ -10143,8 +10172,8 @@
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/styles/src/themes/terminal.resolver.json#/sets/01-data-a63-theme-terminal",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-sm"],
       "scope": "[data-a63-theme='terminal']"
     },
@@ -10156,8 +10185,8 @@
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/styles/src/themes/terminal.resolver.json#/sets/04-data-a63-theme-terminal-radius-scope",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--radius-sm"],
       "scope": "[data-a63-theme='terminal'] [data-a63-radius]:not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
@@ -10169,8 +10198,8 @@
       "sourceFile": "packages/styles/src/tokens/radius.css",
       "source": "packages/styles/src/tokens/radius.resolver.json#/sets/radius-scope",
       "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-radius-control"],
       "scope": "[data-a63-radius]"
     },
@@ -10182,8 +10211,8 @@
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/styles/src/tokens/theme-scope.resolver.json#/sets/theme-scope",
       "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-radius-control"],
       "scope": ":where([data-a63-theme])"
     },
@@ -10927,8 +10956,8 @@
       "sourceFile": "packages/styles/src/contracts/field.css",
       "source": "packages/styles/src/contracts/field.tokens.json#",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -10939,8 +10968,8 @@
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/styles/src/themes/aqua.resolver.json#/sets/01-data-a63-theme-aqua",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='aqua']"
     },
     {
@@ -10951,8 +10980,8 @@
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/styles/src/themes/aqua.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
     {
@@ -10963,8 +10992,8 @@
       "sourceFile": "packages/styles/src/themes/modern.css",
       "source": "packages/styles/src/themes/modern.resolver.json#/sets/01-data-a63-theme-modern",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='modern']"
     },
     {
@@ -10975,8 +11004,8 @@
       "sourceFile": "packages/styles/src/themes/modern.css",
       "source": "packages/styles/src/themes/modern.resolver.json#/sets",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )"
     },
     {
@@ -10987,8 +11016,8 @@
       "sourceFile": "packages/styles/src/themes/retro.css",
       "source": "packages/styles/src/themes/retro.resolver.json#/sets/01-data-a63-theme-retro",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='retro']"
     },
     {
@@ -10999,8 +11028,8 @@
       "sourceFile": "packages/styles/src/themes/retro.css",
       "source": "packages/styles/src/themes/retro.resolver.json#/sets",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
     },
     {
@@ -11011,8 +11040,8 @@
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/styles/src/themes/terminal.resolver.json#/sets/01-data-a63-theme-terminal",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal']"
     },
@@ -11024,8 +11053,8 @@
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/styles/src/themes/terminal.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--a63-action-primary"],
       "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
@@ -11037,8 +11066,8 @@
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/styles/src/tokens/theme-scope.resolver.json#/sets/color-scope",
       "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
@@ -11049,8 +11078,8 @@
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/styles/src/tokens/theme-scope.resolver.json#/sets/theme-scope",
       "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":where([data-a63-theme])"
     },
     {
@@ -16602,8 +16631,8 @@
       "sourceFile": "packages/styles/src/contracts/surface.native.css",
       "source": "packages/styles/src/contracts/surface.native.css",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
@@ -16614,8 +16643,8 @@
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/styles/src/themes/aqua.resolver.json#/sets/01-data-a63-theme-aqua",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--blur-lg"],
       "scope": "[data-a63-theme='aqua']"
     },
@@ -16627,8 +16656,8 @@
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/styles/src/themes/aqua.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "aliases": ["--blur-lg"],
       "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
@@ -16640,8 +16669,8 @@
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/styles/src/tokens/theme-scope.resolver.json#/sets/color-scope",
       "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])"
     },
     {
@@ -16652,8 +16681,8 @@
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/styles/src/tokens/theme-scope.resolver.json#/sets/theme-scope",
       "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":where([data-a63-theme])"
     },
     {
@@ -16994,8 +17023,8 @@
       "sourceFile": "packages/styles/src/contracts/surface.css",
       "source": "packages/styles/src/contracts/surface.tokens.json#",
       "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":root"
     },
     {
