@@ -165,21 +165,31 @@
   color: var(--a63-status-danger);
 }
 
-/* A default error toast lays the status tint (--a63-status-tint) of the danger status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill. */
+/* A default error toast lays the status tint (--a63-status-tint) of the danger status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='error'] {
   --toaster-background: color-mix(
     in oklab,
     var(--a63-status-danger) var(--a63-status-tint),
     var(--a63-surface-overlay)
   );
+  --toaster-border: color-mix(
+    in oklab,
+    var(--a63-status-danger) var(--a63-status-edge),
+    var(--a63-border-subtle)
+  );
 }
 
-/* A default error toast’s close button: the toast’s tinted fill. */
+/* A default error toast’s close button: the toast’s tinted fill and status edge. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='error'] [data-close-button] {
   background-color: color-mix(
     in oklab,
     var(--a63-status-danger) var(--a63-status-tint),
     var(--a63-surface-overlay)
+  ) !important;
+  border-color: color-mix(
+    in oklab,
+    var(--a63-status-danger) var(--a63-status-edge),
+    var(--a63-border-subtle)
   ) !important;
 }
 
@@ -188,21 +198,31 @@
   color: var(--a63-status-success);
 }
 
-/* A default success toast lays the status tint (--a63-status-tint) of the success status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill. */
+/* A default success toast lays the status tint (--a63-status-tint) of the success status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='success'] {
   --toaster-background: color-mix(
     in oklab,
     var(--a63-status-success) var(--a63-status-tint),
     var(--a63-surface-overlay)
   );
+  --toaster-border: color-mix(
+    in oklab,
+    var(--a63-status-success) var(--a63-status-edge),
+    var(--a63-border-subtle)
+  );
 }
 
-/* A default success toast’s close button: the toast’s tinted fill. */
+/* A default success toast’s close button: the toast’s tinted fill and status edge. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='success'] [data-close-button] {
   background-color: color-mix(
     in oklab,
     var(--a63-status-success) var(--a63-status-tint),
     var(--a63-surface-overlay)
+  ) !important;
+  border-color: color-mix(
+    in oklab,
+    var(--a63-status-success) var(--a63-status-edge),
+    var(--a63-border-subtle)
   ) !important;
 }
 
@@ -211,21 +231,31 @@
   color: var(--a63-status-warning);
 }
 
-/* A default warning toast lays the status tint (--a63-status-tint) of the warning status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill. */
+/* A default warning toast lays the status tint (--a63-status-tint) of the warning status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='warning'] {
   --toaster-background: color-mix(
     in oklab,
     var(--a63-status-warning) var(--a63-status-tint),
     var(--a63-surface-overlay)
   );
+  --toaster-border: color-mix(
+    in oklab,
+    var(--a63-status-warning) var(--a63-status-edge),
+    var(--a63-border-subtle)
+  );
 }
 
-/* A default warning toast’s close button: the toast’s tinted fill. */
+/* A default warning toast’s close button: the toast’s tinted fill and status edge. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='warning'] [data-close-button] {
   background-color: color-mix(
     in oklab,
     var(--a63-status-warning) var(--a63-status-tint),
     var(--a63-surface-overlay)
+  ) !important;
+  border-color: color-mix(
+    in oklab,
+    var(--a63-status-warning) var(--a63-status-edge),
+    var(--a63-border-subtle)
   ) !important;
 }
 
@@ -234,21 +264,31 @@
   color: var(--a63-status-info);
 }
 
-/* A default info toast lays the status tint (--a63-status-tint) of the info status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill. */
+/* A default info toast lays the status tint (--a63-status-tint) of the info status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='info'] {
   --toaster-background: color-mix(
     in oklab,
     var(--a63-status-info) var(--a63-status-tint),
     var(--a63-surface-overlay)
   );
+  --toaster-border: color-mix(
+    in oklab,
+    var(--a63-status-info) var(--a63-status-edge),
+    var(--a63-border-subtle)
+  );
 }
 
-/* A default info toast’s close button: the toast’s tinted fill. */
+/* A default info toast’s close button: the toast’s tinted fill and status edge. */
 .a63-Toaster .a63-Toast.a63-Toast--default[data-type='info'] [data-close-button] {
   background-color: color-mix(
     in oklab,
     var(--a63-status-info) var(--a63-status-tint),
     var(--a63-surface-overlay)
+  ) !important;
+  border-color: color-mix(
+    in oklab,
+    var(--a63-status-info) var(--a63-status-edge),
+    var(--a63-border-subtle)
   ) !important;
 }
 

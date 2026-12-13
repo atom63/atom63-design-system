@@ -409,6 +409,7 @@
     "--a63-status-danger-foreground",
     "--a63-status-danger-subtle",
     "--a63-status-danger-subtle-foreground",
+    "--a63-status-edge",
     "--a63-status-info",
     "--a63-status-info-foreground",
     "--a63-status-info-subtle",
@@ -2698,6 +2699,9 @@
       "tier": "internal"
     },
     "--a63-status-danger-subtle-foreground": {
+      "tier": "internal"
+    },
+    "--a63-status-edge": {
       "tier": "internal"
     },
     "--a63-status-info": {

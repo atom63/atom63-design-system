@@ -137,7 +137,7 @@
       }
     },
     {
-      "description": "A default error toast lays the status tint (--a63-status-tint) of the danger status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "description": "A default error toast lays the status tint (--a63-status-tint) of the danger status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill.",
       "part": "toast",
       "when": {
         "variant": "default",
@@ -152,7 +152,9 @@
                 "color": {
                   "var": "--a63-status-danger"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
@@ -161,11 +163,31 @@
               }
             ]
           }
+        },
+        "border": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                }
+              }
+            ]
+          }
         }
       }
     },
     {
-      "description": "A default error toast’s close button: the toast’s tinted fill.",
+      "description": "A default error toast’s close button: the toast’s tinted fill and status edge.",
       "part": "close-button",
       "when": {
         "variant": "default",
@@ -180,11 +202,33 @@
                 "color": {
                   "var": "--a63-status-danger"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
                   "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
                 }
               }
             ]
@@ -206,7 +250,7 @@
       }
     },
     {
-      "description": "A default success toast lays the status tint (--a63-status-tint) of the success status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "description": "A default success toast lays the status tint (--a63-status-tint) of the success status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill.",
       "part": "toast",
       "when": {
         "variant": "default",
@@ -221,7 +265,9 @@
                 "color": {
                   "var": "--a63-status-success"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
@@ -230,11 +276,31 @@
               }
             ]
           }
+        },
+        "border": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                }
+              }
+            ]
+          }
         }
       }
     },
     {
-      "description": "A default success toast’s close button: the toast’s tinted fill.",
+      "description": "A default success toast’s close button: the toast’s tinted fill and status edge.",
       "part": "close-button",
       "when": {
         "variant": "default",
@@ -249,11 +315,33 @@
                 "color": {
                   "var": "--a63-status-success"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
                   "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
                 }
               }
             ]
@@ -275,7 +363,7 @@
       }
     },
     {
-      "description": "A default warning toast lays the status tint (--a63-status-tint) of the warning status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "description": "A default warning toast lays the status tint (--a63-status-tint) of the warning status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill.",
       "part": "toast",
       "when": {
         "variant": "default",
@@ -290,7 +378,9 @@
                 "color": {
                   "var": "--a63-status-warning"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
@@ -299,11 +389,31 @@
               }
             ]
           }
+        },
+        "border": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                }
+              }
+            ]
+          }
         }
       }
     },
     {
-      "description": "A default warning toast’s close button: the toast’s tinted fill.",
+      "description": "A default warning toast’s close button: the toast’s tinted fill and status edge.",
       "part": "close-button",
       "when": {
         "variant": "default",
@@ -318,11 +428,33 @@
                 "color": {
                   "var": "--a63-status-warning"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
                   "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
                 }
               }
             ]
@@ -344,7 +476,7 @@
       }
     },
     {
-      "description": "A default info toast lays the status tint (--a63-status-tint) of the info status colour over the overlay fill, and so does its close button, which sits on the toast’s own fill.",
+      "description": "A default info toast lays the status tint (--a63-status-tint) of the info status colour over the overlay fill and mixes the status edge (--a63-status-edge) of it into the subtle border, and so does its close button, which sits on the toast’s own fill.",
       "part": "toast",
       "when": {
         "variant": "default",
@@ -359,7 +491,9 @@
                 "color": {
                   "var": "--a63-status-info"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
@@ -368,11 +502,31 @@
               }
             ]
           }
+        },
+        "border": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-info"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                }
+              }
+            ]
+          }
         }
       }
     },
     {
-      "description": "A default info toast’s close button: the toast’s tinted fill.",
+      "description": "A default info toast’s close button: the toast’s tinted fill and status edge.",
       "part": "close-button",
       "when": {
         "variant": "default",
@@ -387,11 +541,33 @@
                 "color": {
                   "var": "--a63-status-info"
                 },
-                "weight": { "var": "--a63-status-tint" }
+                "weight": {
+                  "var": "--a63-status-tint"
+                }
               },
               {
                 "color": {
                   "var": "--a63-surface-overlay"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-info"
+                },
+                "weight": {
+                  "var": "--a63-status-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
                 }
               }
             ]
