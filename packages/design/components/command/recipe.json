@@ -1,0 +1,614 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "command",
+  "description": "Command’s look in every state: the palette (an overlay panel) and its scrim, the field row and its inset fill, the result tray, the rows with their highlight, group labels, separators, shortcuts and the footer.",
+  "axes": [],
+  "externalStates": {
+    "starting": "The palette and its scrim are entering (Base UI's data-starting-style on the web).",
+    "ending": "The palette and its scrim are leaving (Base UI's data-ending-style on the web)."
+  },
+  "rules": [
+    {
+      "description": "The palette: a raised overlay panel as Dialog draws one (the overlay border in the subtle border colour, the overlay radius, the overlay fill, gloss, texture, backdrop and shadow) in primary text. Its rows and field take the lg control size, and its result tray the recessed surface, unless the theme sets the command levers.",
+      "when": {},
+      "slots": {
+        "text-font-size": {
+          "var": "--a63-command-text-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-lg"
+          }
+        },
+        "panel-background": {
+          "var": "--a63-command-panel-background",
+          "fallback": {
+            "var": "--a63-surface-recessed"
+          }
+        }
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-2xl"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Entering and leaving: the palette fades.",
+      "when": {
+        "state": ["starting", "ending"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The scrim behind the palette: the scrim colour, the page behind blurred 2px.",
+      "part": "backdrop",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-scrim"
+        },
+        "backdrop-filter": {
+          "fn": "blur",
+          "args": [
+            {
+              "dim": [2, "px"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Entering and leaving: the scrim fades.",
+      "part": "backdrop",
+      "when": {
+        "state": ["starting", "ending"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides, the control radius.",
+      "part": "input-wrapper",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block": {
+          "dim": [0.625, "rem"]
+        },
+        "padding-inline": {
+          "dim": [0.875, "rem"]
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        }
+      }
+    },
+    {
+      "description": "The field’s fill, inset from the row (4px above and below, 8px at the sides) so the icon, caret and text do not move: the control hover fill at 35%.",
+      "part": "input-fill",
+      "when": {},
+      "properties": {
+        "inset-block": {
+          "var": "--a63-space-1"
+        },
+        "inset-inline": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control-hover"
+                },
+                "weight": {
+                  "dim": [35, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Focus in the field: the fill deepens to 75% of the control hover fill.",
+      "part": "input-fill",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control-hover"
+                },
+                "weight": {
+                  "dim": [75, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The search icon, in secondary text.",
+      "part": "input-icon",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The icon’s glyph, 18px, whoever supplies it.",
+      "part": "input-icon-glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1.125, "rem"]
+        },
+        "height": {
+          "dim": [1.125, "rem"]
+        }
+      }
+    },
+    {
+      "description": "After the field (a shortcut hint or a clear button): a tight gap, secondary text.",
+      "part": "input-end",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The field: primary text in the control face at the palette’s text size (never below the editable floor, so a phone does not zoom), on a 1.5 line.",
+      "part": "input",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "fn": "max",
+          "args": [
+            {
+              "ref": "command.text-font-size"
+            },
+            {
+              "var": "--a63-editable-font-size-min",
+              "fallback": {
+                "dim": [0, "px"]
+              }
+            }
+          ]
+        },
+        "line-height": 1.5
+      }
+    },
+    {
+      "description": "The placeholder, in tertiary text.",
+      "part": "placeholder",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-tertiary"
+        }
+      }
+    },
+    {
+      "description": "The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at 24%, the surface radius, the palette’s tray fill under the surface gloss, texture, backdrop and shadow.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "margin-inline": {
+          "var": "--a63-space-2"
+        },
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        },
+        "border-width": {
+          "var": "--a63-surface-border-width"
+        },
+        "border-style": {
+          "var": "--a63-surface-border-style"
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "dim": [24, "%"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "border-radius": {
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "calc": {
+              "op": "-",
+              "args": [
+                {
+                  "var": "--radius-2xl"
+                },
+                {
+                  "dim": [0.5, "rem"]
+                }
+              ]
+            }
+          }
+        },
+        "background-color": {
+          "ref": "command.panel-background"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-surface-gloss"
+            },
+            {
+              "var": "--a63-surface-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-surface-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-surface-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-surface-shadow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "The results, an item step in from the tray’s edge.",
+      "part": "list",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "No results: centred, a section step above and below, in the menu label colour at the sm control size.",
+      "part": "empty",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-6"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "color": {
+          "var": "--a63-menu-label-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A group’s label: 6px above and below and an item step at the sides, the menu label colour, the control face at the xs size, medium weight.",
+      "part": "group-label",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "dim": [0.375, "rem"]
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "color": {
+          "var": "--a63-menu-label-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "A result row: the md control height (the control floor on touch), an item step around and between, the menu item radius, no fill, the menu item colour in the control face at the palette’s text size.",
+      "part": "item",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "min-height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            }
+          ]
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": {
+          "var": "--a63-menu-item-radius",
+          "fallback": {
+            "var": "--a63-radius-control"
+          }
+        },
+        "background-image": {
+          "keyword": "none"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        },
+        "color": {
+          "var": "--a63-menu-item-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "ref": "command.text-font-size"
+        }
+      }
+    },
+    {
+      "description": "The highlighted row (the one Enter runs): the menu’s highlight fill, gloss, shadow and foreground.",
+      "part": "item",
+      "when": {
+        "state": "highlighted"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-menu-highlight-background",
+          "fallback": {
+            "var": "--a63-surface-control-hover"
+          }
+        },
+        "background-image": {
+          "var": "--a63-menu-highlight-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-menu-highlight-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "color": {
+          "var": "--a63-menu-highlight-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
+      "description": "A disabled row: the menu’s disabled opacity.",
+      "part": "item",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": {
+          "var": "--a63-menu-disabled-opacity",
+          "fallback": 0.56
+        }
+      }
+    },
+    {
+      "description": "A separator: a 1px rule in the menu separator colour, an item step around it.",
+      "part": "separator",
+      "when": {},
+      "properties": {
+        "height": {
+          "dim": [1, "px"]
+        },
+        "margin": {
+          "var": "--a63-space-2"
+        },
+        "background-color": {
+          "var": "--a63-menu-separator",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        }
+      }
+    },
+    {
+      "description": "A row’s shortcut: the menu shortcut colour, the control face at the xs size, medium weight, tracked out 0.1em.",
+      "part": "shortcut",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-menu-shortcut-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "font-weight": 500,
+        "letter-spacing": {
+          "dim": [0.1, "em"]
+        }
+      }
+    },
+    {
+      "description": "The footer under the tray: an item step between, 8px above, 20px at the sides and 12px below, the palette’s bottom corners, secondary text at the xs control size.",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block-start": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-5"
+        },
+        "padding-block-end": {
+          "var": "--a63-space-3"
+        },
+        "border-end-start-radius": {
+          "var": "--radius-2xl"
+        },
+        "border-end-end-radius": {
+          "var": "--radius-2xl"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    }
+  ]
+}

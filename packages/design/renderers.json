@@ -151,6 +151,10 @@
           "file": "packages/styles/src/recipe-cells/label.browser.test.ts",
           "name": "Label golden cells match Chromium"
         },
+        "command": {
+          "file": "packages/styles/src/recipe-cells/command.browser.test.ts",
+          "name": "Command golden cells match Chromium"
+        },
         "kbd": {
           "file": "packages/styles/src/recipe-cells/kbd.browser.test.ts",
           "name": "Kbd golden cells match Chromium"

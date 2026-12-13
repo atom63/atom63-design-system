@@ -693,6 +693,37 @@
         }
       }
     },
+    "command": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/command.browser.test.ts › Command golden cells match Chromium"
+        },
+        "outcomes": {
+          "filters-as-you-type": "tested",
+          "names-its-field": "tested",
+          "arrows-move-the-highlight-and-enter-picks": "tested",
+          "opens-and-closes-as-a-dialog": "tested",
+          "names-its-dialog": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "filters-as-you-type": "untested",
+          "names-its-field": "untested",
+          "arrows-move-the-highlight-and-enter-picks": "untested",
+          "opens-and-closes-as-a-dialog": "untested",
+          "names-its-dialog": "untested"
+        }
+      }
+    },
     "destination-link": {
       "react": {
         "role": "product",
