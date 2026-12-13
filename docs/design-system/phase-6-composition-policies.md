@@ -24,9 +24,11 @@ its check.
 
 ## Slices
 
-1. **6a, policies as data.** `packages/design/policies/composition.json` with a schema;
-   `pnpm generate:design` writes the budgets the lint rules read, and `check:generated` keeps them in
-   step. A test fails when a policy names a lint or runtime rule that does not exist.
+1. **6a, policies as data (done).** `packages/design/policies/composition.json` with a schema;
+   `pnpm generate:design` writes `packages/eslint-plugin/src/core/policies.generated.mjs`, whose
+   `PRIMARY_BUDGET` the `single-primary` warning reads, and `check:generated` keeps it in step.
+   `packages/design/scripts/policies.test.mjs` fails when a policy names an agent rule, lint rule,
+   runtime rule or rubric criterion that does not exist, or a check marked `planned` that now does.
 2. **6b, runtime boundary checks.** Two rules beside `target-size` and `horizontal-overflow` in
    `apps/storybook/craft/rules.ts`: `one-boundary` and `nested-outline`, over containers only
    (controls keep their border, fill and shadow together by design). Existing findings go into

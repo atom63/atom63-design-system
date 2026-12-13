@@ -71,6 +71,30 @@ export const craftCriteria = ${literal(criteria)}
 export const CRAFT_PASS_MIN_SCORE = ${literal(passMinScore)}
 `,
   },
+  {
+    source: 'policies/composition.json',
+    schema: 'schema/composition.schema.json',
+    output: 'packages/eslint-plugin/src/core/policies.generated.mjs',
+    render: ({ policies }) => {
+      const budget = id => {
+        const max = policies.find(policy => policy.id === id)?.max
+        if (max === undefined) throw new Error(`policies/composition.json: ${id} needs a max`)
+        return max
+      }
+      return `${banner('policies/composition.json')}
+
+/**
+ * The composition policies (ADR 0010, Phase 6): how components combine in a
+ * view. Each names the agent rule it enforces, its scope, its budget and the
+ * checks that hold it; a check marked \`planned\` is not built yet.
+ */
+export const compositionPolicies = ${literal(policies)}
+
+/** The most \`variant="primary"\` Buttons a view may hold (policy \`single-primary\`). */
+export const PRIMARY_BUDGET = ${literal(budget('single-primary'))}
+`
+    },
+  },
 ]
 
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
