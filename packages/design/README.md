@@ -8,6 +8,7 @@ renderer's files are generated from them. Nothing generated is edited by hand.
 | -------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `rules/agent-rules.json`   | `schema/agent-rules.schema.json`  | `packages/cli/src/rules.mjs`: `atom63 rules`, `atom63 agents` and the AGENTS.md block                |
 | `rubric/craft-rubric.json` | `schema/craft-rubric.schema.json` | `scripts/design-system/lib/craft-rubric.generated.mjs`: the craft rubric docs page, review and judge |
+| `policies/composition.json` | `schema/composition.schema.json` | `packages/eslint-plugin/src/core/policies.generated.mjs`: the composition policies and the budgets the lint rules read (`single-primary`) |
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
 | `components/button/component.json` | `schema/component.schema.json` | the `crossRenderer` block of `packages/ui-foundation/contracts/components/button.json` |
 | `components/button/recipe.json`, through `lib/recipe.mjs` | | `generated/button.cells.json`: the golden cells every renderer must draw |

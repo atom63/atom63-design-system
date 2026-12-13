@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/composition.schema.json",
+  "policies": [
+    {
+      "id": "single-primary",
+      "agentRule": "accent-sparingly",
+      "scope": "view",
+      "budget": "At most one Button with variant=\"primary\".",
+      "max": 1,
+      "checks": [{ "kind": "lint", "name": "single-primary" }]
+    },
+    {
+      "id": "accent-cues",
+      "agentRule": "accent-sparingly",
+      "scope": "view",
+      "budget": "At most two accent cues: a primary Button, a tone=\"accent\" selection, Slider or Progress, an accent link.",
+      "max": 2,
+      "checks": [{ "kind": "runtime", "name": "accent-cues", "planned": true }]
+    },
+    {
+      "id": "quiet-secondary",
+      "agentRule": "quiet-secondary-actions",
+      "scope": "element",
+      "budget": "A ghost Button carries a tone.",
+      "checks": [{ "kind": "lint", "name": "ghost-needs-tone" }]
+    },
+    {
+      "id": "one-boundary",
+      "agentRule": "one-boundary",
+      "scope": "element",
+      "budget": "A container paints one of a border, a fill distinct from its host, or a shadow.",
+      "max": 1,
+      "checks": [{ "kind": "runtime", "name": "one-boundary", "planned": true }]
+    },
+    {
+      "id": "no-nested-outlines",
+      "agentRule": "one-boundary",
+      "scope": "element",
+      "budget": "No outlined container directly inside another outlined container.",
+      "max": 0,
+      "checks": [{ "kind": "runtime", "name": "nested-outline", "planned": true }]
+    },
+    {
+      "id": "hierarchy",
+      "scope": "view",
+      "budget": "The view scores at least the pass score on the craft rubric's hierarchy criterion.",
+      "checks": [{ "kind": "rubric", "name": "hierarchy" }]
+    }
+  ]
+}
