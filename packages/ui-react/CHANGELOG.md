@@ -1,5 +1,12 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.48
+
+### Patch Changes
+
+- Updated dependencies [[`7dbf68f`](https://github.com/atom63/atom63-design-system/commit/7dbf68fc90e96443eb0e5213fb1c624d16896f43)]:
+  - @atom63/ui-foundation@0.2.0-beta.30
+
 ## 0.2.0-beta.47
 
 ### Minor Changes

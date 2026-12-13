@@ -1,5 +1,11 @@
 # @atom63/demo-recorder
 
+## 0.1.0-beta.5
+
+### Minor Changes
+
+- [#770](https://github.com/atom63/atom63-design-system/pull/770) [`99c1549`](https://github.com/atom63/atom63-design-system/commit/99c1549936e500abdafd50afb1f3571595827673) Thanks [@atom63](https://github.com/atom63)! - Caption cards: `d.caption()` now draws in a band under the video by default, in the stage colour, so no UI is covered (`captions: { place: 'overlay' }` keeps the lower third; the `spec` style still uses it). Comparison scenes take `captions: { intro, before, after, end }`. A card longer than two lines is an error, a card shown for less time than it takes to read is warned about, and every captioned video also gets an `.srt` of its cards.
+
 ## 0.1.0-beta.4
 
 ### Patch Changes
