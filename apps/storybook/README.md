@@ -28,8 +28,8 @@ uniqueness rules for theme and environment matrices, which repeat a component's 
 Every other rule, including color contrast, applies to every story. Label every form control you add to a story.
 
 **Runtime craft checks.** The `craft` project renders every story in Chromium again and, after it
-renders, checks four craft rules that only a rendered component shows. The rules live in
-`craft/rules.ts`; the `craft-rules` project tests them on hand-written fixtures, including a
+renders, checks the craft rules that only a rendered component shows. The rules live in
+`craft/rules.ts` and `craft/boundaries.ts`; the `craft-rules` project tests them on hand-written fixtures, including a
 disabled button with a hover style and a 16 px icon button that must fail.
 
 - `disabled-hover`: hovers each disabled button, link, input, option, menu item and tab (`:disabled`,
@@ -53,6 +53,14 @@ disabled button with a hover style and a 16 px icon button that must fail.
   in a scroller) passes. A fixed-width row, or a grid with no column template around a large
   image, fails it. WebKit widens such a grid even when Chromium does not, so the `grid-columns`
   lint rule catches that case in source.
+- `one-boundary` and `nested-outline`: the composition policies of the same names
+  (`packages/design/policies/composition.json`), over surfaces only: Card, Frame, FramePanel,
+  ConnectedPanel, WidgetCard and the popups by `data-slot`, and any other element painted with
+  `--a63-surface-panel`, `-muted` or `-overlay`. A surface draws one edge: a border, a fill that stands
+  out from its host (0.02 in OKLab), or an outer shadow. A contact shadow (at most 1 px offset and
+  2 px blur) is part of the border, a fill in the surface material (panel, overlay) is the surface
+  itself, and a popup's fill is not an edge. `nested-outline` reports a bordered surface whose
+  nearest surface ancestor is bordered too.
 
 The project runs apart from `storybook` so the render and axe tests keep their own timing: the
 check freezes CSS motion and pins remote images as the visual project does, waits for fonts,

@@ -1,4 +1,578 @@
 {
+  "inform-corner-flyout--dark": {
+    "one-boundary": {
+      "div \"New case studyA walkthrough of the OS63…\"": 1
+    }
+  },
+  "inform-corner-flyout--default": {
+    "one-boundary": {
+      "div \"New case studyA walkthrough of the OS63…\"": 1
+    }
+  },
+  "inform-corner-flyout--in-a-stack": {
+    "one-boundary": {
+      "div \"New case studyA walkthrough of the OS63…\"": 1
+    }
+  },
+  "inform-corner-flyout--not-dismissable": {
+    "one-boundary": {
+      "div \"New case studyA walkthrough of the OS63…\"": 1
+    }
+  },
+  "inform-corner-flyout--warning": {
+    "one-boundary": {
+      "div \"Heads upA walkthrough of the OS63 windo…\"": 1
+    }
+  },
+  "inform-corner-flyout--with-actions": {
+    "one-boundary": {
+      "div \"New case studyA walkthrough of the OS63…\"": 1
+    }
+  },
+  "inform-corner-flyout--with-media": {
+    "one-boundary": {
+      "div \"New case studyA walkthrough of the OS63…\"": 1
+    }
+  },
+  "inform-corner-flyout--with-media-and-actions": {
+    "one-boundary": {
+      "div \"New case studyA walkthrough of the OS63…\"": 1
+    }
+  },
+  "inform-dialog--danger": {
+    "one-boundary": {
+      "div[slot=dialog-popup] \"Something is brokenThis interface is un…\"": 1
+    }
+  },
+  "inform-dialog--dark": {
+    "one-boundary": {
+      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
+    }
+  },
+  "inform-dialog--default": {
+    "one-boundary": {
+      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
+    }
+  },
+  "inform-dialog--not-dismissable": {
+    "one-boundary": {
+      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
+    }
+  },
+  "inform-dialog--with-actions": {
+    "one-boundary": {
+      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
+    }
+  },
+  "inform-dialog--with-media": {
+    "one-boundary": {
+      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
+    }
+  },
+  "inform-runtime--arbitration": {
+    "one-boundary": {
+      "div \"Now I can showThe dialog released the b…\"": 1
+    }
+  },
+  "inform-runtime--stacking": {
+    "one-boundary": {
+      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 3Visible — dismiss one and a qu…\"": 1
+    }
+  },
+  "inform-runtime--stacking-bottom-left": {
+    "one-boundary": {
+      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 3Visible — dismiss one and a qu…\"": 1
+    }
+  },
+  "inform-runtime--stacking-top-left": {
+    "one-boundary": {
+      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 3Visible — dismiss one and a qu…\"": 1
+    }
+  },
+  "inform-runtime--stacking-top-right": {
+    "one-boundary": {
+      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
+      "div \"Message 3Visible — dismiss one and a qu…\"": 1
+    }
+  },
+  "inform-spotlight--dark": {
+    "one-boundary": {
+      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
+    }
+  },
+  "inform-spotlight--default": {
+    "one-boundary": {
+      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
+    }
+  },
+  "inform-spotlight--near-right-edge": {
+    "one-boundary": {
+      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
+    }
+  },
+  "inform-spotlight--near-viewport-bottom": {
+    "one-boundary": {
+      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
+    }
+  },
+  "inform-spotlight--not-dismissable": {
+    "one-boundary": {
+      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
+    }
+  },
+  "inform-spotlight--phone": {
+    "one-boundary": {
+      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
+    }
+  },
+  "inform-spotlight--with-actions": {
+    "one-boundary": {
+      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
+    }
+  },
+  "mdx-blocks-codeblock--long-overflow": {
+    "one-boundary": {
+      "div[slot=frame] \"typescript .a63-AnimatedCheck { display…\"": 1
+    }
+  },
+  "mdx-blocks-codeblock--type-script": {
+    "one-boundary": {
+      "div[slot=frame] \"tsx .a63-AnimatedCheck { display: inlin…\"": 1
+    }
+  },
+  "mdx-blocks-codeblock--unknown-language-fallback": {
+    "one-boundary": {
+      "div[slot=frame] \"design-system-dsl .a63-AnimatedCheck { …\"": 1
+    }
+  },
+  "mdx-blocks-compare--before-after": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"AfterSystem contractValues come from se…\"": 1,
+      "div[slot=frame-panel] \"BeforeLocal patchValues are invented fo…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"AfterSystem contractValues come from se…\"": 1,
+      "div[slot=frame-panel] \"BeforeLocal patchValues are invented fo…\"": 1,
+      "div[slot=frame] \"Patch CSS vs system CSSUse compare bloc…\"": 1
+    }
+  },
+  "mdx-blocks-compare--dark": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"AfterSystem contractValues come from se…\"": 1,
+      "div[slot=frame-panel] \"BeforeLocal patchValues are invented fo…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"AfterSystem contractValues come from se…\"": 1,
+      "div[slot=frame-panel] \"BeforeLocal patchValues are invented fo…\"": 1,
+      "div[slot=frame] \"Patch CSS vs system CSSUse compare bloc…\"": 1
+    }
+  },
+  "mdx-blocks-compare--dense-chinese-content": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"After把页面当成系统规则的输出设计决策先进入 token、语义层和组件状态…\"": 1,
+      "div[slot=frame-panel] \"Before把每个页面当成独立问题组件只解决眼前的排版，颜色、间距和圆角都跟随…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"After把页面当成系统规则的输出设计决策先进入 token、语义层和组件状态…\"": 1,
+      "div[slot=frame-panel] \"Before把每个页面当成独立问题组件只解决眼前的排版，颜色、间距和圆角都跟随…\"": 1,
+      "div[slot=frame] \"样式修补 vs 系统约束用于文章中解释两种设计系统思路的差异。Before把每…\"": 1
+    }
+  },
+  "mdx-blocks-comparisonpair--before-after": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"BeforeCramped 4px gapsAfterComfortable …\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"BeforeCramped 4px gapsAfterComfortable …\"": 1,
+      "div[slot=frame] \"BeforeCramped 4px gapsAfterComfortable …\"": 1
+    }
+  },
+  "mdx-blocks-comparisonpair--with-speed-control": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"BeforeCramped 4px gapsAfterComfortable …\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"BeforeCramped 4px gapsAfterComfortable …\"": 1,
+      "div[slot=frame] \"BeforeCramped 4px gapsAfterComfortable …\"": 1
+    }
+  },
+  "mdx-blocks-demostage--default": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Demo content\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Demo content\"": 1,
+      "div[slot=frame] \"Demo content\"": 1
+    }
+  },
+  "mdx-blocks-demostage--with-config-panel": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Demo\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Demo\"": 1,
+      "div[slot=frame] \"Live canvasTuneDemo\"": 1
+    }
+  },
+  "mdx-blocks-demostage--with-rich-content": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Interactive stageA framed surface for a…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Interactive stageA framed surface for a…\"": 1,
+      "div[slot=frame] \"Interactive stageA framed surface for a…\"": 1
+    }
+  },
+  "mdx-blocks-docexample--default": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"SaveCancel\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"SaveCancel\"": 1,
+      "div[slot=frame] \"PreviewCode .a63-AnimatedCheck { displa…\"": 1
+    }
+  },
+  "mdx-blocks-docexample--left-aligned": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Save\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Save\"": 1,
+      "div[slot=frame] \"PreviewCode .a63-AnimatedCheck { displa…\"": 1
+    }
+  },
+  "mdx-blocks-docexample--no-title": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"No title\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"No title\"": 1,
+      "div[slot=frame] \"PreviewCode .a63-AnimatedCheck { displa…\"": 1
+    }
+  },
+  "mdx-blocks-docexample--wide": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"CancelSave\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"CancelSave\"": 1,
+      "div[slot=frame] \"PreviewCode .a63-AnimatedCheck { displa…\"": 1
+    }
+  },
+  "mdx-blocks-imagecompare--long-labels": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Before: local visual patchesAfter: sema…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Before: local visual patchesAfter: sema…\"": 1,
+      "div[slot=frame] \"Label overflow behaviorBefore: local vi…\"": 1
+    }
+  },
+  "mdx-blocks-imagecompare--plain": {
+    "one-boundary": {
+      "div \"BeforeAfter\"": 1
+    }
+  },
+  "mdx-blocks-imagecompare--side-by-side": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"BeforeAfter\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"BeforeAfter\"": 1,
+      "div[slot=frame] \"Ad hoc layout vs system layoutA dedicat…\"": 1
+    }
+  },
+  "mdx-blocks-layerstack--chinese-course-model": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"1材料稳定的视觉输入隐喻字体、颜色、间距、圆角和阴影像一套可复用的原料。系统位…\"": 1,
+      "div[slot=frame-panel] \"2语义把材料映射到意图隐喻同一种颜色在不同语义下会承担不同职责。系统位置例如 …\"": 1,
+      "div[slot=frame-panel] \"3产品真实界面中的约束结果隐喻页面不是自由拼贴，而是系统规则在具体业务中的落地…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"1材料稳定的视觉输入隐喻字体、颜色、间距、圆角和阴影像一套可复用的原料。系统位…\"": 1,
+      "div[slot=frame-panel] \"2语义把材料映射到意图隐喻同一种颜色在不同语义下会承担不同职责。系统位置例如 …\"": 1,
+      "div[slot=frame-panel] \"3产品真实界面中的约束结果隐喻页面不是自由拼贴，而是系统规则在具体业务中的落地…\"": 1,
+      "div[slot=frame] \"从材料到产品用于解释设计系统如何把抽象原则变成可执行的产品界面。1材料稳定的视…\"": 1
+    }
+  },
+  "mdx-blocks-layerstack--primitive-procedure-product": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"1PrimitiveStable materialsMetaphorIngre…\"": 1,
+      "div[slot=frame-panel] \"2ProcedureSemantic rulesMetaphorRecipes…\"": 1,
+      "div[slot=frame-panel] \"3ProductRendered experienceMetaphorThe …\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"1PrimitiveStable materialsMetaphorIngre…\"": 1,
+      "div[slot=frame-panel] \"2ProcedureSemantic rulesMetaphorRecipes…\"": 1,
+      "div[slot=frame-panel] \"3ProductRendered experienceMetaphorThe …\"": 1,
+      "div[slot=frame] \"Primitive / Procedure / ProductA compac…\"": 1
+    }
+  },
+  "mdx-blocks-mermaiddiagram--animated": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1,
+      "div[slot=frame] \"Auth flow (draw-on-reveal)75% text { fo…\"": 1
+    }
+  },
+  "mdx-blocks-mermaiddiagram--class-diagram": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1,
+      "div[slot=frame] \"Token hierarchy75% text { font-family: …\"": 1
+    }
+  },
+  "mdx-blocks-mermaiddiagram--flowchart": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1,
+      "div[slot=frame] \"Auth flow75% text { font-family: 'var(-…\"": 1
+    }
+  },
+  "mdx-blocks-mermaiddiagram--invalid-chart-dark": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Unable to render diagram.this is not a …\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Unable to render diagram.this is not a …\"": 1,
+      "div[slot=frame] \"Broken chart100%Unable to render diagra…\"": 1
+    }
+  },
+  "mdx-blocks-mermaiddiagram--overview": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 4
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 4,
+      "div[slot=frame] \"Class diagram100% text { font-family: '…\"": 1,
+      "div[slot=frame] \"Flowchart75% text { font-family: 'var(-…\"": 1,
+      "div[slot=frame] \"Sequence diagram100% text { font-family…\"": 1,
+      "div[slot=frame] \"State diagram100% text { font-family: '…\"": 1
+    }
+  },
+  "mdx-blocks-mermaiddiagram--sequence": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1,
+      "div[slot=frame] \"API request lifecycle75% text { font-fa…\"": 1
+    }
+  },
+  "mdx-blocks-mermaiddiagram--state-diagram": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"text { font-family: 'var(--font-mono, u…\"": 1,
+      "div[slot=frame] \"Fetch state machine75% text { font-fami…\"": 1
+    }
+  },
+  "mdx-blocks-resourcelist--default": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Emil Kowalskiemilkowal.skiRauno Freiber…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Emil Kowalskiemilkowal.skiRauno Freiber…\"": 1,
+      "div[slot=frame] \"Emil Kowalskiemilkowal.skiRauno Freiber…\"": 1
+    }
+  },
+  "mdx-blocks-resourcelist--with-notes": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Emil KowalskiAnimation & interaction cr…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Emil KowalskiAnimation & interaction cr…\"": 1,
+      "div[slot=frame] \"Emil KowalskiAnimation & interaction cr…\"": 1
+    }
+  },
+  "mdx-blocks-scrollstage--default": {
+    "nested-outline": {
+      "div \"1\"": 1
+    }
+  },
+  "mdx-foundations-frame--content-frame": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Content frames create one editorial uni…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Content frames create one editorial uni…\"": 1,
+      "div[slot=frame] \"Content frameUsed by Compare, LayerStac…\"": 1
+    }
+  },
+  "mdx-foundations-frame--item-panels": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"AfterSystem contractValues come from se…\"": 1,
+      "div[slot=frame-panel] \"BeforeLocal patchValues are invented fo…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"AfterSystem contractValues come from se…\"": 1,
+      "div[slot=frame-panel] \"BeforeLocal patchValues are invented fo…\"": 1,
+      "div[slot=frame] \"Item panel foundationReusable titled pa…\"": 1
+    }
+  },
+  "mdx-foundations-frame--subframes": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"AfterAttached trayThe lower tray is vis…\"": 1,
+      "div[slot=frame-panel] \"BeforeLoose nested cardA subframe can o…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"AfterAttached trayThe lower tray is vis…\"": 1,
+      "div[slot=frame-panel] \"BeforeLoose nested cardA subframe can o…\"": 1,
+      "div[slot=frame] \"Subframe compositionNested panels shoul…\"": 1
+    }
+  },
+  "mdx-foundations-frame--technical-chrome": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"export function Example() { return <Fra…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"export function Example() { return <Fra…\"": 1,
+      "div[slot=frame] \"tsxcopyexport function Example() { retu…\"": 1
+    }
+  },
+  "mdx-primitives-bleed--default": {
+    "one-boundary": {
+      "div \"This block breaks out of the narrow col…\"": 1
+    }
+  },
+  "mdx-prose-typography--code-blocks": {
+    "one-boundary": {
+      "div[slot=frame] \"tsx .a63-AnimatedCheck { display: inlin…\"": 1
+    }
+  },
+  "mdx-prose-typography--full-page": {
+    "one-boundary": {
+      "div[slot=frame] \"tsx .a63-AnimatedCheck { display: inlin…\"": 1,
+      "kbd \"Cmd\"": 1,
+      "kbd \"K\"": 1
+    }
+  },
+  "mdx-prose-typography--inline-elements": {
+    "one-boundary": {
+      "kbd \"Ctrl\"": 1,
+      "kbd \"P\"": 1,
+      "kbd \"Shift\"": 1,
+      "output \"42\"": 1
+    }
+  },
+  "templates-blocks-auth-card--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Reset passwordWe'll email you a link to…\"": 6
+    }
+  },
+  "templates-blocks-data-table-section--selected-phone": {
+    "one-boundary": {
+      "li \"SO-2202CustomerLumen StudioStatusPendin…\"": 1
+    }
+  },
+  "templates-blocks-detail-panel--desktop": {
+    "one-boundary": {
+      "div[slot=sheet-popup] \"INV-1044Harbor & Co.StatusOverdueIssued…\"": 1
+    }
+  },
+  "templates-blocks-detail-panel--phone": {
+    "one-boundary": {
+      "div[slot=sheet-popup] \"INV-1044Harbor & Co.StatusOverdueIssued…\"": 1
+    }
+  },
+  "templates-blocks-getting-started-checklist--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Get startedThree steps to your first pa…\"": 6
+    }
+  },
+  "templates-blocks-settings-section--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Invoice paidWhen a customer pays an inv…\"": 6
+    }
+  },
+  "templates-blocks-stat-row--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Customers128\"": 6,
+      "div[slot=card] \"Open invoices14↓3vs. August\"": 6,
+      "div[slot=card] \"Overdue5↑2vs. August\"": 6,
+      "div[slot=card] \"Revenue$48,200↑12%vs. August\"": 6
+    }
+  },
+  "templates-pages-collections-page--themes": {
+    "one-boundary": {
+      "a[slot=card] \"Album covers2 projects\"": 6,
+      "a[slot=card] \"Posters3 projects\"": 6
+    }
+  },
+  "templates-pages-dashboard-page--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Customers128\"": 6,
+      "div[slot=card] \"Open invoices14↓3vs. August\"": 6,
+      "div[slot=card] \"Overdue5↑2vs. August\"": 6,
+      "div[slot=card] \"Revenue$48,200↑12%vs. August\"": 6
+    }
+  },
+  "templates-pages-list-page--selected-phone": {
+    "one-boundary": {
+      "div[slot=sheet-popup] \"INV-1044Harbor & Co.StatusOverdueIssued…\"": 1
+    }
+  },
+  "templates-pages-media-wall-page--themes": {
+    "one-boundary": {
+      "button[slot=card] \"View Monday 06\"": 6,
+      "button[slot=card] \"View Monday 07\"": 6,
+      "button[slot=card] \"View Monday 08\"": 6,
+      "button[slot=card] \"View Monday 09\"": 6,
+      "button[slot=card] \"View Monday 10\"": 6
+    }
+  },
+  "templates-pages-onboarding-page--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Get started0 of 3 donexNext: Create you…\"": 6
+    }
+  },
+  "templates-pages-settings-page--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Delete workspaceDeletes every invoice, …\"": 6,
+      "div[slot=card] \"Display nameShown on every invoice you …\"": 6,
+      "div[slot=card] \"Invoice paidWhen a customer pays an inv…\"": 6,
+      "div[slot=card] \"Two-step verificationRequired by your w…\"": 6
+    }
+  },
+  "templates-pages-sign-in-page--themes": {
+    "one-boundary": {
+      "div[slot=card] \"TallySign in to manage your invoices.Em…\"": 6
+    }
+  },
+  "tokens-aliases--surfaces": {
+    "one-boundary": {
+      "div (empty)": 1
+    }
+  },
+  "tokens-color-primitives--neutrals": {
+    "one-boundary": {
+      "div (empty)": 1
+    }
+  },
+  "tokens-semantics--colors": {
+    "one-boundary": {
+      "div (empty)": 2
+    }
+  },
+  "tokens-semantics--sidebar": {
+    "one-boundary": {
+      "div (empty)": 1
+    }
+  },
   "tokens-typography--scale-multiplier-story": {
     "horizontal-overflow": {
       "html": 1
@@ -9,9 +583,34 @@
       "div \"$13.25$13.251.234,56 €1.234,56 €‏١٣٫٢٥ …\"": 2
     }
   },
+  "ui-react-appearancepanel--dark": {
+    "one-boundary": {
+      "div \"PreferencesAdjust the surface, accent, …\"": 1
+    }
+  },
+  "ui-react-appearancepanel--playground": {
+    "one-boundary": {
+      "div \"PreferencesAdjust the surface, accent, …\"": 1
+    }
+  },
   "ui-react-atom63theme--scoped-dark-region": {
     "horizontal-overflow": {
       "div \"A light page.Now playing: a dark player…\"": 1
+    }
+  },
+  "ui-react-autocomplete--empty": {
+    "one-boundary": {
+      "span \"No fruit found.\"": 1
+    }
+  },
+  "ui-react-autocomplete--loading": {
+    "one-boundary": {
+      "span \"Searching fruit…\"": 1
+    }
+  },
+  "ui-react-autocomplete--menu-anatomy": {
+    "one-boundary": {
+      "span \"RecentAppleBananaCherryCitrusGrapefruit…\"": 1
     }
   },
   "ui-react-buttongroup--with-input": {
@@ -24,6 +623,11 @@
   "ui-react-calendar--endpoints": {
     "horizontal-overflow": {
       "div \"January 2026SuMoTuWeThFrSa2829303112345…\"": 1
+    }
+  },
+  "ui-react-card--themes": {
+    "one-boundary": {
+      "div[slot=card] \"Timeline entryA static surface panel wi…\"": 6
     }
   },
   "ui-react-carousel--dot-shapes": {
@@ -49,6 +653,118 @@
       "div \"OneTwoThreeFourFivePrevious slideNext s…\"": 2
     }
   },
+  "ui-react-command--endpoints": {
+    "one-boundary": {
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 3
+    }
+  },
+  "ui-react-command--forced-colors": {
+    "one-boundary": {
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 1
+    }
+  },
+  "ui-react-command--inline": {
+    "one-boundary": {
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 1
+    }
+  },
+  "ui-react-command--themes": {
+    "one-boundary": {
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 8
+    }
+  },
+  "ui-react-connectedpanel--themes": {
+    "one-boundary": {
+      "div[slot=connected-panel] \"Category/AllProject categoryChoose whic…\"": 6
+    }
+  },
+  "ui-react-contextmenu--anchored-to-trigger": {
+    "one-boundary": {
+      "div[slot=context-menu-content] \"OpenShow in FinderRemove from Dock\"": 1
+    }
+  },
+  "ui-react-frame--endpoints": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Panel\"": 3
+    },
+    "one-boundary": {
+      "div[slot=frame] \"Compact extensionEndpoint-aware surface…\"": 1,
+      "div[slot=frame] \"WebEndpoint-aware surface chrome.Panel\"": 1,
+      "div[slot=frame] \"iOS touchEndpoint-aware surface chrome.…\"": 1
+    }
+  },
+  "ui-react-frame--playground": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Panel content sits inside the tray.\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Panel content sits inside the tray.\"": 1,
+      "div[slot=frame] \"AppearanceTune the look of the site.Pan…\"": 1
+    }
+  },
+  "ui-react-frame--stacked-panels": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"First panel\"": 1,
+      "div[slot=frame-panel] \"Override surface\"": 1,
+      "div[slot=frame-panel] \"Second panel\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame] \"First panelSecond panelOverride surface\"": 1
+    }
+  },
+  "ui-react-frame--themes": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Panel\"": 8
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Panel\"": 6,
+      "div[slot=frame] \"aqua / darkPanel\"": 1,
+      "div[slot=frame] \"aqua / lightPanel\"": 1,
+      "div[slot=frame] \"modern / darkPanel\"": 1,
+      "div[slot=frame] \"modern / lightPanel\"": 1,
+      "div[slot=frame] \"retro / darkPanel\"": 1,
+      "div[slot=frame] \"retro / lightPanel\"": 1,
+      "div[slot=frame] \"terminal / darkPanel\"": 1,
+      "div[slot=frame] \"terminal / lightPanel\"": 1
+    }
+  },
+  "ui-react-frame--variants": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"Panel\"": 2
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"Panel\"": 1,
+      "div[slot=frame] \"muted-backgroundPanel\"": 1,
+      "div[slot=frame] \"muted-cardPanel\"": 1
+    }
+  },
+  "ui-react-layeredscene--end-placement": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"title-sequence.mov · 72%logo-sting.mov …\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"title-sequence.mov · 72%logo-sting.mov …\"": 1,
+      "div[slot=frame] \"Render queue3 jobs running on 4 workers…\"": 1
+    }
+  },
+  "ui-react-layeredscene--playground": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"title-sequence.mov · 72%logo-sting.mov …\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"title-sequence.mov · 72%logo-sting.mov …\"": 1,
+      "div[slot=frame] \"Render queue3 jobs running on 4 workers…\"": 1
+    }
+  },
+  "ui-react-layeredscene--without-foreground": {
+    "nested-outline": {
+      "div[slot=frame-panel] \"title-sequence.mov · 72%logo-sting.mov …\"": 1
+    },
+    "one-boundary": {
+      "div[slot=frame-panel] \"title-sequence.mov · 72%logo-sting.mov …\"": 1,
+      "div[slot=frame] \"Render queue3 jobs running on 4 workers…\"": 1
+    }
+  },
   "ui-react-marquee--paused": {
     "horizontal-overflow": {
       "div \"DesignEngineeringMotionSystemsTypeColor…\"": 1
@@ -62,6 +778,46 @@
   "ui-react-marquee--right-to-left": {
     "horizontal-overflow": {
       "div \"تصميمهندسةحركةأنظمةخطلونتصميمهندسةحركةأ…\"": 1
+    }
+  },
+  "ui-react-menu--endpoints": {
+    "one-boundary": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 3
+    }
+  },
+  "ui-react-menu--focus-visible": {
+    "one-boundary": {
+      "div \"ActionsCopy (keyboard focus)⌘CPaste (hi…\"": 1,
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 1
+    }
+  },
+  "ui-react-menu--forced-colors": {
+    "one-boundary": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 2
+    }
+  },
+  "ui-react-menu--preview": {
+    "nested-outline": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 4
+    },
+    "one-boundary": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 4
+    }
+  },
+  "ui-react-menu--themes": {
+    "nested-outline": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 7
+    },
+    "one-boundary": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 7
+    }
+  },
+  "ui-react-menu--tones": {
+    "nested-outline": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 8
+    },
+    "one-boundary": {
+      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 8
     }
   },
   "ui-react-popover--focus-visible": {
@@ -80,6 +836,9 @@
       "div \"retro / lightOpenShare linkAnyone with …\"": 1,
       "div \"terminal / darkOpen\"": 1,
       "div \"terminal / lightOpenShare linkAnyone wi…\"": 1
+    },
+    "one-boundary": {
+      "div[slot=popover-content] \"Share linkAnyone with the link can view…\"": 5
     }
   },
   "ui-react-resizable--nested": {
@@ -95,6 +854,11 @@
   "ui-react-resizable--with-handle": {
     "horizontal-overflow": {
       "div \"SidebarContent\"": 1
+    }
+  },
+  "ui-react-searchfield--plain": {
+    "one-boundary": {
+      "div \"BugFeatureDesign\"": 1
     }
   },
   "ui-react-segmentedcontrol--backplate": {
@@ -152,6 +916,16 @@
   "ui-react-spot--wide": {
     "horizontal-overflow": {
       "div (unnamed)": 1
+    }
+  },
+  "ui-react-stat--themes": {
+    "one-boundary": {
+      "div[slot=card] \"aqua / dark$48,210+12.4%vs last month\"": 1,
+      "div[slot=card] \"aqua / light$48,210+12.4%vs last month\"": 1,
+      "div[slot=card] \"retro / dark$48,210+12.4%vs last month\"": 1,
+      "div[slot=card] \"retro / light$48,210+12.4%vs last month\"": 1,
+      "div[slot=card] \"terminal / dark$48,210+12.4%vs last mon…\"": 1,
+      "div[slot=card] \"terminal / light$48,210+12.4%vs last mo…\"": 1
     }
   },
   "ui-react-table--cell-emphasis": {

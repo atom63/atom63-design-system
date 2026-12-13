@@ -28,17 +28,17 @@
       "id": "one-boundary",
       "agentRule": "one-boundary",
       "scope": "element",
-      "budget": "A container paints one of a border, a fill distinct from its host, or a shadow.",
+      "budget": "A surface draws one of a border, a fill that stands out from its host, or an outer shadow. A contact shadow (at most 1px offset and 2px blur) is part of the border, and a fill in the surface material (panel, overlay) is the surface itself.",
       "max": 1,
-      "checks": [{ "kind": "runtime", "name": "one-boundary", "planned": true }]
+      "checks": [{ "kind": "runtime", "name": "one-boundary" }]
     },
     {
       "id": "no-nested-outlines",
       "agentRule": "one-boundary",
       "scope": "element",
-      "budget": "No outlined container directly inside another outlined container.",
+      "budget": "No bordered surface directly inside another bordered surface.",
       "max": 0,
-      "checks": [{ "kind": "runtime", "name": "nested-outline", "planned": true }]
+      "checks": [{ "kind": "runtime", "name": "nested-outline" }]
     },
     {
       "id": "hierarchy",

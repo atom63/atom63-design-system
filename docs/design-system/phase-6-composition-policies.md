@@ -29,10 +29,13 @@ its check.
    `PRIMARY_BUDGET` the `single-primary` warning reads, and `check:generated` keeps it in step.
    `packages/design/scripts/policies.test.mjs` fails when a policy names an agent rule, lint rule,
    runtime rule or rubric criterion that does not exist, or a check marked `planned` that now does.
-2. **6b, runtime boundary checks.** Two rules beside `target-size` and `horizontal-overflow` in
-   `apps/storybook/craft/rules.ts`: `one-boundary` and `nested-outline`, over containers only
-   (controls keep their border, fill and shadow together by design). Existing findings go into
-   `audits/runtime-craft-baseline.json`, which only goes down.
+2. **6b, runtime boundary checks (done).** `apps/storybook/craft/boundaries.ts` adds `one-boundary` and
+   `nested-outline` to the Storybook craft rules, over surfaces only: the system's cards, frames,
+   panels and popups by slot, and any element painted with a public surface token. A contact shadow
+   (at most 1px offset and 2px blur) counts as part of the border, and a fill in the surface material
+   (`--a63-surface-panel`, `--a63-surface-overlay`) as the surface itself; a popup's fill is not an
+   edge. Existing findings (371 and 81) are in `audits/runtime-craft-baseline.json`, which only goes
+   down.
 3. **6c, accent budget.** A runtime count of painted accent fills per story against `accent-cues`.
 4. **6d, consumers.** `atom63 check` reports the same budgets, and the vibe measures read them from
    the policy instead of their own constants.
