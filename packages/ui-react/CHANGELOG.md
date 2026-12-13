@@ -1,5 +1,13 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.50
+
+### Patch Changes
+
+- [#774](https://github.com/atom63/atom63-design-system/pull/774) [`60e3aa9`](https://github.com/atom63/atom63-design-system/commit/60e3aa9be257c975effc95e869ef1a5217fd9f42) Thanks [@atom63](https://github.com/atom63)! - Command's look (the palette, its scrim, field, result tray, rows, group labels, separators, shortcuts and footer) now comes from a recipe in the design source, with golden cells for every look. Nothing renders differently.
+- Updated dependencies [[`0b9deba`](https://github.com/atom63/atom63-design-system/commit/0b9deba09490c0ff539ef5a8ff2b0a2bcd2519dd)]:
+  - @atom63/styles@0.1.0-beta.35
+
 ## 0.2.0-beta.49
 
 ### Patch Changes
