@@ -17907,8 +17907,11 @@
   {
    "cssVar": "--a63-control-border-width",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The border width of a control (2px in retro, 1px elsewhere); edge a control-sized element of your own with it.",
+   "readOnly": true,
    "type": "dimension",
    "values": [
     {
@@ -20601,8 +20604,11 @@
   {
    "cssVar": "--a63-overlay-border-style",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The border style of a floating surface (outset in retro, solid elsewhere); pair it with --a63-overlay-border-width.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -20675,8 +20681,11 @@
   {
    "cssVar": "--a63-overlay-gloss",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The specular gloss a floating surface carries in glossy themes, none elsewhere. Layer it first in background-image, above the texture.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -20741,8 +20750,11 @@
   {
    "cssVar": "--a63-overlay-inner-shadow",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The inset highlight a floating surface draws inside its edge; put it before the elevation shadow in box-shadow.",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {
@@ -20814,8 +20826,11 @@
   {
    "cssVar": "--a63-overlay-texture-blend",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The blend mode for the texture layer: set background-blend-mode to `normal, var(--a63-overlay-texture-blend)` with the gloss and texture above.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -20839,8 +20854,11 @@
   {
    "cssVar": "--a63-overlay-texture-image",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The surface texture of a floating surface (scan lines in aqua), none elsewhere. Layer it after the gloss in background-image.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -21092,8 +21110,11 @@
   {
    "cssVar": "--a63-scrim",
    "layer": "semantic",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The veil behind a modal surface (Dialog, AlertDialog, Sheet, Drawer, Command): paint the backdrop of a modal of your own with it.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -22702,8 +22723,11 @@
   {
    "cssVar": "--a63-surface-border-style",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The border style of a panel or card that rests on the page (outset in retro, solid elsewhere).",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -22723,8 +22747,11 @@
   {
    "cssVar": "--a63-surface-border-width",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The border width of a panel or card that rests on the page (2px in retro, 1px elsewhere).",
+   "readOnly": true,
    "type": "dimension",
    "values": [
     {
@@ -25052,8 +25079,11 @@
   {
    "cssVar": "--a63-weather-divider-color",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "Dividers on a weather face.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25101,8 +25131,11 @@
   {
    "cssVar": "--a63-weather-foreground",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "Text and icons on a weather face, which keeps its own condition fill.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25150,8 +25183,11 @@
   {
    "cssVar": "--a63-weather-muted-foreground",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "Secondary text on a weather face.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25199,8 +25235,11 @@
   {
    "cssVar": "--a63-weather-text-shadow",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The text-shadow that keeps weather text legible over its condition fill.",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {
@@ -25248,8 +25287,11 @@
   {
    "cssVar": "--a63-widget-backdrop",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The backdrop-filter of a widget face.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -25269,8 +25311,11 @@
   {
    "cssVar": "--a63-widget-background-blend",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The background-blend-mode for those layers.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25290,8 +25335,11 @@
   {
    "cssVar": "--a63-widget-background-color",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The fill of a widget face.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25331,8 +25379,11 @@
   {
    "cssVar": "--a63-widget-background-image",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The gloss and texture layers over a widget face.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25356,8 +25407,11 @@
   {
    "cssVar": "--a63-widget-border-color",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The edge colour of a widget face.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25377,8 +25431,11 @@
   {
    "cssVar": "--a63-widget-border-style",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The edge style of a widget face.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -25394,8 +25451,11 @@
   {
    "cssVar": "--a63-widget-border-width",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The edge width of a widget face.",
+   "readOnly": true,
    "type": "dimension",
    "values": [
     {
@@ -25407,8 +25467,11 @@
   {
    "cssVar": "--a63-widget-foreground",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "Text and icons on a widget face.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25432,8 +25495,11 @@
   {
    "cssVar": "--a63-widget-media-shadow",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "One box-shadow for a print or card resting on a widget face (rim, inset and throw in one stack).",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {
@@ -25453,8 +25519,11 @@
   {
    "cssVar": "--a63-widget-media-shadow-raised",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The same for the focused or centred print.",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {
@@ -25474,8 +25543,11 @@
   {
    "cssVar": "--a63-widget-radius",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The corner radius of a widget tile.",
+   "readOnly": true,
    "type": "radius",
    "values": [
     {
@@ -25516,8 +25588,11 @@
   {
    "cssVar": "--a63-widget-rim-border-color",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The hairline at the rim's outer edge.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25537,8 +25612,11 @@
   {
    "cssVar": "--a63-widget-rim-color",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The fill of the rim around a widget face.",
+   "readOnly": true,
    "type": "color",
    "values": [
     {
@@ -25558,8 +25636,11 @@
   {
    "cssVar": "--a63-widget-rim-image",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The gradient over that rim.",
+   "readOnly": true,
    "type": "string",
    "values": [
     {
@@ -25603,8 +25684,11 @@
   {
    "cssVar": "--a63-widget-rim-width",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The width of the rim around a widget face.",
+   "readOnly": true,
    "type": "dimension",
    "values": [
     {
@@ -25624,8 +25708,11 @@
   {
    "cssVar": "--a63-widget-shadow",
    "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "widget",
+   "description": "The shadow a widget tile casts on its host.",
+   "readOnly": true,
    "type": "shadow",
    "values": [
     {
