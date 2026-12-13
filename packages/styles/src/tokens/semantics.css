@@ -49,6 +49,10 @@
     --a63-on-media-veil: var(--color-black-10);
     /* On media — the veil over a poster while a control on it is shown. */
     --a63-on-media-veil-strong: var(--color-black-20);
+    /* On media — the tight shadow that lifts a bare mark or a small label drawn straight on a photo or wallpaper, with no backplate. One shadow, so it works both as text-shadow and inside filter: drop-shadow(). It separates the mark from a busy picture; it does not by itself hold 4.5:1 on a bright one, so text that must meet it sits on --a63-on-media-surface or a veil. */
+    --a63-on-media-shadow: 0px 1px 2px rgba(0, 0, 0, 0.5);
+    /* On media — the wider, softer shadow for large type and big marks over a picture (a lock-screen clock, a hero title): it carries over the larger glyph edges the tight shadow leaves bare. One shadow, for text-shadow or filter: drop-shadow(). */
+    --a63-on-media-shadow-strong: 0px 2px 8px rgba(0, 0, 0, 0.4);
     /* Category hues for tags, labels and charts, one per palette hue. `subtle` is a
        14% tint of the hue for chip backgrounds, mixed in oklab so tinted neutrals render
        alike in every engine; `subtle.foreground` is the text on that tint (step 700 or 800

@@ -20529,6 +20529,38 @@
    ]
   },
   {
+   "cssVar": "--a63-on-media-shadow",
+   "layer": "semantic",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "media",
+   "description": "Lifts a bare mark or a small label drawn straight on a photo or wallpaper, with no backplate: `text-shadow-on-media`, or `drop-shadow-on-media` for an icon. It separates the mark from a busy picture but does not by itself make text meet 4.5:1 on a bright one; put that text on --a63-on-media-surface or a veil.",
+   "readOnly": true,
+   "type": "shadow",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "0px 1px 2px rgba(0, 0, 0, 0.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-on-media-shadow-strong",
+   "layer": "semantic",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "media",
+   "description": "The wider shadow for large type and big marks over a picture (a lock-screen clock, a hero title): `text-shadow-on-media-strong` or `drop-shadow-on-media-strong`.",
+   "readOnly": true,
+   "type": "shadow",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "0px 2px 8px rgba(0, 0, 0, 0.4)"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-on-media-surface",
    "layer": "semantic",
    "tier": "public",

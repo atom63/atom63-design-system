@@ -138,6 +138,16 @@
                 "$type": "color",
                 "$value": "{color.black.20}",
                 "$description": "On media — the veil over a poster while a control on it is shown."
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": [{"color": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.5}, "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 2, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}],
+                "$description": "On media — the tight shadow that lifts a bare mark or a small label drawn straight on a photo or wallpaper, with no backplate. One shadow, so it works both as text-shadow and inside filter: drop-shadow(). It separates the mark from a busy picture; it does not by itself hold 4.5:1 on a bright one, so text that must meet it sits on --a63-on-media-surface or a veil."
+              },
+              "shadow-strong": {
+                "$type": "shadow",
+                "$value": [{"color": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4}, "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 8, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}],
+                "$description": "On media — the wider, softer shadow for large type and big marks over a picture (a lock-screen clock, a hero title): it carries over the larger glyph edges the tight shadow leaves bare. One shadow, for text-shadow or filter: drop-shadow()."
               }
             },
             "category": {
