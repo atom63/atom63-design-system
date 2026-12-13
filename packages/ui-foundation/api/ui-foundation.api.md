@@ -2485,7 +2485,7 @@ export const crossRendererContracts: readonly [{
     readonly reactRenderer: "Toaster";
     readonly intent: "Announce transient feedback without interrupting the current task.";
     readonly requiredStates: readonly ["visible", "dismissing", "reduced-motion"];
-    readonly sharedOutcomes: readonly ["message-is-announced", "focus-is-not-trapped", "dismissal-respects-motion-preference"];
+    readonly sharedOutcomes: readonly ["message-is-announced", "focus-is-not-trapped", "dismissal-respects-motion-preference", "dismissal-is-reported"];
     readonly accessibilityOutcomes: readonly ["announces-message", "does-not-trap-focus"];
     readonly motion: {
         readonly kind: "toast-enter-exit";
