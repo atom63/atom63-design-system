@@ -1713,6 +1713,16 @@
                     }
                   }
                 }
+              },
+              "border": {
+                "width": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$description": "Aqua surfaces draw their edge with the gel drop shadow alone (one-boundary): no border."
+                }
               }
             },
             "menu": {

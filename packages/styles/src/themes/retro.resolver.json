@@ -905,7 +905,56 @@
             "surface": {
               "shadow": {
                 "$type": "shadow",
-                "$value": "{retro.bevel.drop.soft}",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [1, 1, 1],
+                      "alpha": 0.55
+                    },
+                    "offsetX": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.22
+                    },
+                    "offsetX": {
+                      "value": -1,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": -1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
                 "$extensions": {
                   "io.atom63.derive": {
                     "list": [
@@ -972,13 +1021,11 @@
                             }
                           }
                         }
-                      },
-                      {
-                        "ref": "retro.bevel.drop.soft"
                       }
                     ]
                   }
-                }
+                },
+                "$description": "The bevel's inner light and shade. The 2px outset border is the surface's one edge (one-boundary), so no outer drop shadow."
               },
               "border": {
                 "style": {
