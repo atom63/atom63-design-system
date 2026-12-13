@@ -195,22 +195,449 @@
           "file": "packages/styles/src/recipe-cells/chat-composer.browser.test.ts",
           "name": "ChatComposer golden cells match Chromium"
         }
+      },
+      "transitions": {
+        "file": "packages/ui-react/src/conformance/run.tsx",
+        "name": "component transitions (packages/design)"
       }
     },
     "rune": {
-      "description": "Rune (native GPU Rust) in atom63/atom63-rust: reads only the source and proves it complete and renderer-independent. Its checks run in that repository, so each result is recorded here with the cells file it passed against; a later change to the cells makes the record stale.",
+      "description": "Rune (native GPU Rust) in atom63/atom63-rust: reads only the source and proves it complete and renderer-independent. Its checks run in that repository, so each result is recorded here with the file it passed against (a component's cells, or the transition cases); a later change to that file makes the record stale.",
       "role": "conformance",
       "required": false,
       "repository": "atom63/atom63-rust",
       "cells": {
+        "accordion": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "7d3e53a0bed83d18420f7054f7de89106da25f2c416c9ab85e8bbd628c959301",
+            "values": 1310
+          }
+        },
+        "alert": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "884e6d431233abae4b9ecd265dd922ca760d3f19210921feba6f524cc1a639c9",
+            "values": 1040
+          }
+        },
+        "alert-dialog": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "1ac4ee2c0aa8e4957233c04537b79eb8821fcbfbc14fd5b8c289a5709971eb00",
+            "values": 10140
+          }
+        },
+        "amount": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "1289a1a086f30abe7a5dbe896b54ba8e458958ed0f795f5a7c00a26b718769a4",
+            "values": 270
+          }
+        },
+        "app-view": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "11937833c4abb49878b87b17e26793830bfb8e6aa90af73ed7cb7e7c895db14e",
+            "values": 2220
+          }
+        },
+        "avatar": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "999ec5aadecb713e7613e6cba7da7559081700dd493d46e1aa2ecb3b46a73418",
+            "values": 12030
+          }
+        },
+        "badge": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "867ab7a9cdc38eb51483207d9a4edcf0e40e7d411455a9bc63540449397a1879",
+            "values": 21940
+          }
+        },
+        "breadcrumb": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "e1fbc221be231f606d7e2358e4dff3d697589a39f720892c67a29d450492c8a0",
+            "values": 610
+          }
+        },
         "button": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "359855c",
-            "cellsSha256": "f3f8dc631be6356cf0e6f311fac9bcbc7e2245c44230dd6c6ca9ad268a1a23cd",
-            "values": 22770
+            "commit": "47b0e0a",
+            "cellsSha256": "d62948c10d86467741c596c459d6a23089bb40c4ea66ff8dc373efd271b6024b",
+            "values": 31140
           }
+        },
+        "calendar": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "1ebc443b8c42001840533635635f70134c2c888712e5b892b5561b2affd5c1fd",
+            "values": 3060
+          }
+        },
+        "card": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "1bbd8a5af289e1eb3cad631dfaf3860b134603a262eaba1c2aab9dc0e7b19429",
+            "values": 26670
+          }
+        },
+        "carousel": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "b3308f10b96c08e4efcf3c7e814d52281d15894c8a44c1c16c991cc5b6fb8502",
+            "values": 16880
+          }
+        },
+        "chat-composer": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "4c664d4f0e6558bf849b34c1bc1fe86d0f4ba8495ade81ac6b7990873c6e52e0",
+            "values": 1300
+          }
+        },
+        "chat-conversation": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "fc21c151cd6fae1f9dd77f1e90caafbf9df7509af3ef2a3f233ffae5d4032322",
+            "values": 200
+          }
+        },
+        "chat-message": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "77511301092a09963850dcdecac6c2ef182a5034b65dcdb89b7aaa7da9e04f34",
+            "values": 1530
+          }
+        },
+        "chat-steps": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "5364bfc7287fc48e21b02217e457a94dce0d1ccd2fd514a65b8f37d154a58f5f",
+            "values": 3150
+          }
+        },
+        "chat-suggestions": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "28551709b93ca9830c9a42a8427b51349400d1b4011bcc488ed96a091f2791ac",
+            "values": 40
+          }
+        },
+        "chat-typing-indicator": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "511b9f053cefcac02c3b177e2dea88ad3128936a7b2f5e6da78d214d7cc7c59d",
+            "values": 80
+          }
+        },
+        "collapsible": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "278f85f8faabfa8b8dfff259cc3af461c73efa61b88a8d18d7fc66f2b62c987b",
+            "values": 180
+          }
+        },
+        "destination-link": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "65ff401299c445ab66ea21fe6b52dbaf89cea612ca19bb1fbe1fad231516f7f7",
+            "values": 330
+          }
+        },
+        "dialog": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "f330670cf0b934a3e364f68d90ef494e4b0da7acaedac87e4475c55c89030dbc",
+            "values": 8920
+          }
+        },
+        "dropdown-menu": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "b18d88139ec1bc759d88f058793625879b27a2590fa9d684a52c508a6f96f28d",
+            "values": 6980
+          }
+        },
+        "empty": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "cced45254ef7d79c45b8125275ef62005424fcc7e24080372d9b7f0dc955a751",
+            "values": 2250
+          }
+        },
+        "field": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "d83c45d3c80d806e14ecdb812a6cc307d26d8384572c432455c286d749633f83",
+            "values": 1840
+          }
+        },
+        "input": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "06295c7da3c82a672c2c1ec5a432ef10b10672932aa673961858ef08669c312e",
+            "values": 5430
+          }
+        },
+        "item": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "c2d1ac6b36f1ff6ee4cfdce00babb1c4477ac94b2acfbac4193bf69efd3fff27",
+            "values": 18210
+          }
+        },
+        "kbd": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "736b36263d70472f2444b66122c177a6f3a68c05a23b3884ec84fe3af60be1a6",
+            "values": 320
+          }
+        },
+        "label": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "1e26ccb55780e02bf3d8c5c9580bc4672487b05947642f9f61755bcca08cf03a",
+            "values": 200
+          }
+        },
+        "load-more-trigger": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "6989230dbb03c3a88880afd6d1ef9b196284914b3a2e49a83595622216f78180",
+            "values": 1860
+          }
+        },
+        "message": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "3b3c59b87bddba3087df5bd283018169d0e4233472c192728ce9166d5877dafc",
+            "values": 1600
+          }
+        },
+        "page-title": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "38ff046d6a9c946fd375c02e6e6bc6cd4fd65da9009969d5547ee92efe7d4700",
+            "values": 660
+          }
+        },
+        "progress": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "eeb3381d31c97e30413dd78435676e82b36739c9b3be5865da569114b80ea362",
+            "values": 1550
+          }
+        },
+        "property-row": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "d89f414bbc32c030223ff99444dd722eb44494ac02dece0afcd283c528c00f66",
+            "values": 640
+          }
+        },
+        "radio": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "ce848fdec53ddaad00f33cafc7603212aa01e17592a7f193c80914238d3ee458",
+            "values": 1400
+          }
+        },
+        "scroll-area": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "4ba97a6974733cda76ccbfd7ab9298f9c216760105fd92bee33c241f32b8417e",
+            "values": 390
+          }
+        },
+        "segmented-control": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "42e5304fa994d20c5f15068d392a786df270b78c3126ef96986d105a8d819d77",
+            "values": 6700
+          }
+        },
+        "select": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "6ad0a5c994d42d97c6505d74811e0e5e4b95a91c258747db6ba0a248385bc06a",
+            "values": 16960
+          }
+        },
+        "skeleton": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "dbda21cec229fa478c4c99875df25fbf6553c4846fc2de4207ed8d094ec5260c",
+            "values": 180
+          }
+        },
+        "slider": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "91f248b73fe451d3dc5f96b2e48c582d45207064d1ee964ffdf652fdcbe789d4",
+            "values": 880
+          }
+        },
+        "steps": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "955d3b229a06b7c475ff45583a73e22e523697f73197aa46d99fb14aef72c00f",
+            "values": 960
+          }
+        },
+        "switch": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "3cccc1ef1cf10022082f886ad1d361276aefe1f60592a2f699ae08652bfd6147",
+            "values": 2840
+          }
+        },
+        "tab-bar": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "26c32e38a029a661d9c92df0d838c1081d93a6a679174a7713c1f6cca4c4d08b",
+            "values": 920
+          }
+        },
+        "tabs": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "c0f7ea1226bad5c1e528a42b420552f7aed7e31fa20ab6b73b69faefafe47875",
+            "values": 8490
+          }
+        },
+        "textarea": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "ecfb77a0f0f38735763121fbf745ed81107ebea2aa7a7caa7a18872414d4617b",
+            "values": 4410
+          }
+        },
+        "toaster": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "862f315e14441183b269f521a0edf23afbb2cc9d1ace14dfae5840fbb9fd6700",
+            "values": 3500
+          }
+        },
+        "toggle": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "72670510d1f3107176c8a4df23857c0563118fa2f0d8e64a040d868363f0d6c8",
+            "values": 5580
+          }
+        },
+        "toggle-group": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "47b0e0a",
+            "cellsSha256": "cb1f94ba62d8c3cab970db0877735b6d802abe37794a45f34753a7d01839771f",
+            "values": 4990
+          }
+        }
+      },
+      "transitions": {
+        "file": "crates/atom63-behavior/tests/transitions.rs",
+        "name": "every_transition_case_passes",
+        "passed": {
+          "commit": "47b0e0a",
+          "transitionsSha256": "9dda8f93a3b83ce853fedea1640126ebbf4e4572916e051127adc96ffd37cc91",
+          "cases": 112
         }
       }
     }

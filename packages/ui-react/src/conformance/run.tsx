@@ -42,45 +42,49 @@ export function runTransitions(
 ): void {
   const components = [...new Set(cases.map(c => c.component))].filter(include)
 
-  describe(`component transitions (packages/design), ${where}`, () => {
-    it('has a React fixture for every component whose spec writes transitions', () => {
-      expect(components.filter(name => !fixtures[name])).toEqual([])
-    })
+  // renderers.json names this block as the web's transitions check.
+  describe('component transitions (packages/design)', () =>
+    describe(where, () => {
+      it('has a React fixture for every component whose spec writes transitions', () => {
+        expect(components.filter(name => !fixtures[name])).toEqual([])
+      })
 
-    for (const c of cases) {
-      const fixture = fixtures[c.component]
-      if (!fixture || !include(c.component)) continue
-      const input = JSON.stringify(c.on)
-      const expected = c.expect
-      if (c.blocked || !expected)
-        it(`${c.id}: ${input} does nothing while "${c.state}"`, async () => {
-          const user = userEvent.setup({ pointerEventsCheck: 0 })
-          const rendered = await fixture(c.state, user)
-          await fire(user, rendered, c.on)
-          expect(rendered.state()).toBe(c.state)
-          for (const spy of spies(rendered)) expect(spy).not.toHaveBeenCalled()
-        })
-      else
-        it(`${c.id}: ${input} from "${c.state}"`, async () => {
-          const user = userEvent.setup({ pointerEventsCheck: 0 })
-          const rendered = await fixture(c.state, user)
-          const before = rendered.focused?.()
-          await fire(user, rendered, c.on)
-          expect(rendered.state()).toBe(expected.state)
-          if (expected.emits)
-            expect(rendered.channels?.[expected.emits] ?? rendered.emitted).toHaveBeenCalledTimes(1)
-          else for (const spy of spies(rendered)) expect(spy).not.toHaveBeenCalled()
-          // A popup can move focus a frame or two after it opens; wait for it, within the timeout.
-          const focus = expected.focus
-          await vi.waitFor(() => {
-            if (focus === 'origin') focusIs(rendered.origin?.())
-            if (focus === 'stays')
-              focusIs('part' in c.on && c.on.part ? rendered.part(c.on.part) : before)
-            if (focus === 'first-focusable')
-              expect(rendered.container?.().contains(document.activeElement)).toBe(true)
-            if (typeof focus === 'object' && focus) focusIs(rendered.part(focus.part))
+      for (const c of cases) {
+        const fixture = fixtures[c.component]
+        if (!fixture || !include(c.component)) continue
+        const input = JSON.stringify(c.on)
+        const expected = c.expect
+        if (c.blocked || !expected)
+          it(`${c.id}: ${input} does nothing while "${c.state}"`, async () => {
+            const user = userEvent.setup({ pointerEventsCheck: 0 })
+            const rendered = await fixture(c.state, user)
+            await fire(user, rendered, c.on)
+            expect(rendered.state()).toBe(c.state)
+            for (const spy of spies(rendered)) expect(spy).not.toHaveBeenCalled()
           })
-        })
-    }
-  })
+        else
+          it(`${c.id}: ${input} from "${c.state}"`, async () => {
+            const user = userEvent.setup({ pointerEventsCheck: 0 })
+            const rendered = await fixture(c.state, user)
+            const before = rendered.focused?.()
+            await fire(user, rendered, c.on)
+            expect(rendered.state()).toBe(expected.state)
+            if (expected.emits)
+              expect(rendered.channels?.[expected.emits] ?? rendered.emitted).toHaveBeenCalledTimes(
+                1
+              )
+            else for (const spy of spies(rendered)) expect(spy).not.toHaveBeenCalled()
+            // A popup can move focus a frame or two after it opens; wait for it, within the timeout.
+            const focus = expected.focus
+            await vi.waitFor(() => {
+              if (focus === 'origin') focusIs(rendered.origin?.())
+              if (focus === 'stays')
+                focusIs('part' in c.on && c.on.part ? rendered.part(c.on.part) : before)
+              if (focus === 'first-focusable')
+                expect(rendered.container?.().contains(document.activeElement)).toBe(true)
+              if (typeof focus === 'object' && focus) focusIs(rendered.part(focus.part))
+            })
+          })
+      }
+    }))
 }

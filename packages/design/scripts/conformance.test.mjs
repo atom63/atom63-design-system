@@ -72,3 +72,17 @@ test('a composed component is held to the golden cells of the one it composes', 
   assert.equal(react.cells.composes, 'input')
   assert.match(react.cells.check, /input\.browser\.test\.ts/)
 })
+
+test('every renderer proves the transitions; a record made against other cases is stale', () => {
+  const matrix = conformanceMatrix()
+  assert.equal(matrix.components.toaster.react.transitions.status, 'checked')
+  assert.equal(matrix.components.toaster.rune.transitions.status, 'passed')
+  assert.equal(matrix.components.badge.react.transitions, undefined)
+  const stale = matrixWith(
+    renderers => (renderers.rune.transitions.passed.transitionsSha256 = '0'.repeat(64))
+  )
+  assert.equal(stale.components.dialog.rune.transitions.status, 'stale')
+  assert.deepEqual(conformanceProblems(stale), [])
+  const broken = matrixWith(renderers => (renderers.react.transitions.name = 'no such block'))
+  assert.ok(conformanceProblems(broken).some(p => p.includes('transitions check')))
+})
