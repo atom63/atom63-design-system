@@ -937,7 +937,8 @@ export const crossRendererContracts = [
     "sharedOutcomes": [
       "message-is-announced",
       "focus-is-not-trapped",
-      "dismissal-respects-motion-preference"
+      "dismissal-respects-motion-preference",
+      "dismissal-is-reported"
     ],
     "accessibilityOutcomes": [
       "announces-message",

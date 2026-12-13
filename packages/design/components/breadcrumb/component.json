@@ -62,9 +62,34 @@
   },
   "behavior": {
     "navigate": {
-      "description": "It is a navigation landmark whose links lead up the hierarchy and whose last level names the current page.",
+      "description": "It is a navigation landmark whose links lead up the hierarchy and whose last level names the current page. A press, or Enter on a focused link, follows the link; the current page is not a link, so a press on it does nothing.",
       "states": ["rest", "hover", "focus-visible", "current"],
-      "outcomes": ["is-a-labelled-landmark", "marks-the-current-page", "names-collapsed-levels"]
+      "outcomes": ["is-a-labelled-landmark", "marks-the-current-page", "names-collapsed-levels"],
+      "transitions": [
+        {
+          "on": {
+            "press": "link"
+          },
+          "from": ["rest"],
+          "emits": "action"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "link"
+          },
+          "from": ["rest"],
+          "emits": "action",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "page"
+          },
+          "from": ["current"],
+          "focus": "stays"
+        }
+      ]
     }
   },
   "outcomes": {
@@ -106,8 +131,12 @@
     "link-feedback": {
       "description": "A link eases its text colour as a pointer comes onto it and leaves.",
       "states": ["hover"],
-      "duration": { "ref": "a63.motion.control.feedback.duration" },
-      "easing": { "ref": "a63.control.feedback.ease" },
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
       "direction": "none",
       "reducedMotion": "static"
     }

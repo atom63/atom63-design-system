@@ -1412,7 +1412,8 @@
           "focus-is-not-trapped": "tested",
           "dismissal-respects-motion-preference": "tested",
           "announces-message": "tested",
-          "does-not-trap-focus": "tested"
+          "does-not-trap-focus": "tested",
+          "dismissal-is-reported": "tested"
         }
       },
       "rune": {
@@ -1426,7 +1427,8 @@
           "focus-is-not-trapped": "untested",
           "dismissal-respects-motion-preference": "untested",
           "announces-message": "untested",
-          "does-not-trap-focus": "untested"
+          "does-not-trap-focus": "untested",
+          "dismissal-is-reported": "untested"
         }
       }
     },

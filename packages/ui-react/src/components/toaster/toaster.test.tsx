@@ -1,4 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import * as React from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
@@ -186,5 +187,35 @@ describe('Toaster', () => {
       toast.dismiss('status-error')
       toast.dismiss('status-success')
     })
+  })
+
+  it('reports a dismissal and an action, then dismisses the toast', async () => {
+    const user = userEvent.setup()
+    const dismissed = vi.fn()
+    const cancelled = vi.fn()
+    const acted = vi.fn()
+    render(<Toaster closeButton />)
+    act(() => {
+      toast('Draft saved', { id: 'close', onDismiss: dismissed })
+      toast('Draft deleted', { id: 'act', action: { label: 'Undo', onClick: acted } })
+      toast('Discard changes?', { id: 'cancel', cancel: { label: 'Keep', onClick: cancelled } })
+    })
+    const removed = (text: string) =>
+      screen.queryByText(text)?.closest('[data-sonner-toast]')?.getAttribute('data-removed')
+
+    await user.click(await screen.findByRole('button', { name: 'Undo' }))
+    expect(acted).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(removed('Draft deleted') ?? 'true').toBe('true'))
+
+    await user.click(await screen.findByRole('button', { name: 'Keep' }))
+    expect(cancelled).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(removed('Discard changes?') ?? 'true').toBe('true'))
+
+    const close = (await screen.findByText('Draft saved'))
+      .closest('[data-sonner-toast]')
+      ?.querySelector<HTMLElement>('[data-close-button]')
+    expect(close).toBeTruthy()
+    if (close) await user.click(close)
+    expect(dismissed).toHaveBeenCalledTimes(1)
   })
 })

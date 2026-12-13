@@ -27,6 +27,13 @@ if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
   })) as unknown as typeof window.matchMedia
 }
 
+// jsdom lacks pointer capture; Sonner captures the pointer when a toast is pressed (to swipe it).
+if (typeof Element !== 'undefined' && typeof Element.prototype.setPointerCapture !== 'function') {
+  Element.prototype.setPointerCapture = () => {}
+  Element.prototype.releasePointerCapture = () => {}
+  Element.prototype.hasPointerCapture = () => false
+}
+
 declare module 'vitest' {
   // Vitest 5 gives Assertion two type parameters, so the augmentation that
   // jest-dom ships no longer merges; extend Matchers instead. T must match
