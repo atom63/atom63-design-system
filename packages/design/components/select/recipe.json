@@ -219,6 +219,52 @@
       }
     },
     {
+      "description": "An option: a row at least the sm control height (the row floor where that is taller, 44px on a coarse pointer), its check in a 16px column, the menu item gap between check and text, and 16px after the text.",
+      "part": "item",
+      "when": {},
+      "slots": {
+        "indicator-column": {
+          "dim": [1, "rem"]
+        }
+      },
+      "properties": {
+        "min-height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        },
+        "gap": {
+          "var": "--a63-menu-item-gap",
+          "fallback": {
+            "var": "--a63-space-2"
+          }
+        },
+        "padding-inline-end": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
       "description": "An option’s check: 14px, in the menu’s selected-indicator colour (the primary action by default).",
       "part": "item-indicator",
       "when": {},

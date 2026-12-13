@@ -42,7 +42,7 @@ async function draw(id: string): Promise<Drawn> {
   root.append(toast)
   host.replaceChildren(root)
   return {
-    elements: { root, toast, icon, description, cancel, 'close-button': close, action },
+    elements: { root, toast, icon, message: title, description, cancel, 'close-button': close, action },
     probes: { toast: probe },
   }
 }

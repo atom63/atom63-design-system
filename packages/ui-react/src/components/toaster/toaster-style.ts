@@ -15,6 +15,10 @@ export const toastRecipeStyle = {
     borderWidth: 'var(--a63-overlay-border-width)',
     boxShadow: 'var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow)',
     fontFamily: 'var(--a63-font-app, var(--font-family-sans))',
+    fontSize: 'var(--a63-type-subhead-font-size)',
+    gap: 'var(--a63-spacing-item)',
+    paddingBlock: 'var(--a63-space-4)',
+    paddingInline: 'var(--a63-space-4)',
   },
   inverse: {
     fontFamily: 'var(--a63-font-app, var(--font-family-sans))',
