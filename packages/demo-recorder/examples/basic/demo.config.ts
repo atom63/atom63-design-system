@@ -34,14 +34,17 @@ export default defineConfig({
         await page.mouse.move(0, 0)
       },
       async run(d: Director) {
+        d.caption('Type a word')
         await d.hold(500)
         const word = d.page.locator('#word')
         await d.focus(word, 1.8) // cause: push in on the field
         await d.type(word, 'loop', 140)
         await d.frame(['canvas', { at: 'aside', axis: 'x' }]) // effect: control and picture in one shot
         await d.hold(600)
+        d.caption('Drag the rings', 'rings  6 → 20')
         await d.drag(d.slider('Rings'), [1, 0.15, 0.8], { msPerStop: 900 }) // the structural axis, end to end
         await d.hold(500)
+        d.caption('Play it')
         await d.click(d.page.getByRole('button', { name: 'Play' }))
         d.wide()
         await d.hold(2500) // end on motion
@@ -49,7 +52,7 @@ export default defineConfig({
       styles: {
         async spec(d: Director) {
           d.caption('Rings', 'one word · drawn round and round')
-          await d.hold(900)
+          await d.hold(2500) // long enough to read the card
           d.caption('More rings', 'rings  6 → 20')
           const rings = d.slider('Rings')
           await d.focus(rings, 2.2)
@@ -104,6 +107,11 @@ export default defineConfig({
       panel: { width: 480, height: 360 },
       before: { setup: version('expand', 'before') },
       after: { setup: version('expand', 'after') },
+      captions: {
+        before: 'Before: the card jumps open',
+        after: 'After: it eases open',
+        end: { title: 'Same click', detail: 'height  eased' },
+      },
       async run(d: Director) {
         await d.hold(300)
         const details = d.page.getByRole('button', { name: 'Details' })

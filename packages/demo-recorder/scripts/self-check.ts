@@ -3,6 +3,8 @@ import { verifyMotion } from '../src/verify.ts'
 import { DEFAULT_MOTION, EASE_OUT } from '../src/motion.ts'
 import { filterFileOption } from '../src/ffmpeg.ts'
 import { revealDelta, revealMargin, wheelMoved } from '../src/reveal.ts'
+import { bandHeight, captionWarnings, readingSeconds, toSrt } from '../src/captions.ts'
+import { comparisonCues } from '../src/compare.ts'
 
 const failures = verifyMotion({
   motion: DEFAULT_MOTION,
@@ -31,10 +33,50 @@ if (revealDelta({ y: -300, height: 36 }, 900) !== -240)
 if (wheelMoved({ y: 430 }, { y: 430.4 }))
   failures.push('wheelMoved read sub-pixel noise as a scroll')
 if (!wheelMoved({ y: 430 }, { y: 390 })) failures.push('wheelMoved missed a 40px scroll')
+// Captions: reading time, the too-short warning, the SRT sidecar, the band and a comparison's phases.
+if (readingSeconds('Undo') !== 1.5) failures.push('readingSeconds dropped the 1.5 s floor')
+if (Math.abs(readingSeconds('a'.repeat(45)) - 3) > 0.01)
+  failures.push('readingSeconds no longer reads 15 characters a second')
+if (Math.abs(readingSeconds('文字和按钮居中对齐了') - 10 / 6) > 0.01)
+  failures.push('readingSeconds no longer reads 6 Chinese characters a second')
+if (captionWarnings([{ start: 0, end: 1, title: 'One-line toasts sit 2px high' }]).length !== 1)
+  failures.push('captionWarnings missed a card shown for 1 s')
+if (captionWarnings([{ start: 0, end: 2, title: 'Short' }]).length)
+  failures.push('captionWarnings flagged a card with time to spare')
+if (
+  toSrt([
+    { start: 0, end: 2.5, title: 'Before' },
+    { start: 2.5, end: 61.25, title: 'After', detail: 'flex-wrap: wrap' },
+  ]) !==
+  '1\n00:00:00,000 --> 00:00:02,500\nBefore\n\n2\n00:00:02,500 --> 00:01:01,250\nAfter\nflex-wrap: wrap\n'
+)
+  failures.push('toSrt wrote a malformed SRT')
+if (bandHeight(900) !== 108 || bandHeight(600) !== 88)
+  failures.push('bandHeight is no longer 12 % of the page, 88 px at least')
+const timing = { sequential: true, beforeStart: 1.2, beforeEnd: 6, settled: 11, total: 12.8 }
+const cues = comparisonCues(
+  { intro: 'Intro', after: { title: 'After', detail: 'd' }, end: 'End' },
+  timing
+)
+if (
+  JSON.stringify(cues.map(cue => [cue.title, cue.start, cue.end])) !==
+  JSON.stringify([
+    ['Intro', 0, 6],
+    ['After', 6, 11],
+    ['End', 11, 12.8],
+  ])
+)
+  failures.push('comparisonCues placed the phases wrong (each card lasts until the next one given)')
+try {
+  comparisonCues({ before: 'Before' }, { ...timing, sequential: false })
+  failures.push('comparisonCues allowed a before card without the spotlight')
+} catch {
+  // expected: before / after cards need mode: 'sequential'
+}
 if (failures.length) {
   console.error(failures.map(f => `✗ ${f}`).join('\n'))
   process.exit(1)
 }
 console.log(
-  `✓ motion: ${DEFAULT_MOTION.ease.id}, ${DEFAULT_MOTION.seconds} s; legs point to point; zoom and pan in step; ffmpeg camera matches; reveal margin and stop`
+  `✓ motion: ${DEFAULT_MOTION.ease.id}, ${DEFAULT_MOTION.seconds} s; legs point to point; zoom and pan in step; ffmpeg camera matches; reveal margin and stop; caption reading time, SRT, band and comparison phases`
 )

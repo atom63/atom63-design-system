@@ -82,6 +82,26 @@ A scene that throws is skipped, leaves `demos/<scene>.failed.png`, and makes the
    a transition). The last frame becomes the cover JPEG.
 7. **Real product, real content.** Record the actual app in its own theme with its own sample content; no
    mock screens, no CSS zoom on the page.
+8. **A caption card per beat, so it reads with the sound off.** One short line that says what the beat shows
+   (see "Caption cards" below). The words go out under the project owner's name: they write them or approve
+   them; the recorder only places and times them.
+
+### Caption cards
+
+`d.caption(title, detail?)` starts a card; it stays until the next `caption()`, `caption()` with no title, or
+the end. A comparison's cards are the scene's `captions` (section 5).
+
+- **Where.** By default in a **band** under the video, in the stage colour (12 % of the page height, 88 CSS px
+  at least), so no UI is covered; the video grows by the band. Its type is sized for a 900 px page and grows
+  with a taller one, never smaller. `captions: { place: 'overlay' }` in
+  `demo.config.ts` draws them as a lower third over the bottom instead (the `spec` style's default). The band
+  takes the context's colour scheme (dark unless set); `captions.theme` overrides it.
+- **Length.** Two lines at most: a longer card is an error, so cut the words. The encode warns, with the
+  seconds to add to the hold, when a card is shown for less time than it takes to read (about 15 characters
+  a second in English, 6 in Chinese, 1.5 s at least). It only warns: the script sets the pace.
+- **SRT.** Every captioned video also gets `<scene>.srt`, the same cards as subtitles. Upload it only with a
+  video that has no cards drawn in (X takes an .srt on the web composer), or viewers with captions on read
+  each line twice. It is also the script for a voiceover later.
 
 ## 4. Spec style (optional)
 
@@ -110,8 +130,8 @@ styles: {
 ```
 
 Rules on top of section 3: 3 to 4 beats, 12 to 18 s; the caption title says what it does and the detail is
-`param  from → to`, the same text as the mark; keep the changed control above the lower fifth (the caption
-covers it); the last beat is motion. Add more styles in `demo.config.ts` (`styles: { vertical: { viewport,
+`param  from → to`, the same text as the mark; keep the changed control above the lower fifth (the spec
+style's captions are a lower third over it); the last beat is motion. Add more styles in `demo.config.ts` (`styles: { vertical: { viewport,
 width } }`), each with its own scripts.
 
 ## 5. Comparison videos (before / after)
@@ -156,6 +176,19 @@ played on a before and an after version of the UI, a headline above and a label 
   lines starting with `+ ` are drawn in the accent colour.
 - **Stage.** `stage: { width, height, theme }` in CSS px, default 1280 × 720, `light`; the video is the style's
   width (1920 final, 960 preview) at the stage's aspect ratio. Use 1200 × 900 for a 4:3 cut.
+- **Captions.** `captions: { intro, before, after, end }`, each a title or `{ title, detail }`, in a band
+  under the stage in its colours. A card starts with its phase and lasts until the next card given: `intro`
+  at the start, `before` when before starts playing, `after` when it has finished, `end` on the two
+  outcomes. `before` and `after` follow the spotlight, so they need `mode: 'sequential'`; `run` can't call
+  `caption()`, since it plays once on each side.
+
+  ```ts
+  captions: {
+    before: 'Before: the card jumps open',
+    after: 'After: it eases open',
+    end: { title: 'Same click', detail: 'height  eased' },
+  },
+  ```
 - **Several fixes in one video.** One comparison per scene, then join them as chapters:
   `demo-recorder --reel share-sheet sort carousel` writes `reel.mp4` in that order.
 
@@ -194,7 +227,7 @@ interpolation, if it has a camera track) to check the app and the videos move al
 | `focus(locator or {x, y}, zoom)` | Camera move to a target. Zoom 1 is the full frame. One standard move. |
 | `frame(parts, { pad, max })` | Camera move that fits the union of some regions, measured live. A part is a selector, or `{ at, axis: 'x' or 'y' }` to count on one axis only (a full-height panel). |
 | `wide()` | Camera back to the full frame. |
-| `caption(title?, detail?)` | Lower-third caption from now until the next one; no title ends it. Rendered by the browser, so any script works. |
+| `caption(title?, detail?)` | Caption card from now until the next one; no title ends it. In a band under the video, or a lower third (`captions.place`). Rendered by the browser, so any script works. Two lines at most. |
 | `mark(locator, label, { guides })` / `unmark()` | Spec marks on a control, and fading them out. |
 
 ### UI adapter

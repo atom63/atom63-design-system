@@ -20,6 +20,8 @@ in the file `demo.config.ts` imports (usually `demo/scenes.ts`).
    plus one full frame mid-drag. Check: control and cursor in shot, the picture visibly changes, no frozen wait,
    each camera move goes straight and settles, the end moves, 12–20 s.
 3. **Final.** `npx demo-recorder <scene>` (no args for all; run a full set in the background).
+   Caption each beat with `d.caption()` (a comparison: the scene's `captions`), one short line; the user
+   writes or approves the words. Fix any "needs … s to read" warning by holding longer or cutting words.
    Spec style only when asked for an annotated / captioned / "what each setting does" cut: add
    `styles.spec` to the scene (SOP section 4) and record with `--style spec`.
    Comparison (before / after, side by side) when asked to show a fix or a tip against the old behaviour:

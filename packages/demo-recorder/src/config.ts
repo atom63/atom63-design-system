@@ -1,4 +1,5 @@
 import type { BrowserContextOptions } from 'playwright'
+import type { CaptionOptions, CaptionPlace } from './captions.ts'
 import type { ComparisonScene } from './compare.ts'
 import type { Scene, UiAdapter } from './director.ts'
 import type { CameraMotion } from './motion.ts'
@@ -17,6 +18,8 @@ export interface StyleConfig {
   width: number
   /** File name for a scene, without the folder. Default `<id>.mp4` for `default`, `<id>.<style>.mp4` otherwise. */
   file?: (sceneId: string) => string
+  /** Where this style's caption cards go, unless the config's `captions.place` says. Default `band`. */
+  captions?: CaptionPlace
 }
 
 export interface DemoConfig {
@@ -36,6 +39,12 @@ export interface DemoConfig {
   context?: BrowserContextOptions
   /** Where the project's controls keep their parts (sliders, selects). See `UiAdapter`. */
   ui?: Partial<UiAdapter>
+  /**
+   * Caption cards: `place` a band under the video (default; the `spec` style uses `overlay`) or a lower third
+   * over it, `theme` the band's colours (default: the context's colour scheme). A comparison's band takes its
+   * stage's colours.
+   */
+  captions?: CaptionOptions
   /** Styles, added to or replacing the built-in `default` and `spec`. */
   styles?: Record<string, StyleConfig>
   /** Output folder. Default `demos` (previews go to `demos/preview`). */
@@ -54,7 +63,7 @@ export const BUILT_IN_STYLES: Record<string, StyleConfig> = {
   // 16:10 workbench demo.
   default: { viewport: { width: 1440, height: 900 }, width: 1920 },
   // Square, one tweak per beat, captions and spec marks. A 1200 px square page still fits most desktop layouts.
-  spec: { viewport: { width: 1200, height: 1200 }, width: 2160 },
+  spec: { viewport: { width: 1200, height: 1200 }, width: 2160, captions: 'overlay' },
 }
 
 /** Type helper for `demo.config.ts`. */

@@ -60,6 +60,8 @@ export const scenes: Scene[] = [{
 - **Slow apps play at true speed.** Render stalls are cut; `hold()` and `animate()` keep their timing.
 - **Before / after.** A comparison scene records one input on two versions of the UI and lays them side by
   side with a headline and labels, played together or one after the other (SOP section 5).
+- **Caption cards.** One line per beat in a band under the video, so it reads with the sound off, plus an
+  `.srt` of the same cards (SOP section 3).
 - **Styles.** The default 16:10 workbench cut, an optional square spec cut with captions and spec marks, or
   your own.
 
