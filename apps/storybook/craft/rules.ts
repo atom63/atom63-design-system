@@ -8,17 +8,23 @@
  *   pointer press on a button does not.
  * - `horizontal-overflow`: resized to a phone-width viewport, the story does
  *   not make the page scroll sideways.
+ * - `one-boundary` and `nested-outline`: a surface draws one edge, and an
+ *   outlined surface does not sit directly inside another (./boundaries.ts).
  *
  * The rules take the pointer and keyboard as a `CraftDriver`, so the unit tests
  * and the story hook drive them through the same real input (Vitest browser
  * `userEvent`).
  */
 
+import { checkBoundaries } from './boundaries'
+
 export const CRAFT_RULES = [
   'disabled-hover',
   'target-size',
   'focus-visible',
   'horizontal-overflow',
+  'one-boundary',
+  'nested-outline',
 ] as const
 export type CraftRule = (typeof CRAFT_RULES)[number]
 
@@ -669,6 +675,9 @@ export async function runCraftChecks(
     await driver.resize(PHONE_VIEWPORT.width, PHONE_VIEWPORT.height)
     violations.push(...checkHorizontalOverflow(document))
     await driver.resize(innerWidth, innerHeight)
+  }
+  if (enabled('one-boundary') || enabled('nested-outline')) {
+    violations.push(...checkBoundaries(document.body).filter(found => enabled(found.rule)))
   }
   return violations
 }
