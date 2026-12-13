@@ -36,6 +36,9 @@ Figma or iOS, the bullets here win.
   at rest and in three states (presets closed, a Select popup open, a toast); each sheet differs from the web page
   by 0.16–0.20% of its chrome pixels (atom63-rust `docs/consumer-page.md`). Gaps it still names: Select's option
   geometry and the toast box are native CSS or Sonner's, with no golden values.
+- **ADR 0010 Phase 6 (2026-12-13, started):** composition policies as data with the strongest check each
+  allows (lint, runtime story checks, the craft rubric); plan and slices in `phase-6-composition-policies.md`.
+  The Figma half landed as #742.
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 
 ## 已确认的前提

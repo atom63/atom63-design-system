@@ -1,0 +1,42 @@
+# Phase 6: composition policies
+
+ADR 0010 leaves one anti-slop mechanism unbuilt: **composition policies**, the rules about how
+components combine in a view ("a view over a policy's budget, such as two primary actions"). Phase 6
+moves them into `packages/design` as data and gives each one the strongest check the evidence allows:
+lint where the source shows it, a runtime check on rendered stories where only the render shows it,
+and the craft rubric on screenshots where only judgement can.
+
+The Figma half of Phase 6 already landed (#742).
+
+## The policies
+
+Each policy names the agent rule it enforces (`rules/agent-rules.json`), its scope, its budget, and
+its check.
+
+| Policy | Agent rule | Scope | Budget | Check today | Check after Phase 6 |
+| --- | --- | --- | --- | --- | --- |
+| `single-primary` | accent-sparingly | view | ≤ 1 `Button variant="primary"` | lint `single-primary` (warning) | the same, budget read from the policy |
+| `accent-cues` | accent-sparingly | view | ≤ 2 accent cues (primary Button, `tone="accent"`, accent link) | none | runtime: count painted accent fills per story |
+| `quiet-secondary` | quiet-secondary-actions | element | a ghost Button carries a `tone` | lint `ghost-needs-tone` (warning) | the same |
+| `one-boundary` | one-boundary | element | a container paints one of border, fill (distinct from its host) or shadow | none (left to review) | runtime: computed styles per container |
+| `no-nested-outlines` | one-boundary | element | no outlined container directly inside another | none | runtime |
+| `hierarchy` | (rubric) | view | rubric `hierarchy` ≥ pass score | craft rubric on screenshots | the same |
+
+## Slices
+
+1. **6a, policies as data.** `packages/design/policies/composition.json` with a schema;
+   `pnpm generate:design` writes the budgets the lint rules read, and `check:generated` keeps them in
+   step. A test fails when a policy names a lint or runtime rule that does not exist.
+2. **6b, runtime boundary checks.** Two rules beside `target-size` and `horizontal-overflow` in
+   `apps/storybook/craft/rules.ts`: `one-boundary` and `nested-outline`, over containers only
+   (controls keep their border, fill and shadow together by design). Existing findings go into
+   `audits/runtime-craft-baseline.json`, which only goes down.
+3. **6c, accent budget.** A runtime count of painted accent fills per story against `accent-cues`.
+4. **6d, consumers.** `atom63 check` reports the same budgets, and the vibe measures read them from
+   the policy instead of their own constants.
+
+## Decided: what counts as a container
+
+YZ chose surfaces only (2026-12-13, `DECISIONS.md`): Card, panel, popover, dialog, sheet, and a
+consumer's own element painted with surface tokens. Controls (Input, Select, Button `outline`) draw
+border, fill and shadow together on purpose, and counting them would bury the signal.
