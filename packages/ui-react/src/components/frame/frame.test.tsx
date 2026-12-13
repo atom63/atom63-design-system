@@ -9,11 +9,11 @@ describe('Frame', () => {
     const el = container.querySelector('.a63-Frame')
     expect(el).not.toBeNull()
     expect(el).toHaveAttribute('data-slot', 'frame')
-    // muted-background preset → tray muted; default border strong.
+    // muted-background preset → tray muted; no ring by default (the fill is the edge).
     expect(el).toHaveAttribute('data-variant', 'muted-background')
     expect(el).toHaveAttribute('data-frame-tray', 'muted')
     expect(el).toHaveAttribute('data-frame-panel', 'background')
-    expect(el).toHaveAttribute('data-frame-border', 'strong')
+    expect(el).toHaveAttribute('data-frame-border', 'off')
   })
 
   it('resolves preset panel surface + honours variant/border props', () => {
@@ -30,20 +30,21 @@ describe('Frame', () => {
 
     const panel = container.querySelector('[data-slot="frame-panel"]')
     expect(panel).not.toBeNull()
-    // muted-card preset → panel surface card; border inherited from Frame.
+    // muted-card preset → panel surface card; the tray's ring is not inherited
+    // (a panel separates from the tray by fill, never by a nested ring).
     expect(panel).toHaveAttribute('data-frame-surface', 'card')
-    expect(panel).toHaveAttribute('data-frame-border', 'subtle')
+    expect(panel).toHaveAttribute('data-frame-border', 'off')
   })
 
   it('lets a panel override surface + border', () => {
     const { container } = render(
       <Frame>
-        <FramePanel border="off" surface="muted" />
+        <FramePanel border="subtle" surface="muted" />
       </Frame>
     )
     const panel = container.querySelector('[data-slot="frame-panel"]')
     expect(panel).toHaveAttribute('data-frame-surface', 'muted')
-    expect(panel).toHaveAttribute('data-frame-border', 'off')
+    expect(panel).toHaveAttribute('data-frame-border', 'subtle')
   })
 
   it('overrides the tray surface independently of the variant', () => {

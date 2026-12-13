@@ -7,8 +7,9 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // wrapping inner "panel" surfaces, with a shared border weight. Prod modeled this with `cva`; here
 // the variant unions live in the foundation and the recipe keys off data-* attributes (badge/button
 // pattern). Chrome is tray (outer) + panel (inner). `variant` is a named tray+panel PRESET; `tray` /
-// `panel` override the preset surface; `border` is Frame-level (inherited by nested panels,
-// per-panel overridable).
+// `panel` override the preset surface; The tray is a well: it draws the one edge, and its panels
+// separate from it by fill, so `border` rings the tray only (default `off`) and a panel takes a ring
+// only from its own `border`.
 
 // Named tray+panel pairs (prod FRAME_PRESETS).
 export const frameVariants = ['muted-background', 'muted-card'] as const
@@ -61,7 +62,7 @@ export interface FrameContract {
 
 export const frameContract = {
   defaultVariant: 'muted-background',
-  defaultBorder: 'strong',
+  defaultBorder: 'off',
   variants: frameVariants,
   trays: frameTrays,
   panelSurfaces: framePanelSurfaces,
