@@ -1,0 +1,568 @@
+// The React fixtures of the transition runner (run.tsx): each renders one component in a state
+// a spec names, and tells the runner how to find its parts and read its state back.
+import { act, render, screen } from '@testing-library/react'
+import type { ReactElement } from 'react'
+import type userEvent from '@testing-library/user-event'
+import { type Mock, vi } from 'vitest'
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '../components/accordion'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogPopup,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '../components/alert-dialog'
+import { Button } from '../components/button'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '../components/carousel'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../components/collapsible'
+import { Input } from '../components/input'
+import { Dialog, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '../components/dialog'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../components/dropdown-menu'
+import { Radio, RadioGroup } from '../components/radio'
+import { SegmentedControl } from '../components/segmented-control'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/select'
+import { Slider } from '../components/slider'
+import { Switch } from '../components/switch'
+import { Tabs, TabsList, TabsPanel, TabsTab } from '../components/tabs'
+import { Textarea } from '../components/textarea'
+import { Toggle } from '../components/toggle'
+import { ToggleGroup, ToggleGroupItem } from '../components/toggle-group'
+
+export type Emit = 'action' | 'open-change' | 'value-change'
+
+/** A spy that stands in for any callback a component reports through. */
+export type Spy = Mock<(...args: unknown[]) => void>
+const spy = (): Spy => vi.fn<(...args: unknown[]) => void>()
+
+/** A component rendered in one state, with a way to find its parts and read its state back. */
+export interface Rendered {
+  /** Reports what the component emits, of every kind `channels` does not take. */
+  emitted: Spy
+  /** Reports one kind of event apart, where one input causes two (an action closes its menu). */
+  channels?: Partial<Record<Emit, Spy>>
+  part: (name: string) => HTMLElement
+  state: () => string
+  /** The control that opened it, where focus returns. */
+  origin?: () => HTMLElement
+  /** The element focus moves into, for `focus: "first-focusable"`. */
+  container?: () => HTMLElement
+  /** Where focus is before the input, for `focus: "stays"`. */
+  focused?: () => HTMLElement
+}
+export type Fixture = (
+  state: string,
+  user: ReturnType<typeof userEvent.setup>
+) => Rendered | Promise<Rendered>
+
+const lookUp =
+  (parts: Record<string, () => HTMLElement>, component: string) =>
+  (name: string): HTMLElement => {
+    const find = parts[name]
+    if (!find) throw new Error(`the ${component} fixture has no part "${name}"`)
+    return find()
+  }
+
+const queryPart = (selector: string): HTMLElement => {
+  const element = document.querySelector<HTMLElement>(selector)
+  if (!element) throw new Error(`nothing matches ${selector}`)
+  return element
+}
+
+/** Lets the component finish what an input started: Base UI menus open a frame after the press. */
+export const settle = (): Promise<void> =>
+  act(() => new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0))))
+
+/** A control with a value of its own (Switch, Toggle): on or off, or disabled while off. */
+const twoValued =
+  (
+    role: 'switch' | 'button',
+    draw: (props: { disabled: boolean; on: boolean; emitted: Spy }) => ReactElement
+  ) =>
+  (state: string): Rendered => {
+    const emitted = spy()
+    render(draw({ disabled: state === 'disabled', on: state === 'on', emitted }))
+    const root = screen.getByRole(role)
+    act(() => root.focus())
+    return {
+      emitted,
+      part: () => root,
+      state: () => {
+        if (state === 'disabled') return 'disabled'
+        return root.getAttribute('aria-checked') === 'true' ||
+          root.getAttribute('aria-pressed') === 'true'
+          ? 'on'
+          : 'off'
+      },
+      focused: () => root,
+    }
+  }
+
+export const fixtures: Record<string, Fixture> = {
+  accordion: state => {
+    const emitted = spy()
+    render(
+      <Accordion defaultValue={state === 'open' ? ['a'] : []} onValueChange={emitted}>
+        <AccordionItem disabled={state === 'disabled'} value="a">
+          <AccordionTrigger>Shipping</AccordionTrigger>
+          <AccordionContent>Ships in two days.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    )
+    const trigger = screen.getByRole('button', { name: 'Shipping' })
+    act(() => trigger.focus())
+    return {
+      emitted,
+      part: lookUp({ trigger: () => trigger }, 'accordion'),
+      state: () => {
+        if (state === 'disabled') return 'disabled'
+        return trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'closed'
+      },
+      focused: () => trigger,
+    }
+  },
+  'alert-dialog': async (state, user) => {
+    const emitted = spy()
+    const actions = spy()
+    render(
+      <AlertDialog onOpenChange={emitted}>
+        <AlertDialogTrigger>Delete file</AlertDialogTrigger>
+        <AlertDialogPopup>
+          <AlertDialogTitle>Delete this file?</AlertDialogTitle>
+          <AlertDialogCancel>Keep</AlertDialogCancel>
+          <AlertDialogAction onClick={actions}>Delete</AlertDialogAction>
+        </AlertDialogPopup>
+      </AlertDialog>
+    )
+    const trigger = screen.getByRole('button', { name: 'Delete file' })
+    if (state === 'open') {
+      await user.click(trigger)
+      emitted.mockClear()
+    }
+    return {
+      emitted,
+      channels: { action: actions },
+      part: lookUp(
+        {
+          trigger: () => trigger,
+          cancel: () => screen.getByRole('button', { name: 'Keep' }),
+          action: () => screen.getByRole('button', { name: 'Delete' }),
+          backdrop: () => queryPart('[data-slot="alert-dialog-backdrop"]'),
+        },
+        'alert dialog'
+      ),
+      state: () => (screen.queryByRole('alertdialog') ? 'open' : 'closed'),
+      origin: () => trigger,
+      container: () => screen.getByRole('alertdialog'),
+    }
+  },
+  button: state => {
+    const emitted = spy()
+    render(
+      <Button disabled={state === 'disabled'} loading={state === 'loading'} onClick={emitted}>
+        Save
+      </Button>
+    )
+    const root = screen.getByRole('button')
+    act(() => root.focus())
+    return {
+      emitted,
+      part: () => root,
+      state: () => (root.hasAttribute('data-loading') ? 'loading' : state),
+      focused: () => root,
+    }
+  },
+  dialog: async (state, user) => {
+    const emitted = spy()
+    render(
+      <Dialog onOpenChange={emitted}>
+        <DialogTrigger>Open settings</DialogTrigger>
+        <DialogPopup>
+          <DialogTitle>Settings</DialogTitle>
+          <DialogClose>Done</DialogClose>
+        </DialogPopup>
+      </Dialog>
+    )
+    const trigger = screen.getByRole('button', { name: 'Open settings' })
+    if (state === 'open') {
+      await user.click(trigger)
+      emitted.mockClear()
+    }
+    const parts: Record<string, () => HTMLElement> = {
+      trigger: () => trigger,
+      close: () => screen.getByRole('button', { name: 'Done' }),
+      backdrop: () => {
+        const backdrop = document.querySelector<HTMLElement>('.a63-Dialog-backdrop')
+        if (!backdrop) throw new Error('the dialog has no backdrop')
+        return backdrop
+      },
+    }
+    return {
+      emitted,
+      part: name => {
+        const find = parts[name]
+        if (!find) throw new Error(`the dialog fixture has no part "${name}"`)
+        return find()
+      },
+      state: () => (screen.queryByRole('dialog') ? 'open' : 'closed'),
+      origin: () => trigger,
+      container: () => screen.getByRole('dialog'),
+    }
+  },
+}
+
+fixtures.switch = twoValued('switch', ({ disabled, on, emitted }) => (
+  <Switch aria-label="Wi-Fi" defaultChecked={on} disabled={disabled} onCheckedChange={emitted} />
+))
+fixtures.toggle = twoValued('button', ({ disabled, on, emitted }) => (
+  <Toggle aria-label="Bold" defaultPressed={on} disabled={disabled} onPressedChange={emitted}>
+    B
+  </Toggle>
+))
+fixtures.tabs = state => {
+  const emitted = spy()
+  render(
+    <Tabs defaultValue="general" onValueChange={emitted}>
+      <TabsList>
+        <TabsTab value="general">General</TabsTab>
+        <TabsTab disabled={state === 'disabled'} value="privacy">
+          Privacy
+        </TabsTab>
+      </TabsList>
+      <TabsPanel value="general">General settings</TabsPanel>
+      <TabsPanel value="privacy">Privacy settings</TabsPanel>
+    </Tabs>
+  )
+  const first = screen.getByRole('tab', { name: 'General' })
+  const tab = screen.getByRole('tab', { name: 'Privacy' })
+  return {
+    emitted,
+    // The tab the input aims at is the unselected one; the list takes focus on the selected one.
+    part: lookUp({ tab: () => tab, list: () => first }, 'tabs'),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return tab.getAttribute('aria-selected') === 'true' ? 'selected' : 'rest'
+    },
+  }
+}
+
+/**
+ * A single-choice group (Radio, SegmentedControl) of two options. The input aims at the second;
+ * the group's arrow key starts on the first, where focus enters the group.
+ */
+const singleChoice =
+  (
+    [base, on]: [string, string],
+    names: { option: string; group: string },
+    draw: (props: { disabled: boolean; value: string; emitted: Spy }) => ReactElement
+  ) =>
+  (state: string): Rendered => {
+    const emitted = spy()
+    render(draw({ disabled: state === 'disabled', value: state === on ? 'b' : 'a', emitted }))
+    const [first, second] = screen.getAllByRole('radio')
+    if (!first || !second) throw new Error('the group renders fewer than two options')
+    return {
+      emitted,
+      part: lookUp({ [names.option]: () => second, [names.group]: () => first }, 'single-choice'),
+      state: () => {
+        if (state === 'disabled') return 'disabled'
+        return second.getAttribute('aria-checked') === 'true' ? on : base
+      },
+    }
+  }
+
+fixtures.radio = singleChoice(
+  ['unchecked', 'checked'],
+  { option: 'root', group: 'group' },
+  ({ disabled, value, emitted }) => (
+    <RadioGroup aria-label="Size" defaultValue={value} onValueChange={emitted}>
+      <Radio aria-label="Small" value="a" />
+      <Radio aria-label="Large" disabled={disabled} value="b" />
+    </RadioGroup>
+  )
+)
+fixtures['segmented-control'] = singleChoice(
+  ['rest', 'selected'],
+  { option: 'item', group: 'root' },
+  ({ disabled, value, emitted }) => (
+    <SegmentedControl
+      aria-label="View"
+      defaultValue={value}
+      items={[
+        { label: 'List', value: 'a' },
+        { disabled, label: 'Grid', value: 'b' },
+      ]}
+      onValueChange={emitted}
+    />
+  )
+)
+fixtures.slider = state => {
+  const emitted = spy()
+  render(
+    <Slider
+      defaultValue={40}
+      disabled={state === 'disabled'}
+      getThumbAriaLabel={() => 'Volume'}
+      onValueChange={emitted}
+      step={10}
+    />
+  )
+  const thumb = screen.getByRole('slider')
+  return {
+    emitted,
+    part: lookUp({ thumb: () => thumb }, 'slider'),
+    // A key changes the value, not the state; the emitted value change is what the input does.
+    state: () => state,
+  }
+}
+fixtures.select = async (state, user) => {
+  const emitted = spy()
+  const values = spy()
+  render(
+    <>
+      <Select
+        defaultValue="apple"
+        disabled={state === 'disabled'}
+        onOpenChange={emitted}
+        onValueChange={values}
+      >
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem disabled={state === 'disabled-item'} value="pear">
+            Pear
+          </SelectItem>
+        </SelectContent>
+      </Select>
+      <Button>Elsewhere</Button>
+    </>
+  )
+  const trigger = screen.getByRole('combobox')
+  const open = state === 'open' || state === 'disabled-item'
+  if (open) {
+    await user.click(trigger)
+    await settle()
+    emitted.mockClear()
+  } else act(() => trigger.focus())
+  return {
+    emitted,
+    channels: { 'value-change': values },
+    part: lookUp(
+      {
+        root: () => trigger,
+        item: () => screen.getByRole('option', { name: 'Pear' }),
+        outside: () => screen.getByRole('button', { name: 'Elsewhere', hidden: true }),
+      },
+      'select'
+    ),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      if (trigger.getAttribute('aria-expanded') !== 'true') return 'closed'
+      return state === 'disabled-item' ? state : 'open'
+    },
+    origin: () => trigger,
+    container: () => screen.getByRole('listbox'),
+  }
+}
+fixtures['dropdown-menu'] = async (state, user) => {
+  const emitted = spy()
+  const actions = spy()
+  const values = spy()
+  render(
+    <>
+      <DropdownMenu onOpenChange={emitted}>
+        <DropdownMenuTrigger>File</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem disabled={state === 'disabled'} onClick={actions}>
+            Duplicate
+          </DropdownMenuItem>
+          <DropdownMenuCheckboxItem defaultChecked={state === 'checked'} onCheckedChange={values}>
+            Show hidden files
+          </DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Button>Elsewhere</Button>
+    </>
+  )
+  const trigger = screen.getByRole('button', { name: 'File' })
+  if (state === 'closed') act(() => trigger.focus())
+  else {
+    await user.click(trigger)
+    await settle()
+    emitted.mockClear()
+  }
+  const checkbox = () => screen.getByRole('menuitemcheckbox', { name: 'Show hidden files' })
+  return {
+    emitted,
+    channels: { action: actions, 'value-change': values },
+    part: lookUp(
+      {
+        trigger: () => trigger,
+        item: () => screen.getByRole('menuitem', { name: 'Duplicate' }),
+        'checkbox-item': checkbox,
+        outside: () => screen.getByRole('button', { name: 'Elsewhere', hidden: true }),
+      },
+      'dropdown menu'
+    ),
+    state: () => {
+      if (state === 'checked' || state === 'unchecked')
+        return checkbox().getAttribute('aria-checked') === 'true' ? 'checked' : 'unchecked'
+      if (trigger.getAttribute('aria-expanded') !== 'true') return 'closed'
+      return state === 'disabled' ? state : 'open'
+    },
+    origin: () => trigger,
+    container: () => screen.getByRole('menu'),
+  }
+}
+
+/** A text field (Input, Textarea): its value changes under the keys, its state does not. */
+const textField =
+  (draw: (props: { disabled: boolean; invalid: boolean; emitted: Spy }) => ReactElement) =>
+  (state: string): Rendered => {
+    const emitted = spy()
+    render(draw({ disabled: state === 'disabled', invalid: state === 'invalid', emitted }))
+    const control = screen.getByRole('textbox')
+    return {
+      emitted,
+      part: lookUp({ control: () => control }, 'text field'),
+      state: () => state,
+    }
+  }
+fixtures.input = textField(({ disabled, invalid, emitted }) => (
+  <Input
+    aria-invalid={invalid || undefined}
+    aria-label="Name"
+    defaultValue="Ada"
+    disabled={disabled}
+    onChange={emitted}
+  />
+))
+fixtures.textarea = textField(({ disabled, invalid, emitted }) => (
+  <Textarea
+    aria-invalid={invalid || undefined}
+    aria-label="Notes"
+    defaultValue="Ada"
+    disabled={disabled}
+    onChange={emitted}
+  />
+))
+fixtures['toggle-group'] = state => {
+  const emitted = spy()
+  render(
+    <ToggleGroup
+      aria-label="Alignment"
+      defaultValue={state === 'selected' ? ['center'] : []}
+      onValueChange={emitted}
+    >
+      <ToggleGroupItem aria-label="Start" value="start">
+        S
+      </ToggleGroupItem>
+      <ToggleGroupItem aria-label="Center" disabled={state === 'disabled'} value="center">
+        C
+      </ToggleGroupItem>
+    </ToggleGroup>
+  )
+  const first = screen.getByRole('button', { name: 'Start' })
+  const item = screen.getByRole('button', { name: 'Center' })
+  return {
+    emitted,
+    // The input aims at the second item; the group's arrow key starts on the first.
+    part: lookUp({ item: () => item, root: () => first }, 'toggle group'),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return item.getAttribute('aria-pressed') === 'true' ? 'selected' : 'rest'
+    },
+  }
+}
+
+fixtures.collapsible = state => {
+  const emitted = spy()
+  render(
+    <Collapsible
+      defaultOpen={state === 'open'}
+      disabled={state === 'disabled'}
+      onOpenChange={emitted}
+    >
+      <CollapsibleTrigger>Details</CollapsibleTrigger>
+      <CollapsibleContent>Ships in two days.</CollapsibleContent>
+    </Collapsible>
+  )
+  const trigger = screen.getByRole('button', { name: 'Details' })
+  act(() => trigger.focus())
+  return {
+    emitted,
+    part: lookUp({ trigger: () => trigger }, 'collapsible'),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'closed'
+    },
+    focused: () => trigger,
+  }
+}
+
+/** Components whose transitions need layout, so they run only in a browser. */
+export const needsLayout = new Set(['carousel'])
+
+// The input aims at the second slide: next, its dot, or previous from it back to the first.
+fixtures.carousel = async (state, user) => {
+  const emitted = spy()
+  render(
+    <Carousel aria-label="Photos">
+      <CarouselContent>
+        {['One', 'Two', 'Three'].map(name => (
+          <CarouselItem key={name}>{name}</CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+      <CarouselDots />
+    </Carousel>
+  )
+  await settle()
+  const dots = () => screen.getAllByRole('button').filter(b => b.dataset.slot === 'carousel-dot')
+  const next = () => queryPart('[data-slot="carousel-next"]')
+  if (state === 'current') {
+    await user.click(next())
+    await settle()
+  }
+  return {
+    emitted,
+    part: lookUp(
+      {
+        next,
+        previous: () => queryPart('[data-slot="carousel-previous"]'),
+        dot: () => {
+          const dot = dots()[1]
+          if (!dot) throw new Error('the carousel has no second dot')
+          return dot
+        },
+      },
+      'carousel'
+    ),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return dots()[1]?.getAttribute('aria-current') === 'true' ? 'current' : 'rest'
+    },
+  }
+}

@@ -52,9 +52,72 @@
   },
   "behavior": {
     "disclose": {
-      "description": "Activating the trigger opens or closes the section and exposes the new state.",
+      "description": "A click, a tap, Enter or Space on the trigger opens or closes the section and exposes the new state; a disabled trigger keeps it as it is.",
       "states": ["closed", "open"],
-      "outcomes": ["trigger-exposes-expanded-state", "indicator-is-hidden"]
+      "outcomes": ["trigger-exposes-expanded-state", "indicator-is-hidden"],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "blockedBy": ["disabled"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "trigger"
+          },
+          "from": ["closed"],
+          "blockedBy": ["disabled"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": "Enter",
+            "part": "trigger"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "trigger"
+          },
+          "from": ["closed"],
+          "blockedBy": ["disabled"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " ",
+            "part": "trigger"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "stays"
+        }
+      ]
     }
   },
   "outcomes": {

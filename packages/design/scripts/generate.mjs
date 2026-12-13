@@ -21,6 +21,7 @@ import { contractFile, crossRendererProjection, specComponents } from './compone
 import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
 import { conformanceOutput, renderConformance, renderersProblems } from './conformance.mjs'
 import { renderRecipes } from './recipes.mjs'
+import { renderTransitions, transitionsOutput } from './transitions.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
@@ -267,8 +268,24 @@ async function main() {
       else writeFileSync(file, next)
     }
   }
+  // The transition cases every renderer runs, from the specs' state machines.
+  if (!problems.length) {
+    const file = path.join(root, transitionsOutput)
+    const next = await prettier.format(renderTransitions(), {
+      ...((await prettier.resolveConfig(file)) ?? {}),
+      filepath: file,
+    })
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
+    if (current !== next) {
+      if (checkOnly) stale.push(`${transitionsOutput} (from the component specs' transitions)`)
+      else writeFileSync(file, next)
+    }
+  }
   const generatedCount =
-    targets.length + 1 + recipes.length + specs.length + cellComponents.length + 1
+    targets.length + 1 + recipes.length + specs.length + cellComponents.length + 2
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`

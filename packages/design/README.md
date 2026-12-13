@@ -126,13 +126,17 @@ the library sheet `motionDrawnBy` names);
 
 A behaviour can say, as a state machine, what an input does: each entry of `transitions` names the
 input (`{ "key": "Escape" }` or typed `{ "text": "a" }`, optionally on a part, or `{ "press": "<part>" }`, where `"outside"` is a
-press outside the component), the states it starts `from` (any state when left out), the states that
+press outside the component), the states it starts `from` (the base state, the last in its precedence, when left out), the states that
 block it (`blockedBy`: nothing happens), the state it goes `to`, what it `emits` (`action`,
 `open-change`, `value-change`) and where focus goes (`origin`, `first-focusable`, `stays` or a part).
-Button and Dialog were the pilot; most interactive components now have them. `packages/ui-react/src/conformance/transitions.test.tsx` runs every
-transition of every spec against the React component in jsdom, from each `from` state and from each
-blocking state, and fails when a spec with transitions has no fixture there. Another renderer proves
-the same transitions with a runner of its own.
+`pnpm generate:design` writes `generated/transitions.json`: every case those transitions give
+(`lib/transitions.mjs` says what a case means), one per state an input applies in and one per state
+that blocks it. Each renderer runs that file, so none re-reads the specs to work out what to check.
+The web runs it twice, from one set of fixtures in `packages/ui-react/src/conformance/`: in jsdom
+(`transitions.test.tsx`) and in Chromium (`transitions.browser.test.tsx`, `pnpm --filter
+@atom63/ui-react test:browser`). Components whose transitions need layout, such as Carousel, which
+scrolls by measuring its slides, run only in Chromium. Another renderer proves the same cases with a
+runner of its own.
 
 ## Conformance matrix
 

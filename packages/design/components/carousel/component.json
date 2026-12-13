@@ -93,6 +93,39 @@
         "choosing-a-dot-shows-its-slide",
         "names-the-indicator",
         "exposes-the-current-position"
+      ],
+      "transitions": [
+        {
+          "on": {
+            "press": "next"
+          },
+          "from": ["rest"],
+          "to": "current"
+        },
+        {
+          "on": {
+            "press": "dot"
+          },
+          "from": ["rest"],
+          "to": "current"
+        },
+        {
+          "on": {
+            "key": "ArrowRight",
+            "part": "next"
+          },
+          "from": ["rest"],
+          "to": "current",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "previous"
+          },
+          "from": ["current"],
+          "blockedBy": ["disabled"],
+          "to": "rest"
+        }
       ]
     }
   },

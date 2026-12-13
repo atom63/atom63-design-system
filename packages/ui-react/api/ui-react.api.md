@@ -1388,7 +1388,7 @@ export function DrawerTrigger(input: DrawerTriggerProps): React$1.ReactElement;
 // @public (undocumented)
 export type DrawerTriggerProps = Drawer_2.Trigger.Props & DrawerAsChildProps;
 
-// @public (undocumented)
+// @public
 export function DropdownMenu(props: Menu.Root.Props): React$1.ReactElement;
 
 // @public (undocumented)
@@ -2671,8 +2671,8 @@ export interface SegmentedControlProps extends Omit<RadioGroup_2.Props<string>, 
     variant?: SegmentedControlVariant;
 }
 
-// @public (undocumented)
-export const Select: typeof Select_2.Root;
+// @public
+export function Select<Value, Multiple extends boolean | undefined = false>(props: Select_2.Root.Props<Value, Multiple>): React$1.ReactElement;
 
 // @public
 export const SelectContent: typeof SelectPopup;
