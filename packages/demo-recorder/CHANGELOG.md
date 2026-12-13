@@ -1,5 +1,11 @@
 # @atom63/demo-recorder
 
+## 0.1.0-beta.6
+
+### Patch Changes
+
+- [#772](https://github.com/atom63/atom63-design-system/pull/772) [`508357e`](https://github.com/atom63/atom63-design-system/commit/508357e4632bbaed49e65edc5d9c3956b7ed8770) Thanks [@atom63](https://github.com/atom63)! - Push-ins are sharp: frames are rendered at the scale each shot needs (the output width over the viewport, times the camera's zoom, 3x at most) instead of coming from the screencast, which gave CSS-pixel frames whatever the device scale factor, so a zoomed shot was upscaled. Wide shots get sharper too.
+
 ## 0.1.0-beta.5
 
 ### Minor Changes

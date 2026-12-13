@@ -1,5 +1,11 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.49
+
+### Patch Changes
+
+- [#771](https://github.com/atom63/atom63-design-system/pull/771) [`a6535b1`](https://github.com/atom63/atom63-design-system/commit/a6535b17358def2720ce655129a496b7f5ab2d2d) Thanks [@atom63](https://github.com/atom63)! - Select's option geometry (row height, gap, end padding and check column) and a default toast's frame (subhead size, padding, item-step gap) and message weight now come from their recipes in the design source. Nothing renders differently.
+
 ## 0.2.0-beta.48
 
 ### Patch Changes
