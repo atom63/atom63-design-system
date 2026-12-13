@@ -2352,6 +2352,76 @@ const COMPONENTS = {
     },
   },
 
+  command: {
+    contract: 'packages/ui-foundation/contracts/components/command.json',
+    markup({ item, motion, empty }) {
+      const motionAttribute = motion ? `data-${motion}-style=""` : ''
+      const row =
+        item === 'highlighted'
+          ? 'data-highlighted=""'
+          : item === 'disabled'
+            ? 'data-disabled=""'
+            : ''
+      const results = empty
+        ? ''
+        : `<div role="group" class="a63-Command-group" data-slot="command-group"><div class="a63-Command-group-label" data-slot="command-group-label">Pages</div><div class="a63-Command-item" data-slot="command-item" ${row}><svg width="16" height="16" aria-hidden="true"></svg>Home<span class="a63-Command-shortcut" data-slot="command-shortcut">G H</span></div></div><div class="a63-Command-separator" data-slot="command-separator"></div><div role="group" class="a63-Command-group" data-slot="command-group"><div class="a63-Command-item" data-slot="command-item">Work</div></div>`
+      return `<div class="a63-Command-backdrop" data-slot="command-dialog-backdrop" ${motionAttribute}></div><div class="a63-Command-viewport" data-slot="command-dialog-viewport"><div class="a63-Command-popup" data-slot="command-dialog-popup" role="dialog" ${motionAttribute}><div class="a63-Command-input-wrapper" data-slot="command-input-wrapper"><span aria-hidden="true" class="a63-Command-input-icon"><svg width="18" height="18" aria-hidden="true"></svg></span><input class="a63-Command-input" data-slot="command-input" aria-label="Search" placeholder="Search"><span class="a63-Command-input-end" data-slot="command-input-end">esc</span></div><div class="a63-Command-panel a63-ScrollArea" data-slot="command-panel"><div class="a63-Command-list" data-slot="command-list">${results}</div><div class="a63-Command-empty" data-slot="command-empty">${empty ? 'No results.' : ''}</div></div><div class="a63-Command-footer" data-slot="command-footer">Enter to open</div></div></div>`
+    },
+    parts: [
+      ['.a63-Command-backdrop', null],
+      ['.a63-Command-viewport', null],
+      ['.a63-Command-popup', null],
+      ['.a63-Command-input-wrapper', null],
+      ['.a63-Command-input-wrapper', '::before'],
+      ['.a63-Command-input-icon', null],
+      ['.a63-Command-input-icon svg', null],
+      ['.a63-Command-input-end', null],
+      ['.a63-Command-input', null],
+      ['.a63-Command-input', '::placeholder'],
+      ['.a63-Command-panel', null],
+      ['.a63-Command-list', null],
+      ['.a63-Command-empty', null],
+      ['.a63-Command-group-label', null],
+      ['.a63-Command-item', null],
+      ['.a63-Command-shortcut', null],
+      ['.a63-Command-separator', null],
+      ['.a63-Command-footer', null],
+    ],
+    target: '.a63-Command-input',
+    forced: {
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In every look: at rest, the row highlighted and disabled, the field focused, nothing found,
+     * entering and leaving; in the default look, under forced colours and reduced motion.
+     */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) {
+        out.push({ item: 'rest', state: 'rest', ...look })
+        out.push({ item: 'highlighted', state: 'rest', ...look })
+        out.push({ item: 'disabled', state: 'rest', ...look })
+        out.push({ item: 'rest', state: 'focus-visible', ...look })
+        out.push({ item: 'rest', empty: true, state: 'rest', ...look })
+        for (const motion of ['starting', 'ending'])
+          out.push({ item: 'rest', motion, state: 'rest', ...look })
+      }
+      for (const media of ['reduced-motion', 'forced-colors'])
+        for (const item of ['rest', 'highlighted'])
+          out.push({ item, media, state: 'rest', theme: 'default', mode: 'light', brand: 'blue' })
+      out.push({
+        item: 'rest',
+        media: 'forced-colors',
+        state: 'focus-visible',
+        theme: 'default',
+        mode: 'light',
+        brand: 'blue',
+      })
+      return out
+    },
+  },
+
   kbd: {
     contract: 'packages/ui-foundation/contracts/components/kbd.json',
     markup({ size, tooltip }) {

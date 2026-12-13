@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "command",
+  "intent": "Find and run a command or jump to a place by typing: a field that filters a list of results, opened as a palette over the page (⌘K) or set inline.",
+  "anatomy": {
+    "root": {
+      "role": "The palette in its dialog: the raised overlay panel that holds the field, the results and the footer.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "backdrop": {
+      "role": "The scrim over the page while the palette is open.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "input-wrapper": {
+      "role": "The field row: the search icon, the field and anything after it.",
+      "presence": "always"
+    },
+    "input-fill": {
+      "role": "The field's fill, inset from the row so the icon and text keep their place; it deepens on focus.",
+      "presence": "always"
+    },
+    "input-icon": {
+      "role": "The search icon before the field, or the caller's.",
+      "presence": "optional"
+    },
+    "input-icon-glyph": {
+      "role": "The icon's glyph, 18px whoever supplies it.",
+      "presence": "optional"
+    },
+    "input-end": {
+      "role": "After the field: a shortcut hint or a clear button.",
+      "presence": "optional"
+    },
+    "input": {
+      "role": "The text field that filters the results.",
+      "presence": "always"
+    },
+    "placeholder": {
+      "role": "The hint in the empty field.",
+      "presence": "state",
+      "states": ["closed", "open"]
+    },
+    "panel": {
+      "role": "The tray that holds and scrolls the results.",
+      "presence": "always"
+    },
+    "list": {
+      "role": "The results, inset in the tray.",
+      "presence": "optional"
+    },
+    "empty": {
+      "role": "The message shown when nothing matches.",
+      "presence": "state",
+      "states": ["empty"]
+    },
+    "group-label": {
+      "role": "The name of a group of results.",
+      "presence": "optional"
+    },
+    "item": {
+      "role": "One result: a row that runs its command or goes to its place.",
+      "presence": "optional"
+    },
+    "separator": {
+      "role": "A rule between groups of results.",
+      "presence": "optional"
+    },
+    "shortcut": {
+      "role": "A result's keyboard shortcut, at the row's end.",
+      "presence": "optional"
+    },
+    "footer": {
+      "role": "Hints under the tray, such as the keys that move and run.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": [
+      "ending",
+      "starting",
+      "disabled",
+      "highlighted",
+      "focus-visible",
+      "empty",
+      "open",
+      "closed"
+    ],
+    "values": {
+      "closed": {
+        "description": "The palette is not shown (inline, the list is always shown).",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The palette shows over the scrim with focus in its field.",
+        "drawn": "structure",
+        "required": true
+      },
+      "starting": {
+        "description": "The palette and its scrim are entering: they fade in, the palette from 98% scale.",
+        "drawn": "recipe",
+        "implies": ["open"],
+        "external": true
+      },
+      "ending": {
+        "description": "The palette and its scrim are leaving, the same way back.",
+        "drawn": "recipe",
+        "implies": ["open"],
+        "external": true
+      },
+      "focus-visible": {
+        "description": "The field has keyboard focus, shown by its fill deepening (focus stays in the field while the arrows move the highlight).",
+        "drawn": "recipe",
+        "required": true
+      },
+      "highlighted": {
+        "description": "The result Enter runs: the menu highlight fill and foreground.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "A result that cannot run: drawn at the menu's disabled opacity and skipped.",
+        "drawn": "recipe"
+      },
+      "empty": {
+        "description": "Nothing matches what was typed: the empty message shows in place of the results.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "filter": {
+      "description": "Typing filters the results; when none match, the empty message shows.",
+      "states": ["focus-visible", "empty"],
+      "outcomes": ["filters-as-you-type", "names-its-field"]
+    },
+    "navigate": {
+      "description": "The arrow keys move the highlight while focus stays in the field, and Enter runs the highlighted result.",
+      "states": ["highlighted", "disabled"],
+      "outcomes": ["arrows-move-the-highlight-and-enter-picks"]
+    },
+    "palette": {
+      "description": "As a palette, its trigger opens it over the page and Escape closes it, returning focus to the trigger.",
+      "states": ["open", "starting", "ending", "closed"],
+      "outcomes": ["opens-and-closes-as-a-dialog", "names-its-dialog"]
+    }
+  },
+  "outcomes": {
+    "filters-as-you-type": {
+      "kind": "shared",
+      "description": "Typing narrows the results to those that match, and an empty result shows the empty message.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/command/command.test.tsx",
+          "name": "filters the items as you type and shows the empty state when none match"
+        }
+      ]
+    },
+    "names-its-field": {
+      "kind": "accessibility",
+      "description": "The field has an accessible name of its own, not only a placeholder.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/command/command.test.tsx",
+          "name": "names the input by default, by `label`, or by aria-label"
+        }
+      ]
+    },
+    "arrows-move-the-highlight-and-enter-picks": {
+      "kind": "shared",
+      "description": "The arrow keys move the highlight and Enter picks the highlighted result.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/command/command.test.tsx",
+          "name": "moves the highlight with the arrow keys and picks the item on Enter"
+        }
+      ]
+    },
+    "opens-and-closes-as-a-dialog": {
+      "kind": "shared",
+      "description": "The trigger opens the palette and Escape closes it, returning focus to the trigger.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/command/command.test.tsx",
+          "name": "opens from its trigger and closes on Escape, returning focus to the trigger"
+        }
+      ]
+    },
+    "names-its-dialog": {
+      "kind": "accessibility",
+      "description": "The palette is a named dialog, modal unless asked otherwise.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/command/command.test.tsx",
+          "name": "names the dialog with `title`, or leaves the name to aria-label"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/command/command.test.tsx",
+          "name": "marks a modal dialog aria-modal, and a non-modal one not"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "popup-enter-exit": {
+      "description": "The scrim fades and the palette fades in from 98% scale, and both leave the same way.",
+      "states": ["starting", "ending"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

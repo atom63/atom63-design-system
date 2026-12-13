@@ -1,0 +1,44 @@
+{
+  "$comment": "How the web renderer draws Command's recipe (packages/design/components/command/recipe.json): the dialog popup as the root, and every other part standing alone (a palette can also render inline, with no popup around it): the scrim, the field row with its fill (the row's ::before), icon, glyph, end and field, the placeholder, the tray, the list and the empty message when they hold something, the group label, a row, a separator, a shortcut and the footer. Entering and leaving show on the popup and the scrim; focus in the field shows on its row, where the fill reads it; a row's highlight and disabled state are its own. `pnpm generate:design` reads it to write command.css.",
+  "recipe": "packages/design/components/command/recipe.json",
+  "native": "command.native.css",
+  "output": "command.css",
+  "root": ".a63-Command-popup",
+  "slotPrefix": "--command-",
+  "parts": {
+    "root": "",
+    "backdrop": { "at": ".a63-Command-backdrop" },
+    "input-wrapper": { "at": ".a63-Command-input-wrapper" },
+    "input-fill": { "in": "input-wrapper", "selector": "::before" },
+    "input-icon": { "at": ".a63-Command-input-icon" },
+    "input-icon-glyph": { "in": "input-icon", "selector": " > :where(svg)" },
+    "input-end": { "at": ".a63-Command-input-end" },
+    "input": { "at": ".a63-Command-input" },
+    "placeholder": { "in": "input", "selector": "::placeholder" },
+    "panel": { "at": ".a63-Command-panel" },
+    "list": { "at": ".a63-Command-list:not(:empty)" },
+    "empty": { "at": ".a63-Command-empty:not(:empty)" },
+    "group-label": { "at": ".a63-Command-group-label" },
+    "item": { "at": ".a63-Command-item" },
+    "separator": { "at": ".a63-Command-separator" },
+    "shortcut": { "at": ".a63-Command-shortcut" },
+    "footer": { "at": ".a63-Command-footer" }
+  },
+  "axes": {},
+  "states": {
+    "starting": [
+      { "part": "root", "selectors": ["[data-starting-style]"] },
+      { "part": "backdrop", "selectors": ["[data-starting-style]"] }
+    ],
+    "ending": [
+      { "part": "root", "selectors": ["[data-ending-style]"] },
+      { "part": "backdrop", "selectors": ["[data-ending-style]"] }
+    ],
+    "focus-visible": {
+      "part": "input-wrapper",
+      "selectors": [":where(:has(> .a63-Command-input:focus-visible)):focus-within"]
+    },
+    "highlighted": { "part": "item", "selectors": ["[data-highlighted]"] },
+    "disabled": { "part": "item", "selectors": ["[data-disabled]"] }
+  }
+}
