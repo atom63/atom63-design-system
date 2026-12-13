@@ -1,5 +1,13 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.30
+
+### Patch Changes
+
+- [#768](https://github.com/atom63/atom63-design-system/pull/768) [`7dbf68f`](https://github.com/atom63/atom63-design-system/commit/7dbf68fc90e96443eb0e5213fb1c624d16896f43) Thanks [@atom63](https://github.com/atom63)! - Toaster's cross-renderer contract gains the shared outcome `dismissal-is-reported`: its close and
+  cancel buttons report a dismissal, its action button reports the action and then dismisses the toast.
+  The Toaster and Breadcrumb specs now write their behaviour as transitions, so every renderer runs them.
+
 ## 0.2.0-beta.29
 
 ### Minor Changes
