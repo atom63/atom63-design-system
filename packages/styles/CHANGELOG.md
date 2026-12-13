@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.35
+
+### Patch Changes
+
+- [#776](https://github.com/atom63/atom63-design-system/pull/776) [`0b9deba`](https://github.com/atom63/atom63-design-system/commit/0b9deba09490c0ff539ef5a8ff2b0a2bcd2519dd) Thanks [@atom63](https://github.com/atom63)! - Make the tokens products already read for floating material, borders and widget tiles public and read-only: `--a63-scrim`, `--a63-overlay-gloss`, `-texture-image`, `-texture-blend`, `-inner-shadow`, `-border-style`, `--a63-surface-border-width` and `-style`, `--a63-control-border-width`, and a new "Widget surface" group with the `--a63-widget-*` contract and the weather face's foreground, muted foreground, divider and text shadow. `internal-token` no longer flags reading them, and now fixes `--a63-action-control-border-width` to `--a63-control-border-width`.
+
 ## 0.1.0-beta.34
 
 ### Minor Changes
