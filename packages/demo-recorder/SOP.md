@@ -249,8 +249,12 @@ ui: {
 
 - **Cursor:** an init script draws a cursor and click ring in the page and moves them on real `mousemove`
   and `mousedown`. Playwright's mouse drives the UI, so what the cursor does is what happened, drags included.
-- **Frames:** the CDP screencast sends JPEGs at the device scale factor (2x) whenever the page repaints, each
-  with a timestamp. Playwright `recordVideo` is avoided: it is a soft ~1 Mbps VP8.
+- **Frames:** CDP screenshots, back to back, each rendered at the scale its shot needs: the output width over the
+  viewport, times the camera's zoom (3x at most), so a push-in is re-rendered, not upscaled. A frame slower than
+  about 90 ms lowers the next one's scale, so motion keeps its frame rate; a frame identical to the last is
+  dropped, so a page that does not change leaves a gap as before. The encode brings every frame to the sharpest
+  size captured before the camera cuts it. The CDP screencast and Playwright `recordVideo` are avoided: both
+  give CSS-pixel frames however high the device scale factor (and `recordVideo` is a soft ~1 Mbps VP8).
 - **Time:** frames keep their real timing, except stalls outside `hold()` and `animate()`, which are squeezed
   to `maxStall`. ffmpeg's concat demuxer turns the variable timing into a constant frame rate.
 - **Camera:** `focus`, `frame` and `wide` queue point-to-point moves; `cameraLegs` lays them out in video time,

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -22,8 +23,9 @@ import { revealDelta, wheelMoved } from './reveal.ts'
  *
  * - A fake cursor lives in the page and follows the real (Playwright) mouse events, so clicks, drags and
  *   wheel scrolls drive the actual UI and the cursor shows exactly what happened.
- * - Frames come from the CDP screencast (sharp JPEGs at the device scale factor), not `recordVideo`
- *   (which is a soft 1 Mbps VP8), and are re-timed to constant 30 fps by ffmpeg.
+ * - Frames are CDP screenshots rendered at the scale the shot needs (the output width, times the camera's
+ *   zoom), not the screencast or `recordVideo`, which only give CSS-pixel frames however high the device
+ *   scale factor, so a push-in stayed soft. They are re-timed to constant 30 fps by ffmpeg.
  * - A camera track (zoom + focus point) is recorded as moves on the same clock and rendered by ffmpeg
  *   `zoompan`, so pushing in on a control never changes what the page sees.
  */
@@ -39,6 +41,13 @@ export interface DirectorOptions {
   ui?: Partial<UiAdapter>
   /** Where the cursor rests when filming starts, in CSS pixels. Default 62% across, 78% down the viewport. */
   cursor?: { x: number; y: number }
+  /**
+   * How sharp the frames are. Each is rendered at `width / viewport width × the camera's zoom` device pixels
+   * per CSS pixel, so the shot fills `width` (the output width) without upscaling, up to `maxScale`. A frame that
+   * takes longer than about 90 ms lowers the next frame's scale, so motion keeps its frame rate. Default width
+   * 1920, `maxScale` 3.
+   */
+  capture?: { width?: number; maxScale?: number }
   /**
    * Where `caption()` cards go and their colours: a band under the video (default) or a lower third over it.
    * `false` refuses `caption()` (a comparison's sides; its cards are the scene's `captions`).
@@ -236,9 +245,31 @@ type Caption = { start: number; end?: number; title: string; detail?: string; fi
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
+/**
+ * Device pixels per CSS pixel for a frame: the output width over the viewport, times the camera's zoom, so the
+ * shot fills the output without upscaling. Between 1 and `maxScale`, and no more than `budget` (lowered while
+ * frames are slow to render).
+ */
+export function captureScale(input: {
+  width: number
+  viewport: number
+  zoom: number
+  maxScale: number
+  budget?: number
+}) {
+  const wanted = (input.width / input.viewport) * input.zoom
+  return Math.max(1, Math.min(input.maxScale, input.budget ?? Infinity, wanted))
+}
+
 export class Director {
   private cdp?: CDPSession
-  private frames: { file: string; time: number }[] = []
+  private frames: { file: string; time: number; scale: number }[] = []
+  private capturing?: Promise<void>
+  private stopping = false
+  private captureWidth: number
+  private maxScale: number
+  /** Lowered while frames are slow to render, raised back as they speed up. */
+  private budget = Infinity
   private writes: Promise<void>[] = []
   private frameDir: string
   private t0 = 0
@@ -269,6 +300,8 @@ export class Director {
     this.x = options.cursor?.x ?? this.viewport.width * 0.62
     this.y = options.cursor?.y ?? this.viewport.height * 0.78
     this.captionOptions = options.captions ?? {}
+    this.captureWidth = options.capture?.width ?? 1920
+    this.maxScale = options.capture?.maxScale ?? 3
   }
 
   /** Installs the cursor in every document the page opens. Call before the scene's `setup`. */
@@ -276,7 +309,7 @@ export class Director {
     await page.addInitScript(cursorScript(motion.ease.css))
   }
 
-  /** Seconds since recording started, on the screencast clock. */
+  /** Seconds since recording started, on the capture clock. */
   now() {
     return Date.now() / 1000 - this.t0
   }
@@ -288,19 +321,61 @@ export class Director {
     await this.page.mouse.move(this.x, this.y)
     this.cdp = await this.page.context().newCDPSession(this.page)
     this.t0 = Date.now() / 1000
-    this.cdp.on('Page.screencastFrame', ({ data, sessionId, metadata }) => {
-      // Ack first so Chromium keeps sending; write without blocking the cursor's timing loop.
-      void this.cdp?.send('Page.screencastFrameAck', { sessionId }).catch(() => undefined)
-      const file = join(this.frameDir, `${String(this.frames.length).padStart(5, '0')}.jpg`)
-      this.frames.push({ file, time: (metadata.timestamp ?? Date.now() / 1000) - this.t0 })
-      this.writes.push(writeFile(file, Buffer.from(data, 'base64')))
-    })
-    await this.cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, everyNthFrame: 1 })
-    // A first frame even if nothing moves.
-    await this.nudge()
+    this.stopping = false
+    this.capturing = this.captureLoop(this.cdp)
   }
 
-  /** Forces a repaint so the screencast emits a frame (it only sends frames on damage). */
+  private captureScale() {
+    return captureScale({
+      width: this.captureWidth,
+      viewport: this.viewport.width,
+      zoom: this.camera.zoom,
+      maxScale: this.maxScale,
+      budget: this.budget,
+    })
+  }
+
+  /**
+   * Renders frames back to back until `stop()`. A frame identical to the one before is dropped, so a page that
+   * doesn't change leaves a gap, as the screencast did, and the time warp can squeeze a frozen stretch.
+   */
+  private async captureLoop(cdp: CDPSession) {
+    let last = ''
+    while (!this.stopping) {
+      const scale = this.captureScale()
+      const requested = this.now()
+      try {
+        const { cssVisualViewport: v } = await cdp.send('Page.getLayoutMetrics')
+        const { data } = await cdp.send('Page.captureScreenshot', {
+          format: 'jpeg',
+          quality: 92,
+          optimizeForSpeed: true,
+          clip: {
+            x: v.pageX,
+            y: v.pageY,
+            width: this.viewport.width,
+            height: this.viewport.height,
+            scale,
+          },
+        })
+        const done = this.now()
+        // Keep frames quick: a slow one lowers the scale, quick ones let it climb back.
+        if (done - requested > 0.09) this.budget = Math.max(1, scale * 0.8)
+        else if (done - requested < 0.05) this.budget = Math.min(Infinity, this.budget * 1.1)
+        const hash = createHash('md5').update(data).digest('hex')
+        if (hash === last) continue
+        last = hash
+        const file = join(this.frameDir, `${String(this.frames.length).padStart(5, '0')}.jpg`)
+        this.frames.push({ file, time: (requested + done) / 2, scale })
+        this.writes.push(writeFile(file, Buffer.from(data, 'base64')))
+      } catch {
+        if (this.stopping) break
+        await sleep(16)
+      }
+    }
+  }
+
+  /** Moves the mouse a hair and back, so the page repaints. */
   private async nudge() {
     await this.page.mouse.move(this.x + 0.5, this.y)
     await this.page.mouse.move(this.x, this.y)
@@ -633,8 +708,8 @@ export class Director {
   async stop() {
     await this.nudge()
     await sleep(200)
-    await this.cdp?.send('Page.stopScreencast').catch(() => undefined)
-    await sleep(150)
+    this.stopping = true
+    await this.capturing
     await Promise.all(this.writes)
     await this.cdp?.detach().catch(() => undefined)
     const end = this.now()
@@ -723,7 +798,11 @@ export class Director {
 
     const legs = cameraLegs(this.moves, warp, this.motion)
     const camera = legs.length ? `,${cameraFilter(legs, FPS, this.motion)}` : ''
-    const base = `fps=${FPS}${camera},scale=${size.width}:${size.height}:flags=lanczos`
+    // Frames come at the scale each shot needed; bring them to one size, the sharpest captured, before the camera
+    // cuts them (filters keep running across the size changes: `-reinit_filter 0`).
+    const top = Math.max(...frames.map(frame => frame.scale))
+    const canvas = `${even(this.viewport.width * top)}:${even(this.viewport.height * top)}`
+    const base = `fps=${FPS},scale=${canvas}:flags=lanczos${camera},scale=${size.width}:${size.height}:flags=lanczos`
     // Captions: each card a looped still input, faded in and out on its own clock, in a band or over the bottom.
     const cues = this.captions
       .filter(caption => caption.file)
@@ -759,6 +838,8 @@ export class Director {
         '-y',
         '-loglevel',
         'error',
+        '-reinit_filter',
+        '0',
         '-f',
         'concat',
         '-safe',
