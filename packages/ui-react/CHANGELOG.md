@@ -1,5 +1,17 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.47
+
+### Minor Changes
+
+- [#765](https://github.com/atom63/atom63-design-system/pull/765) [`16fa569`](https://github.com/atom63/atom63-design-system/commit/16fa5692dc0d117615b0ae0528fd74e5872f7473) Thanks [@atom63](https://github.com/atom63)! - Add `--a63-status-edge` (35%), how much of a status colour a status surface mixes into its subtle border. A success, error, warning or info toast and its close button now use it, so their border carries the status colour.
+
+### Patch Changes
+
+- [#764](https://github.com/atom63/atom63-design-system/pull/764) [`483f00b`](https://github.com/atom63/atom63-design-system/commit/483f00be95d977b1371414753d05b0b1df2e7aa5) Thanks [@atom63](https://github.com/atom63)! - `Select` and `DropdownMenu` report each open change once. A press outside an open select or menu reported its close twice in a browser (`outside-press`, then `focus-out`); `onOpenChange` now hears it once. `Select` is now a component of its own around Base UI's root, with the same props.
+- Updated dependencies [[`16fa569`](https://github.com/atom63/atom63-design-system/commit/16fa5692dc0d117615b0ae0528fd74e5872f7473)]:
+  - @atom63/styles@0.1.0-beta.34
+
 ## 0.2.0-beta.46
 
 ### Minor Changes
