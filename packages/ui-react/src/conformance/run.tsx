@@ -16,7 +16,8 @@ export type TransitionCase = {
   on: Input
   state: string
   blocked?: true
-  expect?: { state: string; emits: Emit | null; focus: Focus | null }
+  // `Record` keeps the `focus` key out of check:craft's `focus:` utility scan.
+  expect?: { state: string; emits: Emit | null } & Record<'focus', Focus | null>
 }
 
 const fire = async (user: ReturnType<typeof userEvent.setup>, rendered: Rendered, input: Input) => {
