@@ -4,6 +4,15 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { CDPSession, Locator, Page } from 'playwright'
 import { type CameraMove, cameraFilter, cameraLegs, settle } from './camera.ts'
+import {
+  bandHeight,
+  CAPTION_THEMES,
+  type CaptionOptions,
+  captionFilter,
+  captionWarnings,
+  renderCaptionCards,
+  writeSrt,
+} from './captions.ts'
 import { installedFilterFileOption } from './ffmpeg.ts'
 import { type CameraMotion, DEFAULT_MOTION } from './motion.ts'
 import { revealDelta, wheelMoved } from './reveal.ts'
@@ -30,6 +39,11 @@ export interface DirectorOptions {
   ui?: Partial<UiAdapter>
   /** Where the cursor rests when filming starts, in CSS pixels. Default 62% across, 78% down the viewport. */
   cursor?: { x: number; y: number }
+  /**
+   * Where `caption()` cards go and their colours: a band under the video (default) or a lower third over it.
+   * `false` refuses `caption()` (a comparison's sides; its cards are the scene's `captions`).
+   */
+  captions?: CaptionOptions | false
 }
 
 /**
@@ -217,7 +231,7 @@ const specScript = (ease: string) => `
 })()
 `
 
-/** A lower-third caption for one beat, on the screencast clock. */
+/** A caption card for one beat, on the screencast clock. */
 type Caption = { start: number; end?: number; title: string; detail?: string; file?: string }
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
@@ -242,6 +256,7 @@ export class Director {
   readonly ui: UiAdapter
   private fps: number
   private maxStall: number
+  private captionOptions: CaptionOptions | false
 
   constructor(page: Page, workDir: string, options: DirectorOptions = {}) {
     this.page = page
@@ -253,6 +268,7 @@ export class Director {
     this.frameDir = join(workDir, 'frames')
     this.x = options.cursor?.x ?? this.viewport.width * 0.62
     this.y = options.cursor?.y ?? this.viewport.height * 0.78
+    this.captionOptions = options.captions ?? {}
   }
 
   /** Installs the cursor in every document the page opens. Call before the scene's `setup`. */
@@ -481,14 +497,19 @@ export class Director {
     return this.ui.sliderTrack(slider)
   }
 
-  // ---------- Spec style: captions and spec marks ----------
+  // ---------- Captions and spec marks ----------
 
   /**
-   * Starts a beat's caption: a title and an optional detail line ("shift 0 → 1"), drawn as a lower third in
-   * screen space (camera moves don't move it). It lasts until the next `caption()`, or `caption()` with no
-   * title, or the end of the video, and fades in and out.
+   * Starts a beat's caption card: a title and an optional detail line ("shift 0 → 1"), in a band under the
+   * video or as a lower third over it (`captions.place`), in screen space (camera moves don't move it). It
+   * lasts until the next `caption()`, or `caption()` with no title, or the end of the video, and fades in and
+   * out. Two lines at most; the encode warns when a card is shown for less time than it takes to read.
    */
   caption(title?: string, detail?: string) {
+    if (this.captionOptions === false && title)
+      throw new Error(
+        "caption() is not available here: a comparison's cards are the scene's `captions`"
+      )
     const now = this.now()
     const open = this.captions[this.captions.length - 1]
     if (open && open.end === undefined) open.end = now
@@ -520,35 +541,24 @@ export class Director {
     )
   }
 
-  /** Renders each caption to a transparent PNG in the browser (so CJK and the UI fonts just work). */
+  private get captionPlace() {
+    return (this.captionOptions || {}).place ?? 'band'
+  }
+
+  private get captionTheme() {
+    return (this.captionOptions || {}).theme ?? 'dark'
+  }
+
+  /** Draws each caption card to a PNG in the browser (so CJK and the UI fonts just work). */
   private async renderCaptions() {
-    if (!this.captions.length) return
-    const page = await this.page.context().newPage()
-    try {
-      await page.setViewportSize({ width: this.viewport.width, height: 240 })
-      for (const [index, caption] of this.captions.entries()) {
-        const html = `<!doctype html><meta charset="utf-8"><style>
-          html, body { margin: 0; background: transparent; }
-          .plate { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .88), rgb(0 0 0 / .7) 50%, transparent); }
-          .text { position: absolute; left: 48px; right: 48px; bottom: 44px; font-family: Inter, 'PingFang SC', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', sans-serif; }
-          .title { color: #fff; font-size: 30px; font-weight: 600; letter-spacing: -.01em; }
-          .detail { margin-top: 8px; color: rgb(255 255 255 / .62); font: 500 18px/1.2 ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
-        </style><div class="plate"></div><div class="text"><div class="title"></div><div class="detail"></div></div>`
-        await page.setContent(html)
-        await page.evaluate(
-          ([title, detail]) => {
-            document.querySelector('.title')!.textContent = title
-            document.querySelector('.detail')!.textContent = detail
-          },
-          [caption.title, caption.detail ?? ''] as const
-        )
-        await page.evaluate(() => document.fonts.ready)
-        caption.file = join(this.frameDir, `caption-${index}.png`)
-        await page.screenshot({ path: caption.file, omitBackground: true })
-      }
-    } finally {
-      await page.close()
-    }
+    const files = await renderCaptionCards(this.page.context(), this.captions, {
+      dir: this.frameDir,
+      width: this.viewport.width,
+      height: bandHeight(this.viewport.height),
+      place: this.captionPlace,
+      theme: this.captionTheme,
+    })
+    files.forEach((file, i) => (this.captions[i].file = file))
   }
 
   // ---------- Camera ----------
@@ -687,6 +697,7 @@ export class Director {
       width: even(options.width ?? 1920),
       height: even(((options.width ?? 1920) * this.viewport.height) / this.viewport.width),
     }
+    const scale = size.width / this.viewport.width
     if (this.frames.length === 0) throw new Error('no frames captured')
     const frames = [...this.frames].sort((a, b) => a.time - b.time)
     const warp = this.timewarp(frames)
@@ -713,32 +724,33 @@ export class Director {
     const legs = cameraLegs(this.moves, warp, this.motion)
     const camera = legs.length ? `,${cameraFilter(legs, FPS, this.motion)}` : ''
     const base = `fps=${FPS}${camera},scale=${size.width}:${size.height}:flags=lanczos`
-    // Captions: each PNG is a looped still input, faded in and out on its own clock and laid over the bottom.
-    const captions = this.captions.filter(caption => caption.file)
-    const chains = [
-      `[0:v]${base}${captions.length ? '' : ',format=yuv420p'}[v${captions.length ? 0 : ''}]`,
-    ]
-    const inputs: string[] = []
-    const FADE = 0.25
-    captions.forEach((caption, i) => {
-      const start = warp(caption.start)
-      const stop = Math.min(caption.end === undefined ? end : warp(caption.end), end)
-      inputs.push(
-        '-framerate',
-        String(FPS),
-        '-loop',
-        '1',
-        '-t',
-        end.toFixed(3),
-        '-i',
-        caption.file!
-      )
-      const fadeOut = Math.max(start + FADE, stop - FADE)
-      chains.push(
-        `[${i + 1}:v]scale=${size.width}:-2,format=rgba,fade=t=in:st=${start.toFixed(3)}:d=${FADE}:alpha=1,fade=t=out:st=${fadeOut.toFixed(3)}:d=${FADE}:alpha=1[c${i}]`,
-        `[v${i}][c${i}]overlay=0:H-h:enable='between(t,${start.toFixed(3)},${stop.toFixed(3)})'${i === captions.length - 1 ? ',format=yuv420p[v]' : `[v${i + 1}]`}`
-      )
+    // Captions: each card a looped still input, faded in and out on its own clock, in a band or over the bottom.
+    const cues = this.captions
+      .filter(caption => caption.file)
+      .map(caption => ({
+        start: warp(caption.start),
+        end: Math.min(caption.end === undefined ? end : warp(caption.end), end),
+        title: caption.title,
+        detail: caption.detail,
+        file: caption.file!,
+      }))
+    const band =
+      cues.length && this.captionPlace === 'band'
+        ? even(bandHeight(this.viewport.height) * scale)
+        : 0
+    const overlay = captionFilter({
+      source: '[base]',
+      size,
+      cues,
+      firstInput: 1,
+      band,
+      bg: CAPTION_THEMES[this.captionTheme].bg,
+      end,
+      fps: FPS,
     })
+    const chains = [`[0:v]${base}[base]`, ...overlay.chains]
+    const inputs = overlay.inputs
+    for (const warning of captionWarnings(cues)) console.warn(`  ${warning}`)
     const filterFile = join(this.frameDir, 'filter.txt')
     writeFileSync(filterFile, chains.join(';\n'))
     execFileSync(
@@ -775,8 +787,31 @@ export class Director {
       ],
       { stdio: 'inherit' }
     )
-    if (options.cover ?? true)
-      copyFileSync(frames[frames.length - 1].file, outFile.replace(/\.mp4$/, '.jpg'))
+    writeSrt(outFile, cues)
+    const cover = outFile.replace(/\.mp4$/, '.jpg')
+    if ((options.cover ?? true) && cues.length)
+      // The cover shows the last card too, so take it from the video.
+      execFileSync(
+        'ffmpeg',
+        [
+          '-y',
+          '-loglevel',
+          'error',
+          '-sseof',
+          '-0.1',
+          '-i',
+          outFile,
+          '-frames:v',
+          '1',
+          '-q:v',
+          '2',
+          cover,
+        ],
+        {
+          stdio: 'inherit',
+        }
+      )
+    else if (options.cover ?? true) copyFileSync(frames[frames.length - 1].file, cover)
     return end
   }
 }

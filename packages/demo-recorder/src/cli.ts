@@ -161,6 +161,9 @@ mkdirSync(outDir, { recursive: true })
 const quality = flags.preview
   ? { deviceScaleFactor: 1, encode: { width: 960, preset: 'veryfast', crf: 26 } }
   : { deviceScaleFactor: 2, encode: { width: style.width, preset: 'slow', crf: 18 } }
+const captionPlace = config.captions?.place ?? style.captions ?? 'band'
+const captionTheme =
+  config.captions?.theme ?? (config.context?.colorScheme === 'light' ? 'light' : 'dark')
 const fileOf =
   style.file ?? ((id: string) => (styleName === 'default' ? `${id}.mp4` : `${id}.${styleName}.mp4`))
 
@@ -193,6 +196,7 @@ try {
           },
           deviceScaleFactor: quality.deviceScaleFactor,
           encode: quality.encode,
+          captionPlace,
         })
         recorded.push(file)
         console.log(
@@ -233,6 +237,7 @@ try {
         fps: config.fps,
         maxStall: config.maxStall,
         cursor: scene.cursor,
+        captions: { place: captionPlace, theme: captionTheme },
       })
       await director.start()
       await script(director)

@@ -2,6 +2,15 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Browser, BrowserContextOptions, Page } from 'playwright'
+import {
+  bandHeight,
+  type CaptionCue,
+  type CaptionPlace,
+  captionFilter,
+  captionWarnings,
+  renderCaptionCards,
+  writeSrt,
+} from './captions.ts'
 import { Director, type DirectorOptions } from './director.ts'
 import { installedFilterFileOption } from './ffmpeg.ts'
 import { type CameraMotion, DEFAULT_MOTION } from './motion.ts'
@@ -50,6 +59,53 @@ export interface ComparisonScene {
   run: (director: Director) => Promise<void>
   /** Where the cursor rests when each side starts filming, in the panel's CSS pixels. */
   cursor?: { x: number; y: number }
+  /**
+   * Caption cards by phase, in the stage colours. Each lasts until the next one given. `intro` opens the video
+   * and `end` sits on the two outcomes; `before` and `after` follow the spotlight, so they need `mode:
+   * 'sequential'`. `run` can't call `caption()`: it plays once on each side.
+   */
+  captions?: ComparisonCaptions
+}
+
+/** A comparison's cards: a title, or a title and a detail line. */
+export interface ComparisonCaptions {
+  intro?: CaptionText
+  before?: CaptionText
+  after?: CaptionText
+  end?: CaptionText
+}
+
+export type CaptionText = string | { title: string; detail?: string }
+
+/**
+ * Places a comparison's cards on its timeline. Phases start at: intro 0, before when before starts playing,
+ * after when before has finished, end when both outcomes have settled. Each card lasts until the next card
+ * given, the last until the video ends.
+ */
+export function comparisonCues(
+  captions: ComparisonCaptions,
+  timing: {
+    sequential: boolean
+    beforeStart: number
+    beforeEnd: number
+    settled: number
+    total: number
+  }
+): CaptionCue[] {
+  if (!timing.sequential && (captions.before || captions.after))
+    throw new Error(
+      "before and after captions follow the spotlight: give the scene mode: 'sequential'"
+    )
+  const phases = [
+    { text: captions.intro, at: 0 },
+    { text: captions.before, at: timing.beforeStart },
+    { text: captions.after, at: timing.beforeEnd },
+    { text: captions.end, at: timing.settled },
+  ].filter((phase): phase is { text: CaptionText; at: number } => Boolean(phase.text))
+  return phases.map((phase, i) => {
+    const card = typeof phase.text === 'string' ? { title: phase.text } : phase.text
+    return { start: phase.at, end: phases[i + 1]?.at ?? timing.total, ...card }
+  })
 }
 
 /** Tells a comparison from a plain scene. */
@@ -66,6 +122,8 @@ export interface RecordComparisonOptions {
   director?: DirectorOptions
   /** 2 for finals, 1 for previews. */
   deviceScaleFactor: number
+  /** Where the scene's `captions` go. Default `band`, under the stage in its colours. */
+  captionPlace?: CaptionPlace
   encode: { width: number; preset: string; crf: number }
 }
 
@@ -234,6 +292,7 @@ export async function recordComparison(
   const even = (n: number) => Math.round(n / 2) * 2
   const scale = options.encode.width / stage.width
   const out = { width: even(options.encode.width), height: even(stage.height * scale) }
+  const place = options.captionPlace ?? 'band'
   rmSync(options.workDir, { recursive: true, force: true })
   mkdirSync(options.workDir, { recursive: true })
 
@@ -294,6 +353,7 @@ export async function recordComparison(
       const director = new Director(page, join(options.workDir, `side-${index}`), {
         ...options.director,
         cursor: scene.cursor,
+        captions: false,
       })
       await director.start()
       await scene.run(director)
@@ -377,8 +437,42 @@ export async function recordComparison(
         { at: fadeOut, to: 1 },
       ],
       motion
-    )})':` + `enable='lt(t,${S})+gte(t,${fadeOut.toFixed(3)})',format=yuv420p[v]`
+    )})':` + `enable='lt(t,${S})+gte(t,${fadeOut.toFixed(3)})'[staged]`
   )
+  // 5. Caption cards, in a band under the stage (its colours) or over its bottom.
+  const cueTexts = comparisonCues(scene.captions ?? {}, {
+    sequential,
+    beforeStart: starts[0],
+    beforeEnd: ends[0],
+    settled,
+    total,
+  })
+  const cueContext = await browser.newContext({ deviceScaleFactor: scale })
+  let files: string[]
+  try {
+    files = await renderCaptionCards(cueContext, cueTexts, {
+      dir: options.workDir,
+      width: stage.width,
+      height: bandHeight(stage.height),
+      place,
+      theme: scene.stage?.theme ?? 'light',
+    })
+  } finally {
+    await cueContext.close()
+  }
+  const cues = cueTexts.map((cue, i) => ({ ...cue, file: files[i] }))
+  const captioned = captionFilter({
+    source: '[staged]',
+    size: out,
+    cues,
+    firstInput: 4,
+    band: cues.length && place === 'band' ? even(bandHeight(stage.height) * scale) : 0,
+    bg: theme.bg,
+    end: total,
+    fps,
+  })
+  chains.push(...captioned.chains)
+  for (const warning of captionWarnings(cues)) console.warn(`  ${warning}`)
   const filterFile = join(options.workDir, 'filter.txt')
   writeFileSync(filterFile, chains.join(';\n'))
   const still = (file: string) => [
@@ -403,6 +497,7 @@ export async function recordComparison(
       '-i',
       after.file,
       ...still(maskPng),
+      ...captioned.inputs,
       installedFilterFileOption(),
       filterFile,
       '-map',
@@ -423,6 +518,7 @@ export async function recordComparison(
     ],
     { stdio: 'inherit' }
   )
+  writeSrt(outFile, cues)
   // The cover is the last frame before the fade out: both outcomes side by side.
   execFileSync(
     'ffmpeg',

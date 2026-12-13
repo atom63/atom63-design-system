@@ -6,5 +6,13 @@ export { DEFAULT_MOTION, EASE_IN_OUT, EASE_OUT } from './motion.ts'
 export type { CameraMotion, CurveToken } from './motion.ts'
 export { cameraAt, cameraFilter, cameraLegs, settle, shotBetween, WIDE } from './camera.ts'
 export type { CameraLeg, CameraMove, Shot } from './camera.ts'
-export { recordComparison, isComparison } from './compare.ts'
-export type { ComparisonScene, ComparisonSide, RecordComparisonOptions } from './compare.ts'
+export { recordComparison, isComparison, comparisonCues } from './compare.ts'
+export type {
+  ComparisonScene,
+  ComparisonSide,
+  ComparisonCaptions,
+  CaptionText,
+  RecordComparisonOptions,
+} from './compare.ts'
+export { bandHeight, captionWarnings, readingSeconds, toSrt } from './captions.ts'
+export type { CaptionCue, CaptionOptions, CaptionPlace, CaptionTheme } from './captions.ts'
