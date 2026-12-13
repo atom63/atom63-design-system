@@ -43,7 +43,7 @@ export function runTransitions(
   const components = [...new Set(cases.map(c => c.component))].filter(include)
 
   // renderers.json names this block as the web's transitions check.
-  describe('component transitions (packages/design)', () =>
+  describe('component transitions (packages/design)', () => {
     describe(where, () => {
       it('has a React fixture for every component whose spec writes transitions', () => {
         expect(components.filter(name => !fixtures[name])).toEqual([])
@@ -86,5 +86,6 @@ export function runTransitions(
             })
           })
       }
-    }))
+    })
+  })
 }
