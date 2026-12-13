@@ -61,8 +61,8 @@
   ],
   "summary": {
     "sourceFiles": 56,
-    "declarations": 2732,
-    "uniqueCssVariables": 1317,
+    "declarations": 2733,
+    "uniqueCssVariables": 1318,
     "publicCssVariables": 176
   },
   "publicTier": {
@@ -15903,6 +15903,18 @@
       "tier": "internal",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-danger-400", "--color-danger-700"],
       "scope": "[data-a63-brand], [data-a63-surface]"
+    },
+    {
+      "name": "a63-status-edge",
+      "cssVar": "--a63-status-edge",
+      "type": "dimension",
+      "value": "35%",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/styles/src/tokens/semantics.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
     },
     {
       "name": "a63-status-info",

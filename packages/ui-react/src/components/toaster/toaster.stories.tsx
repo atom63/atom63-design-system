@@ -307,7 +307,7 @@ export const States: Story = {
   },
 }
 
-/* A status toast and its close button lay the status tint of the status colour over the overlay fill; a neutral or loading toast keeps the overlay fill. */
+/* A status toast and its close button lay the status tint of the status colour over the overlay fill and mix its status edge into the subtle border; a neutral or loading toast keeps the overlay fill and subtle border. */
 function expectToneFills(root: HTMLElement) {
   const status: Record<string, string> = {
     error: 'danger',
@@ -323,6 +323,9 @@ function expectToneFills(root: HTMLElement) {
     const fill = tone
       ? `color-mix(in oklab, var(--a63-status-${tone}) var(--a63-status-tint), var(--a63-surface-overlay))`
       : 'var(--a63-surface-overlay)'
+    const edge = tone
+      ? `color-mix(in oklab, var(--a63-status-${tone}) var(--a63-status-edge), var(--a63-border-subtle))`
+      : 'var(--a63-border-subtle)'
     const parts = [toastElement, toastElement.querySelector<HTMLElement>('[data-close-button]')]
     for (const part of parts) {
       if (!part) continue
@@ -330,6 +333,11 @@ function expectToneFills(root: HTMLElement) {
       const actual = getComputedStyle(part).backgroundColor
       if (actual !== expected) {
         throw new Error(`${type} toast fill: expected ${expected}, got ${actual}`)
+      }
+      const expectedEdge = resolvedColour(part, edge, 'borderTopColor')
+      const actualEdge = getComputedStyle(part).borderTopColor
+      if (actualEdge !== expectedEdge) {
+        throw new Error(`${type} toast edge: expected ${expectedEdge}, got ${actualEdge}`)
       }
     }
     const icon = toastElement.querySelector<HTMLElement>('[data-icon]')
@@ -625,7 +633,7 @@ export const DarkParts: Story = {
 function resolvedColour(
   element: HTMLElement,
   value: string,
-  property: 'backgroundColor' | 'color'
+  property: 'backgroundColor' | 'borderTopColor' | 'color'
 ) {
   const probe = document.createElement('span')
   probe.style[property] = value
