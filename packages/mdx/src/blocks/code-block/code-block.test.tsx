@@ -6,10 +6,8 @@ describe('CodeBlock i18n', () => {
   it('declares standalone code blocks as wide MDX content', () => {
     const { container } = render(<CodeBlock code="const a = 1" lang="ts" />)
     expect(container.querySelector('.mdx-code-block')).toHaveAttribute('data-mdx-width', 'wide')
-    expect(container.querySelector('.mdx-code-block')).toHaveAttribute(
-      'data-frame-border',
-      'strong'
-    )
+    // A code block is a Frame well: its tray's fill is its edge, no ring.
+    expect(container.querySelector('.mdx-code-block')).toHaveAttribute('data-frame-border', 'off')
   })
 
   it('uses the default English copy label on the copy control', () => {
