@@ -33,14 +33,22 @@ import { revealDelta, wheelMoved } from './reveal.ts'
  *   wheel scrolls drive the actual UI and the cursor shows exactly what happened.
  * - Frames are CDP screenshots rendered at the scale the shot needs (the output width, times the camera's
  *   zoom), not the screencast or `recordVideo`, which only give CSS-pixel frames however high the device
- *   scale factor, so a push-in stayed soft. They are re-timed to constant 30 fps by ffmpeg.
+ *   scale factor, so a push-in stayed soft. They are re-timed to constant 60 fps by ffmpeg.
+ * - The page plays `slowmo` times slower than real time while filming (CSS and Web Animations through CDP, the
+ *   page's clock, timers and animation frames through an init script), and the director's own clock and pauses
+ *   slow with it, so a screenshot that takes 60 ms still catches every frame of a transition.
  * - A camera track (zoom + focus point) is recorded as moves on the same clock and rendered by ffmpeg
  *   `zoompan`, so pushing in on a control never changes what the page sees.
  */
 
 export interface DirectorOptions {
-  /** Output frame rate. Default 30. */
+  /** Output frame rate. Default 60. */
   fps?: number
+  /**
+   * How many times slower than real time the page plays while filming. The video plays at true speed; a higher
+   * value catches more frames of each animation and takes longer to record. Default 4; 1 films in real time.
+   */
+  slowmo?: number
   /** Longest a stall outside `hold()` may last in the video, in seconds. Default 0.12. */
   maxStall?: number
   /** The one camera move (curve + length). The cursor moves on the same curve. Default `DEFAULT_MOTION`. */
@@ -49,6 +57,8 @@ export interface DirectorOptions {
   ui?: Partial<UiAdapter>
   /** Where the cursor rests when filming starts, in CSS pixels. Default 62% across, 78% down the viewport. */
   cursor?: { x: number; y: number }
+  /** The name tag beside the cursor, or `false` for the bare arrow. Default `'YZ'`. */
+  cursorLabel?: string | false
   /**
    * How sharp the frames are. Each is rendered at `width / viewport width × the camera's zoom` device pixels
    * per CSS pixel, so the shot fills `width` (the output width) without upscaling, up to `maxScale`. A frame that
@@ -137,21 +147,30 @@ export interface EncodeOptions {
   cover?: boolean
 }
 
-/** Cursor + click ring, drawn above everything. Neutral so it fits any theme. */
-const cursorScript = (ease: string) => `
+/** The cursor's colour: the Atom63 brand blue (brand blue 500). */
+const CURSOR_BLUE = '#2C7FFF'
+
+/**
+ * Cursor + click ring, drawn above everything: a solid blue arrow with a white outline and, unless `label` is
+ * false, a name tag at its lower right, like a multiplayer cursor.
+ */
+const cursorScript = (ease: string, label: string | false) => `
 (() => {
   if (window.__demoCursor) return
   window.__demoCursor = true
   const install = () => {
     const style = document.createElement('style')
     style.textContent = \`
-      #demo-cursor { position: fixed; left: 0; top: 0; width: 28px; height: 28px; z-index: 2147483647;
+      #demo-cursor { position: fixed; left: 0; top: 0; width: 26px; height: 26px; z-index: 2147483647;
         pointer-events: none; transform: translate(-200px, -200px); transition: opacity .2s; will-change: transform; }
-      #demo-cursor svg { position: absolute; left: -3px; top: -2px; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .45));
-        transform-origin: 3px 2px; transition: transform .12s ease-out; }
-      #demo-cursor[data-down] svg { transform: scale(.86); }
+      #demo-cursor > * { transform-origin: 0 0; transition: transform .12s ease-out; }
+      #demo-cursor svg { position: absolute; left: -4px; top: -3.2px; filter: drop-shadow(0 1.5px 3px rgb(0 0 0 / .28)); }
+      #demo-cursor[data-down] > * { transform: scale(.86); }
+      .demo-cursor__label { position: absolute; left: 15px; top: 20px; padding: 3px 7px; border-radius: 999px;
+        background: ${CURSOR_BLUE}; color: #fff; font: 600 11px/1.1 -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+        letter-spacing: .01em; white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
       .demo-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 44px; height: 44px; margin: -22px 0 0 -22px;
-        border-radius: 50%; border: 2px solid rgb(255 255 255 / .9); box-shadow: 0 0 0 1px rgb(0 0 0 / .25);
+        border-radius: 50%; border: 2px solid ${CURSOR_BLUE}; box-shadow: 0 0 0 1px rgb(255 255 255 / .8);
         animation: demo-ring .5s ${ease} forwards; }
       @keyframes demo-ring { from { transform: scale(.3); opacity: .95 } to { transform: scale(1.15); opacity: 0 } }
       * { cursor: none !important; }
@@ -159,7 +178,14 @@ const cursorScript = (ease: string) => `
     document.head.appendChild(style)
     const cursor = document.createElement('div')
     cursor.id = 'demo-cursor'
-    cursor.innerHTML = '<svg width="24" height="28" viewBox="0 0 24 28"><path d="M3 2 L3 22 L8.2 17.4 L11.6 25.2 L15 23.7 L11.7 16.1 L18.6 15.6 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+    cursor.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 3.2 L22 10.4 L13.6 13.6 L10.4 22 Z" fill="${CURSOR_BLUE}" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/></svg>'
+    const label = ${JSON.stringify(label)}
+    if (label) {
+      const tag = document.createElement('div')
+      tag.className = 'demo-cursor__label'
+      tag.textContent = label
+      cursor.appendChild(tag)
+    }
     document.body.appendChild(cursor)
     const place = (e) => { cursor.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)' }
     window.addEventListener('mousemove', place, true)
@@ -178,6 +204,31 @@ const cursorScript = (ease: string) => `
   }
   if (document.body) install()
   else document.addEventListener('DOMContentLoaded', install)
+})()
+`
+
+/**
+ * The page's clock, slowed while filming. `window.__demoTimeScale(k)` makes `Date.now()`, `performance.now()`,
+ * timers and `requestAnimationFrame` timestamps run k times slower than real time, from that moment on (the CDP
+ * Animation domain slows CSS and Web Animations to match).
+ */
+const timeScript = `
+(() => {
+  if (window.__demoTimeScale) return
+  const realNow = performance.now.bind(performance)
+  const realDate = Date.now
+  const realTimeout = window.setTimeout.bind(window)
+  const realInterval = window.setInterval.bind(window)
+  const realFrame = window.requestAnimationFrame.bind(window)
+  let k = 1, real0 = realNow(), virtual0 = real0
+  const install0 = real0, date0 = realDate()
+  const now = () => virtual0 + (realNow() - real0) / k
+  window.__demoTimeScale = (next) => { virtual0 = now(); real0 = realNow(); k = next }
+  performance.now = now
+  Date.now = () => Math.round(date0 + now() - install0)
+  window.setTimeout = (fn, ms, ...args) => realTimeout(fn, (Number(ms) || 0) * k, ...args)
+  window.setInterval = (fn, ms, ...args) => realInterval(fn, (Number(ms) || 0) * k, ...args)
+  window.requestAnimationFrame = (fn) => realFrame(() => fn(now()))
 })()
 `
 
@@ -296,12 +347,16 @@ export class Director {
   readonly motion: CameraMotion
   readonly ui: UiAdapter
   private fps: number
+  private slowmo: number
   private maxStall: number
   private captionOptions: CaptionOptions | false
+  private cursorLabel: string | false
 
   constructor(page: Page, workDir: string, options: DirectorOptions = {}) {
     this.page = page
-    this.fps = options.fps ?? 30
+    this.fps = options.fps ?? 60
+    this.slowmo = Math.max(1, options.slowmo ?? 4)
+    this.cursorLabel = options.cursorLabel ?? 'YZ'
     this.maxStall = options.maxStall ?? 0.12
     this.motion = options.motion ?? DEFAULT_MOTION
     this.ui = { ...DEFAULT_UI, ...options.ui }
@@ -314,22 +369,42 @@ export class Director {
     this.maxScale = options.capture?.maxScale ?? 3
   }
 
-  /** Installs the cursor in every document the page opens. Call before the scene's `setup`. */
-  static async prepare(page: Page, motion: CameraMotion = DEFAULT_MOTION) {
-    await page.addInitScript(cursorScript(motion.ease.css))
+  /**
+   * Installs the cursor and the slow-motion clock in every document the page opens. Call before the scene's
+   * `setup`, with the same `cursorLabel` as the director.
+   */
+  static async prepare(
+    page: Page,
+    motion: CameraMotion = DEFAULT_MOTION,
+    cursorLabel: string | false = 'YZ'
+  ) {
+    await page.addInitScript(timeScript)
+    await page.addInitScript(cursorScript(motion.ease.css, cursorLabel))
   }
 
-  /** Seconds since recording started, on the capture clock. */
+  /** Seconds since recording started, on the scene clock (real time slowed by `slowmo`). */
   now() {
-    return Date.now() / 1000 - this.t0
+    return (Date.now() / 1000 - this.t0) / this.slowmo
+  }
+
+  /** Waits `ms` of scene time. Scene scripts pause with `hold()`. */
+  private wait(ms: number) {
+    return sleep(ms * this.slowmo)
   }
 
   async start() {
     rmSync(this.frameDir, { recursive: true, force: true })
     mkdirSync(this.frameDir, { recursive: true })
-    await this.page.evaluate(cursorScript(this.motion.ease.css))
+    await this.page.evaluate(timeScript)
+    await this.page.evaluate(cursorScript(this.motion.ease.css, this.cursorLabel))
     await this.page.mouse.move(this.x, this.y)
     this.cdp = await this.page.context().newCDPSession(this.page)
+    await this.cdp.send('Animation.enable')
+    await this.cdp.send('Animation.setPlaybackRate', { playbackRate: 1 / this.slowmo })
+    await this.page.evaluate(
+      k => (window as unknown as { __demoTimeScale: (k: number) => void }).__demoTimeScale(k),
+      this.slowmo
+    )
     this.t0 = Date.now() / 1000
     this.stopping = false
     this.capturing = this.captureLoop(this.cdp)
@@ -380,7 +455,7 @@ export class Director {
         this.writes.push(writeFile(file, Buffer.from(data, 'base64')))
       } catch {
         if (this.stopping) break
-        await sleep(16)
+        await this.wait(16)
       }
     }
   }
@@ -394,7 +469,7 @@ export class Director {
   /** An intentional pause: kept at full length in the video. Every other frozen stretch is squeezed. */
   async hold(ms: number) {
     const start = this.now()
-    await sleep(ms)
+    await this.wait(ms)
     this.segments.push({ start, end: this.now(), scale: 1 })
   }
 
@@ -425,16 +500,16 @@ export class Director {
     const bow = Math.min(40, distance * 0.08)
     const nx = -(y - fromY) / (distance || 1)
     const ny = (x - fromX) / (distance || 1)
-    const begin = Date.now()
+    const begin = this.now()
     for (let i = 1; i <= steps; i += 1) {
       const t = this.motion.ease.at(i / steps)
       const arc = Math.sin(Math.PI * t) * bow
       this.x = fromX + (x - fromX) * t + nx * arc
       this.y = fromY + (y - fromY) * t + ny * arc
       await this.page.mouse.move(this.x, this.y)
-      const due = begin + (ms * i) / steps
-      const wait = due - Date.now()
-      if (wait > 0) await sleep(wait)
+      const due = begin + (ms * i) / steps / 1000
+      const wait = (due - this.now()) * 1000
+      if (wait > 0) await this.wait(wait)
     }
     this.x = x
     this.y = y
@@ -465,9 +540,9 @@ export class Director {
       if (Math.hypot(this.x - hoverX, this.y - hoverY) > 30) await this.moveTo(hoverX, hoverY, 420)
       for (let i = 0; i < 6; i += 1) {
         await this.page.mouse.wheel(0, delta / 6)
-        await sleep(18)
+        await this.wait(18)
       }
-      await sleep(120)
+      await this.wait(120)
       const after = await target.boundingBox()
       if (!after || !wheelMoved(box, after)) return
     }
@@ -502,13 +577,13 @@ export class Director {
   /** Presses and releases the mouse where the cursor is. */
   async press() {
     await this.page.mouse.down()
-    await sleep(90)
+    await this.wait(90)
     await this.page.mouse.up()
   }
 
   async click(target: Locator, options: { ax?: number; ay?: number; dwell?: number } = {}) {
     await this.hover(target, options)
-    await sleep(options.dwell ?? 140)
+    await this.wait(options.dwell ?? 140)
     await this.press()
   }
 
@@ -516,12 +591,12 @@ export class Director {
   async type(target: Locator, text: string, delay = 120) {
     await this.click(target)
     await this.page.keyboard.press('ControlOrMeta+A')
-    await sleep(160)
+    await this.wait(160)
     // Each keystroke re-renders; pace the typing at `delay` per character however long the renders take.
     await this.animate(async () => {
       for (const char of text) {
         await this.page.keyboard.insertText(char)
-        await sleep(delay)
+        await this.wait(delay)
       }
       return (text.length * delay) / 1000
     })
@@ -532,7 +607,7 @@ export class Director {
     await this.click(this.ui.selectTrigger(this.page, id))
     const option = this.ui.option(this.page, value)
     await option.waitFor({ state: 'visible' })
-    await sleep(220)
+    await this.wait(220)
     await this.click(option)
     await option.waitFor({ state: 'detached' }).catch(() => undefined)
   }
@@ -556,7 +631,7 @@ export class Director {
     const y = thumbBox.y + thumbBox.height / 2
     this.keepInShot({ x: trackBox.x + trackBox.width / 2, y })
     await this.moveTo(thumbBox.x + thumbBox.width / 2, y)
-    await sleep(160)
+    await this.wait(160)
     // Every step of a drag re-renders; pace the drag as planned however long the renders take.
     await this.animate(async () => {
       let planned = 0
@@ -564,7 +639,7 @@ export class Director {
       for (const stop of stops) {
         const x = trackBox.x + trackBox.width * Math.min(Math.max(stop, 0), 1)
         planned += await this.moveTo(x, y, options.msPerStop ?? 800)
-        await sleep(options.pause ?? 260)
+        await this.wait(options.pause ?? 260)
         planned += options.pause ?? 260
       }
       await this.page.mouse.up()
@@ -795,7 +870,7 @@ export class Director {
 
   async stop() {
     await this.nudge()
-    await sleep(200)
+    await this.wait(200)
     this.stopping = true
     await this.capturing
     await Promise.all(this.writes)

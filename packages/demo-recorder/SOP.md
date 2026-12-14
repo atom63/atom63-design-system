@@ -32,7 +32,7 @@ cloud: `/opt/pw-browsers/chromium`).
 npx demo-recorder --list                    # scene ids, and the extra styles each has
 npx demo-recorder --preview <scene>         # fast 960 px pass, to demos/preview/, about a minute
 npx demo-recorder sheet demos/preview/<scene>.mp4   # timestamped contact sheet to review it
-npx demo-recorder <scene>                   # final: 1920 px wide, 30 fps, MP4 + JPEG cover
+npx demo-recorder <scene>                   # final: 1920 px wide, 60 fps, MP4 + JPEG cover
 npx demo-recorder                           # every scene, one MP4 each
 npx demo-recorder --publish <dir>           # and copy the MP4s and covers there
 npx demo-recorder --style spec <scene>      # the optional spec style (section 4)
@@ -270,6 +270,14 @@ ui: {
 
 - **Cursor:** an init script draws a cursor and click ring in the page and moves them on real `mousemove`
   and `mousedown`. Playwright's mouse drives the UI, so what the cursor does is what happened, drags included.
+  The cursor is a solid brand-blue arrow with a white outline and a name tag at its lower right
+  (`cursorLabel`, default `'YZ'`; `false` for the bare arrow).
+- **Slow motion:** while filming, the page plays `slowmo` times slower than real time (default 4): CDP's
+  Animation domain slows CSS transitions and Web Animations, and an init script slows `Date.now()`,
+  `performance.now()`, timers and animation-frame timestamps. The director's clock, cursor moves and pauses slow
+  with it, so the video plays at true speed while each screenshot (about 60 ms at 2x) catches every frame of a
+  transition: about 60 frames a second of page motion instead of 15. Recording takes about `slowmo` times as
+  long. Pause a scene with `hold()`, not `page.waitForTimeout()`, which does not slow down.
 - **Frames:** CDP screenshots, back to back, each rendered at the scale its shot needs: the output width over the
   viewport, times the camera's zoom (3x at most), so a push-in is re-rendered, not upscaled. A frame slower than
   about 90 ms lowers the next one's scale, so motion keeps its frame rate; a frame identical to the last is

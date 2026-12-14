@@ -58,6 +58,8 @@ export const scenes: Scene[] = [{
 - **One camera move.** Every zoom and pan is point to point on one curve and one length from a motion token,
   with zoom and pan as one motion, rendered sub-pixel by ffmpeg. `verifyMotion` keeps it that way in CI.
 - **Slow apps play at true speed.** Render stalls are cut; `hold()` and `animate()` keep their timing.
+- **Smooth page motion.** The page plays 4x slower while filming (`slowmo`), so transitions are caught at about
+  60 fps even though each sharp screenshot takes ~60 ms; the video is 60 fps.
 - **Before / after.** A comparison scene records one input on two versions of the UI and lays them side by
   side with a headline and labels, played together or one after the other (SOP section 5).
 - **Caption cards.** One line per beat in a band under the video, so it reads with the sound off, plus an
