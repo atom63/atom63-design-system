@@ -16,6 +16,7 @@ const panelStyle: CSSProperties = {
   alignItems: 'center',
   color: 'var(--a63-text-primary)',
   display: 'flex',
+  flexWrap: 'wrap',
   fontSize: 14,
   justifyContent: 'center',
   padding: 12,
@@ -56,6 +57,7 @@ export const WithHandle: Story = {
         height: 220,
         overflow: 'hidden',
         width: 480,
+        maxWidth: '100%',
       }}
     >
       <ResizablePanelGroup direction="horizontal">
@@ -81,6 +83,7 @@ export const Vertical: Story = {
         height: 320,
         overflow: 'hidden',
         width: 480,
+        maxWidth: '100%',
       }}
     >
       <ResizablePanelGroup direction="vertical">
@@ -110,6 +113,7 @@ export const Themes: Story = {
                 borderRadius: 'var(--radius-lg)',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}
@@ -146,6 +150,7 @@ export const Nested: Story = {
         height: 320,
         overflow: 'hidden',
         width: 480,
+        maxWidth: '100%',
       }}
     >
       <ResizablePanelGroup direction="horizontal">
@@ -201,6 +206,7 @@ function EndpointResizable({ label }: { label: string }) {
         background: 'var(--a63-surface-panel)',
         color: 'var(--a63-text-primary)',
         display: 'flex',
+        flexWrap: 'wrap',
         gap: 12,
         padding: 12,
       }}

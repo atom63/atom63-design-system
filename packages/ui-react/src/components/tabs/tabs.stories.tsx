@@ -192,6 +192,7 @@ export const Themes: Story = {
                 borderRadius: 'var(--radius-lg)',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}

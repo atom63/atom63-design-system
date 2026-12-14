@@ -82,7 +82,7 @@ export const Playground: StoryObj<Meta<{ size?: SelectSize; variant?: SelectVari
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'start' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
       {selectSizes.map(size => (
         <Demo key={size} size={size} />
       ))}
@@ -110,7 +110,7 @@ export const Disabled: Story = {
  *  every size. */
 export const Invalid: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'start' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
       {selectSizes.map(size => (
         <Demo invalid key={size} size={size} />
       ))}
@@ -221,7 +221,7 @@ export const Scrollable: Story = {
  */
 export const States: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'start' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
       {(['placeholder', 'hover', 'focus'] as const).map(target => (
         <div key={target} style={{ width: 220 }}>
           <Select items={ITEMS}>
@@ -389,6 +389,7 @@ function ReviewCell({ label, providerProps }: { label: string; providerProps: Pr
           background: 'var(--a63-surface-panel)',
           color: 'var(--a63-text-primary)',
           display: 'flex',
+          flexWrap: 'wrap',
           gap: 12,
           minHeight: 72,
           padding: 12,

@@ -125,7 +125,7 @@ export const Playground: Story = {
 // sliding transition — and the `tabClassName` per-segment escape hatch.
 export const Backplate: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       <Demo animateBackplate />
       <Demo animateBackplate={false} />
       <Demo tabClassName="uppercase" />
@@ -135,7 +135,7 @@ export const Backplate: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       {segmentedControlSizes.map(size => (
         <Demo key={size} size={size} />
       ))}
@@ -231,6 +231,7 @@ function StateRows() {
               alignItems: 'center',
               background: 'var(--a63-surface-page)',
               display: 'flex',
+              flexWrap: 'wrap',
               gap: 16,
               padding: 12,
             }}
@@ -346,7 +347,7 @@ export const RightToLeft: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       <Demo variant="label" />
       <Demo items={ICON_ITEMS} variant="icon" />
     </div>
@@ -355,7 +356,7 @@ export const Variants: Story = {
 
 export const Tones: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       <Demo tone="neutral" />
       <Demo tone="accent" />
     </div>
@@ -366,7 +367,7 @@ export const Tones: Story = {
    of both tones takes the system selection colours. */
 export const ForcedColors: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       <Demo tone="neutral" />
       <Demo tone="accent" />
       <Demo items={ICON_ITEMS} variant="icon" />
@@ -387,6 +388,7 @@ export const Themes: Story = {
                 borderRadius: 'var(--radius-lg)',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}
