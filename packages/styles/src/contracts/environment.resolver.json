@@ -78,7 +78,7 @@
                         "args": [{ "ref": "a63.row.min.size" }, { "ref": "a63.menu.row.cap" }]
                       }
                     },
-                    "$description": "Rendered floor for a row in a popup menu or listbox (DropdownMenu, ContextMenu, Menubar, Select). In the web design language it stops at 32px on touch, as shadcn, Base UI, Ark UI and Frosted UI menus do, short of the 44px list row: a menu keeps the web type size, and that text in a 44px row reads as an iOS sheet dropped into a web page. Each row owns the 2px gap below it, so neighbouring hit areas meet and the tap pitch is 34px (WCAG 2.5.8 asks for 24px). The iOS design language takes the full row floor (44px on touch), where the control type grows with it. Equal to the row floor on fine pointers."
+                    "$description": "Rendered floor for a row in a popup menu or listbox (DropdownMenu, ContextMenu, Menubar, Select). In the web design language it stops at 32px on touch, as shadcn, Base UI, Astryx and Frosted UI menus do, short of the 44px list row: a menu keeps the web type size, and that text in a 44px row reads as an iOS sheet dropped into a web page. Each row owns the 2px gap below it, so neighbouring hit areas meet and the tap pitch is 34px (WCAG 2.5.8 asks for 24px). The iOS design language takes the full row floor (44px on touch), where the control type grows with it. Equal to the row floor on fine pointers."
                   }
                 }
               }
