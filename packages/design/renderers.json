@@ -215,7 +215,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "7d3e53a0bed83d18420f7054f7de89106da25f2c416c9ab85e8bbd628c959301",
             "values": 1310
           }
@@ -224,8 +224,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "884e6d431233abae4b9ecd265dd922ca760d3f19210921feba6f524cc1a639c9",
+            "commit": "87628e0",
+            "cellsSha256": "e5dacd22537444b76fad4e74a461e1034cd539b1510534a5342a2899ed3d5d69",
             "values": 1040
           }
         },
@@ -233,16 +233,16 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "1ac4ee2c0aa8e4957233c04537b79eb8821fcbfbc14fd5b8c289a5709971eb00",
-            "values": 10140
+            "commit": "87628e0",
+            "cellsSha256": "1294eeb38e3c4288965d46ff5be5649af788385dd702ea8c5f2ef8817fafbe87",
+            "values": 10410
           }
         },
         "amount": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "1289a1a086f30abe7a5dbe896b54ba8e458958ed0f795f5a7c00a26b718769a4",
             "values": 270
           }
@@ -251,7 +251,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "11937833c4abb49878b87b17e26793830bfb8e6aa90af73ed7cb7e7c895db14e",
             "values": 2220
           }
@@ -260,7 +260,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "999ec5aadecb713e7613e6cba7da7559081700dd493d46e1aa2ecb3b46a73418",
             "values": 12030
           }
@@ -269,8 +269,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "867ab7a9cdc38eb51483207d9a4edcf0e40e7d411455a9bc63540449397a1879",
+            "commit": "87628e0",
+            "cellsSha256": "3741f2f1e5a7bab17620a7519b426a2be004f768397f29f0306b78bbebf660bf",
             "values": 21940
           }
         },
@@ -278,7 +278,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "e1fbc221be231f606d7e2358e4dff3d697589a39f720892c67a29d450492c8a0",
             "values": 610
           }
@@ -287,8 +287,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "d62948c10d86467741c596c459d6a23089bb40c4ea66ff8dc373efd271b6024b",
+            "commit": "87628e0",
+            "cellsSha256": "3b5e99fc72db03839f602ba1cf3fadd45f082f4f09c98f0da30a4a23880f7252",
             "values": 31140
           }
         },
@@ -296,8 +296,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "1ebc443b8c42001840533635635f70134c2c888712e5b892b5561b2affd5c1fd",
+            "commit": "87628e0",
+            "cellsSha256": "955b7b3d61c4216893ce6eb7777b4b6f16a4dbcc9d559d04905a4a4854512622",
             "values": 3060
           }
         },
@@ -305,25 +305,25 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "1bbd8a5af289e1eb3cad631dfaf3860b134603a262eaba1c2aab9dc0e7b19429",
-            "values": 26670
+            "commit": "87628e0",
+            "cellsSha256": "e59e1241b3be695e6a7248be5693db3531c29c4571b85a3a2b4ec59af049752e",
+            "values": 27190
           }
         },
         "carousel": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "b3308f10b96c08e4efcf3c7e814d52281d15894c8a44c1c16c991cc5b6fb8502",
-            "values": 16880
+            "commit": "87628e0",
+            "cellsSha256": "a2d6b900ec26d9e4a55fd3511ecbfcad79f3ea4310db831f6332286d4eefdcf1",
+            "values": 18140
           }
         },
         "chat-composer": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "4c664d4f0e6558bf849b34c1bc1fe86d0f4ba8495ade81ac6b7990873c6e52e0",
             "values": 1300
           }
@@ -332,7 +332,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "fc21c151cd6fae1f9dd77f1e90caafbf9df7509af3ef2a3f233ffae5d4032322",
             "values": 200
           }
@@ -341,7 +341,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "77511301092a09963850dcdecac6c2ef182a5034b65dcdb89b7aaa7da9e04f34",
             "values": 1530
           }
@@ -350,8 +350,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "5364bfc7287fc48e21b02217e457a94dce0d1ccd2fd514a65b8f37d154a58f5f",
+            "commit": "87628e0",
+            "cellsSha256": "921d581a35d92684e016a8fc0cb817a4f301a9a5981786cd7eecc80c4987ce60",
             "values": 3150
           }
         },
@@ -359,7 +359,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "28551709b93ca9830c9a42a8427b51349400d1b4011bcc488ed96a091f2791ac",
             "values": 40
           }
@@ -368,7 +368,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "511b9f053cefcac02c3b177e2dea88ad3128936a7b2f5e6da78d214d7cc7c59d",
             "values": 80
           }
@@ -377,16 +377,25 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "278f85f8faabfa8b8dfff259cc3af461c73efa61b88a8d18d7fc66f2b62c987b",
             "values": 180
+          }
+        },
+        "command": {
+          "file": "crates/atom63-design/tests/golden.rs",
+          "name": "every_recipe_reaches_its_golden_cells",
+          "passed": {
+            "commit": "87628e0",
+            "cellsSha256": "f9c322015bee6a98ed81dced1934f06900ce5fc8e29f3c6db8d27baf8613ecf6",
+            "values": 4920
           }
         },
         "destination-link": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "65ff401299c445ab66ea21fe6b52dbaf89cea612ca19bb1fbe1fad231516f7f7",
             "values": 330
           }
@@ -395,26 +404,26 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "f330670cf0b934a3e364f68d90ef494e4b0da7acaedac87e4475c55c89030dbc",
-            "values": 8920
+            "commit": "87628e0",
+            "cellsSha256": "3920131b6348168ea03cec662283eecc6d539adbbc66b1860292d467f72d89bf",
+            "values": 9170
           }
         },
         "dropdown-menu": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "b18d88139ec1bc759d88f058793625879b27a2590fa9d684a52c508a6f96f28d",
-            "values": 6980
+            "commit": "87628e0",
+            "cellsSha256": "e2f4790e440c21e41a9d7e247260133f8974d319959336cf16aedf65fae33367",
+            "values": 7160
           }
         },
         "empty": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "cced45254ef7d79c45b8125275ef62005424fcc7e24080372d9b7f0dc955a751",
+            "commit": "87628e0",
+            "cellsSha256": "bfff4609361a603ae0c6a1902b3aa0030a7a56608b041e62ffad7d9427c9f304",
             "values": 2250
           }
         },
@@ -422,8 +431,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "d83c45d3c80d806e14ecdb812a6cc307d26d8384572c432455c286d749633f83",
+            "commit": "87628e0",
+            "cellsSha256": "ebe9f26b0b0b9fd8a4501addb31fae576b5d517f28c472d48701e47025304d2d",
             "values": 1840
           }
         },
@@ -431,7 +440,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "06295c7da3c82a672c2c1ec5a432ef10b10672932aa673961858ef08669c312e",
             "values": 5430
           }
@@ -440,8 +449,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "c2d1ac6b36f1ff6ee4cfdce00babb1c4477ac94b2acfbac4193bf69efd3fff27",
+            "commit": "87628e0",
+            "cellsSha256": "37af288e19ba9f5f4a342c58cf1f90b6c2414078c7384f879e9b0a89db83fbca",
             "values": 18210
           }
         },
@@ -449,8 +458,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "736b36263d70472f2444b66122c177a6f3a68c05a23b3884ec84fe3af60be1a6",
+            "commit": "87628e0",
+            "cellsSha256": "e9d000a0067477421ed687ab3b2a6e8d0692ee53b87d875ba4913cedf15ef66b",
             "values": 320
           }
         },
@@ -458,8 +467,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "1e26ccb55780e02bf3d8c5c9580bc4672487b05947642f9f61755bcca08cf03a",
+            "commit": "87628e0",
+            "cellsSha256": "1b0723e900e94b54c33a67087564a1df8c2296bac8af610cecd37ebd6d965a37",
             "values": 200
           }
         },
@@ -467,8 +476,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "6989230dbb03c3a88880afd6d1ef9b196284914b3a2e49a83595622216f78180",
+            "commit": "87628e0",
+            "cellsSha256": "0d5b32bbed4f9b416e82fae446c251f4203a63af81342378995016931d5d66e1",
             "values": 1860
           }
         },
@@ -476,7 +485,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "3b3c59b87bddba3087df5bd283018169d0e4233472c192728ce9166d5877dafc",
             "values": 1600
           }
@@ -485,7 +494,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "38ff046d6a9c946fd375c02e6e6bc6cd4fd65da9009969d5547ee92efe7d4700",
             "values": 660
           }
@@ -494,8 +503,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "eeb3381d31c97e30413dd78435676e82b36739c9b3be5865da569114b80ea362",
+            "commit": "87628e0",
+            "cellsSha256": "c7df12ac11882c665b3aa5dd6333cc8a7ca6cf6917875a2d79d050b2847ce7e5",
             "values": 1550
           }
         },
@@ -503,8 +512,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "d89f414bbc32c030223ff99444dd722eb44494ac02dece0afcd283c528c00f66",
+            "commit": "87628e0",
+            "cellsSha256": "384758e35625f807b806333a4885cf767d2774585efbdb6d4991d8891623895b",
             "values": 640
           }
         },
@@ -512,7 +521,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "ce848fdec53ddaad00f33cafc7603212aa01e17592a7f193c80914238d3ee458",
             "values": 1400
           }
@@ -521,7 +530,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "4ba97a6974733cda76ccbfd7ab9298f9c216760105fd92bee33c241f32b8417e",
             "values": 390
           }
@@ -530,8 +539,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "42e5304fa994d20c5f15068d392a786df270b78c3126ef96986d105a8d819d77",
+            "commit": "87628e0",
+            "cellsSha256": "2c551f7ca43e0014f8cf6b5094438dd4787d2f83c07d4be1f11f9aa268026a21",
             "values": 6700
           }
         },
@@ -539,16 +548,16 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "6ad0a5c994d42d97c6505d74811e0e5e4b95a91c258747db6ba0a248385bc06a",
-            "values": 16960
+            "commit": "87628e0",
+            "cellsSha256": "24fa9cb282614489705cb623e0f37295b7e677340e8b78a7c537aa1c39d0b075",
+            "values": 18720
           }
         },
         "skeleton": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "dbda21cec229fa478c4c99875df25fbf6553c4846fc2de4207ed8d094ec5260c",
             "values": 180
           }
@@ -557,8 +566,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "91f248b73fe451d3dc5f96b2e48c582d45207064d1ee964ffdf652fdcbe789d4",
+            "commit": "87628e0",
+            "cellsSha256": "e2af6bd0730a7ecd434ab020f3c3c21de5a467d16b33cee1995acf54baebc373",
             "values": 880
           }
         },
@@ -566,7 +575,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "955d3b229a06b7c475ff45583a73e22e523697f73197aa46d99fb14aef72c00f",
             "values": 960
           }
@@ -575,7 +584,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "3cccc1ef1cf10022082f886ad1d361276aefe1f60592a2f699ae08652bfd6147",
             "values": 2840
           }
@@ -584,8 +593,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "26c32e38a029a661d9c92df0d838c1081d93a6a679174a7713c1f6cca4c4d08b",
+            "commit": "87628e0",
+            "cellsSha256": "9c1c4b5802773f6f109e61f4ef27c37b60cb8b4c23945f13638e2950f2ce4d1b",
             "values": 920
           }
         },
@@ -593,8 +602,8 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "c0f7ea1226bad5c1e528a42b420552f7aed7e31fa20ab6b73b69faefafe47875",
+            "commit": "87628e0",
+            "cellsSha256": "d242b9542bc96914ededde7552ad7e51b9204fca3109f5f7c8617d9079744796",
             "values": 8490
           }
         },
@@ -602,7 +611,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "ecfb77a0f0f38735763121fbf745ed81107ebea2aa7a7caa7a18872414d4617b",
             "values": 4410
           }
@@ -611,17 +620,17 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "862f315e14441183b269f521a0edf23afbb2cc9d1ace14dfae5840fbb9fd6700",
-            "values": 3500
+            "commit": "87628e0",
+            "cellsSha256": "117d1896d77769930d51b7006e1334ccb6bd31af7f18cba8218142eda9023c96",
+            "values": 5050
           }
         },
         "toggle": {
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
-            "cellsSha256": "72670510d1f3107176c8a4df23857c0563118fa2f0d8e64a040d868363f0d6c8",
+            "commit": "87628e0",
+            "cellsSha256": "5563d817ce5d0a2ddb2f10572c67f4a6dfd3144a923c3ad9304ab489aa6d2849",
             "values": 5580
           }
         },
@@ -629,7 +638,7 @@
           "file": "crates/atom63-design/tests/golden.rs",
           "name": "every_recipe_reaches_its_golden_cells",
           "passed": {
-            "commit": "47b0e0a",
+            "commit": "87628e0",
             "cellsSha256": "cb1f94ba62d8c3cab970db0877735b6d802abe37794a45f34753a7d01839771f",
             "values": 4990
           }
@@ -639,7 +648,7 @@
         "file": "crates/atom63-behavior/tests/transitions.rs",
         "name": "every_transition_case_passes",
         "passed": {
-          "commit": "47b0e0a",
+          "commit": "87628e0",
           "transitionsSha256": "9dda8f93a3b83ce853fedea1640126ebbf4e4572916e051127adc96ffd37cc91",
           "cases": 112
         }
