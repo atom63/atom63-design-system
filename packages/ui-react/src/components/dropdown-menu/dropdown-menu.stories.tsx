@@ -63,7 +63,8 @@ function ReviewMenuItems() {
 /*
  * A labelled cell that holds one OPEN menu. The menu (and any submenu) portals
  * into the cell and the cell reserves the menu's height, so several open menus
- * share one capture without covering each other. Non-modal: two open modal
+ * share one capture without covering each other; it keeps its side and full
+ * height even when the cell runs past the viewport. Non-modal: two open modal
  * menus would each hide the other from assistive tech.
  */
 function ReviewCell({
@@ -104,7 +105,13 @@ function ReviewCell({
           <PortalContainerProvider container={container}>
             <DropdownMenu defaultOpen modal={false}>
               <DropdownMenuTrigger render={<Button variant="outline">{triggerLabel}</Button>} />
-              <DropdownMenuContent align="start">{children}</DropdownMenuContent>
+              <DropdownMenuContent
+                align="start"
+                collisionAvoidance={{ side: 'none' }}
+                style={{ maxHeight: 'none' }}
+              >
+                {children}
+              </DropdownMenuContent>
             </DropdownMenu>
           </PortalContainerProvider>
         ) : null}

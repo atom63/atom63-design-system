@@ -29,8 +29,9 @@ export function PreviewCard({
   return (
     <div
       style={{
+        /* Fill only (rule 7, one boundary): a bordered frame would outline the
+           bordered surfaces it shows (menus, popovers, cards) a second time. */
         background: 'var(--a63-surface-panel)',
-        border: '1px solid var(--a63-border-subtle)',
         borderRadius: '1rem',
         color: 'var(--a63-text-primary)',
         display: 'grid',

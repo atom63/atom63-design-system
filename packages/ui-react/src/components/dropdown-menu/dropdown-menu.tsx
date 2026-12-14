@@ -106,6 +106,8 @@ export function DropdownMenuTrigger({
 export interface DropdownMenuContentProps extends DropdownMenuPrimitive.Popup.Props {
   align?: DropdownMenuPrimitive.Positioner.Props['align']
   alignOffset?: DropdownMenuPrimitive.Positioner.Props['alignOffset']
+  /** How the menu avoids the edges of its boundary: flip or shift by default; `{ side: 'none' }` keeps the side you set. */
+  collisionAvoidance?: DropdownMenuPrimitive.Positioner.Props['collisionAvoidance']
   portalContainer?: DropdownMenuPrimitive.Portal.Props['container']
   portalProps?: DropdownMenuPrimitive.Portal.Props
   side?: DropdownMenuPrimitive.Positioner.Props['side']
@@ -119,6 +121,7 @@ export function DropdownMenuContent({
   alignOffset,
   children,
   className,
+  collisionAvoidance,
   portalContainer,
   portalProps,
   side = 'bottom',
@@ -136,6 +139,7 @@ export function DropdownMenuContent({
         align={align}
         alignOffset={alignOffset}
         className="a63-Menu-positioner"
+        collisionAvoidance={collisionAvoidance}
         data-slot="dropdown-menu-positioner"
         side={side}
         sideOffset={sideOffset}

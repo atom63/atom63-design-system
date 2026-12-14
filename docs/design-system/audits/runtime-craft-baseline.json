@@ -181,21 +181,6 @@
       "div[slot=frame] \"terminal / lightPanel\"": 1
     }
   },
-  "ui-react-menu--preview": {
-    "nested-outline": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 4
-    }
-  },
-  "ui-react-menu--themes": {
-    "nested-outline": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 7
-    }
-  },
-  "ui-react-menu--tones": {
-    "nested-outline": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 8
-    }
-  },
   "ui-react-searchfield--plain": {
     "one-boundary": {
       "div \"BugFeatureDesign\"": 1
