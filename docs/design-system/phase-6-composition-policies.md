@@ -46,8 +46,12 @@ its check.
    `--a63-action-primary` or drawn in `--a63-text-accent`. Two things don't count: a link inside a
    sentence, and a checked checkbox, radio or switch, which is form state the system paints in the accent.
    All 26 templates are within budget, so nothing is baselined.
-4. **6d, consumers.** `atom63 check` reports the same budgets, and the vibe measures read them from
-   the policy instead of their own constants.
+4. **6d, consumers (done).** `atom63 check` reports every policy with its budget (`policies` in
+   `check.report`): a lint-held policy with its finding count, and a policy only a render or a
+   review can hold as not checked here, naming the check that holds it in the system, so a
+   consumer's pass never reads as a budget it did not test. The plugin exports the generated
+   policies as `@atom63/eslint-plugin/core/policies`. The vibe measures already read
+   `PRIMARY_BUDGET` through `findWarnings` (6a), and the vibe report's label now does too.
 
 ## Decided: what counts as a container
 

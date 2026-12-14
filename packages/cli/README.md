@@ -90,6 +90,13 @@ with one exit code (`check.report`; exit 1 when anything is an error). It runs:
 - command replay: every `atom63 <command>` in a code span or block of the project's Markdown must
   be a command in the manifest, with flags it takes.
 
+The report also lists the composition policies (`policies`: how components combine in a view, from
+`packages/design/policies/composition.json`), each with its budget. A policy that lint holds shows
+how many findings break it; one that only a render or a review can hold (the accent-cue budget, one
+boundary per surface, hierarchy) is listed as not checked here, so a pass never claims a budget it
+did not test. The text report prints them for a whole-project check only; an edit hook gets its
+findings alone.
+
 With no paths it checks the whole project; `--changed` checks git's changed and untracked files
 and `--staged` its staged ones (read with `-z`, so non-ASCII names work). A path that does not
 exist fails with `check.path_not_found`, one outside the project with `check.path_outside_project`;

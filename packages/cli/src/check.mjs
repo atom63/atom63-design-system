@@ -15,6 +15,11 @@
  *   of that command, so the docs an agent reads cannot teach it a command
  *   that fails.
  *
+ * - `policies`: the composition policies (`packages/design/policies`), each
+ *   with its budget, the lint findings that hold it here, or that only a
+ *   render or a review can hold it, so a report never implies a budget was
+ *   checked when it was not.
+ *
  * The scanners are resolved from the project, so the check uses the same
  * versions as `pnpm lint`. When one it needs is missing, the check fails with
  * `check.missing_dependency` rather than skip a part. It reports and never fixes.
@@ -229,6 +234,35 @@ function commandsIn(cwd, files, known) {
 }
 
 /**
+ * The composition policies as this check holds them: a policy with a lint check
+ * counts that rule's findings; one held only by a render (`runtime`) or a
+ * review (`rubric`) is listed as unchecked here, with what holds it in the
+ * design system. Null when the project's plugin predates the policies.
+ */
+async function policies(cwd, findings) {
+  const data = await importFromProject(cwd, '@atom63/eslint-plugin/core/policies')
+  if (!data) return null
+  return data.compositionPolicies.map(policy => {
+    const lint = policy.checks.filter(check => check.kind === 'lint' && !check.planned)
+    const rules = new Set(lint.map(check => `atom63/${check.name}`))
+    return {
+      id: policy.id,
+      scope: policy.scope,
+      budget: policy.budget,
+      ...(policy.max === undefined ? {} : { max: policy.max }),
+      checked: lint.length > 0,
+      ...(lint.length > 0
+        ? { findings: findings.filter(finding => rules.has(finding.rule)).length }
+        : {
+            heldBy: policy.checks
+              .filter(check => !check.planned)
+              .map(check => `${check.kind} ${check.name}`),
+          }),
+    }
+  })
+}
+
+/**
  * Check a project. `commands` is the command table (name and flags), passed in
  * so the replay checks against exactly what this CLI accepts.
  */
@@ -308,6 +342,7 @@ export async function check({
       errors,
       warnings: findings.length - errors,
       findings,
+      policies: await policies(cwd, findings),
     },
   }
 }

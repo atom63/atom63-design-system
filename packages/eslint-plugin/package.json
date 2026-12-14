@@ -16,6 +16,7 @@
     ".": "./src/index.mjs",
     "./core/craft": "./src/core/craft.mjs",
     "./core/escapes": "./src/core/escapes.mjs",
+    "./core/policies": "./src/core/policies.generated.mjs",
     "./rule-data": "./generated/rule-data.json",
     "./package.json": "./package.json"
   },
