@@ -1,5 +1,11 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.14
+
+### Patch Changes
+
+- [#798](https://github.com/atom63/atom63-design-system/pull/798) [`f22e611`](https://github.com/atom63/atom63-design-system/commit/f22e6118d454a0957b018d952e4b41aeb41fdfdc) Thanks [@atom63](https://github.com/atom63)! - `atom63 check` reports the composition policies: each policy's budget, with the lint findings that break it, or a note that only a render or a review holds it, so a pass never claims a budget it did not test. `@atom63/eslint-plugin` exports the policies as `@atom63/eslint-plugin/core/policies`.
+
 ## 0.1.0-beta.13
 
 ### Patch Changes
