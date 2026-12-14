@@ -279,6 +279,8 @@
     "--a63-menu-popup-background",
     "--a63-menu-popup-gloss",
     "--a63-menu-popup-padding",
+    "--a63-menu-row-cap",
+    "--a63-menu-row-min-size",
     "--a63-message-incoming-foreground",
     "--a63-motion-control-feedback-duration",
     "--a63-motion-disclosure-duration",
@@ -2404,6 +2406,12 @@
       "tier": "internal"
     },
     "--a63-menu-popup-padding": {
+      "tier": "internal"
+    },
+    "--a63-menu-row-cap": {
+      "tier": "internal"
+    },
+    "--a63-menu-row-min-size": {
       "tier": "internal"
     },
     "--a63-message-incoming-foreground": {
