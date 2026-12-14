@@ -83,6 +83,25 @@ export function toRgba(color) {
   return { r: clip(r), g: clip(g), b: clip(b), a: clip(color.alpha) }
 }
 
+/** True when the colour lies inside sRGB, to within half an 8-bit step. */
+export function inSrgb(color) {
+  const tolerance = 0.5 / 255
+  return oklabToSrgb(color.L, color.a, color.b).every(v => v >= -tolerance && v <= 1 + tolerance)
+}
+
+/** The colour in Display P3 0–1 (gamma encoded like sRGB), clipped to the gamut. */
+export function toDisplayP3(color) {
+  const clip = v => Math.min(1, Math.max(0, v))
+  const [r, g, b] = oklabToSrgb(color.L, color.a, color.b).map(toLinear)
+  // Linear sRGB to linear Display P3 (both D65), as CSS Color 4 converts through XYZ.
+  return {
+    r: clip(toGamma(0.8224621209 * r + 0.1775378791 * g)),
+    g: clip(toGamma(0.0331941989 * r + 0.9668058011 * g)),
+    b: clip(toGamma(0.0170826307 * r + 0.0723974407 * g + 0.9105199286 * b)),
+    a: clip(color.alpha),
+  }
+}
+
 const NAMED = { black: [0, 0, 0, 1], white: [1, 1, 1, 1], transparent: [0, 0, 0, 0] }
 
 /** `black`, `white` or `transparent`; null for any other keyword. */
