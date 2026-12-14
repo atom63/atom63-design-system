@@ -554,6 +554,14 @@
         },
         "--a63-on-media-veil-strong": {
           "description": "A stronger shade laid over media."
+        },
+        "--a63-on-media-shadow": {
+          "description": "Lifts a bare mark or a small label drawn straight on a photo or wallpaper, with no backplate: `text-shadow-on-media`, or `drop-shadow-on-media` for an icon. It separates the mark from a busy picture but does not by itself make text meet 4.5:1 on a bright one; put that text on --a63-on-media-surface or a veil.",
+          "readOnly": true
+        },
+        "--a63-on-media-shadow-strong": {
+          "description": "The wider shadow for large type and big marks over a picture (a lock-screen clock, a hero title): `text-shadow-on-media-strong` or `drop-shadow-on-media-strong`.",
+          "readOnly": true
         }
       }
     },

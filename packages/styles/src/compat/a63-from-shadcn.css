@@ -71,6 +71,8 @@
   --a63-on-media-ring: rgb(255 255 255 / 0.9);
   --a63-on-media-veil: rgb(0 0 0 / 0.1);
   --a63-on-media-veil-strong: rgb(0 0 0 / 0.2);
+  --a63-on-media-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  --a63-on-media-shadow-strong: 0 2px 8px rgb(0 0 0 / 0.4);
   --a63-focus-ring: var(--ring);
 
   /* ── Tactile archetype tokens → FLAT (shadcn has no bevel/gloss system) ── */

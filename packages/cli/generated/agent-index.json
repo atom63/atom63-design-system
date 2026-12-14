@@ -19332,10 +19332,6 @@
      "value": "var(--a63-surface-shadow)"
     },
     {
-     "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
-     "value": "var(--a63-surface-shadow)"
-    },
-    {
      "scope": ":where([data-a63-theme])",
      "value": "var(--a63-surface-shadow)"
     }
@@ -19353,10 +19349,6 @@
    "values": [
     {
      "scope": ":root, [data-a63-theme]",
-     "value": "var(--a63-surface-raised-shadow)"
-    },
-    {
-     "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
      "value": "var(--a63-surface-raised-shadow)"
     },
     {
@@ -20525,6 +20517,38 @@
     {
      "scope": ":root",
      "value": "var(--color-white-90)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-on-media-shadow",
+   "layer": "semantic",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "media",
+   "description": "Lifts a bare mark or a small label drawn straight on a photo or wallpaper, with no backplate: `text-shadow-on-media`, or `drop-shadow-on-media` for an icon. It separates the mark from a busy picture but does not by itself make text meet 4.5:1 on a bright one; put that text on --a63-on-media-surface or a veil.",
+   "readOnly": true,
+   "type": "shadow",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "0px 1px 2px rgba(0, 0, 0, 0.5)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-on-media-shadow-strong",
+   "layer": "semantic",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "media",
+   "description": "The wider shadow for large type and big marks over a picture (a lock-screen clock, a hero title): `text-shadow-on-media-strong` or `drop-shadow-on-media-strong`.",
+   "readOnly": true,
+   "type": "shadow",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "0px 2px 8px rgba(0, 0, 0, 0.4)"
     }
    ]
   },
@@ -22773,6 +22797,10 @@
      "value": "1px"
     },
     {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0px"
+    },
+    {
      "scope": "[data-a63-theme='retro']",
      "value": "2px"
     },
@@ -23089,28 +23117,12 @@
      "value": "var(--a63-surface-shadow)"
     },
     {
-     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "var(--a63-surface-shadow)"
-    },
-    {
      "scope": "[data-a63-theme='retro']",
-     "value": "var(--a63-surface-shadow)"
-    },
-    {
-     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
      "value": "var(--a63-surface-shadow)"
     },
     {
      "scope": "[data-a63-theme='terminal']",
      "value": "var(--a63-surface-shadow)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
-     "value": "var(--a63-surface-shadow)"
-    },
-    {
-     "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
-     "value": "0 1px 3px color-mix(in oklch, black 8%, transparent), 0 4px 12px -2px color-mix(in oklch, black 10%, transparent)"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -23159,28 +23171,12 @@
      "value": "inset 0 1px 0 color-mix(in oklch, white 55%, transparent), 0 6px 16px -6px color-mix(in oklch, black 22%, transparent), 0 1px 3px -1px color-mix(in oklch, black 12%, transparent)"
     },
     {
-     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "inset 0 1px 0 color-mix(in oklch, white 55%, transparent), 0 6px 16px -6px color-mix(in oklch, black 22%, transparent), 0 1px 3px -1px color-mix(in oklch, black 12%, transparent)"
-    },
-    {
      "scope": "[data-a63-theme='retro']",
-     "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-soft)"
-    },
-    {
-     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
-     "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-soft)"
+     "value": "inset 1px 1px 0 color-mix(in oklch, white 55%, transparent), inset -1px -1px 0 color-mix(in oklch, black 22%, transparent)"
     },
     {
      "scope": "[data-a63-theme='terminal']",
-     "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 22%, transparent)"
-    },
-    {
-     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
-     "value": "inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 22%, transparent)"
-    },
-    {
-     "scope": ":where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])",
-     "value": "0 1px 2px color-mix(in oklch, black 6%, transparent), 0 1px 1px color-mix(in oklch, black 4%, transparent)"
+     "value": "none"
     },
     {
      "scope": ":where([data-a63-theme])",

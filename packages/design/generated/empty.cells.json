@@ -10,7 +10,7 @@
     "--a63-space-4": "16px",
     "--a63-space-5": "20px",
     "--a63-space-6": "24px",
-    "--a63-surface-border-width": ["1px","1px","1px","1px","1px","1px","2px","2px","1px","1px"],
+    "--a63-surface-border-width": ["1px","1px","0px","0px","1px","1px","2px","2px","1px","1px"],
     "--a63-surface-gloss": ["none","none","linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)","linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)","none","none","none","none","none","none"],
     "--a63-surface-inner-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
     "--a63-surface-muted": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"],
