@@ -10,12 +10,15 @@
  *   not make the page scroll sideways.
  * - `one-boundary` and `nested-outline`: a surface draws one edge, and an
  *   outlined surface does not sit directly inside another (./boundaries.ts).
+ * - `accent-cues`: a view (a template story) spends the accent on one or two
+ *   cues (./accent.ts).
  *
  * The rules take the pointer and keyboard as a `CraftDriver`, so the unit tests
  * and the story hook drive them through the same real input (Vitest browser
  * `userEvent`).
  */
 
+import { checkAccentCues } from './accent'
 import { checkBoundaries } from './boundaries'
 
 export const CRAFT_RULES = [
@@ -25,6 +28,7 @@ export const CRAFT_RULES = [
   'horizontal-overflow',
   'one-boundary',
   'nested-outline',
+  'accent-cues',
 ] as const
 export type CraftRule = (typeof CRAFT_RULES)[number]
 
@@ -66,6 +70,8 @@ export function pointerRest(document: Document): HTMLElement {
 export interface CraftOptions {
   /** Rules to skip for this story (`parameters.craft.disable`). */
   disable?: readonly CraftRule[]
+  /** The story is a view (a template), so its accent cues are counted. */
+  view?: boolean
 }
 
 /** Upper bounds that keep the check fast on large stories. */
@@ -679,5 +685,6 @@ export async function runCraftChecks(
   if (enabled('one-boundary') || enabled('nested-outline')) {
     violations.push(...checkBoundaries(document.body).filter(found => enabled(found.rule)))
   }
+  if (options.view && enabled('accent-cues')) violations.push(...checkAccentCues(document.body))
   return violations
 }

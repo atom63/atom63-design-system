@@ -26,13 +26,12 @@ export const compositionPolicies = [
     agentRule: 'accent-sparingly',
     scope: 'view',
     budget:
-      'At most two accent cues: a primary Button, a tone="accent" selection, Slider or Progress, an accent link.',
+      'At most two accent cues per view (a template, or each theme of its matrix): a primary Button, a link-styled Button, anything set to tone="accent", and a product\'s own element filled with the action primary or drawn in the accent text colour. A link inside a sentence is text, and a checked checkbox, radio or switch is form state the system paints in the accent, like the platform\'s accent-color; neither is a cue.',
     max: 2,
     checks: [
       {
         kind: 'runtime',
         name: 'accent-cues',
-        planned: true,
       },
     ],
   },

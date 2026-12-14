@@ -16,7 +16,7 @@ its check.
 | Policy | Agent rule | Scope | Budget | Check today | Check after Phase 6 |
 | --- | --- | --- | --- | --- | --- |
 | `single-primary` | accent-sparingly | view | ≤ 1 `Button variant="primary"` | lint `single-primary` (warning) | the same, budget read from the policy |
-| `accent-cues` | accent-sparingly | view | ≤ 2 accent cues (primary Button, `tone="accent"`, accent link) | none | runtime: count painted accent fills per story |
+| `accent-cues` | accent-sparingly | view | ≤ 2 accent cues (primary Button, `tone="accent"`, accent link) | none | runtime `accent-cues` per template view |
 | `quiet-secondary` | quiet-secondary-actions | element | a ghost Button carries a `tone` | lint `ghost-needs-tone` (warning) | the same |
 | `one-boundary` | one-boundary | element | a container paints one of border, fill (distinct from its host) or shadow | none (left to review) | runtime: computed styles per container |
 | `no-nested-outlines` | one-boundary | element | no outlined container directly inside another | none | runtime |
@@ -39,7 +39,13 @@ its check.
    not where it ends. Existing findings (371 and 81 at first) are in
    `audits/runtime-craft-baseline.json`, which only goes down; the follow-ups fix them in the system
    (Frame as a well, one edge per theme) rather than keep them.
-3. **6c, accent budget.** A runtime count of painted accent fills per story against `accent-cues`.
+3. **6c, accent budget (done).** `apps/storybook/craft/accent.ts` adds `accent-cues` to the Storybook
+   craft rules. It counts the cues of each view against the policy's `max`. A view is a template story, or each
+   theme of its matrix; component stories are specimen sheets and are not counted. A cue is a primary or
+   link-styled Button, anything set to `tone="accent"`, or a product's own element filled with
+   `--a63-action-primary` or drawn in `--a63-text-accent`. Two things don't count: a link inside a
+   sentence, and a checked checkbox, radio or switch, which is form state the system paints in the accent.
+   All 26 templates are within budget, so nothing is baselined.
 4. **6d, consumers.** `atom63 check` reports the same budgets, and the vibe measures read them from
    the policy instead of their own constants.
 
