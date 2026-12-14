@@ -47,6 +47,7 @@ Figma or iOS, the bullets here win.
   preview, MDX kbd/output, token swatches, Autocomplete, the templates sheet popup), to be fixed in the system,
   not baselined; atom63-rust must re-sync the alert/card/command cells that #792 changed (Rune conformance is
   stale for them).
+- **Holistic review (2026-12-14):** findings and the order of the next work are in [`plan-2026-12-review.md`](./plan-2026-12-review.md); YZ's answers are in `DECISIONS.md`.
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 
 ## 已确认的前提
