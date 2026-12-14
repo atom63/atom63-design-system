@@ -4321,6 +4321,12 @@ export type PaginationVisualArchetype = (typeof paginationVisualArchetypes)[numb
 export const paginationVisualArchetypes: readonly ["action"];
 
 // @public (undocumented)
+export type PanelMaterial = (typeof panels)[number];
+
+// @public (undocumented)
+export const panels: readonly ["solid", "translucent"];
+
+// @public (undocumented)
 export interface PanelSettingButtonContract {
     // (undocumented)
     slots: readonly PanelSettingButtonSlot[];
@@ -4556,6 +4562,28 @@ export const personalizationAxes: {
             readonly tokens: "--radius-multiplier → --radius-*, --a63-radius-*";
             readonly status: "built";
             readonly note: "tokens/radius.css; themes do not override this axis today";
+        }];
+    };
+    readonly panel: {
+        readonly id: "panel";
+        readonly label: "Panel";
+        readonly description: "Panel material: solid or translucent fills for panels and overlays (cards, menus, popovers, dialogs). Translucent lowers the fill opacity and blurs what shows through. A theme with its own surface material (aqua, terminal) keeps it on either value.";
+        readonly category: "appearance";
+        readonly mechanism: "attribute";
+        readonly attribute: "data-a63-panel";
+        readonly values: readonly ["solid", "translucent"];
+        readonly default: "solid";
+        readonly runtime: true;
+        readonly owns: readonly [{
+            readonly group: "panel and overlay fill opacity";
+            readonly tokens: "--a63-surface-opacity → --a63-surface-panel, --a63-surface-overlay";
+            readonly status: "built";
+            readonly note: "tokens/panel.resolver.json; the fills mix in semantics.resolver.json";
+        }, {
+            readonly group: "panel backdrop";
+            readonly tokens: "--a63-panel-backdrop → --a63-surface-backdrop, --a63-overlay-backdrop";
+            readonly status: "built";
+            readonly note: "tokens/panel.native.css";
         }];
     };
     readonly font: {

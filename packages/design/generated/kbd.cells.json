@@ -11,6 +11,7 @@
     "--a63-space-1_5": "6px",
     "--a63-surface-muted": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--font-weight-medium": "500",
     "--radius-sm": "6px"
   },
   "base": "md/rest",

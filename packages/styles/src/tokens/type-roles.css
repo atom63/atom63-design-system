@@ -11,7 +11,8 @@
  * Dynamic Type like largeTitle (AtomDisplayRole, AtomAmountText). Web sizes follow web conventions (body is 15px here, 17pt on
  * iOS); the role, not the number, is what stays the same.
  * A phone screen ([data-a63-form-factor='phone'], which AppView layout="phone" stamps) takes the iOS
- * sizes instead: body 17, subhead 15, footnote 13.
+ * sizes instead: body 17, callout 16, subhead 15, footnote 13.
+ * prose (long-form reading) sits beside body: the lg step on the web, body size on a phone and iOS.
  * The roles are declared on :root, on every [data-window-size] and [data-a63-type-scale] scope and on the
  * phone scope, where the steps they read are redeclared, so a role inside an OS window, a type scale or a
  * phone screen takes its sizes.
@@ -32,12 +33,14 @@
     --a63-type-display-hero-line-height: calc(var(--a63-type-display-hero-font-size) * 1.05);
     --a63-type-display-hero-font-weight: 600;
     --a63-type-display-hero-font-weight-strong: 700;
+    --a63-type-display-hero-font-weight-medium: var(--font-weight-medium);
     --a63-type-display-hero-letter-spacing: -0.045em;
     /* Display numbers and hero headlines: balances, prices, a score. Above Apple's text styles, so iOS draws the same size scaled like largeTitle: AtomDisplayRole.displayLarge. */
     --a63-type-display-large-font-size: var(--typography-11xl-font-size);
     --a63-type-display-large-line-height: var(--typography-11xl-line-height);
     --a63-type-display-large-font-weight: 600;
     --a63-type-display-large-font-weight-strong: 700;
+    --a63-type-display-large-font-weight-medium: var(--font-weight-medium);
     /* Display tracking, tighter than text: about −0.04em for the sans display; a serif display (--a63-font-display) reads better near −0.025em. */
     --a63-type-display-large-letter-spacing: -0.04em;
     /* Display numbers and short headlines one step below display-large. iOS draws the same size scaled like largeTitle: AtomDisplayRole.display. */
@@ -45,50 +48,91 @@
     --a63-type-display-line-height: var(--typography-10xl-line-height);
     --a63-type-display-font-weight: 600;
     --a63-type-display-font-weight-strong: 700;
+    --a63-type-display-font-weight-medium: var(--font-weight-medium);
     --a63-type-display-letter-spacing: -0.03em;
     --a63-type-large-title-font-size: var(--typography-6xl-font-size);
     --a63-type-large-title-line-height: var(--typography-6xl-line-height);
     --a63-type-large-title-font-weight: 400;
     --a63-type-large-title-font-weight-strong: 700;
+    --a63-type-large-title-font-weight-medium: var(--font-weight-medium);
+    --a63-type-large-title-letter-spacing: -0.03em;
     --a63-type-title-1-font-size: var(--typography-5xl-font-size);
     --a63-type-title-1-line-height: var(--typography-5xl-line-height);
     --a63-type-title-1-font-weight: 400;
     --a63-type-title-1-font-weight-strong: 700;
+    --a63-type-title-1-font-weight-medium: var(--font-weight-medium);
+    --a63-type-title-1-letter-spacing: -0.025em;
     --a63-type-title-2-font-size: var(--typography-3xl-font-size);
     --a63-type-title-2-line-height: var(--typography-3xl-line-height);
     --a63-type-title-2-font-weight: 400;
     --a63-type-title-2-font-weight-strong: 700;
+    --a63-type-title-2-font-weight-medium: var(--font-weight-medium);
+    --a63-type-title-2-letter-spacing: -0.02em;
     --a63-type-title-3-font-size: var(--typography-2xl-font-size);
     --a63-type-title-3-line-height: var(--typography-2xl-line-height);
     --a63-type-title-3-font-weight: 400;
     --a63-type-title-3-font-weight-strong: 600;
+    --a63-type-title-3-font-weight-medium: var(--font-weight-medium);
+    --a63-type-title-3-letter-spacing: -0.015em;
     --a63-type-headline-font-size: var(--typography-base-font-size);
     --a63-type-headline-line-height: var(--typography-base-line-height);
     --a63-type-headline-font-weight: 600;
     --a63-type-headline-font-weight-strong: 600;
+    --a63-type-headline-font-weight-medium: var(--font-weight-medium);
+    /* Tracking follows the Geist type system the face ships with: labels and running text (caption-2 up to prose) at 0, headings tightening as they grow, -0.01em at headline to -0.03em at large-title, where the display roles take over. The text-<role> utilities set it. Web only: on iOS the text style carries San Francisco's own tracking. */
+    --a63-type-headline-letter-spacing: -0.01em;
     --a63-type-body-font-size: var(--typography-base-font-size);
     --a63-type-body-line-height: var(--typography-base-line-height);
     --a63-type-body-font-weight: 400;
     --a63-type-body-font-weight-strong: 600;
-    --a63-type-callout-font-size: var(--typography-base-font-size);
-    --a63-type-callout-line-height: var(--typography-base-line-height);
+    /* The medium weight (500) every role offers for interface labels: buttons, tabs, field labels, list titles. text-<role>-medium sets it; on iOS it is the text style at .medium weight. */
+    --a63-type-body-font-weight-medium: var(--font-weight-medium);
+    --a63-type-body-letter-spacing: 0em;
+    /* Long-form reading prose: lesson and article paragraphs and lists. The lg step on the web (16px, 17px from 640px); body size (17pt) on a phone and iOS, where body is already the reading size. */
+    --a63-type-prose-font-size: var(--typography-lg-font-size);
+    --a63-type-prose-line-height: var(--typography-lg-line-height);
+    --a63-type-prose-font-weight: 400;
+    --a63-type-prose-font-weight-strong: 600;
+    --a63-type-prose-font-weight-medium: var(--font-weight-medium);
+    --a63-type-prose-letter-spacing: 0em;
+    /* Interface text a step below body: buttons, sidebar and nav items, control labels, meta lines. 14px on the web (the md step), 16pt on a phone and iOS, as Apple's callout sits between subheadline and body. */
+    --a63-type-callout-font-size: var(--typography-md-font-size);
+    --a63-type-callout-line-height: var(--typography-md-line-height);
     --a63-type-callout-font-weight: 400;
     --a63-type-callout-font-weight-strong: 600;
+    --a63-type-callout-font-weight-medium: var(--font-weight-medium);
+    --a63-type-callout-letter-spacing: 0em;
     --a63-type-subhead-font-size: var(--typography-sm-font-size);
     --a63-type-subhead-line-height: var(--typography-sm-line-height);
     --a63-type-subhead-font-weight: 400;
     --a63-type-subhead-font-weight-strong: 600;
+    --a63-type-subhead-font-weight-medium: var(--font-weight-medium);
+    --a63-type-subhead-letter-spacing: 0em;
     --a63-type-footnote-font-size: var(--typography-xs-font-size);
     --a63-type-footnote-line-height: var(--typography-xs-line-height);
     --a63-type-footnote-font-weight: 400;
     --a63-type-footnote-font-weight-strong: 600;
+    --a63-type-footnote-font-weight-medium: var(--font-weight-medium);
+    --a63-type-footnote-letter-spacing: 0em;
     --a63-type-caption-1-font-size: var(--typography-xs-font-size);
     --a63-type-caption-1-line-height: var(--typography-xs-line-height);
     --a63-type-caption-1-font-weight: 400;
     --a63-type-caption-1-font-weight-strong: 600;
+    --a63-type-caption-1-font-weight-medium: var(--font-weight-medium);
+    --a63-type-caption-1-letter-spacing: 0em;
     --a63-type-caption-2-font-size: var(--typography-2xs-font-size);
     --a63-type-caption-2-line-height: var(--typography-2xs-line-height);
     --a63-type-caption-2-font-weight: 400;
     --a63-type-caption-2-font-weight-strong: 600;
+    --a63-type-caption-2-font-weight-medium: var(--font-weight-medium);
+    --a63-type-caption-2-letter-spacing: 0em;
+  }
+
+  /* source: src/tokens/type-roles.resolver.json#/sets/phone */
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]) {
+    /* On a phone, prose reads at body size (17px), Apple's reading size; the lg step there is 18px. */
+    --a63-type-prose-font-size: var(--typography-base-font-size);
+    --a63-type-prose-line-height: var(--typography-base-line-height);
   }
 }

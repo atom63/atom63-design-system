@@ -18,6 +18,7 @@ const SECTIONS: readonly AppearanceSectionId[] = [
   'surfaceTint',
   'typeScale',
   'radius',
+  'panel',
   'font',
 ]
 
@@ -29,6 +30,7 @@ const DEFAULT_STATE: PersonalizationState = {
   surfaceTint: 0,
   typeScale: 'normal',
   radius: 'default',
+  panel: 'solid',
   font: 'sans',
   os: 'macos',
   iconTheme: 'realistic',
@@ -36,7 +38,7 @@ const DEFAULT_STATE: PersonalizationState = {
 }
 
 /** The axes the builder edits, in the order the snippets list them. */
-type BuilderAxis = 'theme' | 'brand' | 'surface' | 'typeScale' | 'radius' | 'font'
+type BuilderAxis = 'theme' | 'brand' | 'surface' | 'typeScale' | 'radius' | 'panel' | 'font'
 
 const ATTRIBUTES: ReadonlyArray<readonly [BuilderAxis, string]> = [
   ['theme', 'data-a63-theme'],
@@ -44,6 +46,7 @@ const ATTRIBUTES: ReadonlyArray<readonly [BuilderAxis, string]> = [
   ['surface', 'data-a63-surface'],
   ['typeScale', 'data-a63-type-scale'],
   ['radius', 'data-a63-radius'],
+  ['panel', 'data-a63-panel'],
   ['font', 'data-a63-font'],
 ]
 
@@ -67,6 +70,7 @@ function useBuilderController(): PersonalizationController {
       setSurfaceTint: surfaceTint => update({ surfaceTint }),
       setTypeScale: typeScale => update({ typeScale }),
       setRadius: radius => update({ radius }),
+      setPanel: panel => update({ panel }),
       setFont: font => update({ font }),
       setOs: os => update({ os }),
       setIconTheme: iconTheme => update({ iconTheme }),
@@ -98,7 +102,7 @@ ${fields}
 }
 
 /**
- * Pick a theme, brand, surface, type scale, radius and font, see the real
+ * Pick a theme, brand, surface, type scale, radius, panel and font, see the real
  * components take them, and copy the attributes or the controller setup.
  */
 export function ThemeBuilder() {

@@ -54,6 +54,7 @@ export function applyPersonalization(
   // Scalar + font axes.
   root.setAttribute('data-a63-type-scale', state.typeScale)
   root.setAttribute('data-a63-radius', state.radius)
+  root.setAttribute('data-a63-panel', state.panel ?? 'solid')
   root.setAttribute('data-a63-font', state.font)
 
   // Behavioral axes (read by chrome/icon renderers; no token math).

@@ -254,11 +254,11 @@
   /* source: src/themes/terminal.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-theme='terminal'],
   [data-a63-theme='terminal']
-    :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]):not(
+    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
     ) {
-    /* The theme again on its element and the brand, surface and mode scopes below it, keyed to the nearest mode scope. */
+    /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
     --a63-action-neutral: var(
         --a63-if-light,
         color-mix(in oklab, var(--surface-light-3) 60%, white)

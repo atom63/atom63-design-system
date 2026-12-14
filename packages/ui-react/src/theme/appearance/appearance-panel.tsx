@@ -15,6 +15,7 @@ import {
   ICON_THEME_OPTIONS,
   MODE_OPTIONS,
   OS_OPTIONS,
+  PANEL_OPTIONS,
   RADIUS_OPTIONS,
   SURFACE_OPTIONS,
   THEME_OPTIONS,
@@ -36,6 +37,7 @@ export type AppearanceSectionId =
   | 'surfaceTint'
   | 'typeScale'
   | 'radius'
+  | 'panel'
   | 'font'
   | 'os'
   | 'iconTheme'
@@ -48,6 +50,7 @@ const DEFAULT_SECTIONS: readonly AppearanceSectionId[] = [
   'surfaceTint',
   'typeScale',
   'radius',
+  'panel',
   'font',
 ]
 
@@ -221,6 +224,16 @@ export function AppearancePanel({
                 renderVisual: () => <RadiusPreview radius={o.id} />,
               }))}
               value={state.radius}
+            />
+          </AppearanceSection>
+        )}
+        {has('panel') && controller.setPanel && (
+          <AppearanceSection title="Panels">
+            <SegmentedTokenControl
+              label="Panels"
+              onChange={controller.setPanel}
+              options={PANEL_OPTIONS}
+              value={state.panel ?? 'solid'}
             />
           </AppearanceSection>
         )}

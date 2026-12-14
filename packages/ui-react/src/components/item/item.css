@@ -694,7 +694,7 @@
 .a63-Item .a63-ItemTitle {
   gap: var(--a63-space-2);
   font-size: var(--a63-type-body-font-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* In an xs row the title is at the sm control size. */

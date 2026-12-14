@@ -106,7 +106,8 @@ function inferType(cssVar, value) {
 
   if (/(^|-)z(-|$)|z-index/.test(name)) return 'z-index'
   if (/shadow/.test(name)) return 'shadow'
-  if (/blur/.test(name)) return 'blur'
+  // A backdrop is a backdrop-filter (a blur), whatever surface its name belongs to.
+  if (/blur|backdrop/.test(name)) return 'blur'
   if (/radius|rounded/.test(name)) return 'radius'
   if (/motion|duration|eas(e|ing)|transition/.test(name)) return 'motion'
   if (/typography|font|line-height|tracking|letter-spacing/.test(name)) return 'typography'

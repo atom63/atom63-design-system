@@ -8,6 +8,6 @@
   /* Rim/edge specular highlight (recipe ::after or an inset shadow layer). */
   --a63-surface-highlight: none;
   /* backdrop-filter (blur/saturate) for translucent glass. none = opaque. */
-  --a63-surface-backdrop: none;
+  --a63-surface-backdrop: var(--a63-panel-backdrop);
   --a63-surface-texture-blend: normal;
 }

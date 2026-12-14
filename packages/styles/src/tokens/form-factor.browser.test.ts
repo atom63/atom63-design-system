@@ -51,6 +51,7 @@ describe('phone form factor', () => {
   it('sets the iOS text sizes on the type steps', () => {
     const phone = scope({ 'data-a63-form-factor': 'phone' })
     expect(fontSize(phone, '--typography-base-font-size')).toBe('17px')
+    expect(fontSize(phone, '--typography-md-font-size')).toBe('16px')
     expect(fontSize(phone, '--typography-sm-font-size')).toBe('15px')
     expect(fontSize(phone, '--typography-xs-font-size')).toBe('13px')
     expect(fontSize(phone, '--typography-2xs-font-size')).toBe('11px')
@@ -61,11 +62,32 @@ describe('phone form factor', () => {
     const phone = scope({ 'data-a63-form-factor': 'phone' })
     expect(fontSize(phone, '--a63-type-body-font-size')).toBe('17px')
     expect(fontSize(phone, '--a63-type-headline-font-size')).toBe('17px')
+    expect(fontSize(phone, '--a63-type-callout-font-size')).toBe('16px')
+    expect(fontSize(phone, '--a63-type-prose-font-size')).toBe('17px')
     expect(fontSize(phone, '--a63-type-subhead-font-size')).toBe('15px')
     expect(fontSize(phone, '--a63-type-footnote-font-size')).toBe('13px')
     expect(fontSize(phone, '--a63-type-title-2-font-size')).toBe('22px')
     expect(fontSize(phone, '--a63-type-large-title-font-size')).toBe('34px')
     expect(fontSize(phone, '--a63-type-display-font-size')).toBe('40px')
+  })
+
+  it('keeps callout and prose on the web steps outside a phone', () => {
+    const web = scope({})
+    expect(fontSize(web, '--a63-type-callout-font-size')).toBe('14px')
+    expect(fontSize(web, '--a63-type-subhead-font-size')).toBe('13px')
+    expect(fontSize(web, '--a63-type-body-font-size')).toBe('15px')
+    expect(fontSize(scope({ 'data-window-size': 'md' }), '--a63-type-prose-font-size')).toBe('17px')
+  })
+
+  it('sets prose at body size on a phone, and back on the lg step in a window inside it', () => {
+    const phone = scope({ 'data-a63-form-factor': 'phone' })
+    const window = document.createElement('div')
+    window.setAttribute('data-window-size', 'md')
+    phone.appendChild(window)
+    expect(fontSize(phone, '--a63-type-prose-font-size')).toBe('17px')
+    // A window inside a phone keeps the phone steps; prose stays at body size there too.
+    expect(fontSize(window, '--a63-type-prose-font-size')).toBe('17px')
+    expect(fontSize(window, '--typography-lg-font-size')).toBe('18px')
   })
 
   it('sets control labels at body size and the iOS height ramp', () => {

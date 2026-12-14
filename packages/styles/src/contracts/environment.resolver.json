@@ -663,7 +663,7 @@
                       }
                     }
                   },
-                  "$description": "The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:\n   body 17 (base), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),\n   title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the\n   scale in order. Complete, so the phone scope wins over the viewport and window steps."
+                  "$description": "The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:\n   body 17 (base), callout 16 (md), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),\n   title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the\n   scale in order. Complete, so the phone scope wins over the viewport and window steps."
                 }
               },
               "line": {
@@ -743,6 +743,42 @@
                   "$type": "dimension",
                   "$value": {
                     "value": 20,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "md": {
+              "font": {
+                "size": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 16,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
+                  }
+                }
+              },
+              "line": {
+                "height": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 21,
                     "unit": "px"
                   },
                   "$extensions": {

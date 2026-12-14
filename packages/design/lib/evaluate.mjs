@@ -113,6 +113,14 @@ export function literal(type, value) {
           return { fn, v: number(argument.value, argument.unit) }
         }),
       }
+    case 'cubicBezier':
+      if (!Array.isArray(value) || value.length !== 4 || value.some(n => typeof n !== 'number'))
+        throw new Unevaluable('a cubicBezier that is not four numbers')
+      return { kind: 'cubicBezier', v: value.slice() }
+    case 'strokeStyle':
+      // DTCG's string form only (solid, dashed…); the object form (dash array) is not used.
+      if (typeof value !== 'string') throw new Unevaluable('a strokeStyle that is not a keyword')
+      return { kind: 'keyword', v: value }
     default:
       throw new Unevaluable(`$type ${type}`)
   }
@@ -331,6 +339,8 @@ function familyName(name) {
 export function format(value) {
   if (value.kind === 'number') return `${round(value.v, 4)}${value.unit}`
   if (value.kind === 'keyword') return value.v
+  if (value.kind === 'cubicBezier')
+    return `cubic-bezier(${value.v.map(n => round(n, 4)).join(', ')})`
   if (value.kind === 'gradient') {
     const stops = value.stops.map(({ color, position }) =>
       position === undefined ? format(color) : `${format(color)} ${format(position)}`

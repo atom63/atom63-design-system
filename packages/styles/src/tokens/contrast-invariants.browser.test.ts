@@ -26,7 +26,7 @@ import { root } from '../test/apply-styles'
  *
  * Pairs (each resolved and measured in every context):
  *   surfaces  every --a63-surface-* colour token whose values are colours (not
- *             the keyword-valued border-style, gloss, highlight, backdrop and
+ *             the keyword-valued border-style, gloss, highlight and
  *             texture tokens): page, panel, overlay, muted, control,
  *             control-hover, sidebar, recessed. Every one must resolve in every
  *             context; a translucent one (control-hover) is composited over the
@@ -883,6 +883,10 @@ describe('contrast invariants: the domain', () => {
       mode: [...modes].sort(),
       surface: [...surfacePalettes.filter(Boolean)].sort(),
       theme: [...themes].sort(),
+      // A colour scope that declares no colour of its own: it only recomputes the fills from
+      // their opacity. The walk is solid; a translucent fill shows whatever is behind it, so
+      // the panel axis test measures text on it over the page (personalization-axes).
+      panel: [],
     })
     expect(loaded.plate, 'the plate fixture loads').toBe(true)
     expect(loaded.autoRamp, 'the auto ramp loads').toBeTypeOf('function')

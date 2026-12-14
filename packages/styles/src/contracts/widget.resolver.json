@@ -1826,7 +1826,7 @@
     "io.atom63.css": {
       "imports": ["./widget.native.css"],
       "rescope": {
-        "selector": "[data-a63-brand], [data-a63-surface]",
+        "selector": "[data-a63-brand], [data-a63-surface], [data-a63-panel]",
         "light": "02-root-light-data-a63-mode-light",
         "dark": "03-is-dark-data-a63-mode-dark",
         "base": "01-root"

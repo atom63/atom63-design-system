@@ -223,6 +223,7 @@ test.todo(
   'a63-type-display-hero-font-size follows the viewport (clamp(…, calc(1.5rem + 3.4vw), …)); Figma holds its 72px $value'
 )
 
+// em tracking has no Figma variable type; the text styles carry it as a percentage instead.
 test('the tokens left out are the ones Figma cannot hold', () => {
   assert.deepEqual(
     skipped.map(s => s.name),
@@ -236,6 +237,20 @@ test('the tokens left out are the ones Figma cannot hold', () => {
       'a63-type-display-hero-letter-spacing',
       'a63-type-display-large-letter-spacing',
       'a63-type-display-letter-spacing',
+      ...[
+        'large-title',
+        'title-1',
+        'title-2',
+        'title-3',
+        'headline',
+        'body',
+        'prose',
+        'callout',
+        'subhead',
+        'footnote',
+        'caption-1',
+        'caption-2',
+      ].map(role => `a63-type-${role}-letter-spacing`),
     ]
   )
 })

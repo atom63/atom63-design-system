@@ -12,6 +12,7 @@ const defaults: PersonalizationState = {
   surfaceTint: 0,
   typeScale: 'normal',
   radius: 'default',
+  panel: 'solid',
   font: 'sans',
   os: 'macos',
   iconTheme: 'color',
@@ -33,6 +34,13 @@ describe('parsePersonalization', () => {
         defaults
       )
     ).toEqual({ ...defaults, theme: 'aqua', surfaceTint: 100, wallpaper: 'dunes' })
+  })
+
+  it('keeps a valid panel and falls back to solid, also when the defaults leave it out', () => {
+    expect(parsePersonalization({ panel: 'translucent' }, defaults).panel).toBe('translucent')
+    expect(parsePersonalization({ panel: 'glass' }, defaults).panel).toBe('solid')
+    const { panel: _panel, ...older } = defaults
+    expect(parsePersonalization({}, older).panel).toBe('solid')
   })
 
   it('parses a JSON string and falls back on bad input', () => {
