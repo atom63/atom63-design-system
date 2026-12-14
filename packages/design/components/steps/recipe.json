@@ -8,7 +8,7 @@
   },
   "rules": [
     {
-      "description": "The fill and the to-do track: the neutral action fill, and the muted surface with 12% of it.",
+      "description": "The fill and the to-do track: the neutral action fill, and the muted surface with the tone-fill weight of it.",
       "when": {},
       "slots": {
         "fill": {
@@ -26,7 +26,7 @@
                   "ref": "steps.fill"
                 },
                 "weight": {
-                  "dim": [12, "%"]
+                  "var": "--a63-mix-tone-fill"
                 }
               },
               {
@@ -162,7 +162,7 @@
                   "ref": "steps.fill"
                 },
                 "weight": {
-                  "dim": [50, "%"]
+                  "var": "--a63-mix-tone-mid"
                 }
               },
               {

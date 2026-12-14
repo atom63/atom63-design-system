@@ -26,7 +26,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 1310
@@ -67,7 +67,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 1040
@@ -106,7 +106,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 10410
@@ -239,7 +239,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 21940
@@ -316,7 +316,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 31140
@@ -358,7 +358,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 3060
@@ -393,7 +393,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 27190
@@ -431,7 +431,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 18140
@@ -713,7 +713,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 4920
@@ -788,7 +788,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 9170
@@ -835,7 +835,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 7160
@@ -878,7 +878,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 2250
@@ -954,7 +954,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 5430
@@ -994,7 +994,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 18210
@@ -1085,7 +1085,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 1860
@@ -1332,7 +1332,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "composes": "input",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
@@ -1421,7 +1421,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 18720
@@ -1502,7 +1502,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 880
@@ -1540,7 +1540,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 960
@@ -1576,7 +1576,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 2840
@@ -1658,7 +1658,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 8490
@@ -1704,7 +1704,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 4410
@@ -1840,7 +1840,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "87628e0",
           "values": 4990

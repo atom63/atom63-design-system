@@ -30,7 +30,9 @@
         "font-size": {
           "var": "--a63-control-font-size-sm"
         },
-        "font-weight": { "var": "--font-weight-medium" },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "color": {
           "var": "--a63-text-primary"
         }

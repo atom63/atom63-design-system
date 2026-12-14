@@ -48,7 +48,9 @@
         "font-size": {
           "var": "--a63-control-font-size-sm"
         },
-        "font-weight": { "var": "--font-weight-medium" }
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {
@@ -206,7 +208,9 @@
         "font-size": {
           "var": "--a63-control-font-size-xs"
         },
-        "font-weight": { "var": "--font-weight-medium" }
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {
@@ -293,7 +297,7 @@
                   "var": "--a63-focus-ring"
                 },
                 "weight": {
-                  "dim": [50, "%"]
+                  "var": "--a63-mix-focus-soft"
                 }
               },
               {
@@ -384,7 +388,7 @@
                   "var": "--a63-text-secondary"
                 },
                 "weight": {
-                  "dim": [72, "%"]
+                  "var": "--a63-mix-ink-soft"
                 }
               },
               {
@@ -443,7 +447,7 @@
                   "var": "--a63-text-primary"
                 },
                 "weight": {
-                  "dim": [30, "%"]
+                  "var": "--a63-mix-ink-faint"
                 }
               },
               {

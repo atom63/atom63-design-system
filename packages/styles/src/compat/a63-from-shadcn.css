@@ -49,6 +49,34 @@
   --a63-status-tint: 10%;
   /* How much of a status colour a status surface mixes into its subtle border. */
   --a63-status-edge: 35%;
+  /* The mix scale: how much of a colour a mix takes, named by purpose (the foundation's
+     values; tone wash and ink wash rise in .dark below). */
+  --a63-mix-edge-faint: 20%;
+  --a63-mix-edge-soft: 60%;
+  --a63-mix-fill-quiet: 50%;
+  --a63-mix-focus-edge: 60%;
+  --a63-mix-focus-soft: 50%;
+  --a63-mix-ink-faint: 32%;
+  --a63-mix-ink-lean: 20%;
+  --a63-mix-ink-soft: 70%;
+  --a63-mix-ink-wash: 6%;
+  --a63-mix-media-edge: 20%;
+  --a63-mix-media-plate: 32%;
+  --a63-mix-media-shadow: 64%;
+  --a63-mix-shadow: 20%;
+  --a63-mix-shadow-faint: 8%;
+  --a63-mix-state-active: 75%;
+  --a63-mix-state-fade: 90%;
+  --a63-mix-state-hover: 50%;
+  --a63-mix-tone-edge: 32%;
+  --a63-mix-tone-fill: 12%;
+  --a63-mix-tone-fill-hover: 20%;
+  --a63-mix-tone-mid: 50%;
+  --a63-mix-tone-strong: 70%;
+  --a63-mix-tone-wash: 4%;
+  --a63-mix-veil: 72%;
+  --a63-mix-veil-faint: 32%;
+  --a63-mix-veil-strong: 88%;
   --a63-text-danger: var(--destructive);
   --a63-text-success: var(--success, oklch(0.5 0.13 150));
   --a63-border-danger: var(--destructive);
@@ -462,4 +490,10 @@
   :root {
     --a63-editable-font-size-min: 1rem;
   }
+}
+
+/* Dark mode: the same wash weight reads half as strong on a dark surface. */
+.dark {
+  --a63-mix-tone-wash: 8%;
+  --a63-mix-ink-wash: 10%;
 }

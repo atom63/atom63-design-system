@@ -6,6 +6,8 @@
     "--a63-control-min-size": "24px",
     "--a63-font-app": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
     "--a63-font-heading": null,
+    "--a63-mix-fill-quiet": "50%",
+    "--a63-mix-veil-faint": "32%",
     "--a63-space-3": "12px",
     "--a63-space-4": "16px",
     "--a63-space-5": "20px",
@@ -31,7 +33,7 @@
   "cells": {
     "default/rest": {
       "root": {
-        "property:background-color": ["oklch(0.9911 0 none / 0.38)","oklch(0.2134 0 none / 0.38)","oklch(0.9762 0.0083 259.35 / 0.38)","oklch(0.2378 0.0124 259.35 / 0.38)","oklch(0.9911 0 none / 0.38)","oklch(0.2134 0 none / 0.38)","oklch(0.9911 0 none / 0.38)","oklch(0.2134 0 none / 0.38)","oklch(0.9893 0 none / 0.38)","oklch(0.237 0.0156 259.18 / 0.38)"],
+        "property:background-color": ["oklch(0.9911 0 none / 0.32)","oklch(0.2134 0 none / 0.32)","oklch(0.9762 0.0083 259.35 / 0.32)","oklch(0.2378 0.0124 259.35 / 0.32)","oklch(0.9911 0 none / 0.32)","oklch(0.2134 0 none / 0.32)","oklch(0.9911 0 none / 0.32)","oklch(0.2134 0 none / 0.32)","oklch(0.9893 0 none / 0.32)","oklch(0.237 0.0156 259.18 / 0.32)"],
         "property:border-radius": "14px",
         "property:box-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],

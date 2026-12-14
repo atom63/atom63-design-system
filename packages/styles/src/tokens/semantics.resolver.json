@@ -34,6 +34,152 @@
                 "$description": "Status edge: how much of a status colour a status surface mixes into its subtle border, such as a success or error toast's edge. The same in every mode; mix it with the status colour, as color-mix(in oklab, var(--a63-status-danger) var(--a63-status-edge), var(--a63-border-subtle))."
               }
             },
+            "mix": {
+              "tone-fill": {
+                "$type": "number",
+                "$value": 12,
+                "$extensions": { "io.atom63.derive": { "dim": [12, "%"] } },
+                "$description": "Tone fill: a soft fill of a tone colour on a control or mark at rest, such as a danger soft Button, a selected setting tile or a chart area. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-fill), <base>)."
+              },
+              "tone-fill-hover": {
+                "$type": "number",
+                "$value": 20,
+                "$extensions": { "io.atom63.derive": { "dim": [20, "%"] } },
+                "$description": "Tone fill hover: the same soft tone fill under the pointer or pressed. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-fill-hover), <base>)."
+              },
+              "tone-edge": {
+                "$type": "number",
+                "$value": 32,
+                "$extensions": { "io.atom63.derive": { "dim": [32, "%"] } },
+                "$description": "Tone edge: a tone colour drawn as a border or outline over what is under it, such as an alert's or a callout's edge. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-edge), <base>)."
+              },
+              "tone-mid": {
+                "$type": "number",
+                "$value": 50,
+                "$extensions": { "io.atom63.derive": { "dim": [50, "%"] } },
+                "$description": "Tone mid: a tone halfway into its track or base, such as a step in progress. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-mid), <base>)."
+              },
+              "tone-strong": {
+                "$type": "number",
+                "$value": 70,
+                "$extensions": { "io.atom63.derive": { "dim": [70, "%"] } },
+                "$description": "Tone strong: a tone nearly at full strength, for a mark or a line that must read as the tone (a status dot, a highlighted underline, status text leaning to ink). Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-strong), <base>)."
+              },
+              "fill-quiet": {
+                "$type": "number",
+                "$value": 50,
+                "$extensions": { "io.atom63.derive": { "dim": [50, "%"] } },
+                "$description": "Fill quiet: a fill laid at half strength for a quiet variant, such as a ghost card's wash, a muted row or a media frame while it loads. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-fill-quiet), <base>)."
+              },
+              "state-hover": {
+                "$type": "number",
+                "$value": 50,
+                "$extensions": { "io.atom63.derive": { "dim": [50, "%"] } },
+                "$description": "State hover: how much of a control's hover or selected fill a quieter row or tile lays down, such as a sidebar row, a table row or a muted card on hover. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-state-hover), <base>)."
+              },
+              "state-active": {
+                "$type": "number",
+                "$value": 75,
+                "$extensions": { "io.atom63.derive": { "dim": [75, "%"] } },
+                "$description": "State active: the stronger state fill of a quiet row that is active or highlighted, such as the highlighted command item. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-state-active), <base>)."
+              },
+              "ink-lean": {
+                "$type": "number",
+                "$value": 20,
+                "$extensions": { "io.atom63.derive": { "dim": [20, "%"] } },
+                "$description": "Ink lean: how far a control's border or track leans to the primary text colour under the pointer, such as Input, Select, Checkbox or Switch. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-lean), <base>)."
+              },
+              "state-fade": {
+                "$type": "number",
+                "$value": 90,
+                "$extensions": { "io.atom63.derive": { "dim": [90, "%"] } },
+                "$description": "State fade: how much of its rest fill a solid control keeps under the pointer, so hover reads as a slight lift of the surface beneath. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-state-fade), <base>)."
+              },
+              "edge-faint": {
+                "$type": "number",
+                "$value": 20,
+                "$extensions": { "io.atom63.derive": { "dim": [20, "%"] } },
+                "$description": "Edge faint: a subtle border thinned further for a hairline inside a surface, such as prose rules and diagram frames. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-edge-faint), <base>)."
+              },
+              "edge-soft": {
+                "$type": "number",
+                "$value": 60,
+                "$extensions": { "io.atom63.derive": { "dim": [60, "%"] } },
+                "$description": "Edge soft: a subtle border softened for a divider between rows or panes. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-edge-soft), <base>)."
+              },
+              "focus-soft": {
+                "$type": "number",
+                "$value": 50,
+                "$extensions": { "io.atom63.derive": { "dim": [50, "%"] } },
+                "$description": "Focus soft: the focus-ring colour softened for a secondary focus cue inside a focused composite, such as a calendar day or a list item. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-focus-soft), <base>)."
+              },
+              "focus-edge": {
+                "$type": "number",
+                "$value": 60,
+                "$extensions": { "io.atom63.derive": { "dim": [60, "%"] } },
+                "$description": "Focus edge: how much of the accent a focused field's border takes over its input border. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-focus-edge), <base>)."
+              },
+              "ink-soft": {
+                "$type": "number",
+                "$value": 70,
+                "$extensions": { "io.atom63.derive": { "dim": [70, "%"] } },
+                "$description": "Ink soft: text or an icon one step quieter than its colour, such as a caption or a meta line. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-soft), <base>)."
+              },
+              "ink-faint": {
+                "$type": "number",
+                "$value": 32,
+                "$extensions": { "io.atom63.derive": { "dim": [32, "%"] } },
+                "$description": "Ink faint: a text colour used as a quiet mark, such as a scroll thumb, a pagination dot or a strikethrough. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-faint), <base>)."
+              },
+              "veil": {
+                "$type": "number",
+                "$value": 72,
+                "$extensions": { "io.atom63.derive": { "dim": [72, "%"] } },
+                "$description": "Veil: a surface laid over content so it still shows through, such as a sticky footer, a code toolbar or a label plate on an image. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-veil), <base>)."
+              },
+              "veil-strong": {
+                "$type": "number",
+                "$value": 88,
+                "$extensions": { "io.atom63.derive": { "dim": [88, "%"] } },
+                "$description": "Veil strong: a nearly opaque surface plate, such as a caption bar over a picture. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-veil-strong), <base>)."
+              },
+              "veil-faint": {
+                "$type": "number",
+                "$value": 32,
+                "$extensions": { "io.atom63.derive": { "dim": [32, "%"] } },
+                "$description": "Veil faint: a surface only hinted over its parent, such as a placeholder, an inset well or a muted table header. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-veil-faint), <base>)."
+              },
+              "shadow": {
+                "$type": "number",
+                "$value": 20,
+                "$extensions": { "io.atom63.derive": { "dim": [20, "%"] } },
+                "$description": "Shadow: how much of the shadow colour a one-off shadow or glow uses, such as a slider thumb or a spotlight ring. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-shadow), <base>)."
+              },
+              "shadow-faint": {
+                "$type": "number",
+                "$value": 8,
+                "$extensions": { "io.atom63.derive": { "dim": [8, "%"] } },
+                "$description": "Shadow faint: a shadow colour used as a hairline or a barely-there lift. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-shadow-faint), <base>)."
+              },
+              "media-plate": {
+                "$type": "number",
+                "$value": 32,
+                "$extensions": { "io.atom63.derive": { "dim": [32, "%"] } },
+                "$description": "Media plate: how much of the dark media surface a control over a photo or video lays under itself. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-media-plate), <base>)."
+              },
+              "media-edge": {
+                "$type": "number",
+                "$value": 20,
+                "$extensions": { "io.atom63.derive": { "dim": [20, "%"] } },
+                "$description": "Media edge: how much of the light media surface a control over a photo or video draws as its edge. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-media-edge), <base>)."
+              },
+              "media-shadow": {
+                "$type": "number",
+                "$value": 64,
+                "$extensions": { "io.atom63.derive": { "dim": [64, "%"] } },
+                "$description": "Media shadow: how much of the dark media surface a glyph or label over a photo casts as its legibility shadow. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-media-shadow), <base>)."
+              }
+            },
             "scrim": {
               "$type": "color",
               "$value": "{color.black.100}",
@@ -770,6 +916,20 @@
         "light": [
           {
             "a63": {
+              "mix": {
+                "tone-wash": {
+                  "$type": "number",
+                  "$value": 4,
+                  "$extensions": { "io.atom63.derive": { "dim": [4, "%"] } },
+                  "$description": "Tone wash: a tone colour washed over a block's background, such as an alert, a callout or a feedback state. Dark mode doubles it: the same weight reads half as strong on a dark surface. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-wash), <base>)."
+                },
+                "ink-wash": {
+                  "$type": "number",
+                  "$value": 6,
+                  "$extensions": { "io.atom63.derive": { "dim": [6, "%"] } },
+                  "$description": "Ink wash: the primary text colour washed over a fill as a faint neutral layer, such as a key cap, an image hairline or a pressed row. Dark mode raises it for the same reason as the tone wash. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-wash), <base>)."
+                }
+              },
               "surface": {
                 "page": {
                   "$type": "color",
@@ -2108,6 +2268,20 @@
         "dark": [
           {
             "a63": {
+              "mix": {
+                "tone-wash": {
+                  "$type": "number",
+                  "$value": 8,
+                  "$extensions": { "io.atom63.derive": { "dim": [8, "%"] } },
+                  "$description": "Tone wash: a tone colour washed over a block's background, such as an alert, a callout or a feedback state. Dark mode doubles it: the same weight reads half as strong on a dark surface. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-wash), <base>)."
+                },
+                "ink-wash": {
+                  "$type": "number",
+                  "$value": 10,
+                  "$extensions": { "io.atom63.derive": { "dim": [10, "%"] } },
+                  "$description": "Ink wash: the primary text colour washed over a fill as a faint neutral layer, such as a key cap, an image hairline or a pressed row. Dark mode raises it for the same reason as the tone wash. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-wash), <base>)."
+                }
+              },
               "surface": {
                 "page": {
                   "$type": "color",

@@ -39,7 +39,11 @@
 .a63-ItemGroup[data-variant='inset'][data-surface='muted']
   > .a63-ItemGroup-entry
   > :where(a, button, [role='button'], [role='link']).a63-Item:hover {
-  background-color: color-mix(in oklch, var(--a63-surface-muted), var(--a63-text-primary) 6%);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-muted),
+    var(--a63-text-primary) var(--a63-mix-ink-wash)
+  );
 }
 
 .a63-ItemGroup[data-variant='inset'] > .a63-Item,

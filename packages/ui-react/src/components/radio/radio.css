@@ -134,7 +134,11 @@
 /* Hover is not a state of the Radio contract, and only a device that hovers shows it. */
 @media (hover: hover) {
   .a63-Radio:hover:not([data-disabled]):not([data-checked]) {
-    border-color: color-mix(in oklch, var(--radio-border), var(--a63-text-primary) 20%);
+    border-color: color-mix(
+      in oklch,
+      var(--radio-border),
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
+    );
   }
 }
 

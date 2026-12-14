@@ -244,7 +244,7 @@
                     "var": "--a63-action-danger"
                   },
                   "weight": {
-                    "dim": [10, "%"]
+                    "var": "--a63-mix-tone-fill"
                   }
                 },
                 {

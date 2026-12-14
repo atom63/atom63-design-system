@@ -142,9 +142,17 @@
      two mix percentages up toward opaque if it reads weak on the darkest tiles.
      Driven through the DS Button's own `--button-*` levers so hover/active stay
      glassy without a `.a63-Button:hover` specificity fight. */
-  --button-background: color-mix(in oklch, var(--a63-surface-overlay) 70%, transparent);
+  --button-background: color-mix(
+    in oklch,
+    var(--a63-surface-overlay) var(--a63-mix-veil),
+    transparent
+  );
   --button-border-color: var(--a63-border-subtle);
-  --button-state-hover-background: color-mix(in oklch, var(--a63-surface-overlay) 84%, transparent);
+  --button-state-hover-background: color-mix(
+    in oklch,
+    var(--a63-surface-overlay) var(--a63-mix-veil-strong),
+    transparent
+  );
   --button-state-hover-border-color: var(--a63-border-subtle);
   /* Keep the ring crisp on the round edge rather than bleeding under it. */
   background-clip: padding-box;

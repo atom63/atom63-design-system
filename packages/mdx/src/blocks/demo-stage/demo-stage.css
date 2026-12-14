@@ -4,10 +4,10 @@
     background:
       radial-gradient(
         circle at 50% 0%,
-        color-mix(in oklab, var(--a63-action-primary) 7%, transparent),
+        color-mix(in oklab, var(--a63-action-primary) var(--a63-mix-tone-wash), transparent),
         transparent 42%
       ),
-      color-mix(in oklab, var(--a63-surface-page) 74%, transparent);
+      color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
   }
 
   .mdx-demo-config-panel {

@@ -592,7 +592,9 @@
       "part": "message",
       "when": {},
       "properties": {
-        "font-weight": { "var": "--font-weight-medium" },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "line-height": 1.5
       }
     },

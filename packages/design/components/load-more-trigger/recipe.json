@@ -107,7 +107,7 @@
                   "var": "--a63-surface-muted"
                 },
                 "weight": {
-                  "dim": [50, "%"]
+                  "var": "--a63-mix-fill-quiet"
                 }
               },
               {
@@ -118,7 +118,9 @@
             ]
           }
         },
-        "font-weight": { "var": "--font-weight-medium" }
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {

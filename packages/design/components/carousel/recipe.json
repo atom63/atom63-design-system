@@ -457,7 +457,7 @@
                   "var": "--a63-text-secondary"
                 },
                 "weight": {
-                  "dim": [35, "%"]
+                  "var": "--a63-mix-ink-faint"
                 }
               },
               {
@@ -486,7 +486,7 @@
                   "var": "--a63-on-media-foreground"
                 },
                 "weight": {
-                  "dim": [50, "%"]
+                  "var": "--a63-mix-ink-faint"
                 }
               },
               {

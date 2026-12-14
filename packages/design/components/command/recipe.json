@@ -142,7 +142,7 @@
       }
     },
     {
-      "description": "The field’s fill, inset from the row (4px above and below, 8px at the sides) so the icon, caret and text do not move: the control hover fill at 35%.",
+      "description": "The field’s fill, inset from the row (4px above and below, 8px at the sides) so the icon, caret and text do not move: the control hover fill at the state-hover weight.",
       "part": "input-fill",
       "when": {},
       "properties": {
@@ -164,7 +164,7 @@
                   "var": "--a63-surface-control-hover"
                 },
                 "weight": {
-                  "dim": [35, "%"]
+                  "var": "--a63-mix-state-hover"
                 }
               },
               {
@@ -178,7 +178,7 @@
       }
     },
     {
-      "description": "Focus in the field: the fill deepens to 75% of the control hover fill.",
+      "description": "Focus in the field: the fill deepens to the state-active weight of the control hover fill.",
       "part": "input-fill",
       "when": {
         "state": "focus-visible"
@@ -193,7 +193,7 @@
                   "var": "--a63-surface-control-hover"
                 },
                 "weight": {
-                  "dim": [75, "%"]
+                  "var": "--a63-mix-state-active"
                 }
               },
               {
@@ -281,7 +281,7 @@
       }
     },
     {
-      "description": "The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at 24%, the surface radius, the palette’s tray fill under the surface gloss, texture, backdrop and shadow.",
+      "description": "The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at the faint-edge weight, the surface radius, the palette’s tray fill under the surface gloss, texture, backdrop and shadow.",
       "part": "panel",
       "when": {},
       "properties": {
@@ -306,7 +306,7 @@
                   "var": "--a63-border-subtle"
                 },
                 "weight": {
-                  "dim": [24, "%"]
+                  "var": "--a63-mix-edge-faint"
                 }
               },
               {
@@ -429,7 +429,9 @@
         "font-size": {
           "var": "--a63-control-font-size-xs"
         },
-        "font-weight": { "var": "--font-weight-medium" }
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {
@@ -573,7 +575,9 @@
         "font-size": {
           "var": "--a63-control-font-size-xs"
         },
-        "font-weight": { "var": "--font-weight-medium" },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "letter-spacing": {
           "dim": [0.1, "em"]
         }

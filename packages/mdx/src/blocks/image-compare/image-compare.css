@@ -30,27 +30,41 @@
 
   /* Frosted-glass handle bar + pill; background/foreground tinted from --a63-*. */
   .mdx-image-compare-handle-bar {
-    background-color: color-mix(in oklab, var(--a63-surface-page) 70%, transparent);
+    background-color: color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
     box-shadow: var(--a63-surface-shadow);
   }
 
   .mdx-image-compare-handle-knob {
-    border: 1px solid color-mix(in oklab, var(--a63-border-subtle) 60%, transparent);
-    background-color: color-mix(in oklab, var(--a63-surface-page) 85%, transparent);
+    border: 1px solid
+      color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-page) var(--a63-mix-veil-strong),
+      transparent
+    );
     color: var(--a63-text-primary);
     box-shadow: var(--a63-surface-shadow);
   }
 
   @media (hover: hover) {
     .mdx-image-compare-handle-knob:hover {
-      background-color: color-mix(in oklab, var(--a63-surface-page) 95%, transparent);
+      background-color: color-mix(
+        in oklab,
+        var(--a63-surface-page) var(--a63-mix-veil-strong),
+        transparent
+      );
     }
   }
 
   .mdx-image-compare-label {
     border-radius: var(--radius-sm);
-    border: 1px solid color-mix(in oklab, var(--a63-border-subtle) 60%, transparent);
-    background-color: color-mix(in oklab, var(--a63-surface-page) 85%, transparent);
+    border: 1px solid
+      color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-page) var(--a63-mix-veil-strong),
+      transparent
+    );
     color: var(--a63-text-primary);
     box-shadow: var(--a63-surface-shadow);
   }

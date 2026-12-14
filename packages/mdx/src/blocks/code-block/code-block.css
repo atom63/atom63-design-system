@@ -31,7 +31,7 @@
   }
 
   .mdx-code-block-panel {
-    background-color: color-mix(in oklab, var(--a63-surface-page) 80%, transparent);
+    background-color: color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
   }
 
   .mdx-code-block-lang {

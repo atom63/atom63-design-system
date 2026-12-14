@@ -20249,6 +20249,360 @@
    ]
   },
   {
+   "cssVar": "--a63-mix-edge-faint",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "20%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-edge-soft",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "60%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-fill-quiet",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "50%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-focus-edge",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "60%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-focus-soft",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "50%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-ink-faint",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "32%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-ink-lean",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "20%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-ink-soft",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "70%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-ink-wash",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":is(.dark, [data-a63-mode='dark'])",
+     "value": "10%"
+    },
+    {
+     "scope": ":root, .light, [data-a63-mode='light']",
+     "value": "6%"
+    },
+    {
+     "scope": "[data-a63-brand], [data-a63-surface], [data-a63-panel]",
+     "value": "var(--a63-if-light, 6%) var(--a63-if-dark, 10%)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-media-edge",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "20%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-media-plate",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "32%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-media-shadow",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "64%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-shadow",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "20%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-shadow-faint",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "8%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-state-active",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "75%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-state-fade",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "90%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-state-hover",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "50%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-tone-edge",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "32%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-tone-fill",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "12%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-tone-fill-hover",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "20%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-tone-mid",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "50%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-tone-strong",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "70%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-tone-wash",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":is(.dark, [data-a63-mode='dark'])",
+     "value": "8%"
+    },
+    {
+     "scope": ":root, .light, [data-a63-mode='light']",
+     "value": "4%"
+    },
+    {
+     "scope": "[data-a63-brand], [data-a63-surface], [data-a63-panel]",
+     "value": "var(--a63-if-light, 4%) var(--a63-if-dark, 8%)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-veil",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "72%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-veil-faint",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "32%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-veil-strong",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "88%"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-motion-control-feedback-duration",
    "layer": "semantic",
    "tier": "internal",

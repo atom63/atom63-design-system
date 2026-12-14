@@ -2,10 +2,14 @@
 @layer components {
   .mdx-media-placeholder {
     border-color: var(--a63-border-subtle);
-    background-color: color-mix(in oklab, var(--a63-surface-muted) 30%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-muted) var(--a63-mix-veil-faint),
+      transparent
+    );
   }
 
   .mdx-media-placeholder-icon {
-    color: color-mix(in oklab, var(--a63-text-secondary) 70%, transparent);
+    color: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
   }
 }

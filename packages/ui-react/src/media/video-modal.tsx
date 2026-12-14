@@ -38,7 +38,7 @@ const MaximizeGlyph = () => {
       aria-hidden="true"
       className="rounded-full bg-[var(--a63-on-media-surface-strong)] p-2 transition-transform duration-300 group-hover:scale-110"
     >
-      <span className="block rounded-full bg-gradient-to-b from-[color-mix(in_oklch,var(--a63-on-media-foreground)_10%,transparent)] to-[color-mix(in_oklch,var(--a63-on-media-foreground)_5%,transparent)] p-3 transition-transform duration-300 group-hover:scale-110">
+      <span className="block rounded-full bg-gradient-to-b from-[color-mix(in_oklch,var(--a63-on-media-foreground)_var(--a63-mix-ink-wash),transparent)] to-transparent p-3 transition-transform duration-300 group-hover:scale-110">
         <span className="flex h-8 w-8 items-center justify-center text-[var(--a63-on-media-foreground)]">
           <Maximize className="h-8 w-8" />
         </span>

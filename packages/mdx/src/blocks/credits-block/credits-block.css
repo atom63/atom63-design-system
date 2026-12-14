@@ -1,7 +1,11 @@
 /* CreditsBlock recipe — trigger/label/icon/role/value chrome. */
 @layer components {
   .mdx-credits-trigger::before {
-    background-color: color-mix(in oklab, var(--a63-surface-control-hover) 50%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-control-hover) var(--a63-mix-state-hover),
+      transparent
+    );
   }
 
   .mdx-credits-label,

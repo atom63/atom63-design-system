@@ -11,7 +11,8 @@
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  outline: 1px solid color-mix(in oklch, var(--a63-text-primary) 10%, transparent);
+  outline: 1px solid
+    color-mix(in oklch, var(--a63-text-primary) var(--a63-mix-ink-wash), transparent);
   outline-offset: -1px;
   pointer-events: none;
 }

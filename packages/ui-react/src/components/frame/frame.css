@@ -87,7 +87,11 @@
 .a63-Frame[data-frame-border='subtle'],
 .a63-Frame-panel[data-frame-border='subtle'] {
   /* prod: border-border/20 */
-  border-color: color-mix(in oklch, var(--a63-border-subtle) 20%, transparent);
+  border-color: color-mix(
+    in oklch,
+    var(--a63-border-subtle) var(--a63-mix-edge-faint),
+    transparent
+  );
 }
 .a63-Frame[data-frame-border='strong'],
 .a63-Frame-panel[data-frame-border='strong'] {

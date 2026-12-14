@@ -42,6 +42,28 @@ test('a value the contract lacks is a problem', () => {
   assert.ok(problems.some(p => p.includes('state "hovered"')))
 })
 
+test('a literal mix weight is a problem; a token weight is not', () => {
+  const mix = weight => ({
+    mix: {
+      space: 'oklab',
+      stops: [
+        { color: { var: '--a63-status-danger' }, weight },
+        { color: { keyword: 'transparent' } },
+      ],
+    },
+  })
+  const withWeight = weight => ({
+    ...button,
+    rules: [...button.rules, { when: { variant: 'destructive' }, slots: { bg: mix(weight) } }],
+  })
+  assert.ok(
+    recipeProblems(withWeight({ dim: [12, '%'] }), 'button').some(p =>
+      p.includes('a literal mix weight')
+    )
+  )
+  assert.deepEqual(recipeProblems(withWeight({ var: '--a63-mix-tone-fill' }), 'button'), [])
+})
+
 test('selectors expand axes, then states and their alternatives, then except and the part', () => {
   const selector = selectorOf(
     {

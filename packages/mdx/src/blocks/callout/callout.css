@@ -10,8 +10,12 @@
 
     border-radius: var(--radius-lg);
     border-width: 1px;
-    border-color: color-mix(in oklch, var(--callout-tone) 32%, transparent);
-    background-color: color-mix(in oklch, var(--callout-tone) 4%, transparent);
+    border-color: color-mix(in oklch, var(--callout-tone) var(--a63-mix-tone-edge), transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--callout-tone) var(--a63-mix-tone-wash),
+      transparent
+    );
     color: var(--a63-text-primary);
   }
 

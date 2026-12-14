@@ -280,6 +280,32 @@
     "--a63-menu-popup-gloss",
     "--a63-menu-popup-padding",
     "--a63-message-incoming-foreground",
+    "--a63-mix-edge-faint",
+    "--a63-mix-edge-soft",
+    "--a63-mix-fill-quiet",
+    "--a63-mix-focus-edge",
+    "--a63-mix-focus-soft",
+    "--a63-mix-ink-faint",
+    "--a63-mix-ink-lean",
+    "--a63-mix-ink-soft",
+    "--a63-mix-ink-wash",
+    "--a63-mix-media-edge",
+    "--a63-mix-media-plate",
+    "--a63-mix-media-shadow",
+    "--a63-mix-shadow",
+    "--a63-mix-shadow-faint",
+    "--a63-mix-state-active",
+    "--a63-mix-state-fade",
+    "--a63-mix-state-hover",
+    "--a63-mix-tone-edge",
+    "--a63-mix-tone-fill",
+    "--a63-mix-tone-fill-hover",
+    "--a63-mix-tone-mid",
+    "--a63-mix-tone-strong",
+    "--a63-mix-tone-wash",
+    "--a63-mix-veil",
+    "--a63-mix-veil-faint",
+    "--a63-mix-veil-strong",
     "--a63-motion-control-feedback-duration",
     "--a63-motion-disclosure-duration",
     "--a63-motion-duration-fast",
@@ -2445,6 +2471,84 @@
       "tier": "internal"
     },
     "--a63-message-incoming-foreground": {
+      "tier": "internal"
+    },
+    "--a63-mix-edge-faint": {
+      "tier": "internal"
+    },
+    "--a63-mix-edge-soft": {
+      "tier": "internal"
+    },
+    "--a63-mix-fill-quiet": {
+      "tier": "internal"
+    },
+    "--a63-mix-focus-edge": {
+      "tier": "internal"
+    },
+    "--a63-mix-focus-soft": {
+      "tier": "internal"
+    },
+    "--a63-mix-ink-faint": {
+      "tier": "internal"
+    },
+    "--a63-mix-ink-lean": {
+      "tier": "internal"
+    },
+    "--a63-mix-ink-soft": {
+      "tier": "internal"
+    },
+    "--a63-mix-ink-wash": {
+      "tier": "internal"
+    },
+    "--a63-mix-media-edge": {
+      "tier": "internal"
+    },
+    "--a63-mix-media-plate": {
+      "tier": "internal"
+    },
+    "--a63-mix-media-shadow": {
+      "tier": "internal"
+    },
+    "--a63-mix-shadow": {
+      "tier": "internal"
+    },
+    "--a63-mix-shadow-faint": {
+      "tier": "internal"
+    },
+    "--a63-mix-state-active": {
+      "tier": "internal"
+    },
+    "--a63-mix-state-fade": {
+      "tier": "internal"
+    },
+    "--a63-mix-state-hover": {
+      "tier": "internal"
+    },
+    "--a63-mix-tone-edge": {
+      "tier": "internal"
+    },
+    "--a63-mix-tone-fill": {
+      "tier": "internal"
+    },
+    "--a63-mix-tone-fill-hover": {
+      "tier": "internal"
+    },
+    "--a63-mix-tone-mid": {
+      "tier": "internal"
+    },
+    "--a63-mix-tone-strong": {
+      "tier": "internal"
+    },
+    "--a63-mix-tone-wash": {
+      "tier": "internal"
+    },
+    "--a63-mix-veil": {
+      "tier": "internal"
+    },
+    "--a63-mix-veil-faint": {
+      "tier": "internal"
+    },
+    "--a63-mix-veil-strong": {
       "tier": "internal"
     },
     "--a63-motion-control-feedback-duration": {

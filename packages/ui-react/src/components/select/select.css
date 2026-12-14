@@ -175,7 +175,7 @@
 
 /* ── Recipe: packages/design/components/select/recipe.json ── */
 
-/* The field: its background, border, radius and shadow (the field tokens, on the control surface and the input border by default); the focus ring and a focus border mixing 62% primary action into the input border; the md control height grown to the content floor, side padding, font size, icon size and gap. */
+/* The field: its background, border, radius and shadow (the field tokens, on the control surface and the input border by default); the focus ring and a focus border mixing the focus-edge weight of primary action into the input border; the md control height grown to the content floor, side padding, font size, icon size and gap. */
 .a63-Select-trigger {
   --select-background: var(--a63-field-background, var(--a63-surface-control));
   --select-border: var(--a63-field-border, var(--a63-border-input));
@@ -184,7 +184,11 @@
   --select-focus-ring: var(--a63-field-focus-ring, var(--a63-focus-ring));
   --select-focus-border: var(
     --a63-field-focus-border,
-    color-mix(in oklch, var(--a63-action-primary) 62%, var(--a63-border-input))
+    color-mix(
+      in oklch,
+      var(--a63-action-primary) var(--a63-mix-focus-edge),
+      var(--a63-border-input)
+    )
   );
   --select-content-lh: var(--typography-sm-line-height);
   --select-content-floor: calc(var(--select-content-lh) + 2 * var(--a63-space-0_5));
@@ -197,7 +201,11 @@
   --select-font-size: var(--a63-control-font-size-md);
   --select-icon-size: var(--a63-control-icon-size-md);
   --select-gap: var(--a63-control-gap);
-  --select-hover-border: color-mix(in oklch, var(--select-border), var(--a63-text-primary) 18%);
+  --select-hover-border: color-mix(
+    in oklch,
+    var(--select-border),
+    var(--a63-text-primary) var(--a63-mix-ink-lean)
+  );
   gap: var(--select-gap);
   height: var(--select-height);
   min-height: var(--select-height);
@@ -300,7 +308,7 @@
   --select-focus-ring: var(--a63-status-danger);
 }
 
-/* Hover, where a fine pointer can hover: the hover border, which takes 18% of the primary text into the border. */
+/* Hover, where a fine pointer can hover: the hover border, which leans the border to the primary text by the ink-lean weight. */
 @media (hover: hover) and (pointer: fine) {
   .a63-Select-trigger:where(:not([data-disabled])):hover {
     border-color: var(--select-hover-border);

@@ -117,7 +117,7 @@
   border-radius: var(--radius-sm);
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+  text-decoration-color: color-mix(in oklch, currentColor var(--a63-mix-ink-faint), transparent);
   text-decoration-thickness: from-font;
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);

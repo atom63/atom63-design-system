@@ -100,7 +100,10 @@
   --switch-focus-ring: var(--a63-selection-focus-ring, var(--a63-focus-ring));
   --switch-thumb-bg: var(--a63-selection-thumb);
   /* craft-allow: raw-color — the selection contract's own default, for hosts that skip the contracts */
-  --switch-thumb-fg: var(--a63-selection-thumb-fg, color-mix(in oklch, black 78%, transparent));
+  --switch-thumb-fg: var(
+    --a63-selection-thumb-fg,
+    color-mix(in oklch, black var(--a63-mix-veil), transparent)
+  );
   --switch-shadow: var(--a63-choice-box-shadow, none);
   --switch-shadow-checked: var(--a63-choice-box-shadow-checked, var(--switch-shadow));
   --switch-current-shadow: var(--switch-shadow);
@@ -111,12 +114,17 @@
   box-shadow: var(--switch-current-shadow);
 }
 
-/* The thumb at rest: at the start of the track, unsquashed, edged by an 8% shadow-colour hairline and lifted by a 1px contact shadow. */
+/* The thumb at rest: at the start of the track, unsquashed, edged by a faint shadow-colour hairline and lifted by a 1px contact shadow. */
 .a63-Switch .a63-Switch-thumb {
   --switch-thumb-x: 0;
   --switch-thumb-sx: 1;
-  border-color: color-mix(in oklch, var(--a63-shadow-color) 8%, transparent);
-  box-shadow: 0 1px 2px color-mix(in oklch, var(--a63-shadow-color) 20%, transparent);
+  border-color: color-mix(
+    in oklch,
+    var(--a63-shadow-color) var(--a63-mix-shadow-faint),
+    transparent
+  );
+  box-shadow: 0 1px 2px
+    color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
 }
 
 /* On: the accent fills the track and its edge. */
@@ -133,10 +141,18 @@
   transform-origin: right center;
 }
 
-/* Hover while off: the track and its edge move 20% toward the text colour. */
+/* Hover while off: the track and its edge lean toward the text colour by the ink-lean weight. */
 .a63-Switch:where(:not([data-disabled])):hover:where(:not([data-checked])) {
-  border-color: color-mix(in oklch, var(--switch-border), var(--a63-text-primary) 20%);
-  background-color: color-mix(in oklch, var(--switch-track), var(--a63-text-primary) 20%);
+  border-color: color-mix(
+    in oklch,
+    var(--switch-border),
+    var(--a63-text-primary) var(--a63-mix-ink-lean)
+  );
+  background-color: color-mix(
+    in oklch,
+    var(--switch-track),
+    var(--a63-text-primary) var(--a63-mix-ink-lean)
+  );
 }
 
 /* Pressed: the thumb gives, 12% wider. */

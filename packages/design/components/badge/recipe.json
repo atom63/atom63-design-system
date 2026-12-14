@@ -58,7 +58,9 @@
         "font-size": {
           "ref": "badge.font-size"
         },
-        "font-weight": { "var": "--font-weight-medium" }
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {
@@ -175,7 +177,7 @@
                   "var": "--a63-surface-control"
                 },
                 "weight": {
-                  "dim": [70, "%"]
+                  "var": "--a63-mix-veil"
                 }
               },
               {

@@ -58,7 +58,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .a63-Autocomplete-input:hover:not(:disabled) {
-    border-color: color-mix(in oklch, var(--autocomplete-border), var(--a63-text-primary) 18%);
+    border-color: color-mix(
+      in oklch,
+      var(--autocomplete-border),
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
+    );
   }
 }
 

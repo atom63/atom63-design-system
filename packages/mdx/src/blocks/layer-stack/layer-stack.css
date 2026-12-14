@@ -7,7 +7,11 @@
   }
 
   .mdx-layer-row:hover {
-    background-color: color-mix(in oklab, var(--a63-surface-muted) 30%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-muted) var(--a63-mix-veil-faint),
+      transparent
+    );
   }
 
   .mdx-layer-label {

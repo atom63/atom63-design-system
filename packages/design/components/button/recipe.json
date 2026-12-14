@@ -193,7 +193,7 @@
                   "ref": "a63.action.neutral"
                 },
                 "weight": {
-                  "dim": [90, "%"]
+                  "var": "--a63-mix-state-fade"
                 }
               },
               {
@@ -458,7 +458,7 @@
                   "ref": "a63.surface.muted"
                 },
                 "weight": {
-                  "dim": [90, "%"]
+                  "var": "--a63-mix-state-fade"
                 }
               },
               {
@@ -563,7 +563,7 @@
                   "ref": "a63.action.danger"
                 },
                 "weight": {
-                  "dim": [10, "%"]
+                  "var": "--a63-mix-tone-fill"
                 }
               },
               {
@@ -583,7 +583,7 @@
                   "ref": "a63.action.danger"
                 },
                 "weight": {
-                  "dim": [20, "%"]
+                  "var": "--a63-mix-tone-edge"
                 }
               },
               {
@@ -606,7 +606,7 @@
                   "ref": "a63.action.danger"
                 },
                 "weight": {
-                  "dim": [15, "%"]
+                  "var": "--a63-mix-tone-fill-hover"
                 }
               },
               {
@@ -626,7 +626,7 @@
                   "ref": "a63.action.danger"
                 },
                 "weight": {
-                  "dim": [30, "%"]
+                  "var": "--a63-mix-tone-edge"
                 }
               },
               {
@@ -646,7 +646,7 @@
                   "ref": "a63.action.danger"
                 },
                 "weight": {
-                  "dim": [15, "%"]
+                  "var": "--a63-mix-tone-fill-hover"
                 }
               },
               {
@@ -666,7 +666,7 @@
                   "ref": "a63.action.danger"
                 },
                 "weight": {
-                  "dim": [30, "%"]
+                  "var": "--a63-mix-tone-edge"
                 }
               },
               {
@@ -920,7 +920,7 @@
                   "ref": "surface.dark.1"
                 },
                 "weight": {
-                  "dim": [26, "%"]
+                  "var": "--a63-mix-media-plate"
                 }
               },
               {
@@ -940,7 +940,7 @@
                   "ref": "surface.light.1"
                 },
                 "weight": {
-                  "dim": [14, "%"]
+                  "var": "--a63-mix-media-edge"
                 }
               },
               {
@@ -972,7 +972,7 @@
                       "ref": "surface.dark.1"
                     },
                     "weight": {
-                      "dim": [18, "%"]
+                      "var": "--a63-mix-shadow"
                     }
                   },
                   {
@@ -994,7 +994,7 @@
                   "ref": "surface.dark.1"
                 },
                 "weight": {
-                  "dim": [30, "%"]
+                  "var": "--a63-mix-media-plate"
                 }
               },
               {
@@ -1014,7 +1014,7 @@
                   "ref": "surface.light.1"
                 },
                 "weight": {
-                  "dim": [22, "%"]
+                  "var": "--a63-mix-media-edge"
                 }
               },
               {
@@ -1046,7 +1046,7 @@
                           "ref": "surface.dark.1"
                         },
                         "weight": {
-                          "dim": [64, "%"]
+                          "var": "--a63-mix-media-shadow"
                         }
                       },
                       {
@@ -1097,7 +1097,7 @@
                       "ref": "surface.dark.1"
                     },
                     "weight": {
-                      "dim": [64, "%"]
+                      "var": "--a63-mix-media-shadow"
                     }
                   },
                   {
@@ -1128,7 +1128,7 @@
                   "ref": "surface.dark.1"
                 },
                 "weight": {
-                  "dim": [34, "%"]
+                  "var": "--a63-mix-media-plate"
                 }
               },
               {
@@ -1148,7 +1148,7 @@
                   "ref": "surface.light.1"
                 },
                 "weight": {
-                  "dim": [18, "%"]
+                  "var": "--a63-mix-media-edge"
                 }
               },
               {

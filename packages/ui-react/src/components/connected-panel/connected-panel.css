@@ -75,7 +75,7 @@
     )
   );
 
-  border-color: color-mix(in oklch, var(--a63-border-subtle) 55%, transparent);
+  border-color: color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent);
   background-color: var(--a63-surface-muted);
   box-shadow: none;
 }
@@ -94,7 +94,11 @@
   flex: 1;
   width: auto;
   border-inline-end: var(--a63-control-border-width) solid
-    color-mix(in oklch, var(--a63-segment-seam, var(--a63-border-subtle)) 45%, transparent);
+    color-mix(
+      in oklch,
+      var(--a63-segment-seam, var(--a63-border-subtle)) var(--a63-mix-edge-soft),
+      transparent
+    );
   transition:
     background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
@@ -122,7 +126,11 @@
 .a63-ConnectedPanel[data-variant='button-group']:not([data-open])
   > .a63-ButtonGroup
   > .a63-ConnectedPanel-trigger {
-  border-inline-end-color: color-mix(in oklch, var(--a63-border-control) 65%, transparent);
+  border-inline-end-color: color-mix(
+    in oklch,
+    var(--a63-border-control) var(--a63-mix-edge-soft),
+    transparent
+  );
 }
 
 .a63-ConnectedPanel[data-variant='button-group']:not([data-open])
@@ -228,13 +236,17 @@
 }
 
 .a63-ConnectedPanel:not([data-variant='button-group']) > .a63-ConnectedPanel-trigger:hover {
-  background: color-mix(in oklch, var(--a63-surface-control-hover) 70%, transparent);
+  background: color-mix(
+    in oklch,
+    var(--a63-surface-control-hover) var(--a63-mix-state-hover),
+    transparent
+  );
 }
 
 .a63-ConnectedPanel[data-variant='button-group'][data-open] > .a63-ButtonGroup > [data-button] {
   --button-state-hover-background: color-mix(
     in oklch,
-    var(--a63-surface-control-hover) 60%,
+    var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );
 
@@ -247,7 +259,11 @@
 .a63-ConnectedPanel[data-variant='button-group'][data-open]
   > .a63-ButtonGroup
   > [data-button]:hover:not(:disabled):not([data-disabled]) {
-  background-color: color-mix(in oklch, var(--a63-surface-control-hover) 60%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-control-hover) var(--a63-mix-state-hover),
+    transparent
+  );
   background-image: none;
   box-shadow: none;
   color: var(--a63-text-primary);
@@ -411,7 +427,8 @@
   min-width: 0;
   padding: var(--a63-space-3) var(--a63-space-4);
   overflow: hidden;
-  border-bottom: 1px solid color-mix(in oklch, var(--a63-border-subtle) 70%, transparent);
+  border-bottom: 1px solid
+    color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent);
 }
 
 .a63-ConnectedPanel-title {
@@ -449,5 +466,6 @@
   min-width: 0;
   padding: var(--a63-space-2) var(--a63-space-3);
   overflow: hidden;
-  border-top: 1px solid color-mix(in oklch, var(--a63-border-subtle) 70%, transparent);
+  border-top: 1px solid
+    color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent);
 }

@@ -5,7 +5,7 @@
   "axes": ["size", "variant"],
   "rules": [
     {
-      "description": "The field: its background, border, radius and shadow (the field tokens, on the control surface and the input border by default); the focus ring and a focus border mixing 62% primary action into the input border; the md control height grown to the content floor, side padding, font size, icon size and gap.",
+      "description": "The field: its background, border, radius and shadow (the field tokens, on the control surface and the input border by default); the focus ring and a focus border mixing the focus-edge weight of primary action into the input border; the md control height grown to the content floor, side padding, font size, icon size and gap.",
       "when": {},
       "slots": {
         "background": {
@@ -46,7 +46,7 @@
                     "var": "--a63-action-primary"
                   },
                   "weight": {
-                    "dim": [62, "%"]
+                    "var": "--a63-mix-focus-edge"
                   }
                 },
                 {
@@ -131,7 +131,7 @@
                   "var": "--a63-text-primary"
                 },
                 "weight": {
-                  "dim": [18, "%"]
+                  "var": "--a63-mix-ink-lean"
                 }
               }
             ]
@@ -451,7 +451,7 @@
       }
     },
     {
-      "description": "Hover, where a fine pointer can hover: the hover border, which takes 18% of the primary text into the border.",
+      "description": "Hover, where a fine pointer can hover: the hover border, which leans the border to the primary text by the ink-lean weight.",
       "when": {
         "state": "hover"
       },

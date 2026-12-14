@@ -66,7 +66,11 @@
   color: var(--sidebar-fg);
 }
 .a63-SidebarNavTree-item:hover {
-  background-color: color-mix(in oklch, var(--sidebar-accent) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--sidebar-accent) var(--a63-mix-state-hover),
+    transparent
+  );
   color: var(--sidebar-fg);
 }
 .a63-SidebarNavTree-item[data-active='true'],
@@ -79,7 +83,11 @@
   color: var(--a63-text-accent);
 }
 .a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
-  background-color: color-mix(in oklch, var(--sidebar-accent) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--sidebar-accent) var(--a63-mix-state-hover),
+    transparent
+  );
   color: var(--a63-text-accent);
 }
 .a63-SidebarNavTree-item > span {
@@ -110,7 +118,11 @@
 }
 .a63-SidebarNavTree-row:hover,
 .a63-SidebarNavTree-row:focus-within {
-  background-color: color-mix(in oklch, var(--sidebar-accent) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--sidebar-accent) var(--a63-mix-state-hover),
+    transparent
+  );
 }
 .a63-SidebarNavTree-row-item {
   min-width: 0;
@@ -147,7 +159,7 @@
 }
 .a63-SidebarNavTree-row-trigger .a63-SidebarNavTree-chevron {
   flex-shrink: 0;
-  color: color-mix(in oklch, var(--sidebar-fg) 65%, transparent);
+  color: color-mix(in oklch, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
 }
 
 .a63-SidebarNavTree-toggle {
@@ -160,14 +172,14 @@
   justify-content: center;
   padding: 0;
   border-radius: var(--radius-sm);
-  color: color-mix(in oklch, var(--sidebar-fg) 65%, transparent);
+  color: color-mix(in oklch, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
   outline: none;
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 @media (hover: hover) {
   .a63-SidebarNavTree-toggle:hover {
     background-color: var(--sidebar-accent);
-    color: color-mix(in oklch, var(--sidebar-fg) 70%, transparent);
+    color: color-mix(in oklch, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
   }
 }
 .a63-SidebarNavTree-toggle:focus-visible {
@@ -193,7 +205,11 @@
 .a63-SidebarNavTree-sub-list {
   gap: var(--a63-space-0_5);
   margin-inline: var(--a63-space-2) 0;
-  border-inline-start-color: color-mix(in oklch, var(--sidebar-border) 70%, transparent);
+  border-inline-start-color: color-mix(
+    in oklch,
+    var(--sidebar-border) var(--a63-mix-edge-soft),
+    transparent
+  );
   padding-inline: var(--a63-space-2) 0;
   padding-block: var(--a63-space-0_5);
 }

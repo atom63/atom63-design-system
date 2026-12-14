@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "accordion",
-  "description": "How an Accordion looks, and how a trigger looks in each state: where a value is drawn straight onto a part, that property. A static surface stack with disclosure triggers: items are set apart by a hairline (the subtle border at 70%); a trigger is a semibold header row on no fill that takes the trigger hover fill under a pointer and the trigger open fill and shadow while its section is open, with the trigger focus ring. The indicator sits in secondary text, and the content is set in secondary text at the control font size. The web renderer prints it as the rules of accordion.css; accordion.native.css holds the layout, the last item’s missing hairline, the indicator’s turn and cross-fade, the panel’s height animation and the reduced-motion state.",
+  "description": "How an Accordion looks, and how a trigger looks in each state: where a value is drawn straight onto a part, that property. A static surface stack with disclosure triggers: items are set apart by a hairline (the subtle border at the soft-edge weight); a trigger is a semibold header row on no fill that takes the trigger hover fill under a pointer and the trigger open fill and shadow while its section is open, with the trigger focus ring. The indicator sits in secondary text, and the content is set in secondary text at the control font size. The web renderer prints it as the rules of accordion.css; accordion.native.css holds the layout, the last item’s missing hairline, the indicator’s turn and cross-fade, the panel’s height animation and the reduced-motion state.",
   "axes": [],
   "rules": [
     {
@@ -17,7 +17,7 @@
       }
     },
     {
-      "description": "An item: a hairline below, the subtle border at 70%. Mixed in oklab, so Chromium keeps the border’s hue.",
+      "description": "An item: a hairline below, the subtle border at the soft-edge weight. Mixed in oklab, so Chromium keeps the border’s hue.",
       "part": "item",
       "when": {},
       "properties": {
@@ -36,7 +36,7 @@
                   "var": "--a63-border-subtle"
                 },
                 "weight": {
-                  "dim": [70, "%"]
+                  "var": "--a63-mix-edge-soft"
                 }
               },
               {
@@ -137,7 +137,7 @@
                     "var": "--a63-surface-control-hover"
                   },
                   "weight": {
-                    "dim": [50, "%"]
+                    "var": "--a63-mix-state-hover"
                   }
                 },
                 {
@@ -152,7 +152,7 @@
       }
     },
     {
-      "description": "Open: the trigger open fill (by default the control hover surface at 40%, mixed in oklab) and the trigger open shadow.",
+      "description": "Open: the trigger open fill (by default the control hover surface at the state-hover weight, mixed in oklab) and the trigger open shadow.",
       "part": "trigger",
       "when": {
         "state": "open"
@@ -169,7 +169,7 @@
                     "var": "--a63-surface-control-hover"
                   },
                   "weight": {
-                    "dim": [40, "%"]
+                    "var": "--a63-mix-state-hover"
                   }
                 },
                 {

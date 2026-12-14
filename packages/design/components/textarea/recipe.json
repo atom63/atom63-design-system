@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "textarea",
-  "description": "How a Textarea’s box looks, by variant and size, and in each state: the slots it resolves (the field’s fill, border, radius, shadow, focus ring and focus border, its padding, font size and minimum height) and the properties it draws from them. The default box is the outlined form field: the field fill under a hairline of the input border, at the control radius, with the field’s recessed shadow. Filled is a muted well whose border is transparent at rest and shows on hover and focus; plain has no fill, radius or shadow and only a subtle separator below, for a field inside a menu, popover or composer. Each size steps the padding, the font size and the minimum height with the control scale. Under a pointer the border strengthens toward the primary text by 18%, or to the control border when filled; with focus the border takes the focus border and the box draws the focus ring as an outline, inset on plain. An invalid field swaps its border, focus border and ring to danger, and keeps that edge at rest when filled or plain. Disabled, the box fades to 0.56. The web renderer prints it as the rules of textarea.css; textarea.native.css holds the layout, the text field inside, the placeholder, the unstyled form and the reduced-motion state.",
+  "description": "How a Textarea’s box looks, by variant and size, and in each state: the slots it resolves (the field’s fill, border, radius, shadow, focus ring and focus border, its padding, font size and minimum height) and the properties it draws from them. The default box is the outlined form field: the field fill under a hairline of the input border, at the control radius, with the field’s recessed shadow. Filled is a muted well whose border is transparent at rest and shows on hover and focus; plain has no fill, radius or shadow and only a subtle separator below, for a field inside a menu, popover or composer. Each size steps the padding, the font size and the minimum height with the control scale. Under a pointer the border strengthens toward the primary text by the ink-lean weight, or to the control border when filled; with focus the border takes the focus border and the box draws the focus ring as an outline, inset on plain. An invalid field swaps its border, focus border and ring to danger, and keeps that edge at rest when filled or plain. Disabled, the box fades to 0.56. The web renderer prints it as the rules of textarea.css; textarea.native.css holds the layout, the text field inside, the placeholder, the unstyled form and the reduced-motion state.",
   "axes": ["variant", "size"],
   "rules": [
     {
@@ -47,7 +47,7 @@
                     "var": "--a63-action-primary"
                   },
                   "weight": {
-                    "dim": [62, "%"]
+                    "var": "--a63-mix-focus-edge"
                   }
                 },
                 {
@@ -293,7 +293,7 @@
       }
     },
     {
-      "description": "Under a pointer, the border strengthens toward the primary text by 18%.",
+      "description": "Under a pointer, the border strengthens toward the primary text by the ink-lean weight.",
       "part": "control",
       "when": {
         "state": "hover"
@@ -313,7 +313,7 @@
                   "var": "--a63-text-primary"
                 },
                 "weight": {
-                  "dim": [18, "%"]
+                  "var": "--a63-mix-ink-lean"
                 }
               }
             ]

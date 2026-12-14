@@ -434,7 +434,11 @@
 @media (hover: hover) {
   .a63-Tabs-list[data-variant='attached']
     .a63-Tabs-tab:where(:not([data-disabled])):hover:where(:not([data-active])) {
-    background-color: color-mix(in oklab, var(--a63-surface-panel) 60%, var(--a63-surface-muted));
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-panel) var(--a63-mix-veil),
+      var(--a63-surface-muted)
+    );
   }
 }
 

@@ -47,7 +47,9 @@
         "font-size": {
           "var": "--a63-control-font-size-xs"
         },
-        "font-weight": { "var": "--font-weight-medium" },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "line-height": 1
       }
     },

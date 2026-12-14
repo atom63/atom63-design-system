@@ -225,7 +225,7 @@
 .a63-Sheet-footer[data-variant='default'] {
   margin-top: auto;
   border-top: var(--a63-control-border-width) solid var(--a63-border-subtle);
-  background-color: color-mix(in oklch, var(--a63-surface-muted) 72%, transparent);
+  background-color: color-mix(in oklch, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
   padding-block: var(--a63-space-4);
 }
 .a63-Sheet-popup[data-variant='inset'] > .a63-Sheet-footer[data-variant='default'] {

@@ -37,7 +37,9 @@
         "font-size": {
           "var": "--typography-xs-font-size"
         },
-        "font-weight": { "var": "--font-weight-medium" },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "line-height": {
           "var": "--typography-xs-line-height"
         }

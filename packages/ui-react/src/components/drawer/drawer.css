@@ -249,7 +249,7 @@
 .a63-Drawer-footer[data-variant='default'] {
   padding-block: var(--a63-space-3);
   border-top: var(--a63-control-border-width) solid var(--a63-border-subtle);
-  background: color-mix(in oklch, var(--a63-surface-muted) 72%, transparent);
+  background: color-mix(in oklch, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
 }
 
 .a63-Drawer-footer[data-variant='bare'] {
