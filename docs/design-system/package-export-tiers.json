@@ -27,6 +27,8 @@
       ".": "beta",
       "./react": "beta",
       "./surfaces": "beta",
+      "./updates": "beta",
+      "./vite": "beta",
       "./styles.css": "beta",
       "./package.json": "stable"
     },

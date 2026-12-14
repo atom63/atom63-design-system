@@ -1,7 +1,7 @@
 {
   "name": "@atom63/inform",
   "version": "0.2.0-beta.17",
-  "description": "The Atom63 inform pattern: one message model, one arbiter, and the banner, dialog, corner flyout and spotlight surfaces",
+  "description": "The Atom63 inform pattern: one message model, one arbiter, the banner, dialog, corner flyout and spotlight surfaces, and the new-version watcher",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -40,6 +40,16 @@
       "@atom63/source": "./src/react/index.ts",
       "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.js"
+    },
+    "./updates": {
+      "@atom63/source": "./src/updates/index.ts",
+      "types": "./dist/updates/index.d.ts",
+      "import": "./dist/updates/index.js"
+    },
+    "./vite": {
+      "@atom63/source": "./src/vite/index.ts",
+      "types": "./dist/vite/index.d.ts",
+      "import": "./dist/vite/index.js"
     },
     "./surfaces": {
       "@atom63/source": "./src/surfaces/index.ts",
