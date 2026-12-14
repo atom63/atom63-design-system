@@ -94,6 +94,56 @@ describe('atom63 check', () => {
     }
   })
 
+  it('reports each composition policy: its lint findings, or that a render holds it', async () => {
+    const dir = project('clean')
+    writeFileSync(
+      path.join(dir, 'src/screen.jsx'),
+      [
+        "import { Button } from '@atom63/ui-react'",
+        '',
+        'export const Screen = () => (',
+        '  <>',
+        '    <Button variant="primary">Save</Button>',
+        '    <Button variant="primary">Publish</Button>',
+        '  </>',
+        ')',
+        '',
+      ].join('\n')
+    )
+    // The starter lints TSX through typescript-eslint; plain ESLint needs JSX switched on.
+    writeFileSync(
+      path.join(dir, 'eslint.config.js'),
+      [
+        "import atom63 from '@atom63/eslint-plugin'",
+        '',
+        'export default [',
+        '  ...atom63.configs.recommended,',
+        '  { languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } } },',
+        ']',
+        '',
+      ].join('\n')
+    )
+    const { data } = await check({ cwd: dir, commands })
+    assert.deepEqual(named(data.findings), ['src/screen.jsx lint atom63/single-primary'])
+    const byId = Object.fromEntries(data.policies.map(policy => [policy.id, policy]))
+    assert.deepEqual(
+      { checked: byId['single-primary'].checked, findings: byId['single-primary'].findings },
+      { checked: true, findings: 1 }
+    )
+    assert.equal(byId['single-primary'].max, 1)
+    assert.equal(byId['quiet-secondary'].findings, 0)
+    // A budget only a render can show is never reported as passed.
+    assert.equal(byId['accent-cues'].checked, false)
+    assert.deepEqual(byId['accent-cues'].heldBy, ['runtime accent-cues'])
+    assert.equal('findings' in byId['accent-cues'], false)
+    const run = cli([], dir)
+    assert.match(run.stdout + run.stderr, /single-primary \(view\): 1 over budget/)
+    assert.match(
+      run.stdout + run.stderr,
+      /accent-cues \(view\): not checked here \(runtime accent-cues/
+    )
+  })
+
   it('prints one JSON envelope with --json, on stdout even when it fails', () => {
     const run = cli(['--json'], project('bad'))
     assert.equal(run.status, 1)

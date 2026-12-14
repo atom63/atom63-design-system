@@ -3,6 +3,7 @@
  * the judge prompt, parsing and validating the judge's scores against the
  * visual rubric, and rendering `docs/design-system/audits/vibe-<date>.md`.
  */
+import { PRIMARY_BUDGET } from '../../../packages/eslint-plugin/src/core/policies.generated.mjs'
 import { captureFiles, captureViewports } from './vibe-projects.mjs'
 
 export const visualCriteria = [
@@ -218,7 +219,10 @@ function measureCells(arm) {
 const measureRows = [
   { key: 'files', label: 'Files' },
   { key: 'craft', label: 'Craft violations (`check:craft` rules)' },
-  { key: 'warnings', label: 'Warnings (`<Button>` without `variant`, more than one primary)' },
+  {
+    key: 'warnings',
+    label: `Warnings (\`<Button>\` without \`variant\`, more than ${PRIMARY_BUDGET} primary)`,
+  },
   { key: 'typecheck', label: 'Type errors (`tsc --noEmit`)' },
   { key: 'build', label: '`vite build`' },
   { key: 'axe', label: 'axe violations' },

@@ -817,10 +817,18 @@
         ".": "./src/index.mjs",
         "./core/craft": "./src/core/craft.mjs",
         "./core/escapes": "./src/core/escapes.mjs",
+        "./core/policies": "./src/core/policies.generated.mjs",
         "./rule-data": "./generated/rule-data.json",
         "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./core/craft", "./core/escapes", "./package.json", "./rule-data"],
+      "exportKeys": [
+        ".",
+        "./core/craft",
+        "./core/escapes",
+        "./core/policies",
+        "./package.json",
+        "./rule-data"
+      ],
       "files": ["src", "generated", "bin", "!src/**/*.test.mjs"],
       "sideEffects": null,
       "peerDependencies": {
