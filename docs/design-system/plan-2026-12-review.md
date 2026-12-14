@@ -13,8 +13,10 @@ baseline entry, no exception in a check, and before/after shots for every visibl
 - `audits/craft-baseline.json` holds 348 findings in the system's own stylesheets: 197 literal mix weights (47
   distinct values), 73 raw lengths, 22 raw motion values, 15 physical properties, 13 grids with no base template,
   5 mode branches, and a few more.
-- `audits/runtime-craft-baseline.json`: 151 `one-boundary`, 19 `nested-outline`, 95 `horizontal-overflow`. A plain
-  three-column Table widens a 390px page to 512px. Menu's `nested-outline` comes from its preview story's frame.
+- `audits/runtime-craft-baseline.json`: 151 `one-boundary`, 19 `nested-outline`, 95 `horizontal-overflow`. Most
+  overflow entries come from stories with a fixed width (Table's stories set `width: 480`; Table itself
+  already scrolls inside its own container); a few (SegmentedControl, ToggleGroup, Select) need checking in
+  the component. Menu's `nested-outline` comes from its preview story's frame.
   Aqua and Terminal cards still count two edges because their fill is not a declared material.
 - `@atom63/agent` message parts are text only.
 - The docs site has 13 component pages; contracts carry intent but no usage guidance.
@@ -23,8 +25,8 @@ baseline entry, no exception in a check, and before/after shots for every visibl
 ## Order
 
 1. **Phase A, the real problems in the baselines.**
-   A1 Table owns its narrow behaviour: it scrolls inside its own container by default, with an optional
-   stacked layout. A2 every `horizontal-overflow` entry is fixed in the component or the story, to zero.
+   A1/A2 every `horizontal-overflow` entry is fixed in the component or the story, to zero (stories take
+   the width a product gives them instead of a fixed one).
    A3 story frames stop wrapping popups in bordered cells. A4 a theme's surface material is declared in the
    source and read by `one-boundary`. A5 atom63-rust re-syncs the cells #792 changed.
 2. **B1, the purpose-named mix scale.** Classify the 47 weights by role, propose the scale with a matrix of
