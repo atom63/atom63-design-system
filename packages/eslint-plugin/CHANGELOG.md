@@ -1,5 +1,19 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.13
+
+### Patch Changes
+
+- [#797](https://github.com/atom63/atom63-design-system/pull/797) [`4387f4d`](https://github.com/atom63/atom63-design-system/commit/4387f4d939c06470d7c5763ce0af747ea287ea1f) Thanks [@atom63](https://github.com/atom63)! - The `accent-cues` policy text now says what counts as a cue and what does not.
+
+- [#779](https://github.com/atom63/atom63-design-system/pull/779) [`472239a`](https://github.com/atom63/atom63-design-system/commit/472239afbf59182b5f0745e5da494a65986583ad) Thanks [@atom63](https://github.com/atom63)! - `single-primary` reads its budget from the design system's composition policies (`packages/design/policies/composition.json`) instead of a constant. Behaviour is unchanged: one primary Button per view.
+
+- [#793](https://github.com/atom63/atom63-design-system/pull/793) [`d927260`](https://github.com/atom63/atom63-design-system/commit/d927260be54e3b4713d4b201a5d02855f4f2ac11) Thanks [@atom63](https://github.com/atom63)! - Add the public, read-only `--a63-on-category-foreground` (`text-on-category-foreground`): the white glyph or label on a solid category fill, such as an app-icon plate. Every category hue mixed 80% with 20% `--a63-media-stage` gives it 3:1; a browser test holds that. Closes [#783](https://github.com/ATOM63/atom63-design-system/issues/783).
+
+- [#788](https://github.com/atom63/atom63-design-system/pull/788) [`5f15a7a`](https://github.com/atom63/atom63-design-system/commit/5f15a7a7d9eaa39111435da4f103bb7e11765775) Thanks [@atom63](https://github.com/atom63)! - Add the public, read-only `--a63-on-media-shadow` and `--a63-on-media-shadow-strong`, with the `text-shadow-on-media(-strong)` and `drop-shadow-on-media(-strong)` utilities, for a bare mark or label drawn straight on a photo or wallpaper. Each is one shadow with no spread, so it works as `text-shadow` and inside `filter: drop-shadow()`. Closes [#784](https://github.com/ATOM63/atom63-design-system/issues/784).
+
+- [#787](https://github.com/atom63/atom63-design-system/pull/787) [`08b449e`](https://github.com/atom63/atom63-design-system/commit/08b449e357560d3bd8575d9fdddb8b78a81011ed) Thanks [@atom63](https://github.com/atom63)! - Make the theme-following control details public so products stop reading internal tokens for control-like surfaces of their own: `--a63-control-radius` (overridable, in Corner radius), and read-only `--a63-field-shadow`, `--a63-surface-inner-shadow`, `--a63-surface-backdrop` (Elevation) and `--a63-control-feedback-duration` / `--a63-control-feedback-ease` (Motion). Closes [#785](https://github.com/ATOM63/atom63-design-system/issues/785).
+
 ## 0.1.0-beta.12
 
 ### Patch Changes

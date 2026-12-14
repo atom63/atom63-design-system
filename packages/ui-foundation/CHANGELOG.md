@@ -1,5 +1,11 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.31
+
+### Minor Changes
+
+- [#786](https://github.com/atom63/atom63-design-system/pull/786) [`818fca7`](https://github.com/atom63/atom63-design-system/commit/818fca7702d81599edf794643915618e740e95a7) Thanks [@atom63](https://github.com/atom63)! - Frame is now a well: the tray draws the one edge and its panels separate from it by fill. `Frame` `border` defaults to `off` (was `strong`), a `FramePanel` no longer inherits the tray's ring (it takes one only from its own `border`), and panels drop the outer surface shadow. This removes the nested outlines and stacked panel edges the runtime `one-boundary` and `nested-outline` checks found. Pass `border="subtle"` or `"strong"` to ring a tray or a panel explicitly.
+
 ## 0.2.0-beta.30
 
 ### Patch Changes

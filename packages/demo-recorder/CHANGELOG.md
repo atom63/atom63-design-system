@@ -1,5 +1,11 @@
 # @atom63/demo-recorder
 
+## 0.1.0-beta.7
+
+### Minor Changes
+
+- [#795](https://github.com/atom63/atom63-design-system/pull/795) [`33d90e4`](https://github.com/atom63/atom63-design-system/commit/33d90e4e2a2cd6fc2f43c1d4307e7c6a93d0e661) Thanks [@atom63](https://github.com/atom63)! - `d.annotate(target, text)` points at a piece of UI: a dot on the target, a straight leader line and a bubble with the words, drawn in the page so they stay aligned at any zoom, sized for the shot, and counted in the reading-time warning and the `.srt`.
+
 ## 0.1.0-beta.6
 
 ### Patch Changes
