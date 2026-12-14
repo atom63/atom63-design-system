@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "animated-check",
+  "intent": "Confirm that something finished with a check that draws itself once, beside text that says what finished.",
+  "anatomy": {
+    "root": {
+      "role": "The check's svg, hidden from assistive technology.",
+      "presence": "always"
+    },
+    "path": {
+      "role": "The checkmark stroke, which draws itself in.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["reduced-motion", "drawn", "mounting"],
+    "values": {
+      "mounting": {
+        "description": "The stroke is drawing in from its start.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "drawn": {
+        "description": "The check is complete.",
+        "drawn": "base",
+        "required": true
+      },
+      "reduced-motion": {
+        "description": "Reduced motion is on, or the variant is static: the check shows complete at once.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "confirm": {
+      "description": "It draws the check once when it mounts, or shows it at once when static; it stays decorative.",
+      "states": ["mounting", "drawn", "reduced-motion"],
+      "outcomes": ["draws-or-shows-the-check", "stays-decorative"]
+    }
+  },
+  "outcomes": {
+    "draws-or-shows-the-check": {
+      "kind": "shared",
+      "description": "It animates by default and is static with the static variant (or the deprecated animate={false}).",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/animated-check/animated-check.test.tsx",
+          "name": "renders the checkmark path"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/animated-check/animated-check.test.tsx",
+          "name": "takes the contract variant: animated by default, static with variant=\"static\""
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/animated-check/animated-check.test.tsx",
+          "name": "still renders a static check for the deprecated animate={false}"
+        }
+      ]
+    },
+    "stays-decorative": {
+      "kind": "accessibility",
+      "description": "The svg is hidden from assistive technology, so the text beside it carries the meaning.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/animated-check/animated-check.test.tsx",
+          "name": "renders an aria-hidden svg with the class + slot + passed className"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/animated-check/animated-check.test.tsx",
+          "name": "forwards native SVG props while remaining decorative"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "draw": {
+      "description": "The stroke draws in once, easing out, over 300ms.",
+      "states": ["mounting"],
+      "duration": {
+        "dim": [300, "ms"]
+      },
+      "easing": {
+        "keyword": "ease-out"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

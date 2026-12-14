@@ -1,0 +1,173 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "feedback-state",
+  "intent": "Fill a view that has nothing to show yet, or cannot show it, with what happened and what to do next: empty, loading, error, not found, no results, offline or stale.",
+  "anatomy": {
+    "root": {
+      "role": "The state: one status region kept mounted across states.",
+      "presence": "always"
+    },
+    "media": {
+      "role": "The state's icon, or a custom one.",
+      "presence": "optional"
+    },
+    "header": {
+      "role": "Title and description.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "What happened, as a heading.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "Why, and what to do.",
+      "presence": "always"
+    },
+    "detail": {
+      "role": "An error's own message, as secondary detail.",
+      "presence": "state",
+      "states": ["error"]
+    },
+    "content": {
+      "role": "The actions.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["error", "offline", "stale", "not-found", "no-results", "loading", "empty"],
+    "values": {
+      "empty": {
+        "description": "Nothing here yet.",
+        "drawn": "base",
+        "required": true
+      },
+      "loading": {
+        "description": "Content is on its way; the icon turns.",
+        "drawn": "structure",
+        "required": true
+      },
+      "error": {
+        "description": "Something failed: a fresh alert announces it and the error's message shows as detail.",
+        "drawn": "structure",
+        "required": true
+      },
+      "not-found": {
+        "description": "What was asked for does not exist.",
+        "drawn": "structure"
+      },
+      "no-results": {
+        "description": "A search found nothing; the description names the query.",
+        "drawn": "structure"
+      },
+      "offline": {
+        "description": "The connection is gone.",
+        "drawn": "structure"
+      },
+      "stale": {
+        "description": "What shows may be out of date.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "inform": {
+      "description": "It titles and describes the state from its built-in copy (all replaceable), keeps one polite status region across states, and announces an error with a fresh alert.",
+      "states": ["empty", "loading", "error", "not-found", "no-results", "offline", "stale"],
+      "outcomes": ["announces-each-state", "says-what-happened", "offers-a-next-step"]
+    }
+  },
+  "outcomes": {
+    "announces-each-state": {
+      "kind": "accessibility",
+      "description": "One status region stays mounted across states, an error mounts a fresh alert, and the title is a heading.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "keeps one status region mounted across states, and mounts a fresh alert for an error"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "renders the title as a heading, level 3 unless set"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "preserves long descriptions for assistive technology and visual wrapping"
+        }
+      ]
+    },
+    "says-what-happened": {
+      "kind": "shared",
+      "description": "Each state has its own title and description, all replaceable; errors keep a friendly description with the message as detail; no-results names the query.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "falls back to the state config title + description"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "keeps the friendly error description and shows an Error message as secondary detail"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "shows no detail outside the error state"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "lets labels replace every built-in title and description"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "gives loading a description distinct from its title"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "builds the no-results description from the query"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "renders offline and stale repository intent"
+        }
+      ]
+    },
+    "offers-a-next-step": {
+      "kind": "shared",
+      "description": "Actions render as buttons or links, with built-in or custom icons.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "renders action buttons (onClick + href)"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "renders a built-in action icon such as refreshCw"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "loading-spin": {
+      "description": "The loading icon turns at a steady speed.",
+      "states": ["loading"],
+      "duration": {
+        "dim": [0.8, "s"]
+      },
+      "easing": {
+        "keyword": "linear"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

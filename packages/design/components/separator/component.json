@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "separator",
+  "intent": "Divide content into groups with a quiet rule, decorative by default or a semantic separator when the split carries meaning.",
+  "anatomy": {
+    "root": {
+      "role": "The rule: a hairline, or a fading gradient, across or along its container.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The rule in the subtle border colour.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "divide": {
+      "description": "It draws a horizontal or vertical rule, hidden from assistive technology unless it is marked semantic.",
+      "states": ["rest"],
+      "outcomes": ["draws-its-orientation-and-variant", "decorative-unless-semantic"]
+    }
+  },
+  "outcomes": {
+    "draws-its-orientation-and-variant": {
+      "kind": "shared",
+      "description": "It is horizontal by default and takes the vertical orientation and the gradient variant.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/separator/separator.test.tsx",
+          "name": "renders a horizontal default separator"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/separator/separator.test.tsx",
+          "name": "applies the gradient variant + vertical orientation"
+        }
+      ]
+    },
+    "decorative-unless-semantic": {
+      "kind": "accessibility",
+      "description": "A decorative rule is hidden from assistive technology; a semantic one is exposed as a separator.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/separator/separator.test.tsx",
+          "name": "hides a decorative separator from assistive technology"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/separator/separator.test.tsx",
+          "name": "can expose a semantic separator to assistive technology"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "spot",
+  "intent": "Mark an empty or introductory moment with a small, abstract cluster of shapes in category hues, around an optional centred mark.",
+  "anatomy": {
+    "root": {
+      "role": "The spot: a square of four overlapping shapes, hidden from assistive technology.",
+      "presence": "always"
+    },
+    "shape": {
+      "role": "One of four shapes, each in a category hue.",
+      "presence": "always"
+    },
+    "mark": {
+      "role": "An icon or glyph centred over the shapes.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The four shapes in their hues.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "decorate": {
+      "description": "It maps the given hues onto its four shapes and centres any mark; the shapes are decorative.",
+      "states": ["rest"],
+      "outcomes": ["maps-hues-onto-shapes", "shapes-are-decorative"]
+    }
+  },
+  "outcomes": {
+    "maps-hues-onto-shapes": {
+      "kind": "shared",
+      "description": "Hues map onto the shapes in order, the first repeating when fewer are given, and children sit centred.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/spot/spot.test.tsx",
+          "name": "maps the hues onto the shapes, repeating the first when fewer are given"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/spot/spot.test.tsx",
+          "name": "renders children as a centred mark"
+        }
+      ]
+    },
+    "shapes-are-decorative": {
+      "kind": "accessibility",
+      "description": "The four shapes are hidden from assistive technology.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/spot/spot.test.tsx",
+          "name": "draws four hidden shapes with the contract defaults"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

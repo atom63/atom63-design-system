@@ -1,5 +1,6 @@
-import { render } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 
 import { PanelSettingButton } from './panel-setting-button'
 
@@ -33,5 +34,22 @@ describe('PanelSettingButton', () => {
     expect(el).not.toHaveAttribute('data-active')
     expect(el).toHaveAttribute('data-state', 'off')
     expect(el).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('exposes its setting as pressed and reports presses, none while disabled', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    const { rerender } = render(
+      <PanelSettingButton active icon={<svg />} label="Wi-Fi" onClick={onClick} />
+    )
+    const tile = screen.getByRole('button', { name: 'Wi-Fi' })
+    expect(tile).toHaveAttribute('aria-pressed', 'true')
+    await user.click(tile)
+    expect(onClick).toHaveBeenCalledTimes(1)
+
+    rerender(<PanelSettingButton disabled icon={<svg />} label="Wi-Fi" onClick={onClick} />)
+    expect(screen.getByRole('button', { name: 'Wi-Fi' })).toHaveAttribute('aria-pressed', 'false')
+    await user.click(screen.getByRole('button', { name: 'Wi-Fi' }))
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 })

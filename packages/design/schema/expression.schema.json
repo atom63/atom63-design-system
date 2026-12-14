@@ -104,7 +104,8 @@
             "uppercase",
             "line-through",
             "ease",
-            "step-end"
+            "step-end",
+            "ease-out"
           ]
         }
       }

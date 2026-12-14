@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "prose",
+  "intent": "Set long-form text (articles, docs, notes) with the system's reading rhythm, so headings, paragraphs, lists, quotes and code read as one voice.",
+  "anatomy": {
+    "root": {
+      "role": "The text block: its size step and reading measure, styling the elements inside it.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "Text set at its size step.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "set": {
+      "description": "It renders as the element asked for and sets the elements inside it at its size.",
+      "states": ["rest"],
+      "outcomes": ["sets-text-at-its-size"]
+    }
+  },
+  "outcomes": {
+    "sets-text-at-its-size": {
+      "kind": "shared",
+      "description": "It carries its slot and size, and renders as another element keeping its props.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/prose/prose.test.tsx",
+          "name": "renders its slot with the default size"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/prose/prose.test.tsx",
+          "name": "renders another element and keeps its own props"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "link-underline": {
+      "description": "A link's underline eases its colour on hover.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

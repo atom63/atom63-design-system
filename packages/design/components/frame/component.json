@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "frame",
+  "intent": "Group related panels on a quiet tray, so several cards read as one unit without adding a second outline around each.",
+  "anatomy": {
+    "root": {
+      "role": "The tray: a recessed surface behind the panels.",
+      "presence": "always"
+    },
+    "panel": {
+      "role": "A card on the tray, in the surface asked for.",
+      "presence": "always"
+    },
+    "panel-header": {
+      "role": "A panel's title row.",
+      "presence": "optional"
+    },
+    "panel-title": {
+      "role": "A panel's title.",
+      "presence": "optional"
+    },
+    "panel-description": {
+      "role": "A panel's description.",
+      "presence": "optional"
+    },
+    "panel-footer": {
+      "role": "A panel's actions.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["border-strong", "border-subtle", "border-off", "rest"],
+    "values": {
+      "rest": {
+        "description": "The tray with its panels at the variant's surface.",
+        "drawn": "base",
+        "required": true
+      },
+      "border-off": {
+        "description": "No edge: fill alone separates the panels.",
+        "drawn": "recipe"
+      },
+      "border-subtle": {
+        "description": "A subtle edge on the panels.",
+        "drawn": "recipe"
+      },
+      "border-strong": {
+        "description": "A stronger edge on the panels.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "group": {
+      "description": "It sets the tray and panel surfaces and edges from its variant, each overridable, and adds no landmarks.",
+      "states": ["rest", "border-off", "border-subtle", "border-strong"],
+      "outcomes": ["resolves-surfaces-and-borders", "adds-no-landmarks"]
+    }
+  },
+  "outcomes": {
+    "resolves-surfaces-and-borders": {
+      "kind": "shared",
+      "description": "The variant sets the tray and panel surfaces and the border; panels and the tray can override them.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/frame/frame.test.tsx",
+          "name": "renders the tray with default variant/tray/border + slot"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/frame/frame.test.tsx",
+          "name": "resolves preset panel surface + honours variant/border props"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/frame/frame.test.tsx",
+          "name": "lets a panel override surface + border"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/frame/frame.test.tsx",
+          "name": "overrides the tray surface independently of the variant"
+        }
+      ]
+    },
+    "adds-no-landmarks": {
+      "kind": "accessibility",
+      "description": "Its header and footer are not banner or contentinfo landmarks, so several frames fit on a page.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/frame/frame.test.tsx",
+          "name": "adds no banner or contentinfo landmarks, so several frames fit on one page"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

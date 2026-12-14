@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "progressive-blur",
+  "intent": "Fade content into an edge with blur that grows towards it, so text scrolling under a bar or off a card softens instead of cutting.",
+  "anatomy": {
+    "root": {
+      "role": "The ramp: a stack of masked layers, hidden from assistive technology and from the pointer.",
+      "presence": "always"
+    },
+    "layer": {
+      "role": "One band of the ramp, at its blur strength.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The ramp over its edge.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "soften": {
+      "description": "It splits its height into contiguous bands of growing blur at the edge asked for, and never takes the pointer or the reader's attention.",
+      "states": ["rest"],
+      "outcomes": ["ramps-towards-its-edge", "stays-out-of-the-way"]
+    }
+  },
+  "outcomes": {
+    "ramps-towards-its-edge": {
+      "kind": "shared",
+      "description": "One masked layer per level, in contiguous bands, stronger above, from the top, bottom or both edges, at the height asked for.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "renders one masked layer per blur level"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "splits the height into contiguous bands"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "stacks later, stronger layers above earlier ones"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "ramps from the top edge when positioned top"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "spans the box and masks both edges when positioned both"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "applies the requested height for a single-edge ramp"
+        }
+      ]
+    },
+    "stays-out-of-the-way": {
+      "kind": "accessibility",
+      "description": "It is hidden from assistive technology and never intercepts the pointer.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "is hidden from the accessibility tree"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/progressive-blur/progressive-blur.test.tsx",
+          "name": "never intercepts pointer input"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

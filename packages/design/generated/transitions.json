@@ -620,6 +620,44 @@
       }
     },
     {
+      "id": "connected-panel/open/0/closed",
+      "component": "connected-panel",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "connected-panel/open/0/disabled",
+      "component": "connected-panel",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "connected-panel/open/1/open",
+      "component": "connected-panel",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "stays"
+      }
+    },
+    {
       "id": "context-menu/run/0/open",
       "component": "context-menu",
       "behavior": "run",
@@ -985,6 +1023,54 @@
       "on": {
         "text": "a",
         "part": "control"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "media-tile/pick/0/rest",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
+      },
+      "state": "rest",
+      "expect": {
+        "state": "pressed",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "media-tile/pick/0/disabled",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "media-tile/pick/1/pressed",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
+      },
+      "state": "pressed",
+      "expect": {
+        "state": "rest",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "media-tile/pick/1/disabled",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
       },
       "state": "disabled",
       "blocked": true

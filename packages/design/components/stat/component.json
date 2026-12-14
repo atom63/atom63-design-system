@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "stat",
+  "intent": "Show one key figure with its label, and how it changed against a comparison, so the number reads at a glance.",
+  "anatomy": {
+    "root": {
+      "role": "The stat, a term and its definition.",
+      "presence": "always"
+    },
+    "label": {
+      "role": "What the figure measures (the term).",
+      "presence": "always"
+    },
+    "value": {
+      "role": "The figure itself (the definition), in the display numerals.",
+      "presence": "always"
+    },
+    "change": {
+      "role": "How much it moved, with an arrow for the direction and a tone for whether that is good.",
+      "presence": "optional"
+    },
+    "comparison": {
+      "role": "What the change is measured against.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The figure with its label and change.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "report": {
+      "description": "It reads as a term and its definition, and draws its change with a direction and a tone kept apart, so a fall can be good.",
+      "states": ["rest"],
+      "outcomes": ["reads-as-term-and-definition", "direction-and-tone-are-separate"]
+    }
+  },
+  "outcomes": {
+    "reads-as-term-and-definition": {
+      "kind": "accessibility",
+      "description": "The label is the term and the value its definition.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/stat/stat.test.tsx",
+          "name": "renders the label as the term and the value as its definition"
+        }
+      ]
+    },
+    "direction-and-tone-are-separate": {
+      "kind": "shared",
+      "description": "The change shows its direction and a tone, set apart, with the comparison.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/stat/stat.test.tsx",
+          "name": "draws the change with its direction, the default tone and the comparison"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/stat/stat.test.tsx",
+          "name": "keeps the tone apart from the direction"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

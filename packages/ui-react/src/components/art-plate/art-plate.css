@@ -166,6 +166,8 @@
     .a63-ArtPlate[data-parallax] .a63-ArtPlate-image {
       inset-block: -6%;
       animation: a63-art-plate-drift linear both;
+      /* A scroll-driven animation has no time of its own: it runs over the view timeline. */
+      animation-duration: auto;
       animation-timeline: view();
     }
   }

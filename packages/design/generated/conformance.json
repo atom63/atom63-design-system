@@ -157,6 +157,24 @@
         }
       }
     },
+    "animated-check": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "draws-or-shows-the-check": "tested",
+          "stays-decorative": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "draws-or-shows-the-check": "untested",
+          "stays-decorative": "untested"
+        }
+      }
+    },
     "app-view": {
       "react": {
         "role": "product",
@@ -186,6 +204,24 @@
           "names-the-regions": "untested",
           "fits-a-phone": "untested",
           "owns-the-bottom-inset": "untested"
+        }
+      }
+    },
+    "art-plate": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "loads-the-right-source": "tested",
+          "keeps-the-focal-point": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "loads-the-right-source": "untested",
+          "keeps-the-focal-point": "untested"
         }
       }
     },
@@ -488,6 +524,30 @@
           "choosing-a-dot-shows-its-slide": "untested",
           "names-the-indicator": "untested",
           "exposes-the-current-position": "untested"
+        }
+      }
+    },
+    "chart": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "picks-and-announces-a-category": "tested",
+          "mirrors-in-rtl": "tested",
+          "draws-the-series-honestly": "tested",
+          "carries-the-same-numbers-as-a-table": "tested",
+          "says-when-empty": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "picks-and-announces-a-category": "untested",
+          "mirrors-in-rtl": "untested",
+          "draws-the-series-honestly": "untested",
+          "carries-the-same-numbers-as-a-table": "untested",
+          "says-when-empty": "untested"
         }
       }
     },
@@ -799,6 +859,36 @@
         }
       }
     },
+    "connected-panel": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opens-from-its-trigger": "tested",
+          "stays-inert-while-closed": "tested",
+          "composes-split-triggers-and-alignment": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "stale",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opens-from-its-trigger": "untested",
+          "stays-inert-while-closed": "untested",
+          "composes-split-triggers-and-alignment": "untested"
+        }
+      }
+    },
     "context-menu": {
       "react": {
         "role": "product",
@@ -1091,6 +1181,26 @@
         }
       }
     },
+    "feedback-state": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "announces-each-state": "tested",
+          "says-what-happened": "tested",
+          "offers-a-next-step": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "announces-each-state": "untested",
+          "says-what-happened": "untested",
+          "offers-a-next-step": "untested"
+        }
+      }
+    },
     "field": {
       "react": {
         "role": "product",
@@ -1168,6 +1278,24 @@
           "wires-label-description-and-message": "untested",
           "shows-and-clears-errors": "untested",
           "focuses-the-first-invalid-control": "untested"
+        }
+      }
+    },
+    "frame": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "resolves-surfaces-and-borders": "tested",
+          "adds-no-landmarks": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "resolves-surfaces-and-borders": "untested",
+          "adds-no-landmarks": "untested"
         }
       }
     },
@@ -1357,6 +1485,24 @@
         }
       }
     },
+    "layered-scene": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "stacks-the-layers": "tested",
+          "foreground-is-decorative": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "stacks-the-layers": "untested",
+          "foreground-is-decorative": "untested"
+        }
+      }
+    },
     "load-more-trigger": {
       "react": {
         "role": "product",
@@ -1392,6 +1538,58 @@
           "announces-loading": "untested",
           "exposes-retry-action": "untested",
           "announces-exhausted": "untested"
+        }
+      }
+    },
+    "marquee": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "loops-its-tracks": "tested",
+          "pauses-on-hover-and-focus": "tested",
+          "a-toggle-pauses-it": "tested",
+          "still-under-reduced-motion": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "loops-its-tracks": "untested",
+          "pauses-on-hover-and-focus": "untested",
+          "a-toggle-pauses-it": "untested",
+          "still-under-reduced-motion": "untested"
+        }
+      }
+    },
+    "media-tile": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "is-a-named-toggle": "tested",
+          "reports-presses": "tested",
+          "keeps-actions-apart": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "stale",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "is-a-named-toggle": "untested",
+          "reports-presses": "untested",
+          "keeps-actions-apart": "untested"
         }
       }
     },
@@ -1615,6 +1813,24 @@
         }
       }
     },
+    "panel-setting-button": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "exposes-its-setting": "tested",
+          "reports-presses": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "exposes-its-setting": "untested",
+          "reports-presses": "untested"
+        }
+      }
+    },
     "popover": {
       "react": {
         "role": "product",
@@ -1644,6 +1860,24 @@
           "keeps-the-page-in-reach": "untested",
           "dismissal-returns-focus": "untested",
           "closes-on-an-outside-press": "untested"
+        }
+      }
+    },
+    "portal-container": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "hands-down-the-nearest-container": "tested",
+          "popups-render-inside-it": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "hands-down-the-nearest-container": "untested",
+          "popups-render-inside-it": "untested"
         }
       }
     },
@@ -1711,6 +1945,24 @@
         }
       }
     },
+    "progressive-blur": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "ramps-towards-its-edge": "tested",
+          "stays-out-of-the-way": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "ramps-towards-its-edge": "untested",
+          "stays-out-of-the-way": "untested"
+        }
+      }
+    },
     "property-row": {
       "react": {
         "role": "product",
@@ -1738,6 +1990,22 @@
           "is-a-named-group": "untested",
           "labels-its-control": "untested",
           "shows-actions-and-disabled": "untested"
+        }
+      }
+    },
+    "prose": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "sets-text-at-its-size": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "sets-text-at-its-size": "untested"
         }
       }
     },
@@ -1809,6 +2077,24 @@
         }
       }
     },
+    "resizable": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "is-a-named-separator": "tested",
+          "follows-the-group-direction": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "is-a-named-separator": "untested",
+          "follows-the-group-direction": "untested"
+        }
+      }
+    },
     "scroll-area": {
       "react": {
         "role": "product",
@@ -1836,6 +2122,30 @@
           "holds-the-content": "untested",
           "lays-out-scrollbars": "untested",
           "viewport-takes-attributes": "untested"
+        }
+      }
+    },
+    "scrollable-list": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "shows-controls-only-where-there-is-more": "tested",
+          "scrolls-the-right-way-in-rtl": "tested",
+          "keeps-focus-at-an-edge": "tested",
+          "scrolls-only-along-the-row": "tested",
+          "names-the-list": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "shows-controls-only-where-there-is-more": "untested",
+          "scrolls-the-right-way-in-rtl": "untested",
+          "keeps-focus-at-an-edge": "untested",
+          "scrolls-only-along-the-row": "untested",
+          "names-the-list": "untested"
         }
       }
     },
@@ -1973,6 +2283,24 @@
         }
       }
     },
+    "separator": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "draws-its-orientation-and-variant": "tested",
+          "decorative-unless-semantic": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "draws-its-orientation-and-variant": "untested",
+          "decorative-unless-semantic": "untested"
+        }
+      }
+    },
     "sheet": {
       "react": {
         "role": "product",
@@ -2004,6 +2332,50 @@
           "is-modal-unless-asked-not-to": "untested",
           "escape-returns-focus": "untested",
           "closes-from-its-close-button": "untested"
+        }
+      }
+    },
+    "sidebar": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "toggles-from-its-shortcut": "tested",
+          "offcanvas-leaves-the-tab-order": "tested",
+          "marks-the-current-page": "tested",
+          "renders-through-any-element": "tested",
+          "becomes-a-sheet-on-a-phone": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "toggles-from-its-shortcut": "untested",
+          "offcanvas-leaves-the-tab-order": "untested",
+          "marks-the-current-page": "untested",
+          "renders-through-any-element": "untested",
+          "becomes-a-sheet-on-a-phone": "untested"
+        }
+      }
+    },
+    "sidebar-nav-tree": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "renders-real-links": "tested",
+          "marks-the-current-page": "tested",
+          "sections-and-groups-fold": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "renders-real-links": "untested",
+          "marks-the-current-page": "untested",
+          "sections-and-groups-fold": "untested"
         }
       }
     },
@@ -2084,6 +2456,58 @@
           "exposes-label": "untested",
           "exposes-current-value-and-range": "untested",
           "supports-adjustable-actions": "untested"
+        }
+      }
+    },
+    "spinner": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "is-a-named-status": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "is-a-named-status": "untested"
+        }
+      }
+    },
+    "spot": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "maps-hues-onto-shapes": "tested",
+          "shapes-are-decorative": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "maps-hues-onto-shapes": "untested",
+          "shapes-are-decorative": "untested"
+        }
+      }
+    },
+    "stat": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "reads-as-term-and-definition": "tested",
+          "direction-and-tone-are-separate": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "reads-as-term-and-definition": "untested",
+          "direction-and-tone-are-separate": "untested"
         }
       }
     },
@@ -2197,6 +2621,26 @@
         }
       }
     },
+    "table": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "sorts-from-its-heads": "tested",
+          "marks-a-selected-row": "tested",
+          "scrolls-when-wide": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "sorts-from-its-heads": "untested",
+          "marks-a-selected-row": "untested",
+          "scrolls-when-wide": "untested"
+        }
+      }
+    },
     "tabs": {
       "react": {
         "role": "product",
@@ -2240,6 +2684,24 @@
           "exposes-tab-labels": "untested",
           "exposes-selected-state": "untested",
           "associates-selection-with-visible-content": "untested"
+        }
+      }
+    },
+    "text-ticker": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "truncates-or-scrolls": "tested",
+          "a-toggle-pauses-it": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "truncates-or-scrolls": "untested",
+          "a-toggle-pauses-it": "untested"
         }
       }
     },

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../button'
 import { ButtonGroup } from '../button-group'
 
@@ -104,5 +105,26 @@ describe('ConnectedPanel', () => {
     expect(content).toHaveAttribute('data-state', 'closed')
     expect(content).toHaveAttribute('inert')
     expect(screen.getByText('Preloaded content')).toBeInTheDocument()
+  })
+
+  it('opens and closes from its trigger, reporting each change', async () => {
+    const user = userEvent.setup()
+    const onOpenChange = vi.fn()
+    render(
+      <ConnectedPanel onOpenChange={onOpenChange}>
+        <ConnectedPanelTrigger label="Category" summary="All" />
+        <ConnectedPanelContent>
+          <ConnectedPanelBody>Body content</ConnectedPanelBody>
+        </ConnectedPanelContent>
+      </ConnectedPanel>
+    )
+    const trigger = screen.getByRole('button')
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await user.click(trigger)
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(onOpenChange).toHaveBeenLastCalledWith(true)
+    await user.click(trigger)
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(onOpenChange).toHaveBeenLastCalledWith(false)
   })
 })
