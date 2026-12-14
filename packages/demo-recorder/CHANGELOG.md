@@ -1,5 +1,11 @@
 # @atom63/demo-recorder
 
+## 0.1.0-beta.8
+
+### Minor Changes
+
+- [#799](https://github.com/atom63/atom63-design-system/pull/799) [`c7752bc`](https://github.com/atom63/atom63-design-system/commit/c7752bc9012903ba7649e8d5836772fdd2884b7f) Thanks [@atom63](https://github.com/atom63)! - The cursor is now a brand-blue arrow with a name tag (`cursorLabel`, default `'YZ'`, `false` for none). The page plays 4x slower while filming (`slowmo`) and videos are 60 fps, so page motion is no longer choppy.
+
 ## 0.1.0-beta.7
 
 ### Minor Changes
