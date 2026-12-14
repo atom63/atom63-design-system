@@ -170,6 +170,8 @@ const UNPAIRED: Record<string, string> = {
       ])
   ),
   '--a63-message-incoming-foreground': 'the incoming bubble, --a63-surface-muted (a recipe pair)',
+  '--a63-on-category-foreground':
+    'a solid category fill deepened toward the media stage (on-category.browser.test.ts checks 80%)',
   '--a63-on-media-foreground':
     'photos and video (media tokens; contrast.browser.test.ts checks the brand fade)',
   '--a63-segment-hover-foreground': 'a hovered segment on the segment track (a recipe pair)',

@@ -295,6 +295,7 @@
     "--a63-motion-progress-sweep-duration",
     "--a63-motion-skeleton-shimmer-duration",
     "--a63-motion-spinner-duration",
+    "--a63-on-category-foreground",
     "--a63-on-media-border",
     "--a63-on-media-foreground",
     "--a63-on-media-ring",
@@ -1483,6 +1484,7 @@
     "category-stone": "--a63-category-stone",
     "category-stone-subtle": "--a63-category-stone-subtle",
     "category-stone-subtle-foreground": "--a63-category-stone-subtle-foreground",
+    "on-category-foreground": "--a63-on-category-foreground",
     "media-stage": "--a63-media-stage",
     "media-surface": "--a63-media-surface",
     "media-scrim": "--a63-media-scrim",
@@ -2459,6 +2461,10 @@
     },
     "--a63-motion-spinner-duration": {
       "tier": "internal"
+    },
+    "--a63-on-category-foreground": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-on-media-border": {
       "tier": "public"
@@ -5724,7 +5730,7 @@
     "--color-teal-500": "--a63-category-teal",
     "--color-violet-500": "--a63-category-violet",
     "--color-warning-500": "--a63-category-amber",
-    "--color-white-100": "--a63-on-media-foreground",
+    "--color-white-100": "--a63-on-category-foreground",
     "--color-white-20": "--a63-on-media-border",
     "--color-white-90": "--a63-on-media-ring",
     "--color-yellow-500": "--a63-category-yellow",
