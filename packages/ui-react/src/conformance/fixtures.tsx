@@ -1,10 +1,10 @@
 // The React fixtures of the transition runner (run.tsx): each renders one component in a state
 // a spec names, and tells the runner how to find its parts and read its state back.
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import type userEvent from '@testing-library/user-event'
 import { toast } from 'sonner'
-import { type Mock, vi } from 'vitest'
+import { type Mock, expect, vi } from 'vitest'
 
 import {
   Accordion,
@@ -37,6 +37,54 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '../components/carousel'
+import { Checkbox } from '../components/checkbox'
+import {
+  ConnectedPanel,
+  ConnectedPanelBody,
+  ConnectedPanelContent,
+  ConnectedPanelTrigger,
+} from '../components/connected-panel'
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from '../components/context-menu'
+import { CopyButton } from '../components/copy-button'
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+} from '../components/drawer'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '../components/hover-card'
+import { MediaTile } from '../components/media-tile'
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from '../components/menubar'
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '../components/navigation-menu'
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from '../components/popover'
+import { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from '../components/preview-card'
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../components/sheet'
+import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../components/tooltip'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../components/collapsible'
 import { Input } from '../components/input'
 import { Dialog, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '../components/dialog'
@@ -650,5 +698,314 @@ fixtures.toaster = async () => {
     ),
     state: () =>
       item()?.getAttribute('data-removed') === 'true' || !item() ? 'dismissing' : 'visible',
+  }
+}
+
+fixtures.checkbox = state => {
+  const emitted = spy()
+  render(
+    <Checkbox
+      aria-label="Remember me"
+      defaultChecked={state === 'checked'}
+      disabled={state === 'disabled'}
+      onCheckedChange={emitted}
+    />
+  )
+  const root = screen.getByRole('checkbox')
+  act(() => root.focus())
+  return {
+    emitted,
+    part: lookUp({ root: () => root }, 'checkbox'),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return root.getAttribute('aria-checked') === 'true' ? 'checked' : 'unchecked'
+    },
+    focused: () => root,
+  }
+}
+
+fixtures['media-tile'] = state => {
+  const emitted = spy()
+  render(
+    <MediaTile
+      defaultPressed={state === 'pressed'}
+      disabled={state === 'disabled'}
+      label="Forest"
+      media={<span />}
+      onPressedChange={emitted}
+    />
+  )
+  const button = screen.getByRole('button', { name: 'Forest' })
+  act(() => button.focus())
+  return {
+    emitted,
+    part: lookUp({ button: () => button }, 'media tile'),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return button.getAttribute('aria-pressed') === 'true' ? 'pressed' : 'rest'
+    },
+    focused: () => button,
+  }
+}
+
+fixtures['copy-button'] = () => {
+  const emitted = spy()
+  // user-event installs a clipboard stub in jsdom; Chromium asks for a permission. Stub the write.
+  vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined)
+  render(<CopyButton onClick={emitted} value="npm i @atom63/ui-react" />)
+  const root = screen.getByRole('button')
+  act(() => root.focus())
+  return {
+    emitted,
+    part: lookUp({ root: () => root }, 'copy button'),
+    state: () => (root.hasAttribute('data-copied') ? 'copied' : 'rest'),
+    focused: () => root,
+  }
+}
+
+fixtures['connected-panel'] = state => {
+  const emitted = spy()
+  render(
+    <ConnectedPanel defaultOpen={state === 'open'} onOpenChange={emitted}>
+      <ConnectedPanelTrigger disabled={state === 'disabled'} label="Category" summary="All" />
+      <ConnectedPanelContent>
+        <ConnectedPanelBody>Filters</ConnectedPanelBody>
+      </ConnectedPanelContent>
+    </ConnectedPanel>
+  )
+  const trigger = screen.getByRole('button', { name: /Category/ })
+  act(() => trigger.focus())
+  return {
+    emitted,
+    part: lookUp({ trigger: () => trigger }, 'connected panel'),
+    state: () => {
+      if (state === 'disabled') return 'disabled'
+      return trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'closed'
+    },
+    focused: () => trigger,
+  }
+}
+
+/** A modal panel (Sheet, Drawer) or a popover: its trigger opens it, Escape or a close part closes it. */
+const panel =
+  (
+    name: string,
+    closeLabel: string,
+    draw: (emitted: Spy) => ReactElement,
+    closePart = 'close'
+  ): Fixture =>
+  async (state, user) => {
+    const emitted = spy()
+    render(draw(emitted))
+    const trigger = screen.getByRole('button', { name: 'Open settings' })
+    const popup = () => screen.getByRole('dialog')
+    if (state === 'open') {
+      await user.click(trigger)
+      await settle()
+      emitted.mockClear()
+    }
+    return {
+      emitted,
+      part: lookUp(
+        {
+          trigger: () => trigger,
+          [closePart]: () => screen.getByRole('button', { name: closeLabel }),
+        },
+        name
+      ),
+      // A popup on its way out stays in the DOM until its exit animation ends: it is closed.
+      state: () => {
+        const open = screen.queryByRole('dialog')
+        if (!open) return 'closed'
+        const leaving =
+          open.hasAttribute('data-ending-style') ||
+          open.hasAttribute('data-closed') ||
+          open.getAttribute('data-state') === 'closed'
+        return leaving ? 'closed' : 'open'
+      },
+      origin: () => trigger,
+      container: popup,
+    }
+  }
+
+fixtures.sheet = panel(
+  'sheet',
+  'Done',
+  emitted => (
+    <Sheet onOpenChange={emitted}>
+      <SheetTrigger>Open settings</SheetTrigger>
+      <SheetContent>
+        <SheetTitle>Settings</SheetTitle>
+        <SheetClose>Done</SheetClose>
+      </SheetContent>
+    </Sheet>
+  ),
+  'close-button'
+)
+fixtures.drawer = panel('drawer', 'Done', emitted => (
+  <Drawer onOpenChange={emitted}>
+    <DrawerTrigger>Open settings</DrawerTrigger>
+    <DrawerContent>
+      <DrawerTitle>Settings</DrawerTitle>
+      <DrawerClose>Done</DrawerClose>
+    </DrawerContent>
+  </Drawer>
+))
+fixtures.popover = panel('popover', 'Done', emitted => (
+  <Popover onOpenChange={emitted}>
+    <PopoverTrigger>Open settings</PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>Settings</PopoverTitle>
+      <PopoverClose>Done</PopoverClose>
+    </PopoverContent>
+  </Popover>
+))
+
+/** A hint (Tooltip, HoverCard, PreviewCard) shown on its trigger; Escape on the trigger hides it. */
+const hint =
+  (name: string, draw: (emitted: Spy) => ReactElement): Fixture =>
+  async state => {
+    const emitted = spy()
+    render(draw(emitted))
+    const trigger = screen.getByText('@atom63')
+    act(() => trigger.focus())
+    await settle()
+    const popup = () => document.querySelector(`[data-slot^="${name}-"][data-open]`)
+    if (state === 'open') await vi.waitFor(() => expect(popup()).not.toBeNull())
+    emitted.mockClear()
+    return {
+      emitted,
+      part: lookUp({ trigger: () => trigger }, name),
+      state: () => (popup() ? 'open' : 'closed'),
+      focused: () => trigger,
+    }
+  }
+
+fixtures.tooltip = hint('tooltip', emitted => (
+  <TooltipProvider delay={0}>
+    <Tooltip defaultOpen onOpenChange={emitted}>
+      <TooltipTrigger>@atom63</TooltipTrigger>
+      <TooltipPopup>Design engineer</TooltipPopup>
+    </Tooltip>
+  </TooltipProvider>
+))
+fixtures['hover-card'] = hint('hover-card', emitted => (
+  <HoverCard defaultOpen onOpenChange={emitted}>
+    <HoverCardTrigger href="#profile">@atom63</HoverCardTrigger>
+    <HoverCardContent>Design engineer</HoverCardContent>
+  </HoverCard>
+))
+fixtures['preview-card'] = hint('preview-card', emitted => (
+  <PreviewCard defaultOpen onOpenChange={emitted}>
+    <PreviewCardTrigger href="#profile">@atom63</PreviewCardTrigger>
+    <PreviewCardPopup>Design engineer</PreviewCardPopup>
+  </PreviewCard>
+))
+
+fixtures['context-menu'] = async state => {
+  const emitted = spy()
+  const actions = spy()
+  render(
+    <>
+      <ContextMenu onOpenChange={emitted}>
+        <ContextMenuTrigger tabIndex={0}>Canvas</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem disabled={state === 'disabled'} onClick={actions}>
+            Duplicate
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+      <Button>Elsewhere</Button>
+    </>
+  )
+  const trigger = screen.getByText('Canvas')
+  act(() => trigger.focus())
+  fireEvent.contextMenu(trigger)
+  await settle()
+  await vi.waitFor(() => expect(screen.getByRole('menu')).toBeTruthy())
+  emitted.mockClear()
+  return {
+    emitted,
+    channels: { action: actions },
+    part: lookUp(
+      {
+        item: () => screen.getByRole('menuitem', { name: 'Duplicate' }),
+        outside: () => screen.getByRole('button', { name: 'Elsewhere', hidden: true }),
+      },
+      'context menu'
+    ),
+    state: () => {
+      if (!screen.queryByRole('menu')) return 'closed'
+      return state === 'disabled' ? state : 'open'
+    },
+    origin: () => trigger,
+  }
+}
+
+fixtures.menubar = async (state, user) => {
+  const emitted = spy()
+  const actions = spy()
+  render(
+    <Menubar>
+      <MenubarMenu onOpenChange={emitted}>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem disabled={state === 'disabled'} onClick={actions}>
+            New
+          </MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+  const trigger = screen.getByRole('menuitem', { name: 'File' })
+  if (state === 'closed') act(() => trigger.focus())
+  else {
+    await user.click(trigger)
+    await settle()
+    emitted.mockClear()
+  }
+  return {
+    emitted,
+    channels: { action: actions },
+    part: lookUp(
+      { trigger: () => trigger, item: () => screen.getByRole('menuitem', { name: 'New' }) },
+      'menubar'
+    ),
+    state: () => {
+      if (trigger.getAttribute('aria-expanded') !== 'true') return 'closed'
+      return state === 'disabled' ? state : 'open'
+    },
+    origin: () => trigger,
+    container: () => screen.getByRole('menu'),
+  }
+}
+
+fixtures['navigation-menu'] = async (state, user) => {
+  const emitted = spy()
+  render(
+    <NavigationMenu onValueChange={emitted}>
+      <NavigationMenuList>
+        <NavigationMenuItem value="products">
+          <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <NavigationMenuLink href="#analytics">Analytics</NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  )
+  const trigger = screen.getByRole('button', { name: 'Products' })
+  if (state === 'open') {
+    await user.click(trigger)
+    await settle()
+    emitted.mockClear()
+  }
+  act(() => trigger.focus())
+  return {
+    emitted,
+    part: lookUp({ trigger: () => trigger }, 'navigation menu'),
+    state: () => (trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'closed'),
+    origin: () => trigger,
+    focused: () => trigger,
   }
 }
