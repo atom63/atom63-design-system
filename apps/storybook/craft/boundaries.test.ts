@@ -60,6 +60,23 @@ describe('edges', () => {
     expect(edgesOf(panel)).toEqual(['border'])
     expect(edgesOf(muted)).toEqual(['border', 'fill'])
   })
+
+  it("takes a theme's gloss and texture over the material as material, any other image as an edge", () => {
+    const root = mount(
+      '<style>:root { --a63-surface-panel: rgb(40, 40, 40); --a63-surface-gloss: linear-gradient(rgba(255, 255, 255, 0.2), transparent); --a63-surface-texture-image: repeating-linear-gradient(rgba(0, 0, 255, 0.06) 0 1px, transparent 1px 3px) }</style>' +
+        card(
+          'background-color: var(--a63-surface-panel); background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image); border: 1px solid gray',
+          'Material'
+        ) +
+        card(
+          'background-color: var(--a63-surface-panel); background-image: linear-gradient(red, blue); border: 1px solid gray',
+          'Painted'
+        )
+    )
+    const [material, painted] = root.querySelectorAll('[data-slot="card"]')
+    expect(edgesOf(material)).toEqual(['border'])
+    expect(edgesOf(painted)).toEqual(['border', 'fill'])
+  })
 })
 
 describe('one-boundary', () => {
