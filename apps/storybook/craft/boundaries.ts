@@ -36,7 +36,12 @@ export const FILL_EDGE = 0.02
 
 /** The system's surfaces that sit in the page. */
 const IN_FLOW = ['card', 'frame', 'frame-panel', 'connected-panel', 'widget-card']
-/** The system's surfaces that float over the page: their fill hides what is under them, so it is not an edge. */
+/**
+ * The system's surfaces that float over the page. Their fill hides what is
+ * under them, so it is not an edge, and their outer shadow is their elevation,
+ * which says how high they float, not where they end: a floating surface
+ * draws one edge plus its elevation (policy `one-boundary`).
+ */
 const FLOATING = [
   'popover-content',
   'dialog-popup',
@@ -213,7 +218,7 @@ export function edgesOf(element: Element): ('border' | 'fill' | 'shadow')[] {
   const style = getComputedStyle(element)
   const edges: ('border' | 'fill' | 'shadow')[] = []
   if (drawsBorder(style)) edges.push('border')
-  if (!element.matches(FLOATING_SELECTOR)) {
+  if (!floats(element, style)) {
     const fill = toRgba(style.backgroundColor)
     const host = hostColor(element)
     const image = style.backgroundImage.split(',').some(layer => layer.trim() !== 'none')
@@ -228,9 +233,27 @@ export function edgesOf(element: Element): ('border' | 'fill' | 'shadow')[] {
     ) {
       edges.push('fill')
     }
+    if (drawsShadow(style.boxShadow)) edges.push('shadow')
   }
-  if (drawsShadow(style.boxShadow)) edges.push('shadow')
   return edges
+}
+
+/**
+ * A floating surface: a system popup by slot, or any element that casts the
+ * overlay elevation (`--a63-overlay-shadow`, the shadow every system popup,
+ * menu, palette and flyout casts). The shadow, not the fill colour, is what
+ * says an element floats: some looks paint the overlay and the panel alike.
+ */
+export function floats(element: Element, style = getComputedStyle(element)): boolean {
+  if (element.matches(FLOATING_SELECTOR)) return true
+  if (style.boxShadow === 'none') return false
+  const probe = element.ownerDocument.createElement('span')
+  probe.style.cssText =
+    'position: absolute; visibility: hidden; box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow)'
+  element.append(probe)
+  const overlay = getComputedStyle(probe).boxShadow
+  probe.remove()
+  return overlay !== 'none' && style.boxShadow === overlay
 }
 
 // ---------------------------------------------------------------------------
