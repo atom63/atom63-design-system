@@ -2,6 +2,7 @@
 '@atom63/styles': minor
 '@atom63/ui-react': minor
 '@atom63/cli': patch
+'@atom63/eslint-plugin': patch
 ---
 
 Touch input adds hit area; it no longer changes what is drawn (decision 2026-12-14). On a coarse
