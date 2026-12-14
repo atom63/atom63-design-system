@@ -61,8 +61,8 @@
   ],
   "summary": {
     "sourceFiles": 56,
-    "declarations": 2745,
-    "uniqueCssVariables": 1329,
+    "declarations": 2772,
+    "uniqueCssVariables": 1356,
     "publicCssVariables": 214
   },
   "publicTier": {
@@ -19215,10 +19215,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-body-font-weight-medium",
+      "cssVar": "--a63-type-body-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-body-font-weight-strong",
       "cssVar": "--a63-type-body-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-body-letter-spacing",
+      "cssVar": "--a63-type-body-letter-spacing",
+      "type": "typography",
+      "value": "0em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19265,10 +19290,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-callout-font-weight-medium",
+      "cssVar": "--a63-type-callout-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-callout-font-weight-strong",
       "cssVar": "--a63-type-callout-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-callout-letter-spacing",
+      "cssVar": "--a63-type-callout-letter-spacing",
+      "type": "typography",
+      "value": "0em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19315,10 +19365,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-caption-1-font-weight-medium",
+      "cssVar": "--a63-type-caption-1-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-caption-1-font-weight-strong",
       "cssVar": "--a63-type-caption-1-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-caption-1-letter-spacing",
+      "cssVar": "--a63-type-caption-1-letter-spacing",
+      "type": "typography",
+      "value": "0em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19365,10 +19440,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-caption-2-font-weight-medium",
+      "cssVar": "--a63-type-caption-2-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-caption-2-font-weight-strong",
       "cssVar": "--a63-type-caption-2-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-caption-2-letter-spacing",
+      "cssVar": "--a63-type-caption-2-letter-spacing",
+      "type": "typography",
+      "value": "0em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19415,6 +19515,19 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-display-font-weight-medium",
+      "cssVar": "--a63-type-display-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-display-font-weight-strong",
       "cssVar": "--a63-type-display-font-weight-strong",
       "type": "typography",
@@ -19449,6 +19562,19 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-display-hero-font-weight-medium",
+      "cssVar": "--a63-type-display-hero-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
@@ -19511,6 +19637,19 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-display-large-font-weight-medium",
+      "cssVar": "--a63-type-display-large-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
@@ -19601,10 +19740,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-footnote-font-weight-medium",
+      "cssVar": "--a63-type-footnote-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-footnote-font-weight-strong",
       "cssVar": "--a63-type-footnote-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-footnote-letter-spacing",
+      "cssVar": "--a63-type-footnote-letter-spacing",
+      "type": "typography",
+      "value": "0em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19651,10 +19815,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-headline-font-weight-medium",
+      "cssVar": "--a63-type-headline-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-headline-font-weight-strong",
       "cssVar": "--a63-type-headline-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-headline-letter-spacing",
+      "cssVar": "--a63-type-headline-letter-spacing",
+      "type": "typography",
+      "value": "-0.01em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19701,10 +19890,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-large-title-font-weight-medium",
+      "cssVar": "--a63-type-large-title-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-large-title-font-weight-strong",
       "cssVar": "--a63-type-large-title-font-weight-strong",
       "type": "typography",
       "value": "700",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-large-title-letter-spacing",
+      "cssVar": "--a63-type-large-title-letter-spacing",
+      "type": "typography",
+      "value": "-0.03em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19764,10 +19978,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-prose-font-weight-medium",
+      "cssVar": "--a63-type-prose-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-prose-font-weight-strong",
       "cssVar": "--a63-type-prose-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-prose-letter-spacing",
+      "cssVar": "--a63-type-prose-letter-spacing",
+      "type": "typography",
+      "value": "0em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19827,10 +20066,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-subhead-font-weight-medium",
+      "cssVar": "--a63-type-subhead-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-subhead-font-weight-strong",
       "cssVar": "--a63-type-subhead-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-subhead-letter-spacing",
+      "cssVar": "--a63-type-subhead-letter-spacing",
+      "type": "typography",
+      "value": "0em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19877,10 +20141,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-title-1-font-weight-medium",
+      "cssVar": "--a63-type-title-1-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-title-1-font-weight-strong",
       "cssVar": "--a63-type-title-1-font-weight-strong",
       "type": "typography",
       "value": "700",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-title-1-letter-spacing",
+      "cssVar": "--a63-type-title-1-letter-spacing",
+      "type": "typography",
+      "value": "-0.025em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19927,10 +20216,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-title-2-font-weight-medium",
+      "cssVar": "--a63-type-title-2-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-title-2-font-weight-strong",
       "cssVar": "--a63-type-title-2-font-weight-strong",
       "type": "typography",
       "value": "700",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-title-2-letter-spacing",
+      "cssVar": "--a63-type-title-2-letter-spacing",
+      "type": "typography",
+      "value": "-0.02em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",
@@ -19977,10 +20291,35 @@
       "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
     },
     {
+      "name": "a63-type-title-3-font-weight-medium",
+      "cssVar": "--a63-type-title-3-font-weight-medium",
+      "type": "typography",
+      "value": "var(--font-weight-medium)",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-weight-medium"],
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
       "name": "a63-type-title-3-font-weight-strong",
       "cssVar": "--a63-type-title-3-font-weight-strong",
       "type": "typography",
       "value": "600",
+      "sourceFile": "packages/styles/src/tokens/type-roles.css",
+      "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]"
+    },
+    {
+      "name": "a63-type-title-3-letter-spacing",
+      "cssVar": "--a63-type-title-3-letter-spacing",
+      "type": "typography",
+      "value": "-0.015em",
       "sourceFile": "packages/styles/src/tokens/type-roles.css",
       "source": "packages/styles/src/tokens/type-roles.resolver.json#/sets/base",
       "layer": "semantic",

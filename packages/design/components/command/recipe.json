@@ -429,7 +429,7 @@
         "font-size": {
           "var": "--a63-control-font-size-xs"
         },
-        "font-weight": 500
+        "font-weight": { "var": "--font-weight-medium" }
       }
     },
     {
@@ -573,7 +573,7 @@
         "font-size": {
           "var": "--a63-control-font-size-xs"
         },
-        "font-weight": 500,
+        "font-weight": { "var": "--font-weight-medium" },
         "letter-spacing": {
           "dim": [0.1, "em"]
         }

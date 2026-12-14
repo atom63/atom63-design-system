@@ -212,7 +212,7 @@
 /* The month caption: the sm control size, medium weight. */
 .a63-Calendar .a63-Calendar-caption-label {
   font-size: var(--a63-control-font-size-sm);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* A nav button: a quiet square control with the control corner, in primary text. */
@@ -278,7 +278,7 @@
 .a63-Calendar :is(.a63-Calendar-weekday, .a63-Calendar-week-number) {
   color: var(--a63-text-secondary);
   font-size: var(--a63-control-font-size-xs);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* A date cell: the sm control size. */

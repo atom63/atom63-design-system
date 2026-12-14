@@ -116,7 +116,7 @@
 .a63-TabBar .a63-TabBar-item {
   color: var(--a63-text-secondary);
   font-size: var(--typography-xs-font-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--typography-xs-line-height);
 }
 

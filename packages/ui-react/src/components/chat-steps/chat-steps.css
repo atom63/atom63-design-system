@@ -115,7 +115,7 @@
   padding-block: var(--a63-space-1);
   padding-inline: 0;
   border-radius: var(--a63-control-radius);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* Hover: the trigger's label turns to the primary text. */

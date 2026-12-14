@@ -87,7 +87,7 @@
 .a63-PropertyRow .a63-PropertyRow-label {
   gap: var(--a63-space-1_5);
   color: var(--a63-text-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* The label's icon: secondary text. */

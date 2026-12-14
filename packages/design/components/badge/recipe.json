@@ -58,7 +58,7 @@
         "font-size": {
           "ref": "badge.font-size"
         },
-        "font-weight": 500
+        "font-weight": { "var": "--font-weight-medium" }
       }
     },
     {
