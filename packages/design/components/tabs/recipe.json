@@ -100,7 +100,7 @@
       }
     },
     {
-      "description": "A tab: control type in secondary text, at least the target wide and the list’s height, behind a transparent control border, its corners inside the inset. A tab works out its own content floor, so a size of its own takes its own line height.",
+      "description": "A tab: control type in secondary text, at least the rendered floor wide and the list’s height, behind a transparent control border, its corners inside the inset. A tab works out its own content floor, so a size of its own takes its own line height.",
       "part": "tab",
       "when": {},
       "slots": {
@@ -138,7 +138,7 @@
           "var": "--a63-control-gap"
         },
         "min-width": {
-          "var": "--a63-control-min-target"
+          "var": "--a63-control-min-size"
         },
         "height": {
           "ref": "tabs.height"
@@ -489,16 +489,16 @@
       }
     },
     {
-      "description": "size=\"lg\": a tab is at least the lg target wide.",
+      "description": "size=\"lg\": a tab is at least the lg rendered floor wide.",
       "part": "tab",
       "when": {
         "size": "lg"
       },
       "properties": {
         "min-width": {
-          "var": "--a63-control-min-target-lg",
+          "var": "--a63-control-min-size-lg",
           "fallback": {
-            "var": "--a63-control-min-target"
+            "var": "--a63-control-min-size"
           }
         }
       }
@@ -590,7 +590,7 @@
       }
     },
     {
-      "description": "A tab of size lg: the lg control height, font size and side padding, grown to its own content floor, and at least the lg target wide.",
+      "description": "A tab of size lg: the lg control height, font size and side padding, grown to its own content floor, and at least the lg rendered floor wide.",
       "part": "tab",
       "when": {
         "tabSize": "lg"
@@ -636,9 +636,9 @@
       },
       "properties": {
         "min-width": {
-          "var": "--a63-control-min-target-lg",
+          "var": "--a63-control-min-size-lg",
           "fallback": {
-            "var": "--a63-control-min-target"
+            "var": "--a63-control-min-size"
           }
         }
       }

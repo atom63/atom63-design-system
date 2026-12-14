@@ -122,7 +122,17 @@ export function SegmentedControl({
       const rtl = getComputedStyle(track).direction === 'rtl'
       track.scrollBy({ behavior: 'instant', left: rtl ? rect.right - end : rect.left - start })
     }
+    /* The track scrolls only while its segments overflow it; otherwise its
+       overflow stays visible so each segment's touch hit area can reach past it.
+       A full-width track shrinks its segments instead and never scrolls. */
+    const fit = () => {
+      track.toggleAttribute(
+        'data-scrollable',
+        !fullWidth && track.scrollWidth > track.clientWidth + 0.5
+      )
+    }
     const update = () => {
+      fit()
       reveal()
       measure()
     }
@@ -132,7 +142,7 @@ export function SegmentedControl({
     observer.observe(track)
     for (const segment of segments()) observer.observe(segment)
     return () => observer.disconnect()
-  }, [items, selectedIndex])
+  }, [fullWidth, items, selectedIndex])
 
   return (
     <RadioGroup<string>

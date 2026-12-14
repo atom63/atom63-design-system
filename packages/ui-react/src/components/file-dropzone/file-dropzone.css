@@ -39,7 +39,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   justify-items: start;
   column-gap: var(--a63-space-3);
-  min-block-size: var(--a63-control-min-target);
+  min-block-size: var(--a63-control-min-size);
   padding-block: var(--a63-space-2);
   padding-inline: var(--a63-space-3);
   border-radius: var(--a63-control-radius);

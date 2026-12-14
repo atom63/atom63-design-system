@@ -159,7 +159,7 @@
           "ref": "slider.thumb"
         },
         "min-width": {
-          "var": "--a63-control-min-target"
+          "var": "--a63-control-min-size"
         },
         "height": {
           "dim": [100, "%"]

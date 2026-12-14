@@ -21,18 +21,33 @@
   gap: var(--a63-space-2);
   width: 100%;
   height: var(--slider-thumb);
-  min-height: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-size);
   touch-action: none;
   user-select: none;
 }
 
 .a63-Slider-control {
+  position: relative;
   display: flex;
   flex: 1 1 auto;
   align-items: center;
   min-width: 0;
   width: 100%;
   height: 100%;
+}
+
+/* The track keeps the height of the design language; on a touch screen an
+   invisible layer reaches the touch target across the track, so a tap beside
+   the thin track still lands on it (decision 2026-12-14). */
+.a63-Slider-control::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: min(0px, calc((100% - var(--a63-control-min-target)) / 2));
+}
+.a63-Slider[data-orientation='vertical'] .a63-Slider-control::before {
+  inset-inline: min(0px, calc((100% - var(--a63-control-min-target)) / 2));
+  inset-block: 0;
 }
 
 .a63-Slider-track {
@@ -136,7 +151,7 @@
 .a63-Slider[data-orientation='vertical'] {
   flex-direction: column;
   width: var(--slider-thumb);
-  min-width: var(--a63-control-min-target);
+  min-width: var(--a63-control-min-size);
   height: 100%;
 }
 

@@ -345,7 +345,7 @@
       }
     },
     {
-      "description": "The lg size, with the large hit target where a form factor sets one.",
+      "description": "The lg size, at least the lg rendered floor wide.",
       "when": {
         "size": "lg"
       },
@@ -390,9 +390,9 @@
       },
       "properties": {
         "min-width": {
-          "var": "--a63-control-min-target-lg",
+          "var": "--a63-control-min-size-lg",
           "fallback": {
-            "var": "--a63-control-min-target"
+            "var": "--a63-control-min-size"
           }
         },
         "font-size": {

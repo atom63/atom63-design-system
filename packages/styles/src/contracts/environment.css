@@ -50,33 +50,30 @@
     /* An extra multiplier recipes apply to control heights. It stays 1 in every density: density reaches sizes through --a63-space-unit, which the control heights are built on, so scaling them again would shrink controls twice. */
     --a63-density-scale: 1;
     --a63-editable-font-size-min: 0px;
-    /* Two different numbers, deliberately separate:
-          - min-size   = RENDERED geometry floor. WCAG 2.5.8 pointer minimum (24px).
-                         Touch raises it only to 32px — the smallest rendered control
-                         observed in shipping iOS apps (measured 30.6–31.5pt across two
-                         apps). Apple's Accessibility page publishes an iOS
-       minimum control size* of 28x28pt, so a 32pt rendered floor
-                         sits above the documented minimum and below the 44pt default.
-                         https://developer.apple.com/design/human-interface-guidelines/accessibility
-          - min-target = INTERACTION floor. Touch raises it to 44px per Apple HIG.
-          Recipes must floor their height ramp with min-size and expand the touch
-          region with min-target. Flooring rendered height with min-target is what
-          collapses the xs/sm/md ramp to a single 44px rung on every phone.
+    /* Two numbers, deliberately separate (decision 2026-12-14: visual size follows the design language,
+          input only adds hit area):
+          - min-size   = RENDERED geometry floor, set by the design language: 24px on the web (WCAG 2.5.8),
+                         32px in the iOS language and on the phone form factor, whatever the pointer.
+          - min-target = INTERACTION floor, set by the input: 44px on touch (Apple HIG). Recipes realise it
+                         as an invisible hit area (a ::before/::after or a cancelled bleed), never as height.
+          Flooring rendered height with min-target collapses the size ramp on every phone.
           See docs/design-system/web-ios-token-parity.md. */
     --a63-control-min-size: 1.5rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
     --a63-control-min-target: 1.5rem;
     --a63-control-min-target-lg: var(--a63-control-min-target);
-    /* Rendered floor for a full-width ROW (a list/panel row whose whole width is
-          the target), as opposed to a compact control sitting inside one. A row
-          cannot borrow the pseudo-element trick: rows live in clipping containers
-          (rounded panels, scroll areas) that cut an overhanging pseudo off, so the
-          row's own height has to BE the target. 44px on touch — Apple's HIG default,
-          and our own measurement of shipping iOS apps put primary rows and
-          full-width controls at 42.4-44.1pt (docs/design-system/web-ios-token-parity.md).
-          Equal to min-size on fine pointers, so desktop is unchanged. */
+    /* Rendered floor for a full-width ROW (menu, select, list, sidebar row), set by the design
+          language: equal to min-size on the web, 44px in the iOS language and on the phone form factor
+          (Apple HIG; shipping iOS rows measure 42.4-44.1pt, docs/design-system/web-ios-token-parity.md).
+          Touch does not change it: a row's touch target is --a63-row-min-target, reached by extending
+          its hit area into the gap between rows. */
     --a63-row-min-size: var(--a63-control-min-size);
+    /* INTERACTION floor for a row: the tap pitch a row's hit area should reach. The pointer minimum on
+          a fine pointer; 44px on touch. Read it as max(--a63-row-min-size, --a63-row-min-target): a row
+          is never smaller than its rendered floor. Recipes reach it by extending a row's hit area
+          across the gap to the next row, never past the first or last row (a clipping list cuts it off). */
+    --a63-row-min-target: 1.5rem;
     /* The inline padding between a page's content and the screen edge: 24px at defaults. A phone screen ([data-a63-form-factor='phone']) takes 16px, the iOS layout margin. Container padding and the page templates read it, so web and SwiftUI screens keep one gutter (AtomTokens.Layout.pageGutter on iOS). Follows density. */
     --a63-page-gutter: var(--a63-space-6);
   }
@@ -143,25 +140,19 @@
   @media (pointer: coarse) {
     /* source: src/contracts/environment.resolver.json#/sets/06-media-pointer-coarse-root */
     :root {
-      --a63-control-min-size: 2rem;
-      --a63-control-min-size-lg: var(--a63-control-min-size);
-      --a63-control-min-size-xl: var(--a63-control-min-size);
       --a63-control-min-target: 2.75rem;
       --a63-control-min-target-lg: 3rem;
       --a63-control-min-target-xl: 3.25rem;
-      --a63-row-min-size: 2.75rem;
+      --a63-row-min-target: 2.75rem;
     }
   }
 
   /* source: src/contracts/environment.resolver.json#/sets/07-is-data-a63-input-touch-data-input-touch */
   :is([data-a63-input='touch'], [data-input='touch']) {
-    --a63-control-min-size: 2rem;
-    --a63-control-min-size-lg: var(--a63-control-min-size);
-    --a63-control-min-size-xl: var(--a63-control-min-size);
     --a63-control-min-target: 2.75rem;
     --a63-control-min-target-lg: 3rem;
     --a63-control-min-target-xl: 3.25rem;
-    --a63-row-min-size: 2.75rem;
+    --a63-row-min-target: 2.75rem;
   }
 
   /* source: src/contracts/environment.resolver.json#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat */
@@ -171,13 +162,10 @@
     [data-a63-input='keyboard'],
     [data-input='keyboard']
   ) {
-    --a63-control-min-size: 1.5rem;
-    --a63-control-min-size-lg: var(--a63-control-min-size);
-    --a63-control-min-size-xl: var(--a63-control-min-size);
     --a63-control-min-target: 1.5rem;
     --a63-control-min-target-lg: var(--a63-control-min-target);
     --a63-control-min-target-xl: var(--a63-control-min-target);
-    --a63-row-min-size: var(--a63-control-min-size);
+    --a63-row-min-target: 1.5rem;
   }
 
   /* source: src/contracts/environment.resolver.json#/sets/08a-type-scope-control-font */
@@ -201,6 +189,9 @@
           *
       )
     ) {
+    --a63-control-min-size: 2rem;
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
     --a63-control-height-xs: round(nearest, calc(var(--a63-space-unit) * 9), 1px);
     --a63-control-height-sm: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
     --a63-control-height-md: round(nearest, calc(var(--a63-space-unit) * 11), 1px);
@@ -218,6 +209,7 @@
     --a63-control-icon-size-xl: 1.375rem;
     --a63-control-feedback-ease: var(--a63-motion-ease-emphasized);
     --a63-control-press-transform: scale(0.97);
+    --a63-row-min-size: 2.75rem;
     /* Rows stop padding their way to height and let the control ramp floor them,
           so a single-line row lands on 44pt and a two-line row on ~59pt, instead of
           52pt and 75pt. Targets are from our measurement study, not a published
@@ -288,6 +280,10 @@
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
+    --a63-control-min-size: 1.5rem;
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
+    --a63-row-min-size: var(--a63-control-min-size);
     --a63-switch-thumb-size: 1rem;
   }
 
@@ -336,6 +332,9 @@
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
   [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language]) {
+    --a63-control-min-size: 2rem;
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
     /* Controls on a phone: the iOS height ramp (36/40/44/48/52), and every standard control label
           at body size (17), as iOS sets buttons, rows, fields and menus. xs stays at footnote size
           for badges, shortcuts and initials. Weight and press feedback stay with the design language. */
@@ -354,6 +353,7 @@
     --a63-control-icon-size-md: 1.125rem;
     --a63-control-icon-size-lg: 1.25rem;
     --a63-control-icon-size-xl: 1.375rem;
+    --a63-row-min-size: 2.75rem;
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-1), 1px);
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-1_5), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);

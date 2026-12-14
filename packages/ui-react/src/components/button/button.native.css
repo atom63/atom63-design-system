@@ -11,7 +11,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--a63-control-min-target);
+  min-width: var(--a63-control-min-size);
   height: var(--button-height);
   min-height: var(--button-height);
   padding: 0 var(--button-padding-inline);

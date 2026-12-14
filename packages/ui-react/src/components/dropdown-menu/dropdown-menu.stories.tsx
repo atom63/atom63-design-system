@@ -386,6 +386,46 @@ export const OpenPhone: Story = {
   },
 }
 
+/* The open menu at phone width on touch in the web design language (a website
+   on a phone): rows keep the web height, as on a fine pointer, instead of the
+   iOS 44px (decision 2026-12-14), and each row's hit area reaches across the
+   gap to the next. */
+export const OpenPhoneWeb: Story = {
+  parameters: focusGuardA11y,
+  render: () => <ReviewCell height={360} label="Phone web" providerProps={{ input: 'touch' }} />,
+  play: async ({ canvasElement }) => {
+    await expectWebTouchRows(canvasElement)
+  },
+}
+
+/* A web menu row on touch stays under the iOS 44px row and at least the 24px
+   pointer minimum, and the hit areas of neighbouring rows meet, so a tap
+   between two rows still lands on one. */
+async function expectWebTouchRows(root: HTMLElement) {
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-a63-input="touch"] .a63-Menu-item')]
+    if (rows.length > 0) {
+      for (const row of rows) {
+        const height = row.getBoundingClientRect().height
+        if (height >= 44 || height < 24)
+          throw new Error(`Expected a web-height touch row (24-43px), got ${height}px`)
+      }
+      const [first, second] = rows
+      if (first && second && first.nextElementSibling === second) {
+        const top = first.getBoundingClientRect()
+        const gapMiddle = (top.bottom + second.getBoundingClientRect().top) / 2
+        const hit = document.elementFromPoint(top.left + 8, gapMiddle)?.closest('.a63-Menu-item')
+        if (hit !== first && hit !== second) {
+          throw new Error('Expected neighbouring menu rows to share their gap as hit area')
+        }
+      }
+      return
+    }
+    await new Promise(resolve => setTimeout(resolve, 20))
+  }
+  throw new Error('Expected the open menu inside the touch region')
+}
+
 export const ContractMetadata: Story = {
   render: () => (
     <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>

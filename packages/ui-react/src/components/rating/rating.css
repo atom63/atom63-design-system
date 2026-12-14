@@ -77,8 +77,8 @@
 .a63-Rating:not([data-read-only]) .a63-Rating-item {
   align-items: center;
   justify-content: center;
-  width: max(var(--rating-size), var(--a63-control-min-target));
-  height: max(var(--rating-size), var(--a63-control-min-target));
+  width: max(var(--rating-size), var(--a63-control-min-size));
+  height: max(var(--rating-size), var(--a63-control-min-size));
   cursor: pointer;
   transition: color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
