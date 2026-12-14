@@ -520,6 +520,10 @@
     "--a63-type-large-title-font-weight",
     "--a63-type-large-title-font-weight-strong",
     "--a63-type-large-title-line-height",
+    "--a63-type-prose-font-size",
+    "--a63-type-prose-font-weight",
+    "--a63-type-prose-font-weight-strong",
+    "--a63-type-prose-line-height",
     "--a63-type-subhead-font-size",
     "--a63-type-subhead-font-weight",
     "--a63-type-subhead-font-weight-strong",
@@ -1340,6 +1344,10 @@
     "--typography-lg-font-size-unscaled",
     "--typography-lg-line-height",
     "--typography-lg-line-height-unscaled",
+    "--typography-md-font-size",
+    "--typography-md-font-size-unscaled",
+    "--typography-md-line-height",
+    "--typography-md-line-height-unscaled",
     "--typography-scale",
     "--typography-sm-font-size",
     "--typography-sm-font-size-unscaled",
@@ -3053,6 +3061,18 @@
       "tier": "internal"
     },
     "--a63-type-large-title-line-height": {
+      "tier": "internal"
+    },
+    "--a63-type-prose-font-size": {
+      "tier": "internal"
+    },
+    "--a63-type-prose-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-type-prose-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-prose-line-height": {
       "tier": "internal"
     },
     "--a63-type-subhead-font-size": {
@@ -5543,6 +5563,18 @@
       "tier": "internal"
     },
     "--typography-lg-line-height-unscaled": {
+      "tier": "internal"
+    },
+    "--typography-md-font-size": {
+      "tier": "internal"
+    },
+    "--typography-md-font-size-unscaled": {
+      "tier": "internal"
+    },
+    "--typography-md-line-height": {
+      "tier": "internal"
+    },
+    "--typography-md-line-height-unscaled": {
       "tier": "internal"
     },
     "--typography-scale": {

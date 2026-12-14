@@ -281,6 +281,8 @@
   --text-xs--line-height: var(--typography-xs-line-height);
   --text-sm: var(--typography-sm-font-size);
   --text-sm--line-height: var(--typography-sm-line-height);
+  --text-md: var(--typography-md-font-size);
+  --text-md--line-height: var(--typography-md-line-height);
   --text-base: var(--typography-base-font-size);
   --text-base--line-height: var(--typography-base-line-height);
   --text-lg: var(--typography-lg-font-size);
@@ -418,6 +420,12 @@
   --text-body-strong: var(--a63-type-body-font-size);
   --text-body-strong--line-height: var(--a63-type-body-line-height);
   --text-body-strong--font-weight: var(--a63-type-body-font-weight-strong);
+  --text-prose: var(--a63-type-prose-font-size);
+  --text-prose--line-height: var(--a63-type-prose-line-height);
+  --text-prose--font-weight: var(--a63-type-prose-font-weight);
+  --text-prose-strong: var(--a63-type-prose-font-size);
+  --text-prose-strong--line-height: var(--a63-type-prose-line-height);
+  --text-prose-strong--font-weight: var(--a63-type-prose-font-weight-strong);
   --text-callout: var(--a63-type-callout-font-size);
   --text-callout--line-height: var(--a63-type-callout-line-height);
   --text-callout--font-weight: var(--a63-type-callout-font-weight);

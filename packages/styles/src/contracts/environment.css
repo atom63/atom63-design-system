@@ -295,7 +295,7 @@
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] [data-window-size] {
     /* The type steps of a phone screen, after the iOS text styles at the default Dynamic Type size:
-          body 17 (base), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),
+          body 17 (base), callout 16 (md), subheadline 15 (sm), footnote 13 (xs), caption2 11 (2xs), title3 20 (2xl),
           title2 22 (3xl), title1 28 (5xl), largeTitle 34 (6xl). Steps without an iOS style keep the
           scale in order. Complete, so the phone scope wins over the viewport and window steps. */
     --typography-2xs-font-size-unscaled: 11px;
@@ -304,6 +304,8 @@
     --typography-xs-line-height-unscaled: 18px;
     --typography-sm-font-size-unscaled: 15px;
     --typography-sm-line-height-unscaled: 20px;
+    --typography-md-font-size-unscaled: 16px;
+    --typography-md-line-height-unscaled: 21px;
     --typography-base-font-size-unscaled: 17px;
     --typography-base-line-height-unscaled: 22px;
     --typography-lg-font-size-unscaled: 18px;

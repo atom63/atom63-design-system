@@ -195,6 +195,8 @@
     "typography-base-line-height": {"sources":["tokens/foundation/typography.resolver.json#typography.base.line.height"],"values":"23px"},
     "typography-lg-font-size": {"sources":["tokens/foundation/typography.resolver.json#typography.lg.font.size"],"values":"16px"},
     "typography-lg-line-height": {"sources":["tokens/foundation/typography.resolver.json#typography.lg.line.height"],"values":"24px"},
+    "typography-md-font-size": {"sources":["tokens/foundation/typography.resolver.json#typography.md.font.size"],"values":"14px"},
+    "typography-md-line-height": {"sources":["tokens/foundation/typography.resolver.json#typography.md.line.height"],"values":"20px"},
     "typography-sm-font-size": {"sources":["tokens/foundation/typography.resolver.json#typography.sm.font.size"],"values":"13px"},
     "typography-sm-line-height": {"sources":["tokens/foundation/typography.resolver.json#typography.sm.line.height"],"values":"20px"},
     "typography-xl-font-size": {"sources":["tokens/foundation/typography.resolver.json#typography.xl.font.size"],"values":"18px"},

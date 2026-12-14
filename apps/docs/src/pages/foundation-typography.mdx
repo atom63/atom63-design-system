@@ -22,7 +22,7 @@ I chose Geist because it's optimized for interfaces — generous x-height, clear
 
 ## How the scale works
 
-Sixteen steps from `2xs` (11px) to `11xl` (56px). Up to `9xl` (39px at mobile, 49px at `768px+`) the scale grows at `640px` and `768px`, and `[data-window-size='xs'|'sm'|'md'|'lg'|'xl']` applies the same bands inside OS windows; the two display steps, `10xl` (40px) and `11xl` (56px), stay the same at every width.
+Seventeen steps from `2xs` (11px) to `11xl` (56px), with `md` (14px) between `sm` (13px) and `base` (15px) for interface text. Up to `9xl` (39px at mobile, 49px at `768px+`) the scale grows at `640px` and `768px`, and `[data-window-size='xs'|'sm'|'md'|'lg'|'xl']` applies the same bands inside OS windows; the two display steps, `10xl` (40px) and `11xl` (56px), stay the same at every width.
 
 <TypographyScale />
 
@@ -81,13 +81,16 @@ Text roles name what text is for, after the Apple HIG text styles, so one intent
 | `title-3` | `2xl` | `title3` |
 | `headline` | `base`, weight 600 | `headline` |
 | `body` | `base` | `body` |
-| `callout` | `base` | `callout` |
+| `prose` | `lg` | `body` |
+| `callout` | `md` | `callout` |
 | `subhead` | `sm` | `subheadline` |
 | `footnote` | `xs` | `footnote` |
 | `caption-1` | `xs` | `caption` |
 | `caption-2` | `2xs` | `caption2` |
 
 `-strong` is the emphasized weight: bold for the display roles, `large-title`, `title-1` and `title-2`, semibold for the rest. The display roles are for balances, prices and hero headlines; iOS has no larger text style, so `AtomDisplayRole` draws them at the web size and scales it with Dynamic Type like `largeTitle`. For an amount such as `$13.25`, use `Amount` from `@atom63/ui-react` (`<Amount value={13.25} currency="USD" />`, `size="lg"` for `display-large`): it formats the value for the locale with `Intl.NumberFormat`, draws the fraction at half size and raised with tabular figures, and reads as one label. `fraction="baseline"` keeps the half-size fraction on the baseline of the integer digits instead, as some banking apps draw a balance; `raised` is the default. Without the component, put the whole number in one `text-display tabular-nums` span and wrap the fraction in `amount-fraction`, which sets it at half size and raises it, or in `amount-fraction-baseline`, which sets it at half size on the baseline. On iOS, `AtomAmountText(13.25, currencyCode: "USD", role: .display)` formats the amount for the locale, draws the fraction the same way with monospaced digits and reads as one VoiceOver label, and `fraction: .baseline` keeps it on the baseline; `.atomDisplayFont()` sets a display role on any other text. Web sizes follow web conventions (body is 15px; iOS body is 17pt); the role is what stays the same. Size steps are fine while exploring; settled UI should use roles.
+
+`body` is the default for running text in an interface; `prose` is for long-form reading (lesson and article paragraphs and lists), one step larger on the web, as reading columns usually are, and the same as `body` on a phone, where 17px is already the reading size. `callout` is 14px interface text between `subhead` and `body`: buttons, sidebar and navigation items, control labels and meta lines, the size most web product libraries default to. It keeps Apple's order, where callout (16pt) sits between subheadline (15pt) and body (17pt).
 
 `display-hero` is for one marketing headline per page, such as a landing hero over an `ArtPlate`. It grows with the viewport from the `10xl` step on phones to 72px on wide screens (`clamp()`), with a line height of 1.05 times its size. The three display roles also carry `--a63-type-<role>-letter-spacing` (−0.03em for `display`, −0.04em for `display-large`, −0.045em for `display-hero`); set it with `letter-spacing` where the role is used, since the `text-<role>` utilities do not include it. Headlines take their face from `--a63-font-display`, which defaults to `--a63-font-app`; set it to `var(--font-family-serif)` on a page or a section for serif headlines over sans UI, and loosen the tracking towards −0.025em for the serif.
 
@@ -97,7 +100,9 @@ The web scale is set for pages and desktop apps: body is 15px and compact contro
 
 | Role | Web, under 640px | Phone (`data-a63-form-factor="phone"`) | iOS text style |
 |------|------------------|-----------------------------------------|----------------|
-| `body`, `headline`, `callout` | 15px | 17px | `body` 17pt |
+| `prose` | 16px (17px from 640px) | 17px | `body` 17pt |
+| `body`, `headline` | 15px | 17px | `body` 17pt |
+| `callout` | 14px | 16px | `callout` 16pt |
 | `subhead` | 13px | 15px | `subheadline` 15pt |
 | `footnote`, `caption-1` | 12px | 13px | `footnote` 13pt |
 | `caption-2` | 11px | 11px | `caption2` 11pt |

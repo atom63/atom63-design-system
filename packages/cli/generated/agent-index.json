@@ -24049,7 +24049,7 @@
    "values": [
     {
      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
-     "value": "var(--typography-base-font-size)"
+     "value": "var(--typography-md-font-size)"
     }
    ]
   },
@@ -24088,7 +24088,7 @@
    "values": [
     {
      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
-     "value": "var(--typography-base-line-height)"
+     "value": "var(--typography-md-line-height)"
     }
    ]
   },
@@ -24544,6 +24544,66 @@
     {
      "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
      "value": "var(--typography-6xl-line-height)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-type-prose-font-size",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
+     "value": "var(--typography-lg-font-size)"
+    },
+    {
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "value": "var(--typography-base-font-size)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-type-prose-font-weight",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
+     "value": "400"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-type-prose-font-weight-strong",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
+     "value": "600"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-type-prose-line-height",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
+     "value": "var(--typography-lg-line-height)"
+    },
+    {
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])",
+     "value": "var(--typography-base-line-height)"
     }
    ]
   },
@@ -36964,6 +37024,90 @@
     {
      "scope": "[data-window-size='xs']",
      "value": "24px"
+    }
+   ]
+  },
+  {
+   "cssVar": "--typography-md-font-size",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
+     "value": "calc( var(--typography-md-font-size-unscaled) * var(--typography-scale, 1) )"
+    }
+   ]
+  },
+  {
+   "cssVar": "--typography-md-font-size-unscaled",
+   "layer": "contract",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] [data-window-size]",
+     "value": "16px"
+    },
+    {
+     "scope": ":root",
+     "value": "14px"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "value": "14px"
+    },
+    {
+     "scope": "[data-window-size='sm']",
+     "value": "14px"
+    },
+    {
+     "scope": "[data-window-size='xs']",
+     "value": "14px"
+    }
+   ]
+  },
+  {
+   "cssVar": "--typography-md-line-height",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": ":root, [data-window-size], [data-a63-type-scale], [data-a63-form-factor]",
+     "value": "calc( var(--typography-md-line-height-unscaled) * var(--typography-scale, 1) )"
+    }
+   ]
+  },
+  {
+   "cssVar": "--typography-md-line-height-unscaled",
+   "layer": "contract",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "typography",
+   "values": [
+    {
+     "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] [data-window-size]",
+     "value": "21px"
+    },
+    {
+     "scope": ":root",
+     "value": "20px"
+    },
+    {
+     "scope": "[data-window-size='md'], [data-window-size='lg'], [data-window-size='xl']",
+     "value": "20px"
+    },
+    {
+     "scope": "[data-window-size='sm']",
+     "value": "20px"
+    },
+    {
+     "scope": "[data-window-size='xs']",
+     "value": "20px"
     }
    ]
   },
