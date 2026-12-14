@@ -1,11 +1,11 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "segmented-control",
-  "description": "How a SegmentedControl looks in each size, variant and tone, and how a segment looks in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The segment archetype: a recessed track (the --a63-segment-track-* treatment, the muted surface by default) holds the segments, and a raised plate (the overlay surface with the control shadow, or the primary action for tone=\"accent\") slides behind the selected one. A segment rests in secondary text and goes to full contrast on hover and when selected; the track grows to the control height of its size, to the content floor and, on a coarse pointer, to the touch target. The web renderer prints it as the custom properties and rules of segmented-control.css; segmented-control.native.css holds the layout, the scrolling track, the hit area, the plate’s measured position and slide, the press dip, the full-width layout, the phone touch floor and the forced-colours and reduced-motion states.",
+  "description": "How a SegmentedControl looks in each size, variant and tone, and how a segment looks in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The segment archetype: a recessed track (the --a63-segment-track-* treatment, the muted surface by default) holds the segments, and a raised plate (the overlay surface with the control shadow, or the primary action for tone=\"accent\") slides behind the selected one. A segment rests in secondary text and goes to full contrast on hover and when selected; the track grows to the control height of its size, to the rendered floor of the design language and to the content floor; a touch screen adds hit area, never height. The web renderer prints it as the custom properties and rules of segmented-control.css; segmented-control.native.css holds the layout, the scrolling track, the hit area, the plate’s measured position and slide, the press dip, the full-width layout, the touch hit area and the forced-colours and reduced-motion states.",
   "axes": ["size", "variant", "tone"],
   "rules": [
     {
-      "description": "The md step: the control height, grown to the touch target on a coarse pointer and to the content floor (the line height and two hairline steps); a 3px inset between the track and the plate, whose radius follows the track’s inside the inset; the md font size and side padding; the focus ring’s colour.",
+      "description": "The md step: the control height, grown to the rendered floor of the design language and to the content floor (the line height and two hairline steps); a 3px inset between the track and the plate, whose radius follows the track’s inside the inset; the md font size and side padding; the focus ring’s colour.",
       "when": {},
       "slots": {
         "content-lh": {
@@ -30,12 +30,12 @@
             ]
           }
         },
-        "touch-floor": {
+        "size-floor": {
           "calc": {
             "op": "+",
             "args": [
               {
-                "var": "--a63-control-min-target"
+                "var": "--a63-control-min-size"
               },
               {
                 "op": "*",
@@ -70,7 +70,7 @@
               "var": "--a63-control-min-size"
             },
             {
-              "ref": "segmented-control.touch-floor"
+              "ref": "segmented-control.size-floor"
             },
             {
               "ref": "segmented-control.content-floor"
@@ -162,7 +162,7 @@
       }
     },
     {
-      "description": "A segment: control type in secondary text, at least the target wide, its corners inside the inset.",
+      "description": "A segment: control type in secondary text, at least the rendered floor wide, its corners inside the inset.",
       "part": "item",
       "when": {},
       "properties": {
@@ -170,7 +170,7 @@
           "var": "--a63-control-gap"
         },
         "min-width": {
-          "var": "--a63-control-min-target"
+          "var": "--a63-control-min-size"
         },
         "border-radius": {
           "ref": "segmented-control.active-radius"
@@ -259,7 +259,7 @@
               "var": "--a63-control-min-size"
             },
             {
-              "ref": "segmented-control.touch-floor"
+              "ref": "segmented-control.size-floor"
             },
             {
               "ref": "segmented-control.content-floor"
@@ -278,7 +278,7 @@
       }
     },
     {
-      "description": "size=\"lg\": the lg control height, font size and touch target, a 4px inset.",
+      "description": "size=\"lg\": the lg control height, font size and rendered floor, a 4px inset.",
       "when": {
         "size": "lg"
       },
@@ -310,21 +310,21 @@
               }
             },
             {
-              "ref": "segmented-control.touch-floor"
+              "ref": "segmented-control.size-floor"
             },
             {
               "ref": "segmented-control.content-floor"
             }
           ]
         },
-        "touch-floor": {
+        "size-floor": {
           "calc": {
             "op": "+",
             "args": [
               {
-                "var": "--a63-control-min-target-lg",
+                "var": "--a63-control-min-size-lg",
                 "fallback": {
-                  "var": "--a63-control-min-target"
+                  "var": "--a63-control-min-size"
                 }
               },
               {
@@ -351,16 +351,16 @@
       }
     },
     {
-      "description": "size=\"lg\": a segment is at least the lg target wide.",
+      "description": "size=\"lg\": a segment is at least the lg rendered floor wide.",
       "part": "item",
       "when": {
         "size": "lg"
       },
       "properties": {
         "min-width": {
-          "var": "--a63-control-min-target-lg",
+          "var": "--a63-control-min-size-lg",
           "fallback": {
-            "var": "--a63-control-min-target"
+            "var": "--a63-control-min-size"
           }
         }
       }

@@ -206,11 +206,37 @@ describe('recipes.css cascade layering', () => {
     )
 
     it.each(['button', 'segmented-control', 'tabs'])(
-      '%s floors compact label targets in both dimensions',
+      '%s floors compact labels at the rendered floor in both dimensions',
       name => {
-        expect(readRecipe(name)).toContain('min-width: var(--a63-control-min-target)')
+        expect(readRecipe(name)).toContain('min-width: var(--a63-control-min-size)')
       }
     )
+
+    // Decision 2026-12-14: visual size follows the design language and the input
+    // only adds hit area. So a touch target (--a63-control-min-target*,
+    // --a63-row-min-target) may size an invisible ::before/::after or feed a
+    // custom property (a cancelled scroll bleed); never a painted box's own
+    // height, width, margin or padding, which would grow it on every touch screen.
+    it('sizes no painted box by a touch target', () => {
+      const offenders: string[] = []
+      for (const name of readdirSync(componentsDir)) {
+        const file = join(componentsDir, name, `${name}.css`)
+        if (!existsSync(file)) continue
+        const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+        for (const [, selector = '', body = ''] of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+          if (/::?(?:before|after)/.test(selector)) continue
+          for (const declaration of body.split(';')) {
+            const colon = declaration.indexOf(':')
+            const property = declaration.slice(0, colon).trim()
+            if (property.startsWith('--')) continue
+            if (/-min-target/.test(declaration.slice(colon + 1))) {
+              offenders.push(`${name}: ${selector.trim().replace(/\s+/g, ' ')} { ${property} }`)
+            }
+          }
+        }
+      }
+      expect(offenders).toEqual([])
+    })
 
     it('segmented-control dips a pressed segment content, not the measured segment box', () => {
       const recipe = readRecipe('segmented-control')
@@ -367,9 +393,9 @@ describe('recipes.css cascade layering', () => {
     )
 
     it.each(['badge', 'checkbox', 'radio'])(
-      '%s reserves layout space around expanded compact targets',
+      '%s reserves layout space up to the rendered floor around a compact control',
       name => {
-        expect(readRecipe(name)).toContain('calc((var(--a63-control-min-target) - var(--')
+        expect(readRecipe(name)).toContain('calc((var(--a63-control-min-size) - var(--')
       }
     )
 

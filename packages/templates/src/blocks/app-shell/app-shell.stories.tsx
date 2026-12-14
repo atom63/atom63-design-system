@@ -240,8 +240,10 @@ export const Tablet: Story = {
 export const Wide: Story = { args: userArgs, globals: wideGlobals }
 
 /*
- * On a touchscreen (a touch tablet here, and the phone sheet) every navigation
- * row is at least 44px tall, the row floor --a63-row-min-size sets.
+ * On a touchscreen (a touch tablet here) the navigation rows keep the web
+ * height they have with a fine pointer: row height follows the design
+ * language, not the input (decision 2026-12-14). The iOS language floors them
+ * at 44px (--a63-row-min-size).
  */
 export const TouchTablet: Story = {
   args: userArgs,
@@ -257,8 +259,8 @@ export const TouchTablet: Story = {
       throw new Error(`Expected the nav rows and the user row, got ${rows.length}`)
     for (const row of rows) {
       const height = row.getBoundingClientRect().height
-      if (height < 44)
-        throw new Error(`"${row.textContent}" is ${height}px tall on touch, under 44px`)
+      if (height < 24 || height >= 44)
+        throw new Error(`"${row.textContent}" is ${height}px tall on touch, expected the web row`)
     }
   },
 }

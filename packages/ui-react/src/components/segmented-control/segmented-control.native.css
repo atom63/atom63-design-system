@@ -28,12 +28,18 @@
   flex: none;
   align-items: center;
   max-width: 100%;
-  overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
   touch-action: pan-x;
   border-style: solid;
+}
+/* The track scrolls only when its segments overflow it (the component stamps
+   data-scrollable). Otherwise it leaves its overflow visible, so each segment's
+   touch hit area can reach past the track. A scrolling track clips the hit area
+   to its own height. */
+.a63-SegmentedControl-track[data-scrollable] {
+  overflow-x: auto;
 }
 .a63-SegmentedControl-track::-webkit-scrollbar {
   display: none;
@@ -60,12 +66,22 @@
   scroll-snap-align: start;
 }
 
-/* The hit area spans the inset above and below the segment. */
+/* The hit area spans the inset above and below the segment, and on a touch
+   screen reaches the touch target: the track keeps the height of the design
+   language and only the invisible hit area grows (decision 2026-12-14). */
+.a63-SegmentedControl {
+  --segmented-control-hit-target: var(--a63-control-min-target);
+}
+.a63-SegmentedControl[data-size='lg'] {
+  --segmented-control-hit-target: var(--a63-control-min-target-lg, var(--a63-control-min-target));
+}
 .a63-SegmentedControl-item::after {
   content: '';
   position: absolute;
-  inset-block: calc(var(--segmented-control-inset) * -1);
   inset-inline: 0;
+  top: 50%;
+  height: max(calc(100% + 2 * var(--segmented-control-inset)), var(--segmented-control-hit-target));
+  translate: 0 -50%;
 }
 
 /* Press feedback: the segment's content dips, as Toggle's does. The segment box
@@ -94,7 +110,6 @@
 .a63-SegmentedControl[data-full] .a63-SegmentedControl-track {
   display: flex;
   width: 100%;
-  overflow: hidden;
   scroll-snap-type: none;
   touch-action: manipulation;
 }
@@ -145,24 +160,15 @@
 
 /* A phone layout (AppView layout="phone" stamps data-a63-form-factor="phone") is a touch
    layout even where the pointer query reads fine: a desktop preview of the phone shell, a
-   device emulator, a phone with a trackpad. There the fine-pointer target (24px) would leave
-   sm and md segments short of 44px, so the phone scope floors every segment's hit area at the
-   touch target too (#401). A larger coarse-pointer target still wins. These rules outrank the
-   recipe's touch floor by specificity. */
+   device emulator, a phone with a trackpad. There the phone scope floors every segment's hit
+   area at the touch target too (#401). A larger coarse-pointer target still wins. */
 [data-a63-form-factor='phone'] .a63-SegmentedControl {
-  --segment-phone-target: 2.75rem;
-  --segmented-control-touch-floor: calc(
-    max(var(--a63-control-min-target), var(--segment-phone-target)) + 2 *
-      var(--a63-control-border-width)
-  );
+  --segmented-control-hit-target: max(var(--a63-control-min-target), 2.75rem);
 }
 [data-a63-form-factor='phone'] .a63-SegmentedControl[data-size='lg'] {
-  --segmented-control-touch-floor: calc(
-    max(
-        var(--a63-control-min-target-lg, var(--a63-control-min-target)),
-        var(--segment-phone-target)
-      ) +
-      2 * var(--a63-control-border-width)
+  --segmented-control-hit-target: max(
+    var(--a63-control-min-target-lg, var(--a63-control-min-target)),
+    2.75rem
   );
 }
 

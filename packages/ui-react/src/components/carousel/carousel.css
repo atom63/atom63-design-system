@@ -150,10 +150,10 @@
 
 /* ── Recipe: packages/design/components/carousel/recipe.json ── */
 
-/* The gutter between slides; the size of the previous and next buttons and the pointer label, at least the minimum target; and the colour of the current neutral page dot. */
+/* The gutter between slides; the size of the previous and next buttons and the pointer label, at least the rendered floor of the design language (a touch screen adds hit area, never size); and the colour of the current neutral page dot. */
 .a63-Carousel {
   --carousel-gutter: 1rem;
-  --carousel-nav-size: max(2.5rem, var(--a63-control-min-target));
+  --carousel-nav-size: max(2.5rem, var(--a63-control-min-size));
   /* The current page dot is a mark the size of a full stop, read like text: it takes the primary text colour, the colour the page’s text has, not a fill. */
   --carousel-dot-current: var(--a63-text-primary);
 }
@@ -262,10 +262,10 @@
   padding-inline: var(--a63-space-2);
 }
 
-/* A dot is a transparent target the minimum target square, so a pill dot meets the target size on its own. */
+/* A dot is a transparent target the rendered floor square (24px on the web, 32px in the iOS language), so a pill dot meets the WCAG 2.5.8 target size on its own. */
 .a63-Carousel-dots .a63-Carousel-dot {
-  width: var(--a63-control-min-target);
-  height: var(--a63-control-min-target);
+  width: var(--a63-control-min-size);
+  height: var(--a63-control-min-size);
   background-color: transparent;
   cursor: pointer;
 }
@@ -275,9 +275,9 @@
   width: 1.5rem;
 }
 
-/* Round dots in a column: the 24px pitch runs down the column, the minimum target across it. */
+/* Round dots in a column: the 24px pitch runs down the column, the rendered floor across it. */
 .a63-Carousel-dots[data-shape='dot'][data-orientation='vertical'] .a63-Carousel-dot {
-  width: var(--a63-control-min-target);
+  width: var(--a63-control-min-size);
   height: 1.5rem;
 }
 

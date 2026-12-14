@@ -198,22 +198,28 @@ export const States: Story = {
       <UIProvider input="touch">
         <StatesSidebar />
       </UIProvider>
+      <UIProvider designLanguage="ios" input="touch">
+        <StatesSidebar />
+      </UIProvider>
     </div>
   ),
   play: ({ canvasElement }) => {
-    // Rows keep the 32px rung on a fine pointer and floor at 44px on touch.
-    for (const [input, floor] of [
-      ['pointer', 32],
-      ['touch', 44],
+    // Row height follows the design language, not the input (decision
+    // 2026-12-14): the web keeps its 32px rung on a fine pointer and on touch,
+    // and the iOS language floors rows at 44px.
+    for (const [scope, floor] of [
+      ['[data-a63-input="pointer"]', 32],
+      ['[data-a63-input="touch"]:not([data-a63-design-language="ios"])', 32],
+      ['[data-a63-design-language="ios"]', 44],
     ] as const) {
       const rows = canvasElement.querySelectorAll<HTMLElement>(
-        `[data-a63-input="${input}"] [data-slot="sidebar-menu-button"]`
+        `${scope} [data-slot="sidebar-menu-button"]`
       )
-      if (rows.length !== 4) throw new Error(`Expected 4 ${input} rows, got ${rows.length}`)
+      if (rows.length !== 4) throw new Error(`Expected 4 rows in ${scope}, got ${rows.length}`)
       for (const row of rows) {
         const height = Math.round(row.getBoundingClientRect().height)
-        if (input === 'touch' ? height < floor : height !== floor)
-          throw new Error(`A ${input} row is ${height}px tall, expected ${floor}px`)
+        if (height !== floor)
+          throw new Error(`A row in ${scope} is ${height}px tall, expected ${floor}px`)
       }
     }
   },

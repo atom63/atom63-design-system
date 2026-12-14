@@ -5,7 +5,7 @@
   "axes": ["dotShape", "dotTone", "orientation"],
   "rules": [
     {
-      "description": "The gutter between slides; the size of the previous and next buttons and the pointer label, at least the minimum target; and the colour of the current neutral page dot.",
+      "description": "The gutter between slides; the size of the previous and next buttons and the pointer label, at least the rendered floor of the design language (a touch screen adds hit area, never size); and the colour of the current neutral page dot.",
       "when": {},
       "slots": {
         "gutter": {
@@ -18,7 +18,7 @@
               "dim": [2.5, "rem"]
             },
             {
-              "var": "--a63-control-min-target"
+              "var": "--a63-control-min-size"
             }
           ]
         },
@@ -388,15 +388,15 @@
       }
     },
     {
-      "description": "A dot is a transparent target the minimum target square, so a pill dot meets the target size on its own.",
+      "description": "A dot is a transparent target the rendered floor square (24px on the web, 32px in the iOS language), so a pill dot meets the WCAG 2.5.8 target size on its own.",
       "part": "dot",
       "when": {},
       "properties": {
         "width": {
-          "var": "--a63-control-min-target"
+          "var": "--a63-control-min-size"
         },
         "height": {
-          "var": "--a63-control-min-target"
+          "var": "--a63-control-min-size"
         },
         "background-color": {
           "keyword": "transparent"
@@ -419,7 +419,7 @@
       }
     },
     {
-      "description": "Round dots in a column: the 24px pitch runs down the column, the minimum target across it.",
+      "description": "Round dots in a column: the 24px pitch runs down the column, the rendered floor across it.",
       "part": "dot",
       "when": {
         "dotShape": "dot",
@@ -427,7 +427,7 @@
       },
       "properties": {
         "width": {
-          "var": "--a63-control-min-target"
+          "var": "--a63-control-min-size"
         },
         "height": {
           "dim": [1.5, "rem"]

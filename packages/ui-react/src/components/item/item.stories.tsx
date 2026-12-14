@@ -563,22 +563,36 @@ export const ListSemantics: Story = {
   },
 }
 
-/** On a touchscreen an interactive row is at least 44px tall, even at size xs. */
+/** On a touchscreen an interactive row keeps the height of its design language
+    (decision 2026-12-14): the web row is the one a fine pointer gets, and the iOS
+    language floors it at 44px, even at size xs. */
 export const Touch: Story = {
   render: () => (
-    <UIProvider input="touch">
-      <ItemGroup style={{ width: 360 }}>
-        {['Inbox', 'Drafts'].map(label => (
-          <Item key={label} render={<a href={`#${label}`}>{label}</a>} size="xs" />
-        ))}
-      </ItemGroup>
-    </UIProvider>
+    <div style={{ display: 'grid', gap: 16 }}>
+      {(['web', 'ios'] as const).map(designLanguage => (
+        <UIProvider key={designLanguage} designLanguage={designLanguage} input="touch">
+          <ItemGroup style={{ width: 360 }}>
+            {['Inbox', 'Drafts'].map(label => (
+              <Item key={label} render={<a href={`#${label}`}>{label}</a>} size="xs" />
+            ))}
+          </ItemGroup>
+        </UIProvider>
+      ))}
+    </div>
   ),
   play: async ({ canvasElement }) => {
-    const row = canvasElement.querySelector<HTMLElement>('a.a63-Item')
-    if (!row || row.getBoundingClientRect().height < 44) {
-      throw new Error('Expected a touch row at least 44px tall')
-    }
+    const web = canvasElement.querySelector<HTMLElement>(
+      '[data-a63-design-language="web"] a.a63-Item'
+    )
+    const ios = canvasElement.querySelector<HTMLElement>(
+      '[data-a63-design-language="ios"] a.a63-Item'
+    )
+    if (!web || !ios) throw new Error('Expected a web and an iOS row')
+    const webHeight = web.getBoundingClientRect().height
+    if (webHeight >= 44)
+      throw new Error(`Expected the web row to keep its height, got ${webHeight}px`)
+    if (ios.getBoundingClientRect().height < 44)
+      throw new Error('Expected the iOS touch row at least 44px tall')
   },
 }
 

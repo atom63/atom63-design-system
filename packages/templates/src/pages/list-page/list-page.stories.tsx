@@ -82,23 +82,26 @@ export const Tablet: Story = {
   play: ({ canvasElement }) => checkAmountShown(canvasElement),
 }
 
-/* The amount shows in each phone row. On touch, the row's two 32px icon buttons sit far enough
-   apart that their 44px targets do not overlap. */
+/* The amount shows in each phone row. On touch the row's icon buttons keep the size they have
+   with a fine pointer (size follows the design language, decision 2026-12-14), and their centres
+   stay at least the 24px WCAG 2.5.8 target apart; each also gets a 44px hit area. */
 export const Phone: Story = {
   globals: responsivePhoneGlobals,
   play: async ({ canvas, canvasElement }) => {
     const viewButton = await canvas.findByRole('button', { name: 'View INV-1044' })
     checkAmountShown(canvasElement)
     const menuButton = canvas.getByRole('button', { name: 'Actions for INV-1044' })
-    // Touch input sizes, as on a phone: 32px buttons with 44px targets.
+    const pointerWidth = viewButton.getBoundingClientRect().width
     canvasElement.setAttribute('data-a63-input', 'touch')
     try {
       const view = viewButton.getBoundingClientRect()
       const menu = menuButton.getBoundingClientRect()
-      if (Math.round(view.width) !== 32)
-        throw new Error(`Expected a 32px button, got ${view.width}`)
+      if (Math.round(view.width) !== Math.round(pointerWidth))
+        throw new Error(`Expected a ${pointerWidth}px button on touch, got ${view.width}`)
+      const target = Number.parseFloat(getComputedStyle(viewButton, '::before').minHeight)
+      if (target < 44) throw new Error(`Expected a 44px hit area on touch, got ${target}px`)
       const apart = Math.abs(menu.left + menu.width / 2 - (view.left + view.width / 2))
-      if (apart < 44) throw new Error(`Expected the button centres >= 44px apart, got ${apart}px`)
+      if (apart < 24) throw new Error(`Expected the button centres >= 24px apart, got ${apart}px`)
     } finally {
       canvasElement.removeAttribute('data-a63-input')
     }

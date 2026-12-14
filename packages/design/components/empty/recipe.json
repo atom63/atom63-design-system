@@ -145,7 +145,7 @@
                     "var": "--a63-space-5"
                   },
                   {
-                    "var": "--a63-control-min-target"
+                    "var": "--a63-control-min-size"
                   }
                 ]
               }

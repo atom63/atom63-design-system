@@ -22,8 +22,6 @@
     "--a63-control-height-xs": "24px",
     "--a63-control-min-size": "24px",
     "--a63-control-min-size-lg": "24px",
-    "--a63-control-min-target": "24px",
-    "--a63-control-min-target-lg": "24px",
     "--a63-control-padding-inline-lg": "14px",
     "--a63-control-padding-inline-md": "12px",
     "--a63-control-padding-inline-sm": "10px",

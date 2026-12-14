@@ -61,8 +61,8 @@
   ],
   "summary": {
     "sourceFiles": 56,
-    "declarations": 2727,
-    "uniqueCssVariables": 1321,
+    "declarations": 2731,
+    "uniqueCssVariables": 1322,
     "publicCssVariables": 214
   },
   "publicTier": {
@@ -9261,11 +9261,11 @@
       "type": "dimension",
       "value": "1.5rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09b-web-in-ios",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is( [data-a63-input='pointer'], [data-input='pointer'], [data-a63-input='keyboard'], [data-input='keyboard'] )"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-min-size",
@@ -9273,11 +9273,11 @@
       "type": "dimension",
       "value": "2rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/07-is-data-a63-input-touch-data-input-touch",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09-is-data-a63-design-language-ios-data-design-lang",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-input='touch'], [data-input='touch'])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-min-size",
@@ -9297,12 +9297,11 @@
       "type": "dimension",
       "value": "2rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/06-media-pointer-coarse-root",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":root",
-      "conditions": ["@media (pointer: coarse)"]
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-min-size-lg",
@@ -9310,12 +9309,12 @@
       "type": "dimension",
       "value": "var(--a63-control-min-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09b-web-in-ios",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
-      "scope": ":is( [data-a63-input='pointer'], [data-input='pointer'], [data-a63-input='keyboard'], [data-input='keyboard'] )"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-min-size-lg",
@@ -9323,12 +9322,12 @@
       "type": "dimension",
       "value": "var(--a63-control-min-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/07-is-data-a63-input-touch-data-input-touch",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09-is-data-a63-design-language-ios-data-design-lang",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
-      "scope": ":is([data-a63-input='touch'], [data-input='touch'])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-min-size-lg",
@@ -9349,13 +9348,12 @@
       "type": "dimension",
       "value": "var(--a63-control-min-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/06-media-pointer-coarse-root",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
-      "scope": ":root",
-      "conditions": ["@media (pointer: coarse)"]
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-min-size-xl",
@@ -9363,12 +9361,12 @@
       "type": "dimension",
       "value": "var(--a63-control-min-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09b-web-in-ios",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
-      "scope": ":is( [data-a63-input='pointer'], [data-input='pointer'], [data-a63-input='keyboard'], [data-input='keyboard'] )"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-control-min-size-xl",
@@ -9376,12 +9374,12 @@
       "type": "dimension",
       "value": "var(--a63-control-min-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/07-is-data-a63-input-touch-data-input-touch",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09-is-data-a63-design-language-ios-data-design-lang",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
-      "scope": ":is([data-a63-input='touch'], [data-input='touch'])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-control-min-size-xl",
@@ -9402,13 +9400,12 @@
       "type": "dimension",
       "value": "var(--a63-control-min-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/06-media-pointer-coarse-root",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
-      "scope": ":root",
-      "conditions": ["@media (pointer: coarse)"]
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
       "name": "a63-control-min-target",
@@ -13226,12 +13223,12 @@
       "type": "dimension",
       "value": "var(--a63-control-min-size)",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09b-web-in-ios",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
-      "scope": ":is( [data-a63-input='pointer'], [data-input='pointer'], [data-a63-input='keyboard'], [data-input='keyboard'] )"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']) :where([data-a63-design-language='web'], [data-design-language='web'])"
     },
     {
       "name": "a63-row-min-size",
@@ -13239,11 +13236,11 @@
       "type": "dimension",
       "value": "2.75rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",
-      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/07-is-data-a63-input-touch-data-input-touch",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/09-is-data-a63-design-language-ios-data-design-lang",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": ":is([data-a63-input='touch'], [data-input='touch'])"
+      "scope": ":is([data-a63-design-language='ios'], [data-design-language='ios']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :where( :is([data-a63-density], [data-density]):not( :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']), :is([data-a63-design-language='ios'], [data-design-language='ios']) :is([data-a63-design-language='web'], [data-design-language='web']) * ) )"
     },
     {
       "name": "a63-row-min-size",
@@ -13261,6 +13258,54 @@
     {
       "name": "a63-row-min-size",
       "cssVar": "--a63-row-min-size",
+      "type": "dimension",
+      "value": "2.75rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
+    },
+    {
+      "name": "a63-row-min-target",
+      "cssVar": "--a63-row-min-target",
+      "type": "dimension",
+      "value": "1.5rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/08-is-data-a63-input-pointer-data-input-pointer-dat",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":is( [data-a63-input='pointer'], [data-input='pointer'], [data-a63-input='keyboard'], [data-input='keyboard'] )"
+    },
+    {
+      "name": "a63-row-min-target",
+      "cssVar": "--a63-row-min-target",
+      "type": "dimension",
+      "value": "2.75rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/07-is-data-a63-input-touch-data-input-touch",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":is([data-a63-input='touch'], [data-input='touch'])"
+    },
+    {
+      "name": "a63-row-min-target",
+      "cssVar": "--a63-row-min-target",
+      "type": "dimension",
+      "value": "1.5rem",
+      "sourceFile": "packages/styles/src/contracts/environment.css",
+      "source": "packages/styles/src/contracts/environment.resolver.json#/sets/01-root",
+      "layer": "contract",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-row-min-target",
+      "cssVar": "--a63-row-min-target",
       "type": "dimension",
       "value": "2.75rem",
       "sourceFile": "packages/styles/src/contracts/environment.css",

@@ -356,9 +356,9 @@
   --badge-fg: var(--a63-category-neutral-subtle-foreground);
 }
 
-/* Interactive: a margin grows the space around the chip to the minimum target, without growing the chip. */
+/* Interactive: a margin grows the space around the chip to the rendered floor, without growing the chip; a touch screen adds the hit area (badge.native.css). */
 .a63-Badge:is(button, a) {
-  margin: max(0px, calc((var(--a63-control-min-target) - var(--badge-height)) / 2));
+  margin: max(0px, calc((var(--a63-control-min-size) - var(--badge-height)) / 2));
 }
 
 /* Focus: the control focus ring as an outline. */

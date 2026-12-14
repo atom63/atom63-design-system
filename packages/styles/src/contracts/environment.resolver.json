@@ -35,7 +35,7 @@
                       "value": 1.5,
                       "unit": "rem"
                     },
-                    "$description": "Two different numbers, deliberately separate:\n   - min-size   = RENDERED geometry floor. WCAG 2.5.8 pointer minimum (24px).\n                  Touch raises it only to 32px — the smallest rendered control\n                  observed in shipping iOS apps (measured 30.6–31.5pt across two\n                  apps). Apple's Accessibility page publishes an iOS\nminimum control size* of 28x28pt, so a 32pt rendered floor\n                  sits above the documented minimum and below the 44pt default.\n                  https://developer.apple.com/design/human-interface-guidelines/accessibility\n   - min-target = INTERACTION floor. Touch raises it to 44px per Apple HIG.\n   Recipes must floor their height ramp with min-size and expand the touch\n   region with min-target. Flooring rendered height with min-target is what\n   collapses the xs/sm/md ramp to a single 44px rung on every phone.\n   See docs/design-system/web-ios-token-parity.md."
+                    "$description": "Two numbers, deliberately separate (decision 2026-12-14: visual size follows the design language,\n   input only adds hit area):\n   - min-size   = RENDERED geometry floor, set by the design language: 24px on the web (WCAG 2.5.8),\n                  32px in the iOS language and on the phone form factor, whatever the pointer.\n   - min-target = INTERACTION floor, set by the input: 44px on touch (Apple HIG). Recipes realise it\n                  as an invisible hit area (a ::before/::after or a cancelled bleed), never as height.\n   Flooring rendered height with min-target collapses the size ramp on every phone.\n   See docs/design-system/web-ios-token-parity.md."
                   },
                   "lg": {
                     "$type": "dimension",
@@ -66,7 +66,12 @@
                 "size": {
                   "$type": "dimension",
                   "$value": "{a63.control.min.size}",
-                  "$description": "Rendered floor for a full-width ROW (a list/panel row whose whole width is\n   the target), as opposed to a compact control sitting inside one. A row\n   cannot borrow the pseudo-element trick: rows live in clipping containers\n   (rounded panels, scroll areas) that cut an overhanging pseudo off, so the\n   row's own height has to BE the target. 44px on touch — Apple's HIG default,\n   and our own measurement of shipping iOS apps put primary rows and\n   full-width controls at 42.4-44.1pt (docs/design-system/web-ios-token-parity.md).\n   Equal to min-size on fine pointers, so desktop is unchanged."
+                  "$description": "Rendered floor for a full-width ROW (menu, select, list, sidebar row), set by the design\n   language: equal to min-size on the web, 44px in the iOS language and on the phone form factor\n   (Apple HIG; shipping iOS rows measure 42.4-44.1pt, docs/design-system/web-ios-token-parity.md).\n   Touch does not change it: a row's touch target is --a63-row-min-target, reached by extending\n   its hit area into the gap between rows."
+                },
+                "target": {
+                  "$type": "dimension",
+                  "$value": { "value": 1.5, "unit": "rem" },
+                  "$description": "INTERACTION floor for a row: the tap pitch a row's hit area should reach. The pointer minimum on\n   a fine pointer; 44px on touch. Read it as max(--a63-row-min-size, --a63-row-min-target): a row\n   is never smaller than its rendered floor. Recipes reach it by extending a row's hit area\n   across the gap to the next row, never past the first or last row (a clipping list cuts it off)."
                 }
               }
             },
@@ -171,23 +176,6 @@
           "a63": {
             "control": {
               "min": {
-                "size": {
-                  "$root": {
-                    "$type": "dimension",
-                    "$value": {
-                      "value": 2,
-                      "unit": "rem"
-                    }
-                  },
-                  "lg": {
-                    "$type": "dimension",
-                    "$value": "{a63.control.min.size}"
-                  },
-                  "xl": {
-                    "$type": "dimension",
-                    "$value": "{a63.control.min.size}"
-                  }
-                },
                 "target": {
                   "$root": {
                     "$type": "dimension",
@@ -215,7 +203,7 @@
             },
             "row": {
               "min": {
-                "size": {
+                "target": {
                   "$type": "dimension",
                   "$value": {
                     "value": 2.75,
@@ -240,23 +228,6 @@
           "a63": {
             "control": {
               "min": {
-                "size": {
-                  "$root": {
-                    "$type": "dimension",
-                    "$value": {
-                      "value": 2,
-                      "unit": "rem"
-                    }
-                  },
-                  "lg": {
-                    "$type": "dimension",
-                    "$value": "{a63.control.min.size}"
-                  },
-                  "xl": {
-                    "$type": "dimension",
-                    "$value": "{a63.control.min.size}"
-                  }
-                },
                 "target": {
                   "$root": {
                     "$type": "dimension",
@@ -284,7 +255,7 @@
             },
             "row": {
               "min": {
-                "size": {
+                "target": {
                   "$type": "dimension",
                   "$value": {
                     "value": 2.75,
@@ -308,23 +279,6 @@
           "a63": {
             "control": {
               "min": {
-                "size": {
-                  "$root": {
-                    "$type": "dimension",
-                    "$value": {
-                      "value": 1.5,
-                      "unit": "rem"
-                    }
-                  },
-                  "lg": {
-                    "$type": "dimension",
-                    "$value": "{a63.control.min.size}"
-                  },
-                  "xl": {
-                    "$type": "dimension",
-                    "$value": "{a63.control.min.size}"
-                  }
-                },
                 "target": {
                   "$root": {
                     "$type": "dimension",
@@ -346,9 +300,9 @@
             },
             "row": {
               "min": {
-                "size": {
+                "target": {
                   "$type": "dimension",
-                  "$value": "{a63.control.min.size}"
+                  "$value": { "value": 1.5, "unit": "rem" }
                 }
               }
             }
@@ -405,6 +359,13 @@
         {
           "a63": {
             "control": {
+              "min": {
+                "size": {
+                  "$root": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
+                  "lg": { "$type": "dimension", "$value": "{a63.control.min.size}" },
+                  "xl": { "$type": "dimension", "$value": "{a63.control.min.size}" }
+                }
+              },
               "height": {
                 "xs": {
                   "$type": "dimension",
@@ -558,6 +519,9 @@
               }
             },
             "row": {
+              "min": {
+                "size": { "$type": "dimension", "$value": { "value": 2.75, "unit": "rem" } }
+              },
               "padding": {
                 "block": {
                   "xs": {
@@ -1274,6 +1238,13 @@
         {
           "a63": {
             "control": {
+              "min": {
+                "size": {
+                  "$root": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
+                  "lg": { "$type": "dimension", "$value": "{a63.control.min.size}" },
+                  "xl": { "$type": "dimension", "$value": "{a63.control.min.size}" }
+                }
+              },
               "height": {
                 "xs": {
                   "$type": "dimension",
@@ -1412,6 +1383,9 @@
               }
             },
             "row": {
+              "min": {
+                "size": { "$type": "dimension", "$value": { "value": 2.75, "unit": "rem" } }
+              },
               "padding": {
                 "block": {
                   "xs": {
