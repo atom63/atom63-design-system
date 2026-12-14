@@ -19,10 +19,14 @@ The surfaces ship their own stylesheet (`.a63-Inform*` classes on `--a63-*` toke
 Tailwind.
 
 - `@atom63/inform` — message types, `defineInformRegistry`, the arbiter, and the dismissal stores. No React.
-- `@atom63/inform/react` — `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`.
+- `@atom63/inform/react` — `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`, `useAppUpdate`.
 - `@atom63/inform/surfaces` — `InformBanner`, `InformDialog`, `InformCornerFlyout`, `InformSpotlight`,
   `InformFlyoutStack` and the icon, media and dismiss slots. Controlled components, usable without
   the runtime.
+- `@atom63/inform/updates` — the new-version watcher: `watchForUpdates`, `fetchLiveBuildId` and
+  `installStaleChunkReload`. No React. `useAppUpdate` in `@atom63/inform/react` shows its toast.
+- `@atom63/inform/vite` — `buildManifest()`, the Vite plugin that stamps each build with an id and
+  writes `/build-manifest.json`.
 
 See the design system's [Inform pattern page](https://system.atom63.io/docs/inform) for
 the message model, the arbiter and when to use each surface.

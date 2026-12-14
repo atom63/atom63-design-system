@@ -59,6 +59,8 @@ const packages = {
     inform: 'dist/index.d.ts',
     'inform.react': 'dist/react/index.d.ts',
     'inform.surfaces': 'dist/surfaces/index.d.ts',
+    'inform.updates': 'dist/updates/index.d.ts',
+    'inform.vite': 'dist/vite/index.d.ts',
   },
   'packages/agent': {
     agent: 'dist/index.d.ts',
