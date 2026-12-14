@@ -66,8 +66,10 @@ The package ships its own stylesheet and needs no Tailwind. Every color, space, 
 | Entry point | Contents |
 |-------------|----------|
 | `@atom63/inform` | Message types, `defineInformRegistry`, `resolveInform`, `createInformStore` and the dismissal stores. No React. |
-| `@atom63/inform/react` | `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`. |
+| `@atom63/inform/react` | `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`, `useAppUpdate`. |
 | `@atom63/inform/surfaces` | The four surfaces, `InformFlyoutStack`, and the icon, media and dismiss slots. Controlled, usable without the runtime. |
+| `@atom63/inform/updates` | `watchForUpdates`, `fetchLiveBuildId` and `installStaleChunkReload`: the new-version watcher. No React. |
+| `@atom63/inform/vite` | `buildManifest`, the Vite plugin that stamps each build with an id. |
 
 ## The message model
 
@@ -208,3 +210,38 @@ A spotlight whose anchor is missing or has no size is skipped, never drawn over 
 | Feedback about an action the visitor just took | Not inform: use the `toaster` |
 
 Severity must be carried by the words, not only the color or the icon: the icons are decorative and hidden from assistive technology.
+
+## Deploy updates
+
+A tab stays open across deploys. Tell its reader when a newer version is live, and let them choose when to refresh: never reload a page someone is reading without their consent.
+
+`buildManifest()` stamps each build with an id: the commit on Vercel or GitHub, so redeploying one commit does not prompt anyone, and the build time elsewhere. It defines `import.meta.env.A63_BUILD_ID` for the client and writes `/build-manifest.json`; serve that file with `Cache-Control: max-age=0, must-revalidate`.
+
+```ts
+// vite.config.ts
+import { buildManifest } from '@atom63/inform/vite'
+
+export default defineConfig({ plugins: [react(), buildManifest()] })
+```
+
+`useAppUpdate` checks shortly after load, every five minutes while the tab is visible and again when the tab is shown, and shows one toast with a Refresh action that stays until the reader refreshes or dismisses it. A failed or malformed check never counts as an update. Pass `title`, `description` and `actionLabel` to change the words, or `onUpdate` to present it your own way.
+
+```tsx
+import { useAppUpdate } from '@atom63/inform/react'
+import { installStaleChunkReload } from '@atom63/inform/updates'
+
+installStaleChunkReload()
+
+function App() {
+  useAppUpdate({ buildId: import.meta.env.A63_BUILD_ID, enabled: import.meta.env.PROD })
+  // …
+}
+```
+
+`installStaleChunkReload()` covers the one case where reloading without asking is right: a tab opened before a deploy asks for a lazy chunk the new deploy no longer has, and Vite reports `vite:preloadError`. It reloads once, then waits ten seconds before it would again, so a chunk that is really broken reaches the error page instead of looping.
+
+| Situation | What to do |
+|-----------|------------|
+| A newer deploy is live | The `useAppUpdate` toast; the reader refreshes when ready |
+| A lazy chunk of the old deploy is gone | `installStaleChunkReload` reloads once |
+| An app with its own boot or prefetch presentation | `watchForUpdates` with your own `onUpdate` |
