@@ -52,3 +52,13 @@
     @apply bg-background text-foreground font-sans;
   }
 }
+
+/* A centered story is a flex item of the body, and a flex item will not shrink
+   below its content's min-content width. Give it the viewport's width the way a
+   product's layout gives a component the width of its column, so a story that
+   fits a phone is measured at a phone's width (runtime craft rule
+   horizontal-overflow). */
+.sb-main-centered #storybook-root {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}

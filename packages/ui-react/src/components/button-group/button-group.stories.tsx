@@ -87,6 +87,7 @@ export const Themes: Story = {
                 borderRadius: '0.75rem',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}
@@ -128,19 +129,29 @@ export const Themes: Story = {
    the same --a63-control-height ramp x density, so their heights line up. */
 export const WithInput: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        gap: 16,
+        width: 480,
+        maxWidth: '100%',
+      }}
+    >
       {(['md', 'sm', 'lg'] as const).map(size => (
         <div key={size} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 56 }}>
+          <span
+            style={{ fontSize: 12, color: 'var(--a63-text-secondary)', flexShrink: 0, width: 24 }}
+          >
             {size}
           </span>
           <Input
             aria-label="Example text field"
             placeholder="Search…"
             size={size}
-            style={{ width: 180 }}
+            style={{ flex: '1 1 0', minWidth: 0 }}
           />
-          <ButtonGroup size={size}>
+          <ButtonGroup size={size} style={{ flexShrink: 0 }}>
             <Button variant="secondary">Cut</Button>
             <Button variant="secondary">Copy</Button>
             <Button variant="secondary">Paste</Button>
@@ -182,6 +193,7 @@ export const Endpoints: Story = {
               borderRadius: 'var(--radius-lg)',
               color: 'var(--a63-text-primary)',
               display: 'flex',
+              flexWrap: 'wrap',
               gap: 12,
               padding: '0.75rem',
             }}
