@@ -192,6 +192,8 @@ try {
             motion: config.motion,
             ui: config.ui,
             fps: config.fps,
+            slowmo: config.slowmo,
+            cursorLabel: config.cursorLabel,
             maxStall: config.maxStall,
           },
           deviceScaleFactor: quality.deviceScaleFactor,
@@ -229,12 +231,14 @@ try {
     page.on('pageerror', error => errors.push(error.message))
     const started = Date.now()
     try {
-      await Director.prepare(page, config.motion)
+      await Director.prepare(page, config.motion, config.cursorLabel)
       await scene.setup(page, server.url)
       const director = new Director(page, join(workRoot, scene.id), {
         motion: config.motion,
         ui: config.ui,
         fps: config.fps,
+        slowmo: config.slowmo,
+        cursorLabel: config.cursorLabel,
         maxStall: config.maxStall,
         cursor: scene.cursor,
         captions: { place: captionPlace, theme: captionTheme },

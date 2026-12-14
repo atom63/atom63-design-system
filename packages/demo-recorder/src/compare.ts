@@ -348,7 +348,7 @@ export async function recordComparison(
     })
     try {
       const page = await context.newPage()
-      await Director.prepare(page, options.director?.motion)
+      await Director.prepare(page, options.director?.motion, options.director?.cursorLabel)
       await side.setup(page, options.baseUrl)
       const director = new Director(page, join(options.workDir, `side-${index}`), {
         ...options.director,
@@ -403,7 +403,7 @@ export async function recordComparison(
     : []
 
   // 4. Composite: each clip padded with its own first and last frame, cut to its rounded box, laid on the stage.
-  const fps = options.director?.fps ?? 30
+  const fps = options.director?.fps ?? 60
   const bg = `0x${theme.bg.slice(1)}`
   const len = total.toFixed(3)
   const chains: string[] = ['[3:v]split[mask0][mask1]']

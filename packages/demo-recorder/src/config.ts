@@ -51,8 +51,12 @@ export interface DemoConfig {
   outDir?: string
   /** Scratch folder for frames. Default `node_modules/.cache/demo-recorder`. */
   workDir?: string
-  /** Output frame rate. Default 30. */
+  /** Output frame rate. Default 60. */
   fps?: number
+  /** How many times slower than real time the page plays while filming. Default 4; 1 films in real time. */
+  slowmo?: number
+  /** The name tag beside the cursor, or `false` for the bare arrow. Default `'YZ'`. */
+  cursorLabel?: string | false
   /** Longest a page stall outside `hold()` lasts in the video, in seconds. Default 0.12. */
   maxStall?: number
   /** Files that `verifyMotion` scans for per-call camera timing. Default: none (pass your scene files). */
