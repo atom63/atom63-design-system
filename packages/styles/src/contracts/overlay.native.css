@@ -6,6 +6,6 @@
 
 :root {
   --a63-overlay-highlight: none;
-  --a63-overlay-backdrop: none;
+  --a63-overlay-backdrop: var(--a63-panel-backdrop);
   --a63-overlay-texture-blend: normal;
 }

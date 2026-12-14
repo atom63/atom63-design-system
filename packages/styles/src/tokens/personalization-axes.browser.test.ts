@@ -308,3 +308,139 @@ describe('input axis', () => {
     expect(cssVar('--a63-control-min-target')).toBe('1.5rem')
   })
 })
+
+describe('panel axis', () => {
+  /** A token's colour and backdrop as a real element paints them. */
+  const paint = (scope: HTMLElement = document.body) => {
+    const probe = document.createElement('div')
+    probe.style.backgroundColor = 'var(--a63-surface-panel)'
+    probe.style.color = 'var(--a63-surface-overlay)'
+    probe.style.backdropFilter = 'var(--a63-surface-backdrop)'
+    probe.style.outlineColor = 'var(--a63-surface-page)'
+    scope.appendChild(probe)
+    const style = getComputedStyle(probe)
+    const result = {
+      panel: style.backgroundColor,
+      overlay: style.color,
+      page: style.outlineColor,
+      backdrop: style.backdropFilter,
+    }
+    probe.remove()
+    return result
+  }
+  const alphaOf = (color: string) => {
+    const match = color.match(/\/\s*([\d.]+)\)$/) ?? color.match(/rgba\([^)]*,\s*([\d.]+)\)$/)
+    return match ? Number(match[1]) : 1
+  }
+
+  it('keeps the panel and overlay fills opaque with no backdrop by default', () => {
+    const { panel, overlay, backdrop } = paint()
+    expect(alphaOf(panel)).toBe(1)
+    expect(alphaOf(overlay)).toBe(1)
+    expect(backdrop).toBe('none')
+  })
+
+  it('makes the panel and overlay fills 80% opaque and blurs behind them when translucent', () => {
+    const solid = paint()
+    root().setAttribute('data-a63-panel', 'translucent')
+    const translucent = paint()
+    expect(alphaOf(translucent.panel)).toBeCloseTo(0.8, 2)
+    expect(alphaOf(translucent.overlay)).toBeCloseTo(0.8, 2)
+    expect(translucent.backdrop).toContain('blur(40px)')
+    // The page fill is not a panel and stays as it was.
+    expect(translucent.page).toBe(solid.page)
+  })
+
+  it('lets a nested scope switch back to solid and a nested theme scope follow the axis', () => {
+    root().setAttribute('data-a63-panel', 'translucent')
+    const solid = document.createElement('div')
+    solid.setAttribute('data-a63-panel', 'solid')
+    const theme = document.createElement('div')
+    theme.setAttribute('data-a63-theme', 'modern')
+    document.body.append(solid, theme)
+    expect(alphaOf(paint(solid).panel)).toBe(1)
+    expect(paint(solid).backdrop).toBe('none')
+    expect(alphaOf(paint(theme).panel)).toBeCloseTo(0.8, 2)
+    expect(paint(theme).backdrop).toContain('blur(40px)')
+    solid.remove()
+    theme.remove()
+  })
+
+  it('leaves a theme with its own material alone', () => {
+    root().setAttribute('data-a63-theme', 'aqua')
+    const solid = paint()
+    root().setAttribute('data-a63-panel', 'translucent')
+    const translucent = paint()
+    expect(translucent.panel).toBe(solid.panel)
+    expect(translucent.backdrop).toBe(solid.backdrop)
+    const nested = document.createElement('div')
+    nested.setAttribute('data-a63-panel', 'translucent')
+    document.body.append(nested)
+    expect(paint(nested).panel).toBe(solid.panel)
+    nested.remove()
+  })
+})
+
+describe('panel axis: text on a translucent panel', () => {
+  /** A colour painted over another on a 1px canvas, read back as sRGB 0-255. */
+  const composite = (...layers: string[]) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 1
+    const context = canvas.getContext('2d', { colorSpace: 'srgb' })!
+    for (const layer of layers) {
+      context.fillStyle = layer
+      context.fillRect(0, 0, 1, 1)
+    }
+    return [...context.getImageData(0, 0, 1, 1).data.slice(0, 3)]
+  }
+  const luminance = (rgb: number[]) => {
+    const [r, g, b] = rgb.map(c => {
+      const s = c / 255
+      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+  }
+  const ratio = (a: number[], b: number[]) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (hi! + 0.05) / (lo! + 0.05)
+  }
+  const resolve = (name: string) => {
+    const probe = document.createElement('div')
+    probe.style.color = `var(${name})`
+    document.body.appendChild(probe)
+    const value = getComputedStyle(probe).color
+    probe.remove()
+    return value
+  }
+
+  it('keeps every text role at 4.5:1 on a translucent panel and overlay over the page', () => {
+    const failures: string[] = []
+    for (const theme of ['modern', 'retro'])
+      for (const mode of ['light', 'dark'])
+        for (const tint of [0, 50, 100]) {
+          const el = root()
+          el.setAttribute('data-a63-theme', theme)
+          el.setAttribute('data-a63-mode', mode)
+          el.classList.toggle('dark', mode === 'dark')
+          el.style.setProperty('--a63-surface-tint', `${tint}%`)
+          el.setAttribute('data-a63-panel', 'translucent')
+          const page = resolve('--a63-surface-page')
+          for (const fill of ['--a63-surface-panel', '--a63-surface-overlay']) {
+            const ground = composite(page, resolve(fill))
+            for (const text of [
+              '--a63-text-primary',
+              '--a63-text-secondary',
+              '--a63-text-tertiary',
+            ]) {
+              const value = ratio(composite(page, resolve(fill), resolve(text)), ground)
+              if (value < 4.5)
+                failures.push(
+                  `${theme}/${mode} tint ${tint}%: ${text} on ${fill} ${value.toFixed(2)}`
+                )
+            }
+          }
+          resetRoot()
+        }
+    expect(failures).toEqual([])
+  })
+})

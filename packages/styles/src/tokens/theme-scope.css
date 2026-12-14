@@ -133,7 +133,7 @@
     --a63-menu-popup-background: initial;
     --a63-menu-popup-gloss: initial;
     --a63-message-incoming-foreground: initial;
-    --a63-overlay-backdrop: none;
+    --a63-overlay-backdrop: var(--a63-panel-backdrop);
     --a63-overlay-border-style: solid;
     --a63-overlay-border-width: 1px;
     --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
@@ -164,7 +164,7 @@
     --a63-segment-track-shadow: initial;
     --a63-selected-foreground: var(--a63-text-primary);
     --a63-selection-track-off: initial;
-    --a63-surface-backdrop: none;
+    --a63-surface-backdrop: var(--a63-panel-backdrop);
     --a63-surface-border-style: solid;
     --a63-surface-border-width: 1px;
     --a63-surface-control-hover: var(
@@ -214,16 +214,16 @@
         --a63-if-light,
         color-mix(
           in oklab,
-          var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-50) var(--a63-surface-tint)
+          var(--surface-light-1) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       )
       var(
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-2) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-900) var(--a63-surface-tint)
+          var(--surface-dark-2) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
     --a63-surface-raised-shadow:
@@ -332,7 +332,7 @@
   }
 
   /* source: src/tokens/theme-scope.resolver.json#/sets/color-scope */
-  :where([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode]) {
+  :where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]) {
     --a63-action-control-shadow: var(--a63-control-shadow);
     --a63-action-control-shadow-active: var(--a63-control-shadow-active);
     --a63-action-control-shadow-flat: var(--a63-control-shadow-flat);
@@ -398,6 +398,7 @@
       var(--a63-brand-700) var(--a63-gradient-brand-fade-dark-zone),
       var(--a63-surface-page)
     );
+    --a63-overlay-backdrop: var(--a63-panel-backdrop);
     --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
     --a63-overlay-shadow:
       0 8px 24px -6px color-mix(in oklch, black 22%, transparent),
@@ -428,7 +429,7 @@
       from var(--a63-status-warning) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
     );
     --a63-status-warning-subtle: color-mix(in oklab, var(--a63-status-warning) 14%, transparent);
-    --a63-surface-backdrop: none;
+    --a63-surface-backdrop: var(--a63-panel-backdrop);
     --a63-surface-texture-image: none;
     --a63-toggle-on-background: var(--a63-action-neutral);
     --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
@@ -439,6 +440,7 @@
     --a63-weather-foreground: white;
     --a63-weather-muted-foreground: rgb(255 255 255 / 0.7);
     --a63-weather-text-shadow: none;
+    --a63-widget-backdrop: var(--a63-overlay-backdrop);
     --a63-widget-background-color: color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent);
     --a63-widget-background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
     --a63-widget-border-color: var(--a63-border-subtle);

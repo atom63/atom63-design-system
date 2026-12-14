@@ -30,6 +30,7 @@ function makeController(
     setSurfaceTint: vi.fn(),
     setTypeScale: vi.fn(),
     setRadius: vi.fn(),
+    setPanel: vi.fn(),
     setFont: vi.fn(),
     setOs: vi.fn(),
     setIconTheme: vi.fn(),

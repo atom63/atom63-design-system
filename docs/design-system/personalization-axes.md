@@ -28,6 +28,7 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 | Surface tint | `--a63-surface-tint` (scalar) | **0%** … 100% | appearance | ✅ |
 | Type scale | `data-a63-type-scale` | compact, **normal**, comfortable, large | appearance | ✅ |
 | Radius | `data-a63-radius` | none, subtle, **default**, round | appearance | ✅ |
+| Panel | `data-a63-panel` | **solid**, translucent | appearance | ✅ |
 | Font | `data-a63-font` | **sans**, serif, mono, pixel | appearance | ✅ |
 | OS | `data-a63-os` | **macos**, windows | system | ✅ |
 | Icon theme | `data-a63-icon-theme` | **realistic**, color, neutral, primary | system | ✅ |
@@ -100,6 +101,12 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 - ✅ `--radius-multiplier` via `tokens/radius.css`
 - ✅ nested scopes — every token built on the multiplier (the `--radius-*` ramp, `--a63-control-radius` and the slots that read it) is declared again on `[data-a63-radius]`, so a nested scope recomputes its corners; themes that set the control radius restate it there
 
+**Panel** — *solid or translucent panel and overlay fills.*
+- ✅ `--a63-surface-opacity` via `tokens/panel.css`: 1 when solid, 0.8 when translucent. It scales both stops of the `--a63-surface-panel` and `--a63-surface-overlay` mixes, so cards, menus, popovers and dialogs let what is behind them show through
+- ✅ backdrop via `tokens/panel.native.css`: `--a63-panel-backdrop` blurs and saturates what shows through a translucent fill (none when solid); `--a63-surface-backdrop` and `--a63-overlay-backdrop` read it by default
+- ✅ nested scopes — `[data-a63-panel]` is a colour scope, so a nested scope recomputes its fills
+- A theme with its own surface material (aqua, terminal) declares its fills and backdrops in the theme layer and keeps them on either value: the axis changes the default material, not a theme's
+
 **Font** — *UI type personality.*
 - ✅ font family mapping via `tokens/font.css`
 
@@ -113,7 +120,8 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 ## Principles
 
 - **Orthogonal ownership.** No two axes own the same token group. Design language
-  owns sizing/feedback; theme owns material skin; radius / type scale / font are
+  owns sizing/feedback; theme owns material skin; panel owns only the default
+  fill opacity a theme without its own material uses; radius / type scale / font are
   their own axes; brand owns the primary ramp; mode owns luminance; OS owns chrome
   structure.
 - **Inherit, don't reset.** `UIProvider` only stamps the attributes for

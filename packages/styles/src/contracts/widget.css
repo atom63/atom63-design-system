@@ -111,7 +111,8 @@
 
   /* source: src/contracts/widget.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
-  [data-a63-surface] {
+  [data-a63-surface],
+  [data-a63-panel] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
     --a63-widget-media-shadow: var(
         --a63-if-light,

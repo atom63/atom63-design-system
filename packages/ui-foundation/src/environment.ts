@@ -6,7 +6,7 @@ import { personalizationAxes } from './axes'
  *
  * UIProvider stamps a subset of axes (designLanguage, mode, theme, brand, input,
  * density, surface). The remaining runtime axes (surfaceTint, typeScale, radius,
- * font, os, iconTheme) are stamped by PersonalizationController /
+ * panel, font, os, iconTheme) are stamped by PersonalizationController /
  * applyPersonalization — see personalizationAxes.*.runtime.
  */
 
@@ -19,6 +19,7 @@ export const brands = personalizationAxes.brand.values
 export const surfaces = personalizationAxes.surface.values
 export const typeScales = personalizationAxes.typeScale.values
 export const radii = personalizationAxes.radius.values
+export const panels = personalizationAxes.panel.values
 export const fonts = personalizationAxes.font.values
 export const osSystems = personalizationAxes.os.values
 export const iconThemes = personalizationAxes.iconTheme.values
@@ -32,6 +33,7 @@ export type Brand = (typeof brands)[number]
 export type Surface = (typeof surfaces)[number]
 export type TypeScale = (typeof typeScales)[number]
 export type RadiusScale = (typeof radii)[number]
+export type PanelMaterial = (typeof panels)[number]
 export type FontFamily = (typeof fonts)[number]
 export type OsSystem = (typeof osSystems)[number]
 export type IconTheme = (typeof iconThemes)[number]

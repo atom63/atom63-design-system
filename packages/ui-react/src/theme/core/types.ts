@@ -12,6 +12,7 @@ export type BrandId = 'auto' | 'blue' | 'orange' | 'green' | 'pink' | 'violet' |
 export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand'
 export type TypeScale = 'compact' | 'normal' | 'comfortable' | 'large'
 export type RadiusScale = 'none' | 'subtle' | 'default' | 'round'
+export type PanelMaterial = 'solid' | 'translucent'
 export type FontFamily = 'sans' | 'serif' | 'mono' | 'pixel'
 export type OsSystem = 'macos' | 'windows'
 export type IconTheme = 'realistic' | 'color' | 'neutral' | 'primary'
@@ -25,6 +26,8 @@ export interface PersonalizationState {
   surfaceTint: number
   typeScale: TypeScale
   radius: RadiusScale
+  /** Panel and overlay fills: solid (the default when left out) or translucent. */
+  panel?: PanelMaterial
   font: FontFamily
   os: OsSystem
   iconTheme: IconTheme
@@ -48,6 +51,8 @@ export interface PersonalizationController {
   setSurfaceTint: (surfaceTint: number) => void
   setTypeScale: (typeScale: TypeScale) => void
   setRadius: (radius: RadiusScale) => void
+  /** Optional, so a controller written before the panel axis still type-checks; the appearance panel shows the Panels section only when it is there. */
+  setPanel?: (panel: PanelMaterial) => void
   setFont: (font: FontFamily) => void
   setOs: (os: OsSystem) => void
   setIconTheme: (iconTheme: IconTheme) => void

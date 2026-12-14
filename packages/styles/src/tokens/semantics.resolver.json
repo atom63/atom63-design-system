@@ -13,6 +13,11 @@
                 "$extensions": {
                   "io.atom63.derive": { "dim": [0, "%"] }
                 }
+              },
+              "opacity": {
+                "$type": "number",
+                "$value": 1,
+                "$description": "Panel opacity: how much of the panel and overlay fills is opaque, 1 for solid. The panel axis sets it ([data-a63-panel='translucent'] lowers it and blurs what shows through). It scales both stops of the fill mix, so below 1 the rest of the fill is transparent."
               }
             },
             "status": {
@@ -805,14 +810,28 @@
                             "color": { "ref": "surface.light.1" },
                             "weight": {
                               "calc": {
-                                "op": "-",
-                                "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
                               }
                             }
                           },
                           {
                             "color": { "ref": "a63.brand.50" },
-                            "weight": { "ref": "a63.surface.tint" }
+                            "weight": {
+                              "calc": {
+                                "op": "*",
+                                "args": [
+                                  { "ref": "a63.surface.tint" },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
+                              }
+                            }
                           }
                         ]
                       }
@@ -831,14 +850,28 @@
                             "color": { "ref": "surface.light.1" },
                             "weight": {
                               "calc": {
-                                "op": "-",
-                                "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
                               }
                             }
                           },
                           {
                             "color": { "ref": "a63.brand.50" },
-                            "weight": { "ref": "a63.surface.tint" }
+                            "weight": {
+                              "calc": {
+                                "op": "*",
+                                "args": [
+                                  { "ref": "a63.surface.tint" },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
+                              }
+                            }
                           }
                         ]
                       }
@@ -2114,14 +2147,28 @@
                             "color": { "ref": "surface.dark.2" },
                             "weight": {
                               "calc": {
-                                "op": "-",
-                                "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
                               }
                             }
                           },
                           {
                             "color": { "ref": "a63.brand.900" },
-                            "weight": { "ref": "a63.surface.tint" }
+                            "weight": {
+                              "calc": {
+                                "op": "*",
+                                "args": [
+                                  { "ref": "a63.surface.tint" },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
+                              }
+                            }
                           }
                         ]
                       }
@@ -2140,14 +2187,28 @@
                             "color": { "ref": "surface.dark.4" },
                             "weight": {
                               "calc": {
-                                "op": "-",
-                                "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
                               }
                             }
                           },
                           {
                             "color": { "ref": "a63.brand.800" },
-                            "weight": { "ref": "a63.surface.tint" }
+                            "weight": {
+                              "calc": {
+                                "op": "*",
+                                "args": [
+                                  { "ref": "a63.surface.tint" },
+                                  { "ref": "a63.surface.opacity" }
+                                ]
+                              }
+                            }
                           }
                         ]
                       }
@@ -3154,7 +3215,7 @@
         "dark": ":is(.dark, [data-a63-mode='dark'])"
       },
       "rescope": {
-        "selector": "[data-a63-brand], [data-a63-surface]",
+        "selector": "[data-a63-brand], [data-a63-surface], [data-a63-panel]",
         "light": "light",
         "dark": "dark",
         "base": "base",

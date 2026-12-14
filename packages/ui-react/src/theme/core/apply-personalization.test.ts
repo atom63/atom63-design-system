@@ -10,6 +10,7 @@ const FULL: PersonalizationState = {
   surfaceTint: 40,
   typeScale: 'comfortable',
   radius: 'round',
+  panel: 'translucent',
   font: 'mono',
   os: 'macos',
   iconTheme: 'primary',
@@ -28,6 +29,7 @@ describe('applyPersonalization', () => {
       'data-a63-surface',
       'data-a63-type-scale',
       'data-a63-radius',
+      'data-a63-panel',
       'data-a63-font',
       'data-a63-os',
       'data-a63-icon-theme',
@@ -47,6 +49,7 @@ describe('applyPersonalization', () => {
     expect(el.style.getPropertyValue('--a63-surface-tint')).toBe('40%')
     expect(el.getAttribute('data-a63-type-scale')).toBe('comfortable')
     expect(el.getAttribute('data-a63-radius')).toBe('round')
+    expect(el.getAttribute('data-a63-panel')).toBe('translucent')
     expect(el.getAttribute('data-a63-font')).toBe('mono')
     expect(el.getAttribute('data-a63-os')).toBe('macos')
     expect(el.getAttribute('data-a63-icon-theme')).toBe('primary')
@@ -58,6 +61,13 @@ describe('applyPersonalization', () => {
     // so the attr must be present (removing it would flatten modern to base).
     applyPersonalization({ ...FULL, theme: 'modern' })
     expect(el.getAttribute('data-a63-theme')).toBe('modern')
+  })
+
+  it('stamps a solid panel when the state leaves the panel out', () => {
+    const el = document.documentElement
+    const { panel: _panel, ...withoutPanel } = FULL
+    applyPersonalization(withoutPanel)
+    expect(el.getAttribute('data-a63-panel')).toBe('solid')
   })
 
   it('toggles the light/dark class + mode attr per mode', () => {
