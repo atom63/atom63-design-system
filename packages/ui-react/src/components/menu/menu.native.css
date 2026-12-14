@@ -54,15 +54,17 @@
   outline: none;
 }
 
-/* The hit area reaches halfway into the gap on each side, so neighbouring rows
-   meet and a tap between two rows still lands on one. The pseudo stays inside the
-   popup, which would clip anything further out; the row height itself is the
-   rest of the target (--a63-menu-row-min-size). */
-.a63-Menu-item::before {
+/* A row followed by another row owns the gap below it, so neighbouring hit areas
+   meet and a tap between two rows still lands on one. Only gaps between rows
+   are covered: a pseudo past the first or last row would overflow the list and
+   make a scrolling one (Autocomplete, Select) scroll by a pixel. The row height
+   itself is the rest of the target (--a63-menu-row-min-size). */
+.a63-Menu-item:has(+ .a63-Menu-item)::before {
   content: '';
   position: absolute;
-  inset-block: calc(var(--a63-menu-gap, 0.125rem) / -2);
   inset-inline: 0;
+  inset-block-start: 0;
+  inset-block-end: calc(-1 * var(--a63-menu-gap, 0.125rem));
 }
 
 .a63-Menu-item svg {

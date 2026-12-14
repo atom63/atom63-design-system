@@ -59,15 +59,17 @@
   outline: none;
 }
 
-/* The hit area reaches halfway into the gap on each side, so neighbouring rows
-   meet and a tap between two rows still lands on one. The pseudo stays inside the
-   popup, which would clip anything further out; the row height itself is the
-   rest of the target (--a63-menu-row-min-size). */
-.a63-Menu-item::before {
+/* A row followed by another row owns the gap below it, so neighbouring hit areas
+   meet and a tap between two rows still lands on one. Only gaps between rows
+   are covered: a pseudo past the first or last row would overflow the list and
+   make a scrolling one (Autocomplete, Select) scroll by a pixel. The row height
+   itself is the rest of the target (--a63-menu-row-min-size). */
+.a63-Menu-item:has(+ .a63-Menu-item)::before {
   content: '';
   position: absolute;
-  inset-block: calc(var(--a63-menu-gap, 0.125rem) / -2);
   inset-inline: 0;
+  inset-block-start: 0;
+  inset-block-end: calc(-1 * var(--a63-menu-gap, 0.125rem));
 }
 
 .a63-Menu-item svg {
@@ -154,7 +156,7 @@
     var(--a63-text-primary)
   );
   gap: var(--a63-menu-item-gap, 0.5rem);
-  /* A full-width row floors at the menu row target: 36px on touch in the web design language, where a menu keeps the web type size, 44px on touch in the iOS design language, the control minimum on fine pointers. The row's hit area reaches into the gap to its neighbours (menu.native.css). */
+  /* A full-width row floors at the menu row target: 32px on touch in the web design language, where a menu keeps the web type size, 44px on touch in the iOS design language, the control minimum on fine pointers. A row followed by another owns the gap below it as hit area (menu.native.css). */
   min-height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
     var(--a63-menu-row-min-size, var(--a63-row-min-size, var(--a63-control-min-size)))
