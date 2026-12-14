@@ -15,3 +15,5 @@ compact controls, a hit layer across the slider track, and menu rows that share 
 A SegmentedControl track scrolls only while its segments overflow it (`data-scrollable`), so its
 segments' hit areas can reach past it. The iOS design language now owns its 32px controls and 44px rows
 on every pointer.
+A ConnectedPanel now clips only sideways, so its trigger keeps its web row height on touch and reaches
+44px through the same overhanging hit area (upward only while the panel is open).
