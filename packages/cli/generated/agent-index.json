@@ -23176,7 +23176,7 @@
     },
     {
      "scope": "[data-a63-theme='terminal']",
-     "value": "none"
+     "value": "0 0 #0000"
     },
     {
      "scope": ":where([data-a63-theme])",
