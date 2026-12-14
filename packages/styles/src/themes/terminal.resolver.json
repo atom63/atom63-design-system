@@ -458,40 +458,19 @@
             "surface": {
               "shadow": {
                 "$type": "shadow",
-                "$value": "{a63.action.primary}",
+                "$value": [],
                 "$extensions": {
                   "io.atom63.derive": {
                     "shadow": {
-                      "inset": true,
                       "x": 0,
                       "y": 0,
-                      "blur": 0,
-                      "spread": {
-                        "dim": [1, "px"]
-                      },
                       "color": {
-                        "mix": {
-                          "space": "oklch",
-                          "stops": [
-                            {
-                              "color": {
-                                "ref": "a63.action.primary"
-                              },
-                              "weight": {
-                                "dim": [22, "%"]
-                              }
-                            },
-                            {
-                              "color": {
-                                "keyword": "transparent"
-                              }
-                            }
-                          ]
-                        }
+                        "hex": "#0000"
                       }
                     }
                   }
-                }
+                },
+                "$description": "Terminal surfaces draw one line, their border (one-boundary): no inner accent ring on top of it. A transparent shadow, not none, so a recipe's shadow list stays valid."
               },
               "texture": {
                 "image": {

@@ -56,9 +56,10 @@
           which turns the bevel's hard diagonal stop into a seam across the whole card.
           Win98 plastic is not glass — the face should be solid regardless. */
     --a63-widget-background-color: var(--a63-surface-overlay);
+    /* The bevel's inner light and shade. The 2px outset border is the surface's one edge (one-boundary), so no outer drop shadow. */
     --a63-surface-shadow:
       inset 1px 1px 0 color-mix(in oklch, white 55%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-soft);
+      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent);
     /* Retro surfaces/overlays are chunky beveled frames: 2px outset border, hard
           square corners via the radius personalization axis (not hardcoded here). */
     --a63-surface-border-style: outset;
@@ -154,10 +155,6 @@
     --a63-segment-selected-shadow: var(--a63-control-shadow-active);
     --a63-segment-track-background: var(--a63-surface-panel);
     --a63-segment-track-border: var(--a63-border-control);
-    --a63-surface-raised-shadow: var(--a63-surface-shadow);
-    --a63-surface-shadow:
-      inset 1px 1px 0 color-mix(in oklch, white 55%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-soft);
     --a63-track-shadow:
       inset 1px 1px 0 color-mix(in oklch, black 22%, transparent),
       inset -1px -1px 0 color-mix(in oklch, white 40%, transparent);
