@@ -8,7 +8,7 @@
  * formats it with the repository's Prettier config, so the result is the same
  * byte for byte on every machine.
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -17,6 +17,7 @@ import * as prettier from 'prettier'
 
 import { parse, print } from '../lib/expression.mjs'
 import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
+import { renderThemeTable, themeTables, themeValuesDir } from './theme-values.mjs'
 import { contractFile, crossRendererProjection, specComponents } from './components.mjs'
 import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
 import { conformanceOutput, renderConformance, renderersProblems } from './conformance.mjs'
@@ -211,6 +212,25 @@ async function main() {
       else writeFileSync(file, next)
     }
   }
+  // #763: every public token resolved per theme, for renderers that cannot read the stylesheet.
+  let themeFiles = 0
+  if (!derivations.problems.length)
+    for (const table of themeTables()) {
+      themeFiles += 1
+      const output = `${themeValuesDir}/${table.theme}.json`
+      const file = path.join(root, output)
+      const next = renderThemeTable(table)
+      let current = null
+      try {
+        current = readFileSync(file, 'utf8')
+      } catch {}
+      if (current === next) continue
+      if (checkOnly) stale.push(`${output} (from the token sources in ${derivationRoots})`)
+      else {
+        mkdirSync(path.dirname(file), { recursive: true })
+        writeFileSync(file, next)
+      }
+    }
   // ADR 0010 Phase 3: component recipes printed as each component's web stylesheet.
   const recipes = renderRecipes()
   for (const recipe of recipes) {
@@ -309,7 +329,7 @@ async function main() {
     }
   }
   const generatedCount =
-    targets.length + 1 + recipes.length + specs.length + cellComponents.length + 2
+    targets.length + 1 + themeFiles + recipes.length + specs.length + cellComponents.length + 2
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`
