@@ -67,6 +67,61 @@ const SURFACE_TOKENS = ['--a63-surface-panel', '--a63-surface-muted', '--a63-sur
 const MATERIAL_TOKENS = ['--a63-surface-panel', '--a63-surface-overlay']
 
 /**
+ * The images a theme lays over its surface material (Aqua's gloss, Terminal's
+ * scanlines). They are the material, like the panel colour under them, so a
+ * surface painting only these draws no edge (YZ, 2026-12-13: a surface's own
+ * material is not an edge).
+ */
+const MATERIAL_IMAGE_TOKENS = [
+  '--a63-surface-gloss',
+  '--a63-surface-texture-image',
+  '--a63-overlay-gloss',
+  '--a63-overlay-texture-image',
+]
+
+/** The top-level layers of a computed `background-image`, without `none`. */
+function imageLayers(value: string) {
+  const layers: string[] = []
+  let depth = 0
+  let start = 0
+  for (let index = 0; index < value.length; index += 1) {
+    const char = value[index]
+    if (char === '(') depth += 1
+    else if (char === ')') depth -= 1
+    else if (char === ',' && depth === 0) {
+      layers.push(value.slice(start, index))
+      start = index + 1
+    }
+  }
+  layers.push(value.slice(start))
+  return layers.map(layer => layer.trim()).filter(layer => layer !== '' && layer !== 'none')
+}
+
+/**
+ * Whether every image layer `element` paints is one of the material images
+ * its theme resolves `MATERIAL_IMAGE_TOKENS` to. A hidden probe inside the
+ * element reads each token back as a computed image.
+ */
+function paintsOnlyMaterialImages(element: Element, image: string) {
+  const layers = imageLayers(image)
+  if (layers.length === 0) return true
+  const probe = element.ownerDocument.createElement('span')
+  probe.style.display = 'none'
+  element.append(probe)
+  try {
+    const material = new Set(
+      MATERIAL_IMAGE_TOKENS.flatMap(token => {
+        probe.style.backgroundImage = `var(${token})`
+        return imageLayers(getComputedStyle(probe).backgroundImage)
+      })
+    )
+    return layers.every(layer => material.has(layer))
+  } finally {
+    probe.remove()
+  }
+}
+
+/**
  * Whether `fill` is the colour one of `tokens` resolves to on `element`. A
  * token's computed value can be an unresolved `color-mix()`, so a hidden
  * probe inside the element paints it and reads the colour back.
@@ -221,9 +276,10 @@ export function edgesOf(element: Element): ('border' | 'fill' | 'shadow')[] {
   if (!floats(element, style)) {
     const fill = toRgba(style.backgroundColor)
     const host = hostColor(element)
-    const image = style.backgroundImage.split(',').some(layer => layer.trim() !== 'none')
-    // A surface's own material (panel, overlay) is what it is made of, not an
-    // edge drawn around it (YZ, 2026-12-13); a muted or tinted fill is.
+    const image = !paintsOnlyMaterialImages(element, style.backgroundImage)
+    // A surface's own material (panel, overlay, and the gloss or texture a
+    // theme lays over them) is what it is made of, not an edge drawn around it
+    // (YZ, 2026-12-13); a muted or tinted fill, or any other image, is.
     if (
       image ||
       (fill &&
