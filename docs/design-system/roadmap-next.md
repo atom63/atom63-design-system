@@ -36,9 +36,17 @@ Figma or iOS, the bullets here win.
   at rest and in three states (presets closed, a Select popup open, a toast); each sheet differs from the web page
   by 0.16–0.20% of its chrome pixels (atom63-rust `docs/consumer-page.md`). Gaps it still names: Select's option
   geometry and the toast box are native CSS or Sonner's, with no golden values.
-- **ADR 0010 Phase 6 (2026-12-13, started):** composition policies as data with the strongest check each
-  allows (lint, runtime story checks, the craft rubric); plan and slices in `phase-6-composition-policies.md`.
-  The Figma half landed as #742.
+- **ADR 0010 Phase 6 (2026-12-14, slices done):** composition policies are data in
+  `packages/design/policies/composition.json`, each held by the strongest check it allows
+  (`phase-6-composition-policies.md`). 6a policies as data and the `single-primary` lint budget; 6b runtime
+  `one-boundary` and `nested-outline` over surfaces (#786 Frame as a well, #789 floating surfaces, #792 one
+  signature edge per theme); 6c runtime `accent-cues`, two per template view, all 26 templates within budget
+  (#797); 6d `atom63 check` reports every policy and says which ones only a render can hold (#798). The Figma half
+  landed as #742. **Open:** the runtime baseline (`audits/runtime-craft-baseline.json`) still holds 151
+  `one-boundary` and 19 `nested-outline` findings (Card and stat-row Themes matrices, Frame trays, the Menu
+  preview, MDX kbd/output, token swatches, Autocomplete, the templates sheet popup), to be fixed in the system,
+  not baselined; atom63-rust must re-sync the alert/card/command cells that #792 changed (Rune conformance is
+  stale for them).
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 
 ## 已确认的前提
