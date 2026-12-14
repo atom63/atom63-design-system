@@ -479,30 +479,41 @@
     "--a63-trigger-shadow",
     "--a63-type-body-font-size",
     "--a63-type-body-font-weight",
+    "--a63-type-body-font-weight-medium",
     "--a63-type-body-font-weight-strong",
+    "--a63-type-body-letter-spacing",
     "--a63-type-body-line-height",
     "--a63-type-callout-font-size",
     "--a63-type-callout-font-weight",
+    "--a63-type-callout-font-weight-medium",
     "--a63-type-callout-font-weight-strong",
+    "--a63-type-callout-letter-spacing",
     "--a63-type-callout-line-height",
     "--a63-type-caption-1-font-size",
     "--a63-type-caption-1-font-weight",
+    "--a63-type-caption-1-font-weight-medium",
     "--a63-type-caption-1-font-weight-strong",
+    "--a63-type-caption-1-letter-spacing",
     "--a63-type-caption-1-line-height",
     "--a63-type-caption-2-font-size",
     "--a63-type-caption-2-font-weight",
+    "--a63-type-caption-2-font-weight-medium",
     "--a63-type-caption-2-font-weight-strong",
+    "--a63-type-caption-2-letter-spacing",
     "--a63-type-caption-2-line-height",
     "--a63-type-display-font-size",
     "--a63-type-display-font-weight",
+    "--a63-type-display-font-weight-medium",
     "--a63-type-display-font-weight-strong",
     "--a63-type-display-hero-font-size",
     "--a63-type-display-hero-font-weight",
+    "--a63-type-display-hero-font-weight-medium",
     "--a63-type-display-hero-font-weight-strong",
     "--a63-type-display-hero-letter-spacing",
     "--a63-type-display-hero-line-height",
     "--a63-type-display-large-font-size",
     "--a63-type-display-large-font-weight",
+    "--a63-type-display-large-font-weight-medium",
     "--a63-type-display-large-font-weight-strong",
     "--a63-type-display-large-letter-spacing",
     "--a63-type-display-large-line-height",
@@ -510,35 +521,51 @@
     "--a63-type-display-line-height",
     "--a63-type-footnote-font-size",
     "--a63-type-footnote-font-weight",
+    "--a63-type-footnote-font-weight-medium",
     "--a63-type-footnote-font-weight-strong",
+    "--a63-type-footnote-letter-spacing",
     "--a63-type-footnote-line-height",
     "--a63-type-headline-font-size",
     "--a63-type-headline-font-weight",
+    "--a63-type-headline-font-weight-medium",
     "--a63-type-headline-font-weight-strong",
+    "--a63-type-headline-letter-spacing",
     "--a63-type-headline-line-height",
     "--a63-type-large-title-font-size",
     "--a63-type-large-title-font-weight",
+    "--a63-type-large-title-font-weight-medium",
     "--a63-type-large-title-font-weight-strong",
+    "--a63-type-large-title-letter-spacing",
     "--a63-type-large-title-line-height",
     "--a63-type-prose-font-size",
     "--a63-type-prose-font-weight",
+    "--a63-type-prose-font-weight-medium",
     "--a63-type-prose-font-weight-strong",
+    "--a63-type-prose-letter-spacing",
     "--a63-type-prose-line-height",
     "--a63-type-subhead-font-size",
     "--a63-type-subhead-font-weight",
+    "--a63-type-subhead-font-weight-medium",
     "--a63-type-subhead-font-weight-strong",
+    "--a63-type-subhead-letter-spacing",
     "--a63-type-subhead-line-height",
     "--a63-type-title-1-font-size",
     "--a63-type-title-1-font-weight",
+    "--a63-type-title-1-font-weight-medium",
     "--a63-type-title-1-font-weight-strong",
+    "--a63-type-title-1-letter-spacing",
     "--a63-type-title-1-line-height",
     "--a63-type-title-2-font-size",
     "--a63-type-title-2-font-weight",
+    "--a63-type-title-2-font-weight-medium",
     "--a63-type-title-2-font-weight-strong",
+    "--a63-type-title-2-letter-spacing",
     "--a63-type-title-2-line-height",
     "--a63-type-title-3-font-size",
     "--a63-type-title-3-font-weight",
+    "--a63-type-title-3-font-weight-medium",
     "--a63-type-title-3-font-weight-strong",
+    "--a63-type-title-3-letter-spacing",
     "--a63-type-title-3-line-height",
     "--a63-viewport-height",
     "--a63-weather-backdrop",
@@ -2940,7 +2967,13 @@
     "--a63-type-body-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-body-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-body-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-body-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-body-line-height": {
@@ -2952,7 +2985,13 @@
     "--a63-type-callout-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-callout-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-callout-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-callout-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-callout-line-height": {
@@ -2964,7 +3003,13 @@
     "--a63-type-caption-1-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-caption-1-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-caption-1-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-caption-1-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-caption-1-line-height": {
@@ -2976,7 +3021,13 @@
     "--a63-type-caption-2-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-caption-2-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-caption-2-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-caption-2-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-caption-2-line-height": {
@@ -2988,6 +3039,9 @@
     "--a63-type-display-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-display-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-display-font-weight-strong": {
       "tier": "internal"
     },
@@ -2995,6 +3049,9 @@
       "tier": "internal"
     },
     "--a63-type-display-hero-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-type-display-hero-font-weight-medium": {
       "tier": "internal"
     },
     "--a63-type-display-hero-font-weight-strong": {
@@ -3010,6 +3067,9 @@
       "tier": "internal"
     },
     "--a63-type-display-large-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-type-display-large-font-weight-medium": {
       "tier": "internal"
     },
     "--a63-type-display-large-font-weight-strong": {
@@ -3033,7 +3093,13 @@
     "--a63-type-footnote-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-footnote-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-footnote-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-footnote-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-footnote-line-height": {
@@ -3045,7 +3111,13 @@
     "--a63-type-headline-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-headline-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-headline-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-headline-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-headline-line-height": {
@@ -3057,7 +3129,13 @@
     "--a63-type-large-title-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-large-title-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-large-title-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-large-title-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-large-title-line-height": {
@@ -3069,7 +3147,13 @@
     "--a63-type-prose-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-prose-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-prose-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-prose-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-prose-line-height": {
@@ -3081,7 +3165,13 @@
     "--a63-type-subhead-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-subhead-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-subhead-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-subhead-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-subhead-line-height": {
@@ -3093,7 +3183,13 @@
     "--a63-type-title-1-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-title-1-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-title-1-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-title-1-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-title-1-line-height": {
@@ -3105,7 +3201,13 @@
     "--a63-type-title-2-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-title-2-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-title-2-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-title-2-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-title-2-line-height": {
@@ -3117,7 +3219,13 @@
     "--a63-type-title-3-font-weight": {
       "tier": "internal"
     },
+    "--a63-type-title-3-font-weight-medium": {
+      "tier": "internal"
+    },
     "--a63-type-title-3-font-weight-strong": {
+      "tier": "internal"
+    },
+    "--a63-type-title-3-letter-spacing": {
       "tier": "internal"
     },
     "--a63-type-title-3-line-height": {
