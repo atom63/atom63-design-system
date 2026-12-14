@@ -1,8 +1,9 @@
-import { render } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import { PortalContainerProvider } from '../portal-container'
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './sheet'
 
 describe('Sheet', () => {
   it('renders the popup + title with the default side when open', () => {
@@ -130,5 +131,40 @@ describe('Sheet', () => {
     expect(close).not.toBeNull()
     expect(close?.querySelector('[data-testid="custom-close"]')).not.toBeNull()
     expect(close?.querySelector('svg')).toBeNull()
+  })
+
+  it('moves focus in on open, and Escape closes it and returns focus to the trigger', async () => {
+    const user = userEvent.setup()
+    render(
+      <Sheet>
+        <SheetTrigger>Open</SheetTrigger>
+        <SheetContent>
+          <SheetTitle>Menu</SheetTitle>
+        </SheetContent>
+      </Sheet>
+    )
+    const trigger = screen.getByRole('button', { name: 'Open' })
+    await user.click(trigger)
+    const popup = await screen.findByRole('dialog')
+    await waitFor(() => expect(popup).toContainElement(document.activeElement as HTMLElement))
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(trigger).toHaveFocus()
+  })
+
+  it('closes from its close button', async () => {
+    const user = userEvent.setup()
+    render(
+      <Sheet>
+        <SheetTrigger>Open</SheetTrigger>
+        <SheetContent>
+          <SheetTitle>Menu</SheetTitle>
+        </SheetContent>
+      </Sheet>
+    )
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+    await screen.findByRole('dialog')
+    await user.click(screen.getByRole('button', { name: /close/i }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 })

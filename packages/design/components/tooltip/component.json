@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "tooltip",
+  "intent": "Name or briefly explain a control in a short label that appears while the control is hovered or focused, and never holds anything to act on.",
+  "anatomy": {
+    "root": {
+      "role": "The tooltip: it holds whether it is open and ties the trigger to the popup.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The control the label belongs to; hovering or focusing it opens the label.",
+      "presence": "always"
+    },
+    "positioner": {
+      "role": "Places the label on the trigger's side (above by default), keeps it on screen and glides it between triggers of one group.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "popup": {
+      "role": "The label's plate: its fill, radius and shadow, sized to its text.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "viewport": {
+      "role": "Holds the label's text and cross-fades the old text into the new as the label moves to another trigger.",
+      "presence": "state",
+      "states": ["open"]
+    }
+  },
+  "states": {
+    "precedence": ["instant", "ending", "starting", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Only the trigger shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The label shows on its trigger's side.",
+        "drawn": "structure",
+        "required": true
+      },
+      "starting": {
+        "description": "The label is entering: it fades in from a little smaller.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "ending": {
+        "description": "The label is leaving, the entry played backwards.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "instant": {
+        "description": "The label opens, closes or moves without animating: on focus, on Escape, or while moving between triggers of one group that are read in a row.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      }
+    }
+  },
+  "behavior": {
+    "reveal": {
+      "description": "Resting the pointer on the trigger, or focusing it from the keyboard, shows the label; leaving or blurring it hides the label again.",
+      "states": ["closed", "starting", "open", "instant"],
+      "outcomes": ["opens-on-hover-and-focus", "sits-above-its-trigger"]
+    },
+    "dismiss": {
+      "description": "Escape hides the label at once and leaves focus on the trigger.",
+      "states": ["instant", "closed"],
+      "outcomes": ["escape-hides-the-label"],
+      "transitions": [
+        {
+          "on": { "key": "Escape", "part": "trigger" },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "stays"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "opens-on-hover-and-focus": {
+      "kind": "accessibility",
+      "description": "The label opens for a pointer resting on the trigger and for keyboard focus alike, so it never depends on a mouse.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/tooltip/tooltip.test.tsx",
+          "name": "opens on pointer hover"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/tooltip/tooltip.test.tsx",
+          "name": "opens on keyboard focus and closes with Escape"
+        }
+      ]
+    },
+    "sits-above-its-trigger": {
+      "kind": "shared",
+      "description": "The label is placed above its trigger unless another side is asked for.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/tooltip/tooltip.test.tsx",
+          "name": "uses top placement by default"
+        }
+      ]
+    },
+    "escape-hides-the-label": {
+      "kind": "accessibility",
+      "description": "Escape closes the label without moving focus, so a keyboard user can always clear what it covers.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/tooltip/tooltip.test.tsx",
+          "name": "opens on keyboard focus and closes with Escape"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "popup-enter-exit": {
+      "description": "The label fades in from slightly smaller and fades out the same way, unless it opened instantly.",
+      "states": ["starting", "ending"],
+      "duration": { "ref": "a63.motion.control.feedback.duration" },
+      "easing": { "ref": "a63.control.feedback.ease" },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "follow-trigger": {
+      "description": "Within a group, the label glides and resizes to the next trigger while its old text cross-fades into the new.",
+      "states": ["open"],
+      "duration": { "ref": "a63.motion.control.feedback.duration" },
+      "easing": { "ref": "a63.control.feedback.ease" },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

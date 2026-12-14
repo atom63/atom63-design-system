@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "popover",
+  "intent": "Show a small, non-modal panel of related content or controls next to the control that opened it, without leaving the page.",
+  "anatomy": {
+    "root": {
+      "role": "The popover: it holds whether it is open and ties the trigger to the popup.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The control that opens the popover, and gets focus back when it closes.",
+      "presence": "always"
+    },
+    "anchor": {
+      "role": "An element the popup is placed against instead of the trigger.",
+      "presence": "optional"
+    },
+    "portal": {
+      "role": "Renders the popup at the top of the page, above the content it covers.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "positioner": {
+      "role": "Places the popup against the trigger or anchor, on the side asked for, and keeps it on screen.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "content": {
+      "role": "The floating panel: its fill, radius and shadow, which takes focus when it opens.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "header": {
+      "role": "The title and description at the top of the panel.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The panel's name, read when it opens.",
+      "presence": "optional"
+    },
+    "description": {
+      "role": "What the panel is about, read with its name.",
+      "presence": "optional"
+    },
+    "close": {
+      "role": "A control inside the panel that closes it.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["ending", "starting", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Only the trigger shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The panel shows against its trigger; the page around it stays in reach.",
+        "drawn": "structure",
+        "required": true
+      },
+      "starting": {
+        "description": "The panel is entering: it fades in and slides a little away from its trigger.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "ending": {
+        "description": "The panel is leaving after a dismissal, the entry played backwards.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "Pressing the trigger opens the panel against it and moves focus into the panel.",
+      "states": ["closed", "starting", "open"],
+      "outcomes": ["opens-against-its-trigger", "keeps-the-page-in-reach"],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        }
+      ]
+    },
+    "dismiss": {
+      "description": "Escape, a close control or a press outside closes it; Escape and the close control return focus to the trigger.",
+      "states": ["ending", "closed"],
+      "outcomes": ["dismissal-returns-focus", "closes-on-an-outside-press"],
+      "transitions": [
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "close"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "opens-against-its-trigger": {
+      "kind": "shared",
+      "description": "The panel opens below its trigger by default, or against an anchor when one is given, and renders every part.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/popover/popover.test.tsx",
+          "name": "renders the open popup + its parts"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/popover/popover.test.tsx",
+          "name": "defaults side to bottom like @atom63/ui"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/popover/popover.test.tsx",
+          "name": "positions against a PopoverAnchor instead of the trigger"
+        }
+      ]
+    },
+    "keeps-the-page-in-reach": {
+      "kind": "accessibility",
+      "description": "Focus moves into the panel on opening but is not trapped there: Tab leaves it for the page.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/popover/popover.test.tsx",
+          "name": "does not trap focus"
+        }
+      ]
+    },
+    "dismissal-returns-focus": {
+      "kind": "accessibility",
+      "description": "Escape closes the panel and puts focus back on the trigger.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/popover/popover.test.tsx",
+          "name": "moves focus in on open, and Escape closes and returns focus to the trigger"
+        }
+      ]
+    },
+    "closes-on-an-outside-press": {
+      "kind": "shared",
+      "description": "A press anywhere outside the panel closes it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/popover/popover.test.tsx",
+          "name": "closes on a press outside"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "popup-enter-exit": {
+      "description": "The panel fades in and slides a few pixels out from its trigger's side on opening, and plays it backwards on closing.",
+      "states": ["starting", "ending"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

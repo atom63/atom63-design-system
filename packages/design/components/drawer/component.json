@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "drawer",
+  "intent": "Bring in a panel from an edge, usually the bottom on a phone, that the hand can drag between rest points or swipe away, for a short task in context.",
+  "anatomy": {
+    "root": {
+      "role": "The drawer: it holds whether it is open, which edge it comes from and its rest points.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The control that opens the drawer, and gets focus back when it closes.",
+      "presence": "optional"
+    },
+    "portal": {
+      "role": "Renders the drawer at the top of the page.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "overlay": {
+      "role": "The scrim, which fades as the panel is dragged away; a persistent drawer has none.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "viewport": {
+      "role": "Pins the panel to its edge and sets the gutter around it.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "content": {
+      "role": "The panel: its fill, edge radius and shadow; it follows the finger while dragged.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "content-inner": {
+      "role": "The panel's inner column, inset by the safe area.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "handle": {
+      "role": "The grab bar that says the panel can be dragged.",
+      "presence": "optional"
+    },
+    "header": {
+      "role": "The title and description.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The drawer's name, read when it opens.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "What the drawer is about.",
+      "presence": "optional"
+    },
+    "body": {
+      "role": "The scrolling body.",
+      "presence": "optional"
+    },
+    "footer": {
+      "role": "The actions at the bottom.",
+      "presence": "optional"
+    },
+    "close": {
+      "role": "A control that closes the drawer.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["dragging", "snapped", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Nothing shows; the page is in reach.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The panel rests against its edge; a modal drawer puts the page out of reach behind its scrim.",
+        "drawn": "structure",
+        "required": true
+      },
+      "dragging": {
+        "description": "A finger or pointer is dragging the panel: it follows with no easing and the scrim fades with the distance.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "snapped": {
+        "description": "The panel rests at one of its rest points, partly open.",
+        "drawn": "structure",
+        "implies": ["open"]
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "Pressing the trigger brings the panel in from its edge and moves focus into it.",
+      "states": ["closed", "open"],
+      "outcomes": ["opening-moves-focus-in", "is-modal-unless-persistent"],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        }
+      ]
+    },
+    "drag": {
+      "description": "Dragging moves the panel between its rest points; a fast or long drag towards its edge dismisses it.",
+      "states": ["dragging", "snapped"],
+      "outcomes": ["a-persistent-drawer-leaves-the-page-in-reach"]
+    },
+    "dismiss": {
+      "description": "Escape or a close control closes it and returns focus to the trigger.",
+      "states": ["closed"],
+      "outcomes": ["escape-returns-focus", "closes-from-a-close-control"],
+      "transitions": [
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "close"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "opening-moves-focus-in": {
+      "kind": "accessibility",
+      "description": "Opening moves focus into the panel.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/drawer/drawer.test.tsx",
+          "name": "moves focus in on open, and Escape closes it and returns focus to the trigger"
+        }
+      ]
+    },
+    "is-modal-unless-persistent": {
+      "kind": "accessibility",
+      "description": "A modal drawer is marked modal; a persistent one is not.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/drawer/drawer.test.tsx",
+          "name": "marks a modal drawer aria-modal, and a persistent one not"
+        }
+      ]
+    },
+    "a-persistent-drawer-leaves-the-page-in-reach": {
+      "kind": "shared",
+      "description": "A persistent drawer draws no scrim and lets the page take input.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/drawer/drawer.test.tsx",
+          "name": "draws no backdrop and passes the page through when modal={false}"
+        }
+      ]
+    },
+    "escape-returns-focus": {
+      "kind": "accessibility",
+      "description": "Escape closes the drawer and puts focus back on the trigger.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/drawer/drawer.test.tsx",
+          "name": "moves focus in on open, and Escape closes it and returns focus to the trigger"
+        }
+      ]
+    },
+    "closes-from-a-close-control": {
+      "kind": "shared",
+      "description": "A close control closes the drawer.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/drawer/drawer.test.tsx",
+          "name": "closes from a close control"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "panel-enter-exit": {
+      "description": "The panel travels in from its edge and the scrim fades in on opening; a swipe away finishes at the speed of the swipe.",
+      "states": ["open", "closed"],
+      "duration": {
+        "ref": "a63.motion.duration.overlay"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.overlay"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

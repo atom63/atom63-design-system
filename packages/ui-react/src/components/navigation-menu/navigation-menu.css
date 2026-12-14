@@ -102,7 +102,7 @@
   position: relative;
   top: 1px;
   flex-shrink: 0;
-  transition: rotate var(--duration-normal) var(--a63-motion-ease-emphasized, ease);
+  transition: rotate var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized, ease);
 }
 .a63-NavigationMenu-trigger[data-popup-open] .a63-NavigationMenu-trigger-icon {
   rotate: 180deg;
@@ -115,8 +115,8 @@
   height: 100%;
   padding: var(--a63-space-1);
   transition:
-    opacity var(--duration-normal) var(--a63-motion-ease-emphasized),
-    transform var(--duration-normal) var(--a63-motion-ease-emphasized);
+    opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    transform var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized);
 }
 
 .a63-NavigationMenu-content[data-starting-style],
@@ -145,10 +145,10 @@
   height: var(--positioner-height);
   max-width: var(--available-width);
   transition:
-    top var(--duration-normal) var(--a63-motion-ease-emphasized),
-    left var(--duration-normal) var(--a63-motion-ease-emphasized),
-    right var(--duration-normal) var(--a63-motion-ease-emphasized),
-    bottom var(--duration-normal) var(--a63-motion-ease-emphasized);
+    top var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    left var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    right var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    bottom var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized);
 }
 .a63-NavigationMenu-positioner[data-instant] {
   transition: none;
@@ -174,10 +174,10 @@
   transform-origin: var(--transform-origin);
   outline: none;
   transition:
-    opacity var(--duration-normal) var(--a63-motion-ease-emphasized),
-    transform var(--duration-normal) var(--a63-motion-ease-emphasized),
-    width var(--duration-normal) var(--a63-motion-ease-emphasized),
-    height var(--duration-normal) var(--a63-motion-ease-emphasized);
+    opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    transform var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    width var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    height var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized);
 }
 
 .a63-NavigationMenu-popup[data-starting-style],
@@ -266,7 +266,7 @@
   justify-content: center;
   height: 0.375rem;
   overflow: hidden;
-  transition: opacity var(--duration-fast) var(--a63-control-feedback-ease);
+  transition: opacity var(--a63-motion-duration-fast) var(--a63-control-feedback-ease);
 }
 .a63-NavigationMenu-indicator[data-state='hidden'] {
   opacity: 0;

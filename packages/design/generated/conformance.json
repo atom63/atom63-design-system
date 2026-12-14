@@ -34,8 +34,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "activation-toggles-associated-content-visibility": "untested",
@@ -114,8 +114,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "consequential-action-requires-explicit-confirmation": "untested",
@@ -281,8 +281,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "is-a-labelled-landmark": "untested",
@@ -324,8 +324,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "action-fires-once": "untested",
@@ -439,8 +439,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "one-dot-per-slide": "untested",
@@ -684,8 +684,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "trigger-exposes-expanded-state": "untested",
@@ -724,6 +724,58 @@
           "arrows-move-the-highlight-and-enter-picks": "untested",
           "opens-and-closes-as-a-dialog": "untested",
           "names-its-dialog": "untested"
+        }
+      }
+    },
+    "context-menu": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "dropdown-menu",
+          "check": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts › DropdownMenu golden cells match Chromium"
+        },
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opens-in-place-of-the-native-menu": "tested",
+          "opens-from-the-keyboard": "tested",
+          "arrow-keys-move-the-highlight": "tested",
+          "an-item-runs-once-and-closes": "tested",
+          "keeps-destructive-intent": "tested",
+          "a-choice-shows-it-is-on": "tested",
+          "escape-returns-focus": "tested",
+          "closes-on-an-outside-press": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "passed",
+          "composes": "dropdown-menu",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "3979e88",
+          "values": 7160
+        },
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opens-in-place-of-the-native-menu": "untested",
+          "opens-from-the-keyboard": "untested",
+          "arrow-keys-move-the-highlight": "untested",
+          "an-item-runs-once-and-closes": "untested",
+          "keeps-destructive-intent": "untested",
+          "a-choice-shows-it-is-on": "untested",
+          "escape-returns-focus": "untested",
+          "closes-on-an-outside-press": "untested"
         }
       }
     },
@@ -796,8 +848,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "opening-presents-a-modal-context": "untested",
@@ -806,6 +858,40 @@
           "exposes-modal-title": "untested",
           "keeps-assistive-focus-in-the-modal-context": "untested",
           "restores-access-to-the-originating-control": "untested"
+        }
+      }
+    },
+    "drawer": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opening-moves-focus-in": "tested",
+          "is-modal-unless-persistent": "tested",
+          "a-persistent-drawer-leaves-the-page-in-reach": "tested",
+          "escape-returns-focus": "tested",
+          "closes-from-a-close-control": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opening-moves-focus-in": "untested",
+          "is-modal-unless-persistent": "untested",
+          "a-persistent-drawer-leaves-the-page-in-reach": "untested",
+          "escape-returns-focus": "untested",
+          "closes-from-a-close-control": "untested"
         }
       }
     },
@@ -843,8 +929,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "enabled-action-executes-once-and-dismisses-the-menu": "untested",
@@ -929,6 +1015,36 @@
         }
       }
     },
+    "hover-card": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opens-on-hover-and-focus": "tested",
+          "opens-below-its-trigger": "tested",
+          "escape-closes-the-preview": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opens-on-hover-and-focus": "untested",
+          "opens-below-its-trigger": "untested",
+          "escape-closes-the-preview": "untested"
+        }
+      }
+    },
     "input": {
       "react": {
         "role": "product",
@@ -962,8 +1078,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "value-remains-editable-when-enabled": "untested",
@@ -1101,6 +1217,74 @@
         }
       }
     },
+    "menu": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "dropdown-menu",
+          "check": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts › DropdownMenu golden cells match Chromium"
+        },
+        "outcomes": {
+          "arrow-keys-move-the-highlight": "tested",
+          "a-row-runs-once-and-closes": "tested",
+          "a-disabled-row-does-not-run": "tested",
+          "a-choice-shows-it-is-on": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "passed",
+          "composes": "dropdown-menu",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "3979e88",
+          "values": 7160
+        },
+        "outcomes": {
+          "arrow-keys-move-the-highlight": "untested",
+          "a-row-runs-once-and-closes": "untested",
+          "a-disabled-row-does-not-run": "untested",
+          "a-choice-shows-it-is-on": "untested"
+        }
+      }
+    },
+    "menubar": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "titles-are-one-tab-stop": "tested",
+          "arrow-down-opens-a-menu": "tested",
+          "arrows-move-between-open-menus": "tested",
+          "an-item-runs-once-and-closes": "tested",
+          "escape-returns-focus": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "titles-are-one-tab-stop": "untested",
+          "arrow-down-opens-a-menu": "untested",
+          "arrows-move-between-open-menus": "untested",
+          "an-item-runs-once-and-closes": "untested",
+          "escape-returns-focus": "untested"
+        }
+      }
+    },
     "message": {
       "react": {
         "role": "product",
@@ -1135,6 +1319,40 @@
         }
       }
     },
+    "navigation-menu": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "a-title-opens-its-panel": "tested",
+          "keys-move-between-titles": "tested",
+          "keyboard-reaches-the-panel": "tested",
+          "escape-returns-focus": "tested",
+          "marks-the-current-page": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "a-title-opens-its-panel": "untested",
+          "keys-move-between-titles": "untested",
+          "keyboard-reaches-the-panel": "untested",
+          "escape-returns-focus": "untested",
+          "marks-the-current-page": "untested"
+        }
+      }
+    },
     "page-title": {
       "react": {
         "role": "product",
@@ -1166,6 +1384,68 @@
           "actions-stay-reachable-while-scrolled": "untested",
           "exposes-one-page-heading": "untested",
           "names-the-back-control": "untested"
+        }
+      }
+    },
+    "popover": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opens-against-its-trigger": "tested",
+          "keeps-the-page-in-reach": "tested",
+          "dismissal-returns-focus": "tested",
+          "closes-on-an-outside-press": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opens-against-its-trigger": "untested",
+          "keeps-the-page-in-reach": "untested",
+          "dismissal-returns-focus": "untested",
+          "closes-on-an-outside-press": "untested"
+        }
+      }
+    },
+    "preview-card": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opens-on-hover-and-focus": "tested",
+          "opens-below-its-trigger": "tested",
+          "escape-closes-the-preview": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opens-on-hover-and-focus": "untested",
+          "opens-below-its-trigger": "untested",
+          "escape-closes-the-preview": "untested"
         }
       }
     },
@@ -1266,8 +1546,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "exactly-one-option-may-be-selected": "untested",
@@ -1382,8 +1662,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "one-segment-is-selected-at-a-time": "untested",
@@ -1429,8 +1709,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "current-selection-remains-visible": "untested",
@@ -1440,6 +1720,40 @@
           "exposes-label": "untested",
           "exposes-selected-value": "untested",
           "preserves-single-selection-semantics": "untested"
+        }
+      }
+    },
+    "sheet": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opens-from-its-side": "tested",
+          "opening-moves-focus-in": "tested",
+          "is-modal-unless-asked-not-to": "tested",
+          "escape-returns-focus": "tested",
+          "closes-from-its-close-button": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opens-from-its-side": "untested",
+          "opening-moves-focus-in": "untested",
+          "is-modal-unless-asked-not-to": "untested",
+          "escape-returns-focus": "untested",
+          "closes-from-its-close-button": "untested"
         }
       }
     },
@@ -1510,8 +1824,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "value-remains-within-the-declared-range": "untested",
@@ -1584,8 +1898,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "value-is-boolean": "untested",
@@ -1666,8 +1980,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "one-tab-is-selected-at-a-time": "untested",
@@ -1712,8 +2026,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "multi-line-value-remains-editable": "untested",
@@ -1758,8 +2072,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "message-is-announced": "untested",
@@ -1804,8 +2118,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "selected-state-is-visible": "untested",
@@ -1848,14 +2162,44 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "3979e88",
-          "cases": 112
+          "commit": "8babfef",
+          "cases": 138
         },
         "outcomes": {
           "selection-state-is-visible": "untested",
           "disabled-options-cannot-change-selection": "untested",
           "exposes-selection": "untested",
           "exposes-disabled-state": "untested"
+        }
+      }
+    },
+    "tooltip": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "opens-on-hover-and-focus": "tested",
+          "sits-above-its-trigger": "tested",
+          "escape-hides-the-label": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "passed",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "opens-on-hover-and-focus": "untested",
+          "sits-above-its-trigger": "untested",
+          "escape-hides-the-label": "untested"
         }
       }
     }
