@@ -5,6 +5,7 @@ import { filterFileOption } from '../src/ffmpeg.ts'
 import { revealDelta, revealMargin, wheelMoved } from '../src/reveal.ts'
 import { bandHeight, captionWarnings, readingSeconds, toSrt } from '../src/captions.ts'
 import { comparisonCues } from '../src/compare.ts'
+import { annotationAnchor, annotationLayout, annotationScale } from '../src/annotate.ts'
 import { captureScale } from '../src/director.ts'
 
 const failures = verifyMotion({
@@ -83,10 +84,71 @@ if (captureScale({ width: 960, viewport: 1440, zoom: 1, maxScale: 3 }) !== 1)
   failures.push('captureScale rendered a preview below 1x')
 if (captureScale({ width: 2400, viewport: 1200, zoom: 1.4, maxScale: 3, budget: 1.5 }) !== 1.5)
   failures.push('captureScale ignored the slow-frame budget')
+// Annotations: the dot is the anchor, the line is straight, the bubble stays in the shot and off the target.
+{
+  const shot = { x: 0, y: 0, width: 1200, height: 900 }
+  const toast = { x: 400, y: 500, width: 320, height: 48 }
+  const base = { shot, line: 30, gap: 8, inset: 10, corner: 15, bubble: { width: 300, height: 40 } }
+  const top = annotationLayout({
+    ...base,
+    anchor: annotationAnchor(toast, 'top'),
+    target: toast,
+    edge: 'top',
+  })
+  if (top.dot.x !== 560 || top.dot.y !== 500)
+    failures.push('annotation dot is not on the middle of the top edge')
+  if (top.line.x1 !== top.line.x2 || top.line.x1 !== 560)
+    failures.push('annotation line is not vertical through the anchor')
+  if (top.line.y2 !== top.bubble.y + top.bubble.height)
+    failures.push('annotation line does not end at the bubble')
+  if (top.bubble.x + top.bubble.width / 2 !== 560)
+    failures.push('annotation bubble is not centred on the line')
+  const high = { ...toast, y: 30 }
+  const flipped = annotationLayout({
+    ...base,
+    anchor: annotationAnchor(high, 'top'),
+    target: high,
+    edge: 'top',
+  })
+  if (flipped.side !== 'bottom' || flipped.bubble.y < high.y + high.height + 8)
+    failures.push('annotation did not flip below a target at the top of the shot')
+  const edge = { x: 1080, y: 500, width: 100, height: 48 }
+  const slid = annotationLayout({
+    ...base,
+    anchor: annotationAnchor(edge, 'top'),
+    target: edge,
+    edge: 'top',
+  })
+  if (slid.bubble.x + slid.bubble.width > 1190 || slid.line.x1 !== 1130)
+    failures.push('annotation bubble left the shot, or its line left the anchor, near the edge')
+  const inner = annotationLayout({
+    ...base,
+    anchor: annotationAnchor(toast, 'top', { x: 20, y: 24 }),
+    target: toast,
+    edge: 'top',
+  })
+  if (inner.bubble.y + inner.bubble.height > toast.y - 8)
+    failures.push('annotation bubble covers its target')
+  const corner = { x: 1170, y: 500, width: 20, height: 48 }
+  let threw = false
+  try {
+    annotationLayout({
+      ...base,
+      anchor: annotationAnchor(corner, 'top'),
+      target: corner,
+      edge: 'top',
+    })
+  } catch {
+    threw = true
+  }
+  if (!threw) failures.push('annotation line met the bubble inside its rounded corner')
+  if (annotationScale(1200, 2) !== 1200 / 3840)
+    failures.push('annotation sizes are not counter-scaled by the zoom')
+}
 if (failures.length) {
   console.error(failures.map(f => `✗ ${f}`).join('\n'))
   process.exit(1)
 }
 console.log(
-  `✓ motion: ${DEFAULT_MOTION.ease.id}, ${DEFAULT_MOTION.seconds} s; legs point to point; zoom and pan in step; ffmpeg camera matches; reveal margin and stop; caption reading time, SRT, band and comparison phases; capture scale`
+  `✓ motion: ${DEFAULT_MOTION.ease.id}, ${DEFAULT_MOTION.seconds} s; legs point to point; zoom and pan in step; ffmpeg camera matches; reveal margin and stop; caption reading time, SRT, band and comparison phases; capture scale; annotation layout`
 )

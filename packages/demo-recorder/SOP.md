@@ -86,6 +86,26 @@ A scene that throws is skipped, leaves `demos/<scene>.failed.png`, and makes the
    (see "Caption cards" below). The words go out under the project owner's name: they write them or approve
    them; the recorder only places and times them.
 
+### Annotations
+
+`d.annotate(target, text, { edge?, at? })` points at a piece of UI: a dot on the target, a straight line out
+from it, and the words in a dark bubble at the end. Use it instead of caption cards when the words are about one
+thing on screen: a note next to the toast reads as part of the demo, a band under the video reads as subtitles.
+
+- **Where the dot goes.** The middle of the target's `edge` (`top` by default), or `at`, page pixels from the
+  box's top left. The bubble goes on that side, or the other side when it doesn't fit; it is slid inside the
+  current shot and kept clear of the target, and the line always stays on the dot. When nothing fits, it is an
+  error: pick another edge or a wider shot. It only keeps clear of its own target, so leave room in the stage
+  for a bubble that points away from other UI.
+- **Alignment.** Drawn in the page, so the camera zooms the note with the pixels it points at. The dot and line
+  are SVG, so they are not snapped to whole CSS pixels and stay on the anchor at any zoom.
+- **Size.** Counter-scaled by the shot's zoom: the same size in every shot. So `annotate()` waits for the
+  camera to land first (that wait is kept in the video).
+- **Timing.** A new `annotate()` replaces the last one; `annotate()` with no target clears it (do that before
+  moving the camera away). The reading-time warning and the `.srt` cover annotations too. Measured once: call
+  it when the target has stopped moving.
+- **Not in comparisons** (`scene.sides`): both sides play the same script, so it is an error there.
+
 ### Caption cards
 
 `d.caption(title, detail?)` starts a card; it stays until the next `caption()`, `caption()` with no title, or
@@ -227,6 +247,7 @@ interpolation, if it has a camera track) to check the app and the videos move al
 | `focus(locator or {x, y}, zoom)` | Camera move to a target. Zoom 1 is the full frame. One standard move. |
 | `frame(parts, { pad, max })` | Camera move that fits the union of some regions, measured live. A part is a selector, or `{ at, axis: 'x' or 'y' }` to count on one axis only (a full-height panel). |
 | `wide()` | Camera back to the full frame. |
+| `annotate(target?, text?, { edge?, at? })` | A dot on the target, a straight line and a bubble with the words; sized for the shot, waits for the camera. Replaces the last one; no target clears it. Not in comparisons. |
 | `caption(title?, detail?)` | Caption card from now until the next one; no title ends it. In a band under the video, or a lower third (`captions.place`). Rendered by the browser, so any script works. Two lines at most. |
 | `mark(locator, label, { guides })` / `unmark()` | Spec marks on a control, and fading them out. |
 

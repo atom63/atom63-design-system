@@ -16,3 +16,10 @@ export type {
 } from './compare.ts'
 export { bandHeight, captionWarnings, readingSeconds, toSrt } from './captions.ts'
 export type { CaptionCue, CaptionOptions, CaptionPlace, CaptionTheme } from './captions.ts'
+export {
+  annotationAnchor,
+  annotationLayout,
+  annotationScale,
+  ANNOTATION_SIZES,
+} from './annotate.ts'
+export type { AnnotationEdge, AnnotationLayout } from './annotate.ts'
