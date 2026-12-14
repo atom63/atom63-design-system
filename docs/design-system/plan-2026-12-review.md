@@ -29,12 +29,25 @@ baseline entry, no exception in a check, and before/after shots for every visibl
    the width a product gives them instead of a fixed one).
    A3 story frames stop wrapping popups in bordered cells. A4 a theme's surface material is declared in the
    source and read by `one-boundary`. A5 atom63-rust re-syncs the cells #792 changed.
+   A0 touch sizing (decision of 2026-12-14): input stops changing visual size. `pointer: coarse` and
+   `data-a63-input="touch"` set only the hit targets (`--a63-control-min-target*`, a new
+   `--a63-row-min-target`); the visual floors (`--a63-control-min-size`, `--a63-row-min-size`) follow the
+   design language and form factor (web 24 and the row's own height, iOS and phone 32 and 44). Every recipe
+   that floors a painted box with a target moves the target to a hit area; rows reach theirs across the gap
+   between rows. Supersedes #801.
 2. **B1, the purpose-named mix scale.** Classify the 47 weights by role, propose the scale with a matrix of
    shots in every theme and mode, then make the recipe schema reject literal weights.
 3. **Three tracks in parallel.**
    - The rest of the source: overlays and floating surfaces first, then every remaining component, contracts
      folded into `component.json`, token sources moved under `packages/design`, and the remaining literals.
-     Accepted when a fifth theme needs only its own folder.
+     Accepted when a fifth theme needs only its own folder, and when the source is the single,
+     platform-agnostic source of the design point of view (decision of 2026-12-14):
+     1. all 90 components have a spec in `packages/design`;
+     2. token and contract sources live there, so no component has a second source in `@atom63/styles` or
+        `@atom63/ui-foundation` (both stay generated packages with the same public API);
+     3. atom63-rust reads the published `@atom63/design` instead of copying cells from a sibling checkout;
+     4. the Figma projection draws every component, and a comment there reaches the source as an issue or
+        pull request (`scripts/feedback.mjs`) and the sheets regenerate after it lands.
    - Designer docs: one page per component generated from its spec (why, when and when not, anatomy, the
      states drawn from its golden cells, one crafted demo).
    - AI patterns: runtime parts (reasoning, tool calls with approval, sources, files, data), then blocks and
