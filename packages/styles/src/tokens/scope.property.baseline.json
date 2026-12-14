@@ -80,8 +80,6 @@
       "--a63-field-shadow",
       "--a63-overlay-drag-shadow",
       "--a63-overlay-shadow",
-      "--a63-surface-raised-shadow",
-      "--a63-surface-shadow",
       "--a63-track-shadow"
     ]
   },
@@ -137,8 +135,6 @@
       }
     ],
     "tokens": [
-      "--a63-elevation-1",
-      "--a63-elevation-2",
       "--a63-elevation-3",
       "--a63-elevation-4",
       "--a63-weather-background-color",

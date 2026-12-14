@@ -62,8 +62,8 @@
       color-mix(in oklch, var(--a63-action-primary) 30%, transparent),
       color-mix(in oklch, var(--a63-action-primary) 10%, transparent)
     );
-    /* Terminal surfaces draw one line, their border (one-boundary): no inner accent ring on top of it. */
-    --a63-surface-shadow: none;
+    /* Terminal surfaces draw one line, their border (one-boundary): no inner accent ring on top of it. A transparent shadow, not none, so a recipe's shadow list stays valid. */
+    --a63-surface-shadow: 0 0 #0000;
     /* Terminal surfaces/overlays get a faint CRT scanline texture. Square look
           comes from the radius personalization axis, not hardcoded radii here. */
     --a63-surface-texture-image: repeating-linear-gradient(

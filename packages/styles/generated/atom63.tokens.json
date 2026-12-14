@@ -17612,7 +17612,7 @@
       "name": "a63-surface-shadow",
       "cssVar": "--a63-surface-shadow",
       "type": "shadow",
-      "value": "none",
+      "value": "0 0 #0000",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/styles/src/themes/terminal.resolver.json#/sets/01-data-a63-theme-terminal",
       "layer": "theme",

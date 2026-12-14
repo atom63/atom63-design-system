@@ -459,7 +459,18 @@
               "shadow": {
                 "$type": "shadow",
                 "$value": [],
-                "$description": "Terminal surfaces draw one line, their border (one-boundary): no inner accent ring on top of it."
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                },
+                "$description": "Terminal surfaces draw one line, their border (one-boundary): no inner accent ring on top of it. A transparent shadow, not none, so a recipe's shadow list stays valid."
               },
               "texture": {
                 "image": {
