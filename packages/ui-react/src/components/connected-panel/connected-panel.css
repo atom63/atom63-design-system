@@ -12,7 +12,14 @@
   flex-direction: column;
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
+  /* Clip sideways only, so the width morph never shows content past the edge,
+     while the trigger's hit-area pseudo-element can still overhang above and
+     below the surface on touch (decision 2026-12-14: touch adds hit area, never
+     visual size). With the block axis unclipped, the corners are no longer cut
+     by the panel; its direct children take the panel's radius instead (trigger
+     and content rules below). */
+  overflow-x: clip;
+  overflow-y: visible;
   border: var(--a63-surface-border-width) var(--a63-surface-border-style) var(--a63-border-subtle);
   border-radius: var(--connected-panel-collapsed-radius, var(--radius-lg));
   background-color: var(--a63-surface-panel);
@@ -155,11 +162,10 @@
   --button-tint-drop: 0 0 #0000;
   --button-gloss: none;
   --button-highlight: none;
-  /* A full-width panel row, not a compact control: the whole row is the target,
-     and the panel's `overflow: hidden` (for its rounded corners) clips the
-     button recipe's hit-area pseudo-element, so the row's own height has to
-     reach the floor. --a63-row-min-size is 44px on touch and equal to
-     --a63-control-min-size on fine pointers, so desktop is unchanged. */
+  /* A full-width panel row, not a compact control: it is as tall as a row in
+     the design language (--a63-row-min-size), and its touch target comes from
+     the button recipe's hit-area pseudo-element, which overhangs the panel
+     (the panel clips only sideways). */
   --button-height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
     var(--a63-row-min-size, var(--a63-control-min-size)),
@@ -190,6 +196,26 @@
   transition: background
     var(--connected-panel-transition-duration, var(--a63-motion-duration-normal))
     var(--connected-panel-transition-ease, ease);
+}
+
+/* The panel no longer clips its block axis, so the trigger rounds its own
+   pressed fill to the panel's corners: the top two always, all four while
+   closed, when the trigger is the whole pill. `inherit` follows the radius the
+   panel animates inline. */
+.a63-ConnectedPanel > .a63-ConnectedPanel-trigger {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.a63-ConnectedPanel:not([data-open]) > .a63-ConnectedPanel-trigger {
+  border-radius: inherit;
+}
+
+/* Open, the row below the trigger is content: the hit area grows upward only,
+   out of the panel, and never takes taps from the first content row. */
+.a63-ConnectedPanel[data-open] .a63-ConnectedPanel-trigger::before {
+  inset-block: auto 0;
+  translate: -50% 0;
 }
 
 /* The DS Button paints its gloss/reflection on ::after; suppress it so the ghost
@@ -321,6 +347,9 @@
   min-width: 0;
   flex-shrink: 0;
   overflow: hidden;
+  /* Clips the content to the panel's bottom corners (the panel clips sideways only). */
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
   border-top: 1px solid var(--a63-border-subtle);
 }
 
