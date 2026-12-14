@@ -33,6 +33,7 @@
     "--a63-menu-popup-gloss": [null,null,"linear-gradient(to bottom, oklch(1 0 none / 0.1), oklch(0 0 none / 0) 64%)","linear-gradient(to bottom, oklch(1 0 none / 0.1), oklch(0 0 none / 0) 64%)",null,null,null,null,null,null],
     "--a63-menu-popup-padding": "4px",
     "--a63-menu-popup-radius": null,
+    "--a63-menu-row-min-size": "24px",
     "--a63-menu-selected-indicator": null,
     "--a63-menu-separator": null,
     "--a63-menu-shortcut-foreground": null,

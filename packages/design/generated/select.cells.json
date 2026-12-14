@@ -33,6 +33,7 @@
     "--a63-menu-disabled-opacity": "0.56",
     "--a63-menu-highlight-foreground": null,
     "--a63-menu-item-gap": "8px",
+    "--a63-menu-row-min-size": "24px",
     "--a63-menu-selected-indicator": null,
     "--a63-row-min-size": "24px",
     "--a63-space-0_5": "2px",

@@ -59,6 +59,17 @@
   outline: none;
 }
 
+/* The hit area reaches halfway into the gap on each side, so neighbouring rows
+   meet and a tap between two rows still lands on one. The pseudo stays inside the
+   popup, which would clip anything further out; the row height itself is the
+   rest of the target (--a63-menu-row-min-size). */
+.a63-Menu-item::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--a63-menu-gap, 0.125rem) / -2);
+  inset-inline: 0;
+}
+
 .a63-Menu-item svg {
   flex-shrink: 0;
   width: 1rem;
@@ -131,7 +142,7 @@
   font-family: var(--a63-control-font-family);
 }
 
-/* A row: at least the sm control height (scaled by density, never under the row target), padded in, its corner the panel’s less its border and padding, at the sm control size. Its text and highlight colours are slots, so a destructive row and the accent tone can change them under one highlight rule. */
+/* A row: at least the sm control height (scaled by density, never under the menu row target), padded in, its corner the panel’s less its border and padding, at the sm control size. Its text and highlight colours are slots, so a destructive row and the accent tone can change them under one highlight rule. */
 .a63-Menu-item {
   --dropdown-menu-foreground: var(--a63-menu-item-foreground, var(--a63-text-primary));
   --dropdown-menu-highlight-background: var(
@@ -143,10 +154,10 @@
     var(--a63-text-primary)
   );
   gap: var(--a63-menu-item-gap, 0.5rem);
-  /* A full-width row: the whole row is the target and the panel clips an overhanging hit area, so the row itself floors at the row target (44px on touch, the control minimum on fine pointers). */
+  /* A full-width row floors at the menu row target: 36px on touch in the web design language, where a menu keeps the web type size, 44px on touch in the iOS design language, the control minimum on fine pointers. The row's hit area reaches into the gap to its neighbours (menu.native.css). */
   min-height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-    var(--a63-row-min-size, var(--a63-control-min-size))
+    var(--a63-menu-row-min-size, var(--a63-row-min-size, var(--a63-control-min-size)))
   );
   padding-block: var(--a63-menu-item-padding-block, 0.375rem);
   padding-inline: var(--a63-menu-item-padding-inline, 0.5rem);

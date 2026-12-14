@@ -61,6 +61,28 @@
                 }
               }
             },
+            "menu": {
+              "row": {
+                "cap": {
+                  "$type": "dimension",
+                  "$value": { "value": 2.25, "unit": "rem" },
+                  "$description": "The most a menu row's floor may reach: 36px in the web design language, 44px (the touch row floor) in the iOS one. A design-language scope sets it, so --a63-menu-row-min-size follows the language wherever the input scope sits."
+                },
+                "min": {
+                  "size": {
+                    "$type": "dimension",
+                    "$value": "{a63.row.min.size}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "fn": "min",
+                        "args": [{ "ref": "a63.row.min.size" }, { "ref": "a63.menu.row.cap" }]
+                      }
+                    },
+                    "$description": "Rendered floor for a row in a popup menu or listbox (DropdownMenu, ContextMenu, Menubar, Select). In the web design language it stops at 36px on touch, short of the 44px list row: a menu keeps the web type size, and that text in a 44px row reads as an iOS sheet dropped into a web page. The rows sit 2px apart and each row's hit area reaches into that gap, so the tap pitch is 38px (WCAG 2.5.8 asks for 24px). The iOS design language takes the full row floor (44px on touch), where the control type grows with it. Equal to the row floor on fine pointers."
+                  }
+                }
+              }
+            },
             "row": {
               "min": {
                 "size": {
@@ -282,6 +304,22 @@
                 }
               }
             },
+            "menu": {
+              "row": {
+                "min": {
+                  "size": {
+                    "$type": "dimension",
+                    "$value": "{a63.row.min.size}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "fn": "min",
+                        "args": [{ "ref": "a63.row.min.size" }, { "ref": "a63.menu.row.cap" }]
+                      }
+                    }
+                  }
+                }
+              }
+            },
             "row": {
               "min": {
                 "size": {
@@ -340,6 +378,22 @@
                   "xl": {
                     "$type": "dimension",
                     "$value": "{a63.control.min.target}"
+                  }
+                }
+              }
+            },
+            "menu": {
+              "row": {
+                "min": {
+                  "size": {
+                    "$type": "dimension",
+                    "$value": "{a63.row.min.size}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "fn": "min",
+                        "args": [{ "ref": "a63.row.min.size" }, { "ref": "a63.menu.row.cap" }]
+                      }
+                    }
                   }
                 }
               }
@@ -600,6 +654,26 @@
                           { "ref": "a63.space.2" },
                           { "dim": [1, "px"] }
                         ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "menu": {
+              "row": {
+                "cap": {
+                  "$type": "dimension",
+                  "$value": { "value": 2.75, "unit": "rem" }
+                },
+                "min": {
+                  "size": {
+                    "$type": "dimension",
+                    "$value": "{a63.row.min.size}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "fn": "min",
+                        "args": [{ "ref": "a63.row.min.size" }, { "ref": "a63.menu.row.cap" }]
                       }
                     }
                   }

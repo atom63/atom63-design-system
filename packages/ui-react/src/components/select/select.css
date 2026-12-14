@@ -226,12 +226,12 @@
   height: var(--select-icon-size);
 }
 
-/* An option: a row at least the sm control height (the row floor where that is taller, 44px on a coarse pointer), its check in a 16px column, the menu item gap between check and text, and 16px after the text. */
+/* An option: a row at least the sm control height (the menu row floor where that is taller: 36px on touch in the web design language, 44px in the iOS one), its check in a 16px column, the menu item gap between check and text, and 16px after the text. */
 .a63-Select-item {
   --select-indicator-column: 1rem;
   min-height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-    var(--a63-row-min-size, var(--a63-control-min-size))
+    var(--a63-menu-row-min-size, var(--a63-row-min-size, var(--a63-control-min-size)))
   );
   gap: var(--a63-menu-item-gap, var(--a63-space-2));
   padding-inline-end: var(--a63-space-4);

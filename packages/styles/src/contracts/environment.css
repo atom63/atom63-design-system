@@ -68,6 +68,10 @@
     --a63-control-min-size-xl: var(--a63-control-min-size);
     --a63-control-min-target: 1.5rem;
     --a63-control-min-target-lg: var(--a63-control-min-target);
+    /* The most a menu row's floor may reach: 36px in the web design language, 44px (the touch row floor) in the iOS one. A design-language scope sets it, so --a63-menu-row-min-size follows the language wherever the input scope sits. */
+    --a63-menu-row-cap: 2.25rem;
+    /* Rendered floor for a row in a popup menu or listbox (DropdownMenu, ContextMenu, Menubar, Select). In the web design language it stops at 36px on touch, short of the 44px list row: a menu keeps the web type size, and that text in a 44px row reads as an iOS sheet dropped into a web page. The rows sit 2px apart and each row's hit area reaches into that gap, so the tap pitch is 38px (WCAG 2.5.8 asks for 24px). The iOS design language takes the full row floor (44px on touch), where the control type grows with it. Equal to the row floor on fine pointers. */
+    --a63-menu-row-min-size: min(var(--a63-row-min-size), var(--a63-menu-row-cap));
     /* Rendered floor for a full-width ROW (a list/panel row whose whole width is
           the target), as opposed to a compact control sitting inside one. A row
           cannot borrow the pseudo-element trick: rows live in clipping containers
@@ -161,6 +165,7 @@
     --a63-control-min-target: 2.75rem;
     --a63-control-min-target-lg: 3rem;
     --a63-control-min-target-xl: 3.25rem;
+    --a63-menu-row-min-size: min(var(--a63-row-min-size), var(--a63-menu-row-cap));
     --a63-row-min-size: 2.75rem;
   }
 
@@ -177,6 +182,7 @@
     --a63-control-min-target: 1.5rem;
     --a63-control-min-target-lg: var(--a63-control-min-target);
     --a63-control-min-target-xl: var(--a63-control-min-target);
+    --a63-menu-row-min-size: min(var(--a63-row-min-size), var(--a63-menu-row-cap));
     --a63-row-min-size: var(--a63-control-min-size);
   }
 
@@ -225,6 +231,8 @@
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-1), 1px);
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-1_5), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);
+    --a63-menu-row-cap: 2.75rem;
+    --a63-menu-row-min-size: min(var(--a63-row-min-size), var(--a63-menu-row-cap));
     /* Larger, iconic iOS pill switch (web default is 1rem in selection.css). */
     --a63-switch-thumb-size: 1.375rem;
   }
@@ -288,6 +296,8 @@
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
+    --a63-menu-row-cap: 2.25rem;
+    --a63-menu-row-min-size: min(var(--a63-row-min-size), var(--a63-menu-row-cap));
     --a63-switch-thumb-size: 1rem;
   }
 

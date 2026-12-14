@@ -124,11 +124,6 @@ const targets = [
     markup: `<button class="a63-Select-trigger" data-size="sm"><span class="a63-Select-value">A</span></button>`,
     axis: 'height',
   },
-  {
-    name: 'Select item',
-    markup: `<div class="a63-Menu-item a63-Select-item"><span class="a63-Select-item-text">A</span></div>`,
-    axis: 'height',
-  },
 
   /* ── Declared exceptions ──────────────────────────────────────────────
    * These sit inside a scrolling container (`overflow-x: auto` on the Tabs list
@@ -156,6 +151,18 @@ const targets = [
     axis: 'height',
     expected: 30,
     why: 'scrolling segment track clips an overhanging pseudo',
+  },
+  /* A menu or listbox row in the web design language floors at 36px on touch
+   * (--a63-menu-row-min-size), not 44: the menu keeps the web type size, and that
+   * text in a 44px row reads as an iOS sheet in a web page. The row's hit area
+   * reaches 1px into the gap on each side, so the tap pitch is 38px; the fixture
+   * row stands alone, so it measures the same. The iOS design language keeps 44. */
+  {
+    name: 'Select item',
+    markup: `<div class="a63-Menu-item a63-Select-item"><span class="a63-Select-item-text">A</span></div>`,
+    axis: 'height',
+    expected: 38,
+    why: 'web menu rows keep the web rhythm (36px row, 38px tap pitch)',
   },
   {
     name: 'ConnectedPanel trigger',

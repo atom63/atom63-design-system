@@ -386,6 +386,49 @@ export const OpenPhone: Story = {
   },
 }
 
+/* The open menu at phone width on touch in the web design language (a website
+   on a phone): rows keep the web rhythm at 36px instead of the iOS 44px, and
+   each row's hit area reaches across the gap to the next. */
+export const OpenPhoneWeb: Story = {
+  parameters: focusGuardA11y,
+  render: () => <ReviewCell height={360} label="Phone web" providerProps={{ input: 'touch' }} />,
+  play: async ({ canvasElement }) => {
+    await expectWebTouchRows(canvasElement)
+  },
+}
+
+/* Every web menu row on touch is 36px tall, and the hit areas of neighbouring
+   rows meet, so a tap between two rows still lands on one. */
+async function expectWebTouchRows(root: HTMLElement) {
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-a63-input="touch"] .a63-Menu-item')]
+    if (rows.length > 0) {
+      for (const row of rows) {
+        const height = row.getBoundingClientRect().height
+        if (Math.round(height) !== 36)
+          throw new Error(`Expected a 36px web touch row, got ${height}px`)
+      }
+      const [first, second] = rows
+      if (first && second && first.nextElementSibling === second) {
+        const hit = (row: HTMLElement) => {
+          const box = row.getBoundingClientRect()
+          const before = getComputedStyle(row, '::before')
+          return {
+            top: box.top + Number.parseFloat(before.top),
+            bottom: box.bottom - Number.parseFloat(before.bottom),
+          }
+        }
+        if (hit(first).bottom < hit(second).top - 0.5) {
+          throw new Error('Expected neighbouring menu rows to share their gap as hit area')
+        }
+      }
+      return
+    }
+    await new Promise(resolve => setTimeout(resolve, 20))
+  }
+  throw new Error('Expected the open menu inside the touch region')
+}
+
 export const ContractMetadata: Story = {
   render: () => (
     <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>

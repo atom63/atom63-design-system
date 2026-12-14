@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "dropdown-menu",
-  "description": "How a menu’s panel and rows look, in each tone and state. DropdownMenu, ContextMenu, Menubar, Select and Autocomplete draw their panels and rows with it. The panel is the raised overlay surface (the menu’s fill or the overlay fill, gloss, texture, backdrop and shadow, a subtle border at the overlay width and the menu’s radius), a small padding and gap in, at least 8rem wide, in primary text and the control face. A row is at least the sm control height (never under the row target), padded in, its corner the panel’s less its border and padding, at the sm control size; its icons read in the menu’s icon colour, its shortcut in secondary text at xs. Under the pointer or the keys, and while its submenu is open, a row takes the highlight: the neutral hover fill, gloss and shadow, or with tone accent the primary action fill and its foreground on the label, icons and shortcut. A destructive row reads in the danger colour, and highlighted in the neutral tone takes a tenth of the danger action as its fill; the accent highlight paints over it. A disabled row fades to the menu’s disabled opacity. A checked row shows its check, in the row’s icon colour. Group labels are uppercase secondary text at xs, semibold; a separator is a subtle hairline across the panel’s padding. The web renderer prints it as the custom properties and rules of menu.css; menu.native.css holds the layout, the popup’s motion, the inset rows, the keyboard focus ring, the disabled row’s pointer, right-to-left chevrons, reduced motion and forced colours.",
+  "description": "How a menu’s panel and rows look, in each tone and state. DropdownMenu, ContextMenu, Menubar, Select and Autocomplete draw their panels and rows with it. The panel is the raised overlay surface (the menu’s fill or the overlay fill, gloss, texture, backdrop and shadow, a subtle border at the overlay width and the menu’s radius), a small padding and gap in, at least 8rem wide, in primary text and the control face. A row is at least the sm control height (never under the menu row target), padded in, its corner the panel’s less its border and padding, at the sm control size; its icons read in the menu’s icon colour, its shortcut in secondary text at xs. Under the pointer or the keys, and while its submenu is open, a row takes the highlight: the neutral hover fill, gloss and shadow, or with tone accent the primary action fill and its foreground on the label, icons and shortcut. A destructive row reads in the danger colour, and highlighted in the neutral tone takes a tenth of the danger action as its fill; the accent highlight paints over it. A disabled row fades to the menu’s disabled opacity. A checked row shows its check, in the row’s icon colour. Group labels are uppercase secondary text at xs, semibold; a separator is a subtle hairline across the panel’s padding. The web renderer prints it as the custom properties and rules of menu.css; menu.native.css holds the layout, the popup’s motion, the inset rows, the keyboard focus ring, the disabled row’s pointer, right-to-left chevrons, reduced motion and forced colours.",
   "axes": ["tone"],
   "axisDefaults": {
     "tone": "neutral"
@@ -98,7 +98,7 @@
       }
     },
     {
-      "description": "A row: at least the sm control height (scaled by density, never under the row target), padded in, its corner the panel’s less its border and padding, at the sm control size. Its text and highlight colours are slots, so a destructive row and the accent tone can change them under one highlight rule.",
+      "description": "A row: at least the sm control height (scaled by density, never under the menu row target), padded in, its corner the panel’s less its border and padding, at the sm control size. Its text and highlight colours are slots, so a destructive row and the accent tone can change them under one highlight rule.",
       "part": "item",
       "when": {},
       "slots": {
@@ -146,9 +146,12 @@
               }
             },
             {
-              "var": "--a63-row-min-size",
+              "var": "--a63-menu-row-min-size",
               "fallback": {
-                "var": "--a63-control-min-size"
+                "var": "--a63-row-min-size",
+                "fallback": {
+                  "var": "--a63-control-min-size"
+                }
               }
             }
           ]
@@ -217,7 +220,7 @@
         }
       },
       "notes": {
-        "min-height": "A full-width row: the whole row is the target and the panel clips an overhanging hit area, so the row itself floors at the row target (44px on touch, the control minimum on fine pointers)."
+        "min-height": "A full-width row floors at the menu row target: 36px on touch in the web design language, where a menu keeps the web type size, 44px on touch in the iOS design language, the control minimum on fine pointers. The row's hit area reaches into the gap to its neighbours (menu.native.css)."
       }
     },
     {

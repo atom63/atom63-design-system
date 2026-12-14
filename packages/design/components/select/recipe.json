@@ -219,7 +219,7 @@
       }
     },
     {
-      "description": "An option: a row at least the sm control height (the row floor where that is taller, 44px on a coarse pointer), its check in a 16px column, the menu item gap between check and text, and 16px after the text.",
+      "description": "An option: a row at least the sm control height (the menu row floor where that is taller: 36px on touch in the web design language, 44px in the iOS one), its check in a 16px column, the menu item gap between check and text, and 16px after the text.",
       "part": "item",
       "when": {},
       "slots": {
@@ -246,9 +246,12 @@
               }
             },
             {
-              "var": "--a63-row-min-size",
+              "var": "--a63-menu-row-min-size",
               "fallback": {
-                "var": "--a63-control-min-size"
+                "var": "--a63-row-min-size",
+                "fallback": {
+                  "var": "--a63-control-min-size"
+                }
               }
             }
           ]

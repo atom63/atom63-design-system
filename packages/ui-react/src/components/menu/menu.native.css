@@ -54,6 +54,17 @@
   outline: none;
 }
 
+/* The hit area reaches halfway into the gap on each side, so neighbouring rows
+   meet and a tap between two rows still lands on one. The pseudo stays inside the
+   popup, which would clip anything further out; the row height itself is the
+   rest of the target (--a63-menu-row-min-size). */
+.a63-Menu-item::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--a63-menu-gap, 0.125rem) / -2);
+  inset-inline: 0;
+}
+
 .a63-Menu-item svg {
   flex-shrink: 0;
   width: 1rem;

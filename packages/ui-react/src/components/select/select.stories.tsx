@@ -364,7 +364,8 @@ export const Phone: Story = {
   ),
 }
 
-/** A coarse web pointer: options grow to the 44px row floor; the 32px trigger
+/** A coarse web pointer: options grow to the 36px web menu row floor (44px only in
+ *  the iOS design language); the 32px trigger
  *  takes a 44px tap through its hit strip (check:control-alignment measures it). */
 export const WebTouch: Story = {
   render: () => (
