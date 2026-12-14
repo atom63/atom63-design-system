@@ -34,8 +34,11 @@ its check.
    panels and popups by slot, and any element painted with a public surface token. A contact shadow
    (at most 1px offset and 2px blur) counts as part of the border, and a fill in the surface material
    (`--a63-surface-panel`, `--a63-surface-overlay`) as the surface itself; a popup's fill is not an
-   edge. Existing findings (371 and 81) are in `audits/runtime-craft-baseline.json`, which only goes
-   down.
+   edge. A floating surface (a system popup by slot, or anything that casts the overlay elevation
+   `--a63-overlay-shadow`) draws one edge plus that elevation: its shadow says how high it floats,
+   not where it ends. Existing findings (371 and 81 at first) are in
+   `audits/runtime-craft-baseline.json`, which only goes down; the follow-ups fix them in the system
+   (Frame as a well, one edge per theme) rather than keep them.
 3. **6c, accent budget.** A runtime count of painted accent fills per story against `accent-cues`.
 4. **6d, consumers.** `atom63 check` reports the same budgets, and the vibe measures read them from
    the policy instead of their own constants.

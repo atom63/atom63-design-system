@@ -1,142 +1,4 @@
 {
-  "inform-corner-flyout--dark": {
-    "one-boundary": {
-      "div \"New case studyA walkthrough of the OS63…\"": 1
-    }
-  },
-  "inform-corner-flyout--default": {
-    "one-boundary": {
-      "div \"New case studyA walkthrough of the OS63…\"": 1
-    }
-  },
-  "inform-corner-flyout--in-a-stack": {
-    "one-boundary": {
-      "div \"New case studyA walkthrough of the OS63…\"": 1
-    }
-  },
-  "inform-corner-flyout--not-dismissable": {
-    "one-boundary": {
-      "div \"New case studyA walkthrough of the OS63…\"": 1
-    }
-  },
-  "inform-corner-flyout--warning": {
-    "one-boundary": {
-      "div \"Heads upA walkthrough of the OS63 windo…\"": 1
-    }
-  },
-  "inform-corner-flyout--with-actions": {
-    "one-boundary": {
-      "div \"New case studyA walkthrough of the OS63…\"": 1
-    }
-  },
-  "inform-corner-flyout--with-media": {
-    "one-boundary": {
-      "div \"New case studyA walkthrough of the OS63…\"": 1
-    }
-  },
-  "inform-corner-flyout--with-media-and-actions": {
-    "one-boundary": {
-      "div \"New case studyA walkthrough of the OS63…\"": 1
-    }
-  },
-  "inform-dialog--danger": {
-    "one-boundary": {
-      "div[slot=dialog-popup] \"Something is brokenThis interface is un…\"": 1
-    }
-  },
-  "inform-dialog--dark": {
-    "one-boundary": {
-      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
-    }
-  },
-  "inform-dialog--default": {
-    "one-boundary": {
-      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
-    }
-  },
-  "inform-dialog--not-dismissable": {
-    "one-boundary": {
-      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
-    }
-  },
-  "inform-dialog--with-actions": {
-    "one-boundary": {
-      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
-    }
-  },
-  "inform-dialog--with-media": {
-    "one-boundary": {
-      "div[slot=dialog-popup] \"Before you continueThis interface is un…\"": 1
-    }
-  },
-  "inform-runtime--arbitration": {
-    "one-boundary": {
-      "div \"Now I can showThe dialog released the b…\"": 1
-    }
-  },
-  "inform-runtime--stacking": {
-    "one-boundary": {
-      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 3Visible — dismiss one and a qu…\"": 1
-    }
-  },
-  "inform-runtime--stacking-bottom-left": {
-    "one-boundary": {
-      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 3Visible — dismiss one and a qu…\"": 1
-    }
-  },
-  "inform-runtime--stacking-top-left": {
-    "one-boundary": {
-      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 3Visible — dismiss one and a qu…\"": 1
-    }
-  },
-  "inform-runtime--stacking-top-right": {
-    "one-boundary": {
-      "div \"Message 1Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 2Visible — dismiss one and a qu…\"": 1,
-      "div \"Message 3Visible — dismiss one and a qu…\"": 1
-    }
-  },
-  "inform-spotlight--dark": {
-    "one-boundary": {
-      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
-    }
-  },
-  "inform-spotlight--default": {
-    "one-boundary": {
-      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
-    }
-  },
-  "inform-spotlight--near-right-edge": {
-    "one-boundary": {
-      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
-    }
-  },
-  "inform-spotlight--near-viewport-bottom": {
-    "one-boundary": {
-      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
-    }
-  },
-  "inform-spotlight--not-dismissable": {
-    "one-boundary": {
-      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
-    }
-  },
-  "inform-spotlight--phone": {
-    "one-boundary": {
-      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
-    }
-  },
-  "inform-spotlight--with-actions": {
-    "one-boundary": {
-      "div \"Command menuPress ⌘K anywhere to jump b…\"": 1
-    }
-  },
   "mdx-blocks-imagecompare--plain": {
     "one-boundary": {
       "div \"BeforeAfter\"": 1
@@ -181,16 +43,6 @@
       "li \"SO-2202CustomerLumen StudioStatusPendin…\"": 1
     }
   },
-  "templates-blocks-detail-panel--desktop": {
-    "one-boundary": {
-      "div[slot=sheet-popup] \"INV-1044Harbor & Co.StatusOverdueIssued…\"": 1
-    }
-  },
-  "templates-blocks-detail-panel--phone": {
-    "one-boundary": {
-      "div[slot=sheet-popup] \"INV-1044Harbor & Co.StatusOverdueIssued…\"": 1
-    }
-  },
   "templates-blocks-getting-started-checklist--themes": {
     "one-boundary": {
       "div[slot=card] \"Get startedThree steps to your first pa…\"": 6
@@ -221,11 +73,6 @@
       "div[slot=card] \"Open invoices14↓3vs. August\"": 6,
       "div[slot=card] \"Overdue5↑2vs. August\"": 6,
       "div[slot=card] \"Revenue$48,200↑12%vs. August\"": 6
-    }
-  },
-  "templates-pages-list-page--selected-phone": {
-    "one-boundary": {
-      "div[slot=sheet-popup] \"INV-1044Harbor & Co.StatusOverdueIssued…\"": 1
     }
   },
   "templates-pages-media-wall-page--themes": {
@@ -300,21 +147,6 @@
       "div \"A light page.Now playing: a dark player…\"": 1
     }
   },
-  "ui-react-autocomplete--empty": {
-    "one-boundary": {
-      "span \"No fruit found.\"": 1
-    }
-  },
-  "ui-react-autocomplete--loading": {
-    "one-boundary": {
-      "span \"Searching fruit…\"": 1
-    }
-  },
-  "ui-react-autocomplete--menu-anatomy": {
-    "one-boundary": {
-      "span \"RecentAppleBananaCherryCitrusGrapefruit…\"": 1
-    }
-  },
   "ui-react-buttongroup--with-input": {
     "horizontal-overflow": {
       "div \"lgCutCopyPaste\"": 1,
@@ -380,11 +212,6 @@
       "div[slot=connected-panel] \"Category/AllProject categoryChoose whic…\"": 6
     }
   },
-  "ui-react-contextmenu--anchored-to-trigger": {
-    "one-boundary": {
-      "div[slot=context-menu-content] \"OpenShow in FinderRemove from Dock\"": 1
-    }
-  },
   "ui-react-frame--endpoints": {
     "one-boundary": {
       "div[slot=frame] \"Compact extensionEndpoint-aware surface…\"": 1,
@@ -419,43 +246,18 @@
       "div \"تصميمهندسةحركةأنظمةخطلونتصميمهندسةحركةأ…\"": 1
     }
   },
-  "ui-react-menu--endpoints": {
-    "one-boundary": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 3
-    }
-  },
-  "ui-react-menu--focus-visible": {
-    "one-boundary": {
-      "div \"ActionsCopy (keyboard focus)⌘CPaste (hi…\"": 1,
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 1
-    }
-  },
-  "ui-react-menu--forced-colors": {
-    "one-boundary": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 2
-    }
-  },
   "ui-react-menu--preview": {
     "nested-outline": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 4
-    },
-    "one-boundary": {
       "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 4
     }
   },
   "ui-react-menu--themes": {
     "nested-outline": {
       "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 7
-    },
-    "one-boundary": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 7
     }
   },
   "ui-react-menu--tones": {
     "nested-outline": {
-      "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 8
-    },
-    "one-boundary": {
       "div \"ActionsCopy⌘CPaste (highlighted)⌘VDisab…\"": 8
     }
   },
@@ -475,9 +277,6 @@
       "div \"retro / lightOpenShare linkAnyone with …\"": 1,
       "div \"terminal / darkOpen\"": 1,
       "div \"terminal / lightOpenShare linkAnyone wi…\"": 1
-    },
-    "one-boundary": {
-      "div[slot=popover-content] \"Share linkAnyone with the link can view…\"": 5
     }
   },
   "ui-react-resizable--nested": {

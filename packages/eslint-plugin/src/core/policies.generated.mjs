@@ -53,7 +53,7 @@ export const compositionPolicies = [
     agentRule: 'one-boundary',
     scope: 'element',
     budget:
-      'A surface draws one of a border, a fill that stands out from its host, or an outer shadow. A contact shadow (at most 1px offset and 2px blur) is part of the border, and a fill in the surface material (panel, overlay) is the surface itself.',
+      'A surface draws one of a border, a fill that stands out from its host, or an outer shadow. A contact shadow (at most 1px offset and 2px blur) is part of the border, and a fill in the surface material (panel, overlay) is the surface itself. A floating surface (a popup, or anything that casts the overlay elevation) draws one edge plus its elevation: its outer shadow says how high it floats, not where it ends.',
     max: 1,
     checks: [
       {

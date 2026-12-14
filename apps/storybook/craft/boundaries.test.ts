@@ -82,6 +82,15 @@ describe('one-boundary', () => {
     expect(checkBoundaries(document.body)).toEqual([])
   })
 
+  it('lets a floating surface draw one edge plus its elevation', () => {
+    mount(
+      '<style>:root { --a63-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) }</style>' +
+        '<div data-slot="popover-content" style="width: 200px; height: 80px; background: white; border: 1px solid gray; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2)">Popover</div>' +
+        '<div style="width: 200px; height: 80px; background: white; border: 1px solid gray; box-shadow: var(--a63-overlay-shadow)">Menu</div>'
+    )
+    expect(checkBoundaries(document.body)).toEqual([])
+  })
+
   it('leaves controls alone, even painted with a surface token', () => {
     mount(
       '<style>:root { --a63-surface-muted: rgb(230, 230, 230) }</style>' +
