@@ -4,6 +4,14 @@ import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { CDPSession, Locator, Page } from 'playwright'
+import {
+  ANNOTATION_SIZES,
+  type AnnotationEdge,
+  annotationAnchor,
+  annotationLayout,
+  annotationScale,
+  annotationScript,
+} from './annotate.ts'
 import { type CameraMove, cameraFilter, cameraLegs, settle } from './camera.ts'
 import {
   bandHeight,
@@ -280,6 +288,8 @@ export class Director {
   private segments: { start: number; end: number; scale: number }[] = []
   private camera = { zoom: 1, cx: 0.5, cy: 0.5 }
   private captions: Caption[] = []
+  /** Annotations, for the reading-time check and the SRT (they are drawn in the page, not at encode). */
+  private notes: Caption[] = []
   private specCount = 0
   readonly page: Page
   readonly viewport: { width: number; height: number }
@@ -592,6 +602,84 @@ export class Director {
   }
 
   /**
+   * Points at a piece of UI: a dot on the target, a straight line out from it, and `text` in a bubble at the end
+   * of the line. The dot sits on the middle of the target's `edge` (default `top`), or at `at` (page pixels from
+   * the box's top left, for a text baseline). The bubble goes on that side, or the other when it doesn't fit,
+   * slid inside the shot and never over the target. Waits for the camera to land first, and is sized for that
+   * shot. Replaces the previous annotation; `annotate()` with no target clears it. Two lines at most. Measure
+   * once: call it when the target has stopped moving.
+   */
+  async annotate(
+    target?: Locator,
+    text?: string,
+    options: { edge?: AnnotationEdge; at?: { x: number; y: number } } = {}
+  ) {
+    if (this.captionOptions === false && text)
+      throw new Error('annotate() is not available in a comparison: its sides play the same script')
+    await this.page.evaluate(annotationScript(this.motion.ease.css))
+    const now = this.now()
+    const open = this.notes[this.notes.length - 1]
+    if (open && open.end === undefined) open.end = now
+    if (!target || !text) {
+      await this.page.evaluate(() =>
+        (window as unknown as { __demoNoteClear: () => void }).__demoNoteClear()
+      )
+      return
+    }
+    // Let the camera land, at full length, so the note is sized for the shot it appears in.
+    const last = this.moves[this.moves.length - 1]
+    const landed = last ? last.start + this.motion.seconds - this.now() : 0
+    if (landed > 0) await this.hold(landed * 1000)
+    const box = await target.boundingBox()
+    if (!box) throw new Error(`annotate: "${text}" has no target on screen`)
+    const k = annotationScale(this.viewport.width, this.camera.zoom)
+    const sizes = Object.fromEntries(
+      Object.entries(ANNOTATION_SIZES).map(([key, value]) => [key, value * k])
+    ) as { [K in keyof typeof ANNOTATION_SIZES]: number }
+    const measured = await this.page.evaluate(
+      ([value, s]) =>
+        (
+          window as unknown as {
+            __demoNoteMeasure: (
+              a: string,
+              b: unknown
+            ) => { width: number; height: number; lines: number }
+          }
+        ).__demoNoteMeasure(value, s),
+      [text, sizes] as const
+    )
+    if (measured.lines > 2)
+      throw new Error(`annotate: "${text}" runs to ${measured.lines} lines; keep it to two`)
+    const width = this.viewport.width / this.camera.zoom
+    const height = this.viewport.height / this.camera.zoom
+    const edge = options.edge ?? 'top'
+    const layout = annotationLayout({
+      anchor: annotationAnchor(box, edge, options.at),
+      target: box,
+      bubble: measured,
+      shot: {
+        x: this.camera.cx * this.viewport.width - width / 2,
+        y: this.camera.cy * this.viewport.height - height / 2,
+        width,
+        height,
+      },
+      edge,
+      line: sizes.line,
+      gap: sizes.gap,
+      inset: sizes.inset,
+      corner: sizes.radius + 6 * k,
+    })
+    await this.page.evaluate(
+      ([value, s, l]) =>
+        (
+          window as unknown as { __demoNoteShow: (a: string, b: unknown, c: unknown) => void }
+        ).__demoNoteShow(value, s, l),
+      [text, sizes, layout] as const
+    )
+    this.notes.push({ start: this.now(), title: text })
+  }
+
+  /**
    * Draws spec marks on a target: a dashed box, hairline guides across the frame at its edges (`guides`,
    * default true) and a mono `label` such as "shift 0 → 1". Marks stay until `unmark()`.
    */
@@ -714,6 +802,8 @@ export class Director {
     await this.cdp?.detach().catch(() => undefined)
     const end = this.now()
     this.caption()
+    const open = this.notes[this.notes.length - 1]
+    if (open && open.end === undefined) open.end = end
     await this.renderCaptions()
     return end
   }
@@ -829,7 +919,13 @@ export class Director {
     })
     const chains = [`[0:v]${base}[base]`, ...overlay.chains]
     const inputs = overlay.inputs
-    for (const warning of captionWarnings(cues)) console.warn(`  ${warning}`)
+    const noteCues = this.notes.map(note => ({
+      start: warp(note.start),
+      end: Math.min(note.end === undefined ? end : warp(note.end), end),
+      title: note.title,
+    }))
+    const spoken = [...cues, ...noteCues].sort((a, b) => a.start - b.start)
+    for (const warning of captionWarnings(spoken)) console.warn(`  ${warning}`)
     const filterFile = join(this.frameDir, 'filter.txt')
     writeFileSync(filterFile, chains.join(';\n'))
     execFileSync(
@@ -868,9 +964,9 @@ export class Director {
       ],
       { stdio: 'inherit' }
     )
-    writeSrt(outFile, cues)
+    writeSrt(outFile, spoken)
     const cover = outFile.replace(/\.mp4$/, '.jpg')
-    if ((options.cover ?? true) && cues.length)
+    if ((options.cover ?? true) && spoken.length)
       // The cover shows the last card too, so take it from the video.
       execFileSync(
         'ffmpeg',
