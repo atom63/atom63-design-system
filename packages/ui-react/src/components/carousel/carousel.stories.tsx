@@ -48,6 +48,7 @@ function Slide({ label }: { label: string }) {
         borderRadius: '0.75rem',
         color: 'var(--a63-text-primary)',
         display: 'flex',
+        flexWrap: 'wrap',
         fontSize: 32,
         fontWeight: 600,
         height: 220,
@@ -107,7 +108,7 @@ export const WithDots: Story = {
 export const DotShapes: Story = {
   parameters: repeatedLandmarks,
   render: () => (
-    <div style={{ display: 'grid', gap: 24, maxWidth: 520 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24, maxWidth: 520 }}>
       {(['dot', 'pill'] as const).map(shape => (
         <Carousel key={shape}>
           <CarouselContent>
@@ -129,7 +130,7 @@ export const DotShapes: Story = {
 export const DotTones: Story = {
   parameters: repeatedLandmarks,
   render: () => (
-    <div style={{ display: 'grid', gap: 24, maxWidth: 520 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24, maxWidth: 520 }}>
       {(['neutral', 'accent'] as const).map(tone => (
         <Carousel key={tone}>
           <CarouselContent>
@@ -153,6 +154,7 @@ export const DotTones: Story = {
                   borderRadius: '0.75rem',
                   color: 'var(--a63-on-media-foreground)',
                   display: 'flex',
+                  flexWrap: 'wrap',
                   fontSize: 32,
                   fontWeight: 600,
                   height: 220,
@@ -234,7 +236,7 @@ export const MultiPerView: Story = {
 export const Themes: Story = {
   parameters: repeatedLandmarks,
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12 }}>
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
@@ -245,6 +247,7 @@ export const Themes: Story = {
                 borderRadius: '0.75rem',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}
@@ -277,7 +280,7 @@ export const Themes: Story = {
 export const Endpoints: Story = {
   parameters: repeatedLandmarks,
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12 }}>
       {[
         {
           label: 'Web',
@@ -305,6 +308,7 @@ export const Endpoints: Story = {
               borderRadius: 'var(--radius-lg)',
               color: 'var(--a63-text-primary)',
               display: 'flex',
+              flexWrap: 'wrap',
               gap: 12,
               padding: '0.75rem',
             }}

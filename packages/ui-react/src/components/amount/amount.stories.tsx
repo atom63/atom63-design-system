@@ -35,7 +35,7 @@ export const Fractions: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
       {amountFractions.map(fraction => (
-        <div key={fraction} style={{ display: 'flex', gap: 24 }}>
+        <div key={fraction} style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
           <Amount
             currency="USD"
             fraction={fraction}

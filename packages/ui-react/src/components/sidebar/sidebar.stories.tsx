@@ -486,7 +486,9 @@ export const DocsPreview: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: 16 }}>
+    <div
+      style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start', padding: 16 }}
+    >
       {sidebarContract.variants.map(variant => (
         <div key={variant} style={{ display: 'grid', gap: 8 }}>
           <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)' }}>{variant}</span>
@@ -698,6 +700,7 @@ export const Themes: Story = {
                 borderRadius: 'var(--radius-lg)',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}

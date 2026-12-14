@@ -73,7 +73,7 @@ export const PauseToggle: Story = {
 
 export const Reverse: Story = {
   render: () => (
-    <div style={{ width: 420 }}>
+    <div style={{ width: 420, maxWidth: '100%' }}>
       <Marquee reverse>
         {chips.map(c => (
           <Chip key={c} label={c} />
@@ -87,7 +87,7 @@ export const Reverse: Story = {
    right and loops without a gap. */
 export const RightToLeft: Story = {
   render: () => (
-    <UIProvider dir="rtl" lang="ar" style={{ width: 420 }}>
+    <UIProvider dir="rtl" lang="ar" style={{ width: 420, maxWidth: '100%' }}>
       <Marquee>
         {['تصميم', 'هندسة', 'حركة', 'أنظمة', 'خط', 'لون'].map(c => (
           <Chip key={c} label={c} />
@@ -113,7 +113,7 @@ export const Vertical: Story = {
    rendered: give users your own control. */
 export const Paused: Story = {
   render: () => (
-    <div style={{ width: 420 }}>
+    <div style={{ width: 420, maxWidth: '100%' }}>
       <Marquee paused>
         {chips.map(c => (
           <Chip key={c} label={c} />
@@ -136,6 +136,7 @@ export const Themes: Story = {
                 borderRadius: 'var(--a63-surface-radius, var(--radius-lg))',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 overflow: 'hidden',
                 padding: '0.75rem',
@@ -191,6 +192,7 @@ function EndpointMarquee({ label }: { label: string }) {
         background: 'var(--a63-surface-panel)',
         color: 'var(--a63-text-primary)',
         display: 'flex',
+        flexWrap: 'wrap',
         gap: 12,
         overflow: 'hidden',
         padding: 12,

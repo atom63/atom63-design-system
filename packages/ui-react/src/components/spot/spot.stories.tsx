@@ -14,24 +14,27 @@ const meta = {
     hues: { control: 'check', options: spotHues },
   },
   args: { aspect: 'square', composition: 'orbit', plate: 'muted' },
-  decorators: [
-    Story => (
-      <div style={{ inlineSize: 280 }}>
-        <Story />
-      </div>
-    ),
-  ],
 } satisfies Meta<typeof Spot>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Playground: Story = {}
+/* A single spot at a card's illustration width. Stories that lay out several
+   spots set their own width instead. */
+const cardWidth: NonNullable<Story['decorators']> = [
+  Story => (
+    <div style={{ inlineSize: 280, maxInlineSize: '100%' }}>
+      <Story />
+    </div>
+  ),
+]
+
+export const Playground: Story = { decorators: cardWidth }
 
 export const Compositions: Story = {
   decorators: [
     Story => (
-      <div style={{ inlineSize: 640 }}>
+      <div style={{ inlineSize: 640, maxInlineSize: '100%' }}>
         <Story />
       </div>
     ),
@@ -46,6 +49,7 @@ export const Compositions: Story = {
 }
 
 export const WithMark: Story = {
+  decorators: cardWidth,
   render: args => (
     <Spot {...args}>
       <Receipt aria-hidden />
@@ -57,7 +61,7 @@ export const Wide: Story = {
   args: { aspect: 'wide', composition: 'scatter', hues: ['emerald', 'yellow', 'fuchsia'] },
   decorators: [
     Story => (
-      <div style={{ inlineSize: 480 }}>
+      <div style={{ inlineSize: 480, maxInlineSize: '100%' }}>
         <Story />
       </div>
     ),
@@ -65,15 +69,16 @@ export const Wide: Story = {
 }
 
 export const Themes: Story = {
-  decorators: [
-    Story => (
-      <div style={{ inlineSize: 'auto' }}>
-        <Story />
-      </div>
-    ),
-  ],
   render: () => (
-    <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(4, 160px)' }}>
+    <div
+      style={{
+        display: 'grid',
+        gap: 12,
+        gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
+        inlineSize: 676,
+        maxInlineSize: '100%',
+      }}
+    >
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
