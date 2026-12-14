@@ -1,5 +1,19 @@
 # @atom63/styles
 
+## 0.1.0-beta.36
+
+### Minor Changes
+
+- [#792](https://github.com/atom63/atom63-design-system/pull/792) [`7d3c65e`](https://github.com/atom63/atom63-design-system/commit/7d3c65e18b433092a718c9eff92e8a6808b02030) Thanks [@atom63](https://github.com/atom63)! - Each theme draws a surface's edge once. Aqua surfaces drop their border and keep the gel drop shadow; Retro surfaces keep the 2px outset bevel and drop the outer bevel shadow (the inset light and shade stay); Terminal surfaces keep their border and drop the inner accent ring. Cards, frames, panels, alerts, tabs and empty states follow, since they read `--a63-surface-border-width` and `--a63-surface-shadow`.
+
+### Patch Changes
+
+- [#793](https://github.com/atom63/atom63-design-system/pull/793) [`d927260`](https://github.com/atom63/atom63-design-system/commit/d927260be54e3b4713d4b201a5d02855f4f2ac11) Thanks [@atom63](https://github.com/atom63)! - Add the public, read-only `--a63-on-category-foreground` (`text-on-category-foreground`): the white glyph or label on a solid category fill, such as an app-icon plate. Every category hue mixed 80% with 20% `--a63-media-stage` gives it 3:1; a browser test holds that. Closes [#783](https://github.com/ATOM63/atom63-design-system/issues/783).
+
+- [#788](https://github.com/atom63/atom63-design-system/pull/788) [`5f15a7a`](https://github.com/atom63/atom63-design-system/commit/5f15a7a7d9eaa39111435da4f103bb7e11765775) Thanks [@atom63](https://github.com/atom63)! - Add the public, read-only `--a63-on-media-shadow` and `--a63-on-media-shadow-strong`, with the `text-shadow-on-media(-strong)` and `drop-shadow-on-media(-strong)` utilities, for a bare mark or label drawn straight on a photo or wallpaper. Each is one shadow with no spread, so it works as `text-shadow` and inside `filter: drop-shadow()`. Closes [#784](https://github.com/ATOM63/atom63-design-system/issues/784).
+
+- [#787](https://github.com/atom63/atom63-design-system/pull/787) [`08b449e`](https://github.com/atom63/atom63-design-system/commit/08b449e357560d3bd8575d9fdddb8b78a81011ed) Thanks [@atom63](https://github.com/atom63)! - Make the theme-following control details public so products stop reading internal tokens for control-like surfaces of their own: `--a63-control-radius` (overridable, in Corner radius), and read-only `--a63-field-shadow`, `--a63-surface-inner-shadow`, `--a63-surface-backdrop` (Elevation) and `--a63-control-feedback-duration` / `--a63-control-feedback-ease` (Motion). Closes [#785](https://github.com/ATOM63/atom63-design-system/issues/785).
+
 ## 0.1.0-beta.35
 
 ### Patch Changes

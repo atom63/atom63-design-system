@@ -1,5 +1,17 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.51
+
+### Minor Changes
+
+- [#786](https://github.com/atom63/atom63-design-system/pull/786) [`818fca7`](https://github.com/atom63/atom63-design-system/commit/818fca7702d81599edf794643915618e740e95a7) Thanks [@atom63](https://github.com/atom63)! - Frame is now a well: the tray draws the one edge and its panels separate from it by fill. `Frame` `border` defaults to `off` (was `strong`), a `FramePanel` no longer inherits the tray's ring (it takes one only from its own `border`), and panels drop the outer surface shadow. This removes the nested outlines and stacked panel edges the runtime `one-boundary` and `nested-outline` checks found. Pass `border="subtle"` or `"strong"` to ring a tray or a panel explicitly.
+
+### Patch Changes
+
+- Updated dependencies [[`818fca7`](https://github.com/atom63/atom63-design-system/commit/818fca7702d81599edf794643915618e740e95a7), [`d927260`](https://github.com/atom63/atom63-design-system/commit/d927260be54e3b4713d4b201a5d02855f4f2ac11), [`5f15a7a`](https://github.com/atom63/atom63-design-system/commit/5f15a7a7d9eaa39111435da4f103bb7e11765775), [`7d3c65e`](https://github.com/atom63/atom63-design-system/commit/7d3c65e18b433092a718c9eff92e8a6808b02030), [`08b449e`](https://github.com/atom63/atom63-design-system/commit/08b449e357560d3bd8575d9fdddb8b78a81011ed)]:
+  - @atom63/ui-foundation@0.2.0-beta.31
+  - @atom63/styles@0.1.0-beta.36
+
 ## 0.2.0-beta.50
 
 ### Patch Changes
