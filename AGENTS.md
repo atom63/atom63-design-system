@@ -75,6 +75,10 @@ version for coding agents.
 - **Independent review:** a fresh Claude subagent by default. Ask Codex only when YZ asks for it or a second
   opinion is needed, not on every round (this overrides the Codex default in the lead skill's review step).
 - **Score UI with the craft rubric** (`packages/design/rubric/craft-rubric.json`, docs page "Craft rubric").
+- **Outside references:** YZ keeps a list of component libraries, other design systems and product examples in
+  vault63, `30 Resources/Design/2026-12-14 Design System & Product References.md`
+  ([atom63/vault63](https://github.com/atom63/vault63)). Read it when looking for prior art; borrow the idea,
+  then build it from this system's tokens and components, and add new finds there, not here.
 - **Changesets:** a change to a published package (`@atom63/styles`, `@atom63/ui-foundation`,
   `@atom63/ui-react`, `@atom63/mdx`, `@atom63/inform`, `@atom63/agent`, `@atom63/widgets`,
   `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`, `@atom63/demo-recorder`; the list is `scripts/design-system/published-packages.mjs`) needs
