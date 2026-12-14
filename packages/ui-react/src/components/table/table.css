@@ -64,6 +64,8 @@
   width: 100%;
   caption-side: bottom;
   font-size: var(--a63-control-font-size-sm);
+  /* Figures take equal widths, so numbers in a column line up digit for digit. */
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Header ────────────────────────────────────────────────────────────── */
