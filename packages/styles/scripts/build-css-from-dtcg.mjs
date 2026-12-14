@@ -197,7 +197,10 @@ function formatValue(type, value, name, knownNames) {
       if (layers.length === 0) return 'none'
       return layers
         .map(layer => {
-          const lengths = [layer.offsetX, layer.offsetY, layer.blur, layer.spread].map(length =>
+          // A zero spread is left out: it draws the same box-shadow, and the value then
+          // also works where CSS takes no spread (text-shadow, filter: drop-shadow()).
+          const spread = layer.spread?.value === 0 ? [] : [layer.spread]
+          const lengths = [layer.offsetX, layer.offsetY, layer.blur, ...spread].map(length =>
             formatValue('dimension', length, name, knownNames)
           )
           const color = formatValue('color', layer.color, name, knownNames)

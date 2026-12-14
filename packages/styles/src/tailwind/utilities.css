@@ -101,6 +101,25 @@
   box-shadow: var(--a63-elevation-4);
 }
 
+/* On media: lift a bare mark or label drawn straight on a photo or wallpaper, with
+   no backplate. One shadow each, so the same token serves text-shadow and
+   filter: drop-shadow(). `-strong` is for large type and big marks. */
+@utility text-shadow-on-media {
+  text-shadow: var(--a63-on-media-shadow);
+}
+
+@utility text-shadow-on-media-strong {
+  text-shadow: var(--a63-on-media-shadow-strong);
+}
+
+@utility drop-shadow-on-media {
+  filter: drop-shadow(var(--a63-on-media-shadow));
+}
+
+@utility drop-shadow-on-media-strong {
+  filter: drop-shadow(var(--a63-on-media-shadow-strong));
+}
+
 /* The floating material of menus, popovers and dialogs in one utility, for a
    surface of your own that floats: a dock, a command bar, a widget. It paints
    what the components paint (fill, the theme's gloss and texture, border,

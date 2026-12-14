@@ -298,6 +298,8 @@
     "--a63-on-media-border",
     "--a63-on-media-foreground",
     "--a63-on-media-ring",
+    "--a63-on-media-shadow",
+    "--a63-on-media-shadow-strong",
     "--a63-on-media-surface",
     "--a63-on-media-surface-strong",
     "--a63-on-media-veil",
@@ -2466,6 +2468,14 @@
     },
     "--a63-on-media-ring": {
       "tier": "public"
+    },
+    "--a63-on-media-shadow": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-on-media-shadow-strong": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-on-media-surface": {
       "tier": "public"
