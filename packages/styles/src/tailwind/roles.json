@@ -156,7 +156,8 @@
         "category-neutral-subtle-foreground": "--a63-category-neutral-subtle-foreground",
         "category-stone": "--a63-category-stone",
         "category-stone-subtle": "--a63-category-stone-subtle",
-        "category-stone-subtle-foreground": "--a63-category-stone-subtle-foreground"
+        "category-stone-subtle-foreground": "--a63-category-stone-subtle-foreground",
+        "on-category-foreground": "--a63-on-category-foreground"
       }
     },
     {

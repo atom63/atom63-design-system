@@ -145,6 +145,7 @@
   --category-stone: var(--a63-category-stone);
   --category-stone-subtle: var(--a63-category-stone-subtle);
   --category-stone-subtle-foreground: var(--a63-category-stone-subtle-foreground);
+  --on-category-foreground: var(--a63-on-category-foreground);
 
   /* Media */
   --media-stage: var(--a63-media-stage);
