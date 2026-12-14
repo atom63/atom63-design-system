@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   ThemeMatrix,
   themeMatrixParameters,
@@ -15,7 +15,7 @@ const meta = {
   component: GettingStartedChecklist,
   decorators: [inMain],
   // The card sizes to its container, so the story gives it the canvas width.
-  parameters: { ...landmarkParameters, layout: 'padded' },
+  parameters: blockParameters,
 } satisfies Meta<typeof GettingStartedChecklist>
 
 export default meta

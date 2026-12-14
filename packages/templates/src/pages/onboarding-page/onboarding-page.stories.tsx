@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import {
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -13,7 +13,7 @@ import { OnboardingPage } from './onboarding-page'
 const meta = {
   title: 'Templates/Pages/Onboarding page',
   component: OnboardingPage,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof OnboardingPage>
 
 export default meta

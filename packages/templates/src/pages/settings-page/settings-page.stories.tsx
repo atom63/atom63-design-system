@@ -5,7 +5,7 @@ import { waitFor } from 'storybook/test'
 import {
   checkSafeArea,
   compactGlobals,
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -17,7 +17,7 @@ import { SettingsPage } from './settings-page'
 const meta = {
   title: 'Templates/Pages/Settings page',
   component: SettingsPage,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof SettingsPage>
 
 export default meta

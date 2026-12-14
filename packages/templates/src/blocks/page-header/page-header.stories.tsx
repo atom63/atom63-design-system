@@ -4,7 +4,7 @@ import { Download, Plus } from 'lucide-react'
 
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -16,7 +16,7 @@ import { PageHeader } from './page-header'
 const meta = {
   title: 'Templates/Blocks/Page header',
   component: PageHeader,
-  parameters: landmarkParameters,
+  parameters: blockParameters,
   decorators: [inMain],
 } satisfies Meta<typeof PageHeader>
 

@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useSyncExternalStore } from 'react'
 
 import {
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -17,7 +17,7 @@ import { ChatPanel, type ChatPanelMessage } from './chat-panel'
 const meta = {
   title: 'Templates/Blocks/Chat panel',
   component: ChatPanel,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof ChatPanel>
 
 export default meta

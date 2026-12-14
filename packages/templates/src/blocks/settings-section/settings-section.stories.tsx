@@ -14,7 +14,7 @@ import { useState } from 'react'
 import {
   compactGlobals,
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -56,7 +56,7 @@ function Demo() {
 const meta = {
   title: 'Templates/Blocks/Settings section',
   component: Demo,
-  parameters: landmarkParameters,
+  parameters: blockParameters,
   decorators: [inMain],
 } satisfies Meta<typeof Demo>
 

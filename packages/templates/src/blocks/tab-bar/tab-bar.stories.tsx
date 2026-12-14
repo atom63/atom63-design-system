@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ArrowLeftRight, Bitcoin, House, LineChart, Sparkles } from 'lucide-react'
 
 import {
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   ThemeMatrix,
   themeMatrixParameters,
@@ -12,7 +12,7 @@ import { TabBar } from './tab-bar'
 const meta = {
   title: 'Templates/Blocks/Tab bar',
   component: TabBar,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof TabBar>
 
 export default meta

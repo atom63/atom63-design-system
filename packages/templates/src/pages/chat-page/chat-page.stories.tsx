@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ChatPanelMessage } from '../../blocks/chat-panel/chat-panel'
 import {
   checkSafeArea,
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -15,7 +15,7 @@ import { ChatPage } from './chat-page'
 const meta = {
   title: 'Templates/Pages/Chat page',
   component: ChatPage,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof ChatPage>
 
 export default meta

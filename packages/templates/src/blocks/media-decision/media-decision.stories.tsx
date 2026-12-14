@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { candidates } from '../../media-fixtures'
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   ThemeMatrix,
   themeMatrixParameters,
@@ -38,7 +38,7 @@ function Stateful(props: MediaDecisionProps) {
 const meta = {
   title: 'Templates/Blocks/Media decision',
   component: MediaDecision,
-  parameters: { ...landmarkParameters, layout: 'padded' },
+  parameters: blockParameters,
   decorators: [inMain],
   args,
   render: props => <Stateful {...props} />,

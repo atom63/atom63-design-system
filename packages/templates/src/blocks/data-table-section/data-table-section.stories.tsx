@@ -16,7 +16,7 @@ import { useState } from 'react'
 
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -72,7 +72,7 @@ const args = {
 const meta = {
   title: 'Templates/Blocks/Data table section',
   component: DataTableSection<Order>,
-  parameters: landmarkParameters,
+  parameters: blockParameters,
   decorators: [inMain],
 } satisfies Meta<typeof DataTableSection<Order>>
 

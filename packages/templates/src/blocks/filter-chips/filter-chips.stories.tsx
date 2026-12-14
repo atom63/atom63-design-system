@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   ThemeMatrix,
   themeMatrixParameters,
@@ -28,7 +28,7 @@ function Stateful(props: FilterChipsProps) {
 const meta = {
   title: 'Templates/Blocks/Filter chips',
   component: FilterChips,
-  parameters: { ...landmarkParameters, layout: 'padded' },
+  parameters: blockParameters,
   decorators: [inMain],
   args: { 'aria-label': 'Filter pictures', chips, onValueChange: () => undefined, value: 'all' },
   render: props => <Stateful {...props} />,

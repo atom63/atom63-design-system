@@ -54,7 +54,7 @@ export const themeMatrixParameters = {
  * visible label. The theme matrix replaces these rules: its theme captions sit
  * outside the template's landmarks by design.
  */
-export const landmarkParameters = {
+const landmarkParameters = {
   a11y: {
     config: {
       rules: [
@@ -64,6 +64,16 @@ export const landmarkParameters = {
     },
   },
 }
+
+/*
+ * A template fills the width a product gives it, so its stories never render
+ * in Storybook's centered default, which shrink-wraps the story: a grid of
+ * auto-fit columns or a `w-full` card collapses to a sliver there. A block sits
+ * on a padded canvas; a page, or a block that is page chrome (an app shell, a
+ * tab bar), takes the whole canvas.
+ */
+export const blockParameters = { ...landmarkParameters, layout: 'padded' } as const
+export const pageParameters = { ...landmarkParameters, layout: 'fullscreen' } as const
 
 /* A content block sits in a page's main landmark; its stories render it there. */
 export const inMain = (Story: ComponentType) => (
