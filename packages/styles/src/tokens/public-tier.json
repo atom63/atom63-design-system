@@ -16,7 +16,7 @@
         },
         "--a63-surface-panel": {
           "role": "card",
-          "description": "Cards, panels and sheets that sit on the page."
+          "description": "Cards, panels and sheets that sit on the page. In light mode it sits within a hair of --a63-surface-page by design, so a panel draws its edge in --a63-border-subtle (or a surface shadow) there; in dark mode the fill carries the step."
         },
         "--a63-surface-overlay": {
           "role": "popover",
