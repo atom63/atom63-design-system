@@ -35,7 +35,7 @@
   },
   "templates-blocks-auth-card--themes": {
     "one-boundary": {
-      "div[slot=card] \"Reset passwordWe'll email you a link to…\"": 6
+      "div[slot=card] \"Reset passwordWe'll email you a link to…\"": 4
     }
   },
   "templates-blocks-data-table-section--selected-phone": {
@@ -45,61 +45,61 @@
   },
   "templates-blocks-getting-started-checklist--themes": {
     "one-boundary": {
-      "div[slot=card] \"Get startedThree steps to your first pa…\"": 6
+      "div[slot=card] \"Get startedThree steps to your first pa…\"": 4
     }
   },
   "templates-blocks-settings-section--themes": {
     "one-boundary": {
-      "div[slot=card] \"Invoice paidWhen a customer pays an inv…\"": 6
+      "div[slot=card] \"Invoice paidWhen a customer pays an inv…\"": 4
     }
   },
   "templates-blocks-stat-row--themes": {
     "one-boundary": {
-      "div[slot=card] \"Customers128\"": 6,
-      "div[slot=card] \"Open invoices14↓3vs. August\"": 6,
-      "div[slot=card] \"Overdue5↑2vs. August\"": 6,
-      "div[slot=card] \"Revenue$48,200↑12%vs. August\"": 6
+      "div[slot=card] \"Customers128\"": 4,
+      "div[slot=card] \"Open invoices14↓3vs. August\"": 4,
+      "div[slot=card] \"Overdue5↑2vs. August\"": 4,
+      "div[slot=card] \"Revenue$48,200↑12%vs. August\"": 4
     }
   },
   "templates-pages-collections-page--themes": {
     "one-boundary": {
-      "a[slot=card] \"Album covers2 projects\"": 6,
-      "a[slot=card] \"Posters3 projects\"": 6
+      "a[slot=card] \"Album covers2 projects\"": 4,
+      "a[slot=card] \"Posters3 projects\"": 4
     }
   },
   "templates-pages-dashboard-page--themes": {
     "one-boundary": {
-      "div[slot=card] \"Customers128\"": 6,
-      "div[slot=card] \"Open invoices14↓3vs. August\"": 6,
-      "div[slot=card] \"Overdue5↑2vs. August\"": 6,
-      "div[slot=card] \"Revenue$48,200↑12%vs. August\"": 6
+      "div[slot=card] \"Customers128\"": 4,
+      "div[slot=card] \"Open invoices14↓3vs. August\"": 4,
+      "div[slot=card] \"Overdue5↑2vs. August\"": 4,
+      "div[slot=card] \"Revenue$48,200↑12%vs. August\"": 4
     }
   },
   "templates-pages-media-wall-page--themes": {
     "one-boundary": {
-      "button[slot=card] \"View Monday 06\"": 6,
-      "button[slot=card] \"View Monday 07\"": 6,
-      "button[slot=card] \"View Monday 08\"": 6,
-      "button[slot=card] \"View Monday 09\"": 6,
-      "button[slot=card] \"View Monday 10\"": 6
+      "button[slot=card] \"View Monday 06\"": 4,
+      "button[slot=card] \"View Monday 07\"": 4,
+      "button[slot=card] \"View Monday 08\"": 4,
+      "button[slot=card] \"View Monday 09\"": 4,
+      "button[slot=card] \"View Monday 10\"": 4
     }
   },
   "templates-pages-onboarding-page--themes": {
     "one-boundary": {
-      "div[slot=card] \"Get started0 of 3 donexNext: Create you…\"": 6
+      "div[slot=card] \"Get started0 of 3 donexNext: Create you…\"": 4
     }
   },
   "templates-pages-settings-page--themes": {
     "one-boundary": {
-      "div[slot=card] \"Delete workspaceDeletes every invoice, …\"": 6,
-      "div[slot=card] \"Display nameShown on every invoice you …\"": 6,
-      "div[slot=card] \"Invoice paidWhen a customer pays an inv…\"": 6,
-      "div[slot=card] \"Two-step verificationRequired by your w…\"": 6
+      "div[slot=card] \"Delete workspaceDeletes every invoice, …\"": 4,
+      "div[slot=card] \"Display nameShown on every invoice you …\"": 4,
+      "div[slot=card] \"Invoice paidWhen a customer pays an inv…\"": 4,
+      "div[slot=card] \"Two-step verificationRequired by your w…\"": 4
     }
   },
   "templates-pages-sign-in-page--themes": {
     "one-boundary": {
-      "div[slot=card] \"TallySign in to manage your invoices.Em…\"": 6
+      "div[slot=card] \"TallySign in to manage your invoices.Em…\"": 4
     }
   },
   "tokens-aliases--surfaces": {
@@ -161,7 +161,7 @@
   },
   "ui-react-card--themes": {
     "one-boundary": {
-      "div[slot=card] \"Timeline entryA static surface panel wi…\"": 6
+      "div[slot=card] \"Timeline entryA static surface panel wi…\"": 4
     }
   },
   "ui-react-carousel--dot-shapes": {
@@ -209,7 +209,7 @@
   },
   "ui-react-connectedpanel--themes": {
     "one-boundary": {
-      "div[slot=connected-panel] \"Category/AllProject categoryChoose whic…\"": 6
+      "div[slot=connected-panel] \"Category/AllProject categoryChoose whic…\"": 4
     }
   },
   "ui-react-frame--endpoints": {
@@ -360,8 +360,6 @@
     "one-boundary": {
       "div[slot=card] \"aqua / dark$48,210+12.4%vs last month\"": 1,
       "div[slot=card] \"aqua / light$48,210+12.4%vs last month\"": 1,
-      "div[slot=card] \"retro / dark$48,210+12.4%vs last month\"": 1,
-      "div[slot=card] \"retro / light$48,210+12.4%vs last month\"": 1,
       "div[slot=card] \"terminal / dark$48,210+12.4%vs last mon…\"": 1,
       "div[slot=card] \"terminal / light$48,210+12.4%vs last mo…\"": 1
     }
