@@ -1311,9 +1311,9 @@
       },
       "properties": {
         "min-width": {
-          "var": "--a63-control-min-target-lg",
+          "var": "--a63-control-min-size-lg",
           "fallback": {
-            "ref": "a63.control.min.target"
+            "ref": "a63.control.min.size"
           }
         },
         "font-size": {
@@ -1369,9 +1369,9 @@
       },
       "properties": {
         "min-width": {
-          "var": "--a63-control-min-target-xl",
+          "var": "--a63-control-min-size-xl",
           "fallback": {
-            "ref": "a63.control.min.target"
+            "ref": "a63.control.min.size"
           }
         },
         "font-size": {
@@ -1464,7 +1464,7 @@
         "aspect-ratio": 1
       },
       "notes": {
-        "width": "Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-target instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the \"small in both axes\" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead."
+        "width": "Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-size instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the \"small in both axes\" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead."
       },
       "slots": {
         "outdent": {

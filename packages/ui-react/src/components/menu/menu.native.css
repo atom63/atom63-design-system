@@ -54,6 +54,19 @@
   outline: none;
 }
 
+/* A row keeps the height of the design language on every pointer (decision
+   2026-12-14). A row followed by another row owns the gap below it, so
+   neighbouring hit areas meet and a tap between two rows still lands on one.
+   Only gaps between rows are covered: a pseudo past the first or last row would
+   overflow the list and make a scrolling one (Autocomplete, Select) scroll. */
+.a63-Menu-item:has(+ .a63-Menu-item)::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  inset-block-end: calc(-1 * var(--a63-menu-gap, 0.125rem));
+}
+
 .a63-Menu-item svg {
   flex-shrink: 0;
   width: 1rem;

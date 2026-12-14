@@ -179,14 +179,15 @@ export const MobileOverflow: Story = {
     if (!track || track.scrollWidth <= track.clientWidth)
       throw new Error('The overflow track does not scroll')
     expectSelectedInView(canvasElement, 'At rest')
-    /* The scrolling track clips hit areas drawn outside it, so on touch the track
-       itself reaches the 44px target. */
+    /* A scrolling track clips hit areas drawn outside it, and its height follows
+       the design language, not the input (decision 2026-12-14). So while it
+       scrolls, a segment's target is the whole height of the track: its hit area
+       spans the inset above and below it. */
     const segment = track.querySelector<HTMLElement>('.a63-SegmentedControl-item')
-    const hitArea = segment ? getComputedStyle(segment, '::after') : null
-    const insetBlock = hitArea ? -Number.parseFloat(hitArea.insetBlockStart) : 0
-    const targetHeight = (segment?.getBoundingClientRect().height ?? 0) + 2 * insetBlock
-    if (targetHeight < 44)
-      throw new Error(`A touch segment's target is ${targetHeight}px tall, below 44px`)
+    if (!segment) throw new Error('Expected a segment')
+    const hitHeight = Number.parseFloat(getComputedStyle(segment, '::after').height)
+    if (hitHeight < Math.max(44, track.clientHeight) - 0.5)
+      throw new Error(`A touch segment's hit area is ${hitHeight}px tall, below 44px`)
   },
 }
 
@@ -208,9 +209,9 @@ export const PhoneTarget: Story = {
     for (const segment of canvasElement.querySelectorAll<HTMLElement>(
       '.a63-SegmentedControl-item'
     )) {
-      const hitArea = getComputedStyle(segment, '::after')
-      const insetBlock = -Number.parseFloat(hitArea.insetBlockStart)
-      const targetHeight = segment.getBoundingClientRect().height + 2 * insetBlock
+      /* The segment keeps the phone's rendered height; its invisible hit area
+         reaches the target (decision 2026-12-14). */
+      const targetHeight = Number.parseFloat(getComputedStyle(segment, '::after').height)
       if (targetHeight < 44 - 0.5)
         throw new Error(`A phone segment's target is ${targetHeight}px tall, below 44px`)
     }

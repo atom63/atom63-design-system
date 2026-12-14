@@ -16,7 +16,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--a63-control-min-target);
+  min-width: var(--a63-control-min-size);
   height: var(--button-height);
   min-height: var(--button-height);
   padding: 0 var(--button-padding-inline);
@@ -627,7 +627,7 @@
   );
   --button-padding-inline: var(--a63-control-padding-inline-lg);
   --button-icon-size: var(--a63-control-icon-size-lg);
-  min-width: var(--a63-control-min-target-lg, var(--a63-control-min-target));
+  min-width: var(--a63-control-min-size-lg, var(--a63-control-min-size));
   font-size: var(--a63-control-font-size-lg);
   line-height: var(--typography-base-line-height);
 }
@@ -641,7 +641,7 @@
   );
   --button-padding-inline: var(--a63-control-padding-inline-xl);
   --button-icon-size: var(--a63-control-icon-size-xl);
-  min-width: var(--a63-control-min-target-xl, var(--a63-control-min-target));
+  min-width: var(--a63-control-min-size-xl, var(--a63-control-min-size));
   font-size: var(--a63-control-font-size-xl);
   line-height: var(--typography-lg-line-height);
 }
@@ -672,7 +672,7 @@
 .a63-Button[data-size='icon-lg'],
 .a63-Button[data-size='icon-xl'] {
   --button-outdent: calc((var(--button-height) - var(--button-icon-size)) / 2);
-  /* Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-target instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the "small in both axes" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead. */
+  /* Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-size instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the "small in both axes" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead. */
   width: var(--button-height);
   min-width: var(--button-height);
   min-height: var(--button-height);

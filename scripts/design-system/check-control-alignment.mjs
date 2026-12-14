@@ -125,14 +125,14 @@ const targets = [
     axis: 'height',
   },
   {
-    name: 'Select item',
-    markup: `<div class="a63-Menu-item a63-Select-item"><span class="a63-Select-item-text">A</span></div>`,
+    name: 'SegmentedControl item',
+    markup: `<div class="a63-SegmentedControl"><div class="a63-SegmentedControl-track"><button class="a63-SegmentedControl-item" data-pick>A</button><button class="a63-SegmentedControl-item">B</button></div></div>`,
     axis: 'height',
   },
 
   /* ── Declared exceptions ──────────────────────────────────────────────
-   * These sit inside a scrolling container (`overflow-x: auto` on the Tabs list
-   * and the SegmentedControl track, which computes overflow-y to auto too), so a
+   * Tabs sit inside a scrolling container (`overflow-x: auto` on the list, which
+   * computes overflow-y to auto too), so a
    * hit-area pseudo-element is clipped and cannot deliver the target. Reaching 44 would mean raising their RENDERED
    * height on touch.
    *
@@ -141,6 +141,12 @@ const targets = [
    * 31.5pt sitting INSIDE a 44pt tappable row, and Apple's own segmented control
    * is 32pt — so a blanket 44 here would be wrong. Tabs and segments stay on the
    * rendered ramp.
+   *
+   * A web menu row is the other exception: decision 2026-12-14 keeps visual size
+   * with the design language, and rows 2px apart cannot each own 44px without
+   * stealing taps from their neighbours, so a row's target is its pitch (28px
+   * row + the gap it shares), above WCAG 2.2's 24px. The iOS language raises the
+   * row itself to 44.
    *
    * Lower these numbers only by making the target bigger. */
   {
@@ -151,11 +157,11 @@ const targets = [
     why: 'scrolling tab list clips an overhanging pseudo',
   },
   {
-    name: 'SegmentedControl item',
-    markup: `<div class="a63-SegmentedControl"><div class="a63-SegmentedControl-track"><button class="a63-SegmentedControl-item" data-pick>A</button><button class="a63-SegmentedControl-item">B</button></div></div>`,
+    name: 'Select item',
+    markup: `<div class="a63-Select-list"><div class="a63-Menu-item a63-Select-item" data-pick><span class="a63-Select-item-text">A</span></div><div class="a63-Menu-item a63-Select-item"><span class="a63-Select-item-text">B</span></div></div>`,
     axis: 'height',
     expected: 30,
-    why: 'scrolling segment track clips an overhanging pseudo',
+    why: 'a web menu row keeps its web height on touch (decision 2026-12-14); its target is the row pitch, gap shared with the next row',
   },
   {
     name: 'ConnectedPanel trigger',

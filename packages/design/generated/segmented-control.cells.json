@@ -19,8 +19,6 @@
     "--a63-control-height-sm": "28px",
     "--a63-control-min-size": "24px",
     "--a63-control-min-size-lg": "24px",
-    "--a63-control-min-target": "24px",
-    "--a63-control-min-target-lg": "24px",
     "--a63-control-padding-inline-lg": "14px",
     "--a63-control-padding-inline-md": "12px",
     "--a63-control-padding-inline-sm": "10px",
@@ -62,7 +60,7 @@
         "slot:inset": "3px",
         "slot:item-padding": "12px",
         "slot:radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
-        "slot:touch-floor": ["26px","26px","26px","26px","26px","26px","28px","28px","26px","26px"]
+        "slot:size-floor": ["26px","26px","26px","26px","26px","26px","28px","28px","26px","26px"]
       },
       "track": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9821 0 none)","oklch(0.2107 0.0195 259.18)"],

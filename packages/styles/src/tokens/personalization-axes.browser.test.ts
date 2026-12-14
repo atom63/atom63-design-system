@@ -294,18 +294,30 @@ describe('design language axis', () => {
 })
 
 describe('input axis', () => {
-  it('separates the rendered floor from the interaction floor on touch', () => {
-    // Raising rendered geometry to the touch target is what collapsed xs/sm/md
-    // to a single 44px rung on every phone. See web-ios-token-parity.md.
+  it('adds hit area on touch and leaves the rendered floors to the design language', () => {
+    // Decision 2026-12-14: visual size follows the design language; touch only
+    // raises the interaction floors. Raising rendered geometry on touch is what
+    // inflated web menus, sidebars and tabs on a phone (#801).
     root().setAttribute('data-a63-input', 'touch')
-    expect(cssVar('--a63-control-min-size')).toBe('2rem')
+    expect(cssVar('--a63-control-min-size')).toBe('1.5rem')
+    expect(cssVar('--a63-row-min-size')).toBe('1.5rem')
     expect(cssVar('--a63-control-min-target')).toBe('2.75rem')
+    expect(cssVar('--a63-row-min-target')).toBe('2.75rem')
+  })
+
+  it('takes the rendered floors from the iOS language on any pointer', () => {
+    root().setAttribute('data-a63-design-language', 'ios')
+    root().setAttribute('data-a63-input', 'pointer')
+    expect(cssVar('--a63-control-min-size')).toBe('2rem')
+    expect(cssVar('--a63-row-min-size')).toBe('2.75rem')
+    expect(cssVar('--a63-control-min-target')).toBe('1.5rem')
   })
 
   it('drops both floors back to the pointer minimum', () => {
     root().setAttribute('data-a63-input', 'pointer')
     expect(cssVar('--a63-control-min-size')).toBe('1.5rem')
     expect(cssVar('--a63-control-min-target')).toBe('1.5rem')
+    expect(cssVar('--a63-row-min-target')).toBe('1.5rem')
   })
 })
 

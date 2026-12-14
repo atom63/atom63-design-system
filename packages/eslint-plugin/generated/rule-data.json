@@ -356,6 +356,7 @@
     "--a63-panel-backdrop",
     "--a63-radius-control",
     "--a63-row-min-size",
+    "--a63-row-min-target",
     "--a63-row-padding-block-md",
     "--a63-row-padding-block-sm",
     "--a63-row-padding-block-xs",
@@ -2586,6 +2587,9 @@
       "tier": "internal"
     },
     "--a63-row-min-size": {
+      "tier": "internal"
+    },
+    "--a63-row-min-target": {
       "tier": "internal"
     },
     "--a63-row-padding-block-md": {

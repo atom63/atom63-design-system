@@ -179,7 +179,7 @@
   font-size: var(--a63-control-font-size-sm);
 }
 
-/* The lg size, with the large hit target where a form factor sets one. */
+/* The lg size, at least the lg rendered floor wide. */
 .a63-Toggle[data-size='lg'] {
   --toggle-content-lh: var(--typography-base-line-height);
   --toggle-height: max(
@@ -189,7 +189,7 @@
   );
   --toggle-padding-inline: var(--a63-control-padding-inline-lg);
   --toggle-icon-size: var(--a63-control-font-size-lg);
-  min-width: var(--a63-control-min-target-lg, var(--a63-control-min-target));
+  min-width: var(--a63-control-min-size-lg, var(--a63-control-min-size));
   font-size: var(--a63-control-font-size-lg);
 }
 

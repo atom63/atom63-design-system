@@ -545,7 +545,7 @@
       }
     },
     {
-      "description": "Interactive: a margin grows the space around the chip to the minimum target, without growing the chip.",
+      "description": "Interactive: a margin grows the space around the chip to the rendered floor, without growing the chip; a touch screen adds the hit area (badge.native.css).",
       "when": {
         "state": "interactive"
       },
@@ -564,7 +564,7 @@
                     "op": "-",
                     "args": [
                       {
-                        "var": "--a63-control-min-target"
+                        "var": "--a63-control-min-size"
                       },
                       {
                         "ref": "badge.height"

@@ -453,7 +453,7 @@
   inset-inline-end: 0;
   display: flex;
   aspect-ratio: 1 / 1;
-  width: var(--a63-control-min-target);
+  width: var(--a63-control-min-size);
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -567,7 +567,7 @@
 }
 /* reserve room for a menu-action */
 .a63-Sidebar-menu-item:has([data-sidebar='menu-action']) .a63-Sidebar-menu-button {
-  padding-inline-end: calc(var(--a63-control-min-target) + var(--a63-space-1));
+  padding-inline-end: calc(var(--a63-control-min-size) + var(--a63-space-1));
 }
 /* size ramp */
 .a63-Sidebar-menu-button[data-size='md'],
@@ -645,7 +645,7 @@
   inset-inline-end: 0;
   display: flex;
   aspect-ratio: 1 / 1;
-  width: var(--a63-control-min-target);
+  width: var(--a63-control-min-size);
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -838,4 +838,15 @@
   .a63-Sidebar-menu-action {
     transition: none;
   }
+}
+
+/* Group and menu actions draw at the rendered floor; touch adds the hit area. */
+.a63-Sidebar-group-action,
+.a63-Sidebar-menu-action::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
 }

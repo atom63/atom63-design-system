@@ -97,19 +97,6 @@
   font-size: var(--a63-control-font-size-sm);
 }
 
-/* The rendered row is sm-sized, but a coarse pointer still needs a full target.
- * Both sidebar part classes are named so this outranks their own height rules. */
-@media (pointer: coarse) {
-  .a63-Sidebar-menu-button.a63-SidebarNavTree-item,
-  .a63-Sidebar-menu-sub-button.a63-SidebarNavTree-item {
-    height: max(
-      calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-      var(--a63-control-min-target),
-      var(--nav-row-content-floor)
-    );
-  }
-}
-
 /* Collapsible row: link + expand toggle share a hover surface. */
 .a63-SidebarNavTree-row {
   display: flex;
@@ -166,8 +153,8 @@
 .a63-SidebarNavTree-toggle {
   position: relative;
   display: flex;
-  width: var(--a63-control-min-target);
-  height: var(--a63-control-min-target);
+  width: var(--a63-control-min-size);
+  height: var(--a63-control-min-size);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -217,4 +204,15 @@
   .a63-SidebarNavTree-chevron {
     transition: none;
   }
+}
+
+/* The toggle draws at the rendered floor; a touch screen gets its 44px target
+   from an invisible hit area, never from a larger toggle (decision 2026-12-14). */
+.a63-SidebarNavTree-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
 }

@@ -314,7 +314,7 @@
   );
 }
 .a63-ButtonGroup[data-size='lg'] > :is([data-button], [data-slot='button']) {
-  min-width: var(--a63-control-min-target-lg, var(--a63-control-min-target));
+  min-width: var(--a63-control-min-size-lg, var(--a63-control-min-size));
 }
 
 .a63-ButtonGroup[data-size='xl'],
@@ -325,7 +325,7 @@
   );
 }
 .a63-ButtonGroup[data-size='xl'] > :is([data-button], [data-slot='button']) {
-  min-width: var(--a63-control-min-target-xl, var(--a63-control-min-target));
+  min-width: var(--a63-control-min-size-xl, var(--a63-control-min-size));
 }
 
 /* Icon sizes: square members (width == effective height, including min-target). */
