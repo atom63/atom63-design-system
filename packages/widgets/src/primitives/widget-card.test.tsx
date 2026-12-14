@@ -111,7 +111,7 @@ describe('WidgetCard', () => {
     const title = container.querySelector<HTMLElement>('[data-slot="widget-card-title-text"]')
     expect(title).toHaveClass('a63-WidgetCardTitle-text')
     expect(declarations('.a63-WidgetCardTitle-text').color).toBe(
-      'color-mix(in oklab, var(--a63-text-secondary) 70%, transparent)'
+      'color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent)'
     )
     // The inline values the role writes; getComputedStyle resolves em to px.
     expect(title?.style.fontWeight).toBe('500')
