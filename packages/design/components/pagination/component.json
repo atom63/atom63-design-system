@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "pagination",
+  "intent": "Move through pages of results: the current page, its neighbours, previous and next, with gaps shown.",
+  "anatomy": {
+    "root": {
+      "role": "The navigation landmark.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The row of entries.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One entry of the row.",
+      "presence": "always"
+    },
+    "link": {
+      "role": "A page's link, drawn as a ghost button; the current page is marked.",
+      "presence": "always"
+    },
+    "previous": {
+      "role": "The labelled link to the previous page.",
+      "presence": "optional"
+    },
+    "next": {
+      "role": "The labelled link to the next page.",
+      "presence": "optional"
+    },
+    "ellipsis": {
+      "role": "A gap of pages not listed, with a hidden label.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "current", "rest"],
+    "values": {
+      "rest": {
+        "description": "A page's link as a ghost button.",
+        "drawn": "base",
+        "required": true
+      },
+      "current": {
+        "description": "The page being shown: marked as the current page and drawn as the outlined button.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "Previous or next at the end of the range: no destination, not focusable, announced as disabled.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "navigate": {
+      "description": "Each link goes to its page; previous and next are labelled, and turn off at the ends.",
+      "states": ["rest", "current", "disabled"],
+      "outcomes": ["marks-the-current-page", "labels-previous-and-next", "ends-are-disabled-links"]
+    }
+  },
+  "outcomes": {
+    "marks-the-current-page": {
+      "kind": "accessibility",
+      "description": "Links are anchors, and the current page's is marked current.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/pagination/pagination.test.tsx",
+          "name": "renders the link as an anchor and marks the active page"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/pagination/pagination.test.tsx",
+          "name": "inactive link uses the ghost variant"
+        }
+      ]
+    },
+    "labels-previous-and-next": {
+      "kind": "accessibility",
+      "description": "Previous and next carry labels, which the caller can replace.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/pagination/pagination.test.tsx",
+          "name": "renders labelled previous / next controls"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/pagination/pagination.test.tsx",
+          "name": "lets children replace the visible and hidden labels"
+        }
+      ]
+    },
+    "ends-are-disabled-links": {
+      "kind": "accessibility",
+      "description": "At an end, previous or next has no destination, takes no focus and is announced as disabled.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/pagination/pagination.test.tsx",
+          "name": "disables previous / next: no href, not focusable, announced as disabled"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

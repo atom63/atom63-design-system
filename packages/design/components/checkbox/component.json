@@ -1,0 +1,173 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "checkbox",
+  "intent": "Turn one option on or off, alone or among a list of independent options, with a mixed state for a parent whose children differ.",
+  "anatomy": {
+    "root": {
+      "role": "The box: the whole control, which takes the press and carries the fill, edge and focus ring.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "The check, or the dash for the mixed state, drawn inside the box.",
+      "presence": "state",
+      "states": ["checked", "indeterminate"]
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "invalid", "indeterminate", "checked", "unchecked"],
+    "values": {
+      "unchecked": {
+        "description": "Off: an empty box on the control fill.",
+        "drawn": "base",
+        "required": true
+      },
+      "checked": {
+        "description": "On: the box takes the selected fill and shows its check.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "indeterminate": {
+        "description": "Mixed: some of the options it stands for are on; the box shows a dash.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "It cannot be changed; drawn quieter and keeps its value.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "invalid": {
+        "description": "Its value fails the form's rule; the edge takes the danger colour.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "toggle": {
+      "description": "A click, a tap or Space flips the value once and reports it; a disabled box does nothing.",
+      "states": ["unchecked", "checked", "indeterminate", "disabled"],
+      "outcomes": ["activation-toggles-value", "disabled-prevents-change", "shows-every-value"],
+      "transitions": [
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["unchecked"],
+          "blockedBy": ["disabled"],
+          "to": "checked",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["checked"],
+          "blockedBy": ["disabled"],
+          "to": "unchecked",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " "
+          },
+          "from": ["unchecked"],
+          "blockedBy": ["disabled"],
+          "to": "checked",
+          "emits": "value-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "key": " "
+          },
+          "from": ["checked"],
+          "blockedBy": ["disabled"],
+          "to": "unchecked",
+          "emits": "value-change",
+          "focus": "stays"
+        }
+      ]
+    },
+    "validate": {
+      "description": "A form marks the box invalid when its value breaks a rule.",
+      "states": ["invalid"],
+      "outcomes": ["exposes-invalid"]
+    }
+  },
+  "outcomes": {
+    "activation-toggles-value": {
+      "kind": "shared",
+      "description": "One click or Space flips the value once and reports the new value.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "toggles on a click and on Space, reporting each new value"
+        }
+      ]
+    },
+    "disabled-prevents-change": {
+      "kind": "shared",
+      "description": "A disabled box does not change or report.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "does not change while disabled"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "reflects the disabled state"
+        }
+      ]
+    },
+    "shows-every-value": {
+      "kind": "accessibility",
+      "description": "Checked and mixed values are exposed and drawn, and a box whose indicator is hidden stays a named checkbox.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "reflects defaultChecked as data-checked + shows the indicator"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "reflects the indeterminate state"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "can hide its indicator while staying a labelled checkbox"
+        }
+      ]
+    },
+    "exposes-invalid": {
+      "kind": "accessibility",
+      "description": "An invalid box is marked invalid for assistive technology.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "marks an invalid box for assistive technology"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "value-feedback": {
+      "description": "The box eases its fill, edge and shadow as it turns on or off and on hover and focus.",
+      "states": ["checked", "unchecked", "indeterminate"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

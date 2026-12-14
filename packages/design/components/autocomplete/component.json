@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "autocomplete",
+  "intent": "Type into a field and pick from suggestions that narrow as you type, while free text stays allowed.",
+  "anatomy": {
+    "root": {
+      "role": "The autocomplete: it holds the query, whether the list is open and which suggestion is highlighted.",
+      "presence": "always"
+    },
+    "input-group": {
+      "role": "The field's frame: the text box with its optional icon, clear button and trigger.",
+      "presence": "always"
+    },
+    "input": {
+      "role": "The text box, a combobox that owns the list.",
+      "presence": "always"
+    },
+    "start-addon": {
+      "role": "An icon or text at the field's start.",
+      "presence": "optional"
+    },
+    "icon": {
+      "role": "A glyph in the field.",
+      "presence": "optional"
+    },
+    "clear": {
+      "role": "A button that empties the query.",
+      "presence": "optional"
+    },
+    "trigger": {
+      "role": "A button that opens the full list.",
+      "presence": "optional"
+    },
+    "value": {
+      "role": "The chosen value, where the field shows one.",
+      "presence": "optional"
+    },
+    "positioner": {
+      "role": "Places the list below the field and keeps it on screen.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "popup": {
+      "role": "The suggestions panel: the overlay plate.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "list": {
+      "role": "The listbox of suggestions.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "collection": {
+      "role": "The suggestions of one group.",
+      "presence": "optional"
+    },
+    "group": {
+      "role": "A titled group of suggestions.",
+      "presence": "optional"
+    },
+    "group-label": {
+      "role": "A group's title.",
+      "presence": "optional"
+    },
+    "row": {
+      "role": "A row of a grid list.",
+      "presence": "optional"
+    },
+    "item": {
+      "role": "A suggestion, drawn as a menu row.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "separator": {
+      "role": "A rule between groups, outside the listbox semantics.",
+      "presence": "optional"
+    },
+    "empty": {
+      "role": "What the list says when nothing matches.",
+      "presence": "state",
+      "states": ["empty"]
+    },
+    "status": {
+      "role": "A polite live region that announces what the list holds.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": [
+      "disabled",
+      "invalid",
+      "loading",
+      "empty",
+      "highlighted",
+      "hover",
+      "open",
+      "closed"
+    ],
+    "values": {
+      "closed": {
+        "description": "Only the field shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The suggestions show below the field.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "highlighted": {
+        "description": "The suggestion under the pointer or the arrow keys, drawn with the menu highlight fill.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "hover": {
+        "description": "The pointer is over the clear or trigger button.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "The field takes no input; drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "empty": {
+        "description": "Nothing matches the query; the list says so.",
+        "drawn": "structure"
+      },
+      "loading": {
+        "description": "Suggestions are on their way; the status region says so.",
+        "drawn": "structure"
+      },
+      "invalid": {
+        "description": "The value fails the form's rule; the field takes the danger edge.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "suggest": {
+      "description": "Typing filters the suggestions and opens the list; the arrow keys move the highlight and Enter takes it; the input stays a combobox.",
+      "states": ["closed", "open", "highlighted", "empty"],
+      "outcomes": ["filters-as-you-type", "keeps-combobox-semantics"]
+    },
+    "clear": {
+      "description": "The clear button empties the query, and the status region reports the change.",
+      "states": ["open", "loading"],
+      "outcomes": ["clears-and-announces"]
+    },
+    "validate": {
+      "description": "An invalid value is marked on the input.",
+      "states": ["invalid", "disabled", "hover"],
+      "outcomes": ["exposes-invalid"]
+    }
+  },
+  "outcomes": {
+    "filters-as-you-type": {
+      "kind": "shared",
+      "description": "Typing narrows the suggestions, and the empty state shows when nothing matches.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/autocomplete/autocomplete.test.tsx",
+          "name": "filters suggestions, exposes the empty state, and keeps combobox semantics"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/autocomplete/autocomplete.test.tsx",
+          "name": "renders the open popup and its items"
+        }
+      ]
+    },
+    "keeps-combobox-semantics": {
+      "kind": "accessibility",
+      "description": "The input is a combobox that controls a listbox, and separators stay out of it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/autocomplete/autocomplete.test.tsx",
+          "name": "filters suggestions, exposes the empty state, and keeps combobox semantics"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/autocomplete/autocomplete.test.tsx",
+          "name": "keeps the separator between groups out of the listbox semantics"
+        }
+      ]
+    },
+    "clears-and-announces": {
+      "kind": "accessibility",
+      "description": "Clearing empties the query, and a polite status region announces the list.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/autocomplete/autocomplete.test.tsx",
+          "name": "clears a query and exposes a polite status region"
+        }
+      ]
+    },
+    "exposes-invalid": {
+      "kind": "accessibility",
+      "description": "An invalid field is marked for assistive technology and drawn with the danger edge.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/autocomplete/autocomplete.test.tsx",
+          "name": "marks an invalid input for assistive tech and the recipe"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "popup-enter-exit": {
+      "description": "The list fades in from slightly smaller and out the same way.",
+      "states": ["open", "closed"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

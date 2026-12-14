@@ -32,7 +32,7 @@
           "values": 1310
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -112,7 +112,7 @@
           "values": 10410
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -186,6 +186,28 @@
           "names-the-regions": "untested",
           "fits-a-phone": "untested",
           "owns-the-bottom-inset": "untested"
+        }
+      }
+    },
+    "autocomplete": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "filters-as-you-type": "tested",
+          "keeps-combobox-semantics": "tested",
+          "clears-and-announces": "tested",
+          "exposes-invalid": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "filters-as-you-type": "untested",
+          "keeps-combobox-semantics": "untested",
+          "clears-and-announces": "untested",
+          "exposes-invalid": "untested"
         }
       }
     },
@@ -279,7 +301,7 @@
           "values": 610
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -322,7 +344,7 @@
           "values": 31140
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -334,6 +356,24 @@
           "exposes-label": "untested",
           "announces-loading": "untested",
           "disabled-while-loading": "untested"
+        }
+      }
+    },
+    "button-group": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "lays-out-in-its-orientation-and-size": "tested",
+          "tells-children-they-are-grouped": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "lays-out-in-its-orientation-and-size": "untested",
+          "tells-children-they-are-grouped": "untested"
         }
       }
     },
@@ -437,7 +477,7 @@
           "values": 18140
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -655,6 +695,38 @@
         }
       }
     },
+    "checkbox": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "activation-toggles-value": "tested",
+          "disabled-prevents-change": "tested",
+          "shows-every-value": "tested",
+          "exposes-invalid": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "transitions": {
+          "status": "stale",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "activation-toggles-value": "untested",
+          "disabled-prevents-change": "untested",
+          "shows-every-value": "untested",
+          "exposes-invalid": "untested"
+        }
+      }
+    },
     "collapsible": {
       "react": {
         "role": "product",
@@ -682,7 +754,7 @@
           "values": 180
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -762,7 +834,7 @@
           "values": 7160
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -776,6 +848,46 @@
           "a-choice-shows-it-is-on": "untested",
           "escape-returns-focus": "untested",
           "closes-on-an-outside-press": "untested"
+        }
+      }
+    },
+    "copy-button": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "button",
+          "check": "packages/styles/src/recipe-cells/button.browser.test.ts › Button golden cells match Chromium"
+        },
+        "transitions": {
+          "status": "checked",
+          "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
+        },
+        "outcomes": {
+          "copies-and-confirms": "tested",
+          "names-itself-by-its-label": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "passed",
+          "composes": "button",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "3979e88",
+          "values": 31140
+        },
+        "transitions": {
+          "status": "stale",
+          "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
+          "commit": "8babfef",
+          "cases": 138
+        },
+        "outcomes": {
+          "copies-and-confirms": "untested",
+          "names-itself-by-its-label": "untested"
         }
       }
     },
@@ -846,7 +958,7 @@
           "values": 9170
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -881,7 +993,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -927,7 +1039,7 @@
           "values": 7160
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1015,6 +1127,50 @@
         }
       }
     },
+    "file-dropzone": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "reports-accepted-files": "tested",
+          "shows-the-drag": "tested",
+          "is-a-named-file-input": "tested",
+          "takes-nothing-while-off": "tested",
+          "exposes-invalid": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "reports-accepted-files": "untested",
+          "shows-the-drag": "untested",
+          "is-a-named-file-input": "untested",
+          "takes-nothing-while-off": "untested",
+          "exposes-invalid": "untested"
+        }
+      }
+    },
+    "form": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "wires-label-description-and-message": "tested",
+          "shows-and-clears-errors": "tested",
+          "focuses-the-first-invalid-control": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "wires-label-description-and-message": "untested",
+          "shows-and-clears-errors": "untested",
+          "focuses-the-first-invalid-control": "untested"
+        }
+      }
+    },
     "hover-card": {
       "react": {
         "role": "product",
@@ -1033,7 +1189,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1076,7 +1232,7 @@
           "values": 5430
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1088,6 +1244,28 @@
           "exposes-label": "untested",
           "exposes-value": "untested",
           "announces-invalid": "untested"
+        }
+      }
+    },
+    "input-otp": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "takes-a-pasted-code": "tested",
+          "deletes-and-hints-one-time-code": "tested",
+          "shows-the-value-in-boxes": "tested",
+          "exposes-invalid-and-disabled": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "takes-a-pasted-code": "untested",
+          "deletes-and-hints-one-time-code": "untested",
+          "shows-the-value-in-boxes": "untested",
+          "exposes-invalid-and-disabled": "untested"
         }
       }
     },
@@ -1271,7 +1449,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1339,7 +1517,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1350,6 +1528,36 @@
           "keyboard-reaches-the-panel": "untested",
           "escape-returns-focus": "untested",
           "marks-the-current-page": "untested"
+        }
+      }
+    },
+    "number-field": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "input",
+          "check": "packages/styles/src/recipe-cells/input.browser.test.ts › Input golden cells match Chromium"
+        },
+        "outcomes": {
+          "steps-and-reports": "tested",
+          "names-its-step-buttons": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "passed",
+          "composes": "input",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "3979e88",
+          "values": 5430
+        },
+        "outcomes": {
+          "steps-and-reports": "untested",
+          "names-its-step-buttons": "untested"
         }
       }
     },
@@ -1387,6 +1595,26 @@
         }
       }
     },
+    "pagination": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "marks-the-current-page": "tested",
+          "labels-previous-and-next": "tested",
+          "ends-are-disabled-links": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "marks-the-current-page": "untested",
+          "labels-previous-and-next": "untested",
+          "ends-are-disabled-links": "untested"
+        }
+      }
+    },
     "popover": {
       "react": {
         "role": "product",
@@ -1406,7 +1634,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1437,7 +1665,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1544,7 +1772,7 @@
           "values": 1400
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1556,6 +1784,28 @@
           "exposes-group-label": "untested",
           "exposes-option-labels-and-selected-state": "untested",
           "preserves-single-selection-semantics": "untested"
+        }
+      }
+    },
+    "rating": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "picks-and-reports-a-score": "tested",
+          "arrow-keys-move-the-score": "tested",
+          "disabled-takes-no-score": "tested",
+          "read-only-is-one-named-image": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "picks-and-reports-a-score": "untested",
+          "arrow-keys-move-the-score": "untested",
+          "disabled-takes-no-score": "untested",
+          "read-only-is-one-named-image": "untested"
         }
       }
     },
@@ -1660,7 +1910,7 @@
           "values": 6700
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1707,7 +1957,7 @@
           "values": 18720
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1743,7 +1993,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1822,7 +2072,7 @@
           "values": 880
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1896,7 +2146,7 @@
           "values": 2840
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -1978,7 +2228,7 @@
           "values": 8490
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -2024,7 +2274,7 @@
           "values": 4410
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -2070,7 +2320,7 @@
           "values": 5050
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -2116,7 +2366,7 @@
           "values": 5580
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -2160,7 +2410,7 @@
           "values": 4990
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138
@@ -2191,7 +2441,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "8babfef",
           "cases": 138

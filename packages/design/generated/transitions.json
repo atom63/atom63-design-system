@@ -404,6 +404,102 @@
       "blocked": true
     },
     {
+      "id": "checkbox/toggle/0/unchecked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "unchecked",
+      "expect": {
+        "state": "checked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/0/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "checkbox/toggle/1/checked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "checked",
+      "expect": {
+        "state": "unchecked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/1/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "checkbox/toggle/2/unchecked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "unchecked",
+      "expect": {
+        "state": "checked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/2/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "checkbox/toggle/3/checked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "checked",
+      "expect": {
+        "state": "unchecked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/3/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "collapsible/disclose/0/closed",
       "component": "collapsible",
       "behavior": "disclose",
@@ -599,6 +695,20 @@
         "state": "closed",
         "emits": "open-change",
         "focus": null
+      }
+    },
+    {
+      "id": "copy-button/copy/0/rest",
+      "component": "copy-button",
+      "behavior": "copy",
+      "on": {
+        "press": "root"
+      },
+      "state": "rest",
+      "expect": {
+        "state": "copied",
+        "emits": "action",
+        "focus": "stays"
       }
     },
     {

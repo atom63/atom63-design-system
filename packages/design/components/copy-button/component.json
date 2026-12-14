@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "copy-button",
+  "composes": "button",
+  "intent": "Copy a value to the clipboard in one press, and confirm it in place and with a short toast.",
+  "anatomy": {
+    "root": {
+      "role": "The button (a DS Button, icon-only by default).",
+      "presence": "always"
+    },
+    "swap": {
+      "role": "Holds the copy glyph and the check in one cell so they swap without moving.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "The visible content when the button carries text.",
+      "presence": "optional"
+    },
+    "icon": {
+      "role": "The copy glyph, replaceable by the caller.",
+      "presence": "state",
+      "states": ["rest"]
+    },
+    "check": {
+      "role": "The drawn check that replaces the glyph once copied.",
+      "presence": "state",
+      "states": ["copied"]
+    }
+  },
+  "states": {
+    "precedence": ["copied", "focus-visible", "pressed", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "The copy glyph on the button.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "The pointer is over it; the glyph grows a little.",
+        "drawn": "recipe"
+      },
+      "pressed": {
+        "description": "It is pressed; the glyph gives a little.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "It has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "copied": {
+        "description": "The value was copied: the check draws itself in place of the glyph for a moment.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "copy": {
+      "description": "A press copies the value, shows the check and a toast, and returns to rest after a moment.",
+      "states": ["rest", "hover", "pressed", "copied"],
+      "outcomes": ["copies-and-confirms", "names-itself-by-its-label"],
+      "transitions": [
+        {
+          "on": {
+            "press": "root"
+          },
+          "from": ["rest"],
+          "to": "copied",
+          "emits": "action",
+          "focus": "stays"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "copies-and-confirms": {
+      "kind": "shared",
+      "description": "A press writes the value to the clipboard, marks the button copied, and toasts a plain confirmation unless given another text.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/copy-button/copy-button.test.tsx",
+          "name": "forwards other button props and calls onClick before copying"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/copy-button/copy-button.test.tsx",
+          "name": "toasts a plain confirmation by default, not one built from the label"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/copy-button/copy-button.test.tsx",
+          "name": "accepts custom copied feedback text"
+        }
+      ]
+    },
+    "names-itself-by-its-label": {
+      "kind": "accessibility",
+      "description": "Its name and title come from its label, never from the value it copies.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/copy-button/copy-button.test.tsx",
+          "name": "uses the given label, not the value, in the title and drops the icon-only shape with children"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "glyph-feedback": {
+      "description": "The glyph grows a little on hover and gives a little under a press.",
+      "states": ["hover", "pressed"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}
