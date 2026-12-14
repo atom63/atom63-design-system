@@ -1,5 +1,38 @@
 # @atom63/styles
 
+## 0.1.0-beta.37
+
+### Minor Changes
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Add `@atom63/styles/themes/<theme>.json`: every public token resolved per theme, light and dark, with sRGB hex and oklch for colours, so native renderers can copy values without computing them in a browser ([#763](https://github.com/ATOM63/atom63-design-system/issues/763)).
+  
+  Each colour also carries its Display P3 value, and `srgbClipped` marks the colours whose hex lost chroma ([#813](https://github.com/ATOM63/atom63-design-system/issues/813)).
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Add the panel personalization axis: `data-a63-panel="solid"` (the default) or `"translucent"`. Translucent makes the panel and overlay fills 80% opaque and blurs what shows through them (`--a63-surface-opacity`, `--a63-panel-backdrop`); a theme with its own surface material (aqua, terminal) keeps it on either value. `applyPersonalization` stamps the attribute, `parsePersonalization` reads it, `PANEL_OPTIONS` lists the values and the appearance panel shows a Panels choice when the controller has `setPanel`. `PersonalizationState.panel` and `setPanel` are optional, so existing controllers keep type-checking. The token manifest now types backdrop tokens as `blur`, not `color`.
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Headings balance their lines and running text avoids one-word last lines by default (`text-wrap: balance` on `h1`–`h6`, `pretty` on paragraphs, list items, definitions, quotes and captions, at zero specificity), and `Table` sets tabular figures ([#811](https://github.com/ATOM63/atom63-design-system/issues/811)).
+
+- [#816](https://github.com/atom63/atom63-design-system/pull/816) [`df02413`](https://github.com/atom63/atom63-design-system/commit/df024139fe0b23ca6eab66d8af4106bb5503edb0) Thanks [@atom63](https://github.com/atom63)! - Touch input adds hit area; it no longer changes what is drawn (decision 2026-12-14). On a coarse
+  pointer or under `data-a63-input="touch"`, `--a63-control-min-size` and `--a63-row-min-size` now keep
+  their design-language values (24px on the web, 32px and 44px in the iOS language and on the phone form
+  factor); only `--a63-control-min-target*` and the new `--a63-row-min-target` grow to 44px. Web menus,
+  sidebars, tabs, segmented controls, sliders, breadcrumbs, checkboxes and radios on a phone now match
+  their fine-pointer size, and reach 44px through invisible hit areas instead: a centred `::before` on
+  compact controls, a hit layer across the slider track, and menu rows that share the gap between them.
+  A SegmentedControl track scrolls only while its segments overflow it (`data-scrollable`), so its
+  segments' hit areas can reach past it. The iOS design language now owns its 32px controls and 44px rows
+  on every pointer.
+  A ConnectedPanel now clips only sideways, so its trigger keeps its web row height on touch and reaches
+  44px through the same overhanging hit area (upward only while the panel is open).
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Type ramp: a new `md` step (14/20 on the web, 16/21 on a phone, `text-md`) and two role changes. `callout` now reads it, so it is 14px interface text between `subhead` (13) and `body` (15) on the web and 16pt on a phone, as Apple's callout is ([#806](https://github.com/ATOM63/atom63-design-system/issues/806)). A new `prose` role (`text-prose`) is long-form reading text: the `lg` step on the web (16px, 17px from 640px) and body size (17px) on a phone ([#803](https://github.com/ATOM63/atom63-design-system/issues/803)).
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Text roles carry tracking and a medium weight. Every role has `--a63-type-<role>-letter-spacing` (0 for labels and running text, −0.01em at `headline` to −0.03em at `large-title`, after the Geist type system) and `--a63-type-<role>-font-weight-medium` (500); the `text-<role>` utilities now set tracking with the size, and `text-<role>-medium` sets the medium weight ([#809](https://github.com/ATOM63/atom63-design-system/issues/809), [#810](https://github.com/ATOM63/atom63-design-system/issues/810)). Components that drew labels at a literal 500 read `--font-weight-medium` instead; nothing renders differently.
+
+### Patch Changes
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Document that `--a63-surface-panel` sits within a hair of `--a63-surface-page` in light mode by design, so a panel on the page draws its edge in `--a63-border-subtle` there ([#762](https://github.com/ATOM63/atom63-design-system/issues/762)).
+
 ## 0.1.0-beta.36
 
 ### Minor Changes

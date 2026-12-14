@@ -1,5 +1,11 @@
 # @atom63/inform
 
+## 0.2.0-beta.18
+
+### Minor Changes
+
+- [#820](https://github.com/atom63/atom63-design-system/pull/820) [`72908ed`](https://github.com/atom63/atom63-design-system/commit/72908ed72a9501b6f7790ef2e5925d143a7b96a9) Thanks [@atom63](https://github.com/atom63)! - Add the new-version pattern three Atom63 sites each carried a copy of: `@atom63/inform/vite` (`buildManifest()`, a Vite plugin that stamps each build with the commit as its id and writes `/build-manifest.json`), `@atom63/inform/updates` (`watchForUpdates`, which checks after load, on an interval only while the tab is visible and when it is shown again, and never counts a failed fetch as an update; `installStaleChunkReload`, which reloads once on `vite:preloadError` with a cooldown) and `useAppUpdate` in `@atom63/inform/react`, one persistent Refresh toast that never reloads on its own. The pattern page has a Deploy updates section.
+
 ## 0.2.0-beta.17
 
 ### Patch Changes
