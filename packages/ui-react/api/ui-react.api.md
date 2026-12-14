@@ -1408,6 +1408,7 @@ export interface DropdownMenuContentProps extends Menu.Popup.Props {
     align?: Menu.Positioner.Props['align'];
     // (undocumented)
     alignOffset?: Menu.Positioner.Props['alignOffset'];
+    collisionAvoidance?: Menu.Positioner.Props['collisionAvoidance'];
     // (undocumented)
     portalContainer?: Menu.Portal.Props['container'];
     // (undocumented)
@@ -2351,6 +2352,7 @@ export interface PopoverContentProps extends Popover_2.Popup.Props {
     // (undocumented)
     alignOffset?: Popover_2.Positioner.Props['alignOffset'];
     anchor?: Popover_2.Positioner.Props['anchor'];
+    collisionAvoidance?: Popover_2.Positioner.Props['collisionAvoidance'];
     // (undocumented)
     collisionPadding?: Popover_2.Positioner.Props['collisionPadding'];
     // (undocumented)

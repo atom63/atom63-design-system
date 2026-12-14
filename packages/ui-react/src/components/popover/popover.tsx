@@ -87,6 +87,8 @@ export interface PopoverContentProps extends PopoverPrimitive.Popup.Props {
   alignOffset?: PopoverPrimitive.Positioner.Props['alignOffset']
   /** The element the popup positions against. Defaults to a `PopoverAnchor`, then the trigger. */
   anchor?: PopoverPrimitive.Positioner.Props['anchor']
+  /** How the popup avoids the edges of its boundary: flip or shift by default; `{ side: 'none' }` keeps the side you set. */
+  collisionAvoidance?: PopoverPrimitive.Positioner.Props['collisionAvoidance']
   collisionPadding?: PopoverPrimitive.Positioner.Props['collisionPadding']
   portalContainer?: PopoverPrimitive.Portal.Props['container']
   side?: PopoverPrimitive.Positioner.Props['side']
@@ -99,6 +101,7 @@ export function PopoverContent({
   anchor,
   children,
   className,
+  collisionAvoidance,
   collisionPadding,
   portalContainer,
   side = 'bottom',
@@ -114,6 +117,7 @@ export function PopoverContent({
         alignOffset={alignOffset}
         anchor={anchor ?? anchorContext?.anchor ?? undefined}
         className="a63-Popover-positioner"
+        collisionAvoidance={collisionAvoidance}
         collisionPadding={collisionPadding}
         data-slot="popover-positioner"
         side={side}

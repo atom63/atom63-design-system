@@ -72,7 +72,9 @@ export const Sides: Story = {
 /*
  * A labelled cell that holds one OPEN popover. The popup portals into the cell
  * and the cell reserves room below the trigger, so several open popovers share
- * one capture without covering each other. `side` and `children` let a cell show
+ * one capture without covering each other (it keeps its side even when the cell
+ * runs past the viewport, at its full height: otherwise a cell low on the page
+ * flips its popover up over the cell above, or clips it to the viewport). `side` and `children` let a cell show
  * another placement or content.
  */
 function ReviewCell({
@@ -110,7 +112,13 @@ function ReviewCell({
         <PortalContainerProvider container={node}>
           <Popover defaultOpen modal={false}>
             <PopoverTrigger render={<Button variant="outline">{triggerLabel}</Button>} />
-            <PopoverContent align="start" initialFocus={false} side={side}>
+            <PopoverContent
+              align="start"
+              collisionAvoidance={{ side: 'none' }}
+              style={{ maxHeight: 'none' }}
+              initialFocus={false}
+              side={side}
+            >
               {children ?? <ShareContent />}
             </PopoverContent>
           </Popover>
@@ -208,7 +216,12 @@ export const CustomAnchor: Story = {
                 </PopoverAnchor>
                 <PopoverTrigger render={<Button variant="outline">Share</Button>} />
               </div>
-              <PopoverContent align="start" initialFocus={false}>
+              <PopoverContent
+                align="start"
+                collisionAvoidance={{ side: 'none' }}
+                style={{ maxHeight: 'none' }}
+                initialFocus={false}
+              >
                 <ShareContent />
               </PopoverContent>
             </Popover>
