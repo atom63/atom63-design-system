@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import {
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -83,7 +83,7 @@ const filters = [
 const meta = {
   title: 'Templates/Pages/Media wall page',
   component: MediaWallPage,
-  parameters: { ...landmarkParameters, layout: 'fullscreen' },
+  parameters: pageParameters,
   args: { days, filters, more: 'rest', onRetry: () => undefined },
 } satisfies Meta<typeof MediaWallPage>
 

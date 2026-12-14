@@ -4,7 +4,7 @@ import { useId } from 'react'
 
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -37,7 +37,7 @@ function Demo() {
 const meta = {
   title: 'Templates/Blocks/Auth card',
   component: Demo,
-  parameters: landmarkParameters,
+  parameters: blockParameters,
   decorators: [inMain],
 } satisfies Meta<typeof Demo>
 

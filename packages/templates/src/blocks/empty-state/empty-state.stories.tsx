@@ -4,7 +4,7 @@ import { FolderPlus } from 'lucide-react'
 
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -16,7 +16,7 @@ import { EmptyState } from './empty-state'
 const meta = {
   title: 'Templates/Blocks/Empty state',
   component: EmptyState,
-  parameters: landmarkParameters,
+  parameters: blockParameters,
   decorators: [inMain],
 } satisfies Meta<typeof EmptyState>
 

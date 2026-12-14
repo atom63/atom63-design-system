@@ -4,7 +4,7 @@ import { FileText, Folder, LayoutDashboard, Settings } from 'lucide-react'
 
 import {
   checkSafeArea,
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -31,7 +31,7 @@ const args = {
 const meta = {
   title: 'Templates/Blocks/App shell',
   component: AppShell,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof AppShell>
 
 export default meta

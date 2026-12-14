@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import {
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -74,7 +74,7 @@ const collections: Collection[] = [
 const meta = {
   title: 'Templates/Pages/Collections page',
   component: CollectionsPage,
-  parameters: { ...landmarkParameters, layout: 'fullscreen' },
+  parameters: pageParameters,
   args: { collections, onRetry: () => undefined },
 } satisfies Meta<typeof CollectionsPage>
 

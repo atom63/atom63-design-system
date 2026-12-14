@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   checkSafeArea,
   compactGlobals,
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -16,7 +16,7 @@ import { DashboardPage } from './dashboard-page'
 const meta = {
   title: 'Templates/Pages/Dashboard page',
   component: DashboardPage,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof DashboardPage>
 
 export default meta

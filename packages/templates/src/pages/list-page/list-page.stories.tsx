@@ -12,7 +12,7 @@ import { within } from 'storybook/test'
 
 import {
   compactGlobals,
-  landmarkParameters,
+  pageParameters,
   responsivePhoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -24,7 +24,7 @@ import { ListPage } from './list-page'
 const meta = {
   title: 'Templates/Pages/List page',
   component: ListPage,
-  parameters: { layout: 'fullscreen', ...landmarkParameters },
+  parameters: pageParameters,
 } satisfies Meta<typeof ListPage>
 
 export default meta

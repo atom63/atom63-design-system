@@ -99,9 +99,11 @@ export function metadataProblems(metadata, { dir, id }) {
 }
 
 /*
- * Every stories file passes `landmarkParameters` (story-matrix.tsx), which
- * turns on axe's `region` and `label-content-name-mismatch` rules, so page
- * chrome a product copies must sit in landmarks and keep its visible labels.
+ * Every stories file passes `blockParameters` or `pageParameters`
+ * (story-matrix.tsx). Both turn on axe's `region` and
+ * `label-content-name-mismatch` rules, so page chrome a product copies must sit
+ * in landmarks and keep its visible labels, and both give the story the width a
+ * product gives the template, not Storybook's shrink-wrapping centered layout.
  */
 export function storyProblems(storySource, { responsive = false } = {}) {
   if (storySource === null) return ['has no stories file']
@@ -115,8 +117,10 @@ export function storyProblems(storySource, { responsive = false } = {}) {
       }
     }
   }
-  if (!/\blandmarkParameters\b/.test(storySource)) {
-    problems.push('stories file does not pass `landmarkParameters` from story-matrix')
+  if (!/\b(blockParameters|pageParameters)\b/.test(storySource)) {
+    problems.push(
+      'stories file does not pass `blockParameters` or `pageParameters` from story-matrix'
+    )
   }
   return problems
 }

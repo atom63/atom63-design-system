@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import {
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   ThemeMatrix,
   themeMatrixParameters,
@@ -31,7 +31,7 @@ const args = {
 const meta = {
   title: 'Templates/Blocks/Detail panel',
   component: DetailPanel,
-  parameters: landmarkParameters,
+  parameters: blockParameters,
   decorators: [inMain],
 } satisfies Meta<typeof DetailPanel>
 

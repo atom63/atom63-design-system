@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   compactGlobals,
   inMain,
-  landmarkParameters,
+  blockParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -16,7 +16,7 @@ import { type Stat, StatRow } from './stat-row'
 const meta = {
   title: 'Templates/Blocks/Stat row',
   component: StatRow,
-  parameters: landmarkParameters,
+  parameters: blockParameters,
   decorators: [inMain],
 } satisfies Meta<typeof StatRow>
 

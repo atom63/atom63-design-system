@@ -25,7 +25,7 @@ const metadata = (fields = {}) =>
   )} as const\n`
 
 const stories =
-  'const meta = { parameters: landmarkParameters }\nexport const Desktop = {}\nexport const Phone = {}\nexport const Themes = {}\nexport const Tablet = {}\nexport const DefaultWide = {}\n'
+  'const meta = { parameters: blockParameters }\nexport const Desktop = {}\nexport const Phone = {}\nexport const Themes = {}\nexport const Tablet = {}\nexport const DefaultWide = {}\n'
 
 const block = (source, extra = {}) => ({
   dir: 'blocks',
@@ -121,7 +121,7 @@ test('fails a flagship template without its tablet and wide stories', () => {
     { path: 'blocks/activity-list/activity-list.tsx', source: metadata({ id: 'activity-list' }) },
   ]
   other.storySource =
-    'const meta = { parameters: landmarkParameters }\nexport const Desktop = {}\nexport const Phone = {}\nexport const Themes = {}\n'
+    'const meta = { parameters: blockParameters }\nexport const Desktop = {}\nexport const Phone = {}\nexport const Themes = {}\n'
   assert.doesNotMatch(
     checkTemplates([other, page('')]).join('\n'),
     /activity-list: stories file has no/
@@ -130,10 +130,13 @@ test('fails a flagship template without its tablet and wide stories', () => {
 
 test('fails stories that do not turn on the landmark rules', () => {
   const problems = checkTemplates([
-    block(metadata(), { storySource: stories.replace('landmarkParameters', '{}') }),
+    block(metadata(), { storySource: stories.replace('blockParameters', '{}') }),
     page(),
   ]).join('\n')
-  assert.match(problems, /blocks\/page-header: stories file does not pass `landmarkParameters`/)
+  assert.match(
+    problems,
+    /blocks\/page-header: stories file does not pass `blockParameters` or `pageParameters`/
+  )
   assert.doesNotMatch(problems, /list-page: stories file does not pass/)
 })
 

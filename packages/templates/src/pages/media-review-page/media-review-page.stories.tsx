@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { decisions } from '../../media-fixtures'
 import {
-  landmarkParameters,
+  pageParameters,
   phoneGlobals,
   tabletGlobals,
   ThemeMatrix,
@@ -14,7 +14,7 @@ import { MediaReviewPage } from './media-review-page'
 const meta = {
   title: 'Templates/Pages/Media review page',
   component: MediaReviewPage,
-  parameters: { ...landmarkParameters, layout: 'fullscreen' },
+  parameters: pageParameters,
   args: { decisions, onDecide: () => undefined, onExit: () => undefined },
 } satisfies Meta<typeof MediaReviewPage>
 
