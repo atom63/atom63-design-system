@@ -83,7 +83,25 @@ function manifestText({ commands, errorCodes }) {
   ].join('\n')
 }
 
-function checkReport({ ok, scope, checked, errors, warnings, findings }) {
+/**
+ * One line per composition policy: held here with its finding count, or what holds it instead.
+ * Only for a whole-project check, the one an agent runs before calling work done; a check of a
+ * few files (an edit hook) reports its findings alone.
+ */
+function policyLines(policies, scope) {
+  if (!policies || scope !== 'project') return []
+  return [
+    'Composition policies:',
+    ...policies.map(policy =>
+      policy.checked
+        ? `  ${policy.id} (${policy.scope}): ${policy.findings === 0 ? 'within budget' : `${policy.findings} over budget`}. ${policy.budget}`
+        : `  ${policy.id} (${policy.scope}): not checked here (${policy.heldBy.join(', ')} in the design system); review your render. ${policy.budget}`
+    ),
+    '',
+  ]
+}
+
+function checkReport({ ok, scope, checked, errors, warnings, findings, policies }) {
   const lines = findings.map(
     finding =>
       `${finding.file}:${finding.line}  ${finding.severity}  ${finding.rule}  ${finding.message}`
@@ -92,6 +110,7 @@ function checkReport({ ok, scope, checked, errors, warnings, findings }) {
   return [
     ...lines,
     ...(lines.length > 0 ? [''] : []),
+    ...policyLines(policies, scope),
     ok
       ? `atom63 check passed (${scope}): ${counted}${warnings > 0 ? `, ${warnings} warning(s)` : ''}.`
       : `atom63 check failed (${scope}): ${errors} error(s), ${warnings} warning(s) in ${counted}. Fix each one where it is reported; do not silence a rule.`,

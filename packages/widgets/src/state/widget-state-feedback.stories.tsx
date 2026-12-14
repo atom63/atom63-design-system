@@ -53,7 +53,9 @@ export const ErrorLarge: Story = { args: { state: 'error', size: 'large' } }
 /** Every state at every footprint. 1x1 and 2x1 share one density. */
 export const Footprints: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--a63-space-6)' }}>
+    <div
+      style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--a63-space-6)' }}
+    >
       {(['loading', 'empty', 'error'] as const).map(state => (
         <WidgetFrame columns={4} key={state}>
           <WidgetTile size="small">

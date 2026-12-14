@@ -24,6 +24,7 @@ export const ScopedDarkRegion: Story = {
           gap: 16,
           padding: 24,
           width: 420,
+          maxWidth: '100%',
         }}
       >
         <p style={{ margin: 0 }}>A light page.</p>
@@ -35,6 +36,7 @@ export const ScopedDarkRegion: Story = {
               borderRadius: 'var(--radius-xl)',
               color: 'var(--a63-text-primary)',
               display: 'flex',
+              flexWrap: 'wrap',
               gap: 12,
               justifyContent: 'space-between',
               padding: 16,

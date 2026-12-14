@@ -21,7 +21,7 @@ const meta = {
   component: Popover,
   decorators: [
     Story => (
-      <div style={{ display: 'flex', gap: 24, padding: 64 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, padding: 64 }}>
         <Story />
       </div>
     ),
@@ -98,6 +98,7 @@ function ReviewCell({
         borderRadius: 'var(--a63-surface-radius, var(--radius-lg))',
         color: 'var(--a63-text-primary)',
         display: 'flex',
+        flexWrap: 'wrap',
         gap: 12,
         minBlockSize: height,
         padding: '0.75rem',
@@ -140,8 +141,9 @@ function ShareContent() {
 const reviewGrid: CSSProperties = {
   display: 'grid',
   gap: 12,
-  gridTemplateColumns: 'repeat(auto-fit, minmax(24rem, 1fr))',
-  inlineSize: '100%',
+  gridTemplateColumns: 'minmax(0, 1fr)',
+  inlineSize: '24rem',
+  maxInlineSize: '100%',
 }
 
 /* The open popover across all four themes x light/dark, each in its own cell. */
@@ -192,7 +194,7 @@ export const CustomAnchor: Story = {
         {node ? (
           <PortalContainerProvider container={node}>
             <Popover defaultOpen modal={false}>
-              <div style={{ alignItems: 'center', display: 'flex', gap: 8 }}>
+              <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 <PopoverAnchor
                   style={{
                     border: 'var(--a63-control-border-width) solid var(--a63-border-subtle)',
@@ -252,6 +254,7 @@ export const OpenPhone: Story = {
           ref={setNode}
           style={{
             display: 'flex',
+            flexWrap: 'wrap',
             justifyContent: 'flex-end',
             minBlockSize: 240,
             position: 'relative',
@@ -275,7 +278,14 @@ export const OpenPhone: Story = {
 
 export const Endpoints: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12, inlineSize: '100%' }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        gap: 12,
+        inlineSize: '100%',
+      }}
+    >
       <UIProvider designLanguage="web" input="pointer">
         <EndpointPopover label="Web" />
       </UIProvider>

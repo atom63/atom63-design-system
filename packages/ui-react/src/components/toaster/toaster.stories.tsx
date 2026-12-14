@@ -141,6 +141,7 @@ function ToastStage({
           borderRadius: 'var(--radius-lg)',
           color: 'var(--a63-text-primary)',
           display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1fr)',
           gap: 6,
           padding: 12,
         }}
@@ -213,8 +214,9 @@ export const Themes: Story = {
       style={{
         display: 'grid',
         gap: 12,
-        gridTemplateColumns: 'repeat(auto-fit, minmax(26rem, 1fr))',
-        inlineSize: '100%',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        inlineSize: '26rem',
+        maxInlineSize: '100%',
       }}
     >
       {themes.map(theme =>
@@ -281,7 +283,14 @@ const CLOSE_BUTTON = '[data-sonner-toast] [data-close-button]'
 
 function StatesStage({ label }: { label: string }) {
   return (
-    <div style={{ display: 'grid', gap: 12, inlineSize: '100%' }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        gap: 12,
+        inlineSize: '100%',
+      }}
+    >
       <ToastStage
         height={560}
         label={label}
@@ -394,7 +403,14 @@ export const ForcedColors: Story = {
    right to left and the close button sits at the start corner. */
 export const RightToLeft: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12, inlineSize: '100%' }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        gap: 12,
+        inlineSize: '100%',
+      }}
+    >
       <ToastStage
         label="rtl / ar"
         providerProps={{ dir: 'rtl', lang: 'ar' }}
@@ -423,8 +439,9 @@ export const Actions: Story = {
       style={{
         display: 'grid',
         gap: 12,
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(26rem, 100%), 1fr))',
-        inlineSize: '100%',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        inlineSize: '26rem',
+        maxInlineSize: '100%',
       }}
     >
       <ToastStage height={720} label="pointer" toasterId="actions-pointer" toasts="actions" />
@@ -698,6 +715,7 @@ function ScopedDarkToastDemo() {
           minHeight: 240,
           padding: 24,
           width: 480,
+          maxWidth: '100%',
         }}
       >
         Light app

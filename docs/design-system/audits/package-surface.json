@@ -766,7 +766,7 @@
       "directory": "packages/cli",
       "manifestPath": "packages/cli/package.json",
       "name": "@atom63/cli",
-      "version": "0.1.0-beta.28",
+      "version": "0.1.0-beta.29",
       "private": false,
       "exports": {
         ".": "./src/core.mjs",
@@ -791,7 +791,7 @@
       "directory": "packages/create",
       "manifestPath": "packages/create/package.json",
       "name": "@atom63/create",
-      "version": "0.1.0-beta.19",
+      "version": "0.1.0-beta.20",
       "private": false,
       "exports": null,
       "exportKeys": [],
@@ -811,16 +811,24 @@
       "directory": "packages/eslint-plugin",
       "manifestPath": "packages/eslint-plugin/package.json",
       "name": "@atom63/eslint-plugin",
-      "version": "0.1.0-beta.13",
+      "version": "0.1.0-beta.14",
       "private": false,
       "exports": {
         ".": "./src/index.mjs",
         "./core/craft": "./src/core/craft.mjs",
         "./core/escapes": "./src/core/escapes.mjs",
+        "./core/policies": "./src/core/policies.generated.mjs",
         "./rule-data": "./generated/rule-data.json",
         "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./core/craft", "./core/escapes", "./package.json", "./rule-data"],
+      "exportKeys": [
+        ".",
+        "./core/craft",
+        "./core/escapes",
+        "./core/policies",
+        "./package.json",
+        "./rule-data"
+      ],
       "files": ["src", "generated", "bin", "!src/**/*.test.mjs"],
       "sideEffects": null,
       "peerDependencies": {
@@ -840,7 +848,7 @@
       "directory": "packages/demo-recorder",
       "manifestPath": "packages/demo-recorder/package.json",
       "name": "@atom63/demo-recorder",
-      "version": "0.1.0-beta.7",
+      "version": "0.1.0-beta.8",
       "private": false,
       "exports": {
         ".": "./src/index.ts",

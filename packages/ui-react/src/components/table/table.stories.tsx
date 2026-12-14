@@ -34,7 +34,7 @@ const rows = [
 
 export const Playground: Story = {
   render: args => (
-    <div style={{ maxWidth: 480, width: '100%' }}>
+    <div style={{ width: 480, maxWidth: '100%' }}>
       <Table {...args}>
         <TableCaption>A list of recent invoices.</TableCaption>
         <TableHeader>
@@ -81,7 +81,7 @@ function SortableTable() {
         : 0
   )
   return (
-    <div style={{ width: 480 }}>
+    <div style={{ width: 480, maxWidth: '100%' }}>
       <Table aria-label="Invoices" onSortChange={setSort} sort={sort}>
         <TableHeader>
           <TableRow>
@@ -177,7 +177,7 @@ function DemoTable() {
 /* Wrapping in a data-slot="frame" ancestor switches on the bordered card. */
 export const Framed: Story = {
   render: () => (
-    <div data-slot="frame" style={{ width: 480 }}>
+    <div data-slot="frame" style={{ width: 480, maxWidth: '100%' }}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -204,7 +204,15 @@ export const Framed: Story = {
    default rows, then under compact density. */
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 24, width: 480 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        gap: 24,
+        width: 480,
+        maxWidth: '100%',
+      }}
+    >
       {tableContract.sizes.map(size => (
         <div key={size}>
           <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>size={size}</span>
@@ -251,7 +259,7 @@ export const Sizes: Story = {
 /* `plain` drops the dividers between body rows, for lists such as a track list. */
 export const Plain: Story = {
   render: () => (
-    <div style={{ width: 480 }}>
+    <div style={{ width: 480, maxWidth: '100%' }}>
       <Table variant="plain">
         <TableHeader>
           <TableRow>
@@ -278,7 +286,7 @@ export const Plain: Story = {
    secondary text. */
 export const CellEmphasis: Story = {
   render: () => (
-    <div style={{ width: 480 }}>
+    <div style={{ width: 480, maxWidth: '100%' }}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -305,7 +313,7 @@ export const CellEmphasis: Story = {
    sets the row height. */
 export const SelectableRows: Story = {
   render: () => (
-    <div style={{ width: 480 }}>
+    <div style={{ width: 480, maxWidth: '100%' }}>
       <Table size="sm">
         <TableHeader>
           <TableRow>
@@ -338,7 +346,7 @@ export const SelectableRows: Story = {
    area but counts as 1rem in the row, so the rows stay as dense as checkbox rows. */
 export const DenseRowActions: Story = {
   render: () => (
-    <div style={{ width: 480 }}>
+    <div style={{ width: 480, maxWidth: '100%' }}>
       <Table size="sm">
         <TableHeader>
           <TableRow>
@@ -390,7 +398,15 @@ export const DenseRowActions: Story = {
    muted fill with primary text, accent is the opt-in primary wash. */
 export const Tones: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 24, width: 480 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        gap: 24,
+        width: 480,
+        maxWidth: '100%',
+      }}
+    >
       {tableTones.map(tone => (
         <Table key={tone} size="sm" tone={tone}>
           <TableCaption>tone=&quot;{tone}&quot;</TableCaption>
@@ -422,7 +438,7 @@ const wideColumns = ['Customer', 'Method', 'Created', 'Refunded', 'Dispute', 'Re
    the row menu at the end while the middle scrolls. */
 export const StickyColumns: Story = {
   render: () => (
-    <div style={{ width: 420 }}>
+    <div style={{ width: 420, maxWidth: '100%' }}>
       <Table size="sm">
         <TableHeader>
           <TableRow>
@@ -457,7 +473,7 @@ export const StickyColumns: Story = {
  *  instead of widening the table; the other cells stay on one line. */
 export const LongContent: Story = {
   render: () => (
-    <div style={{ width: 560 }}>
+    <div style={{ width: 560, maxWidth: '100%' }}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -502,7 +518,7 @@ export const LongContent: Story = {
  *  the overflowing scroller is a named, focusable region. */
 export const RightToLeft: Story = {
   render: () => (
-    <div dir="rtl" lang="ar" style={{ width: 420 }}>
+    <div dir="rtl" lang="ar" style={{ width: 420, maxWidth: '100%' }}>
       <Table aria-label="الفواتير" size="sm">
         <TableHeader>
           <TableRow>
@@ -548,7 +564,7 @@ export const RightToLeft: Story = {
 
 export const Themes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12 }}>
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
@@ -559,6 +575,7 @@ export const Themes: Story = {
                 borderRadius: 'var(--radius-lg)',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}
@@ -573,7 +590,7 @@ export const Themes: Story = {
               >
                 {theme} / {mode}
               </span>
-              <div data-slot="frame" style={{ width: 360 }}>
+              <div data-slot="frame" style={{ width: 360, maxWidth: '100%' }}>
                 <DemoTable />
               </div>
             </div>
@@ -621,7 +638,7 @@ export const Endpoints: Story = {
  *  colours. */
 export const ForcedColors: Story = {
   render: () => (
-    <div style={{ width: 480 }}>
+    <div style={{ width: 480, maxWidth: '100%' }}>
       <DemoTable />
     </div>
   ),

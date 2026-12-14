@@ -89,7 +89,7 @@ export const IconBar: Story = {
     const [neutral, setNeutral] = useState<string[]>(['a'])
     const [accent, setAccent] = useState<string[]>(['a'])
     return (
-      <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
         <ToggleGroup onValueChange={setNeutral} value={neutral}>
           <ToggleGroupItem aria-label="One" value="a">
             <CircleDot aria-hidden />
@@ -141,7 +141,7 @@ export const WithSeparator: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       {toggleSizes.map(size => (
         <Demo key={size} size={size} />
       ))}
@@ -151,7 +151,7 @@ export const Sizes: Story = {
 
 export const Tones: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       <Demo tone="neutral" />
       <Demo tone="accent" />
     </div>
@@ -280,6 +280,7 @@ export const Themes: Story = {
                 borderRadius: 'var(--radius-lg)',
                 color: 'var(--a63-text-primary)',
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: 12,
                 padding: '0.75rem',
               }}

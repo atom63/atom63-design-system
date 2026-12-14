@@ -54,7 +54,7 @@ type Story = StoryObj<typeof meta>
  */
 export const Grid: Story = {
   render: () => (
-    <div style={{ inlineSize: 384 }}>
+    <div style={{ inlineSize: 384, maxInlineSize: '100%' }}>
       <WidgetGrid columns={2} gap={8}>
         {(['small', 'small', 'medium', 'large'] as const).map((size, index) => (
           <WidgetViewport key={index} size={size}>
@@ -72,7 +72,14 @@ export const Grid: Story = {
  */
 export const Scale: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--a63-space-6)' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'flex-start',
+        gap: 'var(--a63-space-6)',
+      }}
+    >
       {[165, WIDGET_CANONICAL_CELL_PX, 258].map(cellPx => (
         <figure key={cellPx} style={{ display: 'grid', gap: 'var(--a63-space-2)', margin: 0 }}>
           <SingleWidget cellPx={cellPx} size="small">
