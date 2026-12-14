@@ -1,5 +1,11 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.32
+
+### Minor Changes
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Add the panel personalization axis: `data-a63-panel="solid"` (the default) or `"translucent"`. Translucent makes the panel and overlay fills 80% opaque and blurs what shows through them (`--a63-surface-opacity`, `--a63-panel-backdrop`); a theme with its own surface material (aqua, terminal) keeps it on either value. `applyPersonalization` stamps the attribute, `parsePersonalization` reads it, `PANEL_OPTIONS` lists the values and the appearance panel shows a Panels choice when the controller has `setPanel`. `PersonalizationState.panel` and `setPanel` are optional, so existing controllers keep type-checking. The token manifest now types backdrop tokens as `blur`, not `color`.
+
 ## 0.2.0-beta.31
 
 ### Minor Changes

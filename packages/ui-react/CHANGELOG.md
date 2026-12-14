@@ -1,5 +1,36 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.52
+
+### Minor Changes
+
+- [#819](https://github.com/atom63/atom63-design-system/pull/819) [`6c3ab29`](https://github.com/atom63/atom63-design-system/commit/6c3ab2980d17e51dcf2e234045bdae996a37d409) Thanks [@atom63](https://github.com/atom63)! - `PopoverContent` and `DropdownMenuContent` take `collisionAvoidance`, passed to the Base UI positioner:
+  `{ side: 'none' }` keeps the side you set instead of flipping it when the popup nears the viewport edge.
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Add the panel personalization axis: `data-a63-panel="solid"` (the default) or `"translucent"`. Translucent makes the panel and overlay fills 80% opaque and blurs what shows through them (`--a63-surface-opacity`, `--a63-panel-backdrop`); a theme with its own surface material (aqua, terminal) keeps it on either value. `applyPersonalization` stamps the attribute, `parsePersonalization` reads it, `PANEL_OPTIONS` lists the values and the appearance panel shows a Panels choice when the controller has `setPanel`. `PersonalizationState.panel` and `setPanel` are optional, so existing controllers keep type-checking. The token manifest now types backdrop tokens as `blur`, not `color`.
+
+- [#816](https://github.com/atom63/atom63-design-system/pull/816) [`df02413`](https://github.com/atom63/atom63-design-system/commit/df024139fe0b23ca6eab66d8af4106bb5503edb0) Thanks [@atom63](https://github.com/atom63)! - Touch input adds hit area; it no longer changes what is drawn (decision 2026-12-14). On a coarse
+  pointer or under `data-a63-input="touch"`, `--a63-control-min-size` and `--a63-row-min-size` now keep
+  their design-language values (24px on the web, 32px and 44px in the iOS language and on the phone form
+  factor); only `--a63-control-min-target*` and the new `--a63-row-min-target` grow to 44px. Web menus,
+  sidebars, tabs, segmented controls, sliders, breadcrumbs, checkboxes and radios on a phone now match
+  their fine-pointer size, and reach 44px through invisible hit areas instead: a centred `::before` on
+  compact controls, a hit layer across the slider track, and menu rows that share the gap between them.
+  A SegmentedControl track scrolls only while its segments overflow it (`data-scrollable`), so its
+  segments' hit areas can reach past it. The iOS design language now owns its 32px controls and 44px rows
+  on every pointer.
+  A ConnectedPanel now clips only sideways, so its trigger keeps its web row height on touch and reaches
+  44px through the same overhanging hit area (upward only while the panel is open).
+
+### Patch Changes
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Headings balance their lines and running text avoids one-word last lines by default (`text-wrap: balance` on `h1`–`h6`, `pretty` on paragraphs, list items, definitions, quotes and captions, at zero specificity), and `Table` sets tabular figures ([#811](https://github.com/ATOM63/atom63-design-system/issues/811)).
+
+- [#808](https://github.com/atom63/atom63-design-system/pull/808) [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756) Thanks [@atom63](https://github.com/atom63)! - Text roles carry tracking and a medium weight. Every role has `--a63-type-<role>-letter-spacing` (0 for labels and running text, −0.01em at `headline` to −0.03em at `large-title`, after the Geist type system) and `--a63-type-<role>-font-weight-medium` (500); the `text-<role>` utilities now set tracking with the size, and `text-<role>-medium` sets the medium weight ([#809](https://github.com/ATOM63/atom63-design-system/issues/809), [#810](https://github.com/ATOM63/atom63-design-system/issues/810)). Components that drew labels at a literal 500 read `--font-weight-medium` instead; nothing renders differently.
+- Updated dependencies [[`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756), [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756), [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756), [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756), [`df02413`](https://github.com/atom63/atom63-design-system/commit/df024139fe0b23ca6eab66d8af4106bb5503edb0), [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756), [`2f2236f`](https://github.com/atom63/atom63-design-system/commit/2f2236f218e2ad025d3f2352b3f8c97f8acbf756)]:
+  - @atom63/styles@0.1.0-beta.37
+  - @atom63/ui-foundation@0.2.0-beta.32
+
 ## 0.2.0-beta.51
 
 ### Minor Changes
