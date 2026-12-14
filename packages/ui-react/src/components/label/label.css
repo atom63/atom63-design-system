@@ -25,7 +25,7 @@
   color: var(--a63-text-primary);
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-md);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.2;
 }
 

@@ -1097,10 +1097,10 @@ function fillScopes(sources) {
     const rule = {
       // Declared by the theme's own rescope, or else derived from the theme's sets.
       source: at >= 0 ? theme.rules[at].source : '#/sets',
-      selector: `[data-a63-theme='${name}'],\n[data-a63-theme='${name}'] :is([data-a63-brand], [data-a63-surface], .light, .dark, [data-a63-mode])`,
+      selector: `[data-a63-theme='${name}'],\n[data-a63-theme='${name}'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])`,
       groups: [],
       raw: [
-        '/* The theme again on its element and the brand, surface and mode scopes below it, keyed to the nearest mode scope. */',
+        '/* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */',
         ...lines,
       ],
     }

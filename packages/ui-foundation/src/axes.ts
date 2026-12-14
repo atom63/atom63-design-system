@@ -11,7 +11,7 @@
  * Live stampers:
  * - `UIProvider` — designLanguage, mode, theme, brand, input, density, surface
  * - `applyPersonalization` / PersonalizationController — mode, theme, brand,
- *   surface, surfaceTint, typeScale, radius, font, os, iconTheme
+ *   surface, surfaceTint, typeScale, radius, panel, font, os, iconTheme
  */
 
 export type AxisCategory = 'platform' | 'appearance' | 'ergonomics' | 'system'
@@ -285,6 +285,32 @@ export const personalizationAxes = {
         tokens: '--radius-multiplier → --radius-*, --a63-radius-*',
         status: 'built',
         note: 'tokens/radius.css; themes do not override this axis today',
+      },
+    ],
+  },
+  panel: {
+    id: 'panel',
+    label: 'Panel',
+    description:
+      'Panel material: solid or translucent fills for panels and overlays (cards, menus, popovers, dialogs). Translucent lowers the fill opacity and blurs what shows through. A theme with its own surface material (aqua, terminal) keeps it on either value.',
+    category: 'appearance',
+    mechanism: 'attribute',
+    attribute: 'data-a63-panel',
+    values: ['solid', 'translucent'],
+    default: 'solid',
+    runtime: true,
+    owns: [
+      {
+        group: 'panel and overlay fill opacity',
+        tokens: '--a63-surface-opacity → --a63-surface-panel, --a63-surface-overlay',
+        status: 'built',
+        note: 'tokens/panel.resolver.json; the fills mix in semantics.resolver.json',
+      },
+      {
+        group: 'panel backdrop',
+        tokens: '--a63-panel-backdrop → --a63-surface-backdrop, --a63-overlay-backdrop',
+        status: 'built',
+        note: 'tokens/panel.native.css',
       },
     ],
   },

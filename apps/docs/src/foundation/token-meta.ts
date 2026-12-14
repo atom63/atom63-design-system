@@ -128,6 +128,7 @@ export const STATUS_PRIMITIVES = [
 export const TYPE_SCALE = [
   'xs',
   'sm',
+  'md',
   'base',
   'lg',
   'xl',
@@ -148,6 +149,7 @@ export const TYPE_SCALE_PREVIEW_PX: Record<
 > = {
   xs: { fontSize: '12px', lineHeight: '18px' },
   sm: { fontSize: '13px', lineHeight: '20px' },
+  md: { fontSize: '14px', lineHeight: '20px' },
   base: { fontSize: '15px', lineHeight: '23px' },
   lg: { fontSize: '16px', lineHeight: '24px' },
   xl: { fontSize: '18px', lineHeight: '23px' },

@@ -16,6 +16,7 @@ import s9 from '../../../packages/styles/src/tokens/foundation/radius.tokens.jso
 import s10 from '../../../packages/styles/src/tokens/foundation/typography.resolver.json' with { type: 'json' }
 import s11 from '../../../packages/styles/src/tokens/layer.tokens.json' with { type: 'json' }
 import s12 from '../../../packages/styles/src/tokens/motion.resolver.json' with { type: 'json' }
+import s12b from '../../../packages/styles/src/tokens/panel.resolver.json' with { type: 'json' }
 import s13 from '../../../packages/styles/src/tokens/radius.resolver.json' with { type: 'json' }
 import s14 from '../../../packages/styles/src/tokens/semantics.resolver.json' with { type: 'json' }
 import s15 from '../../../packages/styles/src/tokens/space.tokens.json' with { type: 'json' }
@@ -59,6 +60,7 @@ export const sources = [
   ['tokens/foundation/typography.resolver.json', s10],
   ['tokens/layer.tokens.json', s11],
   ['tokens/motion.resolver.json', s12],
+  ['tokens/panel.resolver.json', s12b],
   ['tokens/radius.resolver.json', s13],
   ['tokens/semantics.resolver.json', s14],
   ['tokens/space.tokens.json', s15],

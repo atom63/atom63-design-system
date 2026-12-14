@@ -88,7 +88,7 @@ export interface AppearancePanelProps {
 export function AppearanceSection(input: AppearanceSectionProps): React_2.JSX.Element;
 
 // @public (undocumented)
-export type AppearanceSectionId = 'mode' | 'theme' | 'brand' | 'surface' | 'surfaceTint' | 'typeScale' | 'radius' | 'font' | 'os' | 'iconTheme';
+export type AppearanceSectionId = 'mode' | 'theme' | 'brand' | 'surface' | 'surfaceTint' | 'typeScale' | 'radius' | 'panel' | 'font' | 'os' | 'iconTheme';
 
 // @public (undocumented)
 export interface AppearanceSectionProps {
@@ -289,6 +289,18 @@ export const OS_OPTIONS: readonly [{
 // @public (undocumented)
 export type OsSystem = 'macos' | 'windows';
 
+// @public (undocumented)
+export const PANEL_OPTIONS: readonly [{
+    readonly id: "solid";
+    readonly name: "Solid";
+}, {
+    readonly id: "translucent";
+    readonly name: "Translucent";
+}];
+
+// @public (undocumented)
+export type PanelMaterial = 'solid' | 'translucent';
+
 // @public
 export function parsePersonalization(input: unknown, defaults: PersonalizationState): PersonalizationState;
 
@@ -300,6 +312,7 @@ export const PERSONALIZATION_AXES: Readonly<{
     surface: readonly ("gray" | "mauve" | "olive" | "sage" | "sand" | "slate")[];
     typeScale: readonly ("comfortable" | "compact" | "large" | "normal")[];
     radius: readonly ("default" | "none" | "round" | "subtle")[];
+    panel: readonly ("solid" | "translucent")[];
     font: readonly ("mono" | "pixel" | "sans" | "serif")[];
     os: readonly ("macos" | "windows")[];
     iconTheme: readonly ("color" | "neutral" | "primary" | "realistic")[];
@@ -322,6 +335,7 @@ export interface PersonalizationController {
     setMode: (mode: ColorMode) => void;
     // (undocumented)
     setOs: (os: OsSystem) => void;
+    setPanel?: (panel: PanelMaterial) => void;
     // (undocumented)
     setRadius: (radius: RadiusScale) => void;
     // (undocumented)
@@ -361,6 +375,7 @@ export interface PersonalizationState {
     mode: ColorMode;
     // (undocumented)
     os: OsSystem;
+    panel?: PanelMaterial;
     // (undocumented)
     radius: RadiusScale;
     // (undocumented)

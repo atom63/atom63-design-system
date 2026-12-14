@@ -85,7 +85,7 @@ test('every role in the shipped table maps to a token the manifest declares', ()
 
 const typeDoc = { a63: { type: { body: {}, 'title-1': {} } } }
 
-test('renders a text utility and a strong variant per text role', () => {
+test('renders a text utility with tracking, and medium and strong variants, per text role', () => {
   const block = renderTypeBlock(typeDoc)
   assert.ok(block.includes('--text-body: var(--a63-type-body-font-size);'))
   assert.ok(block.includes('--text-body--font-weight: var(--a63-type-body-font-weight);'))
@@ -94,6 +94,10 @@ test('renders a text utility and a strong variant per text role', () => {
       '--text-title-1-strong--font-weight: var(--a63-type-title-1-font-weight-strong);'
     )
   )
+  assert.ok(
+    block.includes('--text-body-medium--font-weight: var(--a63-type-body-font-weight-medium);')
+  )
+  assert.ok(block.includes('--text-body--letter-spacing: var(--a63-type-body-letter-spacing);'))
 })
 
 test('appends the text role block once, then replaces it in place', () => {
@@ -104,7 +108,7 @@ test('appends the text role block once, then replaces it in place', () => {
   assert.equal(replaceTypeBlock(once, renderTypeBlock(typeDoc)), once)
 })
 
-test('every shipped text role has its four tokens in the manifest', () => {
+test('every shipped text role has its six tokens in the manifest', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
   const doc = JSON.parse(
     readFileSync(path.join(root, 'src/tokens/type-roles.resolver.json'), 'utf8')
@@ -112,10 +116,17 @@ test('every shipped text role has its four tokens in the manifest', () => {
   const manifest = JSON.parse(readFileSync(path.join(root, 'generated/atom63.tokens.json'), 'utf8'))
   const declared = new Set(manifest.entries.map(entry => entry.cssVar))
   const missing = typeRoleNames(doc).flatMap(role =>
-    ['font-size', 'line-height', 'font-weight', 'font-weight-strong']
+    [
+      'font-size',
+      'line-height',
+      'font-weight',
+      'font-weight-medium',
+      'font-weight-strong',
+      'letter-spacing',
+    ]
       .map(part => `--a63-type-${role}-${part}`)
       .filter(token => !declared.has(token))
   )
   assert.deepEqual(missing, [])
-  assert.equal(typeRoleNames(doc).length, 14)
+  assert.equal(typeRoleNames(doc).length, 15)
 })

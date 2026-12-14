@@ -70,6 +70,7 @@ const demoController: PersonalizationController = {
   setSurfaceTint: () => undefined,
   setTypeScale: () => undefined,
   setRadius: () => undefined,
+  setPanel: () => undefined,
   setFont: () => undefined,
   setOs: () => undefined,
   setIconTheme: () => undefined,

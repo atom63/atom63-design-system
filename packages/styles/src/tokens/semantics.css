@@ -15,6 +15,8 @@
   /* source: src/tokens/semantics.resolver.json#/sets/base */
   :root {
     --a63-surface-tint: 0%;
+    /* Panel opacity: how much of the panel and overlay fills is opaque, 1 for solid. The panel axis sets it ([data-a63-panel='translucent'] lowers it and blurs what shows through). It scales both stops of the fill mix, so below 1 the rest of the fill is transparent. */
+    --a63-surface-opacity: 1;
     /* Status tint: how much of a status colour a status surface lays over its fill, such as a success or error toast over the overlay fill. The same in every mode; mix it with the status colour, as color-mix(in oklab, var(--a63-status-danger) var(--a63-status-tint), var(--a63-surface-overlay)). */
     --a63-status-tint: 10%;
     /* Status edge: how much of a status colour a status surface mixes into its subtle border, such as a success or error toast's edge. The same in every mode; mix it with the status colour, as color-mix(in oklab, var(--a63-status-danger) var(--a63-status-edge), var(--a63-border-subtle)). */
@@ -130,13 +132,13 @@
     );
     --a63-surface-panel: color-mix(
       in oklab,
-      var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-50) var(--a63-surface-tint)
+      var(--surface-light-1) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
     --a63-surface-overlay: color-mix(
       in oklab,
-      var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-50) var(--a63-surface-tint)
+      var(--surface-light-1) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
     --a63-surface-muted: color-mix(
       in oklab,
@@ -411,13 +413,13 @@
     );
     --a63-surface-panel: color-mix(
       in oklab,
-      var(--surface-dark-2) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-900) var(--a63-surface-tint)
+      var(--surface-dark-2) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
     --a63-surface-overlay: color-mix(
       in oklab,
-      var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-800) var(--a63-surface-tint)
+      var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
     --a63-surface-muted: color-mix(
       in oklab,
@@ -593,7 +595,8 @@
 
   /* source: src/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
-  [data-a63-surface] {
+  [data-a63-surface],
+  [data-a63-panel] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
     --a63-surface-page: var(
         --a63-if-light,
@@ -615,32 +618,32 @@
         --a63-if-light,
         color-mix(
           in oklab,
-          var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-50) var(--a63-surface-tint)
+          var(--surface-light-1) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       )
       var(
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-2) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-900) var(--a63-surface-tint)
+          var(--surface-dark-2) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
     --a63-surface-overlay: var(
         --a63-if-light,
         color-mix(
           in oklab,
-          var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-50) var(--a63-surface-tint)
+          var(--surface-light-1) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       )
       var(
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-800) var(--a63-surface-tint)
+          var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
     --a63-surface-muted: var(

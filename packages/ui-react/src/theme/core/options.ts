@@ -4,6 +4,7 @@ import type {
   FontFamily,
   IconTheme,
   OsSystem,
+  PanelMaterial,
   PersonalizationOption,
   RadiusScale,
   SurfaceId,
@@ -56,6 +57,11 @@ export const RADIUS_OPTIONS = [
   { id: 'default', name: 'Default' },
   { id: 'round', name: 'Round' },
 ] as const satisfies readonly PersonalizationOption<RadiusScale>[]
+
+export const PANEL_OPTIONS = [
+  { id: 'solid', name: 'Solid' },
+  { id: 'translucent', name: 'Translucent' },
+] as const satisfies readonly PersonalizationOption<PanelMaterial>[]
 
 export const FONT_OPTIONS = [
   { id: 'sans', name: 'Sans' },

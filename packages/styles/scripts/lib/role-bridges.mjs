@@ -65,14 +65,17 @@ export function typeRoleNames(doc) {
 export function renderTypeBlock(doc) {
   const lines = typeRoleNames(doc).flatMap(role => {
     const v = name => `var(--a63-type-${role}-${name})`
+    // Each utility sets the role's size, line height, weight and tracking together.
     return [
-      `  --text-${role}: ${v('font-size')};`,
-      `  --text-${role}--line-height: ${v('line-height')};`,
-      `  --text-${role}--font-weight: ${v('font-weight')};`,
-      `  --text-${role}-strong: ${v('font-size')};`,
-      `  --text-${role}-strong--line-height: ${v('line-height')};`,
-      `  --text-${role}-strong--font-weight: ${v('font-weight-strong')};`,
-    ]
+      ['', 'font-weight'],
+      ['-medium', 'font-weight-medium'],
+      ['-strong', 'font-weight-strong'],
+    ].flatMap(([suffix, weight]) => [
+      `  --text-${role}${suffix}: ${v('font-size')};`,
+      `  --text-${role}${suffix}--line-height: ${v('line-height')};`,
+      `  --text-${role}${suffix}--font-weight: ${v(weight)};`,
+      `  --text-${role}${suffix}--letter-spacing: ${v('letter-spacing')};`,
+    ])
   })
   return `${TYPE_MARKER}\n@theme inline {\n${lines.join('\n')}\n}\n`
 }

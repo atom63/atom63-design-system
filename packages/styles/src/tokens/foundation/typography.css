@@ -30,6 +30,8 @@
     --typography-xs-line-height-unscaled: 18px;
     --typography-sm-font-size-unscaled: 13px;
     --typography-sm-line-height-unscaled: 20px;
+    --typography-md-font-size-unscaled: 14px;
+    --typography-md-line-height-unscaled: 20px;
     --typography-base-font-size-unscaled: 15px;
     --typography-base-line-height-unscaled: 23px;
     --typography-lg-font-size-unscaled: 16px;
@@ -114,6 +116,8 @@
     --typography-xs-line-height-unscaled: 18px;
     --typography-sm-font-size-unscaled: 13px;
     --typography-sm-line-height-unscaled: 20px;
+    --typography-md-font-size-unscaled: 14px;
+    --typography-md-line-height-unscaled: 20px;
     --typography-base-font-size-unscaled: 15px;
     --typography-base-line-height-unscaled: 23px;
     --typography-lg-font-size-unscaled: 16px;
@@ -150,6 +154,8 @@
     --typography-xs-line-height-unscaled: 18px;
     --typography-sm-font-size-unscaled: 13px;
     --typography-sm-line-height-unscaled: 20px;
+    --typography-md-font-size-unscaled: 14px;
+    --typography-md-line-height-unscaled: 20px;
     --typography-base-font-size-unscaled: 15px;
     --typography-base-line-height-unscaled: 23px;
     --typography-lg-font-size-unscaled: 17px;
@@ -188,6 +194,8 @@
     --typography-xs-line-height-unscaled: 18px;
     --typography-sm-font-size-unscaled: 13px;
     --typography-sm-line-height-unscaled: 20px;
+    --typography-md-font-size-unscaled: 14px;
+    --typography-md-line-height-unscaled: 20px;
     --typography-base-font-size-unscaled: 15px;
     --typography-base-line-height-unscaled: 23px;
     --typography-lg-font-size-unscaled: 17px;
@@ -238,6 +246,12 @@
     );
     --typography-sm-line-height: calc(
       var(--typography-sm-line-height-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-md-font-size: calc(
+      var(--typography-md-font-size-unscaled) * var(--typography-scale, 1)
+    );
+    --typography-md-line-height: calc(
+      var(--typography-md-line-height-unscaled) * var(--typography-scale, 1)
     );
     --typography-base-font-size: calc(
       var(--typography-base-font-size-unscaled) * var(--typography-scale, 1)

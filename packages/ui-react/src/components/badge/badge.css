@@ -163,7 +163,7 @@
   color: var(--badge-fg);
   font-family: var(--a63-control-font-family);
   font-size: var(--badge-font-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* sm: a 1rem chip, one pixel under the xs control text. */

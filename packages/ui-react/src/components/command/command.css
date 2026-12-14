@@ -295,7 +295,7 @@
   color: var(--a63-menu-label-foreground, var(--a63-text-secondary));
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-xs);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* A result row: the md control height (the control floor on touch), an item step around and between, the menu item radius, no fill, the menu item colour in the control face at the palette’s text size. */
@@ -339,7 +339,7 @@
   color: var(--a63-menu-shortcut-foreground, var(--a63-text-secondary));
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-xs);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   letter-spacing: 0.1em;
 }
 

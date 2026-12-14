@@ -38,7 +38,14 @@ const declared = new Set(manifest.entries.map(entry => entry.cssVar))
 const missing = [
   ...unknownTokens(table, declared),
   ...typeRoleNames(typeRoles).flatMap(role =>
-    ['font-size', 'line-height', 'font-weight', 'font-weight-strong']
+    [
+      'font-size',
+      'line-height',
+      'font-weight',
+      'font-weight-medium',
+      'font-weight-strong',
+      'letter-spacing',
+    ]
       .map(part => [`text-${role}`, `--a63-type-${role}-${part}`])
       .filter(([, token]) => !declared.has(token))
   ),

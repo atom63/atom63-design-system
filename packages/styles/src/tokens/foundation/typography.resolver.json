@@ -108,6 +108,40 @@
                 }
               }
             },
+            "md": {
+              "font": {
+                "size": {
+                  "$value": {
+                    "value": 14,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
+                  }
+                }
+              },
+              "line": {
+                "height": {
+                  "$value": {
+                    "value": 20,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [{ "self": true }, { "var": "--typography-scale", "fallback": 1 }]
+                      }
+                    }
+                  }
+                }
+              }
+            },
             "base": {
               "font": {
                 "size": {

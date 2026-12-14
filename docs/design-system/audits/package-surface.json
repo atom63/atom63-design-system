@@ -33,6 +33,7 @@
       "exports": {
         ".": "./src/index.css",
         "./tokens.json": "./generated/atom63.tokens.json",
+        "./themes/*.json": "./generated/themes/*.json",
         "./tokens/public-tier.json": "./src/tokens/public-tier.json",
         "./compat": "./src/compat/index.css",
         "./compat/a63-from-shadcn": "./src/compat/a63-from-shadcn.css",
@@ -149,6 +150,7 @@
         "./tailwind/utilities",
         "./tailwind/variants",
         "./themes",
+        "./themes/*.json",
         "./themes/aqua",
         "./themes/modern",
         "./themes/retro",
