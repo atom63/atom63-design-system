@@ -93,7 +93,9 @@ afterEach(async context => {
 
   await settleMedia()
   await settle()
-  const violations = await runCraftChecks(document, driver, { disable })
+  // A template is a view a product copies; a component story is a specimen sheet.
+  const view = storyId.startsWith('templates-')
+  const violations = await runCraftChecks(document, driver, { disable, view })
   const entry = countViolations(violations)
   await commands.craftReport(storyId, entry)
   const baseline = await commands.craftBaseline(storyId)

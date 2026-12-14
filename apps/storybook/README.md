@@ -61,6 +61,12 @@ disabled button with a hover style and a 16 px icon button that must fail.
   2 px blur) is part of the border, a fill in the surface material (panel, overlay) is the surface
   itself, and a popup's fill is not an edge. `nested-outline` reports a bordered surface whose
   nearest surface ancestor is bordered too.
+- `accent-cues`: the composition policy of the same name, on template stories only, since a
+  component story is a specimen sheet and not a view. It allows at most two accent cues per view,
+  and each theme of a theme matrix is its own view. These count as cues: a primary or link-styled
+  Button, anything set to `tone="accent"`, and any other element filled with
+  `--a63-action-primary` or drawn in `--a63-text-accent`. A link inside a sentence and a checked
+  checkbox, radio or switch don't count.
 
 The project runs apart from `storybook` so the render and axe tests keep their own timing: the
 check freezes CSS motion and pins remote images as the visual project does, waits for fonts,
