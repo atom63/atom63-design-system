@@ -35,7 +35,7 @@
   block-size: calc(var(--a63-space-1) * 8);
   border: var(--a63-control-border-width) solid var(--a63-border-subtle);
   border-radius: var(--radius-pill);
-  background-color: color-mix(in oklab, var(--a63-surface-page) 70%, transparent);
+  background-color: color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
   box-shadow: var(--shadow-sm);
   color: var(--a63-text-secondary);
 }
@@ -47,7 +47,11 @@
 
 .a63-WidgetStateFeedback[data-state='error'] .a63-WidgetStateFeedback-badge {
   border-color: var(--a63-border-danger);
-  background-color: color-mix(in oklab, var(--a63-status-danger) 10%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--a63-status-danger) var(--a63-mix-tone-fill),
+    transparent
+  );
   color: var(--a63-text-danger);
 }
 

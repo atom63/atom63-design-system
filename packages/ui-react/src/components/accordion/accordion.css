@@ -153,11 +153,15 @@
   color: var(--a63-text-primary);
 }
 
-/* An item: a hairline below, the subtle border at 70%. Mixed in oklab, so Chromium keeps the border’s hue. */
+/* An item: a hairline below, the subtle border at the soft-edge weight. Mixed in oklab, so Chromium keeps the border’s hue. */
 .a63-Accordion .a63-Accordion-item {
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-bottom-color: color-mix(in oklab, var(--a63-border-subtle) 70%, transparent);
+  border-bottom-color: color-mix(
+    in oklab,
+    var(--a63-border-subtle) var(--a63-mix-edge-soft),
+    transparent
+  );
 }
 
 /* A trigger: a square, unfilled, borderless header row, a group step between the label and the indicator, a group step above and below and an item step at the sides; the md control size, semibold. */
@@ -196,15 +200,15 @@
 .a63-Accordion .a63-Accordion-trigger:hover {
   background-color: var(
     --a63-trigger-hover-background,
-    color-mix(in oklab, var(--a63-surface-control-hover) 50%, transparent)
+    color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-hover), transparent)
   );
 }
 
-/* Open: the trigger open fill (by default the control hover surface at 40%, mixed in oklab) and the trigger open shadow. */
+/* Open: the trigger open fill (by default the control hover surface at the state-hover weight, mixed in oklab) and the trigger open shadow. */
 .a63-Accordion .a63-Accordion-trigger[data-panel-open] {
   background-color: var(
     --a63-trigger-open-background,
-    color-mix(in oklab, var(--a63-surface-control-hover) 40%, transparent)
+    color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-hover), transparent)
   );
   box-shadow: var(--a63-trigger-open-shadow);
 }

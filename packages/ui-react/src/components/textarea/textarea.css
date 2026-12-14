@@ -65,7 +65,11 @@
   --textarea-focus-ring: var(--a63-field-focus-ring, var(--a63-focus-ring));
   --textarea-focus-border: var(
     --a63-field-focus-border,
-    color-mix(in oklch, var(--a63-action-primary) 62%, var(--a63-border-input))
+    color-mix(
+      in oklch,
+      var(--a63-action-primary) var(--a63-mix-focus-edge),
+      var(--a63-border-input)
+    )
   );
   --textarea-padding-inline: var(--a63-control-padding-inline-md);
   --textarea-padding-block: var(--a63-space-2, 0.5rem);
@@ -125,9 +129,13 @@
   border-inline-start-color: transparent;
 }
 
-/* Under a pointer, the border strengthens toward the primary text by 18%. */
+/* Under a pointer, the border strengthens toward the primary text by the ink-lean weight. */
 .a63-Textarea:not([data-unstyled]):hover {
-  --textarea-hover-border: color-mix(in oklch, var(--textarea-border), var(--a63-text-primary) 18%);
+  --textarea-hover-border: color-mix(
+    in oklch,
+    var(--textarea-border),
+    var(--a63-text-primary) var(--a63-mix-ink-lean)
+  );
   border-block-start-color: var(--textarea-hover-border);
   border-inline-end-color: var(--textarea-hover-border);
   border-block-end-color: var(--textarea-hover-border);

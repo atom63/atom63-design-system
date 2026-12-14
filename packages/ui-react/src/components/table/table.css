@@ -20,7 +20,11 @@
   --table-selected-foreground: var(--a63-selected-foreground);
   /* Row hover is half the neutral selected fill, so a selected row stays
      visibly stronger than a hovered one in either tone. */
-  --table-row-hover: color-mix(in oklch, var(--a63-selected-background) 50%, transparent);
+  --table-row-hover: color-mix(
+    in oklch,
+    var(--a63-selected-background) var(--a63-mix-state-hover),
+    transparent
+  );
   /* overflow-x: auto clips the block axis too, so the touch target of a control in the
      first or last row (a sort button, a row checkbox or menu) and its focus ring would be cut
      at the top and bottom edges. The container pads those edges by as much as a target
@@ -54,10 +58,10 @@
 }
 .a63-Table-container::-webkit-scrollbar-thumb {
   border-radius: 9999px;
-  background: color-mix(in oklch, var(--a63-text-secondary) 30%, transparent);
+  background: color-mix(in oklch, var(--a63-text-secondary) var(--a63-mix-ink-faint), transparent);
 }
 .a63-Table-container:hover::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--a63-text-secondary) 50%, transparent);
+  background: color-mix(in oklch, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
 }
 
 .a63-Table {
@@ -245,7 +249,7 @@
 /* ── Footer ────────────────────────────────────────────────────────────── */
 .a63-Table-footer {
   border-top: 1px solid var(--a63-border-subtle);
-  background: color-mix(in oklch, var(--a63-surface-muted) 72%, transparent);
+  background: color-mix(in oklch, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
   font-weight: 500;
 }
 .a63-Table-footer .a63-Table-row:last-child {

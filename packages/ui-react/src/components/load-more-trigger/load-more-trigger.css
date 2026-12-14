@@ -131,7 +131,11 @@
 .a63-LoadMoreTrigger[data-variant='prominent'] .a63-LoadMoreTrigger-message {
   padding: var(--a63-space-4);
   border-radius: var(--radius-sm);
-  background-color: color-mix(in oklch, var(--a63-surface-muted) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-muted) var(--a63-mix-fill-quiet),
+    transparent
+  );
   font-weight: var(--font-weight-medium);
 }
 

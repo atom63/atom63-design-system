@@ -21,6 +21,54 @@
     --a63-status-tint: 10%;
     /* Status edge: how much of a status colour a status surface mixes into its subtle border, such as a success or error toast's edge. The same in every mode; mix it with the status colour, as color-mix(in oklab, var(--a63-status-danger) var(--a63-status-edge), var(--a63-border-subtle)). */
     --a63-status-edge: 35%;
+    /* Tone fill: a soft fill of a tone colour on a control or mark at rest, such as a danger soft Button, a selected setting tile or a chart area. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-fill), <base>). */
+    --a63-mix-tone-fill: 12%;
+    /* Tone fill hover: the same soft tone fill under the pointer or pressed. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-fill-hover), <base>). */
+    --a63-mix-tone-fill-hover: 20%;
+    /* Tone edge: a tone colour drawn as a border or outline over what is under it, such as an alert's or a callout's edge. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-edge), <base>). */
+    --a63-mix-tone-edge: 32%;
+    /* Tone mid: a tone halfway into its track or base, such as a step in progress. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-mid), <base>). */
+    --a63-mix-tone-mid: 50%;
+    /* Tone strong: a tone nearly at full strength, for a mark or a line that must read as the tone (a status dot, a highlighted underline, status text leaning to ink). Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-strong), <base>). */
+    --a63-mix-tone-strong: 70%;
+    /* Fill quiet: a fill laid at half strength for a quiet variant, such as a ghost card's wash, a muted row or a media frame while it loads. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-fill-quiet), <base>). */
+    --a63-mix-fill-quiet: 50%;
+    /* State hover: how much of a control's hover or selected fill a quieter row or tile lays down, such as a sidebar row, a table row or a muted card on hover. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-state-hover), <base>). */
+    --a63-mix-state-hover: 50%;
+    /* State active: the stronger state fill of a quiet row that is active or highlighted, such as the highlighted command item. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-state-active), <base>). */
+    --a63-mix-state-active: 75%;
+    /* Ink lean: how far a control's border or track leans to the primary text colour under the pointer, such as Input, Select, Checkbox or Switch. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-lean), <base>). */
+    --a63-mix-ink-lean: 20%;
+    /* State fade: how much of its rest fill a solid control keeps under the pointer, so hover reads as a slight lift of the surface beneath. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-state-fade), <base>). */
+    --a63-mix-state-fade: 90%;
+    /* Edge faint: a subtle border thinned further for a hairline inside a surface, such as prose rules and diagram frames. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-edge-faint), <base>). */
+    --a63-mix-edge-faint: 20%;
+    /* Edge soft: a subtle border softened for a divider between rows or panes. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-edge-soft), <base>). */
+    --a63-mix-edge-soft: 60%;
+    /* Focus soft: the focus-ring colour softened for a secondary focus cue inside a focused composite, such as a calendar day or a list item. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-focus-soft), <base>). */
+    --a63-mix-focus-soft: 50%;
+    /* Focus edge: how much of the accent a focused field's border takes over its input border. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-focus-edge), <base>). */
+    --a63-mix-focus-edge: 60%;
+    /* Ink soft: text or an icon one step quieter than its colour, such as a caption or a meta line. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-soft), <base>). */
+    --a63-mix-ink-soft: 70%;
+    /* Ink faint: a text colour used as a quiet mark, such as a scroll thumb, a pagination dot or a strikethrough. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-faint), <base>). */
+    --a63-mix-ink-faint: 32%;
+    /* Veil: a surface laid over content so it still shows through, such as a sticky footer, a code toolbar or a label plate on an image. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-veil), <base>). */
+    --a63-mix-veil: 72%;
+    /* Veil strong: a nearly opaque surface plate, such as a caption bar over a picture. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-veil-strong), <base>). */
+    --a63-mix-veil-strong: 88%;
+    /* Veil faint: a surface only hinted over its parent, such as a placeholder, an inset well or a muted table header. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-veil-faint), <base>). */
+    --a63-mix-veil-faint: 32%;
+    /* Shadow: how much of the shadow colour a one-off shadow or glow uses, such as a slider thumb or a spotlight ring. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-shadow), <base>). */
+    --a63-mix-shadow: 20%;
+    /* Shadow faint: a shadow colour used as a hairline or a barely-there lift. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-shadow-faint), <base>). */
+    --a63-mix-shadow-faint: 8%;
+    /* Media plate: how much of the dark media surface a control over a photo or video lays under itself. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-media-plate), <base>). */
+    --a63-mix-media-plate: 32%;
+    /* Media edge: how much of the light media surface a control over a photo or video draws as its edge. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-media-edge), <base>). */
+    --a63-mix-media-edge: 20%;
+    /* Media shadow: how much of the dark media surface a glyph or label over a photo casts as its legibility shadow. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-media-shadow), <base>). */
+    --a63-mix-media-shadow: 64%;
     /* Scrim — the modal/drawer/sheet backdrop veil behind overlays. */
     --a63-scrim: color-mix(in oklch, black 40%, transparent);
     /* A vertical fade to dark under text laid over a photo, such as a title at the foot of a hero image. */
@@ -123,6 +171,10 @@
   :root,
   .light,
   [data-a63-mode='light'] {
+    /* Tone wash: a tone colour washed over a block's background, such as an alert, a callout or a feedback state. Dark mode doubles it: the same weight reads half as strong on a dark surface. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-wash), <base>). */
+    --a63-mix-tone-wash: 4%;
+    /* Ink wash: the primary text colour washed over a fill as a faint neutral layer, such as a key cap, an image hairline or a pressed row. Dark mode raises it for the same reason as the tone wash. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-wash), <base>). */
+    --a63-mix-ink-wash: 6%;
     /* Surfaces — neutral, optionally bent toward the brand hue by --a63-surface-tint
        (0% = pure neutral). Each mixes with a lightness-matched --a63-brand-* step. */
     --a63-surface-page: color-mix(
@@ -406,6 +458,10 @@
 
   /* source: src/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark */
   :is(.dark, [data-a63-mode='dark']) {
+    /* Tone wash: a tone colour washed over a block's background, such as an alert, a callout or a feedback state. Dark mode doubles it: the same weight reads half as strong on a dark surface. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-wash), <base>). */
+    --a63-mix-tone-wash: 8%;
+    /* Ink wash: the primary text colour washed over a fill as a faint neutral layer, such as a key cap, an image hairline or a pressed row. Dark mode raises it for the same reason as the tone wash. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-wash), <base>). */
+    --a63-mix-ink-wash: 10%;
     --a63-surface-page: color-mix(
       in oklab,
       var(--surface-dark-1) calc(100% - var(--a63-surface-tint)),
@@ -598,6 +654,8 @@
   [data-a63-surface],
   [data-a63-panel] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */
+    --a63-mix-tone-wash: var(--a63-if-light, 4%) var(--a63-if-dark, 8%);
+    --a63-mix-ink-wash: var(--a63-if-light, 6%) var(--a63-if-dark, 10%);
     --a63-surface-page: var(
         --a63-if-light,
         color-mix(

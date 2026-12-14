@@ -1,11 +1,19 @@
 /* ComparisonPair recipe — pair/panel/badge/switch-label chrome. */
 @layer components {
   .mdx-comparison-frame {
-    border-color: color-mix(in oklab, var(--a63-border-subtle) 20%, transparent);
+    border-color: color-mix(
+      in oklab,
+      var(--a63-border-subtle) var(--a63-mix-edge-faint),
+      transparent
+    );
   }
 
   .mdx-comparison-panel {
-    border-color: color-mix(in oklab, var(--a63-border-subtle) 20%, transparent);
+    border-color: color-mix(
+      in oklab,
+      var(--a63-border-subtle) var(--a63-mix-edge-faint),
+      transparent
+    );
   }
 
   /* Labels are 12px text: secondary at full strength keeps them at 4.5:1. */
@@ -19,10 +27,18 @@
 
   /* Before/after dots: danger for the before state, success for the after. */
   .mdx-comparison-dot {
-    background-color: color-mix(in oklch, var(--a63-status-success) 60%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--a63-status-success) var(--a63-mix-tone-strong),
+      transparent
+    );
   }
 
   [data-side='before'] > .mdx-comparison-dot {
-    background-color: color-mix(in oklch, var(--a63-status-danger) 60%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--a63-status-danger) var(--a63-mix-tone-strong),
+      transparent
+    );
   }
 }

@@ -61,7 +61,7 @@
                           "var": "--a63-shadow-color"
                         },
                         "weight": {
-                          "dim": [22, "%"]
+                          "var": "--a63-mix-shadow"
                         }
                       },
                       {
@@ -336,7 +336,7 @@
                   "var": "--a63-surface-muted"
                 },
                 "weight": {
-                  "dim": [50, "%"]
+                  "var": "--a63-mix-fill-quiet"
                 }
               },
               {
@@ -483,7 +483,7 @@
                   "var": "--a63-surface-muted"
                 },
                 "weight": {
-                  "dim": [50, "%"]
+                  "var": "--a63-mix-fill-quiet"
                 }
               },
               {
@@ -533,7 +533,7 @@
                           "var": "--a63-media-stage"
                         },
                         "weight": {
-                          "dim": [75, "%"]
+                          "var": "--a63-mix-veil"
                         }
                       },
                       {
@@ -555,7 +555,7 @@
                           "var": "--a63-media-stage"
                         },
                         "weight": {
-                          "dim": [25, "%"]
+                          "var": "--a63-mix-veil-faint"
                         }
                       },
                       {
@@ -857,7 +857,9 @@
         "font-size": {
           "dim": [0.75, "rem"]
         },
-        "font-weight": { "var": "--font-weight-medium" }
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {

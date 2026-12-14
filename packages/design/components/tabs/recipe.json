@@ -675,7 +675,7 @@
                   "var": "--a63-surface-panel"
                 },
                 "weight": {
-                  "dim": [60, "%"]
+                  "var": "--a63-mix-veil"
                 }
               },
               {

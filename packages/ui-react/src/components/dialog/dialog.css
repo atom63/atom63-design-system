@@ -308,14 +308,14 @@
   padding-inline: var(--a63-space-5);
 }
 
-/* The default footer: a band of the muted surface at 72% under a subtle hairline, a group step above and below. Mixed in oklab, so Chromium keeps the surface’s hue. */
+/* The default footer: a band of the muted surface at the veil weight under a subtle hairline, a group step above and below. Mixed in oklab, so Chromium keeps the surface’s hue. */
 .a63-Dialog-popup .a63-Dialog-footer[data-variant='default'] {
   padding-top: var(--a63-space-3);
   padding-bottom: var(--a63-space-3);
   border-top-width: var(--a63-control-border-width);
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
-  background-color: color-mix(in oklab, var(--a63-surface-muted) 72%, transparent);
+  background-color: color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
 }
 
 /* The bare footer: no band, a group step above and a section step below. */

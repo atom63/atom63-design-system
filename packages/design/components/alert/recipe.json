@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "alert",
-  "description": "How Alert looks in each variant: the value of each slot and, where a value is drawn straight onto a part, that property. A status callout on the surface contract: a bordered surface with the theme's gloss, texture, backdrop and shadows. The default variant is neutral, with no fill in light mode and a faint one in dark mode; the four semantic tones tint the border at 32% and the fill at 4% from their status colour, and give it to the icon. The action label is text, so it takes a text role (4.5:1), never the 3:1 status accent: error uses the danger text, the others their status subtle-foreground step. The web renderer prints it as the custom properties and rules of alert.css; alert.native.css holds the grid that reflows for the icon and the action, the icon box, the action's place and the ghost and link Buttons in it, which read the slots.",
+  "description": "How Alert looks in each variant: the value of each slot and, where a value is drawn straight onto a part, that property. A status callout on the surface contract: a bordered surface with the theme's gloss, texture, backdrop and shadows. The default variant is neutral, with no fill in light mode and a faint one in dark mode; the four semantic tones tint the border at the tone edge and the fill at the tone wash from their status colour, and give it to the icon. The action label is text, so it takes a text role (4.5:1), never the 3:1 status accent: error uses the danger text, the others their status subtle-foreground step. The web renderer prints it as the custom properties and rules of alert.css; alert.native.css holds the grid that reflows for the icon and the action, the icon box, the action's place and the ghost and link Buttons in it, which read the slots.",
   "axes": ["variant"],
   "rules": [
     {
@@ -41,7 +41,7 @@
                   "var": "--a63-surface-control-hover"
                 },
                 "weight": {
-                  "dim": [72, "%"]
+                  "var": "--a63-mix-state-active"
                 }
               },
               {
@@ -164,7 +164,9 @@
       "part": "title",
       "when": {},
       "properties": {
-        "font-weight": { "var": "--font-weight-medium" },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "line-height": 1.4
       }
     },
@@ -191,7 +193,7 @@
       }
     },
     {
-      "description": "error: the error status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "description": "error: the error status colour as the accent, tinting the border at the tone edge and the fill at the tone wash.",
       "when": {
         "variant": "error"
       },
@@ -211,7 +213,7 @@
                   "var": "--a63-status-danger"
                 },
                 "weight": {
-                  "dim": [10, "%"]
+                  "var": "--a63-mix-tone-fill"
                 }
               },
               {
@@ -233,7 +235,7 @@
                   "var": "--a63-status-danger"
                 },
                 "weight": {
-                  "dim": [32, "%"]
+                  "var": "--a63-mix-tone-edge"
                 }
               },
               {
@@ -253,7 +255,7 @@
                   "var": "--a63-status-danger"
                 },
                 "weight": {
-                  "dim": [4, "%"]
+                  "var": "--a63-mix-tone-wash"
                 }
               },
               {
@@ -267,7 +269,7 @@
       }
     },
     {
-      "description": "info: the info status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "description": "info: the info status colour as the accent, tinting the border at the tone edge and the fill at the tone wash.",
       "when": {
         "variant": "info"
       },
@@ -287,7 +289,7 @@
                   "var": "--a63-status-info"
                 },
                 "weight": {
-                  "dim": [10, "%"]
+                  "var": "--a63-mix-tone-fill"
                 }
               },
               {
@@ -309,7 +311,7 @@
                   "var": "--a63-status-info"
                 },
                 "weight": {
-                  "dim": [32, "%"]
+                  "var": "--a63-mix-tone-edge"
                 }
               },
               {
@@ -329,7 +331,7 @@
                   "var": "--a63-status-info"
                 },
                 "weight": {
-                  "dim": [4, "%"]
+                  "var": "--a63-mix-tone-wash"
                 }
               },
               {
@@ -343,7 +345,7 @@
       }
     },
     {
-      "description": "success: the success status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "description": "success: the success status colour as the accent, tinting the border at the tone edge and the fill at the tone wash.",
       "when": {
         "variant": "success"
       },
@@ -363,7 +365,7 @@
                   "var": "--a63-status-success"
                 },
                 "weight": {
-                  "dim": [10, "%"]
+                  "var": "--a63-mix-tone-fill"
                 }
               },
               {
@@ -385,7 +387,7 @@
                   "var": "--a63-status-success"
                 },
                 "weight": {
-                  "dim": [32, "%"]
+                  "var": "--a63-mix-tone-edge"
                 }
               },
               {
@@ -405,7 +407,7 @@
                   "var": "--a63-status-success"
                 },
                 "weight": {
-                  "dim": [4, "%"]
+                  "var": "--a63-mix-tone-wash"
                 }
               },
               {
@@ -419,7 +421,7 @@
       }
     },
     {
-      "description": "warning: the warning status colour as the accent, tinting the border at 32% and the fill at 4%.",
+      "description": "warning: the warning status colour as the accent, tinting the border at the tone edge and the fill at the tone wash.",
       "when": {
         "variant": "warning"
       },
@@ -439,7 +441,7 @@
                   "var": "--a63-status-warning"
                 },
                 "weight": {
-                  "dim": [12, "%"]
+                  "var": "--a63-mix-tone-fill"
                 }
               },
               {
@@ -461,7 +463,7 @@
                   "var": "--a63-status-warning"
                 },
                 "weight": {
-                  "dim": [32, "%"]
+                  "var": "--a63-mix-tone-edge"
                 }
               },
               {
@@ -481,7 +483,7 @@
                   "var": "--a63-status-warning"
                 },
                 "weight": {
-                  "dim": [4, "%"]
+                  "var": "--a63-mix-tone-wash"
                 }
               },
               {

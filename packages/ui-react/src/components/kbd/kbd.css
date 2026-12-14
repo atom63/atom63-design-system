@@ -72,7 +72,11 @@
  */
 [data-slot='tooltip-popup'] .a63-Kbd {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--a63-surface-page) 20%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-page) var(--a63-mix-veil-faint),
+    transparent
+  );
   box-shadow: none;
   color: var(--a63-surface-page);
 }
@@ -84,6 +88,10 @@
  * own foreground instead.
  */
 :is(.dark, [data-a63-mode='dark']) [data-slot='tooltip-popup'] .a63-Kbd {
-  background-color: color-mix(in oklch, var(--a63-text-primary) 10%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-text-primary) var(--a63-mix-ink-wash),
+    transparent
+  );
   color: var(--a63-text-primary);
 }

@@ -44,7 +44,11 @@
 .a63-ItemGroup[data-variant='inset'][data-surface='muted']
   > .a63-ItemGroup-entry
   > :where(a, button, [role='button'], [role='link']).a63-Item:hover {
-  background-color: color-mix(in oklch, var(--a63-surface-muted), var(--a63-text-primary) 6%);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-muted),
+    var(--a63-text-primary) var(--a63-mix-ink-wash)
+  );
 }
 
 .a63-ItemGroup[data-variant='inset'] > .a63-Item,
@@ -379,7 +383,11 @@
     :not(:disabled, [aria-disabled='true'], [data-disabled])
   ):hover,
 .a63-Item:has(:where(.a63-ItemTitle:is(a, button))):hover {
-  background-color: color-mix(in oklch, var(--a63-selected-background) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-selected-background) var(--a63-mix-state-hover),
+    transparent
+  );
 }
 
 /* Focus on a row that acts: the focus colour on its edge and a half-strength focus outline. */
@@ -388,7 +396,7 @@
   border-color: var(--a63-focus-ring);
   outline-width: var(--a63-control-focus-ring-width);
   outline-style: solid;
-  outline-color: color-mix(in oklch, var(--a63-focus-ring) 50%, transparent);
+  outline-color: color-mix(in oklch, var(--a63-focus-ring) var(--a63-mix-focus-soft), transparent);
 }
 
 /* default: no chrome. */
@@ -404,7 +412,11 @@
 /* muted: half the muted fill, with no edge. */
 .a63-Item[data-variant='muted'] {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--a63-surface-muted) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-muted) var(--a63-mix-fill-quiet),
+    transparent
+  );
 }
 
 /* tone destructive: a row that does something irreversible (Sign out, Delete account) draws its text in the danger colour. Selected, it keeps the neutral fill and text. */

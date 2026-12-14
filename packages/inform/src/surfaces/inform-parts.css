@@ -151,10 +151,18 @@
   border-color: var(--a63-border-subtle);
 }
 .a63-Inform-border-success {
-  border-color: color-mix(in oklab, var(--a63-status-success) 40%, transparent);
+  border-color: color-mix(
+    in oklab,
+    var(--a63-status-success) var(--a63-mix-tone-edge),
+    transparent
+  );
 }
 .a63-Inform-border-warning {
-  border-color: color-mix(in oklab, var(--a63-status-warning) 40%, transparent);
+  border-color: color-mix(
+    in oklab,
+    var(--a63-status-warning) var(--a63-mix-tone-edge),
+    transparent
+  );
 }
 .a63-Inform-border-danger {
   border-color: var(--a63-border-danger);
@@ -166,11 +174,19 @@
 }
 .a63-Inform-text-success,
 .a63-InformDialog .a63-Inform-text-success {
-  color: color-mix(in oklab, var(--a63-status-success) 70%, var(--a63-text-primary));
+  color: color-mix(
+    in oklab,
+    var(--a63-status-success) var(--a63-mix-tone-strong),
+    var(--a63-text-primary)
+  );
 }
 .a63-Inform-text-warning,
 .a63-InformDialog .a63-Inform-text-warning {
-  color: color-mix(in oklab, var(--a63-status-warning) 70%, var(--a63-text-primary));
+  color: color-mix(
+    in oklab,
+    var(--a63-status-warning) var(--a63-mix-tone-strong),
+    var(--a63-text-primary)
+  );
 }
 .a63-Inform-text-danger,
 .a63-InformDialog .a63-Inform-text-danger {

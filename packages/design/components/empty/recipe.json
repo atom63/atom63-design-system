@@ -1,11 +1,11 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "empty",
-  "description": "How Empty looks, with each media variant: where a value is drawn straight onto a part, that property. A centred, low-emphasis surface with a dashed edge: the panel surface at 38% with the theme's gloss, texture, backdrop and inner shadow, so it reads as a place for content rather than content. The title is the heading face at the base step; the description is secondary text at the small step; an icon in the `icon` variant sits in a muted chip. An error adds its detail, folded away behind a muted ghost Button, in a half-muted box of small secondary text. The web renderer prints it as the rules of empty.css; empty.native.css holds the layout, the icon sizes, the description links, the content block, the error toggle (sized against Button's own recipe) and the copy button's place.",
+  "description": "How Empty looks, with each media variant: where a value is drawn straight onto a part, that property. A centred, low-emphasis surface with a dashed edge: the panel surface at the faint-veil weight with the theme's gloss, texture, backdrop and inner shadow, so it reads as a place for content rather than content. The title is the heading face at the base step; the description is secondary text at the small step; an icon in the `icon` variant sits in a muted chip. An error adds its detail, folded away behind a muted ghost Button, in a half-muted box of small secondary text. The web renderer prints it as the rules of empty.css; empty.native.css holds the layout, the icon sizes, the description links, the content block, the error toggle (sized against Button's own recipe) and the copy button's place.",
   "axes": ["mediaVariant"],
   "rules": [
     {
-      "description": "The surface: the panel at 38% behind a dashed subtle edge, with the theme's gloss, texture, backdrop and inner shadow.",
+      "description": "The surface: the panel at the faint-veil weight behind a dashed subtle edge, with the theme's gloss, texture, backdrop and inner shadow.",
       "when": {},
       "properties": {
         "gap": {
@@ -42,7 +42,7 @@
                   "var": "--a63-surface-panel"
                 },
                 "weight": {
-                  "dim": [38, "%"]
+                  "var": "--a63-mix-veil-faint"
                 }
               },
               {
@@ -164,7 +164,7 @@
                   "var": "--a63-surface-muted"
                 },
                 "weight": {
-                  "dim": [50, "%"]
+                  "var": "--a63-mix-fill-quiet"
                 }
               },
               {

@@ -71,9 +71,13 @@
   width: 2.5rem;
   height: 2.5rem;
   border: var(--a63-control-border-width) solid
-    color-mix(in oklch, var(--feedback-accent) 24%, transparent);
+    color-mix(in oklch, var(--feedback-accent) var(--a63-mix-tone-edge), transparent);
   border-radius: var(--a63-radius-control);
-  background-color: color-mix(in oklch, var(--feedback-accent) 8%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--feedback-accent) var(--a63-mix-tone-wash),
+    transparent
+  );
   color: var(--feedback-accent);
 }
 .a63-FeedbackState-media svg {

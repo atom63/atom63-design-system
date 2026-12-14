@@ -88,11 +88,15 @@
 
 /* ── Recipe: packages/design/components/steps/recipe.json ── */
 
-/* The fill and the to-do track: the neutral action fill, and the muted surface with 12% of it. */
+/* The fill and the to-do track: the neutral action fill, and the muted surface with the tone-fill weight of it. */
 .a63-Steps {
   --steps-fill: var(--a63-action-neutral);
   --steps-on-fill: var(--a63-action-neutral-foreground);
-  --steps-track: color-mix(in oklch, var(--steps-fill) 12%, var(--a63-surface-muted));
+  --steps-track: color-mix(
+    in oklch,
+    var(--steps-fill) var(--a63-mix-tone-fill),
+    var(--a63-surface-muted)
+  );
 }
 
 /* A segment: a 0.25rem pill on the track. */
@@ -143,7 +147,11 @@
 
 /* The current segment: the fill mixed half into the track. */
 .a63-Steps .a63-Steps-item[data-state='current'] .a63-Steps-segment {
-  background-color: color-mix(in oklch, var(--steps-fill) 50%, var(--steps-track));
+  background-color: color-mix(
+    in oklch,
+    var(--steps-fill) var(--a63-mix-tone-mid),
+    var(--steps-track)
+  );
 }
 
 /* A done marker: the fill, with its text on it. */

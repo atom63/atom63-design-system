@@ -7,6 +7,8 @@
     "--a63-control-font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
     "--a63-control-font-size-md": "13px",
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)"],
+    "--a63-mix-edge-soft": "60%",
+    "--a63-mix-state-hover": "50%",
     "--a63-space-2": "8px",
     "--a63-space-4": "16px",
     "--a63-surface-control-hover": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.1641 0.0156 259.18 / 0.8)"],
@@ -25,7 +27,7 @@
         "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"]
       },
       "item": {
-        "property:border-bottom-color": ["oklch(0.931 0 none / 0.7)","oklch(0.3485 0 none / 0.7)","oklch(0.931 0 none / 0.7)","oklch(0.3485 0 none / 0.7)","oklch(0.931 0 none / 0.7)","oklch(0.3485 0 none / 0.7)","oklch(0.931 0 none / 0.7)","oklch(0.3485 0 none / 0.7)","oklch(0.8731 0.0312 259.18 / 0.7)","oklch(0.5081 0.1951 259.18 / 0.154)"],
+        "property:border-bottom-color": ["oklch(0.931 0 none / 0.6)","oklch(0.3485 0 none / 0.6)","oklch(0.931 0 none / 0.6)","oklch(0.3485 0 none / 0.6)","oklch(0.931 0 none / 0.6)","oklch(0.3485 0 none / 0.6)","oklch(0.931 0 none / 0.6)","oklch(0.3485 0 none / 0.6)","oklch(0.8731 0.0312 259.18 / 0.6)","oklch(0.5081 0.1951 259.18 / 0.132)"],
         "property:border-bottom-style": "solid",
         "property:border-bottom-width": "1px"
       },
@@ -62,7 +64,7 @@
     },
     "open": {
       "trigger": {
-        "property:background-color": ["oklch(0.94 0 none / 0.32)","oklch(0.32 0 none / 0.32)","oklch(0.94 0 none / 0.32)","oklch(0.32 0 none / 0.32)","oklch(0.94 0 none / 0.32)","oklch(0.32 0 none / 0.32)","oklch(0.94 0 none / 0.32)","oklch(0.32 0 none / 0.32)","oklch(0.94 0 none / 0.32)","oklch(0.1641 0.0156 259.18 / 0.32)"],
+        "property:background-color": ["oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)","oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)","oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)","oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)","oklch(0.94 0 none / 0.4)","oklch(0.1641 0.0156 259.18 / 0.4)"],
         "property:box-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)"
       }
     },

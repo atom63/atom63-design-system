@@ -93,7 +93,11 @@
 
 @media (hover: hover) {
   .a63-Checkbox:hover:not([data-disabled]):not([data-checked]):not([data-indeterminate]) {
-    border-color: color-mix(in oklch, var(--checkbox-border), var(--a63-text-primary) 20%);
+    border-color: color-mix(
+      in oklch,
+      var(--checkbox-border),
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
+    );
   }
 }
 

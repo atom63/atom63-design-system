@@ -58,7 +58,7 @@
 
 .a63-WidgetAvatar .a63-WidgetAvatar-avatar[data-outline] {
   outline: var(--widget-avatar-ring) solid
-    color-mix(in oklab, var(--a63-action-primary) 70%, transparent);
+    color-mix(in oklab, var(--a63-action-primary) var(--a63-mix-tone-strong), transparent);
   outline-offset: var(--widget-avatar-ring);
 }
 
@@ -69,7 +69,7 @@
   box-shadow:
     0 0 0 var(--widget-avatar-ring) var(--a63-surface-page),
     0 0 0 var(--widget-avatar-ring-outer)
-      color-mix(in oklab, var(--a63-action-primary) 60%, transparent);
+      color-mix(in oklab, var(--a63-action-primary) var(--a63-mix-tone-strong), transparent);
   animation: a63-widget-pulse calc(var(--duration-slower) * 2) var(--ease-inout) infinite;
   pointer-events: none;
 }
@@ -93,7 +93,7 @@
   background-image: linear-gradient(
     to top,
     var(--a63-on-media-surface),
-    color-mix(in oklab, var(--a63-on-media-surface-strong) 50%, transparent)
+    color-mix(in oklab, var(--a63-on-media-surface-strong) var(--a63-mix-fill-quiet), transparent)
   );
   color: var(--a63-on-media-foreground);
   opacity: 0;

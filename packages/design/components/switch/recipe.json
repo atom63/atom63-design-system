@@ -53,7 +53,7 @@
                     "keyword": "black"
                   },
                   "weight": {
-                    "dim": [78, "%"]
+                    "var": "--a63-mix-veil"
                   }
                 },
                 {
@@ -107,7 +107,7 @@
       }
     },
     {
-      "description": "The thumb at rest: at the start of the track, unsquashed, edged by an 8% shadow-colour hairline and lifted by a 1px contact shadow.",
+      "description": "The thumb at rest: at the start of the track, unsquashed, edged by a faint shadow-colour hairline and lifted by a 1px contact shadow.",
       "part": "thumb",
       "when": {},
       "slots": {
@@ -124,7 +124,7 @@
                   "var": "--a63-shadow-color"
                 },
                 "weight": {
-                  "dim": [8, "%"]
+                  "var": "--a63-mix-shadow-faint"
                 }
               },
               {
@@ -153,7 +153,7 @@
                       "var": "--a63-shadow-color"
                     },
                     "weight": {
-                      "dim": [20, "%"]
+                      "var": "--a63-mix-shadow"
                     }
                   },
                   {
@@ -215,7 +215,7 @@
       }
     },
     {
-      "description": "Hover while off: the track and its edge move 20% toward the text colour.",
+      "description": "Hover while off: the track and its edge lean toward the text colour by the ink-lean weight.",
       "when": {
         "state": "hover",
         "except": {
@@ -237,7 +237,7 @@
                   "ref": "a63.text.primary"
                 },
                 "weight": {
-                  "dim": [20, "%"]
+                  "var": "--a63-mix-ink-lean"
                 }
               }
             ]
@@ -257,7 +257,7 @@
                   "ref": "a63.text.primary"
                 },
                 "weight": {
-                  "dim": [20, "%"]
+                  "var": "--a63-mix-ink-lean"
                 }
               }
             ]

@@ -191,7 +191,7 @@
   --button-foreground: var(--a63-text-secondary);
   --button-state-hover-background: color-mix(
     in oklch,
-    var(--a63-surface-control-hover) 55%,
+    var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );
   border-radius: var(--radius-pill);
@@ -214,7 +214,11 @@
   --input-focus-ring: var(--a63-field-focus-ring, var(--a63-focus-ring));
   --input-focus-border: var(
     --a63-field-focus-border,
-    color-mix(in oklch, var(--a63-action-primary) 62%, var(--a63-border-input))
+    color-mix(
+      in oklch,
+      var(--a63-action-primary) var(--a63-mix-focus-edge),
+      var(--a63-border-input)
+    )
   );
   --input-content-lh: var(--typography-sm-line-height);
   --input-content-floor: calc(var(--input-content-lh) + 2 * var(--a63-space-0_5));
@@ -292,10 +296,14 @@
   border-inline-start-color: transparent;
 }
 
-/* Under a pointer, the border strengthens toward the primary text by 18%. */
+/* Under a pointer, the border strengthens toward the primary text by the ink-lean weight. */
 .a63-Input:not([data-unstyled]):hover,
 .a63-InputGroup:hover {
-  --input-hover-border: color-mix(in oklch, var(--input-border), var(--a63-text-primary) 18%);
+  --input-hover-border: color-mix(
+    in oklch,
+    var(--input-border),
+    var(--a63-text-primary) var(--a63-mix-ink-lean)
+  );
   border-block-start-color: var(--input-hover-border);
   border-inline-end-color: var(--input-hover-border);
   border-block-end-color: var(--input-hover-border);

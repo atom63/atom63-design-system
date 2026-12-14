@@ -273,7 +273,7 @@
   --card-lift-border: var(--a63-border-control);
   --card-lift-shadow:
     var(--a63-surface-shadow),
-    0 12px 24px -8px color-mix(in oklch, var(--a63-shadow-color) 22%, transparent);
+    0 12px 24px -8px color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
   padding: var(--card-pad);
   border-width: var(--a63-surface-border-width);
   border-style: var(--a63-surface-border-style);
@@ -364,7 +364,11 @@
 /* The ghost wash: half the muted fill, two extra-large corners, hidden at rest. */
 .a63-Card[data-variant='ghost']::before {
   border-radius: var(--radius-2xl);
-  background-color: color-mix(in oklch, var(--a63-surface-muted) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-muted) var(--a63-mix-fill-quiet),
+    transparent
+  );
   opacity: 0;
 }
 
@@ -420,7 +424,11 @@
 /* The media frame: its corner is the card radius less the inset, so it stays concentric; half the muted fill shows while it loads. */
 .a63-Card .a63-Card-media {
   border-radius: calc(var(--card-radius) - var(--card-pad));
-  background-color: color-mix(in oklch, var(--a63-surface-muted) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-surface-muted) var(--a63-mix-fill-quiet),
+    transparent
+  );
 }
 
 /* With no inset the media runs full bleed: its own corners are square, and the card’s rounded clip draws the outer ones. */
@@ -432,8 +440,8 @@
 .a63-Card .a63-Card-media-overlay-scrim {
   background-image: linear-gradient(
     to top,
-    color-mix(in oklch, var(--a63-media-stage) 75%, transparent),
-    color-mix(in oklch, var(--a63-media-stage) 25%, transparent) 50%,
+    color-mix(in oklch, var(--a63-media-stage) var(--a63-mix-veil), transparent),
+    color-mix(in oklch, var(--a63-media-stage) var(--a63-mix-veil-faint), transparent) 50%,
     transparent
   );
 }

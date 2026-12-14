@@ -127,7 +127,7 @@
   .a63-Badge:is(button, a):hover {
     background-color: color-mix(
       in oklch,
-      var(--badge-bg, var(--a63-action-neutral)) 88%,
+      var(--badge-bg, var(--a63-action-neutral)) var(--a63-mix-state-fade),
       transparent
     );
   }
@@ -201,7 +201,7 @@
 
 /* glass: a translucent control surface with a subtle hairline. */
 .a63-Badge[data-variant='glass'] {
-  --badge-bg: color-mix(in oklch, var(--a63-surface-control) 70%, transparent);
+  --badge-bg: color-mix(in oklch, var(--a63-surface-control) var(--a63-mix-veil), transparent);
   --badge-fg: var(--a63-text-primary);
   --badge-border: var(--a63-border-subtle);
 }

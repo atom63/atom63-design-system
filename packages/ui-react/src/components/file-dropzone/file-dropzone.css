@@ -111,7 +111,7 @@
     --file-dropzone-border: color-mix(
       in oklch,
       var(--a63-border-input),
-      var(--a63-text-primary) 18%
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
     );
     background-color: var(--a63-surface-control-hover);
   }

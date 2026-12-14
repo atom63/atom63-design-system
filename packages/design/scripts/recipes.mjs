@@ -92,6 +92,20 @@ export function recipeProblems(recipe, file) {
       ({ instancePath, message }) => `${file}: ${message} at ${instancePath || '/'}`
     )
   const problems = []
+  // A mix weight is a purpose, not a number: it reads a token (one of the --a63-mix-* scale, or a
+  // purpose token such as --a63-status-tint), never a literal (decision of 2026-12-14, "按用途"),
+  // so the same role mixes the same amount in every component.
+  const literalWeights = (node, at) => {
+    if (Array.isArray(node)) return node.forEach((item, i) => literalWeights(item, `${at}/${i}`))
+    if (!node || typeof node !== 'object') return
+    for (const [i, stop] of (node.mix?.stops ?? []).entries())
+      if (stop.weight && JSON.stringify(stop.weight).includes('"dim"'))
+        problems.push(
+          `${file}: a literal mix weight (${print(stop.weight)}) at ${at}/mix/stops/${i}; read a --a63-mix-* token or another purpose token`
+        )
+    for (const [key, value] of Object.entries(node)) literalWeights(value, `${at}/${key}`)
+  }
+  literalWeights(recipe, '')
   const { contract: defaults } = readJson(`${contractsDir}/${recipe.component}.json`)
   const contract = contractLists(recipe.component)
   const listed = contract.states ?? []

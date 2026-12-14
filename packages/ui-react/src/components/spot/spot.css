@@ -52,7 +52,8 @@
   aspect-ratio: 1;
   border-radius: 28%;
   background-color: var(--a63-surface-page);
-  box-shadow: 0 12px 24px -8px color-mix(in oklch, var(--a63-shadow-color) 22%, transparent);
+  box-shadow: 0 12px 24px -8px
+    color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
   color: var(--a63-text-primary);
 }
 

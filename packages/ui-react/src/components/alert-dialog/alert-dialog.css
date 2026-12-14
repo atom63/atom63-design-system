@@ -181,15 +181,23 @@
   padding-bottom: var(--a63-space-5);
 }
 
-/* The media chip: a 40px square at the control radius, the accent at 8% under a hairline of the accent at 32%, in the accent. */
+/* The media chip: a 40px square at the control radius, the accent at the tone wash under a hairline of the accent at the tone edge, in the accent. */
 .a63-AlertDialog-popup .a63-AlertDialog-media {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--a63-radius-control);
   border-width: var(--a63-control-border-width);
   border-style: solid;
-  border-color: color-mix(in oklab, var(--alert-dialog-accent) 32%, transparent);
-  background-color: color-mix(in oklab, var(--alert-dialog-accent) 8%, transparent);
+  border-color: color-mix(
+    in oklab,
+    var(--alert-dialog-accent) var(--a63-mix-tone-edge),
+    transparent
+  );
+  background-color: color-mix(
+    in oklab,
+    var(--alert-dialog-accent) var(--a63-mix-tone-wash),
+    transparent
+  );
   color: var(--alert-dialog-accent);
 }
 
@@ -219,14 +227,14 @@
   padding-inline: var(--a63-space-5);
 }
 
-/* The default footer: a band of the muted surface at 72% under a subtle hairline, a group step above and below. */
+/* The default footer: a band of the muted surface at the veil weight under a subtle hairline, a group step above and below. */
 .a63-AlertDialog-popup .a63-AlertDialog-footer[data-variant='default'] {
   padding-top: var(--a63-space-3);
   padding-bottom: var(--a63-space-3);
   border-top-width: var(--a63-control-border-width);
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
-  background-color: color-mix(in oklab, var(--a63-surface-muted) 72%, transparent);
+  background-color: color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
 }
 
 /* The bare footer: no band, a section step below. */

@@ -7,8 +7,16 @@
  */
 
 .a63-Button.a63-PanelSettingButton {
-  --button-background: color-mix(in oklch, var(--a63-surface-panel) 75%, transparent);
-  --button-border-color: color-mix(in oklch, var(--a63-border-subtle) 60%, transparent);
+  --button-background: color-mix(
+    in oklch,
+    var(--a63-surface-panel) var(--a63-mix-veil),
+    transparent
+  );
+  --button-border-color: color-mix(
+    in oklch,
+    var(--a63-border-subtle) var(--a63-mix-edge-soft),
+    transparent
+  );
   --button-foreground: var(--a63-text-primary);
   --button-gloss: none;
   --button-highlight: none;
@@ -56,16 +64,32 @@
 
 /* ── Active tile ─────────────────────────────────────────────────────────── */
 .a63-Button.a63-PanelSettingButton[data-active] {
-  --button-background: color-mix(in oklch, var(--a63-action-primary) 15%, transparent);
-  --button-border-color: color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
-  --button-foreground: var(--a63-action-primary);
-  --button-state-hover-background: color-mix(in oklch, var(--a63-action-primary) 20%, transparent);
-  --button-state-hover-border-color: color-mix(
+  --button-background: color-mix(
     in oklch,
-    var(--a63-action-primary) 48%,
+    var(--a63-action-primary) var(--a63-mix-tone-fill),
     transparent
   );
-  --button-state-active-background: color-mix(in oklch, var(--a63-action-primary) 24%, transparent);
+  --button-border-color: color-mix(
+    in oklch,
+    var(--a63-action-primary) var(--a63-mix-tone-edge),
+    transparent
+  );
+  --button-foreground: var(--a63-action-primary);
+  --button-state-hover-background: color-mix(
+    in oklch,
+    var(--a63-action-primary) var(--a63-mix-tone-fill-hover),
+    transparent
+  );
+  --button-state-hover-border-color: color-mix(
+    in oklch,
+    var(--a63-action-primary) var(--a63-mix-tone-mid),
+    transparent
+  );
+  --button-state-active-background: color-mix(
+    in oklch,
+    var(--a63-action-primary) var(--a63-mix-tone-fill-hover),
+    transparent
+  );
   --button-state-active-border-color: var(--button-state-hover-border-color);
 }
 /* The label span keeps its explicit foreground even when the tile is active

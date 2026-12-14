@@ -286,12 +286,20 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: var(--radius-pill);
-  background-color: color-mix(in oklch, var(--a63-text-secondary) 35%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-text-secondary) var(--a63-mix-ink-faint),
+    transparent
+  );
 }
 
 /* Over pictures, every mark rests in a half-transparent white. */
 .a63-Carousel-dots[data-tone='on-media'] .a63-Carousel-dot::before {
-  background-color: color-mix(in oklch, var(--a63-on-media-foreground) 50%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--a63-on-media-foreground) var(--a63-mix-ink-faint),
+    transparent
+  );
 }
 
 /* The current mark, neutral: the dot-current colour. */

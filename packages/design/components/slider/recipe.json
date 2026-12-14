@@ -73,7 +73,7 @@
                           "var": "--a63-shadow-color"
                         },
                         "weight": {
-                          "dim": [20, "%"]
+                          "var": "--a63-mix-shadow"
                         }
                       },
                       {

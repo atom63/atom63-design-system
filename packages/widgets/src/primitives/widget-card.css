@@ -89,7 +89,7 @@
 
 .a63-WidgetCardTitle-icon,
 .a63-WidgetCardTitle-text {
-  color: color-mix(in oklab, var(--a63-text-secondary) 70%, transparent);
+  color: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
 }
 
 .a63-WidgetCardTitle-icon {

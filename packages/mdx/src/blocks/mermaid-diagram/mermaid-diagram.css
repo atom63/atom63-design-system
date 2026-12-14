@@ -2,11 +2,19 @@
 @layer components {
   /* Frame/panel border softened to 20% (faithful port of border-border/20). */
   .mermaid-diagram {
-    border-color: color-mix(in oklab, var(--a63-border-subtle) 20%, transparent);
+    border-color: color-mix(
+      in oklab,
+      var(--a63-border-subtle) var(--a63-mix-edge-faint),
+      transparent
+    );
   }
 
   .mdx-mermaid-panel {
-    border-color: color-mix(in oklab, var(--a63-border-subtle) 20%, transparent);
+    border-color: color-mix(
+      in oklab,
+      var(--a63-border-subtle) var(--a63-mix-edge-faint),
+      transparent
+    );
   }
 
   .mdx-mermaid-scroll {
@@ -48,7 +56,11 @@
   .mdx-mermaid-error-pre {
     border-radius: var(--radius-lg);
     border: 1px solid var(--a63-border-subtle);
-    background-color: color-mix(in oklab, var(--a63-surface-muted) 25%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-muted) var(--a63-mix-veil-faint),
+      transparent
+    );
   }
 
   .mdx-mermaid-rendering {

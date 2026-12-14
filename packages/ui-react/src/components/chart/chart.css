@@ -150,11 +150,11 @@
 }
 
 .a63-Chart-area {
-  fill: color-mix(in oklab, var(--chart-color) 16%, transparent);
+  fill: color-mix(in oklab, var(--chart-color) var(--a63-mix-tone-fill), transparent);
 }
 
 .a63-Chart[data-stacked] .a63-Chart-area {
-  fill: color-mix(in oklab, var(--chart-color) 40%, transparent);
+  fill: color-mix(in oklab, var(--chart-color) var(--a63-mix-tone-edge), transparent);
 }
 
 /* The active category's point on each line: a dot ringed in the surface colour. */

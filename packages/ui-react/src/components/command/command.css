@@ -217,17 +217,25 @@
   border-radius: var(--a63-control-radius);
 }
 
-/* The field’s fill, inset from the row (4px above and below, 8px at the sides) so the icon, caret and text do not move: the control hover fill at 35%. */
+/* The field’s fill, inset from the row (4px above and below, 8px at the sides) so the icon, caret and text do not move: the control hover fill at the state-hover weight. */
 .a63-Command-input-wrapper::before {
   inset-block: var(--a63-space-1);
   inset-inline: var(--a63-space-2);
   border-radius: var(--a63-control-radius);
-  background-color: color-mix(in oklab, var(--a63-surface-control-hover) 35%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--a63-surface-control-hover) var(--a63-mix-state-hover),
+    transparent
+  );
 }
 
-/* Focus in the field: the fill deepens to 75% of the control hover fill. */
+/* Focus in the field: the fill deepens to the state-active weight of the control hover fill. */
 .a63-Command-input-wrapper:where(:has(> .a63-Command-input:focus-visible)):focus-within::before {
-  background-color: color-mix(in oklab, var(--a63-surface-control-hover) 75%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--a63-surface-control-hover) var(--a63-mix-state-active),
+    transparent
+  );
 }
 
 /* The search icon, in secondary text. */
@@ -260,13 +268,17 @@
   color: var(--a63-text-tertiary);
 }
 
-/* The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at 24%, the surface radius, the palette’s tray fill under the surface gloss, texture, backdrop and shadow. */
+/* The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at the faint-edge weight, the surface radius, the palette’s tray fill under the surface gloss, texture, backdrop and shadow. */
 .a63-Command-panel {
   margin-inline: var(--a63-space-2);
   margin-block-end: var(--a63-space-2);
   border-width: var(--a63-surface-border-width);
   border-style: var(--a63-surface-border-style);
-  border-color: color-mix(in oklch, var(--a63-border-subtle) 24%, transparent);
+  border-color: color-mix(
+    in oklch,
+    var(--a63-border-subtle) var(--a63-mix-edge-faint),
+    transparent
+  );
   border-radius: var(--a63-surface-radius, calc(var(--radius-2xl) - 0.5rem));
   background-color: var(--command-panel-background);
   background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);

@@ -118,13 +118,17 @@
 
 /* ── Recipe: packages/design/components/empty/recipe.json ── */
 
-/* The surface: the panel at 38% behind a dashed subtle edge, with the theme's gloss, texture, backdrop and inner shadow. */
+/* The surface: the panel at the faint-veil weight behind a dashed subtle edge, with the theme's gloss, texture, backdrop and inner shadow. */
 .a63-Empty {
   gap: var(--a63-space-4);
   padding: var(--a63-space-6);
   border: var(--a63-surface-border-width) dashed var(--a63-border-subtle);
   border-radius: var(--a63-surface-radius, var(--radius-xl));
-  background-color: color-mix(in oklab, var(--a63-surface-panel) 38%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--a63-surface-panel) var(--a63-mix-veil-faint),
+    transparent
+  );
   background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);
   background-blend-mode: normal, var(--a63-surface-texture-blend);
   backdrop-filter: var(--a63-surface-backdrop);
@@ -153,7 +157,11 @@
   padding-block: var(--a63-space-3);
   padding-inline: var(--a63-space-3) calc(var(--a63-space-5) + var(--a63-control-min-size));
   border-radius: var(--radius-md);
-  background-color: color-mix(in oklab, var(--a63-surface-muted) 50%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--a63-surface-muted) var(--a63-mix-fill-quiet),
+    transparent
+  );
 }
 
 /* The error text: small secondary text with room between its lines. */
