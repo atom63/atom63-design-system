@@ -84,7 +84,7 @@ function FontFamilies() {
 
 function ScaleMultiplier() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="@container flex w-[40rem] max-w-full flex-col gap-6">
       <div>
         <h3 className="text-foreground mb-1 text-sm font-semibold">Scale multiplier</h3>
         <p className="text-muted-foreground mb-4 text-xs">
@@ -92,7 +92,7 @@ function ScaleMultiplier() {
           containers can override it to proportionally adjust an entire subtree.
         </p>
       </div>
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 gap-6 @md:grid-cols-4">
         {[0.8, 1, 1.2, 1.4].map(scale => (
           <div
             className="border-border flex flex-col gap-2 rounded-lg border p-4"
