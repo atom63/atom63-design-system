@@ -217,6 +217,11 @@ describe('recipes.css cascade layering', () => {
     // --a63-row-min-target) may size an invisible ::before/::after or feed a
     // custom property (a cancelled scroll bleed); never a painted box's own
     // height, width, margin or padding, which would grow it on every touch screen.
+    // Boxes that paint nothing, so a touch target may size them directly.
+    const PAINTS_NOTHING = [
+      // input-otp's field over the slots: transparent text, caret and box.
+      '.a63-InputOTP-input',
+    ]
     it('sizes no painted box by a touch target', () => {
       const offenders: string[] = []
       for (const name of readdirSync(componentsDir)) {
@@ -225,6 +230,7 @@ describe('recipes.css cascade layering', () => {
         const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
         for (const [, selector = '', body = ''] of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
           if (/::?(?:before|after)/.test(selector)) continue
+          if (PAINTS_NOTHING.includes(selector.trim())) continue
           for (const declaration of body.split(';')) {
             const colon = declaration.indexOf(':')
             const property = declaration.slice(0, colon).trim()

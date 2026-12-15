@@ -506,11 +506,14 @@
    rail keeps its square button. */
 .a63-Sidebar-menu-button,
 .a63-Sidebar-menu-row {
+  position: relative;
   display: flex;
   width: 100%;
   align-items: center;
   gap: var(--a63-space-2);
-  overflow: hidden;
+  /* Clip along the row only (the rail narrows it), so the touch target below
+     reaches past the row's height. */
+  overflow-x: clip;
   border-radius: var(--radius-md);
   padding: var(--a63-space-2);
   text-align: start;
@@ -525,6 +528,19 @@
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
 }
+/* Touch target: a menu button draws at its design-language height; on touch it
+   answers 44px tall across its width, as Input does. Rows stack, so a
+   neighbour's target overlaps and the later row takes the press. */
+.a63-Sidebar-menu-button::before,
+.a63-Sidebar-menu-sub-button::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
 .a63-Sidebar-menu-button:hover,
 .a63-Sidebar-menu-button:active,
 .a63-Sidebar-menu-button[data-open] {
@@ -764,6 +780,10 @@
 
 .a63-Sidebar-menu-sub-item {
   position: relative;
+  /* Takes back the list's 1px shift here, on the item rather than the button:
+     Chromium clips both axes of an element that is translated and clips one
+     (overflow-x: clip below), which cut the button's touch target. */
+  translate: -1px;
 }
 
 .a63-Sidebar-menu-sub-button {
@@ -773,10 +793,11 @@
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   min-width: 0;
-  translate: -1px;
+  position: relative;
   align-items: center;
   gap: var(--a63-space-2);
-  overflow: hidden;
+  /* Clip along the row only, so the touch target below reaches past its height. */
+  overflow-x: clip;
   border-radius: var(--radius-md);
   padding-inline: var(--a63-space-2);
   color: var(--sidebar-fg);

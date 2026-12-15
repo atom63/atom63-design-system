@@ -25,13 +25,17 @@
 
 /* Interaction floor without inflating the rendered box, as Button does: on a
    coarse pointer the 32px field still takes a 44px tap. A tap on the strip
-   outside the text field lands on the wrapper, which focuses the field
-   (input.tsx). The field sits above the strip, so a tap on it places the caret. */
-.a63-Input:not([data-unstyled]) {
+   outside the text field lands on the wrapper (Input's or InputGroup's), which
+   focuses the field (input.tsx, input-group.tsx). The field and the addons sit
+   above the strip, so a tap on the field places the caret and a tap on an
+   addon's button presses it. */
+.a63-Input:not([data-unstyled]),
+.a63-InputGroup {
   position: relative;
 }
 
-.a63-Input:not([data-unstyled])::before {
+.a63-Input:not([data-unstyled])::before,
+.a63-InputGroup::before {
   content: '';
   position: absolute;
   inset-inline: 0;
@@ -42,6 +46,16 @@
 
 .a63-Input:not([data-unstyled]) > .a63-Input-field {
   position: relative;
+}
+
+/* A group orders its addons (`order` below), and Chromium paints the strip by
+   that order too, over an addon that comes first; lift the field and the
+   addons above it outright. */
+.a63-InputGroup .a63-Input-field,
+.a63-InputGroup .a63-Textarea-field,
+.a63-InputGroup > .a63-InputGroup-addon {
+  position: relative;
+  z-index: 1;
 }
 
 /* Chrome-less field for nesting inside a group: the wrapper collapses, so

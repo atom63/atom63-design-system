@@ -31,14 +31,19 @@ const meta = {
     trailing: actions,
   },
   render: args => (
-    <div className="h-[32rem] overflow-y-auto bg-[var(--a63-surface-page)]">
+    // A scrolling screen takes keyboard focus so its list scrolls without a pointer.
+    <div
+      aria-label="Albums"
+      className="h-[32rem] overflow-y-auto bg-[var(--a63-surface-page)]"
+      role="region"
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it.
+      tabIndex={0}
+    >
       <PageTitle {...args} />
       <ul className="m-0 grid list-none grid-cols-1 gap-2 px-[var(--a63-page-gutter)] pb-6">
         {rows.map(row => (
-          <li key={row}>
-            <a className="text-[var(--a63-text-primary)]" href={`#${row.replace(' ', '-')}`}>
-              {row}
-            </a>
+          <li className="text-[var(--a63-text-primary)]" key={row}>
+            {row}
           </li>
         ))}
       </ul>

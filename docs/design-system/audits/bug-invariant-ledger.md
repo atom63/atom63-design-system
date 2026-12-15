@@ -24,7 +24,7 @@ caught the bug; if it has none, write the check or add the class to Open.
 | Overlays honour the portal container, theme region and stacking order | #244, #295, #305, #548 | `portal-container.test.tsx`, overlay unit tests; `check:z-layers` |
 | Published packages keep `'use client'`, tree-shake and resolve | #313, #334, #344, #374, #375, #563, #565, 90e3bd8e, 14775071 | `use-client*.test.mjs`; `check:ui-react-size`; `check:utilities`; `check:package-correctness`; `check:ds-pack-smoke` |
 | Releases publish the whole changed set, from the Version commit | #254, #554, #594, #597, fc13536d, e4e040eb, 018bff15 | `release.yml` guards from #554; `pnpm-overrides.test.mjs` |
-| Touch adds hit area, never visual size; a size step never collapses into its neighbour | #816 (and #801, which it superseded) | `recipes.test.ts` (no painted box sized by a touch target); **`invariants/input-modality.test.ts`: every Playground story draws the same pixels under a mouse and under touch, and no element that paints changes size**; **`scale-order.browser.test.ts`: rendered control sizes grow strictly xs → xl on all 360 combinations of theme, density, design language, form factor and input** |
+| Touch adds hit area, never visual size; a size step never collapses into its neighbour | #816 (and #801, which it superseded) | `recipes.test.ts` (no painted box sized by a touch target); **`invariants/input-modality.test.ts`: every Playground story draws the same pixels under a mouse and under touch, and no element that paints changes size**; **`invariants/touch-target.test.ts`: under touch, every enabled control in every Playground answers a press 21px out from its centre on all four sides, unless another control, a slider track or an overlay takes that point, it is past the edge of the scroller it lives in, or it sits in running text; a text field counts where its box moves focus in**; **`scale-order.browser.test.ts`: rendered control sizes grow strictly xs → xl on all 360 combinations of theme, density, design language, form factor and input** |
 | Every ladder keeps its order on every axis combination (type roles and steps, leading ≥ size, spacing hierarchy, radius, durations, z layers) | #327, #657, #816 | **`packages/styles/src/tokens/scale-order.browser.test.ts`** |
 | A component's behaviour is a well-formed state machine: one outcome per input and state, a disabled state or option blocks every route to the change, a popup that takes focus closes on Escape and returns focus | #83 | `transitions.json` cases in jsdom, Chromium and Rune; **`packages/design/scripts/transitions.model.test.mjs`: model checks over every spec, each with a seeded counterexample** |
 | The shadcn bridge resolves and moves like the full stylesheet | #740 | `recipes.test.ts` (every token the recipes read without a fallback is defined in the bridge); **`compat/motion-parity.browser.test.ts`: every motion token the bridge defines equals the stylesheet's, at rest and under reduced motion, and reduced motion stops every public duration but the feedback one** |
@@ -81,6 +81,18 @@ The third round (2026-12-15), for the fixes since and the classes above marked n
   #816, the control-size ladder fails on every touch combination (xs, sm and md at one 32px
   height, #801).
 
+- **Touch targets stopped at the drawn size in 23 Playgrounds** (`touch-target.test.ts`, 2026-12-15).
+  Four causes, all fixed: controls with no hit area at all (Tabs, Menubar and NavigationMenu triggers,
+  Calendar days and month buttons, Carousel buttons and dots, ChatSteps, PageTitle's back link,
+  HoverCard's trigger, Sidebar rows); a scroller around the controls that clipped the hit area
+  (Tabs and Menubar now scroll in a wrapper around the bar, NavigationMenu pads its list);
+  `overflow: hidden` used only to clip one axis (ButtonGroup members, Marquee, Sidebar rows, now
+  `overflow-x: clip`, and Collapsible, which now clips only while its height animates); and field
+  boxes that took the press without moving focus (InputGroup, Autocomplete) or had no strip (OTP).
+  Chromium also clips both axes of an element that is translated and clips one, which cut
+  SidebarNavTree's sub-rows. The fixes also uncovered the Tabs underline bar, which the scrolling
+  list had cut to half its 2px since it shipped.
+
 ## Open
 
 Classes with no general check yet:
@@ -91,9 +103,5 @@ Classes with no general check yet:
   Playground does not render (Card `labelTone`) and an axis the renderer does
   not stamp (Chart `type`) are rendered and checked by axe and for overflow,
   but whether the value arrives is not checked.
-- Touch targets reach 44 × 44: the decision of 2026-12-14 has recipes reach the target with a hit
-  area, but only some do. Probing every Playground under touch finds controls in about twenty
-  components whose target stays at their drawn size (text fields, Tabs, Calendar days, Carousel
-  dots, Menubar, Switch). Next: the check and the fixes together.
 - demo-recorder's ffmpeg and camera fixes (#710, #712, #734, #772) have no test; a rendered
   video's length and zoom against its script would hold them.

@@ -41,6 +41,18 @@
   height: var(--collapsible-panel-height);
 }
 
+/* An open panel at rest does not clip: Base UI sets its height to auto, so its
+   content fits, and the touch target of a row at its edge is not cut off. It
+   clips only while its height animates (data-resizing, collapsible.tsx) and
+   while it closes. */
+.a63-Collapsible-content[data-open]:not(
+    [data-starting-style],
+    [data-ending-style],
+    [data-resizing]
+  ) {
+  overflow: visible;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .a63-Collapsible-content {
     transition: none;
