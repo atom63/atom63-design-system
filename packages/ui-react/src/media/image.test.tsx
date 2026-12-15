@@ -70,3 +70,13 @@ describe('Image responsive path', () => {
     expect(container.querySelector('picture')).toBeNull()
   })
 })
+
+describe('Image loading placeholder', () => {
+  it('shows the system Skeleton, with its own fill and shimmer, while the picture loads', () => {
+    const { container } = render(<Image forceNoLazy src="/a.webp" />)
+    const skeleton = container.querySelector('[data-slot="skeleton"]')
+    // Not a pulse of `bg-muted`: on a muted card that reads as no placeholder at all.
+    expect(skeleton).toHaveClass('a63-Skeleton')
+    expect(skeleton).not.toHaveClass('animate-pulse')
+  })
+})

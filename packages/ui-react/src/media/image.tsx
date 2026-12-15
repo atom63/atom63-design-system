@@ -2,14 +2,11 @@
 
 import { motion } from 'motion/react'
 import { memo, useEffect, useRef, useState } from 'react'
+import { Skeleton } from '../components/skeleton'
 import { cn } from '../lib/cn'
 import { useLazyMedia } from './hooks/use-lazy-media'
 import { useIsMobile } from './hooks/use-mobile'
 import { useReducedMotion } from './hooks/use-reduced-motion'
-
-function Skeleton({ className }: { className?: string }): React.ReactElement {
-  return <div className={cn('animate-pulse rounded-md bg-muted', className)} />
-}
 
 // Module-level cache to track which images have been animated
 // This persists across component re-renders, remounts, and even window minimize/restore
@@ -315,7 +312,12 @@ const LoadedImage = ({
       {...props}
     >
       {isLoading && showSkeleton && (
-        <Skeleton className={cn('absolute inset-0 h-full w-full', skeletonClassName)} />
+        // The system placeholder: its own fill and shimmer, so it still reads as
+        // loading on a muted card, where a pulse of the same muted fill did not.
+        // The corner comes from the container, which may be rounder or square.
+        <Skeleton
+          className={cn('absolute inset-0 size-full rounded-[inherit]', skeletonClassName)}
+        />
       )}
       {imageSrc && (
         <ImageDisplay
@@ -494,7 +496,12 @@ const ResponsiveImage = ({
       {...props}
     >
       {isLoading && showSkeleton && !hasError && (
-        <Skeleton className={cn('absolute inset-0 h-full w-full', skeletonClassName)} />
+        // The system placeholder: its own fill and shimmer, so it still reads as
+        // loading on a muted card, where a pulse of the same muted fill did not.
+        // The corner comes from the container, which may be rounder or square.
+        <Skeleton
+          className={cn('absolute inset-0 size-full rounded-[inherit]', skeletonClassName)}
+        />
       )}
       {hasError ? (
         <div className="absolute inset-0 flex items-center justify-center bg-muted p-8">

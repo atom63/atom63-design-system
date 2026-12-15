@@ -389,7 +389,13 @@ function Dock({
             ) : null}
 
             {showThumbnails ? (
-              <Lightbox.Thumbnails className="max-w-full min-w-0 justify-start sm:justify-center">
+              /*
+                The strip scrolls, so it clips whatever its thumbs draw outside
+                their box. The padding (cancelled by the negative margin, so the
+                layout keeps its place) leaves room for the active ring and the
+                focus outline on every side, the strip's ends included.
+              */
+              <Lightbox.Thumbnails className="-m-1 max-w-[calc(100%+--spacing(2))] min-w-0 justify-start p-1 sm:justify-center">
                 {thumbnail => (
                   <Lightbox.Thumbnail
                     className={cn(
