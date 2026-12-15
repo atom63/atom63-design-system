@@ -846,6 +846,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage: 'Choose single or multiple selection deliberately and label icon-only items.',
     usageExports: ['ToggleGroup', 'ToggleGroupItem', 'ToggleGroupSeparator'],
   },
+  toolbar: {
+    relatedSlugs: ['button', 'button-group', 'toggle-group'],
+    summary:
+      'Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.',
+    usage:
+      "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.",
+    usageExports: ['Toolbar', 'ToolbarGroup', 'ToolbarButton', 'ToolbarSeparator'],
+  },
   tooltip: {
     relatedSlugs: ['popover', 'hover-card', 'kbd'],
     summary: 'Tooltip supplies brief supplementary text for a hover- or focusable trigger.',
@@ -898,6 +906,7 @@ const storyExportOverrides: Record<string, string> = {
   progress: 'WithLabelAndValue',
   resizable: 'Horizontal',
   sidebar: 'DocsPreview',
+  toolbar: 'WithMainAction',
   skeleton: 'CardPlaceholder',
 }
 
@@ -937,7 +946,13 @@ export const componentCatalogGroups = [
   {
     description: 'Actions and links that perform work or move to a destination.',
     id: 'actions',
-    items: components('actions', ['button', 'button-group', 'copy-button', 'destination-link']),
+    items: components('actions', [
+      'button',
+      'button-group',
+      'copy-button',
+      'destination-link',
+      'toolbar',
+    ]),
     title: 'Actions',
   },
   {

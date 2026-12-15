@@ -7000,6 +7000,53 @@ export const toggleVisualArchetypes: readonly ["toggle"];
 export type TokenStatus = 'built' | 'partial' | 'planned';
 
 // @public (undocumented)
+export interface ToolbarContract {
+    // (undocumented)
+    defaultOrientation: ToolbarOrientation;
+    // (undocumented)
+    orientations: readonly ToolbarOrientation[];
+    // (undocumented)
+    slots: readonly ToolbarSlot[];
+    // (undocumented)
+    states: readonly ToolbarState[];
+    // (undocumented)
+    visualArchetypes: readonly ToolbarVisualArchetype[];
+}
+
+// @public (undocumented)
+export const toolbarContract: {
+    defaultOrientation: "horizontal";
+    orientations: readonly ["horizontal", "vertical"];
+    slots: readonly ["toolbar", "toolbar-group", "toolbar-separator", "toolbar-button"];
+    states: readonly ["rest", "focus-visible", "disabled"];
+    visualArchetypes: readonly ["action"];
+};
+
+// @public (undocumented)
+export type ToolbarOrientation = (typeof toolbarOrientations)[number];
+
+// @public (undocumented)
+export const toolbarOrientations: readonly ["horizontal", "vertical"];
+
+// @public (undocumented)
+export type ToolbarSlot = (typeof toolbarSlots)[number];
+
+// @public (undocumented)
+export const toolbarSlots: readonly ["toolbar", "toolbar-group", "toolbar-separator", "toolbar-button"];
+
+// @public (undocumented)
+export type ToolbarState = (typeof toolbarStates)[number];
+
+// @public (undocumented)
+export const toolbarStates: readonly ["rest", "focus-visible", "disabled"];
+
+// @public (undocumented)
+export type ToolbarVisualArchetype = (typeof toolbarVisualArchetypes)[number];
+
+// @public (undocumented)
+export const toolbarVisualArchetypes: readonly ["action"];
+
+// @public (undocumented)
 export type TooltipAlignment = (typeof tooltipAlignments)[number];
 
 // @public (undocumented)
@@ -7117,7 +7164,7 @@ export const visualArchetypes: {
         readonly id: "action";
         readonly label: "Action controls";
         readonly description: "Momentary controls that perform an action now.";
-        readonly components: readonly ["Button", "IconButton", "CopyButton", "DestinationLink", "DialogClose", "DrawerClose", "SplitButton", "ButtonGroup", "ChatSuggestions"];
+        readonly components: readonly ["Button", "IconButton", "CopyButton", "DestinationLink", "DialogClose", "DrawerClose", "SplitButton", "ButtonGroup", "ChatSuggestions", "Toolbar"];
         readonly contracts: readonly ["control", "action"];
     };
     readonly toggle: {

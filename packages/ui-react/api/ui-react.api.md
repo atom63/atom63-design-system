@@ -212,6 +212,7 @@ import { ToggleGroup as ToggleGroup_2 } from '@base-ui/react/toggle-group';
 import { ToggleGroupVariant } from '@atom63/ui-foundation';
 import { ToggleSize } from '@atom63/ui-foundation';
 import { ToggleTone } from '@atom63/ui-foundation';
+import { ToolbarSize } from '@atom63/ui-foundation';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { UIEnvironment } from '@atom63/ui-foundation';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -3431,6 +3432,14 @@ export type ToggleProps = Omit<Toggle_2.Props, 'className'> & {
     className?: string;
     size?: ToggleSize;
     tone?: ToggleTone;
+};
+
+// @public (undocumented)
+export function Toolbar(input: ToolbarProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ToolbarProps = React$1.ComponentProps<'div'> & {
+    size?: ToolbarSize;
 };
 
 // @public (undocumented)
