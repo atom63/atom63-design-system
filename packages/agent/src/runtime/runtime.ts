@@ -1,3 +1,11 @@
+import {
+  answerApproval,
+  applyPartEvent,
+  getPendingApprovals,
+  hasContent,
+  isPartEvent,
+  settleParts,
+} from './parts'
 import { createAgentStore, type AgentStore } from './store'
 import {
   AgentTransportError,
@@ -7,6 +15,7 @@ import {
   type AgentTransportMessage,
 } from './transport'
 import type {
+  AgentApprovalResponse,
   AgentInput,
   AgentMessage,
   AgentPublicError,
@@ -34,6 +43,12 @@ export interface AgentRuntime {
   clear(): void
   dispose(): void
   getState(): AgentRuntimeState
+  /**
+   * Records the person's answer to a tool call that asked for approval. Once every request in the
+   * message is answered, the runtime continues that message with a new run and returns its result;
+   * until then it returns `null`.
+   */
+  respondToApproval(response: AgentApprovalResponse): Promise<AgentRunResult | null>
   retry(messageId: string): Promise<AgentRunResult>
   send(input: AgentInput): Promise<AgentRunResult>
   setDraft(value: string): void
@@ -64,6 +79,15 @@ const EMPTY_MESSAGE: AgentMessage = {
   role: 'assistant',
   status: 'complete',
 }
+
+/**
+ * What a run starts from. `send` brings the new user message's parts; `retry` the user message it
+ * re-asks; `respondToApproval` the answered assistant message it continues.
+ */
+type RunPlan =
+  | { kind: 'send'; userParts: AgentMessage['parts'] }
+  | { kind: 'retry'; userMessage: AgentMessage }
+  | { assistantMessage: AgentMessage; kind: 'continue'; userMessage: AgentMessage }
 
 interface ActiveRun {
   abortResult?: AgentRunResult
@@ -96,6 +120,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     clear,
     dispose,
     getState,
+    respondToApproval,
     retry,
     send,
     setDraft,
@@ -170,14 +195,59 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     }
 
     removeMessageById(messageId)
-    return startRun(getMessageText(userMessage), {
-      appendUserMessage: false,
-      userMessage,
-    })
+    return startRun({ kind: 'retry', userMessage })
+  }
+
+  async function respondToApproval(
+    response: AgentApprovalResponse
+  ): Promise<AgentRunResult | null> {
+    assertUsableRuntime()
+
+    if (store.getState().activeRunId !== null) {
+      throw invalidState('A run is already in progress.')
+    }
+
+    const messages = store.getState().messages
+    const lastIndex = messages.length - 1
+    const message = messages[lastIndex]
+    const asking = message ? getPendingApprovals(message) : []
+
+    if (
+      !message ||
+      message.role !== 'assistant' ||
+      !asking.some(part => part.approval?.id === response.approvalId)
+    ) {
+      throw invalidState('Only a pending approval in the latest answer can be answered.')
+    }
+
+    const answered: AgentMessage = {
+      ...message,
+      parts: answerApproval(message.parts, response.approvalId, response.approved, response.reason),
+    }
+    store.setState(state => ({
+      ...state,
+      messages: updateMessage(state.messages, message.id, () => answered),
+    }))
+
+    if (getPendingApprovals(answered).length > 0) {
+      return null
+    }
+
+    const userMessage = findPrecedingUserMessage(messages, lastIndex)
+    if (!userMessage) {
+      throw invalidState('The answer has no user message to continue from.')
+    }
+
+    return startRun({ assistantMessage: answered, kind: 'continue', userMessage })
   }
 
   async function send(input: AgentInput): Promise<AgentRunResult> {
-    return startRun(input.text, { appendUserMessage: true })
+    const text = input.text.trim()
+    const parts: AgentMessage['parts'] = [
+      ...(input.files ?? []).map(file => ({ ...file, type: 'file' as const })),
+      ...(text.length > 0 ? [{ text, type: 'text' as const }] : []),
+    ]
+    return startRun({ kind: 'send', userParts: parts })
   }
 
   function setDraft(value: string): void {
@@ -200,9 +270,9 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     }
   }
 
-  function assertCanStartRun(text: string): void {
+  function assertCanStartRun(userParts: AgentMessage['parts']): void {
     const state = store.getState()
-    if (text.length === 0) {
+    if (!hasContent({ ...EMPTY_MESSAGE, parts: userParts })) {
       throw invalidState('A message is required.')
     }
     if (state.activeRunId !== null) {
@@ -210,30 +280,37 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     }
   }
 
-  async function startRun(
-    inputText: string,
-    runOptions: { appendUserMessage: boolean; userMessage?: AgentMessage }
-  ): Promise<AgentRunResult> {
-    const text = inputText.trim()
+  async function startRun(plan: RunPlan): Promise<AgentRunResult> {
     assertUsableRuntime()
-    assertCanStartRun(text)
+    assertCanStartRun(plan.kind === 'send' ? plan.userParts : plan.userMessage.parts)
 
+    const continuing = plan.kind === 'continue'
     const runId = idGenerator('run')
     const userMessage =
-      runOptions.userMessage ?? createTextMessage('user', text, 'complete', { idGenerator, now })
-    const assistantMessage = createTextMessage('assistant', '', 'streaming', {
-      idGenerator,
-      now,
-    })
+      plan.kind === 'send'
+        ? createMessage('user', plan.userParts, 'complete', { idGenerator, now })
+        : plan.userMessage
+    const assistantMessage =
+      plan.kind === 'continue'
+        ? plan.assistantMessage
+        : createMessage('assistant', [], 'streaming', { idGenerator, now })
     const controller = new AbortController()
 
     active = { assistantMessageId: assistantMessage.id, controller, runId }
     store.setState(state => ({
       ...state,
       activeRunId: runId,
-      draft: '',
+      draft: continuing ? state.draft : '',
       error: null,
-      messages: runOptions.appendUserMessage ? [...state.messages, userMessage] : state.messages,
+      messages:
+        plan.kind === 'send'
+          ? [...state.messages, userMessage]
+          : continuing
+            ? updateMessage(state.messages, assistantMessage.id, message => ({
+                ...message,
+                status: 'streaming',
+              }))
+            : state.messages,
       status: 'submitted',
     }))
 
@@ -243,7 +320,8 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
       throwIfAborted(controller.signal)
 
       const request: AgentRunRequest = {
-        messages: buildTransportMessages(userMessage, assistantMessage.id),
+        ...(continuing ? { continuesMessageId: assistantMessage.id } : {}),
+        messages: buildTransportMessages(userMessage, continuing ? null : assistantMessage.id),
         runId,
         threadId,
       }
@@ -345,23 +423,23 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     })
   }
 
+  /** `pendingMessageId` is the empty answer this run streams into, left out of the history. */
   function buildTransportMessages(
     userMessage: AgentMessage,
-    assistantMessageId: string
+    pendingMessageId: string | null
   ): AgentTransportMessage[] {
     const history = limitHistory(
       store
         .getState()
-        .messages.filter(message => message.id !== assistantMessageId && message.status !== 'error')
+        .messages.filter(message => message.id !== pendingMessageId && message.status !== 'error')
     )
+    const systemPrompt = options.getSystemPrompt(getMessageText(userMessage))
 
     return [
-      {
-        content: options.getSystemPrompt(getMessageText(userMessage)),
-        role: 'system',
-      },
+      { content: systemPrompt, parts: [{ text: systemPrompt, type: 'text' }], role: 'system' },
       ...history.map(message => ({
         content: getMessageText(message),
+        parts: message.parts,
         role: message.role,
       })),
     ]
@@ -407,34 +485,15 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
         )
         return null
       }
-      case 'text-delta': {
-        store.setState(state => {
-          if (!isCurrentRunState(state, runId)) {
-            return state
-          }
-          return {
-            ...state,
-            messages: updateMessage(state.messages, messageId, message => ({
-              ...message,
-              parts: appendTextPart(message.parts, event.delta),
-              status: 'streaming',
-            })),
-            status: 'streaming',
-          }
-        })
-        return null
-      }
       case 'finish': {
-        // A run that finishes with no text is a failed run, not a successful
-        // empty one. Completing it leaves an assistant message the transcript
-        // renders as a permanently "typing" bubble, with no error state and no
-        // retry control — the same outcome as a stream that never finishes,
-        // so it takes the same `invalid-response` path.
+        // A run that finishes with nothing to show is a failed run, not a
+        // successful empty one. Completing it leaves an assistant message the
+        // transcript renders as a permanently "typing" bubble, with no error
+        // state and no retry control — the same outcome as a stream that never
+        // finishes, so it takes the same `invalid-response` path. A message that
+        // holds only a tool call (one waiting for approval, say) has content.
         const answered = store.getState().messages.find(entry => entry.id === messageId)
-        if (
-          isCurrentRunState(store.getState(), runId) &&
-          getMessageText(answered ?? EMPTY_MESSAGE) === ''
-        ) {
+        if (isCurrentRunState(store.getState(), runId) && !hasContent(answered ?? EMPTY_MESSAGE)) {
           throw new AgentTransportError(INVALID_RESPONSE_ERROR)
         }
 
@@ -450,6 +509,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
             error: null,
             messages: updateMessage(state.messages, messageId, message => ({
               ...message,
+              parts: settleParts(message.parts),
               status: 'complete',
             })),
             status: 'idle',
@@ -466,6 +526,26 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
           runId,
         }
       }
+      default: {
+        if (!isPartEvent(event)) {
+          return null
+        }
+        store.setState(state => {
+          if (!isCurrentRunState(state, runId)) {
+            return state
+          }
+          return {
+            ...state,
+            messages: updateMessage(state.messages, messageId, message => ({
+              ...message,
+              parts: applyPartEvent(message.parts, event),
+              status: 'streaming',
+            })),
+            status: 'streaming',
+          }
+        })
+        return null
+      }
     }
   }
 
@@ -478,7 +558,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
       }
 
       const message = state.messages.find(entry => entry.id === messageId)
-      if (message && getMessageText(message).length > 0) {
+      if (message && hasContent(message)) {
         keptMessageId = messageId
         return {
           ...state,
@@ -486,6 +566,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
           error: null,
           messages: updateMessage(state.messages, messageId, entry => ({
             ...entry,
+            parts: settleParts(entry.parts),
             status: 'complete',
           })),
           status: 'idle',
@@ -523,6 +604,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
         ? updateMessage(state.messages, assistantMessage.id, message => ({
             ...message,
             error: publicError,
+            parts: settleParts(message.parts),
             status: 'error',
           }))
         : [
@@ -564,22 +646,15 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
   }
 }
 
-function createTextMessage(
+function createMessage(
   role: AgentMessage['role'],
-  text: string,
+  parts: AgentMessage['parts'],
   status: AgentMessage['status'],
-  context?: {
-    error?: AgentPublicError
-    idGenerator?: AgentIdGenerator
-    now?: () => string
-  }
+  context: { idGenerator: AgentIdGenerator; now: () => string }
 ): AgentMessage {
-  const parts = text.length > 0 ? [{ text, type: 'text' as const }] : []
-
   return {
-    createdAt: context?.now?.() ?? new Date().toISOString(),
-    error: context?.error,
-    id: context?.idGenerator?.('message') ?? `message_${globalThis.crypto.randomUUID()}`,
+    createdAt: context.now(),
+    id: context.idGenerator('message'),
     parts,
     role,
     status,
@@ -606,11 +681,6 @@ function findPrecedingUserMessage(
   }
 
   return undefined
-}
-
-function appendTextPart(parts: AgentMessage['parts'], delta: string): AgentMessage['parts'] {
-  const text = [...parts.map(part => part.text), delta].join('')
-  return text.length > 0 ? [{ text, type: 'text' }] : []
 }
 
 function removeMessage(messages: AgentMessage[], messageId: string): AgentMessage[] {

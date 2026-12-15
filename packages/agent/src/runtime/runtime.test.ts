@@ -2,7 +2,13 @@ import { describe, expect, it, vi } from 'vitest'
 import { createAgentStore } from './store'
 import type { AgentTransport, AgentTransportEvent } from './transport'
 import type { AgentMessage, AgentPublicError } from './types'
-import { createAgentRuntime, type AgentRuntime, type CreateAgentRuntimeOptions } from './runtime'
+import {
+  createAgentRuntime,
+  getMessageText,
+  type AgentRuntime,
+  type CreateAgentRuntimeOptions,
+} from './runtime'
+import { getPendingApprovals } from './parts'
 
 const successfulTransport: AgentTransport = {
   async *stream(request) {
@@ -550,7 +556,7 @@ describe('createAgentRuntime', () => {
     let stopped = false
     const unsubscribe = runtime.subscribe(state => {
       const assistant = state.messages.at(-1)
-      if (assistant?.role === 'assistant' && assistant.parts[0]?.text === 'partial answer') {
+      if (assistant?.role === 'assistant' && getMessageText(assistant) === 'partial answer') {
         stopped = true
         runtime.stop('user')
       }
@@ -600,7 +606,7 @@ describe('createAgentRuntime', () => {
     )
     const unsubscribe = runtime.subscribe(state => {
       const assistant = state.messages.at(-1)
-      if (assistant?.role === 'assistant' && assistant.parts[0]?.text === 'partial answer') {
+      if (assistant?.role === 'assistant' && getMessageText(assistant) === 'partial answer') {
         runtime.stop('user')
       }
     })
@@ -656,3 +662,128 @@ function expectInvalidState(action: () => void): void {
 
   throw new Error('Expected an invalid-state error to be thrown.')
 }
+
+describe('createAgentRuntime message parts', () => {
+  it('sends files before the text and lets a message carry files alone', async () => {
+    const runtime = createTestRuntime(successfulTransport)
+    const file = { filename: 'chart.png', mediaType: 'image/png', url: 'data:image/png;base64,AA' }
+
+    await runtime.send({ files: [file], text: ' What is this? ' })
+    await runtime.send({ files: [file], text: '' })
+
+    const users = runtime.getState().messages.filter(message => message.role === 'user')
+    expect(users.map(message => message.parts)).toEqual([
+      [
+        { ...file, type: 'file' },
+        { text: 'What is this?', type: 'text' },
+      ],
+      [{ ...file, type: 'file' }],
+    ])
+  })
+
+  it('completes a run whose answer is only a tool call, and hands the parts to the transport', async () => {
+    const seen: string[][] = []
+    const transport: AgentTransport = {
+      async *stream(request) {
+        seen.push(request.messages.flatMap(message => message.parts.map(part => part.type)))
+        yield { runId: request.runId, type: 'response-start' }
+        yield {
+          input: { q: 'x' },
+          runId: request.runId,
+          toolCallId: 't1',
+          toolName: 'search',
+          type: 'tool-input-available',
+        }
+        yield { runId: request.runId, type: 'finish' }
+      },
+    }
+    const runtime = createTestRuntime(transport)
+
+    expect((await runtime.send({ text: 'First' })).outcome).toBe('completed')
+    await runtime.send({ text: 'Second' })
+
+    expect(seen[1]).toEqual(['text', 'text', 'tool', 'text'])
+    expect(runtime.getState().messages[1]?.parts[0]).toMatchObject({
+      state: 'input-available',
+      type: 'tool',
+    })
+  })
+
+  it('waits for every approval, then continues the same answer with the responses', async () => {
+    const requests: { continuesMessageId?: string; last: unknown }[] = []
+    const transport: AgentTransport = {
+      async *stream(request) {
+        const last = request.messages.at(-1)
+        requests.push({ continuesMessageId: request.continuesMessageId, last: last?.parts })
+        const { runId } = request
+        yield { runId, type: 'response-start' }
+        if (!request.continuesMessageId) {
+          yield { delta: 'Plan', runId, type: 'reasoning-delta' }
+          for (const id of ['a', 'b']) {
+            yield {
+              input: { id },
+              runId,
+              toolCallId: id,
+              toolName: 'remove',
+              type: 'tool-input-available',
+            }
+            yield { approvalId: `ap-${id}`, runId, toolCallId: id, type: 'tool-approval-request' }
+          }
+        } else {
+          yield { output: 'removed', runId, toolCallId: 'a', type: 'tool-output-available' }
+          yield { runId, toolCallId: 'b', type: 'tool-output-denied' }
+          yield { delta: 'Removed a, kept b.', runId, type: 'text-delta' }
+        }
+        yield { runId, type: 'finish' }
+      },
+    }
+    const runtime = createTestRuntime(transport)
+
+    await runtime.send({ text: 'Clean up' })
+    const answer = runtime.getState().messages[1]
+    expect(answer?.parts[0]).toEqual({ state: 'done', text: 'Plan', type: 'reasoning' })
+    expect(answer && getPendingApprovals(answer)).toHaveLength(2)
+
+    expect(await runtime.respondToApproval({ approvalId: 'ap-a', approved: true })).toBeNull()
+    expect(requests).toHaveLength(1)
+
+    const result = await runtime.respondToApproval({
+      approvalId: 'ap-b',
+      approved: false,
+      reason: 'Keep b',
+    })
+
+    expect(result).toMatchObject({ messageId: answer?.id, outcome: 'completed' })
+    expect(requests[1]?.continuesMessageId).toBe(answer?.id)
+    expect(requests[1]?.last).toEqual([
+      { state: 'done', text: 'Plan', type: 'reasoning' },
+      expect.objectContaining({
+        approval: { approved: true, id: 'ap-a' },
+        state: 'approval-responded',
+      }),
+      expect.objectContaining({
+        approval: { approved: false, id: 'ap-b', reason: 'Keep b' },
+        state: 'approval-responded',
+      }),
+    ])
+    const final = runtime.getState().messages
+    expect(final).toHaveLength(2)
+    expect(final[1]?.status).toBe('complete')
+    expect(final[1]?.parts.map(part => (part.type === 'tool' ? part.state : part.type))).toEqual([
+      'reasoning',
+      'output-available',
+      'output-denied',
+      'text',
+    ])
+  })
+
+  it('refuses an approval it is not waiting for', async () => {
+    const runtime = createTestRuntime(successfulTransport)
+    await runtime.send({ text: 'Hi' })
+    await expect(
+      runtime.respondToApproval({ approvalId: 'nope', approved: true })
+    ).rejects.toMatchObject({
+      publicError: { code: 'invalid-state' },
+    })
+  })
+})

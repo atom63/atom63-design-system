@@ -163,7 +163,7 @@ const result = await runtime.send({ text: runtime.getState().draft })
 | `store`, `threadId` | Resume an existing store or thread. `createAgentStore({ threadId, initialMessages })` builds one. |
 | `idGenerator`, `now` | Deterministic ids and timestamps for tests. |
 
-The runtime has `send`, `retry`, `stop`, `clear`, `setDraft` and `dispose`, plus `getState`, `subscribe` and the `store` itself. `send`, `retry`, `stop`, `clear` and `setDraft` fail with an `AgentTransportError` whose code is `invalid-state` when the runtime is disposed, and `send` and `retry` also fail with it while another run is in flight or when the message is empty. `dispose` is safe to call twice.
+The runtime has `send`, `retry`, `respondToApproval`, `stop`, `clear`, `setDraft` and `dispose`, plus `getState`, `subscribe` and the `store` itself. `send`, `retry`, `stop`, `clear` and `setDraft` fail with an `AgentTransportError` whose code is `invalid-state` when the runtime is disposed, and `send` and `retry` also fail with it while another run is in flight or when the message is empty. `dispose` is safe to call twice.
 
 ### Statuses
 
@@ -181,9 +181,24 @@ The runtime has `send`, `retry`, `stop`, `clear`, `setDraft` and `dispose`, plus
 
 ### Messages and parts
 
-`state.messages` is the transcript. Each `AgentMessage` has an `id`, a `role` (`user`, `assistant` or `system`), a `createdAt` ISO timestamp, a `status` (`complete`, `streaming` or `error`), an optional `error`, and `parts`. Today the only part is `{ type: 'text', text }`; read the text with `getMessageText(message)`, which joins the text parts.
+`state.messages` is the transcript. Each `AgentMessage` has an `id`, a `role` (`user`, `assistant` or `system`), a `createdAt` ISO timestamp, a `status` (`complete`, `streaming` or `error`), an optional `error`, and `parts`, in the order they streamed. Read the answer text with `getMessageText(message)`, which joins the text parts.
 
-A run appends the user message, then an empty assistant message with the `streaming` status that each `text-delta` grows. On `finish` the assistant message becomes `complete`. A failed run marks it `error` and attaches the error. Failed messages are never sent back to the transport as history.
+| Part | Shape | Draw it with |
+|------|-------|--------------|
+| Text | `{ type: 'text', text }`. Text that follows another kind of part starts a new text part. | `ChatMessage` content |
+| Reasoning | `{ type: 'reasoning', text, state }`, `state` `streaming` until `reasoning-end` or the end of the run, then `done`. | A collapsed disclosure that names the thinking |
+| Tool call | `{ type: 'tool', toolCallId, toolName, state, input?, inputText?, output?, errorText?, approval? }` | `ChatSteps`, with an approval prompt while `state` is `approval-requested` |
+| Source | `{ type: 'source', sourceId, title?, url?, mediaType?, filename? }`: a web page by `url`, a document by `mediaType` and `filename`. Added once per `sourceId`. | A list of sources under the answer |
+| File | `{ type: 'file', mediaType, url, filename? }`, sent by the person (`send({ text, files })`) or by the model. | An attachment |
+| Data | `{ type: 'data', name, data, id? }`: structured data the host draws its own way. A part with an `id` is replaced when the same `name` and `id` arrive again. | The host's own component |
+
+A tool call moves through `input-streaming` (its raw input in `inputText`), `input-available` (parsed `input`), then `output-available` or `output-error`. A call that needs the person's say goes to `approval-requested`, then `approval-responded` when they answer, then `output-available` if they allowed it or `output-denied` if they did not. An event that would move a call backwards, or that names a call the message does not hold, is ignored.
+
+A run appends the user message, then an empty assistant message with the `streaming` status that each event grows. On `finish` the assistant message becomes `complete` and any streaming reasoning becomes `done`. A failed run marks it `error` and attaches the error. Failed messages are never sent back to the transport as history.
+
+### Approvals
+
+When a run finishes with tool calls in `approval-requested`, the answer is `complete` and the runtime is `idle`, waiting for the person. Show each request with what the call will do and two choices, then call `respondToApproval({ approvalId, approved, reason? })` for each. It resolves with `null` while other requests in that answer still wait. The last answer starts a run that continues the same assistant message: its request carries `continuesMessageId`, and its history ends with that message, approvals answered, so the server runs the allowed calls and sends `tool-output-available`, `tool-output-denied` for the others, then the rest of the answer. Only a request in the latest answer can be answered; anything else throws `invalid-state`.
 
 ### Errors
 
@@ -197,7 +212,7 @@ Errors reach the host as an `AgentPublicError`: a `code`, a `message` safe to sh
 | `quota-exceeded` | The account or visitor is out of budget. |
 | `unauthorized` | Missing or rejected credentials. |
 | `invalid-request` | The server rejected the request as malformed. |
-| `invalid-response` | The stream ended without `finish`, or finished with no text. The runtime raises this one itself. |
+| `invalid-response` | The stream ended without `finish`, or finished with nothing to show. The runtime raises this one itself. |
 | `invalid-state` | A runtime method was called when it cannot run. Thrown, never stored. |
 | `unknown` | Anything else. |
 
@@ -207,8 +222,8 @@ Errors reach the host as an `AgentPublicError`: a `code`, a `message` safe to sh
 
 | Outcome | When | `messageId` |
 |---------|------|-------------|
-| `completed` | The transport sent `finish` after some text. | The assistant message. |
-| `aborted` | `stop`, `clear` or `dispose` ended the run. | The assistant message if it had text, which is kept as `complete`; otherwise it is removed and there is none. |
+| `completed` | The transport sent `finish` after some content: text, reasoning, a tool call or any other part. | The assistant message. |
+| `aborted` | `stop`, `clear` or `dispose` ended the run. | The assistant message if it had content, which is kept as `complete`; otherwise it is removed and there is none. |
 | `failed` | The transport threw or the stream was invalid. `error` holds the public error. | The failed assistant message. |
 
 `retry(messageId)` re-runs the newest message when it is a failed assistant answer: it removes that message and runs the user message before it again. Retrying an older failure throws `invalid-state`.
@@ -222,13 +237,28 @@ interface AgentTransport {
   stream(request: AgentRunRequest, context: { signal: AbortSignal }): AsyncIterable<AgentTransportEvent>
 }
 
+// Every event also carries the request's runId.
 type AgentTransportEvent =
-  | { runId: string; type: 'response-start' }
-  | { delta: string; runId: string; type: 'text-delta' }
-  | { runId: string; type: 'finish' }
+  | { type: 'response-start' }
+  | { type: 'text-delta'; delta: string }
+  | { type: 'reasoning-delta'; delta: string }
+  | { type: 'reasoning-end' }
+  | { type: 'tool-input-start'; toolCallId: string; toolName: string }
+  | { type: 'tool-input-delta'; toolCallId: string; delta: string }
+  | { type: 'tool-input-available'; toolCallId: string; toolName: string; input: unknown }
+  | { type: 'tool-approval-request'; toolCallId: string; approvalId: string }
+  | { type: 'tool-output-available'; toolCallId: string; output: unknown }
+  | { type: 'tool-output-error'; toolCallId: string; errorText: string }
+  | { type: 'tool-output-denied'; toolCallId: string }
+  | { type: 'source'; source: { sourceId: string; title?: string; url?: string; mediaType?: string; filename?: string } }
+  | { type: 'file'; file: { mediaType: string; url: string; filename?: string } }
+  | { type: 'data'; name: string; data: unknown; id?: string }
+  | { type: 'finish' }
 ```
 
-The request holds the `runId`, the `threadId`, and `messages` as plain `{ role, content }` pairs: the system prompt first, then the history. Every event carries the request's `runId`. Send `response-start` when the model starts answering, a `text-delta` per chunk, and `finish` at the end. Throw an `AgentTransportError` to fail the run with a code of your choosing.
+The request holds the `runId`, the `threadId`, and `messages`: the system prompt first, then the history. Each message has its `role`, its text as `content` for transports that send text only, and every `parts` entry for those that send tool calls, files and approvals. A run that continues an answer after its approvals also carries `continuesMessageId`. Send `response-start` when the model starts answering, an event per chunk or part, and `finish` at the end. Throw an `AgentTransportError` to fail the run with a code of your choosing.
+
+The events follow the Vercel AI SDK's UI message stream closely, so a transport over an AI SDK route maps one chunk to one event.
 
 Pass `signal` to `fetch` so a stopped run cancels its request. The runtime does not depend on it, though: it stops reading the stream the moment the run is aborted, even if the transport never notices.
 

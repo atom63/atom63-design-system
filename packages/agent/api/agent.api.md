@@ -6,8 +6,42 @@
 
 import { StoreApi } from 'zustand/vanilla';
 
+// @public
+export interface AgentApprovalResponse {
+    // (undocumented)
+    approvalId: string;
+    // (undocumented)
+    approved: boolean;
+    // (undocumented)
+    reason?: string;
+}
+
+// @public
+export interface AgentDataPart<T = unknown> {
+    // (undocumented)
+    data: T;
+    // (undocumented)
+    id?: string;
+    // (undocumented)
+    name: string;
+    // (undocumented)
+    type: 'data';
+}
+
 // @public (undocumented)
 export type AgentErrorCode = 'network' | 'timeout' | 'rate-limited' | 'quota-exceeded' | 'unauthorized' | 'invalid-request' | 'invalid-response' | 'invalid-state' | 'unknown';
+
+// @public
+export interface AgentFilePart {
+    // (undocumented)
+    filename?: string;
+    // (undocumented)
+    mediaType: string;
+    // (undocumented)
+    type: 'file';
+    // (undocumented)
+    url: string;
+}
 
 // @public (undocumented)
 export type AgentIdGenerator = (kind: AgentIdKind) => string;
@@ -17,6 +51,7 @@ export type AgentIdKind = 'message' | 'run' | 'thread';
 
 // @public (undocumented)
 export interface AgentInput {
+    files?: Omit<AgentFilePart, 'type'>[];
     // (undocumented)
     text: string;
 }
@@ -38,7 +73,7 @@ export interface AgentMessage {
 }
 
 // @public (undocumented)
-export type AgentMessagePart = AgentTextPart;
+export type AgentMessagePart = AgentTextPart | AgentReasoningPart | AgentToolPart | AgentSourcePart | AgentFilePart | AgentDataPart;
 
 // @public (undocumented)
 export type AgentMessageRole = 'user' | 'assistant' | 'system';
@@ -56,11 +91,22 @@ export interface AgentPublicError {
     retryable: boolean;
 }
 
+// @public
+export interface AgentReasoningPart {
+    // (undocumented)
+    state: 'streaming' | 'done';
+    // (undocumented)
+    text: string;
+    // (undocumented)
+    type: 'reasoning';
+}
+
 // @public (undocumented)
 export type AgentRunOutcome = 'completed' | 'aborted' | 'failed';
 
 // @public (undocumented)
 export interface AgentRunRequest {
+    continuesMessageId?: string;
     // (undocumented)
     messages: AgentTransportMessage[];
     // (undocumented)
@@ -89,6 +135,7 @@ export interface AgentRuntime {
     dispose(): void;
     // (undocumented)
     getState(): AgentRuntimeState;
+    respondToApproval(response: AgentApprovalResponse): Promise<AgentRunResult | null>;
     // (undocumented)
     retry(messageId: string): Promise<AgentRunResult>;
     // (undocumented)
@@ -124,16 +171,63 @@ export interface AgentRuntimeState {
 // @public (undocumented)
 export type AgentRuntimeStatus = 'idle' | 'submitted' | 'streaming' | 'error' | 'disposed';
 
+// @public
+export interface AgentSourcePart {
+    // (undocumented)
+    filename?: string;
+    // (undocumented)
+    mediaType?: string;
+    // (undocumented)
+    sourceId: string;
+    // (undocumented)
+    title?: string;
+    // (undocumented)
+    type: 'source';
+    // (undocumented)
+    url?: string;
+}
+
 // @public (undocumented)
 export type AgentStore = StoreApi<AgentRuntimeState>;
 
-// @public (undocumented)
+// @public
 export interface AgentTextPart {
     // (undocumented)
     text: string;
     // (undocumented)
     type: 'text';
 }
+
+// @public (undocumented)
+export interface AgentToolApproval {
+    approved?: boolean;
+    // (undocumented)
+    id: string;
+    reason?: string;
+}
+
+// @public
+export interface AgentToolPart {
+    // (undocumented)
+    approval?: AgentToolApproval;
+    // (undocumented)
+    errorText?: string;
+    input?: unknown;
+    inputText?: string;
+    // (undocumented)
+    output?: unknown;
+    // (undocumented)
+    state: AgentToolState;
+    // (undocumented)
+    toolCallId: string;
+    // (undocumented)
+    toolName: string;
+    // (undocumented)
+    type: 'tool';
+}
+
+// @public
+export type AgentToolState = 'input-streaming' | 'input-available' | 'approval-requested' | 'approval-responded' | 'output-available' | 'output-error' | 'output-denied';
 
 // @public (undocumented)
 export interface AgentTransport {
@@ -150,26 +244,71 @@ export class AgentTransportError extends Error {
     readonly publicError: AgentPublicError;
 }
 
+// Warning: (ae-forgotten-export) The symbol "RunEvent" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
-export type AgentTransportEvent = {
-    runId: string;
+export type AgentTransportEvent = RunEvent<{
     type: 'response-start';
-} | {
+}> | RunEvent<{
     delta: string;
-    runId: string;
     type: 'text-delta';
-} | {
-    runId: string;
+}> | RunEvent<{
+    delta: string;
+    type: 'reasoning-delta';
+}> | RunEvent<{
+    type: 'reasoning-end';
+}> | RunEvent<{
+    toolCallId: string;
+    toolName: string;
+    type: 'tool-input-start';
+}> | RunEvent<{
+    delta: string;
+    toolCallId: string;
+    type: 'tool-input-delta';
+}> | RunEvent<{
+    input: unknown;
+    toolCallId: string;
+    toolName: string;
+    type: 'tool-input-available';
+}> | RunEvent<{
+    approvalId: string;
+    toolCallId: string;
+    type: 'tool-approval-request';
+}> | RunEvent<{
+    output: unknown;
+    toolCallId: string;
+    type: 'tool-output-available';
+}> | RunEvent<{
+    errorText: string;
+    toolCallId: string;
+    type: 'tool-output-error';
+}> | RunEvent<{
+    toolCallId: string;
+    type: 'tool-output-denied';
+}> | RunEvent<{
+    source: Omit<AgentSourcePart, 'type'>;
+    type: 'source';
+}> | RunEvent<{
+    file: Omit<AgentFilePart, 'type'>;
+    type: 'file';
+}> | RunEvent<Omit<AgentDataPart, 'type'> & {
+    type: 'data';
+}> | RunEvent<{
     type: 'finish';
-};
+}>;
 
 // @public (undocumented)
 export interface AgentTransportMessage {
-    // (undocumented)
     content: string;
+    parts: AgentMessagePart[];
     // (undocumented)
     role: 'user' | 'assistant' | 'system';
 }
+
+// Warning: (ae-forgotten-export) The symbol "PartEvent" needs to be exported by the entry point index.d.ts
+//
+// @public
+export function applyPartEvent(parts: AgentMessagePart[], event: PartEvent): AgentMessagePart[];
 
 // @public (undocumented)
 export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRuntime;
@@ -207,6 +346,12 @@ export interface CreateAgentStoreOptions {
 
 // @public (undocumented)
 export function getMessageText(message: AgentMessage): string;
+
+// @public
+export function getPendingApprovals(message: AgentMessage): AgentToolPart[];
+
+// @public
+export function hasContent(message: AgentMessage): boolean;
 
 // (No @packageDocumentation comment for this package)
 
