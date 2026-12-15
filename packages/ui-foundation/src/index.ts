@@ -1600,6 +1600,20 @@ export type {
   ToggleVisualArchetype,
 } from './components/toggle/toggle-contract'
 export {
+  toolbarContract,
+  toolbarOrientations,
+  toolbarSlots,
+  toolbarStates,
+  toolbarVisualArchetypes,
+} from './components/toolbar/toolbar-contract'
+export type {
+  ToolbarContract,
+  ToolbarOrientation,
+  ToolbarSlot,
+  ToolbarState,
+  ToolbarVisualArchetype,
+} from './components/toolbar/toolbar-contract'
+export {
   toasterContract,
   toasterSlots,
   toasterStates,

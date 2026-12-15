@@ -37,6 +37,7 @@ export const visualArchetypes = {
       'SplitButton',
       'ButtonGroup',
       'ChatSuggestions',
+      'Toolbar',
     ],
     contracts: ['control', 'action'],
   },

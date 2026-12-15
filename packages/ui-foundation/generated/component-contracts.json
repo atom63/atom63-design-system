@@ -4107,6 +4107,18 @@
         }
       }
     },
+    "toolbar": {
+      "source": "packages/ui-foundation/contracts/components/toolbar.json",
+      "exportName": "toolbarContract",
+      "maturity": "preview",
+      "axes": [
+        { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" }
+      ],
+      "slots": ["toolbar", "toolbar-group", "toolbar-separator"],
+      "states": ["rest", "focus-visible", "disabled"],
+      "tokenSlots": [],
+      "visualArchetypes": ["action"]
+    },
     "tooltip": {
       "source": "packages/ui-foundation/contracts/components/tooltip.json",
       "exportName": "tooltipContract",
