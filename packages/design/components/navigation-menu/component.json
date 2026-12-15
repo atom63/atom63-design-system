@@ -1,0 +1,231 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "navigation-menu",
+  "intent": "Lay out a site's main navigation as a row of links and titles, where a title opens a panel of links in one shared popup that moves and resizes between titles.",
+  "anatomy": {
+    "root": {
+      "role": "The navigation landmark: it holds which panel is open.",
+      "presence": "always"
+    },
+    "list": {
+      "role": "The row of entries.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "One entry of the row: a link, or a title with its panel.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "A title that opens its panel, with a chevron that turns while it is open.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "A title's panel of links, which slides in from the side it was reached from.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "portal": {
+      "role": "Renders the shared popup at the top of the page.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "positioner": {
+      "role": "Places the shared popup below the row and glides it to the open title.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "popup": {
+      "role": "The shared overlay plate behind every panel: its fill, edge, radius and shadow.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "viewport": {
+      "role": "Clips the panels and resizes to the open one.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "link": {
+      "role": "A link, in the row or in a panel; the current page's link is marked.",
+      "presence": "always"
+    },
+    "indicator": {
+      "role": "A small arrow under the open title.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "ending", "starting", "current", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Only the row shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "A title's panel shows in the shared popup below the row; the title keeps a quiet fill and its chevron turns.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "current": {
+        "description": "The link to the page being read, marked for assistive technology and drawn as current.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "A title that cannot open, drawn quieter.",
+        "drawn": "recipe"
+      },
+      "starting": {
+        "description": "A panel is entering, sliding in from the side of the title it was reached from.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "ending": {
+        "description": "A panel is leaving, sliding out towards the side of the next title.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "Pressing a title, or resting the pointer on it, opens its panel; pressing it again closes it.",
+      "states": ["closed", "open", "starting", "ending"],
+      "outcomes": ["a-title-opens-its-panel"],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "stays"
+        },
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "stays"
+        }
+      ]
+    },
+    "navigate": {
+      "description": "ArrowRight and ArrowLeft move between titles; from the keyboard a panel opens, takes focus and tabs through its links.",
+      "states": ["open"],
+      "outcomes": ["keys-move-between-titles", "keyboard-reaches-the-panel"]
+    },
+    "dismiss": {
+      "description": "Escape closes the panel and returns focus to its title.",
+      "states": ["closed"],
+      "outcomes": ["escape-returns-focus"],
+      "transitions": [
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        }
+      ]
+    },
+    "mark-current": {
+      "description": "The link to the current page is marked and still follows.",
+      "states": ["current"],
+      "outcomes": ["marks-the-current-page"]
+    }
+  },
+  "outcomes": {
+    "a-title-opens-its-panel": {
+      "kind": "shared",
+      "description": "A press or a resting pointer opens a title's panel, and a second press closes it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/navigation-menu/navigation-menu.test.tsx",
+          "name": "opens and closes the panel when the trigger is clicked"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/navigation-menu/navigation-menu.test.tsx",
+          "name": "opens the panel on hover"
+        }
+      ]
+    },
+    "keys-move-between-titles": {
+      "kind": "accessibility",
+      "description": "ArrowRight and ArrowLeft move focus between titles.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/navigation-menu/navigation-menu.test.tsx",
+          "name": "moves focus between triggers with ArrowRight and ArrowLeft"
+        }
+      ]
+    },
+    "keyboard-reaches-the-panel": {
+      "kind": "accessibility",
+      "description": "From the keyboard a panel opens, takes focus and Tab walks its links.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/navigation-menu/navigation-menu.test.tsx",
+          "name": "opens from the keyboard, moves focus into the panel and tabs through its links"
+        }
+      ]
+    },
+    "escape-returns-focus": {
+      "kind": "accessibility",
+      "description": "Escape closes the panel and puts focus back on its title.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/navigation-menu/navigation-menu.test.tsx",
+          "name": "closes on Escape and returns focus to the trigger"
+        }
+      ]
+    },
+    "marks-the-current-page": {
+      "kind": "accessibility",
+      "description": "The current page's link carries aria-current, and links still activate.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/navigation-menu/navigation-menu.test.tsx",
+          "name": "marks the active link with aria-current and activates links"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "trigger-feedback": {
+      "description": "A title eases its fill and text colour as it is hovered or its panel opens.",
+      "states": ["open"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "panel-slide": {
+      "description": "Panels slide in from, and out towards, the side of the title they were reached from, while the shared popup glides and resizes to the open title.",
+      "states": ["starting", "ending"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.emphasized"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

@@ -404,6 +404,102 @@
       "blocked": true
     },
     {
+      "id": "checkbox/toggle/0/unchecked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "unchecked",
+      "expect": {
+        "state": "checked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/0/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "checkbox/toggle/1/checked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "checked",
+      "expect": {
+        "state": "unchecked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/1/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "press": "root"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "checkbox/toggle/2/unchecked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "unchecked",
+      "expect": {
+        "state": "checked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/2/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "checkbox/toggle/3/checked",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "checked",
+      "expect": {
+        "state": "unchecked",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "checkbox/toggle/3/disabled",
+      "component": "checkbox",
+      "behavior": "toggle",
+      "on": {
+        "key": " "
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "collapsible/disclose/0/closed",
       "component": "collapsible",
       "behavior": "disclose",
@@ -524,6 +620,136 @@
       }
     },
     {
+      "id": "connected-panel/open/0/closed",
+      "component": "connected-panel",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "connected-panel/open/0/disabled",
+      "component": "connected-panel",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "connected-panel/open/1/open",
+      "component": "connected-panel",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "context-menu/run/0/open",
+      "component": "context-menu",
+      "behavior": "run",
+      "on": {
+        "press": "item"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "action",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "context-menu/run/0/disabled",
+      "component": "context-menu",
+      "behavior": "run",
+      "on": {
+        "press": "item"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "context-menu/run/1/open",
+      "component": "context-menu",
+      "behavior": "run",
+      "on": {
+        "key": "Enter",
+        "part": "item"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "action",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "context-menu/run/1/disabled",
+      "component": "context-menu",
+      "behavior": "run",
+      "on": {
+        "key": "Enter",
+        "part": "item"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "context-menu/dismiss/0/open",
+      "component": "context-menu",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "context-menu/dismiss/1/open",
+      "component": "context-menu",
+      "behavior": "dismiss",
+      "on": {
+        "press": "outside"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": null
+      }
+    },
+    {
+      "id": "copy-button/copy/0/rest",
+      "component": "copy-button",
+      "behavior": "copy",
+      "on": {
+        "press": "root"
+      },
+      "state": "rest",
+      "expect": {
+        "state": "copied",
+        "emits": "action",
+        "focus": "stays"
+      }
+    },
+    {
       "id": "dialog/open/0/closed",
       "component": "dialog",
       "behavior": "open",
@@ -571,6 +797,48 @@
       "behavior": "dismiss",
       "on": {
         "press": "backdrop"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "drawer/open/0/closed",
+      "component": "drawer",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "first-focusable"
+      }
+    },
+    {
+      "id": "drawer/dismiss/0/open",
+      "component": "drawer",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "drawer/dismiss/1/open",
+      "component": "drawer",
+      "behavior": "dismiss",
+      "on": {
+        "press": "close"
       },
       "state": "open",
       "expect": {
@@ -704,6 +972,21 @@
       }
     },
     {
+      "id": "hover-card/dismiss/0/open",
+      "component": "hover-card",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape",
+        "part": "trigger"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "stays"
+      }
+    },
+    {
       "id": "input/edit/0/rest",
       "component": "input",
       "behavior": "edit",
@@ -743,6 +1026,220 @@
       },
       "state": "disabled",
       "blocked": true
+    },
+    {
+      "id": "media-tile/pick/0/rest",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
+      },
+      "state": "rest",
+      "expect": {
+        "state": "pressed",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "media-tile/pick/0/disabled",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "media-tile/pick/1/pressed",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
+      },
+      "state": "pressed",
+      "expect": {
+        "state": "rest",
+        "emits": "value-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "media-tile/pick/1/disabled",
+      "component": "media-tile",
+      "behavior": "pick",
+      "on": {
+        "press": "button"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "menubar/open/0/closed",
+      "component": "menubar",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "first-focusable"
+      }
+    },
+    {
+      "id": "menubar/open/1/closed",
+      "component": "menubar",
+      "behavior": "open",
+      "on": {
+        "key": "ArrowDown",
+        "part": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "first-focusable"
+      }
+    },
+    {
+      "id": "menubar/run/0/open",
+      "component": "menubar",
+      "behavior": "run",
+      "on": {
+        "press": "item"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "action",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "menubar/run/0/disabled",
+      "component": "menubar",
+      "behavior": "run",
+      "on": {
+        "press": "item"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
+      "id": "menubar/dismiss/0/open",
+      "component": "menubar",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "navigation-menu/open/0/closed",
+      "component": "navigation-menu",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "navigation-menu/open/1/open",
+      "component": "navigation-menu",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "stays"
+      }
+    },
+    {
+      "id": "navigation-menu/dismiss/0/open",
+      "component": "navigation-menu",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "popover/open/0/closed",
+      "component": "popover",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "first-focusable"
+      }
+    },
+    {
+      "id": "popover/dismiss/0/open",
+      "component": "popover",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "popover/dismiss/1/open",
+      "component": "popover",
+      "behavior": "dismiss",
+      "on": {
+        "press": "close"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "preview-card/dismiss/0/open",
+      "component": "preview-card",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape",
+        "part": "trigger"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "stays"
+      }
     },
     {
       "id": "radio/choose/0/unchecked",
@@ -1009,6 +1506,48 @@
       "expect": {
         "state": "closed",
         "emits": "value-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "sheet/open/0/closed",
+      "component": "sheet",
+      "behavior": "open",
+      "on": {
+        "press": "trigger"
+      },
+      "state": "closed",
+      "expect": {
+        "state": "open",
+        "emits": "open-change",
+        "focus": "first-focusable"
+      }
+    },
+    {
+      "id": "sheet/dismiss/0/open",
+      "component": "sheet",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "origin"
+      }
+    },
+    {
+      "id": "sheet/dismiss/1/open",
+      "component": "sheet",
+      "behavior": "dismiss",
+      "on": {
+        "press": "close-button"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
         "focus": "origin"
       }
     },
@@ -1491,6 +2030,21 @@
         "focus": {
           "part": "item"
         }
+      }
+    },
+    {
+      "id": "tooltip/dismiss/0/open",
+      "component": "tooltip",
+      "behavior": "dismiss",
+      "on": {
+        "key": "Escape",
+        "part": "trigger"
+      },
+      "state": "open",
+      "expect": {
+        "state": "closed",
+        "emits": "open-change",
+        "focus": "stays"
       }
     }
   ]

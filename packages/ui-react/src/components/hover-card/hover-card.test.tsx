@@ -51,4 +51,28 @@ describe('HoverCard', () => {
 
     host.remove()
   })
+
+  it('opens on pointer hover and on keyboard focus, and Escape closes it', async () => {
+    const user = userEvent.setup()
+    render(
+      <HoverCard>
+        <HoverCardTrigger delay={0} closeDelay={0} href="#profile">
+          @atom63
+        </HoverCardTrigger>
+        <HoverCardContent>Preview content</HoverCardContent>
+      </HoverCard>
+    )
+    const content = () => document.querySelector('[data-slot="hover-card-content"]')
+
+    await user.hover(screen.getByText('@atom63'))
+    await waitFor(() => expect(content()).not.toBeNull())
+    await user.unhover(screen.getByText('@atom63'))
+    await waitFor(() => expect(content()).toBeNull())
+
+    await user.tab()
+    expect(screen.getByText('@atom63')).toHaveFocus()
+    await waitFor(() => expect(content()).not.toBeNull())
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(content()).toBeNull())
+  })
 })

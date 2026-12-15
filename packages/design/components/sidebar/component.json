@@ -1,0 +1,207 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "sidebar",
+  "intent": "Hold an app's main navigation in a column beside the content that collapses to icons or off the canvas, and becomes a sheet on a phone.",
+  "anatomy": {
+    "root": {
+      "role": "The sidebar: its column, variant and collapse mode.",
+      "presence": "always"
+    },
+    "provider": {
+      "role": "Holds whether the sidebar is open, the shortcut and the phone sheet.",
+      "presence": "always"
+    },
+    "gap": {
+      "role": "Reserves the column's width in the layout and animates it.",
+      "presence": "always"
+    },
+    "container": {
+      "role": "The fixed column that holds the content.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The top of the column.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The scrolling middle.",
+      "presence": "always"
+    },
+    "footer": {
+      "role": "The bottom of the column.",
+      "presence": "optional"
+    },
+    "group": {
+      "role": "A titled group of rows.",
+      "presence": "optional"
+    },
+    "menu": {
+      "role": "A list of rows.",
+      "presence": "always"
+    },
+    "menu-button": {
+      "role": "A row that navigates or acts, marked current for the page shown.",
+      "presence": "always"
+    },
+    "menu-sub-button": {
+      "role": "A nested row.",
+      "presence": "optional"
+    },
+    "menu-action": {
+      "role": "A secondary action at a row's end.",
+      "presence": "optional"
+    },
+    "trigger": {
+      "role": "The button that collapses and expands the sidebar.",
+      "presence": "optional"
+    },
+    "sheet": {
+      "role": "The phone sheet the sidebar becomes under the md breakpoint.",
+      "presence": "state",
+      "states": ["expanded"]
+    }
+  },
+  "states": {
+    "precedence": ["collapsed", "expanded"],
+    "values": {
+      "expanded": {
+        "description": "The full column shows beside the content.",
+        "drawn": "base",
+        "required": true
+      },
+      "collapsed": {
+        "description": "The column collapses to icons or off the canvas; offcanvas content leaves the tab order and the accessibility tree.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "collapse": {
+      "description": "The trigger or Cmd/Ctrl+B collapses and expands it, except while typing; a controlled state is not written to the cookie.",
+      "states": ["expanded", "collapsed"],
+      "outcomes": ["toggles-from-its-shortcut", "offcanvas-leaves-the-tab-order"]
+    },
+    "navigate": {
+      "description": "Rows mark the current page, carry the neutral tone unless told otherwise, and keep their render element's content.",
+      "states": ["expanded"],
+      "outcomes": ["marks-the-current-page", "renders-through-any-element"]
+    },
+    "phone": {
+      "description": "On a phone it opens as a sheet from the inline start, localised and portalled where asked.",
+      "states": ["expanded", "collapsed"],
+      "outcomes": ["becomes-a-sheet-on-a-phone"]
+    }
+  },
+  "outcomes": {
+    "toggles-from-its-shortcut": {
+      "kind": "accessibility",
+      "description": "Cmd/Ctrl+B toggles it but leaves the key to text fields and editors, and can be turned off; a controlled state is not persisted.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "toggles on Cmd/Ctrl+B but leaves the key to text fields and editors"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "turns the shortcut off with keyboardShortcut={false}"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "does not write the cookie when the open state is controlled"
+        }
+      ]
+    },
+    "offcanvas-leaves-the-tab-order": {
+      "kind": "accessibility",
+      "description": "A collapsed offcanvas sidebar leaves the tab order and the accessibility tree.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "takes a collapsed offcanvas sidebar out of the tab order and the accessibility tree"
+        }
+      ]
+    },
+    "marks-the-current-page": {
+      "kind": "accessibility",
+      "description": "The active row and sub row are marked as the current page; rows carry their tone, size and variant.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "marks the active menu button and sub button as the current page"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "reflects the active + size + variant data attributes on a menu button"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "defaults menu buttons to the neutral tone and forwards tone=\"accent\""
+        }
+      ]
+    },
+    "renders-through-any-element": {
+      "kind": "shared",
+      "description": "Rows and actions render through a router link or any element, keeping its content.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "hands the children to a childless render element, as Base UI does"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "hands the children to a childless render element in the action parts"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "keeps the content of a render element that brings its own"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "still renders the child element with asChild"
+        }
+      ]
+    },
+    "becomes-a-sheet-on-a-phone": {
+      "kind": "accessibility",
+      "description": "On a phone it opens as a sheet from the inline start with localised names, into the provided portal container.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "opens the phone sheet from the inline start under RTL, with localised names"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "portals the mobile sheet into PortalContainerProvider"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "collapse": {
+      "description": "The column's reserved width eases between full and collapsed, so the content slides over instead of jumping.",
+      "states": ["expanded", "collapsed"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

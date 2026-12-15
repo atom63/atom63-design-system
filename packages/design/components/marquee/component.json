@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "marquee",
+  "intent": "Scroll a strip of logos or quotes continuously in a loop, with a way to pause it and a still, scrollable fallback under reduced motion.",
+  "anatomy": {
+    "root": {
+      "role": "The strip: it clips the tracks and holds the pause toggle.",
+      "presence": "always"
+    },
+    "track": {
+      "role": "One copy of the content, repeated so the loop has no gap.",
+      "presence": "always"
+    },
+    "toggle": {
+      "role": "The button that pauses and restarts every track.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["reduced-motion", "paused", "hover-paused", "running"],
+    "values": {
+      "running": {
+        "description": "The tracks scroll in a loop.",
+        "drawn": "base",
+        "required": true
+      },
+      "paused": {
+        "description": "Paused by the toggle or the caller.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "hover-paused": {
+        "description": "Paused while the pointer or focus is on it.",
+        "drawn": "recipe"
+      },
+      "reduced-motion": {
+        "description": "Reduced motion is on: nothing moves, and the strip becomes a focusable, named scroll region.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "loop": {
+      "description": "The tracks loop at the set speed, in the orientation and direction asked for, pausing on hover and focus.",
+      "states": ["running", "hover-paused"],
+      "outcomes": ["loops-its-tracks", "pauses-on-hover-and-focus"]
+    },
+    "pause": {
+      "description": "The toggle stops and restarts every track; a caller can take over pausing.",
+      "states": ["paused", "running"],
+      "outcomes": ["a-toggle-pauses-it"]
+    },
+    "hold-still": {
+      "description": "Under reduced motion nothing moves; the strip becomes a scroll region and drops the toggle.",
+      "states": ["reduced-motion"],
+      "outcomes": ["still-under-reduced-motion"]
+    }
+  },
+  "outcomes": {
+    "loops-its-tracks": {
+      "kind": "shared",
+      "description": "It renders its repeated tracks, reflects orientation, direction and pause, and takes its gap.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "renders the container slot + class with default 4 tracks"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "honors the repeat count"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "reflects vertical / reverse / paused / pauseOnHover state"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "feeds the gap into the --gap custom property"
+        }
+      ]
+    },
+    "pauses-on-hover-and-focus": {
+      "kind": "accessibility",
+      "description": "It pauses while hovered or focused, so it can be read.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "pauses on hover and focus by default"
+        }
+      ]
+    },
+    "a-toggle-pauses-it": {
+      "kind": "accessibility",
+      "description": "A named toggle stops and restarts every track; its label can be translated, and a caller can take over.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "renders a pause toggle that stops and restarts every track"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "takes a translated label for the toggle"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "hands pausing to the caller when paused is passed"
+        }
+      ]
+    },
+    "still-under-reduced-motion": {
+      "kind": "accessibility",
+      "description": "Under reduced motion it is a focusable, named scroll region with no toggle; while it moves it adds no tab stop.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "becomes a focusable, named scroll region so keyboard users can scroll it"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "shows no pause toggle, since nothing moves"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/marquee/marquee.test.tsx",
+          "name": "adds no tab stop while the strip animates"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "loop": {
+      "description": "The tracks slide one copy's length at a constant speed and start over, set by the speed prop.",
+      "states": ["running"],
+      "duration": {
+        "var": "--duration"
+      },
+      "easing": {
+        "keyword": "linear"
+      },
+      "direction": "leading-to-trailing",
+      "reducedMotion": "static"
+    }
+  }
+}

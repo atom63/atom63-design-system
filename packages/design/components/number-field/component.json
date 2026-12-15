@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "number-field",
+  "composes": "input",
+  "intent": "Enter a number, typed or stepped up and down, within the bounds and step the field sets.",
+  "anatomy": {
+    "root": {
+      "role": "The field: an input group holding the number and its step buttons.",
+      "presence": "always"
+    },
+    "input": {
+      "role": "The text box that holds the number, centred when there are no addons.",
+      "presence": "always"
+    },
+    "decrement": {
+      "role": "The button that steps the value down.",
+      "presence": "optional"
+    },
+    "increment": {
+      "role": "The button that steps the value up.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The field at rest; hover, focus, disabled and invalid are drawn by the Input it composes.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "step": {
+      "description": "The step buttons move the value by one step and report it.",
+      "states": ["rest"],
+      "outcomes": ["steps-and-reports", "names-its-step-buttons"]
+    }
+  },
+  "outcomes": {
+    "steps-and-reports": {
+      "kind": "shared",
+      "description": "A step button moves the value by one step and reports the new value.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/number-field/number-field.test.tsx",
+          "name": "steps with its buttons and reports the new value"
+        }
+      ]
+    },
+    "names-its-step-buttons": {
+      "kind": "accessibility",
+      "description": "The step buttons carry names, which the caller can change, and can be hidden.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/number-field/number-field.test.tsx",
+          "name": "names its step buttons with the given labels and can hide them"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

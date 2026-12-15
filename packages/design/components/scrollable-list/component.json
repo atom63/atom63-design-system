@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "scrollable-list",
+  "intent": "Lay a row of cards or chips out on one line that scrolls sideways, with controls and fading edges that say there is more.",
+  "anatomy": {
+    "root": {
+      "role": "The list, named, which holds the frame and controls.",
+      "presence": "always"
+    },
+    "frame": {
+      "role": "Clips the row and fades its inline edges.",
+      "presence": "always"
+    },
+    "viewport": {
+      "role": "The scroller, which hides vertical overflow.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The row of items.",
+      "presence": "always"
+    },
+    "control": {
+      "role": "A button that scrolls towards the start or the end, shown only while there is more that way.",
+      "presence": "state",
+      "states": ["can-scroll-start", "can-scroll-end"]
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "dragging", "can-scroll-end", "can-scroll-start", "rest"],
+    "values": {
+      "rest": {
+        "description": "The row fits, or rests with nothing more either way.",
+        "drawn": "base",
+        "required": true
+      },
+      "can-scroll-start": {
+        "description": "There is more towards the start: the start edge fades and its control shows.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "can-scroll-end": {
+        "description": "There is more towards the end: the end edge fades and its control shows.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "dragging": {
+        "description": "The row is being dragged with the pointer.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "It does not scroll or drag.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "scroll": {
+      "description": "The controls scroll the row by a page towards their side, appear only while there is more that way (mirrored under right-to-left), and hand focus to the other control at an edge.",
+      "states": ["can-scroll-start", "can-scroll-end", "rest"],
+      "outcomes": [
+        "shows-controls-only-where-there-is-more",
+        "scrolls-the-right-way-in-rtl",
+        "keeps-focus-at-an-edge"
+      ]
+    },
+    "contain": {
+      "description": "It scrolls only along the row, fades only the inline edges, and exposes disabled and draggable state.",
+      "states": ["rest", "dragging", "disabled"],
+      "outcomes": ["scrolls-only-along-the-row", "names-the-list"]
+    }
+  },
+  "outcomes": {
+    "shows-controls-only-where-there-is-more": {
+      "kind": "shared",
+      "description": "At the start only the end control shows, in either direction.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "shows only the end control at the start of an LTR list"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "shows only the end control, pointing left, at the start of an RTL list"
+        }
+      ]
+    },
+    "scrolls-the-right-way-in-rtl": {
+      "kind": "shared",
+      "description": "Under right-to-left the start control appears once scrolled and the end control scrolls with a negative offset.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "shows the start control once an RTL list has scrolled (negative scrollLeft)"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "scrolls an RTL list towards its end with a negative offset"
+        }
+      ]
+    },
+    "keeps-focus-at-an-edge": {
+      "kind": "accessibility",
+      "description": "When the focused control reaches its edge and hides, focus moves to the other one; their labels can be replaced.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "moves focus to the other control when the focused one reaches its edge"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "takes overridable control labels"
+        }
+      ]
+    },
+    "scrolls-only-along-the-row": {
+      "kind": "shared",
+      "description": "The viewport hides vertical overflow, fades only the inline edges, and exposes disabled and draggable state.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "scrolls only along the row: the viewport hides vertical overflow"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "fades only the inline edges, and none when mask is off"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "exposes disabled and draggable state without enabling the disabled drag cursor"
+        }
+      ]
+    },
+    "names-the-list": {
+      "kind": "accessibility",
+      "description": "The list carries its name and forwards props to its root.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/scrollable-list/scrollable-list.test.tsx",
+          "name": "names the list and forwards props to its root"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "control-fade": {
+      "description": "A control and its edge fade fade in and out as there comes to be more, or no more, that way.",
+      "states": ["can-scroll-start", "can-scroll-end"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

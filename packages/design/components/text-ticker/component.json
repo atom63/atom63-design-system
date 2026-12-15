@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "text-ticker",
+  "intent": "Fit a line of text that may be too long into one line: truncate it, or let it scroll past when hovered or on its own, with a way to pause.",
+  "anatomy": {
+    "root": {
+      "role": "The line: it measures whether its text fits.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The text, truncated with an ellipsis.",
+      "presence": "always"
+    },
+    "marquee": {
+      "role": "The scrolling copy of the text, when it overflows.",
+      "presence": "state",
+      "states": ["overflowing"]
+    },
+    "toggle": {
+      "role": "The button that pauses the autoplaying scroll.",
+      "presence": "state",
+      "states": ["autoplay"]
+    }
+  },
+  "states": {
+    "precedence": ["reduced-motion", "focus-within", "hover", "autoplay", "overflowing", "fits"],
+    "values": {
+      "fits": {
+        "description": "The text fits on one line and shows still.",
+        "drawn": "base",
+        "required": true
+      },
+      "overflowing": {
+        "description": "The text is too long: it truncates with an ellipsis, or scrolls in the marquee variant.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "hover": {
+        "description": "The pointer is on it, which scrolls the text in the marquee variant.",
+        "drawn": "recipe"
+      },
+      "focus-within": {
+        "description": "Focus is in it, which scrolls the text in the marquee variant.",
+        "drawn": "recipe"
+      },
+      "autoplay": {
+        "description": "The text scrolls on its own, with a pause toggle.",
+        "drawn": "recipe"
+      },
+      "reduced-motion": {
+        "description": "Reduced motion is on: the text stays truncated.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "fit": {
+      "description": "It truncates by default; in the marquee variant an overflowing line scrolls on hover, focus or autoplay.",
+      "states": ["fits", "overflowing", "hover", "focus-within"],
+      "outcomes": ["truncates-or-scrolls"]
+    },
+    "pause": {
+      "description": "With autoplay a named toggle pauses and resumes the scroll; a caller can take over pausing.",
+      "states": ["autoplay", "reduced-motion"],
+      "outcomes": ["a-toggle-pauses-it"]
+    }
+  },
+  "outcomes": {
+    "truncates-or-scrolls": {
+      "kind": "shared",
+      "description": "It is a static truncated line by default and a marquee with the variant (or the deprecated animationType).",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "renders its children as a static truncated line by default"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "takes the contract variant: truncate by default, marquee with variant=\"marquee\""
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "renders the marquee variant when animationType=\"marquee\""
+        }
+      ]
+    },
+    "a-toggle-pauses-it": {
+      "kind": "accessibility",
+      "description": "An autoplaying marquee has a named, translatable toggle that pauses and resumes; without autoplay there is none.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "renders a pause toggle that pauses and resumes the autoplaying marquee"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "takes a translated label for the toggle"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "hands pausing to the caller when paused is passed"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "renders no toggle without autoPlay"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "scroll": {
+      "description": "The overflowing text scrolls past at a constant speed and loops, 24 seconds a lap unless the caller sets another.",
+      "states": ["hover", "focus-within", "autoplay"],
+      "duration": {
+        "dim": [24, "s"]
+      },
+      "easing": {
+        "keyword": "linear"
+      },
+      "direction": "leading-to-trailing",
+      "reducedMotion": "static"
+    },
+    "fade": {
+      "description": "The truncated and scrolling copies cross-fade as the scroll starts and stops.",
+      "states": ["hover", "focus-within"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

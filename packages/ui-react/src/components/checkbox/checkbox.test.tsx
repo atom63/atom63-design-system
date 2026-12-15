@@ -1,5 +1,6 @@
-import { render } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 
 import { Checkbox } from './checkbox'
 
@@ -39,5 +40,36 @@ describe('Checkbox', () => {
     const { getByRole } = render(<Checkbox aria-label="Email" indicator="hidden" />)
     const box = getByRole('checkbox', { name: 'Email' })
     expect(box).toHaveAttribute('data-indicator', 'hidden')
+  })
+
+  it('toggles on a click and on Space, reporting each new value', async () => {
+    const user = userEvent.setup()
+    const onCheckedChange = vi.fn()
+    render(<Checkbox aria-label="Accept" onCheckedChange={onCheckedChange} />)
+    const box = screen.getByRole('checkbox', { name: 'Accept' })
+
+    await user.click(box)
+    expect(box).toHaveAttribute('aria-checked', 'true')
+    expect(onCheckedChange).toHaveBeenLastCalledWith(true, expect.anything())
+
+    await user.keyboard(' ')
+    expect(box).toHaveAttribute('aria-checked', 'false')
+    expect(onCheckedChange).toHaveBeenLastCalledWith(false, expect.anything())
+    expect(onCheckedChange).toHaveBeenCalledTimes(2)
+  })
+
+  it('does not change while disabled', async () => {
+    const user = userEvent.setup()
+    const onCheckedChange = vi.fn()
+    render(<Checkbox aria-label="Accept" disabled onCheckedChange={onCheckedChange} />)
+    const box = screen.getByRole('checkbox', { name: 'Accept' })
+    await user.click(box)
+    expect(box).toHaveAttribute('aria-checked', 'false')
+    expect(onCheckedChange).not.toHaveBeenCalled()
+  })
+
+  it('marks an invalid box for assistive technology', () => {
+    render(<Checkbox aria-label="Accept" aria-invalid />)
+    expect(screen.getByRole('checkbox', { name: 'Accept' })).toHaveAttribute('aria-invalid', 'true')
   })
 })

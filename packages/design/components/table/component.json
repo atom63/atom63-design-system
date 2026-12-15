@@ -1,0 +1,160 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "table",
+  "intent": "Lay out records in rows and columns to compare and scan, with sortable columns, selectable rows and a scroller for wide tables.",
+  "anatomy": {
+    "root": {
+      "role": "The table, with its size, variant and selection tone.",
+      "presence": "always"
+    },
+    "container": {
+      "role": "The scroller around a wide table; a named, focusable region only while it overflows.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The head rows.",
+      "presence": "always"
+    },
+    "body": {
+      "role": "The body rows.",
+      "presence": "always"
+    },
+    "footer": {
+      "role": "The foot rows.",
+      "presence": "optional"
+    },
+    "row": {
+      "role": "One record.",
+      "presence": "always"
+    },
+    "head": {
+      "role": "A column's head cell, sticky when asked.",
+      "presence": "always"
+    },
+    "sort-button": {
+      "role": "The button in a sortable head that changes the sort.",
+      "presence": "optional"
+    },
+    "cell": {
+      "role": "A value, end-aligned for numbers, emphasised when asked.",
+      "presence": "always"
+    },
+    "caption": {
+      "role": "The table's name.",
+      "presence": "optional"
+    },
+    "frame": {
+      "role": "A Frame the table sits in for the framed look.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["row-selected", "row-hover", "sort-descending", "sort-ascending", "rest"],
+    "values": {
+      "rest": {
+        "description": "Rows on the table surface, separated by hairlines.",
+        "drawn": "base",
+        "required": true
+      },
+      "row-hover": {
+        "description": "The pointer is over a row, which takes the quiet hover fill.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "row-selected": {
+        "description": "A selected row, in the selection tone.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "sort-ascending": {
+        "description": "The column sorted ascending, its head saying so.",
+        "drawn": "recipe"
+      },
+      "sort-descending": {
+        "description": "The column sorted descending, its head saying so.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "sort": {
+      "description": "A sortable head's button changes the sort; the sorted column says which way.",
+      "states": ["sort-ascending", "sort-descending"],
+      "outcomes": ["sorts-from-its-heads"]
+    },
+    "select": {
+      "description": "A selected row is marked in the neutral tone unless the accent is asked for.",
+      "states": ["row-selected", "row-hover"],
+      "outcomes": ["marks-a-selected-row"]
+    },
+    "scroll": {
+      "description": "A wide table scrolls inside its container, which becomes a named, focusable region only while it overflows.",
+      "states": ["rest"],
+      "outcomes": ["scrolls-when-wide"]
+    }
+  },
+  "outcomes": {
+    "sorts-from-its-heads": {
+      "kind": "accessibility",
+      "description": "Sortable heads hold a button and aria-sort marks the sorted column; the sort is controlled and its icon replaceable.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/table/table.test.tsx",
+          "name": "sortable heads: a button in the cell, aria-sort on the sorted column, controlled sort"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/table/table.test.tsx",
+          "name": "lets the caller replace the sort icon"
+        }
+      ]
+    },
+    "marks-a-selected-row": {
+      "kind": "shared",
+      "description": "A selected row is marked, in the neutral tone by default or the accent on request.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/table/table.test.tsx",
+          "name": "marks a selected row and opts cells into wrapping"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/table/table.test.tsx",
+          "name": "puts the selection tone on the container: neutral by default, accent on request"
+        }
+      ]
+    },
+    "scrolls-when-wide": {
+      "kind": "accessibility",
+      "description": "The scroller is a named, focusable region only while it overflows, with no built-in English name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/table/table.test.tsx",
+          "name": "makes the scroller a named, focusable region only while it overflows"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/table/table.test.tsx",
+          "name": "gives an unnamed overflowing scroller no built-in English name"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "row-feedback": {
+      "description": "A row eases its fill as it is hovered or selected.",
+      "states": ["row-hover", "row-selected"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

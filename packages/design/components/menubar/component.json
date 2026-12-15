@@ -1,0 +1,249 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "menubar",
+  "intent": "Keep an application's menus in a row of always-visible titles, each opening a menu, as a desktop app's menu bar does.",
+  "anatomy": {
+    "root": {
+      "role": "The bar: a row of menu titles read as one menubar, one tab stop.",
+      "presence": "always"
+    },
+    "menu": {
+      "role": "One menu of the bar: it holds whether that menu is open.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "A menu's title in the bar; it opens its menu and shows the open one with a quiet fill.",
+      "presence": "always"
+    },
+    "portal": {
+      "role": "Renders an open menu at the top of the page.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "content": {
+      "role": "An open menu's panel (the shared Menu panel), below its title.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "group": {
+      "role": "A set of items read as a group.",
+      "presence": "optional"
+    },
+    "item": {
+      "role": "An action, which runs once and closes the menu.",
+      "presence": "always"
+    },
+    "checkbox-item": {
+      "role": "A choice that turns on or off.",
+      "presence": "optional"
+    },
+    "radio-group": {
+      "role": "A set of choices of which one is on.",
+      "presence": "optional"
+    },
+    "radio-item": {
+      "role": "One choice of a radio group.",
+      "presence": "optional"
+    },
+    "item-indicator": {
+      "role": "The check or dot of a choice that is on.",
+      "presence": "state",
+      "states": ["selected"]
+    },
+    "label": {
+      "role": "The name of a group.",
+      "presence": "optional"
+    },
+    "separator": {
+      "role": "A rule between groups.",
+      "presence": "optional"
+    },
+    "shortcut": {
+      "role": "An item's keyboard shortcut.",
+      "presence": "optional"
+    },
+    "sub": {
+      "role": "A submenu.",
+      "presence": "optional"
+    },
+    "sub-trigger": {
+      "role": "An item that opens a submenu.",
+      "presence": "optional"
+    },
+    "sub-content": {
+      "role": "A submenu's panel.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "highlighted", "selected", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Every menu is closed; the titles rest on the bar with no fill.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "One menu is open below its title, which keeps the quiet fill while it is open.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "highlighted": {
+        "description": "An item under the pointer or the arrow keys, drawn with the highlight fill.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "disabled": {
+        "description": "An item or a title that cannot be used, drawn quieter and skipped by the keys.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "selected": {
+        "description": "A choice that is on, marked by its check or dot.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "rove": {
+      "description": "The titles are one tab stop; the arrow keys move between them.",
+      "states": ["closed"],
+      "outcomes": ["titles-are-one-tab-stop"]
+    },
+    "open": {
+      "description": "Pressing a title or ArrowDown on it opens its menu and focuses the first item; while a menu is open, ArrowLeft and ArrowRight open the neighbouring menu, wrapping at the ends.",
+      "states": ["open", "highlighted"],
+      "outcomes": ["arrow-down-opens-a-menu", "arrows-move-between-open-menus"],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        },
+        {
+          "on": {
+            "key": "ArrowDown",
+            "part": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        }
+      ]
+    },
+    "run": {
+      "description": "Choosing an enabled item runs it once and closes the menu.",
+      "states": ["highlighted", "disabled"],
+      "outcomes": ["an-item-runs-once-and-closes"],
+      "transitions": [
+        {
+          "on": {
+            "press": "item"
+          },
+          "from": ["open"],
+          "blockedBy": ["disabled"],
+          "to": "closed",
+          "emits": "action",
+          "focus": "origin"
+        }
+      ]
+    },
+    "dismiss": {
+      "description": "Escape closes the menu and returns focus to its title.",
+      "states": ["closed"],
+      "outcomes": ["escape-returns-focus"],
+      "transitions": [
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "titles-are-one-tab-stop": {
+      "kind": "accessibility",
+      "description": "The bar is a menubar whose titles share one tab stop with roving focus.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/menubar/menubar.test.tsx",
+          "name": "exposes a menubar whose triggers are one tab stop with roving focus"
+        }
+      ]
+    },
+    "arrow-down-opens-a-menu": {
+      "kind": "accessibility",
+      "description": "ArrowDown on a title opens its menu and focuses the first item.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/menubar/menubar.test.tsx",
+          "name": "opens a menu with ArrowDown and focuses its first item"
+        }
+      ]
+    },
+    "arrows-move-between-open-menus": {
+      "kind": "shared",
+      "description": "While a menu is open, ArrowRight and ArrowLeft open the next and previous menus, wrapping at the ends.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/menubar/menubar.test.tsx",
+          "name": "opens the next menu with ArrowRight while a menu is open"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/menubar/menubar.test.tsx",
+          "name": "opens the previous menu with ArrowLeft while a menu is open, wrapping at the start"
+        }
+      ]
+    },
+    "an-item-runs-once-and-closes": {
+      "kind": "shared",
+      "description": "An item runs exactly once and the menu closes.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/menubar/menubar.test.tsx",
+          "name": "runs an item once and closes the menu when it is clicked"
+        }
+      ]
+    },
+    "escape-returns-focus": {
+      "kind": "accessibility",
+      "description": "Escape closes the menu and puts focus back on its title.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/menubar/menubar.test.tsx",
+          "name": "closes on Escape and returns focus to the trigger"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "title-feedback": {
+      "description": "A title eases its fill in as it is hovered or its menu opens.",
+      "states": ["open"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "none"
+    }
+  }
+}

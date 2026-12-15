@@ -103,7 +103,9 @@
             "inset",
             "uppercase",
             "line-through",
-            "ease"
+            "ease",
+            "step-end",
+            "ease-out"
           ]
         }
       }

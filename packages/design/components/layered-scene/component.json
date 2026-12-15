@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "layered-scene",
+  "intent": "Compose a hero from a background plate, content and a cut-out foreground that overlaps the content, keeping the foreground purely decorative.",
+  "anatomy": {
+    "root": {
+      "role": "The scene: it stacks the layers.",
+      "presence": "always"
+    },
+    "stage": {
+      "role": "The background plate.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "The text and actions, placed and sized as asked.",
+      "presence": "always"
+    },
+    "foreground": {
+      "role": "A cut-out image in front of the content, inert and hidden from assistive technology.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The layers in order.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "compose": {
+      "description": "It stacks stage, content and foreground in order, keeps the foreground decorative and inert, and places the content as asked.",
+      "states": ["rest"],
+      "outcomes": ["stacks-the-layers", "foreground-is-decorative"]
+    }
+  },
+  "outcomes": {
+    "stacks-the-layers": {
+      "kind": "shared",
+      "description": "The layers render in order, the foreground following the plate's focal point, and the content takes its placement and width.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/layered-scene/layered-scene.test.tsx",
+          "name": "renders the layers in order with the contract defaults"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/layered-scene/layered-scene.test.tsx",
+          "name": "gives the foreground the plate focal point and phone opt-in"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/layered-scene/layered-scene.test.tsx",
+          "name": "applies placement and width"
+        }
+      ]
+    },
+    "foreground-is-decorative": {
+      "kind": "accessibility",
+      "description": "The foreground is hidden from assistive technology and takes no input.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/layered-scene/layered-scene.test.tsx",
+          "name": "keeps the foreground decorative and inert"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

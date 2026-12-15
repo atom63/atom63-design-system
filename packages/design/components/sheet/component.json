@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "sheet",
+  "intent": "Bring in a panel from an edge of the screen for a secondary task or navigation, over a scrim, without leaving the page beneath.",
+  "anatomy": {
+    "root": {
+      "role": "The sheet: it holds whether it is open and ties the trigger to the panel.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The control that opens the sheet, and gets focus back when it closes.",
+      "presence": "optional"
+    },
+    "portal": {
+      "role": "Renders the sheet at the top of the page, above everything.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "backdrop": {
+      "role": "The scrim over the page that says the rest is out of reach.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "viewport": {
+      "role": "Pins the panel to its edge, inset by the safe area.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "popup": {
+      "role": "The panel: its fill, edge radius and shadow, on the side asked for; it takes focus while open.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "close-button": {
+      "role": "The close icon button in the panel's corner.",
+      "presence": "optional"
+    },
+    "close": {
+      "role": "Any other control that closes the sheet.",
+      "presence": "optional"
+    },
+    "header": {
+      "role": "The title and description at the top.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The sheet's name, read when it opens.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "What the sheet is about, read with its name.",
+      "presence": "optional"
+    },
+    "panel": {
+      "role": "The body, which scrolls when long.",
+      "presence": "optional"
+    },
+    "footer": {
+      "role": "The actions at the bottom.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["ending", "starting", "focus-visible", "open", "closed"],
+    "values": {
+      "closed": {
+        "description": "Nothing shows; the page is in reach.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The panel sits against its edge over the scrim and holds focus; a modal sheet puts the page out of reach.",
+        "drawn": "structure",
+        "required": true
+      },
+      "starting": {
+        "description": "The panel slides in from its edge as the scrim fades in.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "ending": {
+        "description": "The panel slides back out to its edge as the scrim fades away.",
+        "drawn": "recipe",
+        "implies": ["open"]
+      },
+      "focus-visible": {
+        "description": "A control in the sheet has keyboard focus, shown by its focus ring.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "Pressing the trigger slides the panel in from its side and moves focus into it; a modal sheet marks itself modal.",
+      "states": ["closed", "starting", "open", "focus-visible"],
+      "outcomes": ["opens-from-its-side", "opening-moves-focus-in", "is-modal-unless-asked-not-to"],
+      "transitions": [
+        {
+          "on": {
+            "press": "trigger"
+          },
+          "from": ["closed"],
+          "to": "open",
+          "emits": "open-change",
+          "focus": "first-focusable"
+        }
+      ]
+    },
+    "dismiss": {
+      "description": "Escape or the close button closes it and returns focus to the trigger.",
+      "states": ["ending", "closed"],
+      "outcomes": ["escape-returns-focus", "closes-from-its-close-button"],
+      "transitions": [
+        {
+          "on": {
+            "key": "Escape"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        },
+        {
+          "on": {
+            "press": "close-button"
+          },
+          "from": ["open"],
+          "to": "closed",
+          "emits": "open-change",
+          "focus": "origin"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "opens-from-its-side": {
+      "kind": "shared",
+      "description": "The panel opens against the side asked for, the end edge by default.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
+          "name": "renders the popup + title with the default side when open"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
+          "name": "reflects the given side (SheetContent alias === SheetPopup)"
+        }
+      ]
+    },
+    "opening-moves-focus-in": {
+      "kind": "accessibility",
+      "description": "Opening moves focus into the panel.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
+          "name": "moves focus in on open, and Escape closes it and returns focus to the trigger"
+        }
+      ]
+    },
+    "is-modal-unless-asked-not-to": {
+      "kind": "accessibility",
+      "description": "The panel is marked modal unless the sheet is made non-modal.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
+          "name": "marks the popup aria-modal unless modal={false}"
+        }
+      ]
+    },
+    "escape-returns-focus": {
+      "kind": "accessibility",
+      "description": "Escape closes the sheet and puts focus back on the trigger.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
+          "name": "moves focus in on open, and Escape closes it and returns focus to the trigger"
+        }
+      ]
+    },
+    "closes-from-its-close-button": {
+      "kind": "shared",
+      "description": "The close button closes the sheet.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
+          "name": "closes from its close button"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "panel-enter-exit": {
+      "description": "The panel slides in from its edge while the scrim fades in, and slides back out the same way on closing.",
+      "states": ["starting", "ending"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

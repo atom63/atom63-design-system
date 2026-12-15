@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "button-group",
+  "intent": "Join related buttons into one segmented row or column that reads as a single control, sharing its edges.",
+  "anatomy": {
+    "root": {
+      "role": "The group: joins its children's edges and rounds only the outer corners.",
+      "presence": "always"
+    },
+    "text": {
+      "role": "A non-interactive cell, such as a label or unit, joined like a button.",
+      "presence": "optional"
+    },
+    "separator": {
+      "role": "A rule between two joined buttons.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-within", "rest"],
+    "values": {
+      "rest": {
+        "description": "The joined buttons, each at rest.",
+        "drawn": "base",
+        "required": true
+      },
+      "focus-within": {
+        "description": "A button in the group has keyboard focus; it rises above its neighbours so its whole ring shows.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "group": {
+      "description": "The group lays its buttons out in the orientation and size asked for, and tells them they are grouped.",
+      "states": ["rest", "focus-within"],
+      "outcomes": ["lays-out-in-its-orientation-and-size", "tells-children-they-are-grouped"]
+    }
+  },
+  "outcomes": {
+    "lays-out-in-its-orientation-and-size": {
+      "kind": "shared",
+      "description": "The group carries its orientation and size, horizontal by default.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button-group/button-group.test.tsx",
+          "name": "renders the group with slot + default orientation/size"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button-group/button-group.test.tsx",
+          "name": "forwards orientation + size to data attributes"
+        }
+      ]
+    },
+    "tells-children-they-are-grouped": {
+      "kind": "shared",
+      "description": "Children know they are inside a group, which is how they drop their own outer edges.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/button-group/button-group.test.tsx",
+          "name": "context is false outside a group and true inside the provider"
+        }
+      ]
+    }
+  },
+  "motion": "none"
+}

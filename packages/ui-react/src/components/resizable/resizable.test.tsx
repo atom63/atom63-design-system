@@ -1,4 +1,5 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from './resizable'
@@ -81,5 +82,20 @@ describe('Resizable', () => {
       'data-panel-group-direction',
       'vertical'
     )
+  })
+
+  it('is a focusable, named separator', async () => {
+    const user = userEvent.setup()
+    render(
+      <ResizablePanelGroup direction="horizontal">
+        <ResizablePanel defaultSize={30}>left</ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel defaultSize={70}>right</ResizablePanel>
+      </ResizablePanelGroup>
+    )
+    const handle = screen.getByRole('separator', { name: 'Resize panels' })
+    expect(handle).toHaveAttribute('aria-orientation')
+    await user.tab()
+    expect(handle).toHaveFocus()
   })
 })

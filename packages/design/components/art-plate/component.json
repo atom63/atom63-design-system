@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "art-plate",
+  "intent": "Set a piece of art or photography as a full-bleed plate behind content, art-directed per screen size, with a gentle scroll drift.",
+  "anatomy": {
+    "root": {
+      "role": "The plate: it clips the image and sets its aspect.",
+      "presence": "always"
+    },
+    "image": {
+      "role": "The picture, with phone and wide sources and a focal point.",
+      "presence": "always"
+    },
+    "content": {
+      "role": "Content laid over the plate.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The image fills the plate at its focal point.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It loads the right source for the screen, lazily unless above the fold, keeps the focal point in view, and drifts with the scroll when parallax is on.",
+      "states": ["rest"],
+      "outcomes": ["loads-the-right-source", "keeps-the-focal-point"]
+    }
+  },
+  "outcomes": {
+    "loads-the-right-source": {
+      "kind": "shared",
+      "description": "It lazy-loads by default, loads eagerly above the fold, and adds the phone source and srcSet candidates.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/art-plate/art-plate.test.tsx",
+          "name": "lazy-loads by default and loads eagerly with high priority above the fold"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/art-plate/art-plate.test.tsx",
+          "name": "adds an art-directed phone source and the srcSet candidates"
+        }
+      ]
+    },
+    "keeps-the-focal-point": {
+      "kind": "shared",
+      "description": "Focal points become clamped percentages, and parallax is marked when on.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/art-plate/art-plate.test.tsx",
+          "name": "passes the focal points as clamped percentages"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/art-plate/art-plate.test.tsx",
+          "name": "omits the content region without children and marks parallax"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "parallax-drift": {
+      "description": "With parallax on, the image drifts a few percent against the scroll, tied to the plate's place in the view rather than to time.",
+      "states": ["rest"],
+      "duration": {
+        "keyword": "auto"
+      },
+      "easing": {
+        "keyword": "linear"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    }
+  }
+}

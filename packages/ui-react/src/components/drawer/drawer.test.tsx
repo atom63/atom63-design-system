@@ -1,14 +1,17 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import {
   Drawer,
   DrawerBody,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
+  DrawerTrigger,
 } from './drawer'
 
 describe('Drawer', () => {
@@ -129,5 +132,42 @@ describe('Drawer', () => {
       </Drawer>
     )
     expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-modal')
+  })
+
+  it('moves focus in on open, and Escape closes it and returns focus to the trigger', async () => {
+    const user = userEvent.setup()
+    render(
+      <Drawer>
+        <DrawerTrigger>Open</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Detail</DrawerTitle>
+          <DrawerClose>Done</DrawerClose>
+        </DrawerContent>
+      </Drawer>
+    )
+    const trigger = screen.getByRole('button', { name: 'Open' })
+    await user.click(trigger)
+    const popup = await screen.findByRole('dialog')
+    await waitFor(() => expect(popup).toContainElement(document.activeElement as HTMLElement))
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(trigger).toHaveFocus()
+  })
+
+  it('closes from a close control', async () => {
+    const user = userEvent.setup()
+    render(
+      <Drawer>
+        <DrawerTrigger>Open</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Detail</DrawerTitle>
+          <DrawerClose>Done</DrawerClose>
+        </DrawerContent>
+      </Drawer>
+    )
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+    await screen.findByRole('dialog')
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 })

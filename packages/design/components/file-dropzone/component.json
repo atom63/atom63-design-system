@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "file-dropzone",
+  "intent": "Take files dropped onto an area or chosen from the system picker, with the accepted kinds and limits said up front.",
+  "anatomy": {
+    "root": {
+      "role": "The zone: a dashed area that takes a drop and a press.",
+      "presence": "always"
+    },
+    "input": {
+      "role": "The file input, named by the label and described by the description.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "A glyph that says files go here.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "What to drop or choose; it changes while files are over the zone.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "The accepted kinds and limits.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["disabled", "busy", "invalid", "dragging", "focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "The dashed zone at rest.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "The pointer is over the zone.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The input has keyboard focus; the zone shows the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "dragging": {
+        "description": "Files are over the zone: it takes the accent edge and fill and its label says to let go.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "busy": {
+        "description": "Files are being taken; it takes no more.",
+        "drawn": "recipe"
+      },
+      "invalid": {
+        "description": "A file was refused; the zone takes the danger edge.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "It takes no files; drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "take": {
+      "description": "Dropping files or choosing them from the picker reports them, filtered by the accepted kinds, one at a time unless several are allowed.",
+      "states": ["rest", "hover", "dragging", "focus-visible"],
+      "outcomes": ["reports-accepted-files", "shows-the-drag", "is-a-named-file-input"]
+    },
+    "refuse": {
+      "description": "A disabled or busy zone takes nothing; an invalid one says so.",
+      "states": ["disabled", "busy", "invalid"],
+      "outcomes": ["takes-nothing-while-off", "exposes-invalid"]
+    }
+  },
+  "outcomes": {
+    "reports-accepted-files": {
+      "kind": "shared",
+      "description": "Chosen and dropped files are reported, filtered by accept, one at a time without multiple.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/file-dropzone/file-dropzone.test.tsx",
+          "name": "reports chosen files and filters them by accept"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/file-dropzone/file-dropzone.test.tsx",
+          "name": "takes dropped files, one at a time without multiple"
+        }
+      ]
+    },
+    "shows-the-drag": {
+      "kind": "shared",
+      "description": "While files are over the zone, its label says so.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/file-dropzone/file-dropzone.test.tsx",
+          "name": "shows the dragging label while files are over the zone"
+        }
+      ]
+    },
+    "is-a-named-file-input": {
+      "kind": "accessibility",
+      "description": "The zone is a file input named by its label and described by its description.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/file-dropzone/file-dropzone.test.tsx",
+          "name": "renders a file input named by the label and described by the description"
+        }
+      ]
+    },
+    "takes-nothing-while-off": {
+      "kind": "shared",
+      "description": "A disabled or busy zone takes no files.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/file-dropzone/file-dropzone.test.tsx",
+          "name": "takes nothing while disabled or busy"
+        }
+      ]
+    },
+    "exposes-invalid": {
+      "kind": "accessibility",
+      "description": "An invalid zone marks its input invalid.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/file-dropzone/file-dropzone.test.tsx",
+          "name": "marks the input invalid"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "zone-feedback": {
+      "description": "The zone eases its edge and fill as files come over it, and on hover and focus.",
+      "states": ["dragging", "hover", "focus-visible"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}

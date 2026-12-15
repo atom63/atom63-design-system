@@ -87,4 +87,21 @@ describe('MediaTile', () => {
     fireEvent.click(button)
     expect(onActivate).toHaveBeenCalledTimes(1)
   })
+
+  it('reports no presses while disabled', () => {
+    const onPressedChange = vi.fn()
+    render(
+      <MediaTile
+        disabled
+        label="Forest"
+        media={<span />}
+        onPressedChange={onPressedChange}
+        pressed={false}
+      />
+    )
+    const tile = screen.getByRole('button', { name: 'Forest' })
+    fireEvent.click(tile)
+    expect(onPressedChange).not.toHaveBeenCalled()
+    expect(tile).toBeDisabled()
+  })
 })

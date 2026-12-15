@@ -1,0 +1,192 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chart",
+  "intent": "Show how a few series compare across categories as bars or lines, readable by eye, by keyboard and as a table with the same numbers.",
+  "anatomy": {
+    "root": {
+      "role": "The chart: a named figure holding the plot, legend and table.",
+      "presence": "always"
+    },
+    "plot": {
+      "role": "The drawing of the series, named briefly.",
+      "presence": "always"
+    },
+    "x-axis": {
+      "role": "The category axis.",
+      "presence": "always"
+    },
+    "y-axis": {
+      "role": "The value axis, its top tick rounded up to a tidy number.",
+      "presence": "always"
+    },
+    "legend": {
+      "role": "The series' names and colours.",
+      "presence": "optional"
+    },
+    "tooltip": {
+      "role": "The values of the current category.",
+      "presence": "state",
+      "states": ["current"]
+    },
+    "table": {
+      "role": "A data table with the same numbers.",
+      "presence": "always"
+    },
+    "table-toggle": {
+      "role": "The button that shows the table.",
+      "presence": "optional"
+    },
+    "empty": {
+      "role": "What the chart says when there is no data.",
+      "presence": "state",
+      "states": ["empty"]
+    }
+  },
+  "states": {
+    "precedence": ["empty", "current", "rest"],
+    "values": {
+      "rest": {
+        "description": "The series drawn in their colours, in order.",
+        "drawn": "base",
+        "required": true
+      },
+      "current": {
+        "description": "A category picked by the pointer or the arrow keys: it is marked and its values show in the tooltip.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "empty": {
+        "description": "No categories or no series: the empty message shows instead of a plot, with no tab stop.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "read": {
+      "description": "The arrow keys and the pointer pick a category and announce its values, mirrored under right-to-left; a touch reading stays until a press outside.",
+      "states": ["rest", "current"],
+      "outcomes": ["picks-and-announces-a-category", "mirrors-in-rtl"]
+    },
+    "draw": {
+      "description": "It colours series in order, stacks when asked, draws below-zero values at zero while the table keeps them as given, and rounds the top tick.",
+      "states": ["rest", "empty"],
+      "outcomes": [
+        "draws-the-series-honestly",
+        "carries-the-same-numbers-as-a-table",
+        "says-when-empty"
+      ]
+    }
+  },
+  "outcomes": {
+    "picks-and-announces-a-category": {
+      "kind": "accessibility",
+      "description": "The arrow keys move between categories and announce each; the pointer picks one too; a touch reading stays after the finger lifts.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "moves between categories with the arrow keys and announces each one"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "picks a category under the pointer, mirrored in RTL"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "keeps a touch reading after the finger lifts until a press outside"
+        }
+      ]
+    },
+    "mirrors-in-rtl": {
+      "kind": "shared",
+      "description": "Under right-to-left the arrow keys reverse, and blur clears the reading.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "reverses the arrow keys in RTL and clears on blur"
+        }
+      ]
+    },
+    "draws-the-series-honestly": {
+      "kind": "shared",
+      "description": "Series take colours in order unless named, stack by layout, draw negatives at zero, and the top tick is tidy.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "colours series in order unless a series names its colour"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "stacks bars on each other"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "draws values below zero at zero but tables and reads them as given"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "rounds the top tick up to a tidy number"
+        }
+      ]
+    },
+    "carries-the-same-numbers-as-a-table": {
+      "kind": "accessibility",
+      "description": "A named figure carries a data table with the same numbers, shown by its toggle, and the plot is named briefly.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "renders a named figure with the contract defaults"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "carries a data table with the same numbers"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "shows the table with the toggle"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "names the plot briefly, not with the chart label again"
+        }
+      ]
+    },
+    "says-when-empty": {
+      "kind": "accessibility",
+      "description": "With no data it shows the empty message and adds no tab stop.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chart/chart.test.tsx",
+          "name": "shows an empty message and no tab stop without data"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "tooltip-in": {
+      "description": "The tooltip fades in as a category becomes current.",
+      "states": ["current"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  }
+}
