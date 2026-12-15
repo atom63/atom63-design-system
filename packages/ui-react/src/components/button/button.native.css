@@ -300,6 +300,7 @@
    (data-pressed) button takes the system selection colours instead. */
 @media (forced-colors: active) {
   .a63-Button[data-pressed] {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }

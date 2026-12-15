@@ -100,10 +100,12 @@ const applyVisualState = async (state: VisualStateParameters) => {
   }
 }
 
-beforeEach(async ({ task }) => {
-  const viewport = viewportForStory(task.meta.storyId)
-  await page.viewport(viewport.width, viewport.height)
-  await commands.emulateForcedColors(isForcedColorsStory(task.meta.storyId))
+/* The story id is not on the task yet when beforeEach runs, so every story starts at the default
+   viewport with forced colors off; a story's own width comes from its viewport global, and
+   afterEach checks it and turns forced colors on for a ForcedColors story before the capture. */
+beforeEach(async () => {
+  await page.viewport(VIEWPORT.width, VIEWPORT.height)
+  await commands.emulateForcedColors(false)
 })
 
 afterEach(async context => {
@@ -131,6 +133,13 @@ afterEach(async context => {
     throw new Error(
       `${storyId} renders at ${declared} (${declaredSize.width}px) but would be captured at ${viewport.width}px; name the export after its width and list its id prefix in RESPONSIVE_STORY_PREFIXES`
     )
+  }
+  // Forced colors only change what the media query matches and the colors painted, so the
+  // story need not render again; the next story's beforeEach turns them off.
+  if (isForcedColorsStory(storyId)) {
+    await commands.emulateForcedColors(true)
+    if (!matchMedia('(forced-colors: active)').matches)
+      throw new Error(`${storyId}: forced colors did not turn on before the capture`)
   }
   // No story is captured in a hover state unless visualState asks for one; see
   // visual/commands.ts.

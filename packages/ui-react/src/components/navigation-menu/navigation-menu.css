@@ -290,6 +290,7 @@
 @media (forced-colors: active) {
   .a63-NavigationMenu-trigger[data-popup-open],
   .a63-NavigationMenu-link[data-active] {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }

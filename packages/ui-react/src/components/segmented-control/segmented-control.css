@@ -329,6 +329,7 @@
   }
   .a63-SegmentedControl .a63-SegmentedControl-item[data-checked],
   .a63-SegmentedControl[data-tone='accent'] .a63-SegmentedControl-item[data-checked] {
+    forced-color-adjust: none;
     color: HighlightText;
   }
 }

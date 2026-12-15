@@ -50,9 +50,9 @@ export function replaceThemeBlock(css, block) {
 }
 
 const TYPE_MARKER =
-  '/* Text roles — generated from src/tokens/type-roles.resolver.json by scripts/generate-role-bridges.mjs; do not edit. */'
+  '/* Text roles — generated from packages/design/tokens/type-roles.resolver.json by scripts/generate-role-bridges.mjs; do not edit. */'
 
-/** The text role names in src/tokens/type-roles.resolver.json, in file order. */
+/** The text role names in packages/design/tokens/type-roles.resolver.json, in file order. */
 export function typeRoleNames(doc) {
   const tokens = doc.sets?.base?.sources?.[0] ?? doc
   return Object.keys(tokens.a63.type)
@@ -82,7 +82,8 @@ export function renderTypeBlock(doc) {
 
 /** Replaces the text role block of tailwind/theme.css, or appends it the first time. */
 export function replaceTypeBlock(css, block) {
-  const start = css.indexOf(TYPE_MARKER)
+  // The block starts at its marker; the marker's wording may change, its opening may not.
+  const start = css.indexOf('/* Text roles — generated from ')
   if (start < 0) return `${css.trimEnd()}\n\n${block}`
   const close = css.indexOf('\n}\n', css.indexOf('@theme inline {', start))
   if (close < 0) throw new Error('tailwind/theme.css: the text role block is not closed')

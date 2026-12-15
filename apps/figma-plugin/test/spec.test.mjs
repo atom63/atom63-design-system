@@ -7,6 +7,7 @@ import { buildSpecReport, cssName, resolveSpecValue } from '../src/spec.mjs'
 import { sources } from '../src/sources.mjs'
 import { readGeneratedCss, stylesRoot } from './generated-css.mjs'
 import { readThemes } from '../../../packages/design/scripts/themes.mjs'
+import { keyOfSource } from '../../../packages/design/scripts/token-sources.mjs'
 
 // One theme mode per theme folder, by id.
 const themeIds = readThemes()
@@ -21,11 +22,11 @@ const tokens = variables.filter(([, v]) => !isStep(v))
 const byCss = new Map(variables.map(([c, v]) => [v.css, [c, v]]))
 
 test('the bundled source list is every DTCG source the CSS build reads, in its order', () => {
-  const find = dir =>
-    readdirSync(path.join(stylesRoot, 'src', dir), { recursive: true })
-      .map(file => `${dir}/${file.split(path.sep).join('/')}`)
-      .filter(file => /\.(tokens|resolver)\.json$/.test(file))
-      .sort()
+  const tokenSources = path.join(stylesRoot, '../design/tokens')
+  const keys = readdirSync(tokenSources, { recursive: true })
+    .map(file => keyOfSource(String(file).split(path.sep).join('/')))
+    .filter(key => key && /\.(tokens|resolver)\.json$/.test(key))
+  const find = group => keys.filter(key => key.startsWith(`${group}/`)).sort()
   assert.deepEqual(
     sources.map(([file]) => file),
     ['tokens', 'contracts', 'themes'].flatMap(find)

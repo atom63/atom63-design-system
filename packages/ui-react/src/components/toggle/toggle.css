@@ -197,6 +197,7 @@
    so a pressed toggle of any tone takes the system selection colours. */
 @media (forced-colors: active) {
   .a63-Toggle[data-pressed][data-tone] {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
