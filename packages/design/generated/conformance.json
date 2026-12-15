@@ -32,7 +32,7 @@
           "values": 1310
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -112,7 +112,7 @@
           "values": 10410
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -337,7 +337,7 @@
           "values": 610
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -380,7 +380,7 @@
           "values": 31140
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -513,7 +513,7 @@
           "values": 18140
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -774,7 +774,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -814,7 +814,7 @@
           "values": 180
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -877,7 +877,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -924,7 +924,7 @@
           "values": 7160
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -970,7 +970,7 @@
           "values": 31140
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1048,7 +1048,7 @@
           "values": 9170
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1083,7 +1083,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1129,7 +1129,7 @@
           "values": 7160
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1317,7 +1317,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1360,7 +1360,7 @@
           "values": 5430
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1581,7 +1581,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1647,7 +1647,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1715,7 +1715,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1850,7 +1850,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -1899,7 +1899,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2040,7 +2040,7 @@
           "values": 1400
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2220,7 +2220,7 @@
           "values": 6700
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2267,7 +2267,7 @@
           "values": 18720
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2321,7 +2321,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2444,7 +2444,7 @@
           "values": 880
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2570,7 +2570,7 @@
           "values": 2840
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2672,7 +2672,7 @@
           "values": 8490
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2736,7 +2736,7 @@
           "values": 4410
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2782,7 +2782,7 @@
           "values": 5050
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2828,7 +2828,7 @@
           "values": 5580
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2872,7 +2872,7 @@
           "values": 4990
         },
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
@@ -2903,7 +2903,7 @@
         "role": "conformance",
         "required": false,
         "transitions": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
           "commit": "85fba8a",
           "cases": 154
