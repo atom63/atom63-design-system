@@ -21,6 +21,7 @@ type Story = StoryObj<typeof meta>
 
 const bodyStyle: CSSProperties = {
   background: 'var(--a63-surface-muted)',
+  borderRadius: 'var(--radius-md)',
   color: 'var(--a63-text-secondary)',
   fontFamily: 'var(--a63-control-font-family)',
   fontSize: 'var(--a63-control-font-size-sm)',
@@ -29,15 +30,9 @@ const bodyStyle: CSSProperties = {
 
 function Frame({ children }: { children: ReactNode }) {
   return (
-    <div
-      style={{
-        border: '1px solid var(--a63-border-subtle)',
-        borderRadius: 'var(--radius-lg)',
-        overflow: 'hidden',
-      }}
-    >
-      {children}
-    </div>
+    // No clipping card around the disclosure: a frame with overflow: hidden would cut the
+    // trigger's touch target at its top edge.
+    <div style={{ display: 'grid', gap: 'var(--a63-spacing-tight)' }}>{children}</div>
   )
 }
 
@@ -48,7 +43,7 @@ function Disclosure({ label = 'Show details' }: { label?: string }) {
         <CollapsibleTrigger
           render={
             <Button
-              style={{ borderRadius: 0, justifyContent: 'space-between', width: '100%' }}
+              style={{ justifyContent: 'space-between', width: '100%' }}
               type="button"
               variant="ghost"
             />

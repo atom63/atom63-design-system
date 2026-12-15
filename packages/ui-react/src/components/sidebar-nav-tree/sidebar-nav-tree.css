@@ -58,7 +58,9 @@
     var(--nav-row-content-floor)
   );
   min-width: 0;
-  overflow: hidden;
+  /* Clip along the row only, so the row's touch target (Sidebar's ::before)
+     reaches past its height. */
+  overflow-x: clip;
   white-space: nowrap;
   text-overflow: ellipsis;
   background-color: transparent;

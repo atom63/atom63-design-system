@@ -40,6 +40,9 @@ export interface InputGroupProps extends Omit<React.ComponentProps<'div'>, 'clas
   variant?: InputVariant
 }
 
+/** The group's text field: the control a press on the group's own box focuses. */
+const FIELD_SELECTOR = 'input:not([type="hidden"]), textarea'
+
 const ADDON_INTERACTIVE_SELECTOR =
   "button, a, input, select, textarea, [role='button'], [role='combobox'], [role='listbox'], [data-slot='select-trigger']"
 
@@ -57,6 +60,7 @@ export function InputGroup({
   className,
   disabled = false,
   invalid = false,
+  onMouseDown,
   shadow = true,
   size = inputContract.defaultSize,
   variant = inputContract.defaultVariant,
@@ -65,8 +69,21 @@ export function InputGroup({
   const context = React.useMemo(() => ({ disabled, invalid, size }), [disabled, invalid, size])
   return (
     <InputGroupContext.Provider value={context}>
+      {/* mousedown on the group's own box (its padding and the touch strip in input.css) only
+          moves focus to the field, as Input's wrapper does; the field stays the one control. */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the field remains the sole interactive control; the group only moves focus to it */}
       <div
         className={cn('a63-InputGroup', className)}
+        onMouseDown={(event: React.MouseEvent<HTMLDivElement>) => {
+          onMouseDown?.(event)
+          if (event.defaultPrevented || disabled || event.target !== event.currentTarget) {
+            return
+          }
+          event.preventDefault()
+          event.currentTarget
+            .querySelector<HTMLInputElement | HTMLTextAreaElement>(FIELD_SELECTOR)
+            ?.focus()
+        }}
         data-disabled={disabled ? '' : undefined}
         data-invalid={invalid ? '' : undefined}
         data-shadow={shadow ? undefined : 'false'}
@@ -119,9 +136,7 @@ export function InputGroupAddon({
         }
         event.preventDefault()
         const parent = event.currentTarget.parentElement
-        const field = parent?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-          'input, textarea'
-        )
+        const field = parent?.querySelector<HTMLInputElement | HTMLTextAreaElement>(FIELD_SELECTOR)
         if (field && !parent?.querySelector('input:focus, textarea:focus')) {
           field.focus()
         }

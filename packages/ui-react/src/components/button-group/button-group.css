@@ -116,7 +116,15 @@
   --button-highlight-opacity: 0;
   --button-motion-press: none;
   box-shadow: none;
-  overflow: hidden;
+}
+/* Members clip their content along the run only (clip, unlike hidden, leaves the
+   cross axis visible), so a member's touch target (Button's ::before) reaches
+   past the bar's height. */
+.a63-ButtonGroup:not([data-orientation='vertical']) > :is([data-button], [data-slot='button']) {
+  overflow-x: clip;
+}
+.a63-ButtonGroup[data-orientation='vertical'] > :is([data-button], [data-slot='button']) {
+  overflow-y: clip;
 }
 
 /*
