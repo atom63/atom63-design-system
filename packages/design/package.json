@@ -1,10 +1,49 @@
 {
   "name": "@atom63/design",
-  "version": "0.0.0",
-  "private": true,
-  "description": "The one code source of the Atom63 design point of view (ADR 0010); every renderer's files are generated from it",
+  "version": "0.1.0-beta.0",
+  "description": "The one code source of the Atom63 design point of view (ADR 0010): component specs and recipes, token sources, and the golden data every renderer checks itself against",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atom63/atom63-design-system.git",
+    "directory": "packages/design"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "atom63",
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "conformance"
+  ],
+  "files": [
+    "components",
+    "contracts",
+    "generated",
+    "lib",
+    "policies",
+    "renderers.json",
+    "rubric",
+    "rules",
+    "schema",
+    "tokens"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./components/*": "./components/*",
+    "./contracts/*": "./contracts/*",
+    "./generated/*": "./generated/*",
+    "./lib/*": "./lib/*",
+    "./policies/*": "./policies/*",
+    "./renderers.json": "./renderers.json",
+    "./rubric/*": "./rubric/*",
+    "./rules/*": "./rules/*",
+    "./schema/*": "./schema/*",
+    "./tokens/*": "./tokens/*"
+  },
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "check:generated": "node scripts/generate.mjs --check",

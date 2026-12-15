@@ -4,6 +4,12 @@ The one code source of the Atom63 design point of view ([ADR 0010](../../docs/de
 Design decisions are written here as JSON, each file checked against a JSON Schema, and every
 renderer's files are generated from them. Nothing generated is edited by hand.
 
+The package is published to npm with its sources and generated data (`components/`, `tokens/`,
+`contracts/`, `schema/`, `generated/`, the reference interpreters in `lib/`, the rules, rubric and
+policies), so a renderer outside this repository (atom63-rust) reads a released version instead of
+a checkout: `@atom63/design/generated/button.cells.json`, `@atom63/design/lib/evaluate.mjs`. The
+generator in `scripts/` stays in the repository.
+
 | Source                     | Schema                            | Generates                                                                                            |
 | -------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `rules/agent-rules.json`   | `schema/agent-rules.schema.json`  | `packages/cli/src/rules.mjs`: `atom63 rules`, `atom63 agents` and the AGENTS.md block                |
@@ -14,7 +20,7 @@ renderer's files are generated from them. Nothing generated is edited by hand.
 | `tokens/**` | the DTCG and resolver schemas the styles build checks | a copy under `packages/styles/src/` (`tokens/`, and `contracts/`, `themes/`, `motion/` beside it), which `@atom63/styles` builds its CSS and manifest from; `pnpm --filter @atom63/styles generate:tokens` runs the copy first |
 | `tokens/themes/<id>/theme.json` | `schema/theme.schema.json` | the theme registry: `themes/index.css`, the `./themes/<id>` exports and value tables of `@atom63/styles`, `themeRegistry` in `@atom63/ui-foundation` and the Figma plugin's sources (a theme folder's resolver and native CSS are copied flat, `themes/<id>.resolver.json`) |
 | `contracts/**` | `contracts/schema/component-intent.schema.json` | a copy under `packages/ui-foundation/contracts/` (the shared lists, the contract schema, the cross-renderer catalog) |
-| `components/button/recipe.json`, through `lib/recipe.mjs` | | `generated/button.cells.json`: the golden cells every renderer must draw |
+| `components/<name>/recipe.json`, through `lib/recipe.mjs` | | `generated/<name>.cells.json`: the golden cells every renderer must draw; `generated/<name>.layers.json`: the expression tree, per look, of each layered token the cells leave unevaluated (shadow lists, stacked gradients, transforms, native-only values) and the values those trees read, so a native renderer evaluates them itself |
 
 ## Derivation expressions
 

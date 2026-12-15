@@ -13,7 +13,11 @@
  *
  * Needs `pnpm --filter @atom63/docs build` first, and Playwright's Chromium.
  *
- * Usage: node scripts/design-system/check-docs-routes.mjs [route ...]
+ * `--shard=<i>/<n>` checks every n-th route from the i-th (CI runs the routes in
+ * parallel jobs); the pages people land on are opened at 2300px in the shard
+ * that holds them.
+ *
+ * Usage: node scripts/design-system/check-docs-routes.mjs [--shard=<i>/<n>] [route ...]
  */
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -58,8 +62,23 @@ function isStoryArtifact(problem) {
   )
 }
 
-const requested = process.argv.slice(2)
-const routes = requested.length > 0 ? requested : docsRoutes(readFileSync(llmsPath, 'utf8'))
+const args = process.argv.slice(2)
+const shardArg = args.find(arg => arg.startsWith('--shard='))
+const requested = args.filter(arg => arg !== shardArg)
+const allRoutes = requested.length > 0 ? requested : docsRoutes(readFileSync(llmsPath, 'utf8'))
+
+/** `--shard=2/3` keeps routes 1, 4, 7 … (0-based), so every shard gets a similar mix. */
+function shardOf(list, spec) {
+  if (!spec) return list
+  const match = /^--shard=(\d+)\/(\d+)$/.exec(spec)
+  const [index, count] = match ? [Number(match[1]), Number(match[2])] : []
+  if (!match || count < 1 || index < 1 || index > count) {
+    process.stderr.write(`Expected --shard=<i>/<n> with 1 <= i <= n, got ${spec}\n`)
+    process.exit(1)
+  }
+  return list.filter((_, position) => position % count === index - 1)
+}
+const routes = shardOf(allRoutes, shardArg)
 
 /** The pages people land on, opened at a large-screen width too. */
 const LANDING_ROUTES = ['/', '/docs/installation', '/themes', '/blocks']
