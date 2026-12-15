@@ -1,6 +1,6 @@
 # Bug-invariant ledger
 
-Every `fix:` commit on `main` (142 as of December 2026), grouped by the invariant it broke, with
+Every `fix:` commit on `main` (167 as of 2026-12-15, through #823), grouped by the invariant it broke, with
 the check that now holds that invariant for the whole system rather than for the one case that was
 fixed. A class with no general check is listed under [Open](#open), so the next fix in it adds one.
 
@@ -11,24 +11,30 @@ caught the bug; if it has none, write the check or add the class to Open.
 
 | Invariant | Fixes | Held by |
 | --- | --- | --- |
-| Text reaches 4.5:1 and graphics 3:1 on every surface, theme, mode, brand and tint | #16, #22, #47, #92, #145, #182, #314, #332, #378, #436, #506 | `packages/styles/src/tokens/contrast.browser.test.ts` (every pair × theme × mode × brand × tint); `packages/figma/test/ramp.test.ts` (custom brand ramps, 36 hues × 4 saturations); axe in every story; **`invariants/contract-axes.test.ts`: axe on every contract axis value in light and dark** |
-| A nested scope resolves tokens as the root does | #244, #315, #412 | `contrast.browser.test.ts` nested brand-only, surface-only, mode-only and theme-only scopes; `plate-scope.browser.test.ts`; **`scope.property.browser.test.ts`: every manifest token under random stacks of every scope axis, with the cases not fixed yet pinned in its baseline ([scope-invariants.md](./scope-invariants.md))** |
+| Text reaches 4.5:1 and graphics 3:1 on every surface, theme, mode, brand and tint | #16, #22, #47, #92, #145, #182, #314, #332, #378, #436, #506, #629, #632 | `packages/styles/src/tokens/contrast.browser.test.ts` (every pair × theme × mode × brand × tint); `packages/figma/test/ramp.test.ts` (custom brand ramps, 36 hues × 4 saturations); axe in every story; **`invariants/contract-axes.test.ts`: axe on every contract axis value in light and dark** |
+| A nested scope resolves tokens as the root does | #244, #315, #412, #657 | `contrast.browser.test.ts` nested brand-only, surface-only, mode-only and theme-only scopes; `plate-scope.browser.test.ts`; **`scope.property.browser.test.ts`: every manifest token under random stacks of every scope axis, with the cases not fixed yet pinned in its baseline ([scope-invariants.md](./scope-invariants.md))** |
 | A contract's axis values, states and slots are what the renderer accepts and stamps | #187, #298, #307, #310, #403 | Generated prop types (a type check rejects other literals); `check:contract-consistency` (slots are rendered `data-slot` values); **`contract-axes.test.ts`: every axis value passed to the Playground reaches the DOM, axes of parts (`menuButtonSize` as `data-size` on the menu button) included, and an axis a Playground leaks to the DOM fails** |
 | Selection stays visible in forced colours | #287, 09a3299b | ForcedColors stories' screenshots; **`invariants/forced-colors.test.ts`: under forced colours, every tab, radio and pressed button in every story looks different once selected** |
 | Selection does not shift layout | #415 | **`invariants/selection-shift.test.ts`: selecting any tab, radio or pressed button in any story moves no selectable item** |
 | Layouts mirror right to left | #56, #178, #191, #292, #359 | `check:craft` `physical-properties`; RightToLeft stories; **`contract-axes.test.ts` renders every axis value right to left; `invariants/hit-area.test.ts`** |
 | A small control's pointer target is at least the minimum and centred on it | #299, #349, #352, #355, #358, #405 | Runtime craft `target-size`; **`hit-area.test.ts`: the target reaches equally far on both sides, in both directions** |
-| Nothing widens the page at phone width | #261, #388, #397, #513, #521, #536 | `check:craft` `grid-columns`; runtime craft `horizontal-overflow` on every story; **`contract-axes.test.ts`: every axis value at 390px** |
+| Nothing widens the page at phone width | #261, #388, #397, #513, #521, #536, #796, #805 | `check:craft` `grid-columns`; runtime craft `horizontal-overflow` on every story; **`contract-axes.test.ts`: every axis value at 390px** |
 | Focus shows on keyboard focus only, as an outline that survives shadows | #83, #84, #85, #145, #370 | `check:craft` `focus-visible` and `focus-ring-outline`; runtime craft `focus-visible` |
 | Roles, names and modal state are right | #83, #291, #304, #329, #331, #340, #405, #413 | axe in every story; APG pattern contracts in `apps/storybook/a11y`; component unit tests |
 | Overlays honour the portal container, theme region and stacking order | #244, #295, #305, #548 | `portal-container.test.tsx`, overlay unit tests; `check:z-layers` |
-| Published packages keep `'use client'`, tree-shake and resolve | #313, #334, #344, #374, #375, 90e3bd8e, 14775071 | `use-client*.test.mjs`; `check:ui-react-size`; `check:utilities`; `check:package-correctness`; `check:ds-pack-smoke` |
-| Releases publish the whole changed set, from the Version commit | #254, #554, fc13536d, e4e040eb, 018bff15 | `release.yml` guards from #554; `pnpm-overrides.test.mjs` |
+| Published packages keep `'use client'`, tree-shake and resolve | #313, #334, #344, #374, #375, #563, #565, 90e3bd8e, 14775071 | `use-client*.test.mjs`; `check:ui-react-size`; `check:utilities`; `check:package-correctness`; `check:ds-pack-smoke` |
+| Releases publish the whole changed set, from the Version commit | #254, #554, #594, #597, fc13536d, e4e040eb, 018bff15 | `release.yml` guards from #554; `pnpm-overrides.test.mjs` |
+| Touch adds hit area, never visual size; a size step never collapses into its neighbour | #816 (and #801, which it superseded) | `recipes.test.ts` (no painted box sized by a touch target); **`invariants/input-modality.test.ts`: every Playground story draws the same pixels under a mouse and under touch, and no element that paints changes size**; **`scale-order.browser.test.ts`: rendered control sizes grow strictly xs → xl on all 360 combinations of theme, density, design language, form factor and input** |
+| Every ladder keeps its order on every axis combination (type roles and steps, leading ≥ size, spacing hierarchy, radius, durations, z layers) | #327, #657, #816 | **`packages/styles/src/tokens/scale-order.browser.test.ts`** |
+| A component's behaviour is a well-formed state machine: one outcome per input and state, a disabled state or option blocks every route to the change, a popup that takes focus closes on Escape and returns focus | #83 | `transitions.json` cases in jsdom, Chromium and Rune; **`packages/design/scripts/transitions.model.test.mjs`: model checks over every spec, each with a seeded counterexample** |
+| The shadcn bridge resolves and moves like the full stylesheet | #740 | `recipes.test.ts` (every token the recipes read without a fallback is defined in the bridge); **`compat/motion-parity.browser.test.ts`: every motion token the bridge defines equals the stylesheet's, at rest and under reduced motion, and reduced motion stops every public duration but the feedback one** |
+| Components read only public tokens, and a fallback equals its token | #587, #707, #717, #740, #823 | `check:craft` `internal-token`, `raw-color` and the literal `color-mix` weight rule; `recipes.test.ts` (z-index fallbacks); `recipes.test.mjs` (the mix scale) |
+| One boundary per surface; popups stay in their review cells | #792, #819 | runtime craft `one-boundary` and `nested-outline` against `runtime-craft-baseline.json`, whose counts only go down |
 | Generated tokens agree across CSS, Figma and Swift | #13, #24, #192, #194, #197, #219, #288, #341 | `check:dtcg`, `check:figma`, `check:roles`, `check:tokens`; `figma-parity` and `swift-parity` browser tests; `check:craft` `raw-color` and `mode-branch` |
 | Docs pages render, pass axe and have their own meta | #426, #429, #430, #438, #466, #467 | `check:docs-routes` in a browser; docs build |
-| Lint rules flag only what they mean to | #209, #263, #484, #494, #500 | `packages/eslint-plugin` rule fixtures; `vibe-measure.test.mjs` |
+| Lint rules flag only what they mean to | #209, #263, #484, #494, #500, #720 | `packages/eslint-plugin` rule fixtures; `vibe-measure.test.mjs` |
 | iOS renders match the web contract | #102, #170, #185, #294 | iOS snapshot tests, `swift test`, the public API check |
-| One-off geometry (an icon's optical centre, a bubble's tail) | #118, #284, #327, #448, #490, #504, and the rest of the visual fixes | Visual regression screenshots only |
+| One-off geometry (an icon's optical centre, a bubble's tail) | #118, #284, #327, #448, #490, #504, #706, #749, and the rest of the visual fixes | Visual regression screenshots only |
 
 ## Counterexamples the new invariants found
 
@@ -59,6 +65,22 @@ The second round, for the Open classes:
 - No counterexample to forced-colour selection: every selectable item in every story changes under
   forced colours.
 
+The third round (2026-12-15), for the fixes since and the classes above marked new:
+
+- **Disabled routes left open.** Ten transitions blocked a change by one input and not by
+  another: Select opened on ArrowDown while disabled and chose a disabled option on Enter; Tabs,
+  ToggleGroup, SegmentedControl and Radio selected a disabled item by Enter, Space or an arrow
+  key; DropdownMenu ran a disabled item on Enter. Each spec now names the blocker, which adds ten
+  blocked cases the renderers run.
+- **The bridge kept moving under reduced motion.** `compat/a63-from-shadcn.css` left
+  `--a63-motion-duration-normal` at 250ms and `--a63-control-feedback-duration` at 150ms, which
+  the stylesheet stops, and stopped `--a63-motion-duration-fast`, which the stylesheet keeps.
+- **A scrollbar thumb grew on touch.** ScrollArea drew its thumb 12px wide on touch and 8px with a
+  mouse; touch now adds a clear band for the drag instead.
+- **The ladders hold.** No counterexample to scale order on `main`; replayed on the parent of
+  #816, the control-size ladder fails on every touch combination (xs, sm and md at one 32px
+  height, #801).
+
 ## Open
 
 Classes with no general check yet:
@@ -69,3 +91,9 @@ Classes with no general check yet:
   Playground does not render (Card `labelTone`) and an axis the renderer does
   not stamp (Chart `type`) are rendered and checked by axe and for overflow,
   but whether the value arrives is not checked.
+- Touch targets reach 44 × 44: the decision of 2026-12-14 has recipes reach the target with a hit
+  area, but only some do. Probing every Playground under touch finds controls in about twenty
+  components whose target stays at their drawn size (text fields, Tabs, Calendar days, Carousel
+  dots, Menubar, Switch). Next: the check and the fixes together.
+- demo-recorder's ffmpeg and camera fixes (#710, #712, #734, #772) have no test; a rendered
+  video's length and zoom against its script would hold them.

@@ -34,8 +34,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "activation-toggles-associated-content-visibility": "untested",
@@ -114,8 +114,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "consequential-action-requires-explicit-confirmation": "untested",
@@ -339,8 +339,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "is-a-labelled-landmark": "untested",
@@ -382,8 +382,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "action-fires-once": "untested",
@@ -515,8 +515,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "one-dot-per-slide": "untested",
@@ -776,8 +776,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "activation-toggles-value": "untested",
@@ -816,8 +816,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "trigger-exposes-expanded-state": "untested",
@@ -879,8 +879,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opens-from-its-trigger": "untested",
@@ -926,8 +926,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opens-in-place-of-the-native-menu": "untested",
@@ -972,8 +972,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "copies-and-confirms": "untested",
@@ -1050,8 +1050,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opening-presents-a-modal-context": "untested",
@@ -1085,8 +1085,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opening-moves-focus-in": "untested",
@@ -1131,8 +1131,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "enabled-action-executes-once-and-dismisses-the-menu": "untested",
@@ -1319,8 +1319,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opens-on-hover-and-focus": "untested",
@@ -1362,8 +1362,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "value-remains-editable-when-enabled": "untested",
@@ -1583,8 +1583,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "is-a-named-toggle": "untested",
@@ -1649,8 +1649,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "titles-are-one-tab-stop": "untested",
@@ -1717,8 +1717,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "a-title-opens-its-panel": "untested",
@@ -1852,8 +1852,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opens-against-its-trigger": "untested",
@@ -1901,8 +1901,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opens-on-hover-and-focus": "untested",
@@ -2042,8 +2042,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "exactly-one-option-may-be-selected": "untested",
@@ -2222,8 +2222,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "one-segment-is-selected-at-a-time": "untested",
@@ -2269,8 +2269,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "current-selection-remains-visible": "untested",
@@ -2323,8 +2323,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opens-from-its-side": "untested",
@@ -2446,8 +2446,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "value-remains-within-the-declared-range": "untested",
@@ -2572,8 +2572,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "value-is-boolean": "untested",
@@ -2674,8 +2674,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "one-tab-is-selected-at-a-time": "untested",
@@ -2738,8 +2738,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "multi-line-value-remains-editable": "untested",
@@ -2784,8 +2784,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "message-is-announced": "untested",
@@ -2830,8 +2830,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "selected-state-is-visible": "untested",
@@ -2874,8 +2874,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "selection-state-is-visible": "untested",
@@ -2905,8 +2905,8 @@
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
-          "commit": "85fba8a",
-          "cases": 154
+          "commit": "ee9b198",
+          "cases": 164
         },
         "outcomes": {
           "opens-on-hover-and-focus": "untested",

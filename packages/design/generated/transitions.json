@@ -944,6 +944,17 @@
       }
     },
     {
+      "id": "dropdown-menu/run/1/disabled",
+      "component": "dropdown-menu",
+      "behavior": "run",
+      "on": {
+        "key": "Enter",
+        "part": "item"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "dropdown-menu/check/0/unchecked",
       "component": "dropdown-menu",
       "behavior": "check",
@@ -1295,6 +1306,17 @@
       }
     },
     {
+      "id": "radio/choose/2/disabled",
+      "component": "radio",
+      "behavior": "choose",
+      "on": {
+        "key": " ",
+        "part": "root"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "radio/choose/3/unchecked",
       "component": "radio",
       "behavior": "choose",
@@ -1376,6 +1398,17 @@
       }
     },
     {
+      "id": "segmented-control/select/2/disabled",
+      "component": "segmented-control",
+      "behavior": "select",
+      "on": {
+        "key": " ",
+        "part": "item"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "segmented-control/select/3/rest",
       "component": "segmented-control",
       "behavior": "select",
@@ -1443,6 +1476,17 @@
       }
     },
     {
+      "id": "select/open/1/disabled",
+      "component": "select",
+      "behavior": "open",
+      "on": {
+        "key": "ArrowDown",
+        "part": "root"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "select/open/2/open",
       "component": "select",
       "behavior": "open",
@@ -1508,6 +1552,17 @@
         "emits": "value-change",
         "focus": "origin"
       }
+    },
+    {
+      "id": "select/choose/1/disabled-item",
+      "component": "select",
+      "behavior": "choose",
+      "on": {
+        "key": "Enter",
+        "part": "item"
+      },
+      "state": "disabled-item",
+      "blocked": true
     },
     {
       "id": "sheet/open/0/closed",
@@ -1719,6 +1774,17 @@
       }
     },
     {
+      "id": "tabs/select/1/disabled",
+      "component": "tabs",
+      "behavior": "select",
+      "on": {
+        "key": "Enter",
+        "part": "tab"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "tabs/select/2/rest",
       "component": "tabs",
       "behavior": "select",
@@ -1732,6 +1798,17 @@
         "emits": "value-change",
         "focus": "stays"
       }
+    },
+    {
+      "id": "tabs/select/2/disabled",
+      "component": "tabs",
+      "behavior": "select",
+      "on": {
+        "key": " ",
+        "part": "tab"
+      },
+      "state": "disabled",
+      "blocked": true
     },
     {
       "id": "tabs/select/3/rest",
@@ -1749,6 +1826,17 @@
           "part": "tab"
         }
       }
+    },
+    {
+      "id": "tabs/select/3/disabled",
+      "component": "tabs",
+      "behavior": "select",
+      "on": {
+        "key": "ArrowRight",
+        "part": "list"
+      },
+      "state": "disabled",
+      "blocked": true
     },
     {
       "id": "textarea/edit/0/rest",
@@ -2001,6 +2089,17 @@
       }
     },
     {
+      "id": "toggle-group/select/2/disabled",
+      "component": "toggle-group",
+      "behavior": "select",
+      "on": {
+        "key": "Enter",
+        "part": "item"
+      },
+      "state": "disabled",
+      "blocked": true
+    },
+    {
       "id": "toggle-group/select/3/rest",
       "component": "toggle-group",
       "behavior": "select",
@@ -2014,6 +2113,17 @@
         "emits": "value-change",
         "focus": "stays"
       }
+    },
+    {
+      "id": "toggle-group/select/3/disabled",
+      "component": "toggle-group",
+      "behavior": "select",
+      "on": {
+        "key": " ",
+        "part": "item"
+      },
+      "state": "disabled",
+      "blocked": true
     },
     {
       "id": "toggle-group/select/4/rest",

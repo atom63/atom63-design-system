@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "scroll-area",
-  "description": "How ScrollArea looks: a scroll container whose thin overlay scrollbars rest hidden and show while the area is hovered or scrolled, a pill thumb in the control border colour on a clear track, and the focus ring on the viewport. scroll-area.native.css holds the layout, the edge fades, the gutter, the reveal timing and the touch size.",
+  "description": "How ScrollArea looks: a scroll container whose thin overlay scrollbars rest hidden and show while the area is hovered or scrolled, a pill thumb in the control border colour on a clear track, and the focus ring on the viewport. scroll-area.native.css holds the layout, the edge fades, the gutter, the reveal timing and the touch hit band.",
   "axes": [],
   "rules": [
     {

@@ -457,7 +457,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --a63-motion-duration-fast: 0ms;
+    --a63-control-feedback-duration: 0ms;
+    --a63-motion-duration-normal: 0ms;
     --a63-motion-duration-overlay: 0ms;
     --a63-motion-duration-slow: 0ms;
     --a63-motion-duration-swipe-dismiss: 0ms;
