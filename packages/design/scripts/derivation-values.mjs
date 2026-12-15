@@ -16,8 +16,8 @@ import { fileURLToPath } from 'node:url'
 
 import { rulesOf, aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { createCascade, rootState } from '../../../apps/figma-plugin/src/css.mjs'
-import { LAYER_ORDER } from '../../../apps/figma-plugin/src/spec.mjs'
-import { sources } from '../../../apps/figma-plugin/src/sources.mjs'
+import { LAYER_ORDER } from '../../../apps/figma-plugin/src/dtcg.mjs'
+import { readTokenSources } from './token-sources.mjs'
 import { evaluate, format, literal, Unevaluable } from '../lib/evaluate.mjs'
 
 const stylesSrc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../styles/src')
@@ -31,7 +31,7 @@ export function looks() {
   const brands = Object.keys(brandRamp.modifiers.brand.contexts).filter(b => b !== 'auto')
   const themes = [
     'default',
-    ...sources
+    ...readTokenSources()
       .map(([source]) => /^themes\/(.+)\.resolver\.json$/.exec(source))
       .filter(Boolean)
       .map(m => m[1]),
@@ -88,7 +88,7 @@ export function tokenResolver(winners) {
 
 /** The cascade's winners for every look, in `looks()` order. */
 export function lookWinners() {
-  const rules = sources.flatMap(([source, document]) => rulesOf(source, document))
+  const rules = readTokenSources().flatMap(([source, document]) => rulesOf(source, document))
   const cascade = createCascade(rules, LAYER_ORDER)
   return looks().map(look => ({ id: look.id, winners: cascade(rootState(look.state)) }))
 }

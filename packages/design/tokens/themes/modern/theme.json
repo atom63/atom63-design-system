@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../schema/theme.schema.json",
+  "name": "Modern",
+  "summary": "The default and identity theme: a light tactile highlight on filled controls.",
+  "default": true,
+  "modeSplit": false
+}

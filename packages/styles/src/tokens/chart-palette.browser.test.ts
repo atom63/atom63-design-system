@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { root } from '../test/apply-styles'
+import { themeIds } from '../test/themes'
 
 /*
  * The chart series colours (--a63-chart-1..5) must stay apart from each other
@@ -10,7 +11,7 @@ import { root } from '../test/apply-styles'
  * personalization controller writes them.
  */
 
-const themes = ['modern', 'aqua', 'retro', 'terminal'] as const
+const themes = themeIds
 const modes = ['light', 'dark'] as const
 const series = [1, 2, 3, 4, 5].map(index => `--a63-chart-${index}`)
 const surfaces = ['--a63-surface-page', '--a63-surface-panel'] as const

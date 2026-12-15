@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import manifest from '../../generated/atom63.tokens.json'
 import '../index.css'
+import { themeIds } from '../test/themes'
 
 type Settings = Record<string, string>
 type Case = { root: Settings; levels: Settings[]; classMode?: boolean }
@@ -21,7 +22,7 @@ const AXIS_ATTRIBUTES = [
   'data-a63-radius',
   'data-a63-type-scale',
 ]
-const themes = ['modern', 'aqua', 'retro', 'terminal']
+const themes = themeIds
 const modes = ['light', 'dark']
 const radii = ['none', 'subtle', 'default', 'round']
 const typeScales = ['compact', 'normal', 'comfortable', 'large']

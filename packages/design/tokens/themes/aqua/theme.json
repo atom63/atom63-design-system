@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../schema/theme.schema.json",
+  "name": "Aqua",
+  "summary": "Glossy gel: a top-half sheen, a specular rim, a tinted drop and a pinstripe overlay texture.",
+  "modeSplit": true
+}

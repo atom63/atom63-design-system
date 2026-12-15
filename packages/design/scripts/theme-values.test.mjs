@@ -4,6 +4,7 @@ import { test } from 'node:test'
 
 import { fromOklch, inSrgb } from '../lib/color.mjs'
 import { hex, p3, themeTables } from './theme-values.mjs'
+import { readThemes } from './themes.mjs'
 
 const tables = themeTables()
 const tier = JSON.parse(
@@ -18,13 +19,11 @@ test('hex clips to sRGB and adds alpha only when translucent', () => {
 })
 
 test('every theme accounts for every public token in both modes', () => {
-  assert.deepEqual(tables.map(t => t.theme).sort(), [
-    'aqua',
-    'default',
-    'modern',
-    'retro',
-    'terminal',
-  ])
+  // One table per theme folder, and one for a scope that names no theme.
+  assert.deepEqual(
+    tables.map(t => t.theme).sort(),
+    ['default', ...readThemes().themes.map(theme => theme.id)].sort()
+  )
   for (const table of tables)
     for (const mode of ['light', 'dark'])
       for (const name of publicNames)

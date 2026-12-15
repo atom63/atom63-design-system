@@ -1,3 +1,4 @@
+import { themeIds } from '@atom63/ui-foundation'
 import { describe, expect, it } from 'vitest'
 import {
   BRAND_OPTIONS,
@@ -27,7 +28,7 @@ describe('personalization option catalogs', () => {
 
   it('exposes the full axis value sets', () => {
     expect(MODE_OPTIONS.map(o => o.id)).toEqual(['light', 'dark', 'system'])
-    expect(THEME_OPTIONS.map(o => o.id)).toEqual(['modern', 'aqua', 'retro', 'terminal'])
+    expect(THEME_OPTIONS.map(o => o.id)).toEqual([...themeIds])
     expect(BRAND_OPTIONS.map(o => o.id)).toEqual([
       'auto',
       'blue',

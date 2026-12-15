@@ -1,5 +1,6 @@
 import './styles.css'
 
+import { THEME_OPTIONS } from '@atom63/ui-react/theme'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -11,8 +12,9 @@ import { screens } from './screens'
  * a screenshot shows only what the screen built from the design system.
  */
 const params = new URLSearchParams(window.location.search)
-const themes = ['modern', 'aqua', 'retro', 'terminal']
-const theme = themes.find(value => value === params.get('theme')) ?? 'modern'
+// Every theme in the registry, the default first.
+const theme =
+  THEME_OPTIONS.find(option => option.id === params.get('theme'))?.id ?? THEME_OPTIONS[0]?.id
 const mode = params.get('mode') === 'dark' ? 'dark' : 'light'
 const html = document.documentElement
 html.dataset.a63Theme = theme

@@ -18,12 +18,13 @@ import '../index.css'
 // The Tailwind palette is opt-in (`@atom63/styles/tailwind/open`); its tokens are in the manifest too.
 import './foundation/palette.css'
 import baseline from './scope.property.baseline.json'
+import { themeIds } from '../test/themes'
 
 /** Scope axes and their values: `personalizationAxes` in `@atom63/ui-foundation`
  * (without `system` mode, which the provider resolves to light or dark, and the
  * surface-tint scalar), plus form factor and window size. */
 const AXES = {
-  'data-a63-theme': ['modern', 'aqua', 'retro', 'terminal'],
+  'data-a63-theme': themeIds,
   'data-a63-mode': ['light', 'dark'],
   'data-a63-brand': ['auto', 'blue', 'orange', 'green', 'pink', 'violet', 'rose'],
   'data-a63-surface': ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'],

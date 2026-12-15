@@ -1,3 +1,5 @@
+import { defaultThemeId, themeIds } from './themes.generated'
+
 /**
  * Personalization axes — the single source of truth for every dimension the
  * design system can be personalized along.
@@ -114,8 +116,9 @@ export const personalizationAxes = {
     category: 'appearance',
     mechanism: 'attribute',
     attribute: 'data-a63-theme',
-    values: ['modern', 'aqua', 'retro', 'terminal'],
-    default: 'modern',
+    // One value per theme folder in packages/design/tokens/themes (generated registry).
+    values: themeIds,
+    default: defaultThemeId,
     runtime: true,
     owns: [
       {
@@ -123,7 +126,7 @@ export const personalizationAxes = {
         tokens:
           '--a63-control-*, --a63-field-*, --a63-overlay-*, --a63-surface-shadow, gloss, highlight, texture',
         status: 'built',
-        note: 'modern/aqua/retro/terminal ship material overrides under [data-a63-theme]',
+        note: 'every theme ships material overrides under [data-a63-theme]',
       },
       {
         group: 'foundation blur scale',
@@ -135,7 +138,7 @@ export const personalizationAxes = {
         group: 'theme value-override files',
         tokens: 'themes/*.css under [data-a63-theme]',
         status: 'built',
-        note: 'all four skins scaffolded: modern (identity), aqua (gel), terminal (CRT glow), retro (bevel)',
+        note: 'one folder per theme in packages/design/tokens/themes; themeRegistry names each and its character',
       },
       {
         group: 'richer per-theme semantic re-skins',

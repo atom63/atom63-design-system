@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../schema/theme.schema.json",
+  "name": "Terminal",
+  "summary": "Phosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.",
+  "modeSplit": true
+}
