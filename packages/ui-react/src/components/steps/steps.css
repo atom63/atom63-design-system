@@ -189,6 +189,7 @@
 
   .a63-Steps .a63-Steps-item:is([data-state='done'], [data-state='current']) .a63-Steps-segment,
   .a63-Steps .a63-Steps-item[data-state='done'] .a63-Steps-marker {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }

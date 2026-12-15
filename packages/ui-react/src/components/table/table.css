@@ -349,6 +349,7 @@
    selection colours instead. */
 @media (forced-colors: active) {
   .a63-Table-row[data-state='selected'] > :is(.a63-Table-head, .a63-Table-cell) {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }

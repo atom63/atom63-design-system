@@ -266,6 +266,7 @@
    specificity. */
 @media (forced-colors: active) {
   .a63-Tabs-list[data-variant] .a63-Tabs-tab[data-active] {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
