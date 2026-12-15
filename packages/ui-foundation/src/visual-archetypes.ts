@@ -77,7 +77,7 @@ export const visualArchetypes = {
     id: 'range',
     label: 'Range and track controls',
     description: 'Controls or indicators that represent a value along a rail.',
-    components: ['Slider', 'Progress', 'Scrollbar'],
+    components: ['Slider', 'Progress', 'Scrollbar', 'Meter'],
     contracts: ['control', 'track'],
   },
   segment: {

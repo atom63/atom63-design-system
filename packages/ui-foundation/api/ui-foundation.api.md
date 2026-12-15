@@ -4242,6 +4242,65 @@ export type MessageVisualArchetype = (typeof messageVisualArchetypes)[number];
 export const messageVisualArchetypes: readonly ["surface"];
 
 // @public (undocumented)
+export interface MeterContract {
+    // (undocumented)
+    defaultTone: MeterTone;
+    // (undocumented)
+    defaultValueTone: MeterValueTone;
+    // (undocumented)
+    slots: readonly MeterSlot[];
+    // (undocumented)
+    states: readonly MeterState[];
+    // (undocumented)
+    tones: readonly MeterTone[];
+    // (undocumented)
+    valueTones: readonly MeterValueTone[];
+    // (undocumented)
+    visualArchetypes: readonly MeterVisualArchetype[];
+}
+
+// @public (undocumented)
+export const meterContract: {
+    slots: readonly ["meter", "meter-label", "meter-track", "meter-indicator", "meter-value"];
+    defaultTone: "neutral";
+    defaultValueTone: "neutral";
+    states: readonly ["measured"];
+    visualArchetypes: readonly ["range"];
+    tones: readonly ["accent", "neutral"];
+    valueTones: readonly ["neutral", "muted"];
+};
+
+// @public (undocumented)
+export type MeterSlot = (typeof meterSlots)[number];
+
+// @public (undocumented)
+export const meterSlots: readonly ["meter", "meter-label", "meter-track", "meter-indicator", "meter-value"];
+
+// @public (undocumented)
+export type MeterState = (typeof meterStates)[number];
+
+// @public (undocumented)
+export const meterStates: readonly ["measured"];
+
+// @public (undocumented)
+export type MeterTone = (typeof meterTones)[number];
+
+// @public (undocumented)
+export const meterTones: readonly ["accent", "neutral"];
+
+// @public (undocumented)
+export type MeterValueTone = (typeof meterValueTones)[number];
+
+// @public (undocumented)
+export const meterValueTones: readonly ["neutral", "muted"];
+
+// @public (undocumented)
+export type MeterVisualArchetype = (typeof meterVisualArchetypes)[number];
+
+// @public (undocumented)
+export const meterVisualArchetypes: readonly ["range"];
+
+// @public (undocumented)
 export type Mode = (typeof modes)[number];
 
 // @public (undocumented)
@@ -7192,7 +7251,7 @@ export const visualArchetypes: {
         readonly id: "range";
         readonly label: "Range and track controls";
         readonly description: "Controls or indicators that represent a value along a rail.";
-        readonly components: readonly ["Slider", "Progress", "Scrollbar"];
+        readonly components: readonly ["Slider", "Progress", "Scrollbar", "Meter"];
         readonly contracts: readonly ["control", "track"];
     };
     readonly segment: {
