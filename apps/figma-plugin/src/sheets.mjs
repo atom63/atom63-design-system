@@ -1769,41 +1769,56 @@ function parts(table, cell, id, look) {
   }
   const face = (value, fallback) =>
     /mono/i.test(value ?? '') ? 'Geist Mono' : value ? 'Geist' : fallback
+  // Text inherits its colour, size and face from the root, as it does on the web; a part with
+  // no colour of its own shows the root's (or the look's ink when the root sets none).
+  const root = cell.root ?? Object.values(cell)[0] ?? {}
+  const text = rgba(root['property:color']) ?? ink(look)
+  const first = value => (value === undefined ? undefined : px(String(value).split(' ')[0]))
   const rows = Object.entries(cell).map(([part, p]) => {
     const height =
-      px(p['property:height']) ?? px(p['property:min-height']) ?? px(p['property:min-block-size'])
+      px(p['property:height']) ??
+      px(p['property:block-size']) ??
+      px(p['property:min-height']) ??
+      px(p['property:min-block-size'])
     const edge = rgba(
       p['property:border-color'] ??
         p['property:border-block-end-color'] ??
         p['property:border-inline-end-color'] ??
         p['property:outline-color']
     )
+    const fill = rgba(p['property:background-color'])
+    const pad = first(p['property:padding'])
+    // A part with neither fill nor edge draws nothing of its own on the web; the sheet outlines
+    // it with a dashed hairline in the text colour so its place in the anatomy still reads.
+    const ghost = !fill && !edge
     return {
       shape: 'box',
       lay: 'row',
+      n: part,
       h: height,
-      minW: px(p['property:min-width']) ?? 96,
-      px: px(p['property:padding-inline']) ?? 8,
-      py: height === undefined ? (px(p['property:padding-block']) ?? 4) : 0,
+      minW: px(p['property:inline-size']) ?? px(p['property:min-width']) ?? 96,
+      px: px(p['property:padding-inline']) ?? pad ?? 8,
+      py: height === undefined ? (px(p['property:padding-block']) ?? pad ?? 4) : 0,
       r: px(p['property:border-radius']),
-      f: rgba(p['property:background-color']),
-      s: edge,
-      sw: edge ? (px(p['property:border-width']) ?? 1) : undefined,
+      f: fill,
+      s: ghost ? [text[0], text[1], text[2], 0.35] : edge,
+      sw: ghost ? 1 : edge ? (px(p['property:border-width']) ?? 1) : undefined,
+      dash: ghost || undefined,
       o: num(p['property:opacity']),
       k: [
         {
           shape: 'text',
           c: part,
-          f: rgba(p['property:color']),
-          z: px(p['property:font-size']) ?? 12,
+          f: rgba(p['property:color']) ?? text,
+          z: px(p['property:font-size']) ?? px(root['property:font-size']) ?? 12,
           lh: px(p['property:line-height']),
-          font: face(p['property:font-family'], fontFor(look)),
+          font: face(p['property:font-family'] ?? root['property:font-family'], fontFor(look)),
           wt: weight(p['property:font-weight']),
         },
       ],
     }
   })
-  return { shape: 'box', lay: 'col', gap: 4, k: rows }
+  return { shape: 'box', lay: 'col', gap: 4, al: 'MIN', ca: 'MIN', k: rows }
 }
 
 const DRAWERS = {
