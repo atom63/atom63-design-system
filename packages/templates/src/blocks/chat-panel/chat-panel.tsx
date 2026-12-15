@@ -60,6 +60,8 @@ export type ChatPanelPart =
       approval?: { approved?: boolean; id: string; reason?: string }
       errorText?: string
       input?: unknown
+      inputText?: string
+      output?: unknown
       state:
         | 'approval-requested'
         | 'approval-responded'
