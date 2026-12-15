@@ -3,9 +3,14 @@ import {
   Avatar,
   AvatarFallback,
   Button,
+  ChatApproval,
+  ChatAttachment,
+  ChatAttachments,
   ChatComposer,
   ChatMessage,
   ChatMessageList,
+  ChatSource,
+  ChatSources,
   ChatStep,
   ChatSteps,
   ChatTypingIndicator,
@@ -19,7 +24,7 @@ export const template = {
   kind: 'block',
   title: 'Chat panel',
   description:
-    'An AI assistant beside the product: a side panel with a header, the transcript (user bubbles, plain assistant replies with tool steps, typing dots and copy and feedback actions), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. `ChatThread` is the same conversation without the panel, for a full page. Wire it to `@atom63/agent` or any runtime through props.',
+    'An AI assistant beside the product: a side panel with a header, the transcript (user bubbles with their attachments, plain assistant replies with thinking and tool steps, approval requests, sources, typing dots and copy and feedback actions), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. `ChatThread` is the same conversation without the panel, for a full page. Wire it to `@atom63/agent` or any runtime through props.',
   category: 'ai',
   tags: [
     'chat',
@@ -43,13 +48,59 @@ export interface ChatPanelStep {
   status: ChatStepStatus
 }
 
+/*
+ * The parts of a message, in the order they streamed. The shapes match
+ * `AgentMessagePart` from `@atom63/agent`, so a host passes `message.parts`
+ * straight through; the block does not import the runtime.
+ */
+export type ChatPanelPart =
+  | { text: string; type: 'text' }
+  | { state: 'done' | 'streaming'; text: string; type: 'reasoning' }
+  | {
+      approval?: { approved?: boolean; id: string; reason?: string }
+      errorText?: string
+      input?: unknown
+      inputText?: string
+      output?: unknown
+      state:
+        | 'approval-requested'
+        | 'approval-responded'
+        | 'input-available'
+        | 'input-streaming'
+        | 'output-available'
+        | 'output-denied'
+        | 'output-error'
+      toolCallId: string
+      toolName: string
+      type: 'tool'
+    }
+  | {
+      filename?: string
+      mediaType?: string
+      sourceId: string
+      title?: string
+      type: 'source'
+      url?: string
+    }
+  | { filename?: string; mediaType: string; type: 'file'; url: string }
+  | { data: unknown; id?: string; name: string; type: 'data' }
+
+type ToolPart = Extract<ChatPanelPart, { type: 'tool' }>
+
 export interface ChatPanelMessage {
   from: 'assistant' | 'user'
   id: string
-  /** Tool or thinking steps shown above an assistant reply. */
+  /**
+   * The message's parts, such as `AgentMessage.parts`. When given they draw the message: text,
+   * thinking and tool steps, approval requests, sources and files. Without them, `text` and
+   * `steps` do.
+   */
+  parts?: readonly ChatPanelPart[]
+  /** Tool or thinking steps shown above an assistant reply, when the message has no `parts`. */
   steps?: readonly ChatPanelStep[]
   /** True while the reply is still arriving. */
   streaming?: boolean
+  /** The message's text, when it has no `parts`; with parts, the text parts joined. */
   text: string
 }
 
@@ -67,8 +118,17 @@ export interface ChatThreadProps {
    */
   layout?: 'page' | 'panel'
   messages: readonly ChatPanelMessage[]
+  /**
+   * Answers a tool call that asked for approval, such as `runtime.respondToApproval({
+   * approvalId, approved })`. Without it, approval requests show without their buttons.
+   */
+  onApproval?: (approvalId: string, approved: boolean) => void
   /** Adds thumbs up and down to finished replies. */
   onFeedback?: (messageId: string, value: 'down' | 'up') => void
+  /** Draws a `data` part, such as a chart or a card the product owns. */
+  renderData?: (part: Extract<ChatPanelPart, { type: 'data' }>) => ReactNode
+  /** The words for a tool call, such as "Searched October transactions"; the tool's name by default. */
+  toolLabel?: (part: ToolPart) => string
   onSend: (text: string) => void
   onStop?: () => void
   placeholder?: string
@@ -86,14 +146,205 @@ const assistantAvatar = (
   </Avatar>
 )
 
+/** "searchTransactions" or "search_transactions" to "Search transactions". */
+function humanize(name: string): string {
+  const words = name
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .trim()
+    .toLowerCase()
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
+
+function toolStatus(part: ToolPart): ChatStepStatus {
+  switch (part.state) {
+    case 'output-available':
+      return 'complete'
+    case 'output-error':
+      return 'error'
+    case 'approval-requested':
+    case 'output-denied':
+      return 'pending'
+    case 'approval-responded':
+      return part.approval?.approved === false ? 'pending' : 'running'
+    default:
+      return 'running'
+  }
+}
+
+type PartGroup =
+  | { kind: 'steps'; parts: (ToolPart | Extract<ChatPanelPart, { type: 'reasoning' }>)[] }
+  | { kind: 'part'; part: ChatPanelPart }
+
+/*
+ * Consecutive thinking and tool parts fold under one ChatSteps; every other
+ * part stands on its own, in the order it streamed. Sources gather at the end
+ * of the reply, files at its start.
+ */
+function groupParts(parts: readonly ChatPanelPart[]): PartGroup[] {
+  const groups: PartGroup[] = []
+  for (const part of parts) {
+    if (part.type === 'source' || part.type === 'file') continue
+    if (part.type === 'tool' || part.type === 'reasoning') {
+      const last = groups.at(-1)
+      if (last?.kind === 'steps') last.parts.push(part)
+      else groups.push({ kind: 'steps', parts: [part] })
+    } else {
+      groups.push({ kind: 'part', part })
+    }
+  }
+  return groups
+}
+
+function Files({ parts }: { parts: readonly ChatPanelPart[] }) {
+  const files = parts.filter(part => part.type === 'file')
+  return files.length ? (
+    <ChatAttachments>
+      {files.map(file => (
+        <ChatAttachment
+          filename={file.filename ?? file.mediaType}
+          key={file.url}
+          mediaType={file.mediaType}
+          url={file.url}
+        />
+      ))}
+    </ChatAttachments>
+  ) : null
+}
+
+function Parts({
+  message,
+  onApproval,
+  renderData,
+  toolLabel = part => humanize(part.toolName),
+}: {
+  message: ChatPanelMessage & { parts: readonly ChatPanelPart[] }
+  onApproval?: ChatThreadProps['onApproval']
+  renderData?: ChatThreadProps['renderData']
+  toolLabel?: ChatThreadProps['toolLabel']
+}) {
+  const groups = groupParts(message.parts)
+  const sources = message.parts.filter(part => part.type === 'source')
+  const approvals = (group: Extract<PartGroup, { kind: 'steps' }>) =>
+    group.parts.filter(
+      (part): part is ToolPart => part.type === 'tool' && part.approval !== undefined
+    )
+  return (
+    <>
+      <Files parts={message.parts} />
+      {groups.map((group, index) => {
+        if (group.kind === 'part') {
+          const { part } = group
+          if (part.type === 'text') {
+            return (
+              <p className="whitespace-pre-wrap" key={index}>
+                {part.text}
+              </p>
+            )
+          }
+          return part.type === 'data' && renderData ? (
+            <div key={part.id ?? index}>{renderData(part)}</div>
+          ) : null
+        }
+        const running = group.parts.some(part =>
+          part.type === 'reasoning' ? part.state === 'streaming' : toolStatus(part) === 'running'
+        )
+        const tools = group.parts.filter(part => part.type === 'tool').length
+        const waiting = group.parts.some(
+          part => part.type === 'tool' && part.state === 'approval-requested'
+        )
+        const label = waiting
+          ? 'Waiting for your approval'
+          : running
+            ? 'Working'
+            : tools === 0
+              ? 'Thought it through'
+              : `Used ${tools} ${tools === 1 ? 'tool' : 'tools'}`
+        return (
+          <div className="flex flex-col gap-2" key={index}>
+            <ChatSteps defaultOpen={running} label={label}>
+              {group.parts.map((part, step) =>
+                part.type === 'reasoning' ? (
+                  <ChatStep
+                    description={part.text}
+                    key={step}
+                    status={part.state === 'streaming' ? 'running' : 'complete'}
+                  >
+                    {part.state === 'streaming' ? 'Thinking' : 'Thought'}
+                  </ChatStep>
+                ) : (
+                  <ChatStep
+                    description={
+                      part.state === 'output-error'
+                        ? part.errorText
+                        : part.state === 'output-denied' || part.approval?.approved === false
+                          ? 'Not run: denied'
+                          : undefined
+                    }
+                    key={part.toolCallId}
+                    status={toolStatus(part)}
+                  >
+                    {toolLabel(part)}
+                  </ChatStep>
+                )
+              )}
+            </ChatSteps>
+            {approvals(group).map(part => {
+              const approval = part.approval
+              if (!approval) return null
+              return (
+                <ChatApproval
+                  key={approval.id}
+                  onAllow={onApproval ? () => onApproval(approval.id, true) : undefined}
+                  onDeny={onApproval ? () => onApproval(approval.id, false) : undefined}
+                  status={
+                    part.state === 'approval-requested'
+                      ? 'requested'
+                      : approval.approved
+                        ? 'allowed'
+                        : 'denied'
+                  }
+                  title={`${toolLabel(part)}?`}
+                />
+              )
+            })}
+          </div>
+        )
+      })}
+      {sources.length ? (
+        <ChatSources
+          label={`Used ${sources.length} ${sources.length === 1 ? 'source' : 'sources'}`}
+        >
+          {sources.map(source => (
+            <ChatSource
+              description={source.url ? undefined : source.filename}
+              href={source.url}
+              key={source.sourceId}
+              rel={source.url ? 'noopener' : undefined}
+              target={source.url ? '_blank' : undefined}
+              title={source.title ?? source.url ?? source.filename ?? 'Source'}
+            />
+          ))}
+        </ChatSources>
+      ) : null}
+    </>
+  )
+}
+
 function Reply({
   avatar,
   message,
+  onApproval,
   onFeedback,
+  renderData,
+  toolLabel,
 }: {
   avatar: boolean
   message: ChatPanelMessage
+  onApproval?: ChatThreadProps['onApproval']
   onFeedback?: ChatThreadProps['onFeedback']
+  renderData?: ChatThreadProps['renderData']
+  toolLabel?: ChatThreadProps['toolLabel']
 }) {
   const running = message.steps?.some(step => step.status === 'running') ?? false
   const done = !message.streaming && message.text !== ''
@@ -132,7 +383,18 @@ function Reply({
       from="assistant"
       streaming={message.streaming}
     >
-      {message.steps?.length ? (
+      {message.parts ? (
+        <>
+          <Parts
+            message={{ ...message, parts: message.parts }}
+            onApproval={onApproval}
+            renderData={renderData}
+            toolLabel={toolLabel}
+          />
+          {message.streaming && message.parts.length === 0 ? <ChatTypingIndicator /> : null}
+        </>
+      ) : null}
+      {!message.parts && message.steps?.length ? (
         <ChatSteps
           defaultOpen={running}
           label={running ? 'Working' : `Used ${message.steps.length} tools`}
@@ -144,7 +406,7 @@ function Reply({
           ))}
         </ChatSteps>
       ) : null}
-      {message.text === '' && message.streaming ? (
+      {message.parts ? null : message.text === '' && message.streaming ? (
         <ChatTypingIndicator />
       ) : (
         <p className="whitespace-pre-wrap">{message.text}</p>
@@ -158,9 +420,9 @@ function Reply({
  * messages it shows the start screen, a greeting and suggestion chips. It
  * scrolls to the newest turn as turns arrive. It holds no conversation state:
  * the host passes the messages and status and handles send and stop, from
- * `@atom63/agent` (map each AgentMessage to { id, from: role, text:
- * getMessageText(message), streaming: status === 'streaming' }) or any other
- * runtime.
+ * `@atom63/agent` (map each AgentMessage to { id, from: role, parts, text:
+ * getMessageText(message), streaming: status === 'streaming' }, and answer
+ * approvals with `onApproval`) or any other runtime.
  */
 export function ChatThread({
   attach,
@@ -168,12 +430,15 @@ export function ChatThread({
   greeting = 'How can I help?',
   layout = 'panel',
   messages,
+  onApproval,
   onFeedback,
   onSend,
   onStop,
   placeholder = 'Ask anything',
+  renderData,
   status = 'idle',
   suggestions = [],
+  toolLabel,
 }: ChatThreadProps) {
   const scroller = useRef<HTMLDivElement>(null)
   const last = messages.at(-1)
@@ -250,7 +515,11 @@ export function ChatThread({
         <ChatMessageList aria-label="Conversation" className={column} tabIndex={0}>
           {messages.map(message =>
             message.from === 'user' ? (
-              <ChatMessage from="user" key={message.id}>
+              <ChatMessage
+                attachments={message.parts ? <Files parts={message.parts} /> : undefined}
+                from="user"
+                key={message.id}
+              >
                 {message.text}
               </ChatMessage>
             ) : (
@@ -258,7 +527,10 @@ export function ChatThread({
                 avatar={layout === 'panel'}
                 key={message.id}
                 message={message}
+                onApproval={onApproval}
                 onFeedback={onFeedback}
+                renderData={renderData}
+                toolLabel={toolLabel}
               />
             )
           )}
