@@ -1,5 +1,13 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.34
+
+### Patch Changes
+
+- [#836](https://github.com/atom63/atom63-design-system/pull/836) [`a4dee6c`](https://github.com/atom63/atom63-design-system/commit/a4dee6c87d7408ca8a90d7bc49b2ff631c941325) Thanks [@atom63](https://github.com/atom63)! - AlertDialog takes a `container`: the alert dialog renders into that element and covers only it, traps focus in the popup, and leaves the page scrolling and in reach (so the popup no longer claims `aria-modal`, and it does not stick to the bottom on a phone). A confirmation that belongs to one region, such as a chat panel, no longer needs a hand-built popup around the AlertDialog parts.
+  
+  A new `part-within-root` rule in `@atom63/eslint-plugin` reports a part placed outside the root its recipe styles it under, such as an `AlertDialogHeader` inside a hand-built `DialogPrimitive.Popup` or a `CardTitle` inside a `DialogPopup`. Since beta.45 the recipes style parts only inside their root's class, so such a part renders unstyled. It is on in `recommended`.
+
 ## 0.2.0-beta.33
 
 ### Minor Changes
