@@ -3,6 +3,10 @@
   "component": "checkbox",
   "intent": "Turn one option on or off, alone or among a list of independent options, with a mixed state for a parent whose children differ.",
   "anatomy": {
+    "group": {
+      "role": "The group: it names the set, holds the checked values as one list and stacks the boxes. A parent box in it checks or clears every value.",
+      "presence": "optional"
+    },
     "root": {
       "role": "The box: the whole control, which takes the press and carries the fill, edge and focus ring.",
       "presence": "always"
@@ -93,6 +97,16 @@
       "description": "A form marks the box invalid when its value breaks a rule.",
       "states": ["invalid"],
       "outcomes": ["exposes-invalid"]
+    },
+    "group": {
+      "description": "In a group each box adds or removes its value from one list; a parent box checks every value, clears them all, and shows the mixed state when only some are checked.",
+      "states": ["unchecked", "checked", "indeterminate"],
+      "outcomes": [
+        "group-holds-checked-values",
+        "parent-reflects-children",
+        "parent-checks-or-clears-all",
+        "exposes-group-label"
+      ]
     }
   },
   "outcomes": {
@@ -154,6 +168,50 @@
           "name": "marks an invalid box for assistive technology"
         }
       ]
+    },
+    "group-holds-checked-values": {
+      "kind": "shared",
+      "description": "Checking a box in a group adds its value to the group's list, unchecking removes it, and the new list is reported.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "keeps the checked values of a group as one list"
+        }
+      ]
+    },
+    "parent-reflects-children": {
+      "kind": "shared",
+      "description": "A parent box is checked when every value is, unchecked when none is, and mixed in between.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "shows a parent box mixed, checked or unchecked from its children"
+        }
+      ]
+    },
+    "parent-checks-or-clears-all": {
+      "kind": "shared",
+      "description": "Pressing the parent box checks every value, or clears them all when every value is checked.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "checks or clears every value from the parent box"
+        }
+      ]
+    },
+    "exposes-group-label": {
+      "kind": "accessibility",
+      "description": "Assistive technology reads the group's name with each box.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/checkbox/checkbox.test.tsx",
+          "name": "names the group for assistive technology"
+        }
+      ]
     }
   },
   "motion": {
@@ -176,7 +234,7 @@
       "sizes": ["sm", "md"],
       "indicators": ["visible", "hidden"],
       "states": ["unchecked", "checked", "indeterminate", "disabled", "invalid"],
-      "slots": ["checkbox", "checkbox-indicator"],
+      "slots": ["checkbox-group", "checkbox", "checkbox-indicator"],
       "visualArchetypes": ["choice"]
     },
     "contract": {

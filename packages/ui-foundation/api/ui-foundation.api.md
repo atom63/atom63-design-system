@@ -1773,7 +1773,7 @@ export const checkboxContract: {
     defaultIndicator: "visible";
     sizes: readonly ["sm", "md"];
     states: readonly ["unchecked", "checked", "indeterminate", "disabled", "invalid"];
-    slots: readonly ["checkbox", "checkbox-indicator"];
+    slots: readonly ["checkbox-group", "checkbox", "checkbox-indicator"];
     visualArchetypes: readonly ["choice"];
     indicators: readonly ["visible", "hidden"];
 };
@@ -1797,7 +1797,7 @@ export const checkboxSizes: readonly ["sm", "md"];
 export type CheckboxSlot = (typeof checkboxSlots)[number];
 
 // @public (undocumented)
-export const checkboxSlots: readonly ["checkbox", "checkbox-indicator"];
+export const checkboxSlots: readonly ["checkbox-group", "checkbox", "checkbox-indicator"];
 
 // @public (undocumented)
 export type CheckboxState = (typeof checkboxStates)[number];

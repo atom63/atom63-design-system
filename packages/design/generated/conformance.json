@@ -831,7 +831,11 @@
           "activation-toggles-value": "tested",
           "disabled-prevents-change": "tested",
           "shows-every-value": "tested",
-          "exposes-invalid": "tested"
+          "exposes-invalid": "tested",
+          "group-holds-checked-values": "tested",
+          "parent-reflects-children": "tested",
+          "parent-checks-or-clears-all": "tested",
+          "exposes-group-label": "tested"
         }
       },
       "rune": {
@@ -847,7 +851,11 @@
           "activation-toggles-value": "untested",
           "disabled-prevents-change": "untested",
           "shows-every-value": "untested",
-          "exposes-invalid": "untested"
+          "exposes-invalid": "untested",
+          "group-holds-checked-values": "untested",
+          "parent-reflects-children": "untested",
+          "parent-checks-or-clears-all": "untested",
+          "exposes-group-label": "untested"
         }
       }
     },
