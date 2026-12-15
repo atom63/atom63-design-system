@@ -11,6 +11,9 @@ export function freezeMotion() {
   animation-iteration-count: 1 !important;
   transition: none !important;
   caret-color: transparent !important;
+  /* Forced colors repaint caret-color in a system colour, so the caret shows there and
+     would blink between captures; a manual caret does not blink. */
+  caret-animation: manual !important;
 }
 /* A scroll-driven fade (DialogPanel scrollFade) follows the scroll position, not
    time, so it is already stable; a 0s duration would pin it to its end. */
