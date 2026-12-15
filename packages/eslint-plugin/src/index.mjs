@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs'
 
 import * as craft from './rules/craft.mjs'
-import { completeComposition } from './rules/composition.mjs'
+import { completeComposition, partWithinRoot } from './rules/composition.mjs'
 import * as escapes from './rules/escapes.mjs'
 import * as labels from './rules/labels.mjs'
 import noDeprecatedValue from './rules/no-deprecated-value.mjs'
@@ -42,6 +42,7 @@ const rules = {
   'no-deprecated-value': noDeprecatedValue,
   'icon-button-label': labels.iconButtonLabel,
   'complete-composition': completeComposition,
+  'part-within-root': partWithinRoot,
   'single-primary': warnings.singlePrimary,
   'ghost-needs-tone': warnings.ghostNeedsTone,
 }
@@ -68,6 +69,7 @@ const jsxRules = [
   'no-deprecated-value',
   'icon-button-label',
   'complete-composition',
+  'part-within-root',
 ]
 const warningRules = ['single-primary', 'ghost-needs-tone']
 /** Source rules that warn in `recommended` while consumers migrate; errors in `strict`. */

@@ -359,6 +359,61 @@ run('complete-composition', {
   ],
 })
 
+run('part-within-root', {
+  valid: [
+    {
+      code: `import { AlertDialogPopup, AlertDialogHeader, AlertDialogTitle } from '@atom63/ui-react'\nexport const A = () => <AlertDialogPopup><div><AlertDialogHeader><AlertDialogTitle>Clear?</AlertDialogTitle></AlertDialogHeader></div></AlertDialogPopup>`,
+    },
+    {
+      code: `import { AlertDialogContent, AlertDialogFooter } from '@atom63/ui-react'\nexport const A = () => <AlertDialogContent><AlertDialogFooter /></AlertDialogContent>`,
+    },
+    // Only DOM or your own components around it: it may be rendered inside the root elsewhere.
+    {
+      code: `import { CardHeader } from '@atom63/ui-react'\nexport const A = () => <div><CardHeader /></div>`,
+    },
+    {
+      code: `import { CardHeader } from '@atom63/ui-react'\nexport const A = () => <MyCard><CardHeader /></MyCard>`,
+    },
+    // A popup that carries the root's class is the root.
+    {
+      code: `import { AlertDialogHeader } from '@atom63/ui-react'\nexport const A = () => <DialogPrimitive.Popup className={cn('a63-AlertDialog-popup', x)}><AlertDialogHeader /></DialogPrimitive.Popup>`,
+    },
+    // A sibling part of the same root may sit in the root elsewhere.
+    {
+      code: `import { ItemContent, ItemTitle } from '@atom63/ui-react'\nexport const A = () => <ItemContent><ItemTitle>Row</ItemTitle></ItemContent>`,
+    },
+    // Markup in `render` is rendered as the element, so its children are inside it.
+    {
+      code: `import { Button, CardTitle } from '@atom63/ui-react'\nexport const A = () => <Card><Button render={<CardTitle />} /></Card>`.replace(
+        'Button, ',
+        'Button, Card, '
+      ),
+    },
+  ],
+  invalid: [
+    {
+      code: `import { AlertDialogHeader, AlertDialogTitle, DialogPortal } from '@atom63/ui-react'\nexport const A = () => (\n  <DialogPortal>\n    <DialogPrimitive.Popup>\n      <AlertDialogHeader>\n        <AlertDialogTitle>Clear?</AlertDialogTitle>\n      </AlertDialogHeader>\n    </DialogPrimitive.Popup>\n  </DialogPortal>\n)`,
+      errors: [
+        {
+          messageId: 'finding',
+          line: 5,
+          data: {
+            part: 'AlertDialogHeader',
+            within: 'AlertDialogPopup',
+            host: 'DialogPrimitive.Popup',
+          },
+        },
+      ],
+    },
+    {
+      code: `import { DialogPopup, CardTitle as Title } from '@atom63/ui-react'\nexport const A = () => <DialogPopup><Title /></DialogPopup>`,
+      errors: [
+        { messageId: 'finding', data: { part: 'CardTitle', within: 'Card', host: 'DialogPopup' } },
+      ],
+    },
+  ],
+})
+
 describe('baseline', () => {
   tester.run('baseline', plugin.rules['raw-color'], {
     valid: [

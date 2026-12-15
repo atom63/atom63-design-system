@@ -6222,5 +6222,486 @@
       ],
       "reason": "A TabsList with no TabsTab is an empty tablist."
     }
+  ],
+  "scopedParts": [
+    {
+      "part": [
+        "AccordionItem"
+      ],
+      "within": [
+        "Accordion"
+      ],
+      "rootClass": "a63-Accordion"
+    },
+    {
+      "part": [
+        "AccordionTrigger"
+      ],
+      "within": [
+        "Accordion"
+      ],
+      "rootClass": "a63-Accordion"
+    },
+    {
+      "part": [
+        "AccordionContent"
+      ],
+      "within": [
+        "Accordion"
+      ],
+      "rootClass": "a63-Accordion"
+    },
+    {
+      "part": [
+        "AlertDialogHeader"
+      ],
+      "within": [
+        "AlertDialogPopup",
+        "AlertDialogContent"
+      ],
+      "rootClass": "a63-AlertDialog-popup"
+    },
+    {
+      "part": [
+        "AlertDialogMedia"
+      ],
+      "within": [
+        "AlertDialogPopup",
+        "AlertDialogContent"
+      ],
+      "rootClass": "a63-AlertDialog-popup"
+    },
+    {
+      "part": [
+        "AlertDialogTitle"
+      ],
+      "within": [
+        "AlertDialogPopup",
+        "AlertDialogContent"
+      ],
+      "rootClass": "a63-AlertDialog-popup"
+    },
+    {
+      "part": [
+        "AlertDialogDescription"
+      ],
+      "within": [
+        "AlertDialogPopup",
+        "AlertDialogContent"
+      ],
+      "rootClass": "a63-AlertDialog-popup"
+    },
+    {
+      "part": [
+        "AlertDialogFooter"
+      ],
+      "within": [
+        "AlertDialogPopup",
+        "AlertDialogContent"
+      ],
+      "rootClass": "a63-AlertDialog-popup"
+    },
+    {
+      "part": [
+        "AlertIcon"
+      ],
+      "within": [
+        "Alert"
+      ],
+      "rootClass": "a63-Alert"
+    },
+    {
+      "part": [
+        "AlertTitle"
+      ],
+      "within": [
+        "Alert"
+      ],
+      "rootClass": "a63-Alert"
+    },
+    {
+      "part": [
+        "AlertDescription"
+      ],
+      "within": [
+        "Alert"
+      ],
+      "rootClass": "a63-Alert"
+    },
+    {
+      "part": [
+        "AvatarImage"
+      ],
+      "within": [
+        "Avatar"
+      ],
+      "rootClass": "a63-Avatar"
+    },
+    {
+      "part": [
+        "AvatarFallback"
+      ],
+      "within": [
+        "Avatar"
+      ],
+      "rootClass": "a63-Avatar"
+    },
+    {
+      "part": [
+        "AvatarBadge"
+      ],
+      "within": [
+        "Avatar"
+      ],
+      "rootClass": "a63-Avatar"
+    },
+    {
+      "part": [
+        "CardHeader"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardLabel"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardMedia"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardMediaOverlayScrim"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardMediaOverlayBottom"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardContent"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardTitle"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardDescription"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardTags"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardFooter"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardAction"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "CardCursorLabel"
+      ],
+      "within": [
+        "Card"
+      ],
+      "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "ChatStep"
+      ],
+      "within": [
+        "ChatSteps"
+      ],
+      "rootClass": "a63-ChatSteps"
+    },
+    {
+      "part": [
+        "CollapsibleTrigger"
+      ],
+      "within": [
+        "Collapsible"
+      ],
+      "rootClass": "a63-Collapsible"
+    },
+    {
+      "part": [
+        "CollapsibleContent"
+      ],
+      "within": [
+        "Collapsible"
+      ],
+      "rootClass": "a63-Collapsible"
+    },
+    {
+      "part": [
+        "DialogHeader"
+      ],
+      "within": [
+        "DialogPopup",
+        "DialogContent"
+      ],
+      "rootClass": "a63-Dialog-popup"
+    },
+    {
+      "part": [
+        "DialogTitle"
+      ],
+      "within": [
+        "DialogPopup",
+        "DialogContent"
+      ],
+      "rootClass": "a63-Dialog-popup"
+    },
+    {
+      "part": [
+        "DialogDescription"
+      ],
+      "within": [
+        "DialogPopup",
+        "DialogContent"
+      ],
+      "rootClass": "a63-Dialog-popup"
+    },
+    {
+      "part": [
+        "DialogPanel"
+      ],
+      "within": [
+        "DialogPopup",
+        "DialogContent"
+      ],
+      "rootClass": "a63-Dialog-popup"
+    },
+    {
+      "part": [
+        "DialogFooter"
+      ],
+      "within": [
+        "DialogPopup",
+        "DialogContent"
+      ],
+      "rootClass": "a63-Dialog-popup"
+    },
+    {
+      "part": [
+        "EmptyMedia"
+      ],
+      "within": [
+        "Empty"
+      ],
+      "rootClass": "a63-Empty"
+    },
+    {
+      "part": [
+        "EmptyTitle"
+      ],
+      "within": [
+        "Empty"
+      ],
+      "rootClass": "a63-Empty"
+    },
+    {
+      "part": [
+        "EmptyDescription"
+      ],
+      "within": [
+        "Empty"
+      ],
+      "rootClass": "a63-Empty"
+    },
+    {
+      "part": [
+        "EmptyErrorDetail"
+      ],
+      "within": [
+        "Empty"
+      ],
+      "rootClass": "a63-Empty"
+    },
+    {
+      "part": [
+        "ItemMedia"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ItemContent"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ItemTitle"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ItemMeta"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ItemDescription"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ItemActions"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ItemHeader"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ItemFooter"
+      ],
+      "within": [
+        "Item"
+      ],
+      "rootClass": "a63-Item"
+    },
+    {
+      "part": [
+        "ProgressLabel"
+      ],
+      "within": [
+        "Progress"
+      ],
+      "rootClass": "a63-Progress"
+    },
+    {
+      "part": [
+        "ProgressTrack"
+      ],
+      "within": [
+        "Progress"
+      ],
+      "rootClass": "a63-Progress"
+    },
+    {
+      "part": [
+        "ProgressIndicator"
+      ],
+      "within": [
+        "Progress"
+      ],
+      "rootClass": "a63-Progress"
+    },
+    {
+      "part": [
+        "ProgressValue"
+      ],
+      "within": [
+        "Progress"
+      ],
+      "rootClass": "a63-Progress"
+    },
+    {
+      "part": [
+        "TabsTab",
+        "TabsTrigger"
+      ],
+      "within": [
+        "TabsList"
+      ],
+      "rootClass": "a63-Tabs-list"
+    },
+    {
+      "part": [
+        "ToggleGroupSeparator"
+      ],
+      "within": [
+        "ToggleGroup"
+      ],
+      "rootClass": "a63-ToggleGroup"
+    }
   ]
 }

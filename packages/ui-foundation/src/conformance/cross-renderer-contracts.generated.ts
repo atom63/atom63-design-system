@@ -103,7 +103,8 @@ export const crossRendererContracts = [
     },
     "platformAdaptations": {
       "react": [
-        "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."
+        "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls.",
+        "With a container, the root traps focus and covers only that element, leaving the page scrolling and in reach, so the popup does not claim aria-modal."
       ]
     }
   },
