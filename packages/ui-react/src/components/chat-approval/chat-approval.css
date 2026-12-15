@@ -84,9 +84,11 @@
   gap: var(--a63-space-2);
 }
 
+/* Inline, so the focus ring it takes after a keyboard answer hugs the words. */
 .a63-ChatApproval-result {
-  display: flex;
+  display: inline-flex;
   align-items: flex-start;
+  max-inline-size: 100%;
   gap: var(--a63-space-2);
   margin: 0;
   color: var(--a63-text-secondary);
