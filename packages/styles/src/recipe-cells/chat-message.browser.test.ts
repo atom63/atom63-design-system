@@ -19,19 +19,20 @@ function draw(id: string): Promise<Drawn> {
   root.dataset.appearance = appearance
   root.dataset.state = state
   const body = part('body')
+  const attachments = part('attachments')
   const content = part('content')
   content.textContent = 'Here is the summary you asked for.'
   const error = part('error')
   error.textContent = 'The reply stopped early.'
   const actions = part('actions')
-  body.append(content, error, actions)
+  body.append(attachments, content, error, actions)
   root.append(body)
   // The probe reads the root's slots from a child, where they are inherited.
   const probe = document.createElement('i')
   actions.append(probe)
   host.replaceChildren(root)
   return Promise.resolve({
-    elements: { root, body, content, error, actions },
+    elements: { root, body, attachments, content, error, actions },
     probes: { root: probe },
   })
 }
