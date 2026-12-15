@@ -93,7 +93,9 @@ function hiddenOnSelection(): string[] {
       // `forced-color-adjust` inherits, so text anywhere inside sits on the backplate.
       return Boolean(element.textContent?.trim())
     })
-    .map(element => `"${label(element)}" (${element.className}) hides its text behind the backplate`)
+    .map(
+      element => `"${label(element)}" (${element.className}) hides its text behind the backplate`
+    )
 }
 
 function label(element: Element) {
