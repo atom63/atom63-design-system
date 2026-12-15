@@ -73,3 +73,25 @@ describe('MediaLightbox thumbnail strip below the sm breakpoint', () => {
     expect(screen.getAllByRole('tab')).toHaveLength(2)
   })
 })
+
+describe('MediaLightbox thumbnail strip focus ring', () => {
+  it('pads the scrolling strip so the active ring and focus outline are not clipped', () => {
+    setInnerWidth(1024)
+
+    render(
+      <MediaLightbox
+        index={0}
+        items={items}
+        onIndexChange={vi.fn()}
+        onOpenChange={vi.fn()}
+        open
+        thumbnails
+      />
+    )
+
+    // The strip scrolls (overflow-x: auto), which clips paint outside its
+    // padding box: the 2px ring and outline need the room on every side.
+    const strip = document.querySelector('[data-slot="media-lightbox-thumbnails"]')
+    expect(strip).toHaveClass('overflow-x-auto', 'p-1', '-m-1')
+  })
+})
