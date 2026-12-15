@@ -2729,6 +2729,65 @@ export interface CrossRendererPlatformAdaptations {
 // @public (undocumented)
 export type CrossRendererSemanticTone = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
+// @public (undocumented)
+export interface DatePickerContract {
+    // (undocumented)
+    defaultMode: DatePickerMode;
+    // (undocumented)
+    defaultSize: DatePickerSize;
+    // (undocumented)
+    modes: readonly DatePickerMode[];
+    // (undocumented)
+    sizes: readonly DatePickerSize[];
+    // (undocumented)
+    slots: readonly DatePickerSlot[];
+    // (undocumented)
+    states: readonly DatePickerState[];
+    // (undocumented)
+    visualArchetypes: readonly DatePickerVisualArchetype[];
+}
+
+// @public (undocumented)
+export const datePickerContract: {
+    defaultSize: "md";
+    defaultMode: "single";
+    sizes: readonly ["sm", "md", "lg"];
+    modes: readonly ["single", "range"];
+    slots: readonly ["date-picker-trigger", "date-picker-value", "date-picker-icon", "date-picker-popup", "date-picker-calendar"];
+    states: readonly ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"];
+    visualArchetypes: readonly ["field", "trigger", "overlay"];
+};
+
+// @public (undocumented)
+export type DatePickerMode = (typeof datePickerModes)[number];
+
+// @public (undocumented)
+export const datePickerModes: readonly ["single", "range"];
+
+// @public (undocumented)
+export type DatePickerSize = (typeof datePickerSizes)[number];
+
+// @public (undocumented)
+export const datePickerSizes: readonly ["sm", "md", "lg"];
+
+// @public (undocumented)
+export type DatePickerSlot = (typeof datePickerSlots)[number];
+
+// @public (undocumented)
+export const datePickerSlots: readonly ["date-picker-trigger", "date-picker-value", "date-picker-icon", "date-picker-popup", "date-picker-calendar"];
+
+// @public (undocumented)
+export type DatePickerState = (typeof datePickerStates)[number];
+
+// @public (undocumented)
+export const datePickerStates: readonly ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"];
+
+// @public (undocumented)
+export type DatePickerVisualArchetype = (typeof datePickerVisualArchetypes)[number];
+
+// @public (undocumented)
+export const datePickerVisualArchetypes: readonly ["field", "trigger", "overlay"];
+
 // @public
 export const defaultThemeId = "modern";
 
@@ -7138,7 +7197,7 @@ export const visualArchetypes: {
         readonly id: "field";
         readonly label: "Field controls";
         readonly description: "Editable or field-like data-entry surfaces.";
-        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone"];
+        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone", "DatePicker"];
         readonly contracts: readonly ["control", "field", "trigger"];
     };
     readonly range: {

@@ -1,0 +1,12 @@
+/*
+ * DatePicker recipe — the FIELD archetype with an OVERLAY plate. The field is
+ * Select's trigger (`.a63-Select-trigger`, its value, placeholder and icon) and the
+ * plate is Popover's (date-picker.tsx); this file holds only the delta: the plate
+ * hugs the calendar instead of taking Popover's reading width, and still never
+ * runs past the room beside the field.
+ */
+
+.a63-DatePicker-popup {
+  width: max-content;
+  max-width: var(--available-width);
+}

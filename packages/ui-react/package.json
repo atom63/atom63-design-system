@@ -78,6 +78,7 @@
     "./recipes/chat-steps.css": "./src/components/chat-steps/chat-steps.css",
     "./recipes/chat-suggestions.css": "./src/components/chat-suggestions/chat-suggestions.css",
     "./recipes/chat-typing-indicator.css": "./src/components/chat-typing-indicator/chat-typing-indicator.css",
+    "./recipes/date-picker.css": "./src/components/date-picker/date-picker.css",
     "./recipes/file-dropzone.css": "./src/components/file-dropzone/file-dropzone.css",
     "./recipes/layered-scene.css": "./src/components/layered-scene/layered-scene.css",
     "./recipes/media-lightbox.css": "./src/media/media-lightbox/media-lightbox.css",

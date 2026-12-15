@@ -3485,6 +3485,8 @@ export interface UILabels {
     nextPageShort: string;
     nextSlide: string;
     pagination: string;
+    pickDate: string;
+    pickDates: string;
     previousPage: string;
     previousPageShort: string;
     previousSlide: string;

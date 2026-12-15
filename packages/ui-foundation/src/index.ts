@@ -651,6 +651,22 @@ export type {
   EmptyVisualArchetype,
 } from './components/empty'
 export {
+  datePickerContract,
+  datePickerModes,
+  datePickerSizes,
+  datePickerSlots,
+  datePickerStates,
+  datePickerVisualArchetypes,
+} from './components/date-picker/date-picker-contract'
+export type {
+  DatePickerContract,
+  DatePickerMode,
+  DatePickerSize,
+  DatePickerSlot,
+  DatePickerState,
+  DatePickerVisualArchetype,
+} from './components/date-picker/date-picker-contract'
+export {
   feedbackStateContract,
   feedbackStateKinds,
   feedbackStateSizes,

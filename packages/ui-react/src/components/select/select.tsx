@@ -64,6 +64,17 @@ function openAtEdge(trigger: HTMLElement, edge: 'Home' | 'End'): void {
   requestAnimationFrame(moveToEdge)
 }
 
+/**
+ * The classes of Select's trigger recipe, for a field drawn as this trigger that is not a Select
+ * (DatePicker). Module scope keeps them out of the part-placement lint data, which reads the class
+ * names inside each component's body.
+ */
+export const selectTriggerRecipe = {
+  icon: 'a63-Select-icon',
+  trigger: 'a63-Select-trigger',
+  value: 'a63-Select-value',
+} as const
+
 export function SelectTrigger({
   'aria-invalid': ariaInvalid,
   children,

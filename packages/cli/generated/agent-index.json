@@ -213,6 +213,12 @@
      "copyButtonVariants",
      "copyButtonVisualArchetypes",
      "crossRendererContracts",
+     "datePickerContract",
+     "datePickerModes",
+     "datePickerSizes",
+     "datePickerSlots",
+     "datePickerStates",
+     "datePickerVisualArchetypes",
      "defaultThemeId",
      "defaultUIEnvironment",
      "densities",
@@ -1123,7 +1129,8 @@
     "module": "@atom63/ui-react/calendar",
     "docs": "component-overview",
     "values": [
-     "Calendar"
+     "Calendar",
+     "DatePicker"
     ],
     "sections": {}
    },
@@ -2801,6 +2808,117 @@
    "usage": "Associate every checkbox with a persistent label and explain indeterminate state in context.",
    "usageExports": [
     "Checkbox"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Editable or field-like data-entry surfaces.",
+      "id": "field",
+      "label": "Field controls"
+     },
+     {
+      "description": "Controls whose primary job is to open another surface.",
+      "id": "trigger",
+      "label": "Triggers"
+     },
+     {
+      "description": "Floating material above the page or current surface.",
+      "id": "overlay",
+      "label": "Overlay surfaces"
+     }
+    ],
+    "axes": [
+     {
+      "name": "sizes",
+      "values": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "default": "md"
+     },
+     {
+      "name": "modes",
+      "values": [
+       "single",
+       "range"
+      ],
+      "default": "single"
+     }
+    ],
+    "exportName": "datePickerContract",
+    "requiredParts": [],
+    "slots": [
+     "date-picker-trigger",
+     "date-picker-value",
+     "date-picker-icon",
+     "date-picker-popup",
+     "date-picker-calendar"
+    ],
+    "source": "packages/ui-foundation/contracts/components/date-picker.json",
+    "states": [
+     "closed",
+     "placeholder",
+     "open",
+     "hover",
+     "focus-visible",
+     "disabled",
+     "invalid"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "DatePickerProps",
+     "DatePickerRangeProps",
+     "DatePickerSingleProps"
+    ],
+    "values": [
+     "DatePicker"
+    ]
+   },
+   "group": {
+    "id": "forms-and-selection",
+    "title": "Forms and selection"
+   },
+   "guidance": [
+    "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+    "Pair controls with persistent labels and explain errors beside the affected field.",
+    "Validate focus visibility, disabled state, invalid state, and touch input together."
+   ],
+   "importPath": "@atom63/ui-react/calendar",
+   "label": "Date Picker",
+   "markdown": "# Date Picker\n\nDate Picker shows a chosen date, or a range, in a field that opens a calendar.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { DatePicker } from '@atom63/ui-react/calendar'\n```\n\n## API surface\n\n**Values:** `DatePicker`\n\n**Types:** `DatePickerProps`, `DatePickerRangeProps`, `DatePickerSingleProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/date-picker.json` (`datePickerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n| `modes` | `single`, `range` | `single` |\n\n**Slots:** `date-picker-trigger`, `date-picker-value`, `date-picker-icon`, `date-picker-popup`, `date-picker-calendar`\n\n**States:** `closed`, `placeholder`, `open`, `hover`, `focus-visible`, `disabled`, `invalid`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.; Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.\n\n## Related components\n\n- [Calendar](/components/calendar)\n- [Select](/components/select)\n- [Popover](/components/popover)\n",
+   "related": [
+    "calendar",
+    "select",
+    "popover"
+   ],
+   "route": "/components/date-picker",
+   "slug": "date-picker",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/date-picker/date-picker.stories.tsx",
+    "names": [
+     "Open",
+     "Range",
+     "Placeholder",
+     "Disabled",
+     "Invalid",
+     "Locales",
+     "Sizes",
+     "Themes",
+     "ContractMetadata"
+    ],
+    "source": "import {\n  datePickerContract,\n  type DatePickerMode,\n  datePickerModes,\n  type DatePickerSize,\n  datePickerSizes,\n  themes,\n} from '@atom63/ui-foundation'\nimport { Label, UIProvider } from '@atom63/ui-react'\nimport { DatePicker } from '@atom63/ui-react/calendar'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst meta = {\n  title: 'UI React/Date Picker',\n  component: DatePicker,\n  decorators: [\n    Story => (\n      <div style={{ padding: 'clamp(12px, 6vw, 32px)', width: 'min(320px, calc(100vw - 24px))' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof DatePicker>\n\nexport default meta\ntype Story = StoryObj\n\n// Fixed dates and locale, so the visual baselines do not move with the clock.\nconst dec15 = new Date(2026, 11, 15)\nconst field = { display: 'grid', gap: 'var(--a63-spacing-item)' } as const\nconst label = { color: 'var(--a63-text-primary)' } as const\n\n/** One date, or a range. The field is Select's trigger; the plate is Popover's. */\nexport const Playground: StoryObj<Meta<{ mode?: DatePickerMode; size?: DatePickerSize }>> = {\n  argTypes: {\n    mode: { control: 'inline-radio', options: datePickerModes },\n    size: { control: 'inline-radio', options: datePickerSizes },\n  },\n  args: { mode: datePickerContract.defaultMode, size: datePickerContract.defaultSize },\n  render: ({ mode, size }) => (\n    <div style={field}>\n      <Label htmlFor=\"date-picker-due\" style={label}>\n        {mode === 'range' ? 'Trip' : 'Due date'}\n      </Label>\n      {mode === 'range' ? (\n        <DatePicker\n          defaultValue={{ from: new Date(2026, 11, 3), to: new Date(2026, 11, 9) }}\n          id=\"date-picker-due\"\n          locale=\"en-US\"\n          mode=\"range\"\n          size={size}\n        />\n      ) : (\n        <DatePicker defaultValue={dec15} id=\"date-picker-due\" locale=\"en-US\" size={size} />\n      )}\n    </div>\n  ),\n}\n\n/** Open on load, so the visual and axe runs capture the plate and the selected day. */\nexport const Open: Story = {\n  render: () => (\n    <DatePicker aria-label=\"Due date\" defaultOpen defaultValue={dec15} locale=\"en-US\" />\n  ),\n}\n\n/** `mode=\"range\"`: the first day starts the range, the second ends it and closes. */\nexport const Range: Story = {\n  render: () => (\n    <DatePicker\n      aria-label=\"Trip\"\n      defaultOpen\n      defaultValue={{ from: new Date(2026, 11, 3), to: new Date(2026, 11, 9) }}\n      locale=\"en-US\"\n      mode=\"range\"\n    />\n  ),\n}\n\nexport const Placeholder: Story = {\n  render: () => <DatePicker aria-label=\"Start date\" />,\n}\n\nexport const Disabled: Story = {\n  render: () => <DatePicker aria-label=\"Due date\" defaultValue={dec15} disabled locale=\"en-US\" />,\n}\n\n/** `invalid` (or `aria-invalid`, which FormControl sets) draws the danger edge. */\nexport const Invalid: Story = {\n  render: () => <DatePicker aria-label=\"Due date\" invalid />,\n}\n\n/** The written date follows `locale`. */\nexport const Locales: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      {['en-US', 'en-GB', 'de-DE', 'zh-CN', 'ja-JP'].map(locale => (\n        <DatePicker\n          aria-label={`Due date, ${locale}`}\n          defaultValue={dec15}\n          key={locale}\n          locale={locale}\n        />\n      ))}\n    </div>\n  ),\n}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      {datePickerSizes.map(size => (\n        <DatePicker\n          aria-label={`Due date, ${size}`}\n          defaultValue={dec15}\n          key={size}\n          locale=\"en-US\"\n          size={size}\n        />\n      ))}\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--radius-lg)',\n                color: 'var(--a63-text-primary)',\n                display: 'grid',\n                gap: 'var(--a63-spacing-item)',\n                padding: 'var(--a63-spacing-inset)',\n              }}\n            >\n              <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>\n                {theme} / {mode}\n              </span>\n              <DatePicker\n                aria-label={`Due date, ${theme} ${mode}`}\n                defaultValue={dec15}\n                locale=\"en-US\"\n              />\n              <DatePicker aria-label={`Start date, ${theme} ${mode}`} />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(datePickerContract, null, 2)}\n    </pre>\n  ),\n}\n"
+   },
+   "summary": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
+   "usage": "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+   "usageExports": [
+    "DatePicker"
    ]
   },
   {

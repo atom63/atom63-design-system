@@ -69,6 +69,7 @@ export const visualArchetypes = {
       'NumberField',
       'PropertyRow',
       'FileDropzone',
+      'DatePicker',
     ],
     contracts: ['control', 'field', 'trigger'],
   },

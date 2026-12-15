@@ -1,0 +1,128 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+
+import { DatePicker } from './date-picker'
+
+// Base UI waits for animations before it unmounts a popup; jsdom has no Web Animations API.
+Element.prototype.getAnimations ??= () => []
+
+const dec15 = new Date(2026, 11, 15)
+const day = (name: RegExp) => screen.getByRole('button', { name })
+
+describe('DatePicker', () => {
+  it('opens on the chosen month with the day selected', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker aria-label="Due" defaultValue={dec15} locale="en-US" />)
+    await user.click(screen.getByRole('button', { name: /^Due/ }))
+    expect(screen.getByRole('grid', { name: 'December 2026' })).toBeInTheDocument()
+    expect(day(/December 15, 2026/)).toHaveAccessibleName(/selected/)
+    // Focus lands on the chosen day, ready for the arrow keys.
+    expect(day(/December 15, 2026/)).toHaveFocus()
+    expect(document.querySelector('[data-slot="date-picker-calendar"]')).not.toBeNull()
+  })
+
+  it('sets the date, closes and returns focus', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(
+      <DatePicker
+        aria-label="Due"
+        defaultValue={dec15}
+        locale="en-US"
+        onValueChange={onValueChange}
+      />
+    )
+    const field = screen.getByRole('button', { name: /^Due/ })
+    await user.click(field)
+    await user.click(day(/December 18, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith(new Date(2026, 11, 18))
+    expect(screen.queryByRole('grid')).toBeNull()
+    expect(field).toHaveTextContent('Dec 18, 2026')
+    expect(field).toHaveFocus()
+  })
+
+  it('picks a range and closes after its second end', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(
+      <DatePicker
+        aria-label="Trip"
+        defaultValue={{ from: dec15, to: undefined }}
+        locale="en-US"
+        mode="range"
+        onValueChange={onValueChange}
+      />
+    )
+    await user.click(screen.getByRole('button', { name: /^Trip/ }))
+    await user.click(day(/December 3, 2026/))
+    expect(screen.getByRole('grid')).toBeInTheDocument()
+    await user.click(day(/December 9, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith({
+      from: new Date(2026, 11, 3),
+      to: new Date(2026, 11, 9),
+    })
+    expect(screen.queryByRole('grid')).toBeNull()
+    expect(screen.getByRole('button', { name: /^Trip/ })).toHaveTextContent('Dec 3 – 9, 2026')
+  })
+
+  it('writes the date in the locale, or the placeholder', () => {
+    const { rerender } = render(
+      <DatePicker aria-label="Due" defaultValue={dec15} key="a" locale="zh-CN" />
+    )
+    expect(screen.getByRole('button', { name: /^Due/ })).toHaveTextContent('2026年12月15日')
+    rerender(<DatePicker aria-label="Due" key="b" placeholder="Pick a due date" />)
+    const value = document.querySelector('[data-slot="date-picker-value"]')
+    expect(value).toHaveTextContent('Pick a due date')
+    expect(value).toHaveAttribute('data-placeholder')
+  })
+
+  it('closes on Escape and keeps the date', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(
+      <DatePicker
+        aria-label="Due"
+        defaultValue={dec15}
+        locale="en-US"
+        onValueChange={onValueChange}
+      />
+    )
+    const field = screen.getByRole('button', { name: /^Due/ })
+    await user.click(field)
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('grid')).toBeNull()
+    expect(field).toHaveTextContent('Dec 15, 2026')
+    expect(onValueChange).not.toHaveBeenCalled()
+  })
+
+  it('does not open while disabled', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker aria-label="Due" disabled />)
+    const field = screen.getByRole('button', { name: /^Due/ })
+    expect(field).toBeDisabled()
+    await user.click(field)
+    expect(screen.queryByRole('grid')).toBeNull()
+  })
+
+  it('marks an invalid field for assistive technology', () => {
+    render(<DatePicker aria-label="Due" invalid />)
+    const field = screen.getByRole('button', { name: /^Due/ })
+    expect(field).toHaveAttribute('aria-invalid', 'true')
+    expect(field).toHaveAttribute('data-invalid')
+  })
+
+  it('names the field with its label and date', () => {
+    render(
+      <>
+        <DatePicker aria-label="Due" defaultValue={dec15} locale="en-US" name="due" />
+        <DatePicker aria-label="Start" />
+      </>
+    )
+    const field = screen.getByRole('button', { name: 'Due, Dec 15, 2026' })
+    expect(field).toHaveAttribute('aria-haspopup', 'dialog')
+    expect(field).toHaveAttribute('data-slot', 'date-picker-trigger')
+    expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument()
+    expect(document.querySelector('input[name="due"]')).toHaveValue('2026-12-15')
+  })
+})

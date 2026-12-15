@@ -1535,6 +1535,25 @@
       "tokenSlots": [],
       "visualArchetypes": ["action"]
     },
+    "date-picker": {
+      "source": "packages/ui-foundation/contracts/components/date-picker.json",
+      "exportName": "datePickerContract",
+      "maturity": "preview",
+      "axes": [
+        { "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "modes", "values": ["single", "range"], "default": "single" }
+      ],
+      "slots": [
+        "date-picker-trigger",
+        "date-picker-value",
+        "date-picker-icon",
+        "date-picker-popup",
+        "date-picker-calendar"
+      ],
+      "states": ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"],
+      "tokenSlots": [],
+      "visualArchetypes": ["field", "trigger", "overlay"]
+    },
     "destination-link": {
       "source": "packages/ui-foundation/contracts/components/destination-link.json",
       "exportName": "destinationLinkContract",
