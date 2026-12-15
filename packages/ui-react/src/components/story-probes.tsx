@@ -16,6 +16,8 @@
  *                      themes and the endpoints, each cell a portal container so
  *                      the open popup renders inside its own provider.
  */
+'use client'
+
 import { themes } from '@atom63/ui-foundation'
 import {
   type ComponentProps,
