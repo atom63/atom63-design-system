@@ -528,6 +528,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Wrap the thread in MessageList (a named log region). Pass direction (incoming or outgoing), position in the run of one sender (single, first, middle, last), time and, for your own messages, status. Use MessageEvent for calls and dates, Avatar ring for stories, and ChatMessage instead for an AI assistant.',
     usageExports: ['Message', 'MessageList', 'MessageEvent'],
   },
+  meter: {
+    relatedSlugs: ['progress', 'slider', 'stat'],
+    summary:
+      'Meter shows a measured amount within a known range, such as storage used or a quota, as a filled track.',
+    usage:
+      'Use Meter for a quantity that sits at a level, not one that advances to done; give it a label and let the value text say the amount in the unit people read.',
+    usageExports: ['Meter', 'MeterLabel', 'MeterValue', 'MeterTrack', 'MeterIndicator'],
+  },
   'navigation-menu': {
     relatedSlugs: ['menubar', 'breadcrumb', 'dropdown-menu'],
     summary: 'Navigation Menu composes site links with optional positioned navigation panels.',
@@ -846,6 +854,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage: 'Choose single or multiple selection deliberately and label icon-only items.',
     usageExports: ['ToggleGroup', 'ToggleGroupItem', 'ToggleGroupSeparator'],
   },
+  toolbar: {
+    relatedSlugs: ['button', 'button-group', 'toggle-group'],
+    summary:
+      'Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.',
+    usage:
+      "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.",
+    usageExports: ['Toolbar', 'ToolbarGroup', 'ToolbarButton', 'ToolbarSeparator'],
+  },
   tooltip: {
     relatedSlugs: ['popover', 'hover-card', 'kbd'],
     summary: 'Tooltip supplies brief supplementary text for a hover- or focusable trigger.',
@@ -895,9 +911,11 @@ const storyExportOverrides: Record<string, string> = {
   command: 'Inline',
   'destination-link': 'Internal',
   'load-more-trigger': 'States',
+  meter: 'Levels',
   progress: 'WithLabelAndValue',
   resizable: 'Horizontal',
   sidebar: 'DocsPreview',
+  toolbar: 'WithMainAction',
   skeleton: 'CardPlaceholder',
 }
 
@@ -937,7 +955,13 @@ export const componentCatalogGroups = [
   {
     description: 'Actions and links that perform work or move to a destination.',
     id: 'actions',
-    items: components('actions', ['button', 'button-group', 'copy-button', 'destination-link']),
+    items: components('actions', [
+      'button',
+      'button-group',
+      'copy-button',
+      'destination-link',
+      'toolbar',
+    ]),
     title: 'Actions',
   },
   {
@@ -1054,6 +1078,7 @@ export const componentCatalogGroups = [
       'kbd',
       'load-more-trigger',
       'marquee',
+      'meter',
       'progress',
       'progressive-blur',
       'resizable',

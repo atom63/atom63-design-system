@@ -4242,6 +4242,65 @@ export type MessageVisualArchetype = (typeof messageVisualArchetypes)[number];
 export const messageVisualArchetypes: readonly ["surface"];
 
 // @public (undocumented)
+export interface MeterContract {
+    // (undocumented)
+    defaultTone: MeterTone;
+    // (undocumented)
+    defaultValueTone: MeterValueTone;
+    // (undocumented)
+    slots: readonly MeterSlot[];
+    // (undocumented)
+    states: readonly MeterState[];
+    // (undocumented)
+    tones: readonly MeterTone[];
+    // (undocumented)
+    valueTones: readonly MeterValueTone[];
+    // (undocumented)
+    visualArchetypes: readonly MeterVisualArchetype[];
+}
+
+// @public (undocumented)
+export const meterContract: {
+    slots: readonly ["meter", "meter-label", "meter-track", "meter-indicator", "meter-value"];
+    defaultTone: "neutral";
+    defaultValueTone: "neutral";
+    states: readonly ["measured"];
+    visualArchetypes: readonly ["range"];
+    tones: readonly ["accent", "neutral"];
+    valueTones: readonly ["neutral", "muted"];
+};
+
+// @public (undocumented)
+export type MeterSlot = (typeof meterSlots)[number];
+
+// @public (undocumented)
+export const meterSlots: readonly ["meter", "meter-label", "meter-track", "meter-indicator", "meter-value"];
+
+// @public (undocumented)
+export type MeterState = (typeof meterStates)[number];
+
+// @public (undocumented)
+export const meterStates: readonly ["measured"];
+
+// @public (undocumented)
+export type MeterTone = (typeof meterTones)[number];
+
+// @public (undocumented)
+export const meterTones: readonly ["accent", "neutral"];
+
+// @public (undocumented)
+export type MeterValueTone = (typeof meterValueTones)[number];
+
+// @public (undocumented)
+export const meterValueTones: readonly ["neutral", "muted"];
+
+// @public (undocumented)
+export type MeterVisualArchetype = (typeof meterVisualArchetypes)[number];
+
+// @public (undocumented)
+export const meterVisualArchetypes: readonly ["range"];
+
+// @public (undocumented)
 export type Mode = (typeof modes)[number];
 
 // @public (undocumented)
@@ -7000,6 +7059,53 @@ export const toggleVisualArchetypes: readonly ["toggle"];
 export type TokenStatus = 'built' | 'partial' | 'planned';
 
 // @public (undocumented)
+export interface ToolbarContract {
+    // (undocumented)
+    defaultOrientation: ToolbarOrientation;
+    // (undocumented)
+    orientations: readonly ToolbarOrientation[];
+    // (undocumented)
+    slots: readonly ToolbarSlot[];
+    // (undocumented)
+    states: readonly ToolbarState[];
+    // (undocumented)
+    visualArchetypes: readonly ToolbarVisualArchetype[];
+}
+
+// @public (undocumented)
+export const toolbarContract: {
+    defaultOrientation: "horizontal";
+    orientations: readonly ["horizontal", "vertical"];
+    slots: readonly ["toolbar", "toolbar-group", "toolbar-separator"];
+    states: readonly ["rest", "focus-visible", "disabled"];
+    visualArchetypes: readonly ["action"];
+};
+
+// @public (undocumented)
+export type ToolbarOrientation = (typeof toolbarOrientations)[number];
+
+// @public (undocumented)
+export const toolbarOrientations: readonly ["horizontal", "vertical"];
+
+// @public (undocumented)
+export type ToolbarSlot = (typeof toolbarSlots)[number];
+
+// @public (undocumented)
+export const toolbarSlots: readonly ["toolbar", "toolbar-group", "toolbar-separator"];
+
+// @public (undocumented)
+export type ToolbarState = (typeof toolbarStates)[number];
+
+// @public (undocumented)
+export const toolbarStates: readonly ["rest", "focus-visible", "disabled"];
+
+// @public (undocumented)
+export type ToolbarVisualArchetype = (typeof toolbarVisualArchetypes)[number];
+
+// @public (undocumented)
+export const toolbarVisualArchetypes: readonly ["action"];
+
+// @public (undocumented)
 export type TooltipAlignment = (typeof tooltipAlignments)[number];
 
 // @public (undocumented)
@@ -7117,7 +7223,7 @@ export const visualArchetypes: {
         readonly id: "action";
         readonly label: "Action controls";
         readonly description: "Momentary controls that perform an action now.";
-        readonly components: readonly ["Button", "IconButton", "CopyButton", "DestinationLink", "DialogClose", "DrawerClose", "SplitButton", "ButtonGroup", "ChatSuggestions"];
+        readonly components: readonly ["Button", "IconButton", "CopyButton", "DestinationLink", "DialogClose", "DrawerClose", "SplitButton", "ButtonGroup", "ChatSuggestions", "Toolbar"];
         readonly contracts: readonly ["control", "action"];
     };
     readonly toggle: {
@@ -7145,7 +7251,7 @@ export const visualArchetypes: {
         readonly id: "range";
         readonly label: "Range and track controls";
         readonly description: "Controls or indicators that represent a value along a rail.";
-        readonly components: readonly ["Slider", "Progress", "Scrollbar"];
+        readonly components: readonly ["Slider", "Progress", "Scrollbar", "Meter"];
         readonly contracts: readonly ["control", "track"];
     };
     readonly segment: {

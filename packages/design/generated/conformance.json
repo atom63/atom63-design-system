@@ -1759,6 +1759,38 @@
         }
       }
     },
+    "meter": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "progress",
+          "check": "packages/styles/src/recipe-cells/progress.browser.test.ts › Progress golden cells match Chromium"
+        },
+        "outcomes": {
+          "label-names-quantity": "tested",
+          "value-fills-its-share": "tested",
+          "exposes-meter-role-and-value": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "passed",
+          "composes": "progress",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "3979e88",
+          "values": 1550
+        },
+        "outcomes": {
+          "label-names-quantity": "untested",
+          "value-fills-its-share": "untested",
+          "exposes-meter-role-and-value": "untested"
+        }
+      }
+    },
     "navigation-menu": {
       "react": {
         "role": "product",
@@ -2946,6 +2978,40 @@
           "disabled-options-cannot-change-selection": "untested",
           "exposes-selection": "untested",
           "exposes-disabled-state": "untested"
+        }
+      }
+    },
+    "toolbar": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "button",
+          "check": "packages/styles/src/recipe-cells/button.browser.test.ts › Button golden cells match Chromium"
+        },
+        "outcomes": {
+          "one-tab-stop": "tested",
+          "arrow-keys-move-focus": "tested",
+          "exposes-toolbar-role-and-orientation": "tested",
+          "disabled-toolbar-disables-controls": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "passed",
+          "composes": "button",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "3979e88",
+          "values": 31140
+        },
+        "outcomes": {
+          "one-tab-stop": "untested",
+          "arrow-keys-move-focus": "untested",
+          "exposes-toolbar-role-and-orientation": "untested",
+          "disabled-toolbar-disables-controls": "untested"
         }
       }
     },

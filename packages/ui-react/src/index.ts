@@ -479,6 +479,15 @@ export type { MenubarCheckboxItemProps, MenubarRadioItemProps } from './componen
 export { Message, MessageEvent, MessageList } from './components/message'
 export type { MessageEventProps, MessageListProps, MessageProps } from './components/message'
 export {
+  Meter,
+  MeterIndicator,
+  MeterLabel,
+  MeterPrimitive,
+  MeterTrack,
+  MeterValue,
+} from './components/meter'
+export type { MeterProps, MeterValueProps } from './components/meter'
+export {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuIndicator,
@@ -711,6 +720,14 @@ export type {
   ToggleGroupProps,
   ToggleGroupSeparatorProps,
 } from './components/toggle-group'
+export {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarPrimitive,
+  ToolbarSeparator,
+} from './components/toolbar'
+export type { ToolbarButtonProps, ToolbarProps } from './components/toolbar'
 export {
   Tooltip,
   TooltipContent,

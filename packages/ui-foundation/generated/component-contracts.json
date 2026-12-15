@@ -2558,6 +2558,34 @@
         }
       }
     },
+    "meter": {
+      "source": "packages/ui-foundation/contracts/components/meter.json",
+      "exportName": "meterContract",
+      "maturity": "preview",
+      "axes": [
+        { "name": "tones", "values": ["accent", "neutral"], "default": "neutral" },
+        { "name": "valueTones", "values": ["neutral", "muted"], "default": "neutral" }
+      ],
+      "slots": ["meter", "meter-label", "meter-track", "meter-indicator", "meter-value"],
+      "states": ["measured"],
+      "tokenSlots": [],
+      "visualArchetypes": ["range"],
+      "intent": {
+        "description": "What a meter is, independent of any platform: the colour of its indicator.",
+        "axes": { "tone": ["accent", "neutral"] },
+        "platforms": {
+          "web": {
+            "props": {
+              "tone": {
+                "list": "tones",
+                "map": { "accent": { "tone": "accent" }, "neutral": { "tone": "neutral" } },
+                "extensions": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "navigation-menu": {
       "source": "packages/ui-foundation/contracts/components/navigation-menu.json",
       "exportName": "navigationMenuContract",
@@ -4078,6 +4106,18 @@
           ]
         }
       }
+    },
+    "toolbar": {
+      "source": "packages/ui-foundation/contracts/components/toolbar.json",
+      "exportName": "toolbarContract",
+      "maturity": "preview",
+      "axes": [
+        { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" }
+      ],
+      "slots": ["toolbar", "toolbar-group", "toolbar-separator"],
+      "states": ["rest", "focus-visible", "disabled"],
+      "tokenSlots": [],
+      "visualArchetypes": ["action"]
     },
     "tooltip": {
       "source": "packages/ui-foundation/contracts/components/tooltip.json",

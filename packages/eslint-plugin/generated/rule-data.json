@@ -6650,36 +6650,44 @@
     },
     {
       "part": [
+        "MeterLabel",
         "ProgressLabel"
       ],
       "within": [
+        "Meter",
         "Progress"
       ],
       "rootClass": "a63-Progress"
     },
     {
       "part": [
+        "MeterTrack",
         "ProgressTrack"
       ],
       "within": [
+        "Meter",
         "Progress"
       ],
       "rootClass": "a63-Progress"
     },
     {
       "part": [
+        "MeterIndicator",
         "ProgressIndicator"
       ],
       "within": [
+        "Meter",
         "Progress"
       ],
       "rootClass": "a63-Progress"
     },
     {
       "part": [
+        "MeterValue",
         "ProgressValue"
       ],
       "within": [
+        "Meter",
         "Progress"
       ],
       "rootClass": "a63-Progress"

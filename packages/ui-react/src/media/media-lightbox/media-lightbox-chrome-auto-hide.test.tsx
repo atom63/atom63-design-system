@@ -17,6 +17,20 @@ function dockElement(): HTMLElement {
   return dock as HTMLElement
 }
 
+function renderOpen(): void {
+  render(
+    <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
+  )
+}
+
+/** Runs the idle clock past the 2.5s hide delay and checks the dock hid. */
+function idleUntilHidden(): void {
+  act(() => {
+    vi.advanceTimersByTime(2500)
+  })
+  expect(isHidden(dockElement())).toBe(true)
+}
+
 function isHidden(element: HTMLElement): boolean {
   return element.className.includes('pointer-events-none')
 }
@@ -27,9 +41,7 @@ afterEach(() => {
 
 describe('MediaLightbox chrome auto-hide', () => {
   it('is visible on open', () => {
-    render(
-      <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
-    )
+    renderOpen()
 
     expect(isHidden(dockElement())).toBe(false)
   })
@@ -41,16 +53,11 @@ describe('MediaLightbox chrome auto-hide', () => {
     // all (it did not, back when opening focused `Close` and any focus held
     // the chrome up forever), and the reason it is safe to.
     vi.useFakeTimers()
-    render(
-      <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
-    )
+    renderOpen()
     const dialog = screen.getByRole('dialog')
     expect(document.activeElement).toBe(dialog)
 
-    act(() => {
-      vi.advanceTimersByTime(2500)
-    })
-    expect(isHidden(dockElement())).toBe(true)
+    idleUntilHidden()
     // The thing that just faded is not the thing holding focus.
     expect(document.activeElement).not.toBe(
       screen.getByRole('button', { name: 'Close media viewer' })
@@ -68,13 +75,8 @@ describe('MediaLightbox chrome auto-hide', () => {
 
   it('reveals again on pointermove after it has hidden', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
-    render(
-      <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
-    )
-    act(() => {
-      vi.advanceTimersByTime(2500)
-    })
-    expect(isHidden(dockElement())).toBe(true)
+    renderOpen()
+    idleUntilHidden()
 
     const dialog = screen.getByRole('dialog')
     act(() => {
@@ -85,13 +87,8 @@ describe('MediaLightbox chrome auto-hide', () => {
 
   it('reveals again on any keydown after it has hidden', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
-    render(
-      <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
-    )
-    act(() => {
-      vi.advanceTimersByTime(2500)
-    })
-    expect(isHidden(dockElement())).toBe(true)
+    renderOpen()
+    idleUntilHidden()
 
     const dialog = screen.getByRole('dialog')
     act(() => {
@@ -110,9 +107,7 @@ describe('MediaLightbox chrome auto-hide', () => {
     // page had. So the chrome pins up for as long as a keyboard user is
     // actually on a control, and only idles out once focus leaves.
     vi.useFakeTimers()
-    render(
-      <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
-    )
+    renderOpen()
     expect(document.activeElement).toBe(screen.getByRole('dialog'))
 
     const zoomIn = screen.getByRole('button', { name: /zoom into/i })
@@ -136,9 +131,7 @@ describe('MediaLightbox chrome auto-hide', () => {
 
   it('never hides while the pointer sits over the dock', () => {
     vi.useFakeTimers()
-    render(
-      <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
-    )
+    renderOpen()
 
     const dock = dockElement()
     act(() => {
@@ -159,9 +152,7 @@ describe('MediaLightbox chrome auto-hide', () => {
 
   it('never hides while a drag started in the dock is still in progress', () => {
     vi.useFakeTimers()
-    render(
-      <MediaLightbox index={0} items={items} onIndexChange={vi.fn()} onOpenChange={vi.fn()} open />
-    )
+    renderOpen()
 
     const dock = dockElement()
     act(() => {
