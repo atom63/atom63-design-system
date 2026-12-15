@@ -20,12 +20,16 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { cellIn } from '../../../packages/design/lib/recipe.mjs'
 import { loadTable } from '../src/sheets.mjs'
+import { loadComponentSpec } from '../src/spec-sheets.mjs'
 
 const TILE = /^([a-z-]+) · (.+?) · ([a-z]+\/[a-z]+\/(?:light|dark))(?: — .*)?$/
 const BOARD = /^a63-sheet\/([a-z-]+)\/([a-z]+\/[a-z]+\/(?:light|dark))$/
+const SPEC = /^([a-z-]+) · spec\/(intent|[a-z]+\/.+)$/
 
-/** Reads a tile or board name; undefined for anything else. */
+/** Reads a tile, board or spec row name; undefined for anything else. */
 export function parseTarget(name) {
+  const spec = SPEC.exec(name ?? '')
+  if (spec) return { component: spec[1], spec: spec[2] }
   const tile = TILE.exec(name ?? '')
   if (tile) return { component: tile[1], cell: tile[2], look: tile[3] }
   const board = BOARD.exec(name ?? '')
@@ -35,10 +39,10 @@ export function parseTarget(name) {
 
 /** The use_figma script that names each node by its nearest tile or board. */
 export function snippet(ids) {
-  return `const tile = ${TILE}, board = ${BOARD}, out = {}
+  return `const tile = ${TILE}, board = ${BOARD}, spec = ${SPEC}, out = {}
 for (const id of ${JSON.stringify(ids)}) {
   let node = await figma.getNodeByIdAsync(id)
-  while (node && node.type !== 'PAGE' && !tile.test(node.name) && !board.test(node.name)) node = node.parent
+  while (node && node.type !== 'PAGE' && !tile.test(node.name) && !board.test(node.name) && !spec.test(node.name)) node = node.parent
   out[id] = node && node.type !== 'PAGE' ? node.name : null
 }
 return out`
@@ -72,6 +76,35 @@ export function drafts({ comments }, names, { fileKey } = {}) {
         : undefined
     if (!target) {
       out.push({ kind: 'unmapped', id: c.id, text, node })
+      continue
+    }
+    if (target.spec) {
+      const pointer = target.spec.split('/')
+      const [section, ...rest] = pointer
+      const key = rest.join('/')
+      const spec = loadComponentSpec(target.component)
+      const entry =
+        section === 'intent'
+          ? spec.intent
+          : (spec[section]?.values?.[key] ?? spec[section]?.[key] ?? spec[section])
+      out.push({
+        kind: 'draft',
+        id: c.id,
+        title: `${target.component}: ${text.split('\n')[0].slice(0, 72)} (spec ${target.spec})`,
+        body: [
+          `Review feedback on the spec entry \`${target.spec}\`, from the Figma spec sheet${link ? ` ([node](${link}))` : ''}.`,
+          '',
+          ...thread.map(line => `> ${line.replace(/\n/g, '\n> ')}`),
+          '',
+          `Source: \`packages/design/components/${target.component}/component.json\`, \`/${pointer.join('/')}\`.`,
+          '',
+          'The entry now:',
+          '',
+          '```json',
+          JSON.stringify(entry, null, 2),
+          '```',
+        ].join('\n'),
+      })
       continue
     }
     let values

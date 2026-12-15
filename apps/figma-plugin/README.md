@@ -110,10 +110,13 @@ pnpm --filter @atom63/figma-plugin build:sheets [component…]   # dist/sheets/<
 pnpm --filter @atom63/figma-plugin feedback comments.json names.json --file <fileKey>
 ```
 
-- `src/sheets.mjs` turns each cell into a box tree through a small drawer per component (36 so
-  far: the controls, the overlays Dialog, Alert Dialog, Dropdown Menu and Toaster, the fields
-  Input, Textarea and Search Field, and the collections Card, Item, Avatar, Calendar, Carousel
-  and Toggle Group). Search Field has no recipe of its own: it composes Input and is drawn from
+- `src/sheets.mjs` turns each cell into a box tree through a drawer per component: every
+  component with a cells table has a sheet (49). 36 have a layout of their own (the controls,
+  the overlays Dialog, Alert Dialog, Dropdown Menu and Toaster, the fields Input, Textarea and
+  Search Field, and the collections Card, Item, Avatar, Calendar, Carousel and Toggle Group); the
+  other 13 (App View, Breadcrumb, the chat parts, Collapsible, Command, Kbd, Label, Property Row,
+  Scroll Area) are drawn part by part by the generic `parts` drawer, each part a labelled box
+  with its fill, edge, corner, height, padding and type from the cells. Search Field has no recipe of its own: it composes Input and is drawn from
   `input.cells.json` (`COMPOSES`). A value the drawer needs that the cells do not hold (font
   family and weight, a layout size) is listed in `NOT_IN_CELLS` and printed on the sheet as a
   source gap; parts the cells mark unevaluable (shadows, backdrop blur) are listed as not drawn.
@@ -143,14 +146,27 @@ pnpm --filter @atom63/figma-plugin feedback comments.json names.json --file <fil
   value the recipe computes (a mix, a `calc()`, a fallback, a gradient, a shadow) stays a
   literal, and its layer name ends in ` — literal: <what> ← <cell fields>`. Run
   the token sync first: without the variables every value is drawn literal.
+- Spec sheets (`src/spec-sheets.mjs`): every component's spec (`component.json`, all 92) drawn
+  as tables on its page: intent, anatomy, states in precedence order, behaviour with its
+  transitions, outcomes with their test counts, motion and contract. The spec board sits left of
+  the cells boards and is replaced on its own, so a component with no cells table (43 today) still
+  has a page to review. `build-sheets.mjs` writes them as `spec-NN.js`, eight components a script,
+  loading the same stored drawer. A row is named `<component> · spec/<section>/<key>`, the JSON
+  pointer of the spec entry it draws.
 - `scripts/feedback.mjs` turns `get_comments` output into Markdown drafts of source-gap issues,
-  one per unresolved thread, each with the cell's current values for that look. It needs the
+  one per unresolved thread, each with the cell's current values for that look, or for a spec
+  row the spec entry it draws. It needs the
   layer name under each comment: `feedback.mjs --snippet <nodeId…>` prints a `use_figma` script
   that walks up from each pinned node to its tile or board.
 
 `test/sheets.test.mjs` builds every sheet, checks each script's size, syncs the tokens into a
 fake Figma and draws every sheet there, checks that every cell is drawn once per look and that no
-bound variable disagrees with the cell, and runs the feedback mapping.
+bound variable disagrees with the cell, draws every spec sheet and checks a row per spec entry,
+and runs the feedback mapping for tiles, boards and spec rows.
+
+After a change to `packages/design` lands on `main`, rebuild the sheets of the components it
+touched and run their scripts again (the drawer first when its hash changed): the file always
+shows `main`, and a comment that led to the change can be resolved.
 
 ## Tests
 
