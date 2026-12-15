@@ -1,5 +1,19 @@
 # @atom63/styles
 
+## 0.1.0-beta.38
+
+### Minor Changes
+
+- [#823](https://github.com/atom63/atom63-design-system/pull/823) [`3243947`](https://github.com/atom63/atom63-design-system/commit/32439474a3682458b74966f94ec4e9e1aea0db8c) Thanks [@atom63](https://github.com/atom63)! - Add the purpose-named mix scale: 25 `--a63-mix-*` weights (tone wash, fill, edge and strong; state hover, active and fade; ink lean, wash, faint and soft; edge faint and soft; focus soft and edge; veil faint, default and strong; fill quiet; shadow and shadow faint; media plate, edge and shadow). Every `color-mix()` in the system's own stylesheets and recipes now reads one of them instead of a literal weight (197 literals in 47 values before), and a recipe with a literal mix weight fails validation. Tone wash and ink wash are stronger in dark mode, where the same weight reads half as strong. Visible change is small (at most 21/255 in one channel): dark alerts, callouts and feedback states wash a little stronger, and prose admonitions draw their edge at the same weight as Alert.
+
+### Patch Changes
+
+- [#829](https://github.com/atom63/atom63-design-system/pull/829) [`eb92974`](https://github.com/atom63/atom63-design-system/commit/eb929746f46f7fb3c149582abb452a40f61e30cb) Thanks [@atom63](https://github.com/atom63)! - The shadcn bridge (`@atom63/styles/compat/a63-from-shadcn`) now stops motion under `prefers-reduced-motion` exactly as the full stylesheet does: `--a63-motion-duration-normal` and `--a63-control-feedback-duration` drop to 0ms, and `--a63-motion-duration-fast` keeps its 150ms for colour and opacity feedback. Before, a shadcn host still animated Tabs panels, Collapsible content and every other normal-duration transition for people who asked for less motion.
+
+- [#832](https://github.com/atom63/atom63-design-system/pull/832) [`f9a5914`](https://github.com/atom63/atom63-design-system/commit/f9a591496cc5e3db29c2e3358b93fd192647b346) Thanks [@atom63](https://github.com/atom63)! - Themes come from a registry of folders: each theme is `packages/design/tokens/themes/<id>/` (`theme.json` with its name, summary, default and mode split; `theme.resolver.json`; `theme.native.css`), and every list of themes is generated from those folders. `@atom63/ui-foundation` exports `themeRegistry`, `themeIds` and `defaultThemeId`, which set the `theme` personalization axis; `THEME_OPTIONS` in `@atom63/ui-react/theme` and the starter's theme picker read their labels from it. `@atom63/styles` generates `./themes` and the `./themes/<id>` exports from the folders; `./themes` now imports retro before terminal (the registry order). No theme's values change.
+
+- [#828](https://github.com/atom63/atom63-design-system/pull/828) [`a599a84`](https://github.com/atom63/atom63-design-system/commit/a599a84033188d062bd8a2d612f4c12c9d64f9ba) Thanks [@atom63](https://github.com/atom63)! - The DTCG token sources are now written in `packages/design/tokens`; the files under `src/` are copies the build reads. Generated stylesheets and the token manifest name the design source in their provenance (`source`), so manifest `source` paths now start with `packages/design/tokens/`. No token value changes.
+
 ## 0.1.0-beta.37
 
 ### Minor Changes
