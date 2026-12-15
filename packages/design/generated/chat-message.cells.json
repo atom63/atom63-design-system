@@ -35,6 +35,9 @@
       "body": {
         "property:gap": "4px"
       },
+      "attachments": {
+        "property:margin-block-end": "4px"
+      },
       "error": {
         "property:color": ["oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)"],
         "property:font-size": "13px",

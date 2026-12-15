@@ -48,6 +48,16 @@
       }
     },
     {
+      "description": "The attachments: an item step from the content, the body’s tight step and a tight step more, so the files read as the turn’s and apart from its text.",
+      "part": "attachments",
+      "when": {},
+      "properties": {
+        "margin-block-end": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
       "description": "A bubble: the bubble’s padding and radius around the content.",
       "part": "content",
       "when": {

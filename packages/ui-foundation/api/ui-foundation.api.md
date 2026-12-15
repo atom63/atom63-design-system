@@ -1371,6 +1371,85 @@ export type ChartVisualArchetype = (typeof chartVisualArchetypes)[number];
 export const chartVisualArchetypes: readonly ["surface"];
 
 // @public (undocumented)
+export interface ChatApprovalContract {
+    // (undocumented)
+    slots: readonly ChatApprovalSlot[];
+    // (undocumented)
+    states: readonly ChatApprovalState[];
+    // (undocumented)
+    statuses: readonly ChatApprovalStatus[];
+    // (undocumented)
+    visualArchetypes: readonly ChatApprovalVisualArchetype[];
+}
+
+// @public (undocumented)
+export const chatApprovalContract: {
+    statuses: readonly ["requested", "allowed", "denied"];
+    slots: readonly ["chat-approval", "chat-approval-icon", "chat-approval-title", "chat-approval-description", "chat-approval-actions", "chat-approval-result"];
+    states: readonly ["requested", "allowed", "denied"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type ChatApprovalSlot = (typeof chatApprovalSlots)[number];
+
+// @public (undocumented)
+export const chatApprovalSlots: readonly ["chat-approval", "chat-approval-icon", "chat-approval-title", "chat-approval-description", "chat-approval-actions", "chat-approval-result"];
+
+// @public (undocumented)
+export type ChatApprovalState = (typeof chatApprovalStates)[number];
+
+// @public (undocumented)
+export const chatApprovalStates: readonly ["requested", "allowed", "denied"];
+
+// @public (undocumented)
+export type ChatApprovalStatus = (typeof chatApprovalStatuses)[number];
+
+// @public (undocumented)
+export const chatApprovalStatuses: readonly ["requested", "allowed", "denied"];
+
+// @public (undocumented)
+export type ChatApprovalVisualArchetype = (typeof chatApprovalVisualArchetypes)[number];
+
+// @public (undocumented)
+export const chatApprovalVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
+export interface ChatAttachmentContract {
+    // (undocumented)
+    slots: readonly ChatAttachmentSlot[];
+    // (undocumented)
+    states: readonly ChatAttachmentState[];
+    // (undocumented)
+    visualArchetypes: readonly ChatAttachmentVisualArchetype[];
+}
+
+// @public (undocumented)
+export const chatAttachmentContract: {
+    slots: readonly ["chat-attachments", "chat-attachment", "chat-attachment-preview", "chat-attachment-name", "chat-attachment-description", "chat-attachment-remove"];
+    states: readonly ["rest", "busy"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type ChatAttachmentSlot = (typeof chatAttachmentSlots)[number];
+
+// @public (undocumented)
+export const chatAttachmentSlots: readonly ["chat-attachments", "chat-attachment", "chat-attachment-preview", "chat-attachment-name", "chat-attachment-description", "chat-attachment-remove"];
+
+// @public (undocumented)
+export type ChatAttachmentState = (typeof chatAttachmentStates)[number];
+
+// @public (undocumented)
+export const chatAttachmentStates: readonly ["rest", "busy"];
+
+// @public (undocumented)
+export type ChatAttachmentVisualArchetype = (typeof chatAttachmentVisualArchetypes)[number];
+
+// @public (undocumented)
+export const chatAttachmentVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
 export interface ChatComposerContract {
     // (undocumented)
     defaultLayout: ChatComposerLayout;
@@ -1488,7 +1567,7 @@ export const chatMessageContract: {
     roles: readonly ["user", "assistant"];
     defaultAppearance: "plain";
     appearances: readonly ["plain", "bubble"];
-    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-error", "chat-message-actions"];
+    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-attachments", "chat-message-content", "chat-message-error", "chat-message-actions"];
     states: readonly ["rest", "streaming", "error"];
     visualArchetypes: readonly ["surface"];
 };
@@ -1503,7 +1582,7 @@ export const chatMessageRoles: readonly ["user", "assistant"];
 export type ChatMessageSlot = (typeof chatMessageSlots)[number];
 
 // @public (undocumented)
-export const chatMessageSlots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-content", "chat-message-error", "chat-message-actions"];
+export const chatMessageSlots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-attachments", "chat-message-content", "chat-message-error", "chat-message-actions"];
 
 // @public (undocumented)
 export type ChatMessageState = (typeof chatMessageStates)[number];
@@ -1516,6 +1595,41 @@ export type ChatMessageVisualArchetype = (typeof chatMessageVisualArchetypes)[nu
 
 // @public (undocumented)
 export const chatMessageVisualArchetypes: readonly ["surface"];
+
+// @public (undocumented)
+export interface ChatSourcesContract {
+    // (undocumented)
+    slots: readonly ChatSourcesSlot[];
+    // (undocumented)
+    states: readonly ChatSourcesState[];
+    // (undocumented)
+    visualArchetypes: readonly ChatSourcesVisualArchetype[];
+}
+
+// @public (undocumented)
+export const chatSourcesContract: {
+    slots: readonly ["chat-sources", "chat-sources-trigger", "chat-sources-content", "chat-source", "chat-source-icon", "chat-source-description"];
+    states: readonly ["closed", "hover", "open", "focus-visible"];
+    visualArchetypes: readonly ["surface"];
+};
+
+// @public (undocumented)
+export type ChatSourcesSlot = (typeof chatSourcesSlots)[number];
+
+// @public (undocumented)
+export const chatSourcesSlots: readonly ["chat-sources", "chat-sources-trigger", "chat-sources-content", "chat-source", "chat-source-icon", "chat-source-description"];
+
+// @public (undocumented)
+export type ChatSourcesState = (typeof chatSourcesStates)[number];
+
+// @public (undocumented)
+export const chatSourcesStates: readonly ["closed", "hover", "open", "focus-visible"];
+
+// @public (undocumented)
+export type ChatSourcesVisualArchetype = (typeof chatSourcesVisualArchetypes)[number];
+
+// @public (undocumented)
+export const chatSourcesVisualArchetypes: readonly ["surface"];
 
 // @public (undocumented)
 export interface ChatStepsContract {
@@ -7073,7 +7187,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle", "ChatConversation"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle", "ChatConversation", "ChatApproval", "ChatSources", "ChatAttachment"];
         readonly contracts: readonly ["surface"];
     };
 };

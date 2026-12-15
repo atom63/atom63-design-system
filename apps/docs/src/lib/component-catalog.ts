@@ -240,6 +240,22 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Pass a `label`, the `categories` and up to five `series`; set `type` to line, area or bar and `layout="stacked"` to stack bars or areas. Series take --a63-chart-1 to 5 in order, which keep apart from the brand on every brand; give a series `color` to pin it. The plot is one tab stop: arrow keys, Home and End pick a category and show its tooltip; on a touchscreen a tap picks one and the reading stays until a tap outside. With no categories or series the plot shows `labels.empty`; while data loads, show a Skeleton the size of the plot and set aria-busy on the region. Every chart carries a data table of the same numbers, visually hidden unless `table="toggle"` adds a button that shows it. For big or live data, zooming, scatter or pie charts, or values below zero (they draw at zero, while the tooltip and table show the real value), use a charting library; when the exact numbers matter more than the shape, use a Table.',
     usageExports: ['Chart'],
   },
+  'chat-approval': {
+    relatedSlugs: ['chat-steps', 'chat-message', 'alert'],
+    summary:
+      'Asks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.',
+    usage:
+      "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent). Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place. Say what will change in the children: the files, the recipient, the amount.",
+    usageExports: ['ChatApproval'],
+  },
+  'chat-attachment': {
+    relatedSlugs: ['chat-composer', 'chat-message', 'file-dropzone'],
+    summary:
+      'Shows one file sent with a message: an image as a thumbnail, any other file as its name and type.',
+    usage:
+      "Wrap chips in ChatAttachments. In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side. Map a `file` part from @atom63/agent to one chip.",
+    usageExports: ['ChatAttachments', 'ChatAttachment'],
+  },
   'chat-composer': {
     relatedSlugs: ['textarea', 'input', 'button'],
     summary:
@@ -263,6 +279,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage:
       'Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot. Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.',
     usageExports: ['ChatMessageList', 'ChatMessage'],
+  },
+  'chat-sources': {
+    relatedSlugs: ['chat-steps', 'chat-message', 'destination-link'],
+    summary:
+      'Lists the sources an assistant reply drew on, folded under one trigger that counts them.',
+    usage:
+      'Put it under the reply, next to ChatSteps, closed by default with a label that counts the sources. Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`.',
+    usageExports: ['ChatSources', 'ChatSource'],
   },
   'chat-steps': {
     relatedSlugs: ['collapsible', 'accordion', 'spinner'],
@@ -996,8 +1020,11 @@ export const componentCatalogGroups = [
       'card',
       'carousel',
       'chart',
+      'chat-approval',
+      'chat-attachment',
       'chat-conversation',
       'chat-message',
+      'chat-sources',
       'chat-steps',
       'chat-suggestions',
       'collapsible',

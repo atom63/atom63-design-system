@@ -380,6 +380,32 @@ export type {
   ChartVisualArchetype,
 } from './components/chart/chart-contract'
 export {
+  chatApprovalContract,
+  chatApprovalSlots,
+  chatApprovalStates,
+  chatApprovalStatuses,
+  chatApprovalVisualArchetypes,
+} from './components/chat-approval/chat-approval-contract'
+export type {
+  ChatApprovalContract,
+  ChatApprovalSlot,
+  ChatApprovalState,
+  ChatApprovalStatus,
+  ChatApprovalVisualArchetype,
+} from './components/chat-approval/chat-approval-contract'
+export {
+  chatAttachmentContract,
+  chatAttachmentSlots,
+  chatAttachmentStates,
+  chatAttachmentVisualArchetypes,
+} from './components/chat-attachment/chat-attachment-contract'
+export type {
+  ChatAttachmentContract,
+  ChatAttachmentSlot,
+  ChatAttachmentState,
+  ChatAttachmentVisualArchetype,
+} from './components/chat-attachment/chat-attachment-contract'
+export {
   chatComposerContract,
   chatComposerLayouts,
   chatComposerSlots,
@@ -423,6 +449,18 @@ export type {
   ChatMessageState,
   ChatMessageVisualArchetype,
 } from './components/chat-message/chat-message-contract'
+export {
+  chatSourcesContract,
+  chatSourcesSlots,
+  chatSourcesStates,
+  chatSourcesVisualArchetypes,
+} from './components/chat-sources/chat-sources-contract'
+export type {
+  ChatSourcesContract,
+  ChatSourcesSlot,
+  ChatSourcesState,
+  ChatSourcesVisualArchetype,
+} from './components/chat-sources/chat-sources-contract'
 export {
   chatStepsContract,
   chatStepsSlots,

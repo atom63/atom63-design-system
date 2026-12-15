@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-attachment",
+  "intent": "Show a file sent with a message, or waiting in a composer to be sent, as a chip the reader recognises at a glance: the picture itself for an image, the file's icon and type for anything else.",
+  "anatomy": {
+    "root": {
+      "role": "The chip, one list item in ChatAttachments: one boundary, the subtle border.",
+      "presence": "always"
+    },
+    "preview": {
+      "role": "A square as tall as the chip's text: the image itself, or the file's icon on the muted surface, or a spinner while busy. Hidden from assistive technology; the name says what the file is.",
+      "presence": "always"
+    },
+    "name": {
+      "role": "The file's name, cut to one line, whole in its tooltip.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "The file's type under its name (“PDF”, “PNG”), or the host's own line.",
+      "presence": "always"
+    },
+    "remove": {
+      "role": "A muted ghost icon button named for the file, on the trailing side, when the host can remove it.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["busy", "rest"],
+    "values": {
+      "rest": {
+        "description": "The file is ready: its preview shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "busy": {
+        "description": "The file is still being read or uploaded: a spinner takes the preview's place and the chip is aria-busy.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "A chip previews an image and names any other file by its type.",
+      "states": ["rest", "busy"],
+      "outcomes": ["previews-or-names-the-type", "busy-is-announced"]
+    },
+    "remove": {
+      "description": "With a remove handler the chip has a remove button named for the file; without one it has none.",
+      "states": ["rest"],
+      "outcomes": ["remove-is-named-and-optional"]
+    }
+  },
+  "outcomes": {
+    "previews-or-names-the-type": {
+      "kind": "shared",
+      "description": "An image shows as its picture, decoratively; any other file as an icon and a short type name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-attachment/chat-attachment.test.tsx",
+          "name": "previews an image and names any other file by its type"
+        }
+      ]
+    },
+    "busy-is-announced": {
+      "kind": "accessibility",
+      "description": "A file still uploading is marked busy.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-attachment/chat-attachment.test.tsx",
+          "name": "marks a file that is still uploading as busy"
+        }
+      ]
+    },
+    "remove-is-named-and-optional": {
+      "kind": "accessibility",
+      "description": "The remove button says which file it removes, and appears only when the host can remove the file.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-attachment/chat-attachment.test.tsx",
+          "name": "offers a named remove button only when the host can remove the file"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "preview",
+    "description": "A file sent with a message or waiting in a composer: a chip with a square preview, the file's name and type, and a remove button when the host can remove it. ChatAttachments lays chips out in a wrapping list.",
+    "lists": {
+      "slots": [
+        "chat-attachments",
+        "chat-attachment",
+        "chat-attachment-preview",
+        "chat-attachment-name",
+        "chat-attachment-description",
+        "chat-attachment-remove"
+      ],
+      "states": ["rest", "busy"],
+      "visualArchetypes": ["surface"]
+    },
+    "contract": {
+      "slots": { "$ref": "#/lists/slots" },
+      "states": { "$ref": "#/lists/states" },
+      "visualArchetypes": { "$ref": "#/lists/visualArchetypes" }
+    }
+  }
+}
