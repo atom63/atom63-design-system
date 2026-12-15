@@ -1,3 +1,5 @@
+import { themeRegistry } from '@atom63/ui-foundation'
+
 import type {
   BrandId,
   ColorMode,
@@ -18,12 +20,10 @@ export const MODE_OPTIONS = [
   { id: 'system', name: 'Auto' },
 ] as const satisfies readonly PersonalizationOption<ColorMode>[]
 
-export const THEME_OPTIONS = [
-  { id: 'modern', name: 'Modern' },
-  { id: 'aqua', name: 'Aqua' },
-  { id: 'retro', name: 'Retro' },
-  { id: 'terminal', name: 'Terminal' },
-] as const satisfies readonly PersonalizationOption<ThemeId>[]
+/** One option per theme folder, named by its theme.json (the generated registry), the default first. */
+export const THEME_OPTIONS: readonly PersonalizationOption<ThemeId>[] = themeRegistry.map(
+  ({ id, name }) => ({ id, name })
+)
 
 export const BRAND_OPTIONS = [
   { id: 'auto', name: 'Auto' },

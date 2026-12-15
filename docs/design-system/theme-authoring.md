@@ -1,9 +1,10 @@
 # Theme Authoring
 
-> **Current.** Themes are value overrides under `[data-a63-theme]`, written in
-> `packages/design/tokens/themes/` and built into `@atom63/styles`. Each theme is a DTCG resolver
-> (`<id>.resolver.json`, one context per mode); `<id>.css` is generated from it, and
-> values DTCG cannot type sit in `<id>.native.css`. Components consume
+> **Current.** Themes are value overrides under `[data-a63-theme]`. Each theme is a folder,
+> `packages/design/tokens/themes/<id>/`, built into `@atom63/styles`: `theme.json` (its name, a
+> one-sentence summary, whether it is the default and whether it splits light and dark paint),
+> `theme.resolver.json` (a DTCG resolver, one context per mode) and, for values DTCG cannot type,
+> `theme.native.css`. `<id>.css` is generated from the resolver. Components consume
 > `--a63-*` contracts from `packages/design/tokens/contracts/` via recipes in
 > `@atom63/ui-react`. Older `--theme-*` / `[data-ui-theme]` docs and skins are
 > archived — see `archive/styles-skins/` and the migration banner on
@@ -11,12 +12,33 @@
 
 ## Themes (product skins)
 
-| Id | File | Character |
+| Id | Folder | Character |
 | --- | --- | --- |
-| `modern` | `themes/modern.resolver.json` | Default / identity — light tactile highlight on filled controls |
-| `aqua` | `themes/aqua.resolver.json` | Glossy gel, tint, overlay texture (pinstripe) |
-| `retro` | `themes/retro.resolver.json` | Win98 / early-web bevel, hard offset shadows |
-| `terminal` | `themes/terminal.resolver.json` | CRT phosphor glow + scanline texture; mode-split palette |
+| `modern` | `themes/modern/` | Default / identity — light tactile highlight on filled controls |
+| `aqua` | `themes/aqua/` | Glossy gel, tint, overlay texture (pinstripe); mode-split palette |
+| `retro` | `themes/retro/` | Win98 / early-web bevel, hard offset shadows |
+| `terminal` | `themes/terminal/` | CRT phosphor glow + scanline texture; mode-split palette |
+
+### The registry is the folders
+
+`pnpm generate:design` reads every folder and generates each list of themes from them, so a new
+theme needs only its folder:
+
+- `@atom63/styles`: `src/themes/index.css` (`./themes`), one `./themes/<id>` export per theme, the
+  value table `generated/themes/<id>.json` and the copies the CSS build reads;
+- `@atom63/ui-foundation`: `themeRegistry`, `themeIds` and `defaultThemeId` (`themes.generated.ts`),
+  which set the `theme` personalization axis, so `Theme`, `THEME_OPTIONS` in
+  `@atom63/ui-react/theme` and the `@atom63/create` starter's picker follow;
+- the Figma plugin's bundled sources (`apps/figma-plugin/src/sources.mjs`), so the token sync draws
+  a mode for it;
+- the checks that walk the themes: `check:theme-authoring` (scope, overlays and, for a mode-split
+  theme, light and dark paint), the computed-style compare, the contrast and scope browser tests
+  and the replication benchmark.
+
+Deleting a folder removes its stylesheet, value table and export the same way. `check:generated`
+fails when any of these differs from the folders, and on a folder with a stray file, no
+`theme.resolver.json`, a `theme.json` that fails `packages/design/schema/theme.schema.json`, or
+not exactly one default.
 
 **Not a product theme:** Windows 11 acrylic/taskbar chrome is an **OS** concern (`data-a63-os` / `data-os63-system`), not `[data-a63-theme="windows11"]`.
 
@@ -61,8 +83,7 @@ Shared-scale / contract drift (deferred):
 - **Storybook coverage** — ThemeMatrix / contact sheets stamp `data-a63-theme` × mode for manual craft review (not a CI gate).
 
 Run `pnpm --filter @atom63/styles generate:tokens` and then `pnpm check:theme-authoring`
-after changing a theme. A new theme also needs its generated CSS path added to
-`scripts/design-system/check-theme-authoring.mjs`.
+after changing a theme.
 
 ## Checklist for a new theme or contract hook
 
@@ -70,8 +91,9 @@ after changing a theme. A new theme also needs its generated CSS path added to
    [growth rule](./authoring-surfaces.md#css-contract-growth-rule) passes
    (second component + theme/axis need). Skin-private material stays in the theme;
    shared stops go to foundation.
-2. Override values in `packages/design/tokens/themes/<id>.resolver.json` and regenerate
-   (`pnpm --filter @atom63/styles generate:tokens` copies the sources, then builds).
+2. Override values in `packages/design/tokens/themes/<id>/theme.resolver.json` (for a new theme,
+   add the folder with its `theme.json`) and regenerate: `pnpm generate:design`, then
+   `pnpm --filter @atom63/styles generate:tokens` (it copies the sources, then builds).
 3. Ensure recipes already read the contract (or update the recipe).
 4. Cover Storybook Themes matrix + harness scenario if app chrome is involved.
 5. Update [personalization-axes.md](./personalization-axes.md) ownership notes if the axis checklist changes.

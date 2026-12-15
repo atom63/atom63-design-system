@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { root } from '../test/apply-styles'
+import { themeIds } from '../test/themes'
 
 /** WCAG AA normal-text minimum (body / secondary on surfaces). */
 const AA_TEXT = 4.5
 /** WCAG 1.4.11 / large-text minimum for solid action fills (matches auto-contrast intent). */
 const AA_UI = 3
 
-const themes = ['modern', 'aqua', 'retro', 'terminal'] as const
+const themes = themeIds
 const modes = ['light', 'dark'] as const
 
 const textPairs = [

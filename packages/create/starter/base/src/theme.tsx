@@ -1,4 +1,4 @@
-import { type Theme, themes } from '@atom63/ui-foundation'
+import { type Theme, themeRegistry, themes } from '@atom63/ui-foundation'
 import { Atom63Theme, type Atom63ThemeMode, SegmentedControl } from '@atom63/ui-react'
 import {
   createContext,
@@ -74,12 +74,10 @@ export function useAppearance(): ThemeState {
   return state
 }
 
-export const themeLabels: Record<Theme, string> = {
-  aqua: 'Aqua',
-  modern: 'Modern',
-  retro: 'Retro',
-  terminal: 'Terminal',
-}
+/** Each theme's name, from its theme.json in the design system. */
+export const themeLabels = Object.fromEntries(
+  themeRegistry.map(theme => [theme.id, theme.name])
+) as Record<Theme, string>
 
 /** The mode and theme switches, so every axis is visible from the first run. */
 export function AppearanceControls() {

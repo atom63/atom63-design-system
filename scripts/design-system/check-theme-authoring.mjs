@@ -1,7 +1,7 @@
 /**
  * Theme authoring guardrail for @atom63/styles themes: each theme scopes its
  * rules under [data-a63-theme], fixed pseudo overlays stay scoped to html/body,
- * the mode-split themes (aqua, terminal) declare both light and dark paint, and
+ * the mode-split themes (`modeSplit` in their theme.json) declare both light and dark paint, and
  * every hand-written brand list matches the brand ramp resolver.
  */
 import { readFile } from 'node:fs/promises'
@@ -9,17 +9,17 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
+import { readThemes } from '../../packages/design/scripts/themes.mjs'
 import { brandListProblems, readRepoText } from './lib/brand-lists.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const themeFiles = {
-  aqua: 'packages/styles/src/themes/aqua.css',
-  modern: 'packages/styles/src/themes/modern.css',
-  terminal: 'packages/styles/src/themes/terminal.css',
-  retro: 'packages/styles/src/themes/retro.css',
-}
-const modeSplitThemes = new Set(['aqua', 'terminal'])
-const findings = []
+// Every theme folder in packages/design/tokens/themes, built to packages/styles/src/themes/<id>.css.
+const registry = readThemes()
+const themeFiles = Object.fromEntries(
+  registry.themes.map(theme => [theme.id, `packages/styles/src/themes/${theme.id}.css`])
+)
+const modeSplitThemes = new Set(registry.themes.filter(theme => theme.modeSplit).map(t => t.id))
+const findings = [...registry.problems]
 
 for (const [themeId, file] of Object.entries(themeFiles)) {
   const source = await readFile(path.join(root, file), 'utf8')

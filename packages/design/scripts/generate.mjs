@@ -28,6 +28,14 @@ import {
 import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
 import { conformanceOutput, renderConformance, renderersProblems } from './conformance.mjs'
 import { renderRecipes } from './recipes.mjs'
+import {
+  readThemes,
+  renderFigmaSources,
+  renderStylesPackage,
+  renderThemeIndex,
+  renderThemeModule,
+  themeCopyName,
+} from './themes.mjs'
 import { renderTransitions, transitionsOutput } from './transitions.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -204,22 +212,56 @@ export function derivationProblems() {
  */
 export const tokenSourcesDir = 'packages/design/tokens'
 const stylesSrc = 'packages/styles/src'
-const stylesCopyOf = relative =>
-  /^(contracts|themes|motion)\//.test(relative)
+const stylesCopyOf = relative => {
+  // A theme folder's files: themes/<id>/theme.resolver.json is copied to themes/<id>.resolver.json.
+  if (relative.startsWith('themes/')) {
+    const copy = themeCopyName(relative)
+    return copy ? path.join(stylesSrc, copy) : null
+  }
+  return /^(contracts|motion)\//.test(relative)
     ? path.join(stylesSrc, relative)
     : path.join(stylesSrc, 'tokens', relative)
+}
 /** A file under the styles source that only a token source may write. */
 const isTokenSourceCopy = relative =>
   /^packages\/styles\/src\/(tokens|contracts|themes|motion)\//.test(relative) &&
   (/\.(tokens|resolver)\.json$|\.native\.css$/.test(relative) ||
     /\/(native-values|public-tier|springs)\.json$/.test(relative) ||
-    /\/(index|brand|foundation)\.css$/.test(relative))
+    (/\/(index|brand|foundation)\.css$/.test(relative) && relative !== themeIndexOutput))
+
+const themeIndexOutput = 'packages/styles/src/themes/index.css'
+const stylesPackage = 'packages/styles/package.json'
+const themeModuleOutput = 'packages/ui-foundation/src/themes.generated.ts'
+const figmaSourcesOutput = 'apps/figma-plugin/src/sources.mjs'
+
+/** Writes (or, checking, compares) one generated file, formatted with Prettier unless `raw`. */
+async function emit(relative, text, from, checkOnly, stale, raw = false) {
+  const file = path.join(root, relative)
+  const next = raw
+    ? text
+    : await prettier.format(text, {
+        ...((await prettier.resolveConfig(file)) ?? {}),
+        filepath: file,
+      })
+  let current = null
+  try {
+    current = readFileSync(file, 'utf8')
+  } catch {}
+  if (current === next) return
+  if (checkOnly) stale.push(`${relative} (from ${from})`)
+  else {
+    mkdirSync(path.dirname(file), { recursive: true })
+    writeFileSync(file, next)
+  }
+}
 
 function syncTokenSources(checkOnly, stale) {
   const copies = new Map()
   for (const file of listFiles(path.join(root, tokenSourcesDir))) {
     const relative = path.relative(path.join(root, tokenSourcesDir), file)
-    copies.set(stylesCopyOf(relative), {
+    const copy = stylesCopyOf(relative)
+    if (!copy) continue
+    copies.set(copy, {
       text: readFileSync(file, 'utf8'),
       from: path.join(tokenSourcesDir, relative),
     })
@@ -253,6 +295,51 @@ async function main() {
   const stale = []
   // First: every reader below (the derivation trees, the theme tables, the cells) reads the copies.
   const tokenCopies = syncTokenSources(checkOnly, stale)
+  // The theme registry: every list of themes is generated from the folders in tokens/themes.
+  const registry = readThemes()
+  if (registry.problems.length) {
+    console.error(
+      `The theme folders have problems:\n${registry.problems.map(p => `  ${p}`).join('\n')}`
+    )
+    process.exit(1)
+  }
+  const fromThemes = 'packages/design/tokens/themes'
+  await emit(themeIndexOutput, renderThemeIndex(registry.themes), fromThemes, checkOnly, stale)
+  await emit(
+    stylesPackage,
+    renderStylesPackage(readFileSync(path.join(root, stylesPackage), 'utf8'), registry.themes),
+    fromThemes,
+    checkOnly,
+    stale,
+    true
+  )
+  await emit(themeModuleOutput, renderThemeModule(registry.themes), fromThemes, checkOnly, stale)
+  // A theme folder that is gone takes its built stylesheet and its value table with it.
+  const themeIds = new Set(registry.themes.map(theme => theme.id))
+  for (const [dir, pattern] of [
+    [path.join(stylesSrc, 'themes'), /^([^/.]+)\.css$/],
+    [themeValuesDir, /^([^/.]+)\.json$/],
+  ])
+    for (const file of listFiles(path.join(root, dir))) {
+      const id = pattern.exec(path.basename(file))?.[1]
+      if (!id || id === 'index' || id === 'default' || themeIds.has(id)) continue
+      if (checkOnly)
+        stale.push(`${path.relative(root, file)} (no theme folder ${fromThemes}/${id})`)
+      else rmSync(file)
+    }
+  await emit(
+    figmaSourcesOutput,
+    renderFigmaSources(
+      listFiles(path.join(root, tokenSourcesDir)).flatMap(file => {
+        const relative = path.relative(path.join(root, tokenSourcesDir), file)
+        const copy = stylesCopyOf(relative)
+        return copy ? [[copy, path.join(tokenSourcesDir, relative)]] : []
+      })
+    ),
+    tokenSourcesDir,
+    checkOnly,
+    stale
+  )
   // `--tokens-only` (run first by @atom63/styles generate:tokens) stops after the copies.
   if (process.argv.includes('--tokens-only') && !stale.length) {
     console.log(`Copied ${tokenCopies} token sources from ${tokenSourcesDir}.`)
@@ -261,7 +348,7 @@ async function main() {
   // Everything after this reads the copies, so a stale one is reported before it is read.
   if (stale.length) {
     console.error(
-      `The token sources' copies differ from packages/design/tokens. Run \`pnpm generate:design\` and commit the result; never edit a copy by hand.\n${stale.map(s => `  ${s}`).join('\n')}`
+      `The token sources' copies (or the theme registry's outputs) differ from packages/design/tokens. Run \`pnpm generate:design\` and commit the result; never edit a copy by hand.\n${stale.map(s => `  ${s}`).join('\n')}`
     )
     process.exit(1)
   }

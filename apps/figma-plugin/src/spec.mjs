@@ -31,12 +31,11 @@ import {
   Unevaluable,
   figmaFamily,
 } from './css.mjs'
-import { rulesOf, walk } from './dtcg.mjs'
+import { LAYER_ORDER, rulesOf, walk } from './dtcg.mjs'
 import { sources } from './sources.mjs'
 import { tokenResolver } from '../../../packages/design/scripts/derivation-values.mjs'
 
-/** The build's cascade layer order (build-css-from-dtcg.mjs LAYER_ORDER); unlayered beats all. */
-export const LAYER_ORDER = ['theme', 'base', 'components', 'utilities', 'a63.tokens', 'a63.themes']
+export { LAYER_ORDER }
 
 /** Figma path → CSS custom property without `--`. */
 export const cssName = name => name.split('/').join('-')
