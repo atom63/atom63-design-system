@@ -135,5 +135,124 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "preview",
+    "description": "A person-to-person chat message, separate from ChatMessage (an AI assistant's turn). direction sets the side and the fill: incoming on the leading side on a muted fill, outgoing on the trailing side in the accent. position places the message in a run of consecutive messages from one sender: the corners where messages join tighten, and only single and last draw the tail and show the avatar. The meta slot sits inside the bubble at its end with the time and, for outgoing messages, a delivery status (sending, sent, delivered, read, failed) named for assistive technology. MessageEvent is a centred row for what is not a message: a call, a date, someone joining.",
+    "lists": {
+      "directions": ["incoming", "outgoing"],
+      "positions": ["single", "first", "middle", "last"],
+      "deliveryStates": ["sending", "sent", "delivered", "read", "failed"],
+      "slots": [
+        "message-list",
+        "message",
+        "message-avatar",
+        "message-bubble",
+        "message-media",
+        "message-content",
+        "message-meta",
+        "message-status",
+        "message-event"
+      ],
+      "states": ["rest"],
+      "visualArchetypes": ["surface"]
+    },
+    "contract": {
+      "defaultDirection": "incoming",
+      "defaultPosition": "single",
+      "directions": {
+        "$ref": "#/lists/directions"
+      },
+      "positions": {
+        "$ref": "#/lists/positions"
+      },
+      "deliveryStates": {
+        "$ref": "#/lists/deliveryStates"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a message bubble is, independent of any platform: who sent it, where it sits in a run of messages, and its delivery status.",
+      "axes": {
+        "direction": ["incoming", "outgoing"],
+        "position": ["single", "first", "middle", "last"],
+        "deliveryState": ["sending", "sent", "delivered", "read", "failed"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "direction": {
+              "list": "directions",
+              "map": {
+                "incoming": {
+                  "direction": "incoming"
+                },
+                "outgoing": {
+                  "direction": "outgoing"
+                }
+              },
+              "extensions": {}
+            },
+            "position": {
+              "list": "positions",
+              "map": {
+                "single": {
+                  "position": "single"
+                },
+                "first": {
+                  "position": "first"
+                },
+                "middle": {
+                  "position": "middle"
+                },
+                "last": {
+                  "position": "last"
+                }
+              },
+              "extensions": {}
+            },
+            "status": {
+              "list": "deliveryStates",
+              "map": {
+                "sending": {
+                  "deliveryState": "sending"
+                },
+                "sent": {
+                  "deliveryState": "sent"
+                },
+                "delivered": {
+                  "deliveryState": "delivered"
+                },
+                "read": {
+                  "deliveryState": "read"
+                },
+                "failed": {
+                  "deliveryState": "failed"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Message",
+      "platformAdaptations": {
+        "react": [
+          "MessageList is a log region; Message is an article named by label (the sender), with logical corner radii so a thread mirrors in right-to-left scripts.",
+          "Outgoing bubbles read --a63-message-outgoing-background and -foreground, which default to the accent; a theme or a product can set them."
+        ]
+      }
+    }
+  }
 }

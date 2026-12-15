@@ -13,7 +13,7 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
-import { axisDefault, axisValues, contractLists } from './recipes.mjs'
+import { axisDefault, axisValues, contractLists, specContract } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
@@ -40,12 +40,7 @@ export const cellsOutput = name => `packages/design/generated/${name}.cells.json
  * states: `primary/…/state+state`.
  */
 export function cellsOf(name) {
-  const contract = JSON.parse(
-    readFileSync(
-      path.join(root, `packages/ui-foundation/contracts/components/${name}.json`),
-      'utf8'
-    )
-  )
+  const contract = specContract(name)
   const spec = readJson(`components/${name}/component.json`)
   const recipe = readJson(`components/${name}/recipe.json`)
   const { contract: defaults } = contract

@@ -245,5 +245,131 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "sizes": {
+        "values": ["sm", "md", "lg"],
+        "deprecatedAliases": {
+          "default": "md"
+        }
+      },
+      "mobilePlacements": ["bottom", "center"],
+      "footerVariants": ["default", "bare"],
+      "states": ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"],
+      "slots": [
+        "dialog-portal",
+        "dialog-trigger",
+        "dialog-backdrop",
+        "dialog-viewport",
+        "dialog-popup",
+        "dialog-close",
+        "dialog-close-button",
+        "dialog-header",
+        "dialog-title",
+        "dialog-description",
+        "dialog-panel",
+        "dialog-footer"
+      ],
+      "visualArchetypes": ["overlay", "surface", "trigger", "action"]
+    },
+    "composition": {
+      "requiredParts": [
+        {
+          "part": "DialogTitle",
+          "within": "DialogPopup",
+          "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
+        }
+      ]
+    },
+    "contract": {
+      "accessibility": {
+        "pattern": "dialog-modal"
+      },
+      "defaultFooterVariant": "default",
+      "defaultMobilePlacement": "bottom",
+      "defaultSize": "md",
+      "footerVariants": {
+        "$ref": "#/lists/footerVariants"
+      },
+      "mobilePlacements": {
+        "$ref": "#/lists/mobilePlacements"
+      },
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a dialog is, independent of any platform: its width step, where it sits on a narrow screen and its footer chrome.",
+      "axes": {
+        "size": ["sm", "md", "lg"],
+        "mobilePlacement": ["bottom", "center"],
+        "footer": ["default", "bare"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "size": {
+              "list": "sizes",
+              "map": {
+                "sm": {
+                  "size": "sm"
+                },
+                "md": {
+                  "size": "md"
+                },
+                "lg": {
+                  "size": "lg"
+                }
+              },
+              "extensions": {}
+            },
+            "mobilePlacement": {
+              "list": "mobilePlacements",
+              "map": {
+                "bottom": {
+                  "mobilePlacement": "bottom"
+                },
+                "center": {
+                  "mobilePlacement": "center"
+                }
+              },
+              "extensions": {}
+            },
+            "footerVariant": {
+              "list": "footerVariants",
+              "map": {
+                "default": {
+                  "footer": "default"
+                },
+                "bare": {
+                  "footer": "bare"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Dialog",
+      "platformAdaptations": {
+        "react": [
+          "Uses a compound modal dialog with a portal, focus containment, Escape dismissal, and trigger focus restoration."
+        ]
+      }
+    }
   }
 }

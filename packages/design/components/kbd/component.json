@@ -62,5 +62,29 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "sizes": ["sm", "md"],
+      "slots": ["kbd", "kbd-group"],
+      "states": ["rest"],
+      "visualArchetypes": ["marker"]
+    },
+    "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
 }

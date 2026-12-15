@@ -97,10 +97,54 @@
     "scrollbar-reveal": {
       "description": "A scrollbar fades in quickly when the area is hovered or scrolled, and fades out after a pause once it is not.",
       "states": ["hover", "scrolling"],
-      "duration": { "ref": "duration.fast" },
-      "easing": { "ref": "a63.control.feedback.ease" },
+      "duration": {
+        "ref": "duration.fast"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
       "direction": "none",
       "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "orientations": ["vertical", "horizontal", "both"],
+      "options": ["scroll-fade", "scrollbar-gutter", "show-on-hover"],
+      "states": {
+        "values": ["rest", "hover", "scrolling", "focus-visible"],
+        "deprecatedAliases": {
+          "hovering": "hover",
+          "idle": "rest"
+        }
+      },
+      "slots": [
+        "scroll-area",
+        "scroll-area-viewport",
+        "scroll-area-scrollbar",
+        "scroll-area-thumb",
+        "scroll-area-corner"
+      ],
+      "visualArchetypes": ["range"]
+    },
+    "contract": {
+      "defaultOrientation": "both",
+      "orientations": {
+        "$ref": "#/lists/orientations"
+      },
+      "options": {
+        "$ref": "#/lists/options"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
     }
   }
 }

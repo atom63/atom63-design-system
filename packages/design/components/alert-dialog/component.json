@@ -245,5 +245,143 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "variants": {
+        "values": ["default", "error", "info", "success", "warning"],
+        "deprecatedAliases": {
+          "destructive": "error"
+        }
+      },
+      "footerVariants": ["default", "bare"],
+      "sizes": {
+        "values": ["md", "sm"],
+        "deprecatedAliases": {
+          "default": "md"
+        }
+      },
+      "states": ["closed", "open", "starting", "ending"],
+      "slots": [
+        "alert-dialog-portal",
+        "alert-dialog-trigger",
+        "alert-dialog-backdrop",
+        "alert-dialog-viewport",
+        "alert-dialog-popup",
+        "alert-dialog-header",
+        "alert-dialog-footer",
+        "alert-dialog-media",
+        "alert-dialog-title",
+        "alert-dialog-description",
+        "alert-dialog-close",
+        "alert-dialog-action",
+        "alert-dialog-cancel"
+      ],
+      "visualArchetypes": ["overlay", "surface", "trigger", "action"]
+    },
+    "composition": {
+      "requiredParts": [
+        {
+          "part": "AlertDialogTitle",
+          "within": "AlertDialogPopup",
+          "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
+        }
+      ]
+    },
+    "contract": {
+      "accessibility": {
+        "pattern": "alertdialog"
+      },
+      "defaultFooterVariant": "default",
+      "defaultSize": "md",
+      "defaultVariant": "default",
+      "footerVariants": {
+        "$ref": "#/lists/footerVariants"
+      },
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome.",
+      "axes": {
+        "tone": ["neutral", "error", "info", "success", "warning"],
+        "size": ["md", "sm"],
+        "footer": ["default", "bare"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "variant": {
+              "list": "variants",
+              "map": {
+                "default": {
+                  "tone": "neutral"
+                },
+                "error": {
+                  "tone": "error"
+                },
+                "info": {
+                  "tone": "info"
+                },
+                "success": {
+                  "tone": "success"
+                },
+                "warning": {
+                  "tone": "warning"
+                }
+              },
+              "extensions": {}
+            },
+            "size": {
+              "list": "sizes",
+              "map": {
+                "md": {
+                  "size": "md"
+                },
+                "sm": {
+                  "size": "sm"
+                }
+              },
+              "extensions": {}
+            },
+            "footerVariant": {
+              "list": "footerVariants",
+              "map": {
+                "default": {
+                  "footer": "default"
+                },
+                "bare": {
+                  "footer": "bare"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "AlertDialog",
+      "platformAdaptations": {
+        "react": [
+          "Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."
+        ]
+      }
+    }
   }
 }

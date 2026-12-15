@@ -68,5 +68,81 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "preview",
+    "lists": {
+      "sizes": ["md", "lg"],
+      "fractions": {
+        "description": "Where the fraction (\".25\" of \"$13.25\") sits. Both draw it at half size: `raised` lifts it towards the top of the integer digits, as a superscript; `baseline` keeps it on the baseline of the integer digits.",
+        "values": ["raised", "baseline"]
+      },
+      "slots": ["amount", "amount-fraction"],
+      "states": ["rest"],
+      "visualArchetypes": ["surface"]
+    },
+    "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "defaultFraction": "raised",
+      "fractions": {
+        "$ref": "#/lists/fractions"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What an amount is, independent of any platform: its display size and where its fraction sits.",
+      "axes": {
+        "size": ["md", "lg"],
+        "fraction": ["raised", "baseline"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "size": {
+              "list": "sizes",
+              "map": {
+                "md": {
+                  "size": "md"
+                },
+                "lg": {
+                  "size": "lg"
+                }
+              },
+              "extensions": {}
+            },
+            "fraction": {
+              "list": "fractions",
+              "map": {
+                "raised": {
+                  "fraction": "raised"
+                },
+                "baseline": {
+                  "fraction": "baseline"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Amount",
+      "platformAdaptations": {
+        "react": ["Formats with Intl.NumberFormat and draws tabular figures."]
+      }
+    }
+  }
 }

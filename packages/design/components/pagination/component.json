@@ -104,5 +104,35 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "states": ["rest", "current", "disabled"],
+      "slots": [
+        "pagination",
+        "pagination-content",
+        "pagination-item",
+        "pagination-link",
+        "pagination-ellipsis"
+      ],
+      "visualArchetypes": ["action"],
+      "linkSizes": ["xs", "sm", "md", "icon-xs", "icon-sm", "icon"]
+    },
+    "contract": {
+      "defaultLinkSize": "icon",
+      "linkSizes": {
+        "$ref": "#/lists/linkSizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
 }
