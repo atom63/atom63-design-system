@@ -22,10 +22,13 @@ import { createRoot } from 'react-dom/client'
 import { describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 
-import { freezeMotion } from '../.storybook/stable-media'
+import { freezeMotion, pinRemoteImages, settleMedia } from '../.storybook/stable-media'
 import { PHONE_VIEWPORT, describeElement, isVisible } from '../craft/rules'
 
 freezeMotion()
+// A remote image (Avatar's pravatar.cc photo) can arrive between the two shots and swap out
+// a fallback; pin it to the local placeholder the visual and craft setups use.
+pinRemoteImages()
 
 type StoryModule = Parameters<typeof composeStories>[0]
 
@@ -73,6 +76,24 @@ const imagesSettled = (host: Element) =>
   )
 
 const shot = (element: Element) => page.screenshot({ element, save: false })
+
+/**
+ * The pointer shot, once the story has stopped changing: two shots in a row that match. A
+ * component that swaps content after a preload (Avatar shows its fallback until its image has
+ * loaded) would otherwise be caught mid-swap, and the touch shot taken after it would differ.
+ */
+async function settledShot(host: Element, frame: Element): Promise<string> {
+  let previous = await shot(frame)
+  for (let attempt = 0; attempt < 5; attempt++) {
+    await settleMedia()
+    await imagesSettled(host)
+    await frames()
+    const next = await shot(frame)
+    if (next === previous) return next
+    previous = next
+  }
+  return previous
+}
 
 async function pixels(base64: string): Promise<ImageData> {
   const response = await fetch(`data:image/png;base64,${base64}`)
@@ -143,8 +164,8 @@ describe('touch adds hit area, never visual size', () => {
         flushSync(() => root.render(createElement(story)))
         await frames()
         await imagesSettled(host)
+        const pointerShot = await settledShot(host, frame)
         const pointer = sizes(host)
-        const pointerShot = await shot(frame)
         await setInput('touch')
         const touch = sizes(host)
         const touchShot = await shot(frame)
