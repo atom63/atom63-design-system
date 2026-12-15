@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/theme.schema.json",
+  "title": "Atom63 theme",
+  "description": "A theme's entry in the registry: packages/design/tokens/themes/<id>/theme.json. The folder name is the theme's id (the value of data-a63-theme); the folder also holds theme.resolver.json (its DTCG values, one context per mode) and, where DTCG cannot type a value, theme.native.css. `pnpm generate:design` builds every list of themes (the stylesheet index, the package exports, the personalization axis, the Figma sources) from these folders.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "summary", "modeSplit"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": {
+      "description": "The label people see in a theme picker.",
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "description": "The theme's character in one sentence.",
+      "type": "string",
+      "minLength": 1
+    },
+    "default": {
+      "description": "The theme a scope gets when it names none. Exactly one theme is the default.",
+      "const": true
+    },
+    "modeSplit": {
+      "description": "True when the theme rewrites semantic paint, so it must declare light and dark values itself; false when it changes material only and takes the mode from the semantics.",
+      "type": "boolean"
+    }
+  }
+}

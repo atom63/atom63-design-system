@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-export const brandSource = 'packages/styles/src/tokens/brand-ramp.resolver.json'
+export const brandSource = 'packages/design/tokens/brand-ramp.resolver.json'
 
 /** Quoted brand ids, such as 'blue', in a list's source text. */
 const ids = text =>
@@ -17,7 +17,7 @@ const ids = text =>
 /** Each hand-written list: the file and how to read its brand ids from the source text. */
 export const brandLists = [
   {
-    file: 'packages/styles/src/tokens/foundation/primitives.tokens.json',
+    file: 'packages/design/tokens/foundation/primitives.tokens.json',
     read: text => Object.keys(JSON.parse(text).color.brand),
   },
   {
@@ -67,7 +67,7 @@ export function brandListProblems(readText) {
     }
   }
   // brand-action holds per-brand exceptions, so it may list fewer brands, never others.
-  const actionFile = 'packages/styles/src/tokens/brand-action.resolver.json'
+  const actionFile = 'packages/design/tokens/brand-action.resolver.json'
   for (const id of sourceBrands(readText(actionFile))) {
     if (!expected.includes(id))
       problems.push(`${actionFile}: ${id} is not a brand in ${brandSource}`)

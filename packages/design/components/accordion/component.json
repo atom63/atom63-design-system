@@ -246,5 +246,95 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "iconVariants": ["chevron", "plus-minus"],
+      "states": {
+        "values": ["closed", "hover", "open", "focus-visible", "disabled"],
+        "deprecatedAliases": {
+          "focusVisible": "focus-visible"
+        }
+      },
+      "slots": [
+        "accordion",
+        "accordion-item",
+        "accordion-trigger",
+        "accordion-indicator",
+        "accordion-content",
+        "accordion-content-inner"
+      ],
+      "visualArchetypes": ["surface", "trigger"]
+    },
+    "composition": {
+      "requiredParts": [
+        {
+          "part": "AccordionTrigger",
+          "within": "AccordionItem",
+          "reason": "AccordionTrigger is the heading button that opens the item; without it the item cannot be opened."
+        },
+        {
+          "part": "AccordionContent",
+          "within": "AccordionItem",
+          "reason": "AccordionContent is the panel the trigger opens; without it the trigger controls nothing."
+        }
+      ]
+    },
+    "contract": {
+      "accessibility": {
+        "pattern": "accordion",
+        "options": {
+          "collapse": "collapsible",
+          "expand": "single"
+        }
+      },
+      "defaultIconVariant": "chevron",
+      "iconVariants": {
+        "$ref": "#/lists/iconVariants"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What an accordion is, independent of any platform: the glyph its trigger shows.",
+      "axes": {
+        "icon": ["chevron", "plus-minus"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "icon": {
+              "list": "iconVariants",
+              "map": {
+                "chevron": {
+                  "icon": "chevron"
+                },
+                "plus-minus": {
+                  "icon": "plus-minus"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Accordion",
+      "platformAdaptations": {
+        "react": [
+          "Uses button and region disclosure semantics with optional single or multiple open sections."
+        ]
+      }
+    }
   }
 }

@@ -140,5 +140,41 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "compositions": ["full", "collapsed", "custom-separator"],
+      "states": {
+        "values": ["rest", "hover", "focus-visible", "current"],
+        "deprecatedAliases": {
+          "focus": "focus-visible"
+        }
+      },
+      "slots": [
+        "breadcrumb",
+        "breadcrumb-list",
+        "breadcrumb-item",
+        "breadcrumb-link",
+        "breadcrumb-page",
+        "breadcrumb-separator",
+        "breadcrumb-ellipsis"
+      ],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "compositions": {
+        "$ref": "#/lists/compositions"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
   }
 }

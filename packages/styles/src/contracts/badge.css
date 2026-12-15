@@ -1,12 +1,12 @@
 /*
- * Generated from src/contracts/badge.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/contracts/badge.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Badge palette contract: aliases of the semantic category and status tints (--a63-category-*, --a63-status-*-subtle-*), kept so recipes and themes that read --a63-badge-* keep working. The dark block repeats the aliases so a nested dark scope resolves them against its own roles.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/contracts/badge.resolver.json#/modifiers/mode/contexts/light */
+  /* source: packages/design/tokens/contracts/badge.resolver.json#/modifiers/mode/contexts/light */
   :root,
   .light,
   [data-a63-mode='light'] {
@@ -52,7 +52,7 @@
     --a63-badge-error-foreground: var(--a63-action-danger-subtle-foreground);
   }
 
-  /* source: src/contracts/badge.resolver.json#/modifiers/mode/contexts/dark */
+  /* source: packages/design/tokens/contracts/badge.resolver.json#/modifiers/mode/contexts/dark */
   :is(.dark, [data-a63-mode='dark']) {
     --a63-badge-red-accent: var(--a63-category-red);
     --a63-badge-red-foreground: var(--a63-category-red-subtle-foreground);
@@ -96,7 +96,7 @@
     --a63-badge-error-foreground: var(--a63-action-danger-subtle-foreground);
   }
 
-  /* source: src/contracts/badge.resolver.json#/$extensions/io.atom63.css/rescope */
+  /* source: packages/design/tokens/contracts/badge.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
   [data-a63-surface] {
     /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */

@@ -23,7 +23,7 @@ const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 const root = path.resolve(designDir, '../..')
 const uiReactRequire = createRequire(path.join(root, 'packages/ui-react/package.json'))
 
-const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
+export const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
 const AXES = ['variant', 'size', 'shape', 'tone']
 
@@ -39,7 +39,7 @@ export function specComponents() {
 }
 
 export const contractFile = name => `packages/ui-foundation/contracts/components/${name}.json`
-const specFile = name => `packages/design/components/${name}/component.json`
+export const specFile = name => `packages/design/components/${name}/component.json`
 const recipeFile = name => `packages/design/components/${name}/recipe.json`
 
 function validator() {
@@ -83,11 +83,12 @@ export function componentProblems(
   const at = message => problems.push(`${file}: ${message}`)
   if (spec.component !== name)
     at(`names component "${spec.component}" but sits in components/${name}`)
-  if (!existsSync(path.join(root, contractFile(name)))) {
-    at(`has no contract at ${contractFile(name)}`)
+  // The spec's own `contract` block is the contract; ui-foundation's JSON is generated from it.
+  contract ??= spec.contract
+  if (!contract) {
+    at('has no `contract` block')
     return problems
   }
-  contract ??= readJson(contractFile(name))
   const recipe = existsSync(path.join(root, recipeFile(name))) ? readJson(recipeFile(name)) : null
   const bindingFile = unbound
     ? undefined
@@ -293,12 +294,6 @@ export function componentProblems(
     }
   }
 
-  // The contract's cross-renderer block is generated from here.
-  if (contract.crossRenderer) {
-    const projected = crossRendererProjection(name, contract.crossRenderer, spec)
-    if (JSON.stringify(projected) !== JSON.stringify(contract.crossRenderer))
-      at(`${contractFile(name)} crossRenderer differs from this spec; run \`pnpm generate:design\``)
-  }
   return problems
 }
 
@@ -360,7 +355,7 @@ export function tokenIndex() {
   return index
 }
 
-/** Every component's problems, and how many components have a spec out of all with a contract. */
+/** Every component's problems, and how many of the web components (ui-react's) have a spec. */
 export function completenessProblems() {
   const tokens = tokenIndex()
   const check = validator()
@@ -368,9 +363,16 @@ export function completenessProblems() {
   const problems = names.flatMap(name => componentProblems(name, { tokens, check }))
   const renderers = renderersProblems()
   problems.push(...(renderers.length ? renderers : conformanceProblems()))
-  const contracts = readdirSync(
-    path.join(root, 'packages/ui-foundation/contracts/components')
-  ).filter(file => file.endsWith('.json')).length
+  // Every component the web renders is held to a spec; its contract lives there too.
+  const web = readdirSync(path.join(root, 'packages/ui-react/src/components'), {
+    withFileTypes: true,
+  })
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
+  for (const name of web)
+    if (!names.includes(name))
+      problems.push(`packages/ui-react/src/components/${name} has no spec in packages/design`)
+  const contracts = web.length
   const deferred = names.filter(name => readJson(specFile(name)).motion === 'deferred').length
   return { problems, specs: names.length, contracts, deferred }
 }

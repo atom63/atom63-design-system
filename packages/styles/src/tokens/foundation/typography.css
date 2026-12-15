@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/foundation/typography.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/foundation/typography.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Typography — responsive type scale.
@@ -22,7 +22,7 @@
 @import './typography.native.css';
 
 @layer a63.tokens {
-  /* source: src/tokens/foundation/typography.resolver.json#/sets/base */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/sets/base */
   :root {
     --typography-2xs-font-size-unscaled: 11px;
     --typography-2xs-line-height-unscaled: 13px;
@@ -61,7 +61,7 @@
   }
 
   @media (min-width: 40rem) {
-    /* source: src/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/0 */
+    /* source: packages/design/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/0 */
     :root {
       --typography-lg-font-size-unscaled: 17px;
       --typography-lg-line-height-unscaled: 26px;
@@ -85,7 +85,7 @@
   }
 
   @media (min-width: 48rem) {
-    /* source: src/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/1 */
+    /* source: packages/design/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/1 */
     :root {
       --typography-xl-font-size-unscaled: 19px;
       --typography-xl-line-height-unscaled: 24px;
@@ -108,7 +108,7 @@
     }
   }
 
-  /* source: src/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/2 */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/2 */
   [data-window-size='xs'] {
     --typography-2xs-font-size-unscaled: 11px;
     --typography-2xs-line-height-unscaled: 13px;
@@ -146,7 +146,7 @@
     --typography-11xl-line-height-unscaled: 60px;
   }
 
-  /* source: src/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/3 */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/3 */
   [data-window-size='sm'] {
     --typography-2xs-font-size-unscaled: 11px;
     --typography-2xs-line-height-unscaled: 13px;
@@ -184,7 +184,7 @@
     --typography-11xl-line-height-unscaled: 60px;
   }
 
-  /* source: src/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/4 */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/emit/4 */
   [data-window-size='md'],
   [data-window-size='lg'],
   [data-window-size='xl'] {
@@ -224,7 +224,7 @@
     --typography-11xl-line-height-unscaled: 60px;
   }
 
-  /* source: src/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/carry */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/$extensions/io.atom63.css/carry */
   :root,
   [data-window-size],
   [data-a63-type-scale],
@@ -335,28 +335,28 @@
 }
 
 @layer base {
-  /* source: src/tokens/foundation/typography.resolver.json#/sets/text-scale-sm */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/sets/text-scale-sm */
   .text-scale-sm {
     --typography-scale: 0.8;
   }
 }
 
 @layer base {
-  /* source: src/tokens/foundation/typography.resolver.json#/sets/text-scale-normal */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/sets/text-scale-normal */
   .text-scale-normal {
     --typography-scale: 1;
   }
 }
 
 @layer base {
-  /* source: src/tokens/foundation/typography.resolver.json#/sets/text-scale-lg */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/sets/text-scale-lg */
   .text-scale-lg {
     --typography-scale: 1.2;
   }
 }
 
 @layer base {
-  /* source: src/tokens/foundation/typography.resolver.json#/sets/text-scale-xl */
+  /* source: packages/design/tokens/foundation/typography.resolver.json#/sets/text-scale-xl */
   .text-scale-xl {
     --typography-scale: 1.4;
   }

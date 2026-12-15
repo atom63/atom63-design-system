@@ -12,6 +12,7 @@ import { ButtonVariant } from '@atom63/ui-foundation';
 import { ComponentProps } from 'react';
 import * as React_2 from 'react';
 import { ReactNode } from 'react';
+import { Theme } from '@atom63/ui-foundation';
 import { useRender } from '@base-ui/react/use-render';
 
 // @public
@@ -480,20 +481,8 @@ export interface SwatchTokenControlProps<T extends string> {
     value: T;
 }
 
-// @public (undocumented)
-export const THEME_OPTIONS: readonly [{
-    readonly id: "modern";
-    readonly name: "Modern";
-}, {
-    readonly id: "aqua";
-    readonly name: "Aqua";
-}, {
-    readonly id: "retro";
-    readonly name: "Retro";
-}, {
-    readonly id: "terminal";
-    readonly name: "Terminal";
-}];
+// @public
+export const THEME_OPTIONS: readonly PersonalizationOption<ThemeId>[];
 
 // @public (undocumented)
 export type ThemeContextValue = {
@@ -508,8 +497,8 @@ export type ThemeContextValue = {
     disableTransitions: () => void;
 };
 
-// @public (undocumented)
-export type ThemeId = 'modern' | 'aqua' | 'retro' | 'terminal';
+// @public
+export type ThemeId = Theme;
 
 // @public
 export type ThemeMode = ColorMode;

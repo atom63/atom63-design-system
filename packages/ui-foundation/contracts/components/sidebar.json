@@ -10,7 +10,9 @@
     "menuButtonVariants": ["default", "outline"],
     "menuButtonSizes": {
       "values": ["sm", "md", "lg"],
-      "deprecatedAliases": { "default": "md" }
+      "deprecatedAliases": {
+        "default": "md"
+      }
     },
     "menuButtonTones": ["neutral", "accent"],
     "menuSubButtonSizes": ["sm", "md"],

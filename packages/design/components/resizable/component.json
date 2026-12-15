@@ -112,5 +112,43 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "orientations": ["horizontal", "vertical"],
+      "variants": ["line", "grip"],
+      "states": {
+        "values": ["rest", "hover", "focus-visible", "dragging", "disabled"],
+        "deprecatedAliases": {
+          "idle": "rest"
+        }
+      },
+      "slots": [
+        "resizable-panel-group",
+        "resizable-panel",
+        "resizable-handle",
+        "resizable-handle-grip"
+      ],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultOrientation": "horizontal",
+      "orientations": {
+        "$ref": "#/lists/orientations"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
   }
 }

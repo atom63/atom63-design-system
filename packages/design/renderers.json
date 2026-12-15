@@ -648,9 +648,9 @@
         "file": "crates/atom63-behavior/tests/transitions.rs",
         "name": "every_transition_case_passes",
         "passed": {
-          "commit": "85fba8a",
-          "transitionsSha256": "f8790c0f2b3631a2c682418b98ce7e5e868a3267952aa6b443a90499db560f17",
-          "cases": 154
+          "commit": "ee9b198",
+          "transitionsSha256": "5c7105475a7fecf2c8a6b14b56ff506c0a35b6aadf4c012be22d0e3637445653",
+          "cases": 164
         }
       }
     }

@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/theme-scope.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/theme-scope.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Theme and colour scopes.
@@ -18,7 +18,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/theme-scope.resolver.json#/sets/theme-scope */
+  /* source: packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope */
   :where([data-a63-theme]) {
     --a63-action-control-border-width: var(--a63-control-border-width);
     --a63-action-control-focus-ring-width: var(--a63-control-focus-ring-width);
@@ -331,7 +331,7 @@
     --terminal-overlay-glow: initial;
   }
 
-  /* source: src/tokens/theme-scope.resolver.json#/sets/color-scope */
+  /* source: packages/design/tokens/theme-scope.resolver.json#/sets/color-scope */
   :where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]) {
     --a63-action-control-shadow: var(--a63-control-shadow);
     --a63-action-control-shadow-active: var(--a63-control-shadow-active);

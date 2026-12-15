@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 import { fromOklab, fromOklch, fromSrgb, toRgba } from '../../packages/design/lib/color.mjs'
+import { readThemes } from '../../packages/design/scripts/themes.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -34,8 +35,13 @@ function option(name, fallback) {
   return index === -1 ? fallback : process.argv[index + 1]
 }
 
-/** The looks every case is drawn in: theme × mode, on the default brand. */
-const THEMES = ['default', 'aqua', 'modern', 'retro', 'terminal']
+/** The looks every case is drawn in: theme × mode, on the default brand ('default' sets none). */
+const THEMES = [
+  'default',
+  ...readThemes()
+    .themes.map(theme => theme.id)
+    .sort(),
+]
 const MODES = ['light', 'dark']
 const BRANDS = ['blue', 'orange', 'green', 'pink', 'violet', 'rose']
 

@@ -81,6 +81,21 @@ import { print, references as readsOf } from '../../design/lib/expression.mjs'
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const tokensRoot = path.join(packageRoot, 'src/tokens')
 
+/**
+ * Where a token source under src/ is written: packages/design/tokens, which `pnpm generate:design`
+ * copies to src/tokens (and src/contracts, src/themes, src/motion) for this build. Each theme is a
+ * folder there (themes/<id>/theme.resolver.json), copied flat (src/themes/<id>.resolver.json).
+ */
+export const designSourceOf = stylesRelative =>
+  stylesRelative
+    .replace(/^src\/tokens\//, 'packages/design/tokens/')
+    // A theme is a folder: src/themes/<id>.resolver.json is themes/<id>/theme.resolver.json.
+    .replace(
+      /^src\/themes\/([^/]+)\.(resolver\.json|native\.css)$/,
+      'packages/design/tokens/themes/$1/theme.$2'
+    )
+    .replace(/^src\/(contracts|motion)\//, 'packages/design/tokens/$1/')
+
 function formatColor(value, name) {
   const { colorSpace, components, alpha = 1 } = value
   if (colorSpace === 'srgb') {
@@ -545,7 +560,10 @@ function stopAtNestedTheme(selector) {
 
 function render(sourcePath, document, rules, knownNames) {
   // POSIX separators, so the header is the same when generated on Windows.
-  const relativeSource = path.relative(packageRoot, sourcePath).split(path.sep).join('/')
+  // The file is a copy; its source is written in packages/design/tokens (ADR 0010).
+  const relativeSource = designSourceOf(
+    path.relative(packageRoot, sourcePath).split(path.sep).join('/')
+  )
   const summary = document.$description ?? document.description
   const description = summary
     ? `\n *\n${summary

@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/panel.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/panel.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Panel personalization axis.
@@ -10,12 +10,12 @@
 @import './panel.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
-  /* source: src/tokens/panel.resolver.json#/modifiers/panel/contexts/solid */
+  /* source: packages/design/tokens/panel.resolver.json#/modifiers/panel/contexts/solid */
   [data-a63-panel='solid'] {
     --a63-surface-opacity: 1;
   }
 
-  /* source: src/tokens/panel.resolver.json#/modifiers/panel/contexts/translucent */
+  /* source: packages/design/tokens/panel.resolver.json#/modifiers/panel/contexts/translucent */
   [data-a63-panel='translucent'] {
     --a63-surface-opacity: 0.8;
   }

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import manifest from '../../generated/atom63.tokens.json'
 import { resetRoot, root } from '../test/apply-styles'
+import { themeIds } from '../test/themes'
 
 /*
  * An oklch color-mix() interpolates hue. When one operand is a slightly tinted
@@ -75,7 +76,7 @@ describe('color-mix interpolation space', () => {
 
   it('never mixes a tinted neutral in oklch', () => {
     const violations = new Set<string>()
-    for (const theme of ['modern', 'aqua', 'retro', 'terminal'])
+    for (const theme of themeIds)
       for (const surface of ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'])
         for (const mode of ['light', 'dark']) {
           const element = root()

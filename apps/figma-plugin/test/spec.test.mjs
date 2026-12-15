@@ -6,6 +6,12 @@ import { createCascade, evalAs, resolverFor, rootState, toRgba, Unevaluable } fr
 import { buildSpecReport, cssName, resolveSpecValue } from '../src/spec.mjs'
 import { sources } from '../src/sources.mjs'
 import { readGeneratedCss, stylesRoot } from './generated-css.mjs'
+import { readThemes } from '../../../packages/design/scripts/themes.mjs'
+
+// One theme mode per theme folder, by id.
+const themeIds = readThemes()
+  .themes.map(theme => theme.id)
+  .sort()
 
 const { spec, skipped } = buildSpecReport()
 const generated = readGeneratedCss()
@@ -32,7 +38,7 @@ test('the spec has the D3 collections, with the default mode first', () => {
     [
       ['primitives', ['Value']],
       ['brand', ['blue', 'orange', 'green', 'pink', 'violet', 'rose']],
-      ['theme', ['default', 'aqua', 'modern', 'retro', 'terminal']],
+      ['theme', ['default', ...themeIds]],
       ['semantics', ['Light', 'Dark']],
       ['density', ['comfortable', 'compact']],
       ['radius', ['default', 'none', 'subtle', 'round']],

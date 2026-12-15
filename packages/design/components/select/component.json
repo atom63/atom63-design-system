@@ -163,6 +163,7 @@
             "part": "root"
           },
           "from": ["closed"],
+          "blockedBy": ["disabled"],
           "to": "open",
           "emits": "open-change",
           "focus": "first-focusable"
@@ -212,6 +213,7 @@
             "part": "item"
           },
           "from": ["open"],
+          "blockedBy": ["disabled-item"],
           "to": "closed",
           "emits": "value-change",
           "focus": "origin"
@@ -331,6 +333,149 @@
       },
       "direction": "none",
       "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "sizes": ["sm", "md", "lg"],
+      "variants": ["default", "ghost"],
+      "states": [
+        "closed",
+        "hover",
+        "open",
+        "placeholder",
+        "focus-visible",
+        "disabled",
+        "highlighted-item",
+        "selected-item",
+        "disabled-item",
+        "invalid"
+      ],
+      "slots": [
+        "select-trigger",
+        "select-value",
+        "select-icon",
+        "select-positioner",
+        "select-popup",
+        "select-surface",
+        "select-list",
+        "select-scroll-up-arrow",
+        "select-scroll-down-arrow",
+        "select-item",
+        "select-item-indicator",
+        "select-item-text",
+        "select-group",
+        "select-group-label",
+        "select-separator"
+      ],
+      "tokenSlots": [
+        "field.background",
+        "field.border",
+        "field.radius",
+        "field.shadow",
+        "field.focusRing",
+        "field.focusBorder",
+        "field.height",
+        "field.paddingInline",
+        "field.fontSize",
+        "field.iconSize",
+        "field.gap"
+      ],
+      "visualArchetypes": ["field", "trigger", "overlay", "menu"]
+    },
+    "composition": {
+      "requiredParts": [
+        {
+          "part": "SelectTrigger",
+          "within": "Select",
+          "reason": "SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used."
+        },
+        {
+          "part": "SelectPopup",
+          "within": "Select",
+          "reason": "SelectPopup holds the options; a Select without one opens nothing."
+        }
+      ]
+    },
+    "contract": {
+      "accessibility": {
+        "pattern": "combobox-select-only",
+        "knownGaps": [
+          {
+            "check": "combobox-active-descendant",
+            "reason": "Base UI Select moves DOM focus onto the options instead of keeping it on the combobox with aria-activedescendant, and has no option to change it. The APG Combobox pattern requires DOM focus to stay on the combobox (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), so this is a gap, not a variant. Screen readers still announce the focused option."
+          }
+        ]
+      },
+      "defaultSize": "md",
+      "defaultVariant": "default",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "tokenSlots": {
+        "$ref": "#/lists/tokenSlots"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a select is, independent of any platform: its trigger size.",
+      "axes": {
+        "size": ["sm", "md", "lg"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "size": {
+              "list": "sizes",
+              "map": {
+                "sm": {
+                  "size": "sm"
+                },
+                "md": {
+                  "size": "md"
+                },
+                "lg": {
+                  "size": "lg"
+                }
+              },
+              "extensions": {}
+            },
+            "variant": {
+              "list": "variants",
+              "map": {},
+              "extensions": {
+                "default": {
+                  "description": "The field: a filled, bordered box."
+                },
+                "ghost": {
+                  "description": "No box at rest, a ghost button's fill on hover; the value reads in the type around it, as a title or a breadcrumb that picks."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Select",
+      "platformAdaptations": {
+        "react": [
+          "Uses web combobox and listbox semantics with keyboard highlighting, a positioned popup, and focus-visible feedback."
+        ]
+      }
     }
   }
 }

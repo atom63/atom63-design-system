@@ -1,5 +1,5 @@
 /*
- * Generated from src/contracts/action.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/contracts/action.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Action contract — momentary controls that perform an action now.
@@ -18,7 +18,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/contracts/action.tokens.json# */
+  /* source: packages/design/tokens/contracts/action.tokens.json# */
   :root {
     --a63-action-control-border-width: var(--a63-control-border-width);
     --a63-action-control-focus-ring-width: var(--a63-control-focus-ring-width);

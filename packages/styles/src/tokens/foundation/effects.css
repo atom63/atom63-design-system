@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/foundation/effects.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/foundation/effects.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Effects — shared shadow + blur scales
@@ -13,7 +13,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/foundation/effects.resolver.json#/sets/01-root-light */
+  /* source: packages/design/tokens/foundation/effects.resolver.json#/sets/01-root-light */
   :root,
   .light {
     --effect-shadow-2xs: 0px 1px 1px 0px rgb(0 0 0 / 0.04);
