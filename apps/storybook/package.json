@@ -9,6 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project=storybook",
     "test:craft": "vitest run --project=craft --project=craft-rules",
+    "test:stories": "vitest run --project=storybook --project=craft --project=craft-rules --project=a11y --project=invariants",
+    "check:craft-baseline": "node craft/check-baseline-stories.mjs",
     "test:cross-browser": "vitest run --project='cross-browser*'",
     "test:ssr": "vitest run --project=ssr",
     "test:visual": "vitest run --project=visual",
