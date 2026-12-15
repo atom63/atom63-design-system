@@ -1,5 +1,15 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.33
+
+### Minor Changes
+
+- [#832](https://github.com/atom63/atom63-design-system/pull/832) [`f9a5914`](https://github.com/atom63/atom63-design-system/commit/f9a591496cc5e3db29c2e3358b93fd192647b346) Thanks [@atom63](https://github.com/atom63)! - Themes come from a registry of folders: each theme is `packages/design/tokens/themes/<id>/` (`theme.json` with its name, summary, default and mode split; `theme.resolver.json`; `theme.native.css`), and every list of themes is generated from those folders. `@atom63/ui-foundation` exports `themeRegistry`, `themeIds` and `defaultThemeId`, which set the `theme` personalization axis; `THEME_OPTIONS` in `@atom63/ui-react/theme` and the starter's theme picker read their labels from it. `@atom63/styles` generates `./themes` and the `./themes/<id>` exports from the folders; `./themes` now imports retro before terminal (the registry order). No theme's values change.
+
+### Patch Changes
+
+- [#827](https://github.com/atom63/atom63-design-system/pull/827) [`e15c181`](https://github.com/atom63/atom63-design-system/commit/e15c1811a6c675843b616d834f639f903b037226) Thanks [@atom63](https://github.com/atom63)! - The component contracts are now generated from the `contract` block of each component's spec in `packages/design`; the generated modules name that source. No API change.
+
 ## 0.2.0-beta.32
 
 ### Minor Changes
