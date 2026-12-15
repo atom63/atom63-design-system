@@ -1194,6 +1194,42 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
+    "chat-approval": {
+      "source": "packages/ui-foundation/contracts/components/chat-approval.json",
+      "exportName": "chatApprovalContract",
+      "maturity": "preview",
+      "description": "Asks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.",
+      "axes": [{ "name": "statuses", "values": ["requested", "allowed", "denied"] }],
+      "slots": [
+        "chat-approval",
+        "chat-approval-icon",
+        "chat-approval-title",
+        "chat-approval-description",
+        "chat-approval-actions",
+        "chat-approval-result"
+      ],
+      "states": ["requested", "allowed", "denied"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
+    "chat-attachment": {
+      "source": "packages/ui-foundation/contracts/components/chat-attachment.json",
+      "exportName": "chatAttachmentContract",
+      "maturity": "preview",
+      "description": "A file sent with a message or waiting in a composer: a chip with a square preview, the file's name and type, and a remove button when the host can remove it. ChatAttachments lays chips out in a wrapping list.",
+      "axes": [],
+      "slots": [
+        "chat-attachments",
+        "chat-attachment",
+        "chat-attachment-preview",
+        "chat-attachment-name",
+        "chat-attachment-description",
+        "chat-attachment-remove"
+      ],
+      "states": ["rest", "busy"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
     "chat-composer": {
       "source": "packages/ui-foundation/contracts/components/chat-composer.json",
       "exportName": "chatComposerContract",
@@ -1245,11 +1281,30 @@
         "chat-message",
         "chat-message-avatar",
         "chat-message-body",
+        "chat-message-attachments",
         "chat-message-content",
         "chat-message-error",
         "chat-message-actions"
       ],
       "states": ["rest", "streaming", "error"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
+    },
+    "chat-sources": {
+      "source": "packages/ui-foundation/contracts/components/chat-sources.json",
+      "exportName": "chatSourcesContract",
+      "maturity": "preview",
+      "description": "The pages and documents an assistant reply drew on, in a collapsible list under the reply. Each ChatSource is a link with its host under its title, or text for a document.",
+      "axes": [],
+      "slots": [
+        "chat-sources",
+        "chat-sources-trigger",
+        "chat-sources-content",
+        "chat-source",
+        "chat-source-icon",
+        "chat-source-description"
+      ],
+      "states": ["closed", "hover", "open", "focus-visible"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },

@@ -33,6 +33,11 @@ export type ChatMessageProps = React.ComponentProps<'article'> & {
   from: ChatMessageRole
   /** Buttons under the message, such as copy, retry and feedback. */
   actions?: React.ReactNode
+  /**
+   * Files sent with the message, as ChatAttachments: drawn above the content, outside the bubble,
+   * on the turn's side.
+   */
+  attachments?: React.ReactNode
   /** Draws the assistant's message as plain text (the default) or in a bubble. The user's message is always a bubble. */
   appearance?: ChatMessageAppearance
   /** An Avatar beside the message. */
@@ -75,6 +80,7 @@ const DEFAULT_LABELS: Record<ChatMessageRole, string> = { assistant: 'Assistant'
  */
 export function ChatMessage({
   actions,
+  attachments,
   appearance = chatMessageContract.defaultAppearance,
   avatar,
   children,
@@ -105,6 +111,11 @@ export function ChatMessage({
         </div>
       ) : null}
       <div className="a63-ChatMessage-body" data-slot="chat-message-body">
+        {attachments ? (
+          <div className="a63-ChatMessage-attachments" data-slot="chat-message-attachments">
+            {attachments}
+          </div>
+        ) : null}
         {/* A reply that failed before any text arrived shows only its error. */}
         {failed && React.Children.toArray(children).every(child => child === '') ? null : (
           <div className="a63-ChatMessage-content" data-slot="chat-message-content">

@@ -89,4 +89,18 @@ describe('ChatMessage', () => {
     expect(message).toHaveAttribute('data-state', 'rest')
     expect(container.querySelector('[data-slot="chat-message-error"]')).toBeNull()
   })
+
+  it('draws attachments before the content, outside the bubble', () => {
+    const { container } = render(
+      <ChatMessage attachments={<span>chart.png</span>} from="user">
+        What is this?
+      </ChatMessage>
+    )
+    const body = container.querySelector('[data-slot="chat-message-body"]')
+    const attachments = container.querySelector('[data-slot="chat-message-attachments"]')
+    const content = container.querySelector('[data-slot="chat-message-content"]')
+    expect(body?.firstElementChild).toBe(attachments)
+    expect(content).not.toContainElement(attachments as HTMLElement)
+    expect(attachments).toHaveTextContent('chart.png')
+  })
 })

@@ -77,6 +77,18 @@
   color: var(--a63-status-danger);
 }
 
+.a63-ChatMessage-attachments {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-inline-size: 100%;
+}
+
+/* The person's files sit on their side, like their bubble. */
+.a63-ChatMessage[data-role='user'] .a63-ChatMessage-attachments :where(.a63-ChatAttachments) {
+  justify-content: flex-end;
+}
+
 .a63-ChatMessage-actions {
   display: flex;
   flex-wrap: wrap;

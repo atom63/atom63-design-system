@@ -8,6 +8,7 @@
   "parts": {
     "root": "",
     "body": " .a63-ChatMessage-body",
+    "attachments": " .a63-ChatMessage-attachments",
     "content": " .a63-ChatMessage-content",
     "error": " .a63-ChatMessage-error",
     "actions": " .a63-ChatMessage-actions"

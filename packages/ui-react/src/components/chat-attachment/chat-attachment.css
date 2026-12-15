@@ -1,0 +1,103 @@
+/*
+ * ChatAttachment — the SURFACE archetype as a chip. One boundary, the subtle
+ * border, on the panel surface, at the control radius one step up so the
+ * preview inside nests concentrically. The preview is a square as tall as the
+ * chip's two lines of type, so the chip keeps its proportions at every density
+ * with no size of its own: a picture fills it,
+ * any other file shows its icon on the muted surface. The name reads in the
+ * primary text at the small type step, cut to one line; the type sits under
+ * it one step down in the secondary text. A remove button closes the chip on
+ * the trailing side. Tokens only.
+ */
+
+.a63-ChatAttachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a63-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a63-ChatAttachment {
+  --chat-attachment-inset: var(--a63-space-1);
+  --chat-attachment-radius: calc(var(--a63-control-radius) + var(--chat-attachment-inset));
+  --chat-attachment-preview-size: calc(
+    var(--typography-sm-line-height) + var(--typography-xs-line-height)
+  );
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a63-space-2);
+  min-width: 0;
+  max-inline-size: 100%;
+  padding: var(--chat-attachment-inset);
+  padding-inline-end: var(--a63-space-3);
+  border: var(--a63-control-border-width) solid var(--a63-border-subtle);
+  border-radius: var(--chat-attachment-radius);
+  background-color: var(--a63-surface-panel);
+  color: var(--a63-text-primary);
+}
+
+.a63-ChatAttachment[data-removable] {
+  padding-inline-end: var(--chat-attachment-inset);
+}
+
+/* The square preview: as tall as the chip's two lines of text, as wide as it is tall. */
+.a63-ChatAttachment-preview {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--chat-attachment-preview-size);
+  block-size: var(--chat-attachment-preview-size);
+  overflow: hidden;
+  border-radius: var(--a63-control-radius);
+  background-color: var(--a63-surface-muted);
+  color: var(--a63-text-secondary);
+}
+
+.a63-ChatAttachment-preview > svg,
+.a63-ChatAttachment-preview > .a63-Spinner {
+  inline-size: var(--a63-control-icon-size-sm);
+  block-size: var(--a63-control-icon-size-sm);
+}
+
+.a63-ChatAttachment-image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.a63-ChatAttachment-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.a63-ChatAttachment-name {
+  overflow: hidden;
+  font-size: var(--typography-sm-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--typography-sm-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-ChatAttachment-description {
+  overflow: hidden;
+  color: var(--a63-text-secondary);
+  font-size: var(--a63-control-font-size-xs);
+  line-height: var(--typography-xs-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a63-ChatAttachment-remove {
+  align-self: center;
+  flex: none;
+}

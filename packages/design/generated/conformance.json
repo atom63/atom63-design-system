@@ -551,6 +551,48 @@
         }
       }
     },
+    "chat-approval": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "names-the-request": "tested",
+          "answers-call-the-host": "tested",
+          "result-replaces-actions": "tested",
+          "focus-follows-the-answer": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "names-the-request": "untested",
+          "answers-call-the-host": "untested",
+          "result-replaces-actions": "untested",
+          "focus-follows-the-answer": "untested"
+        }
+      }
+    },
+    "chat-attachment": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "previews-or-names-the-type": "tested",
+          "busy-is-announced": "tested",
+          "remove-is-named-and-optional": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "previews-or-names-the-type": "untested",
+          "busy-is-announced": "untested",
+          "remove-is-named-and-optional": "untested"
+        }
+      }
+    },
     "chat-composer": {
       "react": {
         "role": "product",
@@ -642,14 +684,15 @@
           "optional-parts-render-only-when-given": "tested",
           "failure-is-explained": "tested",
           "names-the-speaker": "tested",
-          "streaming-reply-is-busy": "tested"
+          "streaming-reply-is-busy": "tested",
+          "attachments-lead-the-turn": "tested"
         }
       },
       "rune": {
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "3979e88",
           "values": 1530
@@ -659,7 +702,28 @@
           "optional-parts-render-only-when-given": "untested",
           "failure-is-explained": "untested",
           "names-the-speaker": "untested",
-          "streaming-reply-is-busy": "untested"
+          "streaming-reply-is-busy": "untested",
+          "attachments-lead-the-turn": "untested"
+        }
+      }
+    },
+    "chat-sources": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "sources-fold-under-a-disclosure": "tested",
+          "a-linked-source-shows-its-host": "tested",
+          "a-document-is-text": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "sources-fold-under-a-disclosure": "untested",
+          "a-linked-source-shows-its-host": "untested",
+          "a-document-is-text": "untested"
         }
       }
     },

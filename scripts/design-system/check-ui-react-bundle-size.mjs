@@ -191,7 +191,11 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // The invisible 44px touch target on every control (#833) takes it to 127.1,
 // and AlertDialog's `container` (a contained, non-page-modal confirm: a context
 // and the Dialog root in trap-focus mode) to 127.2, so it moves to 128.
-const gzipBudgetBytes = 128 * 1024
+// ChatApproval, ChatSources and ChatAttachment (three new components for the
+// agent's approval, source and file parts: the focus hand-off to the answer,
+// the collapsible source list and the file chip with its type names) take it
+// to 129.2, so it moves to 130.
+const gzipBudgetBytes = 130 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
