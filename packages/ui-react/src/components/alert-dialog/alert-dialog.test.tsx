@@ -117,6 +117,9 @@ describe('AlertDialog', () => {
       'data-contained'
     )
     expect(region.querySelector('[data-slot="alert-dialog-header"]')).not.toBeNull()
+    expect(region.querySelector('[data-slot="alert-dialog-portal"]')).toHaveAttribute(
+      'data-contained'
+    )
     expect(screen.getByRole('alertdialog', { name: 'Clear the chat?' })).toBe(popup)
     // The page stays in reach: nothing outside the container is hidden or locked.
     expect(document.body).not.toHaveAttribute('aria-hidden')

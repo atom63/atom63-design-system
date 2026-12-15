@@ -41,6 +41,9 @@
    The backdrop and viewport cover the container, not the page, and centre the
    popup in it; the safe areas belong to the page, so the viewport keeps a plain
    inset. */
+[data-slot='alert-dialog-portal'][data-contained] {
+  display: contents;
+}
 .a63-AlertDialog-backdrop[data-contained],
 .a63-AlertDialog-viewport[data-contained] {
   position: absolute;

@@ -75,6 +75,9 @@ export function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props): Rea
   return (
     <AlertDialogPrimitive.Portal
       container={container ?? contained ?? contextPortalContainer}
+      /* In a container the portal's element is a child of the host's layout;
+         `display: contents` keeps it from adding a box there. */
+      data-contained={contained === null ? undefined : ''}
       data-slot="alert-dialog-portal"
       {...portalProps}
     />
