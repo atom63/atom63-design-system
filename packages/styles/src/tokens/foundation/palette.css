@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/foundation/palette.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/foundation/palette.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Tailwind v4 default color palette — the full 26-hue × 11-stop scale in oklch,
@@ -14,7 +14,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/foundation/palette.tokens.json# */
+  /* source: packages/design/tokens/foundation/palette.tokens.json# */
   :root {
     --color-red-50: oklch(0.971 0.013 17.38);
     --color-red-100: oklch(0.936 0.032 17.717);

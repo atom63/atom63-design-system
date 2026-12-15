@@ -1,0 +1,11 @@
+/*
+ * CSS-native values of terminal.css: values with no DTCG type. The rest of
+ * the contract is generated from terminal.resolver.json. Each declaration here is listed
+ * in native-values.json; see docs/design-system/token-single-source.md.
+ */
+
+[data-a63-theme='terminal'] {
+  --a63-surface-texture-blend: overlay;
+  --a63-overlay-texture-blend: overlay;
+  --a63-weather-backdrop: none;
+}

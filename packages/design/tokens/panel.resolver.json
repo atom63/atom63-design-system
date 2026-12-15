@@ -1,0 +1,50 @@
+{
+  "version": "2025.10",
+  "description": "Panel personalization axis.\n\n[data-a63-panel=\"solid\"|\"translucent\"] sets how opaque the panel and overlay fills are. solid (the default) restates the opacity of 1 so a subtree can switch back; translucent lowers it to 0.8 and blurs what shows through (panel.native.css), the way Frosted UI's panelBackground and Apple's materials do. --a63-surface-opacity scales both stops of the fill mix in semantics.resolver.json, and [data-a63-panel] is a colour scope (theme-scope.resolver.json), so a nested panel scope recomputes the fills. A theme that draws its own surface material (aqua, terminal) declares its fills in the theme layer and keeps them on either value.",
+  "modifiers": {
+    "panel": {
+      "default": "solid",
+      "contexts": {
+        "solid": [
+          {
+            "a63": {
+              "surface": {
+                "opacity": {
+                  "$type": "number",
+                  "$value": 1
+                }
+              }
+            }
+          }
+        ],
+        "translucent": [
+          {
+            "a63": {
+              "surface": {
+                "opacity": {
+                  "$type": "number",
+                  "$value": 0.8
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/modifiers/panel"
+    }
+  ],
+  "$extensions": {
+    "io.atom63.css": {
+      "attribute": "data-a63-panel",
+      "selectors": {
+        "solid": "[data-a63-panel='solid']",
+        "translucent": "[data-a63-panel='translucent']"
+      },
+      "imports": ["./panel.native.css"]
+    }
+  }
+}

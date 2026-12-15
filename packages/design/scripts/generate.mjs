@@ -196,10 +196,75 @@ export function derivationProblems() {
   return { count, problems }
 }
 
+/**
+ * The token sources (DTCG tokens and resolvers, native CSS, the stylesheets that list them) live in
+ * packages/design/tokens; @atom63/styles builds its CSS and manifest from copies at the paths its
+ * build reads: `contracts/`, `themes/` and `motion/` under packages/styles/src, the rest under
+ * packages/styles/src/tokens.
+ */
+export const tokenSourcesDir = 'packages/design/tokens'
+const stylesSrc = 'packages/styles/src'
+const stylesCopyOf = relative =>
+  /^(contracts|themes|motion)\//.test(relative)
+    ? path.join(stylesSrc, relative)
+    : path.join(stylesSrc, 'tokens', relative)
+/** A file under the styles source that only a token source may write. */
+const isTokenSourceCopy = relative =>
+  /^packages\/styles\/src\/(tokens|contracts|themes|motion)\//.test(relative) &&
+  (/\.(tokens|resolver)\.json$|\.native\.css$/.test(relative) ||
+    /\/(native-values|public-tier|springs)\.json$/.test(relative) ||
+    /\/(index|brand|foundation)\.css$/.test(relative))
+
+function syncTokenSources(checkOnly, stale) {
+  const copies = new Map()
+  for (const file of listFiles(path.join(root, tokenSourcesDir))) {
+    const relative = path.relative(path.join(root, tokenSourcesDir), file)
+    copies.set(stylesCopyOf(relative), {
+      text: readFileSync(file, 'utf8'),
+      from: path.join(tokenSourcesDir, relative),
+    })
+  }
+  for (const dir of ['tokens', 'contracts', 'themes', 'motion'])
+    for (const file of listFiles(path.join(root, stylesSrc, dir))) {
+      const relative = path.relative(root, file)
+      if (!isTokenSourceCopy(relative) || copies.has(relative)) continue
+      if (checkOnly) stale.push(`${relative} (a token source outside ${tokenSourcesDir})`)
+      else rmSync(file)
+    }
+  for (const [relative, { text, from }] of copies) {
+    const file = path.join(root, relative)
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
+    if (current === text) continue
+    if (checkOnly) stale.push(`${relative} (from ${from})`)
+    else {
+      mkdirSync(path.dirname(file), { recursive: true })
+      writeFileSync(file, text)
+    }
+  }
+  return copies.size
+}
+
 async function main() {
   const checkOnly = process.argv.includes('--check')
   const problems = []
   const stale = []
+  // First: every reader below (the derivation trees, the theme tables, the cells) reads the copies.
+  const tokenCopies = syncTokenSources(checkOnly, stale)
+  // `--tokens-only` (run first by @atom63/styles generate:tokens) stops after the copies.
+  if (process.argv.includes('--tokens-only') && !stale.length) {
+    console.log(`Copied ${tokenCopies} token sources from ${tokenSourcesDir}.`)
+    return
+  }
+  // Everything after this reads the copies, so a stale one is reported before it is read.
+  if (stale.length) {
+    console.error(
+      `The token sources' copies differ from packages/design/tokens. Run \`pnpm generate:design\` and commit the result; never edit a copy by hand.\n${stale.map(s => `  ${s}`).join('\n')}`
+    )
+    process.exit(1)
+  }
   for (const target of targets) {
     const result = validate(target)
     if (result.problems.length) {
@@ -383,6 +448,7 @@ async function main() {
     themeFiles +
     recipes.length +
     contractOutputs.size +
+    tokenCopies +
     cellComponents.length +
     2
   if (problems.length) {

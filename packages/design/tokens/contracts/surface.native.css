@@ -1,0 +1,13 @@
+/*
+ * CSS-native values of the surface contract: values with no DTCG type. The rest of
+ * the contract is generated from surface.tokens.json. Each declaration here is listed
+ * in native-values.json; see docs/design-system/token-single-source.md.
+ */
+
+:root {
+  /* Rim/edge specular highlight (recipe ::after or an inset shadow layer). */
+  --a63-surface-highlight: none;
+  /* backdrop-filter (blur/saturate) for translucent glass. none = opaque. */
+  --a63-surface-backdrop: var(--a63-panel-backdrop);
+  --a63-surface-texture-blend: normal;
+}

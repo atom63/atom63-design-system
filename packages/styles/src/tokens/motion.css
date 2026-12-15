@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/motion.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/motion.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Motion contract.
@@ -9,7 +9,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/motion.resolver.json#/sets/01-root */
+  /* source: packages/design/tokens/motion.resolver.json#/sets/01-root */
   :root {
     --a63-motion-duration-instant: var(--duration-instant);
     --a63-motion-duration-fast: var(--duration-fast);
@@ -29,7 +29,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    /* source: src/tokens/motion.resolver.json#/sets/02-media-prefers-reduced-motion-reduce-root */
+    /* source: packages/design/tokens/motion.resolver.json#/sets/02-media-prefers-reduced-motion-reduce-root */
     :root {
       --a63-motion-control-feedback-duration: 0ms;
       --a63-motion-duration-normal: 0ms;

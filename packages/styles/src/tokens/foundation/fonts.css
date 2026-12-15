@@ -1,12 +1,12 @@
 /*
- * Generated from src/tokens/foundation/fonts.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/foundation/fonts.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Font families: the family stacks the typography and font axis choose from.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/foundation/fonts.tokens.json# */
+  /* source: packages/design/tokens/foundation/fonts.tokens.json# */
   :root {
     --font-family-sans:
       'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';

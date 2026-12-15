@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/semantics.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/semantics.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Canonical semantic layer.
@@ -12,7 +12,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/semantics.resolver.json#/sets/base */
+  /* source: packages/design/tokens/semantics.resolver.json#/sets/base */
   :root {
     --a63-surface-tint: 0%;
     /* Panel opacity: how much of the panel and overlay fills is opaque, 1 for solid. The panel axis sets it ([data-a63-panel='translucent'] lowers it and blurs what shows through). It scales both stops of the fill mix, so below 1 the rest of the fill is transparent. */
@@ -167,7 +167,7 @@
     --a63-category-stone-subtle: color-mix(in oklab, var(--a63-category-stone) 14%, transparent);
   }
 
-  /* source: src/tokens/semantics.resolver.json#/modifiers/mode/contexts/light */
+  /* source: packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/light */
   :root,
   .light,
   [data-a63-mode='light'] {
@@ -456,7 +456,7 @@
     --a63-if-dark: ;
   }
 
-  /* source: src/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark */
+  /* source: packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark */
   :is(.dark, [data-a63-mode='dark']) {
     /* Tone wash: a tone colour washed over a block's background, such as an alert, a callout or a feedback state. Dark mode doubles it: the same weight reads half as strong on a dark surface. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-tone-wash), <base>). */
     --a63-mix-tone-wash: 8%;
@@ -649,7 +649,7 @@
     --a63-if-dark: initial;
   }
 
-  /* source: src/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope */
+  /* source: packages/design/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-brand],
   [data-a63-surface],
   [data-a63-panel] {
