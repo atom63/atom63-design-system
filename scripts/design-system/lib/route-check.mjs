@@ -11,6 +11,8 @@
  * leaving out the component examples a page shows (Storybook checks those).
  */
 import { createServer } from 'node:net'
+import { availableParallelism } from 'node:os'
+import process from 'node:process'
 
 import axe from 'axe-core'
 import { chromium } from 'playwright'
@@ -110,6 +112,99 @@ function measureDeadScroll(tolerance) {
   return found
 }
 
+/**
+ * Opens one route in `page` and returns its problems: the h1 count, a page
+ * wider than the viewport, empty scroll past the content, a collapsed <main>,
+ * axe violations and console errors.
+ */
+async function checkPage({ page, errors, label, url, viewport, exclude, minMainWidth }) {
+  const problems = []
+  errors.length = 0
+  // Wait for the network to go quiet, but not forever: with several pages open
+  // at once, a page that loads hundreds of chunks (the block gallery) can take
+  // longer than a navigation timeout to get there. It is checked either way.
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 })
+  await page.waitForLoadState('networkidle', { timeout: 30_000 }).catch(() => {})
+  // A page that renders its content after the network goes quiet (a long page
+  // such as the changelog) can still be empty after a fixed delay when the
+  // runner is busy, so wait for its h1 first. A page that never renders one
+  // gets past the wait and fails the h1 count below.
+  await page
+    .waitForFunction(
+      excluded =>
+        [...document.querySelectorAll('h1')].some(
+          heading => !excluded || !heading.closest(excluded)
+        ),
+      exclude,
+      { timeout: 10_000 }
+    )
+    .catch(() => {})
+  await page.waitForTimeout(300)
+
+  const { headings, mainWidth, overflow } = await page.evaluate(
+    excluded => ({
+      headings: [...document.querySelectorAll('h1')].filter(
+        heading => !excluded || !heading.closest(excluded)
+      ).length,
+      mainWidth: Math.round(document.querySelector('main')?.getBoundingClientRect().width ?? 0),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }),
+    exclude
+  )
+  if (headings !== 1) problems.push(`${label}: renders ${headings} h1 elements, expected 1`)
+  if (overflow > 0) problems.push(`${label}: is ${overflow}px wider than the viewport`)
+  for (const { scroller, dead } of await page.evaluate(measureDeadScroll, DEAD_SCROLL_TOLERANCE)) {
+    problems.push(
+      `${label}: ${scroller} scrolls ${dead}px past the end of its content; an in-flow sticky element is probably laid out below it`
+    )
+  }
+  if (minMainWidth) {
+    const required = Math.round(minMainWidth(viewport.width))
+    if (mainWidth < required) {
+      problems.push(
+        `${label}: its <main> is ${mainWidth}px wide, expected at least ${required}px; the layout may have collapsed into a column`
+      )
+    }
+  }
+
+  await page.addScriptTag({ content: axe.source })
+  const violations = await page.evaluate(async excluded => {
+    const result = await window.axe.run(excluded ? { exclude: [excluded] } : document, {
+      resultTypes: ['violations'],
+    })
+    if (!excluded) return result.violations
+    // axe still counts headings inside excluded content when it orders
+    // the page's headings, so a heading that follows an example's own
+    // h1 is reported out of order. Keep only the jumps the page made.
+    const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+    const followsExcluded = selector => {
+      const node = document.querySelector(selector)
+      const index = headings.indexOf(node)
+      return index > 0 && Boolean(headings[index - 1].closest(excluded))
+    }
+    return result.violations
+      .map(violation =>
+        violation.id === 'heading-order'
+          ? {
+              ...violation,
+              nodes: violation.nodes.filter(node => !followsExcluded(node.target.join(' '))),
+            }
+          : violation
+      )
+      .filter(violation => violation.nodes.length > 0)
+  }, exclude)
+  for (const violation of violations) {
+    problems.push(
+      `${label}: axe ${violation.id} (${violation.nodes.length} node(s)): ${violation.help}`
+    )
+  }
+  for (const error of errors) problems.push(`${label}: console error: ${error}`)
+  return problems
+}
+
+/** Pages checked at once: one per core, up to the 4 a CI runner has. More starve a heavy page past its load timeout. */
+const DEFAULT_CONCURRENCY = Math.max(1, Math.min(4, availableParallelism()))
+
 const ALL_COMBINATIONS = ['desktop', 'phone'].flatMap(viewport =>
   MODES.map(mode => ({ mode, viewport }))
 )
@@ -121,6 +216,7 @@ const ALL_COMBINATIONS = ['desktop', 'phone'].flatMap(viewport =>
  *   combinations?: Array<{ viewport: 'desktop' | 'phone' | 'wide', mode: 'light' | 'dark' }>,
  *   exclude?: string,
  *   minMainWidth?: (viewportWidth: number) => number,
+ *   concurrency?: number,
  * }} options `routes` are paths to open, appended to the preview URL
  *   (`/invoices`, `/#invoices`). `combinations` limits the widths and modes
  *   (every width in both modes by default). `exclude` is a selector for
@@ -128,6 +224,8 @@ const ALL_COMBINATIONS = ['desktop', 'phone'].flatMap(viewport =>
  *   `minMainWidth` fails a page whose `<main>` is narrower than it returns
  *   for the viewport's width, which catches a layout that collapses into a
  *   column (`wide` is 2300px, for checking that on a large screen).
+ *   `concurrency` is how many pages are open at once (ROUTE_CHECK_CONCURRENCY
+ *   overrides the default); problems are reported in route order either way.
  * @returns {Promise<{ checked: number, problems: string[], summary: string }>}
  */
 export async function checkRoutes({
@@ -136,105 +234,67 @@ export async function checkRoutes({
   combinations = ALL_COMBINATIONS,
   exclude,
   minMainWidth,
+  concurrency = Number(process.env.ROUTE_CHECK_CONCURRENCY) || DEFAULT_CONCURRENCY,
 }) {
   const server = await preview(appDir)
   const browser = await chromium.launch()
-  const problems = []
+  /* Each page's problems, by combination and route, so the report keeps route order. */
+  const found = combinations.map(() => routes.map(() => []))
   let checked = 0
 
   try {
-    for (const { viewport: viewportName, mode } of combinations) {
-      const viewport = VIEWPORTS[viewportName]
-      // The apps follow prefers-color-scheme until someone picks a mode.
-      const context = await browser.newContext({
-        colorScheme: mode,
-        reducedMotion: 'reduce',
-        viewport,
-      })
-      const page = await context.newPage()
-      const errors = []
-      page.on('console', message => {
-        if (message.type() === 'error') errors.push(message.text().slice(0, 300))
-      })
-      page.on('pageerror', error => errors.push(String(error).slice(0, 300)))
-
-      for (const route of routes) {
-        const label = `${route} (${viewportName}, ${mode})`
-        errors.length = 0
-        await page.goto(`${server.url}${route}`, { waitUntil: 'networkidle' })
-        await page.waitForTimeout(300)
-
-        const { headings, mainWidth, overflow } = await page.evaluate(
-          excluded => ({
-            headings: [...document.querySelectorAll('h1')].filter(
-              heading => !excluded || !heading.closest(excluded)
-            ).length,
-            mainWidth: Math.round(
-              document.querySelector('main')?.getBoundingClientRect().width ?? 0
-            ),
-            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          }),
-          exclude
-        )
-        if (headings !== 1) problems.push(`${label}: renders ${headings} h1 elements, expected 1`)
-        if (overflow > 0) problems.push(`${label}: is ${overflow}px wider than the viewport`)
-        for (const { scroller, dead } of await page.evaluate(
-          measureDeadScroll,
-          DEAD_SCROLL_TOLERANCE
-        )) {
-          problems.push(
-            `${label}: ${scroller} scrolls ${dead}px past the end of its content; an in-flow sticky element is probably laid out below it`
-          )
-        }
-        if (minMainWidth) {
-          const required = Math.round(minMainWidth(viewport.width))
-          if (mainWidth < required) {
-            problems.push(
-              `${label}: its <main> is ${mainWidth}px wide, expected at least ${required}px; the layout may have collapsed into a column`
-            )
+    // Every combination and route is an independent page load, so a few pages
+    // run at once, each in a browser context of its own. A page spends most of
+    // its time waiting (network idle, the settle delay, axe), so this cuts the
+    // wall time several fold on a CI runner's 4 cores.
+    const jobs = combinations.flatMap((combination, c) =>
+      routes.map((route, r) => ({ c, r, route }))
+    )
+    let next = 0
+    const worker = async () => {
+      const contexts = new Map()
+      try {
+        while (next < jobs.length) {
+          const { c, r, route } = jobs[next++]
+          const { viewport: viewportName, mode } = combinations[c]
+          const viewport = VIEWPORTS[viewportName]
+          let entry = contexts.get(c)
+          if (!entry) {
+            // The apps follow prefers-color-scheme until someone picks a mode.
+            const context = await browser.newContext({
+              colorScheme: mode,
+              reducedMotion: 'reduce',
+              viewport,
+            })
+            const page = await context.newPage()
+            const errors = []
+            page.on('console', message => {
+              if (message.type() === 'error') errors.push(message.text().slice(0, 300))
+            })
+            page.on('pageerror', error => errors.push(String(error).slice(0, 300)))
+            entry = { context, page, errors }
+            contexts.set(c, entry)
           }
-        }
-
-        await page.addScriptTag({ content: axe.source })
-        const violations = await page.evaluate(async excluded => {
-          const result = await window.axe.run(excluded ? { exclude: [excluded] } : document, {
-            resultTypes: ['violations'],
+          found[c][r] = await checkPage({
+            ...entry,
+            label: `${route} (${viewportName}, ${mode})`,
+            url: `${server.url}${route}`,
+            viewport,
+            exclude,
+            minMainWidth,
           })
-          if (!excluded) return result.violations
-          // axe still counts headings inside excluded content when it orders
-          // the page's headings, so a heading that follows an example's own
-          // h1 is reported out of order. Keep only the jumps the page made.
-          const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
-          const followsExcluded = selector => {
-            const node = document.querySelector(selector)
-            const index = headings.indexOf(node)
-            return index > 0 && Boolean(headings[index - 1].closest(excluded))
-          }
-          return result.violations
-            .map(violation =>
-              violation.id === 'heading-order'
-                ? {
-                    ...violation,
-                    nodes: violation.nodes.filter(node => !followsExcluded(node.target.join(' '))),
-                  }
-                : violation
-            )
-            .filter(violation => violation.nodes.length > 0)
-        }, exclude)
-        for (const violation of violations) {
-          problems.push(
-            `${label}: axe ${violation.id} (${violation.nodes.length} node(s)): ${violation.help}`
-          )
+          checked++
         }
-        for (const error of errors) problems.push(`${label}: console error: ${error}`)
-        checked++
+      } finally {
+        for (const { context } of contexts.values()) await context.close()
       }
-      await context.close()
     }
+    await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker))
   } finally {
     await browser.close()
     server.stop()
   }
+  const problems = found.flat(2)
 
   return {
     checked,

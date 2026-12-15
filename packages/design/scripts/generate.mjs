@@ -27,6 +27,7 @@ import {
 } from './components.mjs'
 import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
 import { conformanceOutput, renderConformance, renderersProblems } from './conformance.mjs'
+import { layersOutput, layerTable, renderLayerTable } from './layer-values.mjs'
 import { renderRecipes } from './recipes.mjs'
 import {
   readThemes,
@@ -486,14 +487,25 @@ async function main() {
   if (!problems.length)
     for (const name of cellComponents) {
       const file = path.join(root, cellsOutput(name))
-      const next = renderCellTable(name, cellTable(name))
+      const table = cellTable(name)
+      const next = renderCellTable(name, table)
       let current = null
       try {
         current = readFileSync(file, 'utf8')
       } catch {}
-      if (current === next) continue
-      if (checkOnly) stale.push(`${cellsOutput(name)} (from components/${name}/recipe.json)`)
-      else writeFileSync(file, next)
+      if (current !== next) {
+        if (checkOnly) stale.push(`${cellsOutput(name)} (from components/${name}/recipe.json)`)
+        else writeFileSync(file, next)
+      }
+      // The trees of the layered tokens those cells leave unevaluated, for a native renderer.
+      await emit(
+        layersOutput(name),
+        renderLayerTable(name, layerTable(name, table)),
+        `components/${name}/recipe.json and the token sources`,
+        checkOnly,
+        stale,
+        true
+      )
     }
   // The conformance matrix: component × renderer × outcome, from renderers.json and the specs.
   problems.push(...renderersProblems())
