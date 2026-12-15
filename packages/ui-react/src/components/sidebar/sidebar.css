@@ -528,8 +528,6 @@
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
 }
-.a63-Sidebar-menu-button:hover,
-.a63-Sidebar-menu-button:active,
 /* Touch target: a menu button draws at its design-language height; on touch it
    answers 44px tall across its width, as Input does. Rows stack, so a
    neighbour's target overlaps and the later row takes the press. */
@@ -543,6 +541,8 @@
   translate: 0 -50%;
 }
 
+.a63-Sidebar-menu-button:hover,
+.a63-Sidebar-menu-button:active,
 .a63-Sidebar-menu-button[data-open] {
   background-color: var(--sidebar-accent);
   color: var(--sidebar-accent-fg);
