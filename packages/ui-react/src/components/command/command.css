@@ -371,6 +371,7 @@
    in the input, so the option Enter runs takes the system selection colours. */
 @media (forced-colors: active) {
   .a63-Command-item[data-highlighted] {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }

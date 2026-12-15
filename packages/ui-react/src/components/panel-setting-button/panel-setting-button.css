@@ -103,6 +103,7 @@
    an inactive tile, so the active tile takes the system selection colours. */
 @media (forced-colors: active) {
   .a63-Button.a63-PanelSettingButton[data-active] {
+    forced-color-adjust: none;
     --button-background: Highlight;
     --button-foreground: HighlightText;
     --button-state-hover-background: Highlight;

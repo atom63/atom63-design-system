@@ -231,6 +231,7 @@
    every variant takes the system selection colours. */
 @media (forced-colors: active) {
   .a63-ToggleGroup[data-variant] .a63-Toggle.a63-Toggle[data-pressed] {
+    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
