@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/layer.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/layer.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Layer contract.
@@ -13,7 +13,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/layer.tokens.json# */
+  /* source: packages/design/tokens/layer.tokens.json# */
   :root {
     --a63-layer-raised: var(--z-layer-raised);
     --a63-layer-sticky: var(--z-layer-sticky);

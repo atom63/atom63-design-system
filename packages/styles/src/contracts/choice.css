@@ -1,5 +1,5 @@
 /*
- * Generated from src/contracts/choice.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/contracts/choice.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Choice contract — form controls that expose checked/selected value state.
@@ -22,7 +22,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/contracts/choice.tokens.json# */
+  /* source: packages/design/tokens/contracts/choice.tokens.json# */
   :root {
     --a63-choice-thumb: var(--a63-selection-thumb);
     --a63-choice-thumb-fg: var(--a63-selection-thumb-fg);

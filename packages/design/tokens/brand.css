@@ -1,0 +1,8 @@
+/*
+ * Brand personalization axis. Both parts are generated from DTCG resolvers:
+ * the ramp (--a63-brand-50..950 per [data-a63-brand]) from brand-ramp.resolver.json,
+ * and the primary action derived from it from brand-action.resolver.json. This
+ * file stays the one entry point for the brand axis.
+ */
+@import './brand-ramp.css';
+@import './brand-action.css';
