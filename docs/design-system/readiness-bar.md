@@ -116,3 +116,31 @@ Subjects: the 7 page templates, the 13 blocks, AppView, and Page, Section and Re
 | U4 | Every export is documented and findable | `check:agent-index` | — |
 | U5 | Outcome: case-study means are no lower than Round 13, and every failure is traced to a layer | Case-study harness | — |
 
+
+## The 1.0 bar
+
+What the first stable release promises, and what must hold before it ships. Proposed 2026-12-15 (plan of the
+2026-12-14 review, step 4). A gate names its evidence; a gate with no check yet gets one before 1.0.
+
+**What 1.0 covers.** `@atom63/design`, `@atom63/styles`, `@atom63/ui-foundation`, `@atom63/ui-react`,
+`@atom63/eslint-plugin`, `@atom63/cli` and `@atom63/create` move to `1.0.0`. The pattern packages
+(`@atom63/agent`, `@atom63/inform`, `@atom63/widgets`, `@atom63/mdx`) stay beta (N12 B), and so does every
+component whose contract says `preview`. The public personalization axes are mode, brand, radius and density
+(N4 B); the others stay experimental.
+
+**What 1.0 promises.** Semantic versioning on the public surface: the API reports, the public token tier, the
+contracts' axes, slots and states, and the CLI's `--json` envelopes. A breaking change waits for a major; a
+removal is deprecated for at least one minor first, with a lint autofix or codemod where one can exist.
+
+| Id | Gate | Evidence |
+| --- | --- | --- |
+| R1 | A full readiness round on the release candidate: every `stable` component and every layer is ready (3 or more on each applicable criterion), with no open P0 or P1 | Round register in `audits/readiness-rounds.md` |
+| R2 | One source: every component has a spec in `packages/design`, React conformance passes, and Rune's record is not stale for any recipe | `check:completeness`, `generated/conformance.json` |
+| R3 | No baseline in the system's own code: `craft-baseline.json` and `runtime-craft-baseline.json` are empty, every finding fixed, none exempted | `check:craft`, the runtime craft run |
+| R4 | The 1.0 component set is in, each at `stable`: Combobox, DatePicker, Meter, Toolbar and CheckboxGroup join the catalog | Contracts, readiness round |
+| R5 | Docs: every component page has its guidance, its design spec and a demo, and `llms.txt` carries the same | Docs tests |
+| R6 | The surface is frozen: each API report and the public token tier reviewed once more, internal names out of the public tier, `@deprecated` exports removed | `check:api-report`, `check:package-surface` |
+| R7 | Dogfooded: atom63-tools, atom63-vite, atom63-learn and atom63-creative run the release candidate with lint and craft baselines not raised, and atom63-rust syncs from it | Consumer CI on the candidate |
+| R8 | Release path: `release-candidate` then `latest`, trusted publishing, the registry smoke test, and a migration note from the last beta | `check:ds-registry-smoke`, the changelog |
+
+YZ approves the release itself, as for every release.
