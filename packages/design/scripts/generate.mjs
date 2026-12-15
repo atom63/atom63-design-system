@@ -35,8 +35,8 @@ import {
   renderStylesPackage,
   renderThemeIndex,
   renderThemeModule,
-  themeCopyName,
 } from './themes.mjs'
+import { isPublishedKey, stylesSrcDir, tokenSourceKeys, tokenSourcesDir } from './token-sources.mjs'
 import { renderTransitions, transitionsOutput } from './transitions.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -150,12 +150,10 @@ export async function render(target, data) {
 }
 
 /**
- * The token sources that still live in @atom63/styles (ADR 0010: a layer's
- * current location stays its source until it moves here) hold their
- * derivations as expression trees. Every tree must pass the expression schema
- * and print to CSS that parses back to the same tree.
+ * The token sources hold their derivations as expression trees. Every tree must pass the
+ * expression schema and print to CSS that parses back to the same tree.
  */
-export const derivationRoots = ['packages/styles/src']
+export const derivationRoots = ['packages/design/tokens']
 
 /** Where the trees' evaluated values go, per look (scripts/derivation-values.mjs). */
 export const valuesOutput = 'packages/design/generated/derivations.json'
@@ -205,24 +203,14 @@ export function derivationProblems() {
   return { count, problems }
 }
 
+export { tokenSourcesDir }
+
 /**
- * The token sources (DTCG tokens and resolvers, native CSS, the stylesheets that list them) live in
- * packages/design/tokens; @atom63/styles builds its CSS and manifest from copies at the paths its
- * build reads: `contracts/`, `themes/` and `motion/` under packages/styles/src, the rest under
- * packages/styles/src/tokens.
+ * The token sources live in packages/design/tokens and every reader reads them there (see
+ * token-sources.mjs). @atom63/styles keeps a copy of only what it publishes: the stylesheets its
+ * CSS imports and the JSON files its package exports name.
  */
-export const tokenSourcesDir = 'packages/design/tokens'
-const stylesSrc = 'packages/styles/src'
-const stylesCopyOf = relative => {
-  // A theme folder's files: themes/<id>/theme.resolver.json is copied to themes/<id>.resolver.json.
-  if (relative.startsWith('themes/')) {
-    const copy = themeCopyName(relative)
-    return copy ? path.join(stylesSrc, copy) : null
-  }
-  return /^(contracts|motion)\//.test(relative)
-    ? path.join(stylesSrc, relative)
-    : path.join(stylesSrc, 'tokens', relative)
-}
+const stylesSrc = stylesSrcDir
 /** A file under the styles source that only a token source may write. */
 const isTokenSourceCopy = relative =>
   /^packages\/styles\/src\/(tokens|contracts|themes|motion)\//.test(relative) &&
@@ -258,20 +246,19 @@ async function emit(relative, text, from, checkOnly, stale, raw = false) {
 
 function syncTokenSources(checkOnly, stale) {
   const copies = new Map()
-  for (const file of listFiles(path.join(root, tokenSourcesDir))) {
-    const relative = path.relative(path.join(root, tokenSourcesDir), file)
-    const copy = stylesCopyOf(relative)
-    if (!copy) continue
-    copies.set(copy, {
-      text: readFileSync(file, 'utf8'),
-      from: path.join(tokenSourcesDir, relative),
+  for (const [key, from] of tokenSourceKeys()) {
+    if (!isPublishedKey(key)) continue
+    copies.set(path.join(stylesSrc, key), {
+      text: readFileSync(path.join(root, from), 'utf8'),
+      from,
     })
   }
   for (const dir of ['tokens', 'contracts', 'themes', 'motion'])
     for (const file of listFiles(path.join(root, stylesSrc, dir))) {
       const relative = path.relative(root, file)
       if (!isTokenSourceCopy(relative) || copies.has(relative)) continue
-      if (checkOnly) stale.push(`${relative} (a token source outside ${tokenSourcesDir})`)
+      if (checkOnly)
+        stale.push(`${relative} (not published: read it from ${tokenSourcesDir}, never a copy)`)
       else rmSync(file)
     }
   for (const [relative, { text, from }] of copies) {
@@ -294,7 +281,7 @@ async function main() {
   const checkOnly = process.argv.includes('--check')
   const problems = []
   const stale = []
-  // First: every reader below (the derivation trees, the theme tables, the cells) reads the copies.
+  // First: the published copies, so the package @atom63/styles serves matches its sources.
   const tokenCopies = syncTokenSources(checkOnly, stale)
   // The theme registry: every list of themes is generated from the folders in tokens/themes.
   const registry = readThemes()
@@ -330,23 +317,17 @@ async function main() {
     }
   await emit(
     figmaSourcesOutput,
-    renderFigmaSources(
-      listFiles(path.join(root, tokenSourcesDir)).flatMap(file => {
-        const relative = path.relative(path.join(root, tokenSourcesDir), file)
-        const copy = stylesCopyOf(relative)
-        return copy ? [[copy, path.join(tokenSourcesDir, relative)]] : []
-      })
-    ),
+    renderFigmaSources(tokenSourceKeys()),
     tokenSourcesDir,
     checkOnly,
     stale
   )
   // `--tokens-only` (run first by @atom63/styles generate:tokens) stops after the copies.
   if (process.argv.includes('--tokens-only') && !stale.length) {
-    console.log(`Copied ${tokenCopies} token sources from ${tokenSourcesDir}.`)
+    console.log(`Copied the ${tokenCopies} published token sources from ${tokenSourcesDir}.`)
     return
   }
-  // Everything after this reads the copies, so a stale one is reported before it is read.
+  // A stale copy or registry output is reported before anything is generated from the sources.
   if (stale.length) {
     console.error(
       `The token sources' copies (or the theme registry's outputs) differ from packages/design/tokens. Run \`pnpm generate:design\` and commit the result; never edit a copy by hand.\n${stale.map(s => `  ${s}`).join('\n')}`

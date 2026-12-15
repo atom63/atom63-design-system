@@ -93,7 +93,7 @@ after changing a theme.
    shared stops go to foundation.
 2. Override values in `packages/design/tokens/themes/<id>/theme.resolver.json` (for a new theme,
    add the folder with its `theme.json`) and regenerate: `pnpm generate:design`, then
-   `pnpm --filter @atom63/styles generate:tokens` (it copies the sources, then builds).
+   `pnpm --filter @atom63/styles generate:tokens` (it builds the CSS from the sources).
 3. Ensure recipes already read the contract (or update the recipe).
 4. Cover Storybook Themes matrix + harness scenario if app chrome is involved.
 5. Update [personalization-axes.md](./personalization-axes.md) ownership notes if the axis checklist changes.

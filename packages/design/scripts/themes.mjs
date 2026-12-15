@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 import Ajv2020 from 'ajv/dist/2020.js'
 
-import { orderSourceKeys } from './token-sources.mjs'
+import { orderSourceKeys, themeCopyName } from './token-sources.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
@@ -19,18 +19,6 @@ const root = path.resolve(designDir, '../..')
 export const themesDir = 'packages/design/tokens/themes'
 const ID = /^[a-z][a-z0-9-]*$/
 const FILES = new Set(['theme.json', 'theme.resolver.json', 'theme.native.css'])
-
-/** A file in a theme folder as the path of its copy under packages/styles/src/themes, or null. */
-export const themeCopyName = relative => {
-  const match = /^themes\/([^/]+)\/theme\.(resolver\.json|native\.css)$/.exec(relative)
-  return match ? `themes/${match[1]}.${match[2]}` : null
-}
-
-/** Where a copy under packages/styles/src/themes is written in packages/design/tokens. */
-export const themeSourceOf = copy => {
-  const match = /^themes\/([^/]+)\.(resolver\.json|native\.css)$/.exec(copy)
-  return match ? `themes/${match[1]}/theme.${match[2]}` : null
-}
 
 /**
  * Every theme, the default first and the rest by id, with the problems that keep a folder from
@@ -132,19 +120,18 @@ export const defaultThemeId = '${themes.find(theme => theme.default)?.id ?? ''}'
 
 /**
  * The Figma plugin's bundled sources: every DTCG file the CSS build reads, in the build order
- * (tokens, contracts, themes), keyed by the path of the copy and imported from where it is written.
+ * (tokens, contracts, themes), keyed by its key (token-sources.mjs) and imported from where it is
+ * written. `sources` is `[key, path from the repository root]` pairs.
  */
-export function renderFigmaSources(copies) {
-  const fromOf = new Map(
-    [...copies].map(([copy, from]) => [path.relative('packages/styles/src', copy), from])
-  )
+export function renderFigmaSources(sources) {
+  const fromOf = new Map(sources)
   const entries = orderSourceKeys([...fromOf.keys()]).map(key => [key, fromOf.get(key)])
   return `// ${generatedBy.replace('the theme folders in', 'the token sources in').replace(themesDir, 'packages/design/tokens')}
 // Do not edit; \`pnpm check:generated\` fails when this file differs from the sources.
 
 /**
  * Every DTCG source the CSS build reads, in the build order, read from where it is written
- * (packages/design/tokens; the keys are the paths of the copies @atom63/styles builds from),
+ * (packages/design/tokens; the keys are the paths @atom63/styles serves them at under src),
  * bundled at build time so the script needs no network. A test checks this list against the
  * files on disk.
  */

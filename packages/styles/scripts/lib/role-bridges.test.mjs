@@ -4,6 +4,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { readTokenSourceJson } from '../../../design/scripts/token-sources.mjs'
 import {
   renderCompat,
   renderThemeBlock,
@@ -110,9 +111,7 @@ test('appends the text role block once, then replaces it in place', () => {
 
 test('every shipped text role has its six tokens in the manifest', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-  const doc = JSON.parse(
-    readFileSync(path.join(root, 'src/tokens/type-roles.resolver.json'), 'utf8')
-  )
+  const doc = readTokenSourceJson('tokens/type-roles.resolver.json')
   const manifest = JSON.parse(readFileSync(path.join(root, 'generated/atom63.tokens.json'), 'utf8'))
   const declared = new Set(manifest.entries.map(entry => entry.cssVar))
   const missing = typeRoleNames(doc).flatMap(role =>

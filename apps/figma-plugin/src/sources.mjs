@@ -3,7 +3,7 @@
 
 /**
  * Every DTCG source the CSS build reads, in the build order, read from where it is written
- * (packages/design/tokens; the keys are the paths of the copies @atom63/styles builds from),
+ * (packages/design/tokens; the keys are the paths @atom63/styles serves them at under src),
  * bundled at build time so the script needs no network. A test checks this list against the
  * files on disk.
  */
