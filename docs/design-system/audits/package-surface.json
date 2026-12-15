@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "inputs": [
+    "packages/design/package.json",
     "packages/styles/package.json",
     "packages/ui-foundation/package.json",
     "packages/ui-react/package.json",
@@ -15,15 +16,70 @@
     "docs/design-system/package-export-tiers.json"
   ],
   "summary": {
-    "packageCount": 11,
-    "publishableCount": 11,
+    "packageCount": 12,
+    "publishableCount": 12,
     "privateCount": 0,
-    "packagesWithExports": 10,
-    "packagesWithFilesWhitelist": 11,
+    "packagesWithExports": 11,
+    "packagesWithFilesWhitelist": 12,
     "packagesWithPeerDependencies": 7,
-    "packagesWithPublishAccess": 11
+    "packagesWithPublishAccess": 12
   },
   "packages": [
+    {
+      "directory": "packages/design",
+      "manifestPath": "packages/design/package.json",
+      "name": "@atom63/design",
+      "version": "0.1.0-beta.0",
+      "private": false,
+      "exports": {
+        "./package.json": "./package.json",
+        "./components/*": "./components/*",
+        "./contracts/*": "./contracts/*",
+        "./generated/*": "./generated/*",
+        "./lib/*": "./lib/*",
+        "./policies/*": "./policies/*",
+        "./renderers.json": "./renderers.json",
+        "./rubric/*": "./rubric/*",
+        "./rules/*": "./rules/*",
+        "./schema/*": "./schema/*",
+        "./tokens/*": "./tokens/*"
+      },
+      "exportKeys": [
+        "./components/*",
+        "./contracts/*",
+        "./generated/*",
+        "./lib/*",
+        "./package.json",
+        "./policies/*",
+        "./renderers.json",
+        "./rubric/*",
+        "./rules/*",
+        "./schema/*",
+        "./tokens/*"
+      ],
+      "files": [
+        "components",
+        "contracts",
+        "generated",
+        "lib",
+        "policies",
+        "renderers.json",
+        "rubric",
+        "rules",
+        "schema",
+        "tokens"
+      ],
+      "sideEffects": null,
+      "peerDependencies": {},
+      "qualityScripts": {
+        "test": "node --test \"scripts/*.test.mjs\""
+      },
+      "publishConfig": {
+        "access": "public"
+      },
+      "publishAccess": "public",
+      "exportTiers": null
+    },
     {
       "directory": "packages/styles",
       "manifestPath": "packages/styles/package.json",
