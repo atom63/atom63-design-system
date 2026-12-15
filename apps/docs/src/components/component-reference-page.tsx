@@ -17,6 +17,7 @@ import {
 import { getComponentDoc } from '../lib/component-docs'
 import { ComponentAccessibilitySection } from './component-accessibility-section'
 import { ComponentContractSection } from './component-contract-section'
+import { ComponentSpecSection } from './component-spec-section'
 import { ComponentGuidanceSection } from './component-guidance'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
 import { clsx } from 'clsx'
@@ -309,6 +310,8 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
       <ComponentGuidanceSection slug={componentSlug} />
 
       <ComponentAccessibilitySection componentSlug={componentSlug} />
+
+      <ComponentSpecSection componentSlug={componentSlug} />
 
       <ComponentContractSection componentSlug={componentSlug} />
 
