@@ -4086,7 +4086,7 @@
       "axes": [
         { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" }
       ],
-      "slots": ["toolbar", "toolbar-group", "toolbar-separator", "toolbar-button"],
+      "slots": ["toolbar", "toolbar-group", "toolbar-separator"],
       "states": ["rest", "focus-visible", "disabled"],
       "tokenSlots": [],
       "visualArchetypes": ["action"]

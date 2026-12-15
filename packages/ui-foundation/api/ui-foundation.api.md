@@ -7017,7 +7017,7 @@ export interface ToolbarContract {
 export const toolbarContract: {
     defaultOrientation: "horizontal";
     orientations: readonly ["horizontal", "vertical"];
-    slots: readonly ["toolbar", "toolbar-group", "toolbar-separator", "toolbar-button"];
+    slots: readonly ["toolbar", "toolbar-group", "toolbar-separator"];
     states: readonly ["rest", "focus-visible", "disabled"];
     visualArchetypes: readonly ["action"];
 };
@@ -7032,7 +7032,7 @@ export const toolbarOrientations: readonly ["horizontal", "vertical"];
 export type ToolbarSlot = (typeof toolbarSlots)[number];
 
 // @public (undocumented)
-export const toolbarSlots: readonly ["toolbar", "toolbar-group", "toolbar-separator", "toolbar-button"];
+export const toolbarSlots: readonly ["toolbar", "toolbar-group", "toolbar-separator"];
 
 // @public (undocumented)
 export type ToolbarState = (typeof toolbarStates)[number];

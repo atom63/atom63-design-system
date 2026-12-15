@@ -2358,8 +2358,7 @@
     "slots": [
      "toolbar",
      "toolbar-group",
-     "toolbar-separator",
-     "toolbar-button"
+     "toolbar-separator"
     ],
     "source": "packages/ui-foundation/contracts/components/toolbar.json",
     "states": [
@@ -2393,7 +2392,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Toolbar",
-   "markdown": "# Toolbar\n\nToolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `WithMainAction` story maintained with the component.\n\n## Guidance\n\n- Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.\n- Keep the semantic action or link element intact when composing custom content.\n- Make loading, disabled, and destructive behavior explicit in the product flow.\n\n## Usage\n\n```tsx\nimport { Toolbar, ToolbarGroup, ToolbarButton, ToolbarSeparator } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Toolbar`, `ToolbarButton`, `ToolbarGroup`, `ToolbarPrimitive`, `ToolbarSeparator`\n\n**Types:** `ToolbarButtonProps`, `ToolbarProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/toolbar.json` (`toolbarContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `orientations` | `horizontal`, `vertical` | `horizontal` |\n\n**Slots:** `toolbar`, `toolbar-group`, `toolbar-separator`, `toolbar-button`\n\n**States:** `rest`, `focus-visible`, `disabled`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Button](/components/button)\n- [Button Group](/components/button-group)\n- [Toggle Group](/components/toggle-group)\n",
+   "markdown": "# Toolbar\n\nToolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `WithMainAction` story maintained with the component.\n\n## Guidance\n\n- Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.\n- Keep the semantic action or link element intact when composing custom content.\n- Make loading, disabled, and destructive behavior explicit in the product flow.\n\n## Usage\n\n```tsx\nimport { Toolbar, ToolbarGroup, ToolbarButton, ToolbarSeparator } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Toolbar`, `ToolbarButton`, `ToolbarGroup`, `ToolbarPrimitive`, `ToolbarSeparator`\n\n**Types:** `ToolbarButtonProps`, `ToolbarProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/toolbar.json` (`toolbarContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `orientations` | `horizontal`, `vertical` | `horizontal` |\n\n**Slots:** `toolbar`, `toolbar-group`, `toolbar-separator`\n\n**States:** `rest`, `focus-visible`, `disabled`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Button](/components/button)\n- [Button Group](/components/button-group)\n- [Toggle Group](/components/toggle-group)\n",
    "related": [
     "button",
     "button-group",

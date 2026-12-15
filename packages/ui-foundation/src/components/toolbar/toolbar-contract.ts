@@ -5,12 +5,7 @@
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const toolbarOrientations = ['horizontal', 'vertical'] as const
-export const toolbarSlots = [
-  'toolbar',
-  'toolbar-group',
-  'toolbar-separator',
-  'toolbar-button',
-] as const
+export const toolbarSlots = ['toolbar', 'toolbar-group', 'toolbar-separator'] as const
 export const toolbarStates = ['rest', 'focus-visible', 'disabled'] as const
 export const toolbarVisualArchetypes = ['action'] as const satisfies readonly VisualArchetypeId[]
 
