@@ -164,14 +164,16 @@ const GENERATED = /^\/\*\s*\n\s*\* Generated from /
 function sourcesOf(css, sourceFile, generated, matches) {
   const marks = [...css.matchAll(SOURCE_MARK)]
   return matches.map(match => {
-    // A hand-written token source (native CSS) is written in packages/design/tokens; others are their own.
+    // A hand-written token source (native CSS) is written in packages/design/tokens (a theme's in its
+    // folder); others are their own.
     if (!generated)
       return sourceFile
         .replace(/^packages\/styles\/src\/tokens\//, 'packages/design/tokens/')
         .replace(
-          /^packages\/styles\/src\/(contracts|themes|motion)\//,
-          'packages/design/tokens/$1/'
+          /^packages\/styles\/src\/themes\/([^/]+)\.native\.css$/,
+          'packages/design/tokens/themes/$1/theme.native.css'
         )
+        .replace(/^packages\/styles\/src\/(contracts|motion)\//, 'packages/design/tokens/$1/')
     const mark = marks.filter(candidate => candidate.index < match.index).at(-1)
     if (!mark) {
       throw new Error(`${sourceFile}: ${match[1]} sits in a generated rule with no source comment`)

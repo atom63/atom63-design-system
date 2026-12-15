@@ -12,6 +12,7 @@ renderer's files are generated from them. Nothing generated is edited by hand.
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
 | `components/<name>/component.json` (all 92) | `schema/component.schema.json` | `packages/ui-foundation/contracts/components/<name>.json` from its `contract` block, with `crossRenderer` projected from the spec; `generated/transitions.json` from its transitions |
 | `tokens/**` | the DTCG and resolver schemas the styles build checks | a copy under `packages/styles/src/` (`tokens/`, and `contracts/`, `themes/`, `motion/` beside it), which `@atom63/styles` builds its CSS and manifest from; `pnpm --filter @atom63/styles generate:tokens` runs the copy first |
+| `tokens/themes/<id>/theme.json` | `schema/theme.schema.json` | the theme registry: `themes/index.css`, the `./themes/<id>` exports and value tables of `@atom63/styles`, `themeRegistry` in `@atom63/ui-foundation` and the Figma plugin's sources (a theme folder's resolver and native CSS are copied flat, `themes/<id>.resolver.json`) |
 | `contracts/**` | `contracts/schema/component-intent.schema.json` | a copy under `packages/ui-foundation/contracts/` (the shared lists, the contract schema, the cross-renderer catalog) |
 | `components/button/recipe.json`, through `lib/recipe.mjs` | | `generated/button.cells.json`: the golden cells every renderer must draw |
 

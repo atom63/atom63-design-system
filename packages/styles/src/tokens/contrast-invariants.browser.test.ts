@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import manifest from '../../generated/atom63.tokens.json'
 import { root } from '../test/apply-styles'
+import { themeIds } from '../test/themes'
 
 /*
  * Contrast invariants: every text and graphic role meets its floor on everything
@@ -11,7 +12,7 @@ import { root } from '../test/apply-styles'
  * recipes, and walks the whole domain once (beforeAll); each test reads its share.
  *
  * Domain (DOMAIN_SIZE contexts, asserted by the first test):
- *   grid   theme (modern, aqua, retro, terminal) x mode (light, dark)
+ *   grid   theme (every theme folder) x mode (light, dark)
  *          x brand (none, blue … rose) x surface palette (none, gray … sand)
  *          x --a63-surface-tint 0-100% in whole steps (the appearance slider
  *          writes integers; the controller clamps to 0-100)          = 39592
@@ -94,7 +95,7 @@ const colorEntries = entries.filter(e => e.type === 'color')
 const colorVars = [...new Set(colorEntries.map(e => e.cssVar))].sort()
 const has = (name: string) => colorVars.includes(name)
 
-const themes = ['modern', 'aqua', 'retro', 'terminal'] as const
+const themes = themeIds
 const modes = ['light', 'dark'] as const
 const brands = [undefined, 'blue', 'orange', 'green', 'pink', 'violet', 'rose'] as const
 const surfacePalettes = [undefined, 'gray', 'mauve', 'slate', 'sage', 'olive', 'sand'] as const

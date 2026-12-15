@@ -237,3 +237,6 @@ function emitRules(source, document, modifierName, modifier, emit) {
     return rule
   })
 }
+
+/** The build's cascade layer order (build-css-from-dtcg.mjs LAYER_ORDER); unlayered beats all. */
+export const LAYER_ORDER = ['theme', 'base', 'components', 'utilities', 'a63.tokens', 'a63.themes']

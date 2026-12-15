@@ -1,3 +1,4 @@
+import { themeIds } from '@atom63/ui-foundation'
 import { describe, expect, it } from 'vitest'
 
 import { MODE_OPTIONS } from './options'
@@ -22,7 +23,7 @@ const defaults: PersonalizationState = {
 describe('PERSONALIZATION_AXES', () => {
   it('lists the option ids in display order', () => {
     expect(PERSONALIZATION_AXES.mode).toEqual(MODE_OPTIONS.map(option => option.id))
-    expect(PERSONALIZATION_AXES.theme).toEqual(['modern', 'aqua', 'retro', 'terminal'])
+    expect(PERSONALIZATION_AXES.theme).toEqual([...themeIds])
   })
 })
 

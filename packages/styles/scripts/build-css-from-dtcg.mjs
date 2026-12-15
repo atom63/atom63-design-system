@@ -83,12 +83,18 @@ const tokensRoot = path.join(packageRoot, 'src/tokens')
 
 /**
  * Where a token source under src/ is written: packages/design/tokens, which `pnpm generate:design`
- * copies to src/tokens (and src/contracts, src/themes, src/motion) for this build.
+ * copies to src/tokens (and src/contracts, src/themes, src/motion) for this build. Each theme is a
+ * folder there (themes/<id>/theme.resolver.json), copied flat (src/themes/<id>.resolver.json).
  */
 export const designSourceOf = stylesRelative =>
   stylesRelative
     .replace(/^src\/tokens\//, 'packages/design/tokens/')
-    .replace(/^src\/(contracts|themes|motion)\//, 'packages/design/tokens/$1/')
+    // A theme is a folder: src/themes/<id>.resolver.json is themes/<id>/theme.resolver.json.
+    .replace(
+      /^src\/themes\/([^/]+)\.(resolver\.json|native\.css)$/,
+      'packages/design/tokens/themes/$1/theme.$2'
+    )
+    .replace(/^src\/(contracts|motion)\//, 'packages/design/tokens/$1/')
 
 function formatColor(value, name) {
   const { colorSpace, components, alpha = 1 } = value
