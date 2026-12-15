@@ -1,5 +1,32 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.53
+
+### Patch Changes
+
+- [#835](https://github.com/atom63/atom63-design-system/pull/835) [`d80ff86`](https://github.com/atom63/atom63-design-system/commit/d80ff868951bcb1cdd09c5238abc4f9279d7f654) Thanks [@atom63](https://github.com/atom63)! - `Image` shows the system `Skeleton` (its own fill and shimmer, with the container's corner) while a picture loads, in place of a `bg-muted` pulse that could not be seen on a muted card. The `MediaLightbox` thumbnail strip pads its scroll box so the active thumbnail's ring and the focus outline are no longer clipped at the strip's edges.
+
+- [#823](https://github.com/atom63/atom63-design-system/pull/823) [`3243947`](https://github.com/atom63/atom63-design-system/commit/32439474a3682458b74966f94ec4e9e1aea0db8c) Thanks [@atom63](https://github.com/atom63)! - Add the purpose-named mix scale: 25 `--a63-mix-*` weights (tone wash, fill, edge and strong; state hover, active and fade; ink lean, wash, faint and soft; edge faint and soft; focus soft and edge; veil faint, default and strong; fill quiet; shadow and shadow faint; media plate, edge and shadow). Every `color-mix()` in the system's own stylesheets and recipes now reads one of them instead of a literal weight (197 literals in 47 values before), and a recipe with a literal mix weight fails validation. Tone wash and ink wash are stronger in dark mode, where the same weight reads half as strong. Visible change is small (at most 21/255 in one channel): dark alerts, callouts and feedback states wash a little stronger, and prose admonitions draw their edge at the same weight as Alert.
+
+- [#826](https://github.com/atom63/atom63-design-system/pull/826) [`6b40e80`](https://github.com/atom63/atom63-design-system/commit/6b40e800f328866d47e60417bd3c2ee36c4b2765) Thanks [@atom63](https://github.com/atom63)! - NavigationMenu reads the public motion tokens `--a63-motion-duration-normal` and `--a63-motion-duration-fast` instead of the primitive `--duration-*` values they alias (same values). Ten overlay components (Popover, Tooltip, HoverCard, PreviewCard, Menu, ContextMenu, Menubar, NavigationMenu, Sheet, Drawer) now have a design spec, with new tests for HoverCard, PreviewCard, Sheet and Drawer opening, focus and dismissal.
+
+- [#826](https://github.com/atom63/atom63-design-system/pull/826) [`6b40e80`](https://github.com/atom63/atom63-design-system/commit/6b40e800f328866d47e60417bd3c2ee36c4b2765) Thanks [@atom63](https://github.com/atom63)! - ArtPlate sets its drift animation's duration to `auto` explicitly, so the scroll timeline drives it in every engine; new outcome tests cover Checkbox, Rating, MediaTile, ConnectedPanel, PanelSettingButton and Resizable.
+
+- [#829](https://github.com/atom63/atom63-design-system/pull/829) [`eb92974`](https://github.com/atom63/atom63-design-system/commit/eb929746f46f7fb3c149582abb452a40f61e30cb) Thanks [@atom63](https://github.com/atom63)! - ScrollArea's thumb keeps its 8px width on a touch screen. Touch used to widen the thumb it draws to 12px; it now widens only where the thumb answers a drag, with a clear 2px band past each long edge, following the 2026-12-14 decision that the input adds hit area and never visual size.
+
+- [#832](https://github.com/atom63/atom63-design-system/pull/832) [`f9a5914`](https://github.com/atom63/atom63-design-system/commit/f9a591496cc5e3db29c2e3358b93fd192647b346) Thanks [@atom63](https://github.com/atom63)! - Themes come from a registry of folders: each theme is `packages/design/tokens/themes/<id>/` (`theme.json` with its name, summary, default and mode split; `theme.resolver.json`; `theme.native.css`), and every list of themes is generated from those folders. `@atom63/ui-foundation` exports `themeRegistry`, `themeIds` and `defaultThemeId`, which set the `theme` personalization axis; `THEME_OPTIONS` in `@atom63/ui-react/theme` and the starter's theme picker read their labels from it. `@atom63/styles` generates `./themes` and the `./themes/<id>` exports from the folders; `./themes` now imports retro before terminal (the registry order). No theme's values change.
+
+- [#833](https://github.com/atom63/atom63-design-system/pull/833) [`7854f2a`](https://github.com/atom63/atom63-design-system/commit/7854f2a3b7fa6385db624b7c73ce40e901f85546) Thanks [@atom63](https://github.com/atom63)! - Every control answers a 44 × 44 press on touch while drawing at its design-language size: Tabs,
+  Menubar, NavigationMenu, Calendar, Carousel, ChatSteps, PageTitle's back link, HoverCard's trigger,
+  Sidebar rows and the OTP field gain a touch hit area; ButtonGroup members, Marquee and Sidebar rows
+  clip only along their run; Collapsible clips only while its height animates; InputGroup and
+  Autocomplete move focus to the field from a press on their box. Tabs and Menubar now scroll in a
+  wrapper (`data-slot="tabs-scroller"`, `"menubar-scroller"`) so the bar itself does not clip, which
+  also shows the Tabs underline bar at its full 2px.
+- Updated dependencies [[`eb92974`](https://github.com/atom63/atom63-design-system/commit/eb929746f46f7fb3c149582abb452a40f61e30cb), [`e15c181`](https://github.com/atom63/atom63-design-system/commit/e15c1811a6c675843b616d834f639f903b037226), [`3243947`](https://github.com/atom63/atom63-design-system/commit/32439474a3682458b74966f94ec4e9e1aea0db8c), [`f9a5914`](https://github.com/atom63/atom63-design-system/commit/f9a591496cc5e3db29c2e3358b93fd192647b346), [`a599a84`](https://github.com/atom63/atom63-design-system/commit/a599a84033188d062bd8a2d612f4c12c9d64f9ba)]:
+  - @atom63/styles@0.1.0-beta.38
+  - @atom63/ui-foundation@0.2.0-beta.33
+
 ## 0.2.0-beta.52
 
 ### Minor Changes

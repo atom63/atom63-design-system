@@ -1,5 +1,13 @@
 # @atom63/mdx
 
+## 0.4.0-beta.42
+
+### Patch Changes
+
+- [#823](https://github.com/atom63/atom63-design-system/pull/823) [`3243947`](https://github.com/atom63/atom63-design-system/commit/32439474a3682458b74966f94ec4e9e1aea0db8c) Thanks [@atom63](https://github.com/atom63)! - Add the purpose-named mix scale: 25 `--a63-mix-*` weights (tone wash, fill, edge and strong; state hover, active and fade; ink lean, wash, faint and soft; edge faint and soft; focus soft and edge; veil faint, default and strong; fill quiet; shadow and shadow faint; media plate, edge and shadow). Every `color-mix()` in the system's own stylesheets and recipes now reads one of them instead of a literal weight (197 literals in 47 values before), and a recipe with a literal mix weight fails validation. Tone wash and ink wash are stronger in dark mode, where the same weight reads half as strong. Visible change is small (at most 21/255 in one channel): dark alerts, callouts and feedback states wash a little stronger, and prose admonitions draw their edge at the same weight as Alert.
+- Updated dependencies [[`eb92974`](https://github.com/atom63/atom63-design-system/commit/eb929746f46f7fb3c149582abb452a40f61e30cb), [`3243947`](https://github.com/atom63/atom63-design-system/commit/32439474a3682458b74966f94ec4e9e1aea0db8c), [`f9a5914`](https://github.com/atom63/atom63-design-system/commit/f9a591496cc5e3db29c2e3358b93fd192647b346), [`a599a84`](https://github.com/atom63/atom63-design-system/commit/a599a84033188d062bd8a2d612f4c12c9d64f9ba)]:
+  - @atom63/styles@0.1.0-beta.38
+
 ## 0.4.0-beta.41
 
 ### Patch Changes
