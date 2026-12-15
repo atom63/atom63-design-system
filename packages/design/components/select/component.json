@@ -163,6 +163,7 @@
             "part": "root"
           },
           "from": ["closed"],
+          "blockedBy": ["disabled"],
           "to": "open",
           "emits": "open-change",
           "focus": "first-focusable"
@@ -212,6 +213,7 @@
             "part": "item"
           },
           "from": ["open"],
+          "blockedBy": ["disabled-item"],
           "to": "closed",
           "emits": "value-change",
           "focus": "origin"
