@@ -121,6 +121,20 @@ async function checkPage({ page, errors, label, url, viewport, exclude, minMainW
   const problems = []
   errors.length = 0
   await page.goto(url, { waitUntil: 'networkidle' })
+  // A page that renders its content after the network goes quiet (a long page
+  // such as the changelog) can still be empty after a fixed delay when the
+  // runner is busy, so wait for its h1 first. A page that never renders one
+  // gets past the wait and fails the h1 count below.
+  await page
+    .waitForFunction(
+      excluded =>
+        [...document.querySelectorAll('h1')].some(
+          heading => !excluded || !heading.closest(excluded)
+        ),
+      exclude,
+      { timeout: 10_000 }
+    )
+    .catch(() => {})
   await page.waitForTimeout(300)
 
   const { headings, mainWidth, overflow } = await page.evaluate(

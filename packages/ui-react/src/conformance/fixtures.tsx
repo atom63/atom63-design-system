@@ -934,8 +934,18 @@ fixtures['context-menu'] = async state => {
       },
       'context menu'
     ),
+    // The trigger carries no aria-expanded, so read the popup. A menu on its way
+    // out stays in the DOM until its exit animation ends: it is closed. Reading
+    // presence alone passed or failed with how fast the runner was.
     state: () => {
-      if (!screen.queryByRole('menu')) return 'closed'
+      const menu = screen.queryByRole('menu')
+      if (
+        !menu ||
+        menu.hasAttribute('data-ending-style') ||
+        menu.hasAttribute('data-closed') ||
+        menu.getAttribute('data-state') === 'closed'
+      )
+        return 'closed'
       return state === 'disabled' ? state : 'open'
     },
     origin: () => trigger,
